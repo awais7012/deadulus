@@ -1,0 +1,86 @@
+{
+  "model": "deepseek-coder:6.7b",
+  "slug": "deepseek-coder-6.7b",
+  "provider": "ollama",
+  "profile": "react",
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "prompt_id": "p2",
+  "prompt_type": "react",
+  "trial": 1,
+  "attempt": 1,
+  "kind": "initial",
+  "created_at": "2026-10-23T01:13:49+00:00",
+  "params": {
+    "profile": "react",
+    "temperature": 0.2,
+    "seed": 1,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "think": null,
+    "system_prompt": null
+  },
+  "sent_chars": 522,
+  "content_chars": 1836,
+  "response_metadata": {
+    "model": "deepseek-coder:6.7b",
+    "created_at": "2026-10-23T01:13:41.601687Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 59166630750,
+    "load_duration": 4006274333,
+    "prompt_eval_count": 198,
+    "prompt_eval_duration": 1496799000,
+    "eval_count": 566,
+    "eval_duration": 53637553000,
+    "logprobs": null,
+    "model_name": "deepseek-coder:6.7b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 198,
+    "output_tokens": 566,
+    "total_tokens": 764
+  },
+  "token_counts": {
+    "prompt_eval_count": 198,
+    "eval_count": 566,
+    "input_tokens": 198,
+    "output_tokens": 566
+  },
+  "durations": {
+    "total_duration_ns": 59166630750,
+    "load_duration_ns": 4006274333,
+    "prompt_eval_duration_ns": 1496799000,
+    "eval_duration_ns": 53637553000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "context_near_limit": false,
+  "window_used_tokens": 764,
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/App.jsx",
+      "src/TodoList.jsx"
+    ],
+    "blocks_total": 2,
+    "unterminated_blocks": 0,
+    "error": null
+  },
+  "check": {
+    "ok": true,
+    "stage": "ok",
+    "network_only_failures": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": []
+  },
+  "wall_seconds": 59.18
+}

@@ -1,0 +1,35 @@
+{
+  "key": "llama3.1-8b__p3__trial-1",
+  "base": "results-fixed",
+  "created_at": "2026-10-23T18:45:45+00:00",
+  "checks": {
+    "E1 grid": {
+      "status": "PASS",
+      "detail": "8 product cards, each with a price and an add control (add control found, card = nearest ancestor with a price)"
+    },
+    "E2 add": {
+      "status": "PASS",
+      "detail": "cart count 0 -> 99"
+    },
+    "E3 increase": {
+      "status": "PASS",
+      "detail": "cart content changed after increasing"
+    },
+    "E4 decrease": {
+      "status": "FAIL",
+      "detail": "nothing changed after decreasing quantity"
+    },
+    "E5 remove": {
+      "status": "PASS",
+      "detail": "cart count 99 -> 0"
+    },
+    "E6 total": {
+      "status": "NOT_FOUND",
+      "detail": "could not read price and quantity from line 'Cart Product 1 Quantity: Remove+- Product 2 Quantity: Remove+- Product 3 Quantity: Remove+- Total: $59.97'"
+    },
+    "E7 stability": {
+      "status": "NOT_FOUND",
+      "detail": "after add product: unreadable price/qty in 'Cart Product 1 Quantity: Remove+- Total: $19.99'"
+    }
+  }
+}

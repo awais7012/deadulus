@@ -1,0 +1,65 @@
+{
+  "key": "deepseek-coder-6.7b__p2__trial-3",
+  "suite": "todo",
+  "mode": "react",
+  "blind_id": "A33",
+  "created_at": "2026-10-23T11:29:07+00:00",
+  "features": [
+    {
+      "feature": "T1 create",
+      "status": "PASS",
+      "detail": "typed 'zzqone' and it appeared",
+      "locator": "get_by_role(textbox) [first visible] + get_by_role('button', name=/add/i)",
+      "required": true
+    },
+    {
+      "feature": "T2 read",
+      "status": "PASS",
+      "detail": "all 3 added items (zzqone,zzqtwo,zzqthree) are visible together",
+      "locator": "get_by_role(textbox) [first visible] + get_by_role('button', name=/add/i)",
+      "required": true
+    },
+    {
+      "feature": "T3 update",
+      "status": "FAIL",
+      "detail": "the item's row has no edit/update control",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "T4 delete",
+      "status": "PASS",
+      "detail": "'zzqone' removed and the other 2 items remain",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "X toggle complete",
+      "status": "NOT_FOUND",
+      "detail": "no complete/done/checkbox control in the row",
+      "locator": "",
+      "required": false
+    },
+    {
+      "feature": "X survives reload",
+      "status": "FAIL",
+      "detail": "the added item disappeared after a reload",
+      "locator": "",
+      "required": false
+    },
+    {
+      "feature": "X empty submit",
+      "status": "PASS",
+      "detail": "empty submit produced a visible response, no page error",
+      "locator": "",
+      "required": false
+    }
+  ],
+  "screenshots": [
+    "evaluation/screens/A33/desktop-initial.png",
+    "evaluation/screens/A33/mobile-initial.png",
+    "evaluation/screens/A33/after-3-items.png"
+  ],
+  "server": "static http",
+  "url": "http://127.0.0.1:51711/index.html"
+}

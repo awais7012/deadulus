@@ -1,0 +1,142 @@
+React stage: prompt=p2 trials=1 order=['qwen2.5-coder-7b', 'llama3.1-8b', 'deepseek-coder-6.7b', 'qwen3-8b-nothink', 'qwen3-8b'] at 2026-10-23T01:04:11+00:00
+
+=== qwen2.5-coder-7b | p2 | trial 1 | blind G84 ===
+  attempt 1: check=FAIL stage=build files=3 (96.2s)
+  attempt 2: check=FAIL stage=build files=1 (40.0s)
+  attempt 3: check=FAIL stage=build files=1 (43.2s)
+  -> UNRESOLVED at cap (3 attempt(s))
+  open: results/qwen2.5-coder-7b/p2-todo-react/trial-1/attempt-3/dist  (serve: python3 -m http.server 8899 --directory /Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-1/attempt-3)
+  progress: qwen2.5-coder-7b p2 trial 1 -> UNRESOLVED at cap (no artifact to test)
+
+=== llama3.1-8b | p2 | trial 1 | blind R43 ===
+  attempt 1: check=FAIL stage=build files=5 (113.6s)
+  attempt 2: check=FAIL stage=build files=2 (77.9s)
+  attempt 3: check=FAIL stage=build files=2 (118.5s)
+  -> UNRESOLVED at cap (3 attempt(s))
+  open: results/llama3.1-8b/p2-todo-react/trial-1/attempt-3/dist  (serve: python3 -m http.server 8899 --directory /Users/apple/coding/fyp-research/langchain-baseline/results/llama3.1-8b/p2-todo-react/trial-1/attempt-3)
+  progress: llama3.1-8b p2 trial 1 -> UNRESOLVED at cap (no artifact to test)
+
+=== deepseek-coder-6.7b | p2 | trial 1 | blind Z76 ===
+  attempt 1: check=PASS stage=ok files=2 (59.2s)
+  -> passed (1 attempt(s))
+  open: results/deepseek-coder-6.7b/p2-todo-react/trial-1/attempt-1/dist  (serve: python3 -m http.server 8899 --directory /Users/apple/coding/fyp-research/langchain-baseline/results/deepseek-coder-6.7b/p2-todo-react/trial-1/attempt-1)
+  progress: deepseek-coder-6.7b p2 trial 1 -> passed, required 3/4 PASS, 0 NOT_FOUND, truncated=False context_near_limit=False
+
+=== qwen3-8b-nothink | p2 | trial 1 | blind Q94 ===
+Traceback (most recent call last):
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 127, in __iter__
+    for part in self._httpcore_stream:
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpcore/_sync/connection_pool.py", line 407, in __iter__
+    raise exc from None
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpcore/_sync/connection_pool.py", line 403, in __iter__
+    for part in self._stream:
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpcore/_sync/http11.py", line 342, in __iter__
+    raise exc
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpcore/_sync/http11.py", line 334, in __iter__
+    for chunk in self._connection._receive_response_body(**kwargs):
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpcore/_sync/http11.py", line 203, in _receive_response_body
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpcore/_sync/http11.py", line 213, in _receive_event
+    with map_exceptions({h11.RemoteProtocolError: RemoteProtocolError}):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/apple/coding/fyp-research/langchain-baseline/runner/run_react_stage.py", line 141, in <module>
+    run_stage(a.prompt, [int(x) for x in a.trials.split(",")], force=a.force)
+  File "/Users/apple/coding/fyp-research/langchain-baseline/runner/run_react_stage.py", line 93, in run_stage
+    rec = runner.run_trial(entry, prompt, trial, force=force)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/apple/coding/fyp-research/langchain-baseline/runner/run.py", line 367, in run_trial
+    resp = client.invoke(messages)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/langchain_core/language_models/chat_models.py", line 488, in invoke
+    self.generate_prompt(
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/langchain_core/language_models/chat_models.py", line 1877, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/langchain_core/language_models/chat_models.py", line 1684, in generate
+    self._generate_with_cache(
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/langchain_core/language_models/chat_models.py", line 2022, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/langchain_ollama/chat_models.py", line 1200, in _generate
+    final_chunk = self._chat_stream_with_aggregation(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/langchain_ollama/chat_models.py", line 1135, in _chat_stream_with_aggregation
+    for chunk in self._iterate_over_stream(messages, stop, **kwargs):
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/langchain_ollama/chat_models.py", line 1224, in _iterate_over_stream
+    for stream_resp in self._create_chat_stream(messages, stop, **kwargs):
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/langchain_ollama/chat_models.py", line 1122, in _create_chat_stream
+    yield from self._client.chat(**chat_params)
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/ollama/_client.py", line 195, in inner
+    for line in r.iter_lines():
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpx/_models.py", line 929, in iter_lines
+    for text in self.iter_text():
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpx/_models.py", line 916, in iter_text
+    for byte_content in self.iter_bytes():
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpx/_models.py", line 897, in iter_bytes
+    for raw_bytes in self.iter_raw():
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpx/_models.py", line 951, in iter_raw
+    for raw_stream_bytes in self.stream:
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpx/_client.py", line 153, in __iter__
+    for chunk in self._stream:
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 126, in __iter__
+    with map_httpcore_exceptions():
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/Users/apple/coding/fyp-research/langchain-baseline/.venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+React stage: prompt=p2 trials=1 order=['qwen2.5-coder-7b', 'llama3.1-8b', 'deepseek-coder-6.7b', 'qwen3-8b-nothink', 'qwen3-8b'] at 2026-10-23T09:44:56+00:00
+
+=== qwen2.5-coder-7b | p2 | trial 1 | blind G84 ===
+  [skip] results/qwen2.5-coder-7b/p2-todo-react/trial-1 already exists (use --force to redo)
+  progress: qwen2.5-coder-7b p2 trial 1 -> UNRESOLVED at cap (no artifact to test)
+
+=== llama3.1-8b | p2 | trial 1 | blind R43 ===
+  [skip] results/llama3.1-8b/p2-todo-react/trial-1 already exists (use --force to redo)
+  progress: llama3.1-8b p2 trial 1 -> UNRESOLVED at cap (no artifact to test)
+
+=== deepseek-coder-6.7b | p2 | trial 1 | blind Z76 ===
+  [skip] results/deepseek-coder-6.7b/p2-todo-react/trial-1 already exists (use --force to redo)
+  progress: deepseek-coder-6.7b p2 trial 1 -> passed, required 3/4 PASS, 0 NOT_FOUND, truncated=False context_near_limit=False
+
+=== qwen3-8b-nothink | p2 | trial 1 | blind Q94 ===
+  attempt 1: check=FAIL stage=extract files=0 (134.4s)
+  attempt 2: check=FAIL stage=extract files=0 (155.2s)
+  attempt 3: check=FAIL stage=extract files=0 (175.4s)
+  -> UNRESOLVED at cap (3 attempt(s))
+  open: results/qwen3-8b-nothink/p2-todo-react/trial-1/attempt-3/dist  (serve: python3 -m http.server 8899 --directory /Users/apple/coding/fyp-research/langchain-baseline/results/qwen3-8b-nothink/p2-todo-react/trial-1/attempt-3)
+  progress: qwen3-8b-nothink p2 trial 1 -> UNRESOLVED at cap (no artifact to test)
+
+=== qwen3-8b | p2 | trial 1 | blind C91 ===
+  attempt 1: check=FAIL stage=extract files=0 (243.3s)
+  attempt 2: check=FAIL stage=extract files=0 (471.3s)
+  attempt 3: check=FAIL stage=extract files=0 (321.8s)
+  -> UNRESOLVED at cap (3 attempt(s))
+  open: results/qwen3-8b/p2-todo-react/trial-1/attempt-3/dist  (serve: python3 -m http.server 8899 --directory /Users/apple/coding/fyp-research/langchain-baseline/results/qwen3-8b/p2-todo-react/trial-1/attempt-3)
+  progress: qwen3-8b p2 trial 1 -> UNRESOLVED at cap (no artifact to test)
+
+NOT_FOUND rate for p2: 0/4 = 0.0%
+
+blind map: evaluation/blind-map.json (5 entries)
+React stage: prompt=p2 trials=1 only=['qwen3-8b'] order=['qwen2.5-coder-7b', 'llama3.1-8b', 'deepseek-coder-6.7b', 'qwen3-8b-nothink', 'qwen3-8b'] at 2026-10-23T10:16:54+00:00
+
+=== qwen3-8b | p2 | trial 1 | blind C91 ===
+  attempt 1: check=FAIL stage=extract files=0 (216.8s)
+  attempt 2: check=FAIL stage=extract files=0 (367.2s)
+  attempt 3: check=FAIL stage=extract files=0 (506.5s)
+  -> UNRESOLVED at cap (3 attempt(s))
+  open: results/qwen3-8b/p2-todo-react/trial-1/attempt-3/dist  (serve: python3 -m http.server 8899 --directory /Users/apple/coding/fyp-research/langchain-baseline/results/qwen3-8b/p2-todo-react/trial-1/attempt-3)
+  progress: qwen3-8b p2 trial 1 -> UNRESOLVED at cap (no artifact to test)
+
+blind map: evaluation/blind-map.json (5 entries)

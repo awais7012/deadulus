@@ -1,0 +1,35 @@
+{
+  "key": "llama3.1-8b__p3__trial-2",
+  "base": "results-fixed",
+  "created_at": "2026-10-23T18:46:15+00:00",
+  "checks": {
+    "E1 grid": {
+      "status": "PASS",
+      "detail": "8 product cards, each with a price and an add control (add control found, card = nearest ancestor with a price)"
+    },
+    "E2 add": {
+      "status": "PASS",
+      "detail": "cart count 0 -> 99"
+    },
+    "E3 increase": {
+      "status": "NOT_FOUND",
+      "detail": "no increase/+ control found"
+    },
+    "E4 decrease": {
+      "status": "NOT_FOUND",
+      "detail": "no increase control, cannot set up a decrease"
+    },
+    "E5 remove": {
+      "status": "PASS",
+      "detail": "cart count 99 -> 0"
+    },
+    "E6 total": {
+      "status": "PASS",
+      "detail": "total 59.97 equals sum(price x quantity) = 59.97 (Total: $59.97)"
+    },
+    "E7 stability": {
+      "status": "NOT_FOUND",
+      "detail": "after add product: no cart lines"
+    }
+  }
+}

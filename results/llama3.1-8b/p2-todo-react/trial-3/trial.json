@@ -1,0 +1,89 @@
+{
+  "model": "llama3.1:8b",
+  "slug": "llama3.1-8b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "p2",
+  "prompt_type": "react",
+  "trial": 3,
+  "seed": 3,
+  "attempts_used": 3,
+  "passed": false,
+  "outcome": "UNRESOLVED at cap",
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "build",
+      "truncated": false,
+      "truncated_inferred": false,
+      "done_reason": "stop",
+      "eval_count": 1276,
+      "prompt_eval_count": 125,
+      "total_duration_ns": 119220860625,
+      "wall_seconds": 119.226,
+      "extraction_ok": true,
+      "unterminated_blocks": 0,
+      "files": [
+        "src/App.jsx",
+        "src/TodoList.jsx",
+        "src/TodoForm.jsx",
+        "src/TodoItem.jsx",
+        "src/api/todos.js",
+        "src/App.css"
+      ],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "timeout": false,
+      "ollama_version": "0.40.8"
+    },
+    {
+      "attempt": 2,
+      "check_ok": false,
+      "stage": "build",
+      "truncated": false,
+      "truncated_inferred": false,
+      "done_reason": "stop",
+      "eval_count": 312,
+      "prompt_eval_count": 2460,
+      "total_duration_ns": 42560274708,
+      "wall_seconds": 42.567,
+      "extraction_ok": true,
+      "unterminated_blocks": 0,
+      "files": [
+        "src/App.css"
+      ],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "timeout": false,
+      "ollama_version": "0.40.8"
+    },
+    {
+      "attempt": 3,
+      "check_ok": false,
+      "stage": "build",
+      "truncated": false,
+      "truncated_inferred": false,
+      "done_reason": "stop",
+      "eval_count": 397,
+      "prompt_eval_count": 3828,
+      "total_duration_ns": 58742822292,
+      "wall_seconds": 58.744,
+      "extraction_ok": true,
+      "unterminated_blocks": 0,
+      "files": [
+        "src/App.css",
+        "vite.config.js"
+      ],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "timeout": false,
+      "ollama_version": "0.40.8"
+    }
+  ],
+  "finished_at": "2026-10-23T11:26:23+00:00",
+  "open_path": "results/llama3.1-8b/p2-todo-react/trial-3/attempt-3/dist  (serve: python3 -m http.server 8899 --directory /Users/apple/coding/fyp-research/langchain-baseline/results/llama3.1-8b/p2-todo-react/trial-3/attempt-3)"
+}

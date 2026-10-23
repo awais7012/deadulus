@@ -1,0 +1,183 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <style>
+        /* Global Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: #333;
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Todo List Styles */
+        .todo-list {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .todo-list ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .todo-list li {
+            padding: 0.5rem;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .todo-list li:last-child {
+            border-bottom: none;
+        }
+
+        .todo-list li:hover {
+            background-color: #f5f5f5;
+        }
+
+        /* Form Styles */
+        .form {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .form input[type="text"] {
+            width: 100%;
+            height: 2rem;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 0.25rem;
+        }
+
+        .form button[type="submit"] {
+            width: 100%;
+            height: 2rem;
+            padding: 0.5rem;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 0.25rem;
+            cursor: pointer;
+        }
+
+        .form button[type="submit"]:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Todo App</h1>
+    </header>
+    <div class="todo-list">
+        <h2>Todo List</h2>
+        <ul id="todo-list">
+            <!-- Todo items will be rendered here -->
+        </ul>
+    </div>
+    <div class="form">
+        <h2>Add New Todo</h2>
+        <input type="text" id="new-todo" placeholder="Enter new todo">
+        <button type="submit" id="add-todo">Add Todo</button>
+    </div>
+
+    <script>
+        // Get the todo list and form elements
+        const todoList = document.getElementById('todo-list');
+        const newTodoInput = document.getElementById('new-todo');
+        const addTodoButton = document.getElementById('add-todo');
+
+        // Add event listener to add todo button
+        addTodoButton.addEventListener('click', addTodo);
+
+        // Function to add new todo
+        function addTodo() {
+            // Get the new todo text
+            const newTodoText = newTodoInput.value.trim();
+
+            // Check if the new todo text is not empty
+            if (newTodoText !== '') {
+                // Create a new todo item
+                const newTodo = document.createElement('li');
+                newTodo.textContent = newTodoText;
+                newTodo.addEventListener('click', toggleTodo);
+
+                // Add the new todo item to the todo list
+                todoList.appendChild(newTodo);
+
+                // Clear the new todo input field
+                newTodoInput.value = '';
+            }
+        }
+
+        // Function to toggle todo completion
+        function toggleTodo() {
+            // Get the todo item that was clicked
+            const todoItem = this;
+
+            // Toggle the todo item's completion
+            todoItem.classList.toggle('completed');
+
+            // Update the todo item's text
+            const todoText = todoItem.textContent;
+            todoItem.textContent = todoText === 'Completed' ? 'Pending' : 'Completed';
+        }
+
+        // Function to delete todo
+        function deleteTodo() {
+            // Get the todo item that was clicked
+            const todoItem = this;
+
+            // Remove the todo item from the todo list
+            todoItem.remove();
+        }
+
+        // Add event listener to todo items
+        todoList.addEventListener('click', function(event) {
+            // Check if the event target is a todo item
+            if (event.target.tagName === 'LI') {
+                // Check if the event target has a delete button
+                if (event.target.querySelector('button')) {
+                    // Delete the todo item
+                    deleteTodo.call(event.target);
+                } else {
+                    // Toggle the todo item's completion
+                    toggleTodo.call(event.target);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+```

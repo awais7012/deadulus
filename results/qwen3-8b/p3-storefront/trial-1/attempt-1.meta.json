@@ -1,0 +1,84 @@
+{
+  "model": "qwen3:8b",
+  "slug": "qwen3-8b",
+  "provider": "ollama",
+  "ollama_version": "0.40.8",
+  "profile": "react",
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "prompt_id": "p3",
+  "prompt_type": "react",
+  "trial": 1,
+  "attempt": 1,
+  "kind": "initial",
+  "created_at": "2026-10-23T13:44:18+00:00",
+  "params": {
+    "profile": "react",
+    "temperature": 0.2,
+    "seed": 1,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "think": null,
+    "system_prompt": null
+  },
+  "sent_chars": 631,
+  "content_chars": 5253,
+  "response_metadata": {
+    "model": "qwen3:8b",
+    "created_at": "2026-10-23T13:44:18.85444Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 756249495375,
+    "load_duration": 6052125,
+    "prompt_eval_count": 147,
+    "prompt_eval_duration": 182652000,
+    "eval_count": 6818,
+    "eval_duration": 755690486000,
+    "logprobs": null,
+    "model_name": "qwen3:8b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 147,
+    "output_tokens": 6818,
+    "total_tokens": 6965
+  },
+  "token_counts": {
+    "prompt_eval_count": 147,
+    "eval_count": 6818,
+    "input_tokens": 147,
+    "output_tokens": 6818
+  },
+  "durations": {
+    "total_duration_ns": 756249495375,
+    "load_duration_ns": 6052125,
+    "prompt_eval_duration_ns": 182652000,
+    "eval_duration_ns": 755690486000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "context_near_limit": false,
+  "window_used_tokens": 6965,
+  "extraction": {
+    "ok": false,
+    "files": [],
+    "blocks_total": 0,
+    "unterminated_blocks": 0,
+    "error": "No fenced code block could be found in your response, so nothing could be extracted."
+  },
+  "check": {
+    "ok": false,
+    "stage": "extract",
+    "network_only_failures": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": []
+  },
+  "wall_seconds": 756.266
+}

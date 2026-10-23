@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        
+        .container {
+            width: 80%;
+            margin: 40px auto;
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .tasks {
+            padding: 20px;
+        }
+        
+        .task {
+            background-color: #f7f7f7;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 10px;
+        }
+        
+        .task.completed {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+        
+        .task button {
+            background-color: #333;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .task button:hover {
+            background-color: #444;
+        }
+        
+        .add-task {
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .add-task:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Todo App</h2>
+        </div>
+        <div class="tasks">
+            <ul id="task-list"></ul>
+            <input type="text" id="task-input" placeholder="Enter task">
+            <button class="add-task" id="add-task-btn">Add Task</button>
+        </div>
+    </div>
+    
+    <script>
+        let taskList = [];
+        
+        // Function to add task to the list
+        function addTask(task) {
+            taskList.push(task);
+            renderTaskList();
+        }
+        
+        // Function to update task in the list
+        function updateTask(taskId, newTask) {
+            taskList[taskId] = newTask;
+            renderTaskList();
+        }
+        
+        // Function to delete task from the list
+        function deleteTask(taskId) {
+            taskList.splice(taskId, 1);
+            renderTaskList();
+        }
+        
+        // Function to render task list
+        function renderTaskList() {
+            let taskListElement = document.getElementById('task-list');
+            taskListElement.innerHTML = '';
+            taskList.forEach((task, index) => {
+                let taskElement = document.createElement('li');
+                taskElement.classList.add('task');
+                if (task.completed) {
+                    taskElement.classList.add('completed');
+                }
+                taskElement.innerHTML = `
+                    ${task.name}
+                    <button class="delete-task" data-id="${index}">Delete</button>
+                    <button class="update-task" data-id="${index}">Update</button>
+                    <button class="complete-task" data-id="${index}">Complete</button>
+                `;
+                taskListElement.appendChild(taskElement);
+                let deleteTaskButton = taskElement.querySelector('.delete-task');
+                deleteTaskButton.addEventListener('click', () => {
+                    deleteTask(index);
+                });
+                let updateTaskButton = taskElement.querySelector('.update-task');
+                updateTaskButton.addEventListener('click', () => {
+                    let newTaskName = prompt('Enter new task name');
+                    if (newTaskName) {
+                        updateTask(index, { name: newTaskName, completed: task.completed });
+                    }
+                });
+                let completeTaskButton = taskElement.querySelector('.complete-task');
+                completeTaskButton.addEventListener('click', () => {
+                    updateTask(index, { name: task.name, completed: !task.completed });
+                });
+            });
+        }
+        
+        // Function to handle add task button click
+        document.getElementById('add-task-btn').addEventListener('click', () => {
+            let taskName = document.getElementById('task-input').value;
+            if (taskName) {
+                addTask({ name: taskName, completed: false });
+                document.getElementById('task-input').value = '';
+            }
+        });
+        
+        // Render initial task list
+        renderTaskList();
+    </script>
+</body>
+</html>

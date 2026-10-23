@@ -1,0 +1,45 @@
+The error you're encountering is related to the CSS minification process. The error message indicates that there is an issue with a whitespace character in a pseudo-element. This is likely due to a syntax error in your CSS file.
+
+To fix this, you need to ensure that your CSS is correctly formatted and free of syntax errors. Here's the corrected CSS for your `App.css` file:
+
+```css
+.app {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product-card {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+.cart-panel {
+  width: 300px;
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.cart-item img {
+  width: 50px;
+  height: 50px;
+}
+```
+
+Make sure that there are no extra spaces or characters in your CSS file. If you have any custom CSS or styles, double-check them for any syntax errors.
+
+After making these changes, try building your project again using `npm run build`. This should resolve the error you're encountering.

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo App</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .input-group input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .input-group button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #28a745;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .input-group button:hover {
+      background-color: #218838;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    li:last-child {
+      border-bottom: none;
+    }
+
+    li .todo-text {
+      flex: 1;
+      margin-right: 10px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    li .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    li .actions button {
+      padding: 5px 8px;
+      border: none;
+      border-radius: 4px;
+      background-color: #007bff;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    li .actions button:hover {
+      background-color: #0056b3;
+    }
+
+    li .actions button.delete {
+      background-color: #dc3545;
+    }
+
+    li .actions button.delete:hover {
+      background-color: #c82333;
+    }
+
+    .no-todos {
+      text-align: center;
+      color: #888;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>My Todo App</h1>
+    <div class="input-group">
+      <input type="text" id="todoInput" placeholder="Add a new task..." />
+      <button onclick="addTodo()">Add</button>
+    </div>
+    <ul id="todoList"></ul>
+    <div class="no-todos" id="noTodos">No todos found.</div>
+  </div>
+
+  <script>
+    let todos = [];
+
+    function saveTodos() {
+      localStorage.setItem('todos', JSON.stringify(todos));
+    }
+
+    function loadTodos() {
+      const savedTodos = localStorage.getItem('todos');
+      if (savedTodos) {
+        todos = JSON.parse(savedTodos);
+      }
+    }
+
+    function renderTodos() {
+      const list = document.getElementById('todoList');
+      const noTodos = document.getElementById('noTodos');
+      list.innerHTML = '';
+      noTodos.style.display = 'none';
+
+      if (todos.length === 0) {
+        noTodos.style.display = 'block';
+        return;
+      }
+
+      todos.forEach((todo, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span class="todo-text">${todo.text}</span>
+          <div class="actions">
+            <button onclick="editTodo(${index})">Edit</button>
+            <button class="delete" onclick="deleteTodo(${index})">Delete</button>
+          </div>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function addTodo() {
+      const input = document.getElementById('todoInput');
+      const text = input.value.trim();
+      if (text === '') return;
+
+      todos.push({ text, completed: false });
+      input.value = '';
+      saveTodos();
+      renderTodos();
+    }
+
+    function deleteTodo(index) {
+      todos.splice(index, 1);
+      saveTodos();
+      renderTodos();
+    }
+
+    function editTodo(index) {
+      const input = prompt("Edit your task:", todos[index].text);
+      if (input !== null && input.trim() !== '') {
+        todos[index].text = input;
+        saveTodos();
+        renderTodos();
+      }
+    }
+
+    loadTodos();
+    renderTodos();
+  </script>
+</body>
+</html>

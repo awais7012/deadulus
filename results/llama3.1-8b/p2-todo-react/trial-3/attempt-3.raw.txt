@@ -1,0 +1,66 @@
+The issue is still with the CSS minifier. To fix this, we can use the `postcss` plugin in Vite to minify the CSS. Here are the updated files:
+
+**// src/App.css**
+```css
+.app {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #f7f7f7;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.todo-list {
+  margin-top: 20px;
+}
+
+.todo-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-list li {
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.todo-list li:last-child {
+  border-bottom: none;
+}
+
+.todo-list button {
+  margin-left: 10px;
+}
+
+.todo-list input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+```
+
+**// vite.config.js**
+```javascript
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  css: {
+    postcss: {
+      plugins: [
+        require('postcss-preset-env')(),
+        require('postcss-minify-styles')(),
+        require('postcss-calc')(),
+      ],
+    },
+  },
+});
+```
+
+I added the `css` configuration to the Vite config file, which includes the `postcss` plugin to minify the CSS. This should fix the error and allow the code to build successfully.

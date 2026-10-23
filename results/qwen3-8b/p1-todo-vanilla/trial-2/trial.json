@@ -1,0 +1,50 @@
+{
+  "model": "qwen3:8b",
+  "slug": "qwen3-8b",
+  "prompt_id": "p1",
+  "prompt_type": "vanilla",
+  "trial": 2,
+  "seed": 2,
+  "attempts_used": 2,
+  "passed": true,
+  "outcome": "passed",
+  "truncated_any": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "extract",
+      "truncated": true,
+      "truncated_inferred": false,
+      "done_reason": "length",
+      "eval_count": 4096,
+      "prompt_eval_count": 87,
+      "total_duration_ns": 435832132542,
+      "wall_seconds": 435.849,
+      "extraction_ok": false,
+      "unterminated_blocks": 0,
+      "files": [],
+      "network_only_failures": 0
+    },
+    {
+      "attempt": 2,
+      "check_ok": true,
+      "stage": "ok",
+      "truncated": false,
+      "truncated_inferred": false,
+      "done_reason": "stop",
+      "eval_count": 2277,
+      "prompt_eval_count": 139,
+      "total_duration_ns": 227630811542,
+      "wall_seconds": 227.648,
+      "extraction_ok": true,
+      "unterminated_blocks": 0,
+      "files": [
+        "index.html"
+      ],
+      "network_only_failures": 0
+    }
+  ],
+  "finished_at": "2026-10-22T20:24:04+00:00",
+  "open_path": "results/qwen3-8b/p1-todo-vanilla/trial-2/attempt-2/index.html"
+}

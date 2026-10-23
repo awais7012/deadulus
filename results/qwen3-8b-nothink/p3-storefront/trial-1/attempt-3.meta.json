@@ -1,0 +1,84 @@
+{
+  "model": "qwen3:8b",
+  "slug": "qwen3-8b-nothink",
+  "provider": "ollama",
+  "ollama_version": "0.40.8",
+  "profile": "react",
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "prompt_id": "p3",
+  "prompt_type": "react",
+  "trial": 1,
+  "attempt": 3,
+  "kind": "repair",
+  "created_at": "2026-10-23T13:11:18+00:00",
+  "params": {
+    "profile": "react",
+    "temperature": 0.2,
+    "seed": 1,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "think": false,
+    "system_prompt": null
+  },
+  "sent_chars": 195,
+  "content_chars": 6083,
+  "response_metadata": {
+    "model": "qwen3:8b",
+    "created_at": "2026-10-23T13:11:18.717585Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 219907061125,
+    "load_duration": 3890042,
+    "prompt_eval_count": 3787,
+    "prompt_eval_duration": 24291200000,
+    "eval_count": 1771,
+    "eval_duration": 195597357000,
+    "logprobs": null,
+    "model_name": "qwen3:8b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 3787,
+    "output_tokens": 1771,
+    "total_tokens": 5558
+  },
+  "token_counts": {
+    "prompt_eval_count": 3787,
+    "eval_count": 1771,
+    "input_tokens": 3787,
+    "output_tokens": 1771
+  },
+  "durations": {
+    "total_duration_ns": 219907061125,
+    "load_duration_ns": 3890042,
+    "prompt_eval_duration_ns": 24291200000,
+    "eval_duration_ns": 195597357000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "context_near_limit": false,
+  "window_used_tokens": 5558,
+  "extraction": {
+    "ok": false,
+    "files": [],
+    "blocks_total": 0,
+    "unterminated_blocks": 0,
+    "error": "No fenced code block could be found in your response, so nothing could be extracted."
+  },
+  "check": {
+    "ok": false,
+    "stage": "extract",
+    "network_only_failures": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": []
+  },
+  "wall_seconds": 219.916
+}

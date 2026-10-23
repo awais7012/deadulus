@@ -1,0 +1,34 @@
+extraction mode: react
+code blocks found: 4
+unterminated (truncated) blocks: 0
+files written: package.json, vite.config.js
+result: OK
+extraction decisions:
+  - block 0: info='' no path comment -> skipped
+  - block 1: info='' no path comment -> skipped
+  - block 2: wrote package.json via // bare path [line before fence] (214 chars, label outside, first line kept)
+  - block 3: wrote vite.config.js via // bare path [line before fence] (207 chars, label outside, first line kept)
+
+$ npm install
+exit code: 0
+
+added 27 packages, and audited 28 packages in 3s
+
+6 packages are looking for funding
+  run `npm fund` for details
+
+1 high severity vulnerability
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+$ npm run build
+exit code: 127
+
+> vite-react@0.0.0 build
+> vite build
+
+sh: vite: command not found
+

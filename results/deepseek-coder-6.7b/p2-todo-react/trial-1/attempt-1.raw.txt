@@ -1,0 +1,65 @@
+Sure, here is a simple Todo app in React. It includes basic CRUD operations.
+
+```jsx
+// filepath: src/App.jsx
+import React, { useState } from 'react';
+import TodoList from './TodoList';
+
+function App() {
+  const [todos, setTodos] = useState([]);
+  const [input, setInput] = useState('');
+
+  const addTodo = () => {
+    setTodos([...todos, input]);
+    setInput('');
+  };
+
+  return (
+    <div className="App">
+      <input
+        type="text"
+        value={input}
+        onChange={e => setInput(e.target.value)}
+      />
+      <button onClick={addTodo}>Add Todo</button>
+      <TodoList todos={todos} setTodos={setTodos} />
+    </div>
+  );
+}
+
+export default App;
+```
+
+```jsx
+// filepath: src/TodoList.jsx
+import React from 'react';
+
+function TodoList({ todos, setTodos }) {
+  const deleteTodo = (indexToDelete) => {
+    setTodos(todos.filter((_, index) => index !== indexToDelete));
+  };
+
+  return (
+    <ul>
+      {todos.map((todo, index) => (
+        <li key={index}>
+          {todo}
+          <button onClick={() => deleteTodo(index)}>Delete</button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default TodoList;
+```
+
+This is a very basic implementation and does not include updating a todo. If you want to add that feature, you would need to modify the TodoList component to include an edit button that allows the user to change the text of a todo, and then update the todos state accordingly.
+
+For a full-fledged Todo app, you would likely want to add more features, such as:
+
+- Completing a todo (changing its appearance to indicate that it's been completed)
+- Filtering todos (showing only active todos, completed todos, or all todos)
+- Persisting todos (saving todos to a database so they persist across sessions)
+
+These features would require more complex state management and possibly additional libraries or services.

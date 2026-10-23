@@ -1,0 +1,8 @@
+{
+  "invalid": true,
+  "reason": "Extractor bug: when the path label was on the line BEFORE the opening fence, the extractor deleted the block's first line (real code, e.g. a CSS selector). Build and repair outcomes from this trial are artefacts of that bug.",
+  "bug": "runner/extract.py stripped code.split('\\n',1)[1] unconditionally",
+  "fixed": "2026-10-23: strip the first line only when the label was found INSIDE the block",
+  "date": "2026-10-23T14:06:03+00:00",
+  "kept_not_deleted": true
+}

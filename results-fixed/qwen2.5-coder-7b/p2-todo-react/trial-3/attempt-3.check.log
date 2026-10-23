@@ -1,0 +1,56 @@
+extraction mode: react
+code blocks found: 2
+unterminated (truncated) blocks: 0
+files written: src/App.jsx
+result: OK
+extraction decisions:
+  - block 0: info='sh' no path comment -> skipped
+  - block 1: wrote src/App.jsx via // filepath: (2503 chars, label inside, first line dropped)
+
+$ npm install
+exit code: 0
+
+added 25 packages, and audited 26 packages in 800ms
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ npm run build
+exit code: 0
+
+> vite-react@0.0.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-DykytF2W.css    4.10 kB │ gzip:  1.47 kB
+dist/assets/index-oo4thmlW.js   221.42 kB │ gzip: 69.32 kB
+
+✓ built in 548ms
+
+--- headless Chromium (serving dist/) ---
+URL: http://127.0.0.1:54331/index.html
+console errors: 2
+page errors: 0
+failed requests: 1  (network-only: 0)
+http >=400 responses: 0
+--- findings ---
+[console.error] Failed to load resource: net::ERR_CONNECTION_REFUSED
+[console.error] Failed to fetch todos: TypeError: Failed to fetch
+    at i (http://127.0.0.1:54331/assets/index-oo4thmlW.js:9:51210)
+    at http://127.0.0.1:54331/assets/index-oo4thmlW.js:9:51163
+    at El (http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:94924)
+    at Uu (http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:118085)
+    at Hu (http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:117858)
+    at Uu (http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:119301)
+    at Hu (http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:117858)
+    at Uu (http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:118131)
+    at ff (http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:132516)
+    at http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:129529
+[requestfailed/local] http://localhost:3000/todos :: net::ERR_CONNECTION_REFUSED

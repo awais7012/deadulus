@@ -1,0 +1,128 @@
+# REPRODUCE — how to re-run each stage
+
+All commands run from `langchain-baseline/`. Python is a local venv; nothing is global.
+
+## 0. Environment
+
+```bash
+python3.11 -m venv .venv
+.venv/bin/python -m pip install langchain-ollama langchain-openai python-dotenv playwright
+.venv/bin/python -m playwright install chromium
+npm --version && node --version        # Vite scaffold needs Node; recorded in run-manifest.json
+```
+
+Ollama must be running and the four tags present. **Check, do not pull blindly:**
+
+```bash
+ollama list
+.venv/bin/python runner/run.py doctor            # models, server, node, chromium, ChatOllama fields
+.venv/bin/python runner/run.py doctor --probe    # dumps the real response_metadata field set
+.venv/bin/python runner/run.py doctor --selftest # offline extraction + repair-loop tests
+```
+
+## 1. Unit tests
+
+```bash
+.venv/bin/python runner/test_extract.py          # 7 cases: label inside/outside, bold, heading, CSS selector
+.venv/bin/python runner/test_template_gate.py    # 3 cases: template App.jsx, orphan code, genuine app
+```
+
+## 2. P1 — vanilla todo (4 configs, 3 trials, seed = trial number)
+
+```bash
+.venv/bin/python runner/run.py stage1            # trial 1, all configs — GATE: stop for verdicts
+.venv/bin/python runner/run.py stage2            # trials 2-3
+.venv/bin/python runner/run.py stage1 --model qwen3-8b-nothink
+.venv/bin/python runner/run.py stage2 --model qwen3-8b-nothink
+```
+
+## 3. Frozen feature suite — validation and calibration
+
+```bash
+.venv/bin/python runner/validation.py            # frozen todo checks vs the 12 P1 artifacts
+.venv/bin/python runner/eval_calibrate.py        # tests vs human CRUD verdicts, acceptance check
+.venv/bin/python runner/eval_suite.py --reference todo
+.venv/bin/python runner/eval_suite.py --reference ecommerce
+.venv/bin/python runner/eval_suite.py --reference portfolio
+```
+
+## 4. React stage — generation + evaluation
+
+```bash
+.venv/bin/python runner/run_react_stage.py --prompt p2 --trials 1          # R1 pilot
+.venv/bin/python runner/run_react_stage.py --prompt p3 --trials 1,2,3      # R3 e-commerce
+# R4 (portfolio) was NOT run: operator stopped after e-commerce because of laptop heat.
+```
+
+Re-running the *saved* attempt‑1 outputs after an extractor fix (no generation):
+
+```bash
+.venv/bin/python runner/rebuild_fixed.py         # re-extract + rebuild every React attempt-1
+.venv/bin/python runner/repair_fixed.py          # regenerate repairs from the CORRECTED error
+.venv/bin/python runner/gated_rerun.py           # 7 template-default trials with the gate active
+```
+
+Feature tests, screenshots, E7:
+
+```bash
+.venv/bin/python runner/evaluate_fixed.py        # frozen suite + screenshots on rebuilt artifacts
+.venv/bin/python runner/e7_run.py                # E7 stability on local e-commerce artifacts
+.venv/bin/python evaluation/v2/run_v2.py         # v2 e-commerce checks, frozen vs v2 table
+```
+
+## 5. Paid model (OpenRouter)
+
+Key in `/Users/apple/coding/fyp-research/.env` as `OPENROUTER_API_KEY` (never logged).
+
+```bash
+.venv/bin/python runner/paid_pilot.py                                    # matched condition, max_tokens 8192
+PAID_MAX_TOKENS=32768 PAID_SUBDIR=supplementary-32k/trial-1 \
+  .venv/bin/python runner/paid_pilot.py                                  # SUPPLEMENTARY condition
+```
+
+## 6. Judge (blinded)
+
+```bash
+.venv/bin/python runner/eval_judge.py packets     # write blind packets
+.venv/bin/python runner/eval_judge.py collect     # merge the two scoring passes
+.venv/bin/python runner/eval_judge.py calibrate   # vs human scores (incomplete)
+```
+
+## 7. Report and manifest
+
+```bash
+.venv/bin/python runner/make_report.py           # regenerates REPORT.md
+.venv/bin/python runner/make_evidence.py         # regenerates run-manifest.json (re-hashes raws)
+```
+
+---
+
+## What can NOT be reproduced exactly
+
+**Treat the saved raw files as the evidence; the commands above re-create the procedure, not the
+result.**
+
+1. **Paid-model outputs.** No seed was echoed by the API and no `system_fingerprint` was returned,
+   so the provider offers no determinism guarantee. The same prompt and parameters will very
+   likely produce different text, and different truncation. The primary run is also truncated at
+   `max_tokens=8192`, so the artifact depends on exactly where the cut fell.
+2. **Anything that depends on the Ollama version.** The server auto-upgraded **0.40.6 → 0.40.8**
+   mid-study (2026-10-22 16:39). Runs before and after are not strictly comparable, and re-running
+   now uses 0.40.8. Every attempt records the version it ran under; the split is visible in
+   `run-manifest.json`.
+3. **Model digests / quantisation.** `qwen2.5-coder:7b`, `qwen3:8b`, `llama3.1:8b` are Q4_K_M and
+   `deepseek-coder:6.7b` is Q4_0. A re-pull can yield a different digest, which changes outputs.
+   Digests observed for this study are in `run-manifest.json`.
+4. **Build outcomes depend on the toolchain.** The scaffold is whatever `npm create vite` produced
+   on that date (Vite 8.3.x, React 19.3.x, `lightningcss`, Node 24 / npm 11). A different Vite or
+   minifier changes what builds — the original lightningcss failure hinged on this.
+5. **Judge scores.** The judge is the Command Code agent's vision model, scoring screenshots one
+   image per call. It is not scriptable and not deterministic; calibration was never completed, so
+   those scores are supplementary anyway.
+6. **Human verdicts and spot-check scores.** Subjective, given once, stored in `verdict.json` and
+   `human-scores.csv`; they are inputs, not reproducible outputs.
+7. **Anything derived from a stage that was superseded.** P1 `results/` is final. The React trials
+   in `results/` for llama3.1 / qwen2.5 / both qwen3 variants are INVALID (extractor bug) — do not
+   re-derive conclusions from them; use `results-fixed/`.
+8. **Wall-clock and cost figures.** Machine load, model load time and OpenRouter pricing tiers
+   change. Cost was computed from catalogue prices where the API did not report it.

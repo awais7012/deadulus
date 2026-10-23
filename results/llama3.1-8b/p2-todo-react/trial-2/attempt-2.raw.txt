@@ -1,0 +1,73 @@
+The error is due to the `WhiteSpace` pseudo-element in the CSS file. The `lightningcss` plugin used by Vite does not support this pseudo-element.
+
+Here's the updated CSS file:
+
+**// src/index.css**
+```css
+body {
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #f7f7f7;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.todo-list {
+  margin-bottom: 20px;
+}
+
+.todo-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-list li {
+  margin-bottom: 10px;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.todo-list li span {
+  font-weight: bold;
+}
+
+.todo-list li button {
+  margin-left: 10px;
+}
+
+.todo-form {
+  margin-bottom: 20px;
+}
+
+.todo-form input[type="text"] {
+  width: 100%;
+  height: 40px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+}
+
+.todo-form button[type="submit"] {
+  width: 100%;
+  height: 40px;
+  padding: 10px;
+  font-size: 16px;
+  background-color: #4CAF50;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.todo-form button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+```
+
+I removed the `WhiteSpace` pseudo-element from the CSS file. This should fix the error and allow the app to build successfully.

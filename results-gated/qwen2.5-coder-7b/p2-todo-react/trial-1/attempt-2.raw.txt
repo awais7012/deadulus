@@ -1,0 +1,82 @@
+The error you're encountering suggests that the server is not running or is not correctly set up to handle the API requests. Let's fix this by ensuring that the server is properly set up and running.
+
+First, make sure you have Node.js and npm installed on your machine. Then, follow these steps:
+
+1. Create a new directory for your project and navigate into it.
+2. Initialize a new Node.js project by running `npm init -y`.
+3. Install the required dependencies by running `npm install express body-parser`.
+4. Create a file named `server.js` and replace its contents with the following code:
+
+```js
+const express = require('express');
+const bodyParser = require('body-parser');
+const app = express();
+const port = 3000;
+
+app.use(bodyParser.json());
+
+let todos = [];
+
+app.get('/api/todos', (req, res) => {
+  res.json(todos);
+});
+
+app.post('/api/todos', (req, res) => {
+  const newTodo = {
+    id: Date.now(),
+    text: req.body.text,
+  };
+  todos.push(newTodo);
+  res.status(201).json(newTodo);
+});
+
+app.put('/api/todos/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const updatedTodo = {
+    id,
+    text: req.body.text,
+  };
+  todos = todos.map(todo => (todo.id === id ? updatedTodo : todo));
+  res.json(updatedTodo);
+});
+
+app.delete('/api/todos/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  todos = todos.filter(todo => todo.id !== id);
+  res.status(204).send();
+});
+
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`);
+});
+```
+
+5. Start the server by running `node server.js`.
+
+Now, your server should be running on `http://localhost:3000`. Next, ensure that your React app is correctly configured to communicate with this server.
+
+1. Open your `vite.config.js` file and add the following configuration to proxy requests to the server:
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
+    },
+  },
+});
+```
+
+2. Ensure that your React app is correctly fetching data from the server. The `fetchTodos` function in your `App.jsx` should now work correctly.
+
+3. Restart your Vite development server by running `npm run dev`.
+
+Now, your React app should be able to communicate with the server and perform CRUD operations without any issues.

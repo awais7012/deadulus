@@ -1,0 +1,87 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "provider": "ollama",
+  "ollama_version": "0.40.8",
+  "profile": "react",
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "prompt_id": "p2",
+  "prompt_type": "react",
+  "trial": 2,
+  "attempt": 1,
+  "kind": "initial",
+  "created_at": "2026-10-23T11:13:31+00:00",
+  "params": {
+    "profile": "react",
+    "temperature": 0.2,
+    "seed": 2,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "think": null,
+    "system_prompt": null
+  },
+  "sent_chars": 522,
+  "content_chars": 2738,
+  "response_metadata": {
+    "model": "qwen2.5-coder:7b",
+    "created_at": "2026-10-23T11:13:25.356205Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 61347629916,
+    "load_duration": 4094582458,
+    "prompt_eval_count": 144,
+    "prompt_eval_duration": 1187212000,
+    "eval_count": 747,
+    "eval_duration": 56045546000,
+    "logprobs": null,
+    "model_name": "qwen2.5-coder:7b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 144,
+    "output_tokens": 747,
+    "total_tokens": 891
+  },
+  "token_counts": {
+    "prompt_eval_count": 144,
+    "eval_count": 747,
+    "input_tokens": 144,
+    "output_tokens": 747
+  },
+  "durations": {
+    "total_duration_ns": 61347629916,
+    "load_duration_ns": 4094582458,
+    "prompt_eval_duration_ns": 1187212000,
+    "eval_duration_ns": 56045546000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "context_near_limit": false,
+  "window_used_tokens": 891,
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/App.jsx",
+      "src/App.css"
+    ],
+    "blocks_total": 2,
+    "unterminated_blocks": 0,
+    "error": null
+  },
+  "check": {
+    "ok": false,
+    "stage": "build",
+    "network_only_failures": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": []
+  },
+  "wall_seconds": 61.359
+}

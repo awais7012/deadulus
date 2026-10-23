@@ -1,0 +1,1014 @@
+[
+  {
+    "key": "llama3.1-8b__p2__trial-1",
+    "blind_id": "R43",
+    "suite": "todo",
+    "trial": 1,
+    "attempt": 3,
+    "mode": "react",
+    "created_at": "2026-10-23T16:41:48+00:00",
+    "features": [
+      {
+        "feature": "T1 create",
+        "status": "FAIL",
+        "detail": "typed 'zzqone' but it never appeared on the page",
+        "locator": "get_by_placeholder(/new/i) + get_by_role('button', name=/add/i)",
+        "required": true
+      },
+      {
+        "feature": "T2 read",
+        "status": "FAIL",
+        "detail": "only 0/3 added items visible: []",
+        "locator": "get_by_placeholder(/new/i) + get_by_role('button', name=/add/i)",
+        "required": true
+      },
+      {
+        "feature": "T3 update",
+        "status": "NOT_FOUND",
+        "detail": "could not locate the row for 'zzqtwo': ",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "T4 delete",
+        "status": "NOT_FOUND",
+        "detail": "could not locate the row for 'zzqone': ",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "X toggle complete",
+        "status": "NOT_FOUND",
+        "detail": "no complete/done/checkbox control in the row",
+        "locator": "",
+        "required": false
+      },
+      {
+        "feature": "X survives reload",
+        "status": "NOT_FOUND",
+        "detail": "item was not added, cannot test reload",
+        "locator": "",
+        "required": false
+      },
+      {
+        "feature": "X empty submit",
+        "status": "FAIL",
+        "detail": "page error on empty submit: Failed to execute 'json' on 'Response': Unexpected end of JSON input",
+        "locator": "",
+        "required": false
+      }
+    ],
+    "screenshots": [
+      "evaluation/screens/R43/desktop-initial.png",
+      "evaluation/screens/R43/mobile-initial.png",
+      "evaluation/screens/R43/after-3-items.png"
+    ],
+    "server": "vite preview",
+    "url": "http://127.0.0.1:55877/"
+  },
+  {
+    "key": "llama3.1-8b__p2__trial-2",
+    "blind_id": "C66",
+    "suite": "todo",
+    "trial": 2,
+    "attempt": 3,
+    "mode": "react",
+    "created_at": "2026-10-23T16:41:58+00:00",
+    "features": [],
+    "screenshots": [],
+    "server": "",
+    "note": "no built artifact for the final attempt"
+  },
+  {
+    "key": "llama3.1-8b__p2__trial-3",
+    "blind_id": "M82",
+    "suite": "todo",
+    "trial": 3,
+    "attempt": 2,
+    "mode": "react",
+    "created_at": "2026-10-23T16:41:58+00:00",
+    "features": [
+      {
+        "feature": "T1 create",
+        "status": "NOT_FOUND",
+        "detail": "could not find the add controls: no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "T2 read",
+        "status": "NOT_FOUND",
+        "detail": "could not add 'zzqone': no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "T3 update",
+        "status": "NOT_FOUND",
+        "detail": "could not add 'zzqone': no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "T4 delete",
+        "status": "NOT_FOUND",
+        "detail": "could not add 'zzqone': no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "X toggle complete",
+        "status": "NOT_FOUND",
+        "detail": "no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": false
+      },
+      {
+        "feature": "X survives reload",
+        "status": "NOT_FOUND",
+        "detail": "no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": false
+      },
+      {
+        "feature": "X empty submit",
+        "status": "NOT_FOUND",
+        "detail": "no add controls to submit empty",
+        "locator": "",
+        "required": false
+      }
+    ],
+    "screenshots": [
+      "evaluation/screens/M82/desktop-initial.png",
+      "evaluation/screens/M82/mobile-initial.png",
+      "evaluation/screens/M82/after-3-items.png"
+    ],
+    "server": "vite preview",
+    "url": "http://127.0.0.1:55904/"
+  },
+  {
+    "key": "llama3.1-8b__p3__trial-1",
+    "blind_id": "Z18",
+    "suite": "ecommerce",
+    "trial": 1,
+    "attempt": 1,
+    "mode": "react",
+    "created_at": "2026-10-23T16:42:04+00:00",
+    "features": [
+      {
+        "feature": "E1 grid",
+        "status": "PASS",
+        "detail": "8 products, all with a price and an add control",
+        "locator": "smallest element with price+name, containing an add control",
+        "required": true
+      },
+      {
+        "feature": "E2 add",
+        "status": "FAIL",
+        "detail": "add-to-cart control not clickable: Locator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator(\"button\").first\n    - locator resolved to <button>Add to Cart</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <h2>Product 5</h2> from <div class=\"product\">\u2026</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <h2>Product 5</h2> from <div class=\"product\">\u2026</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    17 \u00d7 waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <h2>Product 5</h2> from <div class=\"product\">\u2026</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E3 increase",
+        "status": "NOT_FOUND",
+        "detail": "could not add a product to the cart",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E4 decrease",
+        "status": "NOT_FOUND",
+        "detail": "could not add products to the cart",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E5 remove",
+        "status": "NOT_FOUND",
+        "detail": "could not add a product to the cart",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E6 total",
+        "status": "NOT_FOUND",
+        "detail": "could not add any product",
+        "locator": "",
+        "required": true
+      }
+    ],
+    "screenshots": [
+      "evaluation/screens/Z18/desktop-initial.png",
+      "evaluation/screens/Z18/mobile-initial.png",
+      "evaluation/screens/Z18/after-2-products-cart.png"
+    ],
+    "server": "vite preview",
+    "url": "http://127.0.0.1:55939/"
+  },
+  {
+    "key": "llama3.1-8b__p3__trial-2",
+    "blind_id": "P77",
+    "suite": "ecommerce",
+    "trial": 2,
+    "attempt": 1,
+    "mode": "react",
+    "created_at": "2026-10-23T16:43:30+00:00",
+    "features": [
+      {
+        "feature": "E1 grid",
+        "status": "PASS",
+        "detail": "8 products, all with a price and an add control",
+        "locator": "smallest element with price+name, containing an add control",
+        "required": true
+      },
+      {
+        "feature": "E2 add",
+        "status": "FAIL",
+        "detail": "add-to-cart control not clickable: Locator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator(\"button\").first\n    - locator resolved to <button>Add to Cart</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <img alt=\"Product 5\" src=\"https://via.placeholder.com/100x100\"/> from <div class=\"product\">\u2026</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <img alt=\"Product 5\" src=\"https://via.placeholder.com/100x100\"/> from <div class=\"product\">\u2026</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    17 \u00d7 waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <img alt=\"Product 5\" src=\"https://via.placeholder.com/100x100\"/> from <div class=\"product\">\u2026</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E3 increase",
+        "status": "NOT_FOUND",
+        "detail": "could not add a product to the cart",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E4 decrease",
+        "status": "NOT_FOUND",
+        "detail": "could not add products to the cart",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E5 remove",
+        "status": "NOT_FOUND",
+        "detail": "could not add a product to the cart",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E6 total",
+        "status": "NOT_FOUND",
+        "detail": "could not add any product",
+        "locator": "",
+        "required": true
+      }
+    ],
+    "screenshots": [
+      "evaluation/screens/P77/desktop-initial.png",
+      "evaluation/screens/P77/mobile-initial.png",
+      "evaluation/screens/P77/after-2-products-cart.png"
+    ],
+    "server": "vite preview",
+    "url": "http://127.0.0.1:55985/"
+  },
+  {
+    "key": "llama3.1-8b__p3__trial-3",
+    "blind_id": "Q12",
+    "suite": "ecommerce",
+    "trial": 3,
+    "attempt": 1,
+    "mode": "react",
+    "created_at": "2026-10-23T16:44:56+00:00",
+    "features": [
+      {
+        "feature": "E1 grid",
+        "status": "PASS",
+        "detail": "8 products, all with a price and an add control",
+        "locator": "smallest element with price+name, containing an add control",
+        "required": true
+      },
+      {
+        "feature": "E2 add",
+        "status": "FAIL",
+        "detail": "add-to-cart control not clickable: Locator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator(\"button\").first\n    - locator resolved to <button>Add to Cart</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <img alt=\"Product 5\" src=\"https://via.placeholder.com/100x100\"/> from <div class=\"product\">\u2026</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <img alt=\"Product 5\" src=\"https://via.placeholder.com/100x100\"/> from <div class=\"product\">\u2026</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    17 \u00d7 waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <img alt=\"Product 5\" src=\"https://via.placeholder.com/100x100\"/> from <div class=\"product\">\u2026</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E3 increase",
+        "status": "NOT_FOUND",
+        "detail": "could not add a product to the cart",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E4 decrease",
+        "status": "NOT_FOUND",
+        "detail": "could not add products to the cart",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E5 remove",
+        "status": "NOT_FOUND",
+        "detail": "could not add a product to the cart",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E6 total",
+        "status": "NOT_FOUND",
+        "detail": "could not add any product",
+        "locator": "",
+        "required": true
+      }
+    ],
+    "screenshots": [
+      "evaluation/screens/Q12/desktop-initial.png",
+      "evaluation/screens/Q12/mobile-initial.png",
+      "evaluation/screens/Q12/after-2-products-cart.png"
+    ],
+    "server": "vite preview",
+    "url": "http://127.0.0.1:56029/"
+  },
+  {
+    "key": "qwen2.5-coder-7b__p2__trial-1",
+    "blind_id": "G84",
+    "suite": "todo",
+    "trial": 1,
+    "attempt": 2,
+    "mode": "react",
+    "created_at": "2026-10-23T16:46:22+00:00",
+    "features": [
+      {
+        "feature": "T1 create",
+        "status": "NOT_FOUND",
+        "detail": "could not find the add controls: no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "T2 read",
+        "status": "NOT_FOUND",
+        "detail": "could not add 'zzqone': no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "T3 update",
+        "status": "NOT_FOUND",
+        "detail": "could not add 'zzqone': no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "T4 delete",
+        "status": "NOT_FOUND",
+        "detail": "could not add 'zzqone': no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "X toggle complete",
+        "status": "NOT_FOUND",
+        "detail": "no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": false
+      },
+      {
+        "feature": "X survives reload",
+        "status": "NOT_FOUND",
+        "detail": "no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": false
+      },
+      {
+        "feature": "X empty submit",
+        "status": "NOT_FOUND",
+        "detail": "no add controls to submit empty",
+        "locator": "",
+        "required": false
+      }
+    ],
+    "screenshots": [
+      "evaluation/screens/G84/desktop-initial.png",
+      "evaluation/screens/G84/mobile-initial.png",
+      "evaluation/screens/G84/after-3-items.png"
+    ],
+    "server": "vite preview",
+    "url": "http://127.0.0.1:56084/"
+  },
+  {
+    "key": "qwen2.5-coder-7b__p2__trial-2",
+    "blind_id": "Y59",
+    "suite": "todo",
+    "trial": 2,
+    "attempt": 2,
+    "mode": "react",
+    "created_at": "2026-10-23T16:46:28+00:00",
+    "features": [
+      {
+        "feature": "T1 create",
+        "status": "NOT_FOUND",
+        "detail": "could not find the add controls: no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "T2 read",
+        "status": "NOT_FOUND",
+        "detail": "could not add 'zzqone': no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "T3 update",
+        "status": "NOT_FOUND",
+        "detail": "could not add 'zzqone': no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "T4 delete",
+        "status": "NOT_FOUND",
+        "detail": "could not add 'zzqone': no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "X toggle complete",
+        "status": "NOT_FOUND",
+        "detail": "no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": false
+      },
+      {
+        "feature": "X survives reload",
+        "status": "NOT_FOUND",
+        "detail": "no textbox matched ('add', 'new', 'task', 'todo', 'what', 'item')",
+        "locator": "",
+        "required": false
+      },
+      {
+        "feature": "X empty submit",
+        "status": "NOT_FOUND",
+        "detail": "no add controls to submit empty",
+        "locator": "",
+        "required": false
+      }
+    ],
+    "screenshots": [
+      "evaluation/screens/Y59/desktop-initial.png",
+      "evaluation/screens/Y59/mobile-initial.png",
+      "evaluation/screens/Y59/after-3-items.png"
+    ],
+    "server": "vite preview",
+    "url": "http://127.0.0.1:56123/"
+  },
+  {
+    "key": "qwen2.5-coder-7b__p2__trial-3",
+    "blind_id": "B84",
+    "suite": "todo",
+    "trial": 3,
+    "attempt": 3,
+    "mode": "react",
+    "created_at": "2026-10-23T16:46:34+00:00",
+    "features": [
+      {
+        "feature": "T1 create",
+        "status": "FAIL",
+        "detail": "typed 'zzqone' but it never appeared on the page",
+        "locator": "get_by_placeholder(/add/i) + get_by_role('button', name=/add/i)",
+        "required": true
+      },
+      {
+        "feature": "T2 read",
+        "status": "FAIL",
+        "detail": "only 0/3 added items visible: []",
+        "locator": "get_by_placeholder(/add/i) + get_by_role('button', name=/add/i)",
+        "required": true
+      },
+      {
+        "feature": "T3 update",
+        "status": "NOT_FOUND",
+        "detail": "could not locate the row for 'zzqtwo': ",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "T4 delete",
+        "status": "NOT_FOUND",
+        "detail": "could not locate the row for 'zzqone': ",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "X toggle complete",
+        "status": "NOT_FOUND",
+        "detail": "no complete/done/checkbox control in the row",
+        "locator": "",
+        "required": false
+      },
+      {
+        "feature": "X survives reload",
+        "status": "NOT_FOUND",
+        "detail": "item was not added, cannot test reload",
+        "locator": "",
+        "required": false
+      },
+      {
+        "feature": "X empty submit",
+        "status": "PASS",
+        "detail": "empty submit left the list unchanged, no page error",
+        "locator": "",
+        "required": false
+      }
+    ],
+    "screenshots": [
+      "evaluation/screens/B84/desktop-initial.png",
+      "evaluation/screens/B84/mobile-initial.png",
+      "evaluation/screens/B84/after-3-items.png"
+    ],
+    "server": "vite preview",
+    "url": "http://127.0.0.1:56162/"
+  },
+  {
+    "key": "qwen2.5-coder-7b__p3__trial-1",
+    "blind_id": "M35",
+    "suite": "ecommerce",
+    "trial": 1,
+    "attempt": 1,
+    "mode": "react",
+    "created_at": "2026-10-23T16:46:44+00:00",
+    "features": [
+      {
+        "feature": "E1 grid",
+        "status": "PASS",
+        "detail": "8 products, all with a price and an add control",
+        "locator": "smallest element with price+name, containing an add control",
+        "required": true
+      },
+      {
+        "feature": "E2 add",
+        "status": "PASS",
+        "detail": "cart content changed after adding a product",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E3 increase",
+        "status": "NOT_FOUND",
+        "detail": "no increase/+ control found",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E4 decrease",
+        "status": "PASS",
+        "detail": "cart changed after decreasing quantity",
+        "locator": "get_by_role('button', name=/^-$/i)",
+        "required": true
+      },
+      {
+        "feature": "E5 remove",
+        "status": "PASS",
+        "detail": "cart shrank after remove",
+        "locator": "get_by_role('button', name=/remove/i)",
+        "required": true
+      },
+      {
+        "feature": "E6 total",
+        "status": "PASS",
+        "detail": "total 60.0 equals the sum of displayed prices (60.0)",
+        "locator": "total element: 'Total: $60'",
+        "required": true
+      }
+    ],
+    "screenshots": [
+      "evaluation/screens/M35/desktop-initial.png",
+      "evaluation/screens/M35/mobile-initial.png",
+      "evaluation/screens/M35/after-2-products-cart.png"
+    ],
+    "server": "vite preview",
+    "url": "http://127.0.0.1:56239/"
+  },
+  {
+    "key": "qwen2.5-coder-7b__p3__trial-2",
+    "blind_id": "N83",
+    "suite": "ecommerce",
+    "trial": 2,
+    "attempt": 1,
+    "mode": "react",
+    "created_at": "2026-10-23T16:46:53+00:00",
+    "features": [
+      {
+        "feature": "E1 grid",
+        "status": "PASS",
+        "detail": "8 products, all with a price and an add control",
+        "locator": "smallest element with price+name, containing an add control",
+        "required": true
+      },
+      {
+        "feature": "E2 add",
+        "status": "PASS",
+        "detail": "cart content changed after adding a product",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E3 increase",
+        "status": "NOT_FOUND",
+        "detail": "no increase/+ control found",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E4 decrease",
+        "status": "NOT_FOUND",
+        "detail": "no decrease/- control found",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E5 remove",
+        "status": "PASS",
+        "detail": "cart shrank after remove",
+        "locator": "get_by_role('button', name=/remove/i)",
+        "required": true
+      },
+      {
+        "feature": "E6 total",
+        "status": "FAIL",
+        "detail": "total shown 3.0 != expected 60.0 from the displayed prices",
+        "locator": "total element: 'Total: $3'",
+        "required": true
+      }
+    ],
+    "screenshots": [
+      "evaluation/screens/N83/desktop-initial.png",
+      "evaluation/screens/N83/mobile-initial.png",
+      "evaluation/screens/N83/after-2-products-cart.png"
+    ],
+    "server": "vite preview",
+    "url": "http://127.0.0.1:56273/"
+  },
+  {
+    "key": "qwen2.5-coder-7b__p3__trial-3",
+    "blind_id": "R45",
+    "suite": "ecommerce",
+    "trial": 3,
+    "attempt": 1,
+    "mode": "react",
+    "created_at": "2026-10-23T16:47:01+00:00",
+    "features": [
+      {
+        "feature": "E1 grid",
+        "status": "PASS",
+        "detail": "8 products, all with a price and an add control",
+        "locator": "smallest element with price+name, containing an add control",
+        "required": true
+      },
+      {
+        "feature": "E2 add",
+        "status": "PASS",
+        "detail": "cart content changed after adding a product",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E3 increase",
+        "status": "PASS",
+        "detail": "cart changed after increasing quantity",
+        "locator": "get_by_role('button', name=/^\\+$/i)",
+        "required": true
+      },
+      {
+        "feature": "E4 decrease",
+        "status": "PASS",
+        "detail": "cart changed after decreasing quantity",
+        "locator": "get_by_role('button', name=/^-$/i)",
+        "required": true
+      },
+      {
+        "feature": "E5 remove",
+        "status": "PASS",
+        "detail": "cart shrank after remove",
+        "locator": "get_by_role('button', name=/remove/i)",
+        "required": true
+      },
+      {
+        "feature": "E6 total",
+        "status": "PASS",
+        "detail": "total 60.0 equals the sum of displayed prices (60.0)",
+        "locator": "total element: 'Total: $60'",
+        "required": true
+      }
+    ],
+    "screenshots": [
+      "evaluation/screens/R45/desktop-initial.png",
+      "evaluation/screens/R45/mobile-initial.png",
+      "evaluation/screens/R45/after-2-products-cart.png"
+    ],
+    "server": "vite preview",
+    "url": "http://127.0.0.1:56310/"
+  },
+  {
+    "key": "qwen3-8b__p2__trial-1",
+    "blind_id": "C91",
+    "suite": "todo",
+    "trial": 1,
+    "attempt": 3,
+    "mode": "react",
+    "created_at": "2026-10-23T16:47:10+00:00",
+    "features": [],
+    "screenshots": [],
+    "server": "",
+    "note": "no built artifact for the final attempt"
+  },
+  {
+    "key": "qwen3-8b__p2__trial-2",
+    "blind_id": "X97",
+    "suite": "todo",
+    "trial": 2,
+    "attempt": 1,
+    "mode": "react",
+    "created_at": "2026-10-23T16:47:10+00:00",
+    "features": [
+      {
+        "feature": "T1 create",
+        "status": "PASS",
+        "detail": "typed 'zzqone' and it appeared",
+        "locator": "get_by_placeholder(/add/i) + get_by_role('button', name=/add/i)",
+        "required": true
+      },
+      {
+        "feature": "T2 read",
+        "status": "PASS",
+        "detail": "all 3 added items (zzqone,zzqtwo,zzqthree) are visible together",
+        "locator": "get_by_placeholder(/add/i) + get_by_role('button', name=/add/i)",
+        "required": true
+      },
+      {
+        "feature": "T3 update",
+        "status": "PASS",
+        "detail": "'zzqtwo' replaced by 'zzqedited' after save",
+        "locator": "get_by_role('button', name=/save/i)",
+        "required": true
+      },
+      {
+        "feature": "T4 delete",
+        "status": "PASS",
+        "detail": "'zzqone' removed and the other 2 items remain",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "X toggle complete",
+        "status": "NOT_FOUND",
+        "detail": "no complete/done/checkbox control in the row",
+        "locator": "",
+        "required": false
+      },
+      {
+        "feature": "X survives reload",
+        "status": "PASS",
+        "detail": "the added item is still present after a reload",
+        "locator": "",
+        "required": false
+      },
+      {
+        "feature": "X empty submit",
+        "status": "PASS",
+        "detail": "empty submit left the list unchanged, no page error",
+        "locator": "",
+        "required": false
+      }
+    ],
+    "screenshots": [
+      "evaluation/screens/X97/desktop-initial.png",
+      "evaluation/screens/X97/mobile-initial.png",
+      "evaluation/screens/X97/after-3-items.png"
+    ],
+    "server": "vite preview",
+    "url": "http://127.0.0.1:56346/"
+  },
+  {
+    "key": "qwen3-8b__p2__trial-3",
+    "blind_id": "P62",
+    "suite": "todo",
+    "trial": 3,
+    "attempt": 3,
+    "mode": "react",
+    "created_at": "2026-10-23T16:47:22+00:00",
+    "features": [],
+    "screenshots": [],
+    "server": "",
+    "note": "no built artifact for the final attempt"
+  },
+  {
+    "key": "qwen3-8b__p3__trial-1",
+    "blind_id": "K43",
+    "suite": "ecommerce",
+    "trial": 1,
+    "attempt": 2,
+    "mode": "react",
+    "created_at": "2026-10-23T16:47:22+00:00",
+    "features": [
+      {
+        "feature": "E1 grid",
+        "status": "PASS",
+        "detail": "8 products, all with a price and an add control",
+        "locator": "smallest element with price+name, containing an add control",
+        "required": true
+      },
+      {
+        "feature": "E2 add",
+        "status": "PASS",
+        "detail": "cart content changed after adding a product",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E3 increase",
+        "status": "PASS",
+        "detail": "cart changed after increasing quantity",
+        "locator": "get_by_role('button', name=/^\\+$/i)",
+        "required": true
+      },
+      {
+        "feature": "E4 decrease",
+        "status": "PASS",
+        "detail": "cart changed after decreasing quantity",
+        "locator": "get_by_role('button', name=/^-$/i)",
+        "required": true
+      },
+      {
+        "feature": "E5 remove",
+        "status": "FAIL",
+        "detail": "cart did not change after clicking remove",
+        "locator": "get_by_role('button', name=/remove/i)",
+        "required": true
+      },
+      {
+        "feature": "E6 total",
+        "status": "PASS",
+        "detail": "total 89.97 equals the sum of displayed prices (89.97)",
+        "locator": "total element: 'Total: $89.97'",
+        "required": true
+      }
+    ],
+    "screenshots": [
+      "evaluation/screens/K43/desktop-initial.png",
+      "evaluation/screens/K43/mobile-initial.png",
+      "evaluation/screens/K43/after-2-products-cart.png"
+    ],
+    "server": "vite preview",
+    "url": "http://127.0.0.1:56372/"
+  },
+  {
+    "key": "qwen3-8b__p3__trial-2",
+    "blind_id": "H88",
+    "suite": "ecommerce",
+    "trial": 2,
+    "attempt": 2,
+    "mode": "react",
+    "created_at": "2026-10-23T16:47:31+00:00",
+    "features": [
+      {
+        "feature": "E1 grid",
+        "status": "PASS",
+        "detail": "8 products, all with a price and an add control",
+        "locator": "smallest element with price+name, containing an add control",
+        "required": true
+      },
+      {
+        "feature": "E2 add",
+        "status": "PASS",
+        "detail": "cart content changed after adding a product",
+        "locator": "",
+        "required": true
+      },
+      {
+        "feature": "E3 increase",
+        "status": "PASS",
+        "detail": "cart changed after increasing quantity",
+        "locator": "get_by_role('button', name=/^\\+$/i)",
+        "required": true
+      },
+      {
+        "feature": "E4 decrease",
+        "status": "PASS",
+        "detail": "cart changed after decreasing quantity",
+        "locator": "get_by_role('button', name=/^-$/i)",
+        "required": true
+      },
+      {
+        "feature": "E5 remove",
+        "status": "PASS",
+        "detail": "cart reported empty after remove",
+        "locator": "get_by_role('button', name=/remove/i)",
+        "required": true
+      },
+      {
+        "feature": "E6 total",
+        "status": "PASS",
+        "detail": "total 89.97 equals the sum of displayed prices (89.97)",
+        "locator": "total element: 'Total: $89.97'",
+        "required": true
+      }
+    ],
+    "screenshots": [
+      "evaluation/screens/H88/desktop-initial.png",
+      "evaluation/screens/H88/mobile-initial.png",
+      "evaluation/screens/H88/after-2-products-cart.png"
+    ],
+    "server": "vite preview",
+    "url": "http://127.0.0.1:56506/"
+  },
+  {
+    "key": "qwen3-8b__p3__trial-3",
+    "blind_id": null,
+    "suite": "ecommerce",
+    "trial": 3,
+    "attempt": 3,
+    "mode": "react",
+    "created_at": "2026-10-23T16:47:41+00:00",
+    "features": [],
+    "screenshots": [],
+    "server": "",
+    "note": "no built artifact for the final attempt"
+  },
+  {
+    "key": "qwen3-8b-nothink__p2__trial-1",
+    "blind_id": "Q94",
+    "suite": "todo",
+    "trial": 1,
+    "attempt": 3,
+    "mode": "react",
+    "created_at": "2026-10-23T16:47:41+00:00",
+    "features": [],
+    "screenshots": [],
+    "server": "",
+    "note": "no built artifact for the final attempt"
+  },
+  {
+    "key": "qwen3-8b-nothink__p2__trial-2",
+    "blind_id": "B95",
+    "suite": "todo",
+    "trial": 2,
+    "attempt": 3,
+    "mode": "react",
+    "created_at": "2026-10-23T16:47:41+00:00",
+    "features": [],
+    "screenshots": [],
+    "server": "",
+    "note": "no built artifact for the final attempt"
+  },
+  {
+    "key": "qwen3-8b-nothink__p2__trial-3",
+    "blind_id": "E62",
+    "suite": "todo",
+    "trial": 3,
+    "attempt": 3,
+    "mode": "react",
+    "created_at": "2026-10-23T16:47:41+00:00",
+    "features": [],
+    "screenshots": [],
+    "server": "",
+    "note": "no built artifact for the final attempt"
+  },
+  {
+    "key": "qwen3-8b-nothink__p3__trial-1",
+    "blind_id": "W50",
+    "suite": "ecommerce",
+    "trial": 1,
+    "attempt": 3,
+    "mode": "react",
+    "created_at": "2026-10-23T16:47:41+00:00",
+    "features": [],
+    "screenshots": [],
+    "server": "",
+    "note": "no built artifact for the final attempt"
+  },
+  {
+    "key": "qwen3-8b-nothink__p3__trial-2",
+    "blind_id": "L89",
+    "suite": "ecommerce",
+    "trial": 2,
+    "attempt": 3,
+    "mode": "react",
+    "created_at": "2026-10-23T16:47:41+00:00",
+    "features": [],
+    "screenshots": [],
+    "server": "",
+    "note": "no built artifact for the final attempt"
+  },
+  {
+    "key": "qwen3-8b-nothink__p3__trial-3",
+    "blind_id": "G51",
+    "suite": "ecommerce",
+    "trial": 3,
+    "attempt": 3,
+    "mode": "react",
+    "created_at": "2026-10-23T16:47:41+00:00",
+    "features": [],
+    "screenshots": [],
+    "server": "",
+    "note": "no built artifact for the final attempt"
+  }
+]

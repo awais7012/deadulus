@@ -1,0 +1,13 @@
+{
+  "blind_id": "Z76",
+  "run": 1,
+  "ui": 2,
+  "ux": 3,
+  "visible_defects": [
+    "stray empty bulleted-list markers (three black bullets) with no content",
+    "Delete buttons misaligned with their text and ragged across rows (center-aligned rows)",
+    "no page heading or empty-state message; input has no placeholder or label",
+    "no edit control on any row"
+  ],
+  "rationale": "Raw unstyled HTML: default browser input and buttons, monochrome, no container, no heading, no empty state. With items added, each row shows only text plus a Delete button, so there is no visible way to edit. A stray empty list renders three orphan bullet markers, which is a visible defect rather than a style choice."
+}

@@ -1,0 +1,38 @@
+{
+  "attempt": 2,
+  "kind": "repair",
+  "created_at": "2026-10-23T17:47:04+00:00",
+  "gate": "TEMPLATE_DEFAULT active",
+  "ollama_version": "0.40.8",
+  "eval_count": 1690,
+  "prompt_eval_count": 1495,
+  "total_duration_ns": 186126991000,
+  "wall_seconds": 186.139,
+  "token_stats": "recorded",
+  "attempt1_source": null,
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/api/todos.js",
+      "src/server.js",
+      "src/App.jsx",
+      "src/TodoList.jsx",
+      "src/TodoForm.jsx",
+      "src/TodoItem.jsx",
+      "public/index.html"
+    ],
+    "unterminated": 0,
+    "error": null
+  },
+  "check": {
+    "ok": false,
+    "stage": "runtime",
+    "console_errors": [
+      "[console.error] Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "page_errors": [
+      "[pageerror] Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    ],
+    "failed_requests": []
+  }
+}

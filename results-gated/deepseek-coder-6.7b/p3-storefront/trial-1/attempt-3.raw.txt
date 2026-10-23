@@ -1,0 +1,21 @@
+The error you're seeing is due to the way you're importing the `ProductGrid` and `CartPanel` components in your `App` component. 
+
+In your `App.jsx`, you're importing the components like this:
+
+```jsx
+import ProductGrid from  './components/ProductGrid';
+import CartPanel from  './components/CartPanel';
+```
+
+However, the paths you're using are relative to the `App.jsx` file, not to the root of your project. So, if your `App.jsx` is located in a subdirectory, these imports will not work as expected.
+
+To fix this, you should use the root-relative import paths:
+
+```jsx
+import ProductGrid from  './components/ProductGrid';
+import CartPanel from  './components/CartPanel';
+```
+
+This tells Webpack to start looking for these files from the root of your project, not from the current file.
+
+If you're still seeing the same error, it's possible that the files are not being properly compiled or bundled by Webpack. In this case, you might want to check your Webpack configuration and make sure that the files are being included in the bundle.

@@ -1,0 +1,122 @@
+{
+  "judge_model": "deepseek/deepseek-v4-flash (Command Code agent, vision tool)",
+  "disclosure": "The judge is the same family as deepseek-coder:6.7b, a model under test -- a possible bias toward DeepSeek outputs.",
+  "compared_artifacts": 4,
+  "ui_mae": 1.0,
+  "ux_mae": 1.5,
+  "ui_spearman": 1.0,
+  "ux_spearman": 1.0,
+  "ui_dimension": "absolute + ranking",
+  "ux_dimension": "absolute + ranking",
+  "rows": [
+    {
+      "label": "D4",
+      "model": "deepseek-coder-6.7b",
+      "trial": 1,
+      "ui_judge": 2.0,
+      "ux_judge": 4.0,
+      "ui_human": 2,
+      "ux_human": 2
+    },
+    {
+      "label": "E1",
+      "model": "deepseek-coder-6.7b",
+      "trial": 2,
+      "ui_judge": 4.0,
+      "ux_judge": 2.0,
+      "ui_human": null,
+      "ux_human": null
+    },
+    {
+      "label": "E9",
+      "model": "deepseek-coder-6.7b",
+      "trial": 3,
+      "ui_judge": 4.0,
+      "ux_judge": 4.0,
+      "ui_human": null,
+      "ux_human": null
+    },
+    {
+      "label": "F1",
+      "model": "llama3.1-8b",
+      "trial": 1,
+      "ui_judge": 6.0,
+      "ux_judge": 5.0,
+      "ui_human": 4,
+      "ux_human": 7
+    },
+    {
+      "label": "G4",
+      "model": "llama3.1-8b",
+      "trial": 2,
+      "ui_judge": 3.0,
+      "ux_judge": 3.0,
+      "ui_human": null,
+      "ux_human": null
+    },
+    {
+      "label": "H1",
+      "model": "llama3.1-8b",
+      "trial": 3,
+      "ui_judge": 6.0,
+      "ux_judge": 5.0,
+      "ui_human": null,
+      "ux_human": null
+    },
+    {
+      "label": "H4",
+      "model": "qwen2.5-coder-7b",
+      "trial": 1,
+      "ui_judge": 6.0,
+      "ux_judge": 5.0,
+      "ui_human": 4,
+      "ux_human": 7
+    },
+    {
+      "label": "K2",
+      "model": "qwen2.5-coder-7b",
+      "trial": 2,
+      "ui_judge": 6.0,
+      "ux_judge": 5.0,
+      "ui_human": null,
+      "ux_human": null
+    },
+    {
+      "label": "U5",
+      "model": "qwen2.5-coder-7b",
+      "trial": 3,
+      "ui_judge": 6.0,
+      "ux_judge": 5.0,
+      "ui_human": null,
+      "ux_human": null
+    },
+    {
+      "label": "X6",
+      "model": "qwen3-8b",
+      "trial": 1,
+      "ui_judge": 0.0,
+      "ux_judge": 0.0,
+      "ui_human": 0,
+      "ux_human": 0
+    },
+    {
+      "label": "Y9",
+      "model": "qwen3-8b",
+      "trial": 2,
+      "ui_judge": 6.0,
+      "ux_judge": 5.0,
+      "ui_human": null,
+      "ux_human": null
+    },
+    {
+      "label": "Z4",
+      "model": "qwen3-8b",
+      "trial": 3,
+      "ui_judge": 6.0,
+      "ux_judge": 7.0,
+      "ui_human": null,
+      "ux_human": null
+    }
+  ],
+  "generated_at": "2026-10-22T21:34:42+00:00"
+}

@@ -1,0 +1,83 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "p3",
+  "prompt_type": "react",
+  "trial": 3,
+  "seed": 3,
+  "attempts_used": 3,
+  "passed": false,
+  "outcome": "UNRESOLVED at cap",
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "build",
+      "truncated": false,
+      "truncated_inferred": false,
+      "done_reason": "stop",
+      "eval_count": 1052,
+      "prompt_eval_count": 166,
+      "total_duration_ns": 99314240833,
+      "wall_seconds": 99.319,
+      "extraction_ok": true,
+      "unterminated_blocks": 0,
+      "files": [
+        "src/App.jsx",
+        "src/App.css"
+      ],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "timeout": false,
+      "ollama_version": "0.40.8"
+    },
+    {
+      "attempt": 2,
+      "check_ok": false,
+      "stage": "extract",
+      "truncated": false,
+      "truncated_inferred": false,
+      "done_reason": "stop",
+      "eval_count": 305,
+      "prompt_eval_count": 2331,
+      "total_duration_ns": 42945182750,
+      "wall_seconds": 42.948,
+      "extraction_ok": false,
+      "unterminated_blocks": 0,
+      "files": [],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "timeout": false,
+      "ollama_version": "0.40.8"
+    },
+    {
+      "attempt": 3,
+      "check_ok": false,
+      "stage": "build",
+      "truncated": false,
+      "truncated_inferred": false,
+      "done_reason": "stop",
+      "eval_count": 1127,
+      "prompt_eval_count": 2707,
+      "total_duration_ns": 113451061083,
+      "wall_seconds": 113.529,
+      "extraction_ok": true,
+      "unterminated_blocks": 0,
+      "files": [
+        "src/App.jsx",
+        "src/App.css"
+      ],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "timeout": false,
+      "ollama_version": "0.40.8"
+    }
+  ],
+  "finished_at": "2026-10-23T12:30:25+00:00",
+  "open_path": "results/qwen2.5-coder-7b/p3-storefront/trial-3/attempt-3/dist  (serve: python3 -m http.server 8899 --directory /Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p3-storefront/trial-3/attempt-3)"
+}

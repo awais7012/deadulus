@@ -1,0 +1,53 @@
+The error you're encountering is due to a syntax issue in your CSS file. Specifically, it seems that there might be an extra space or an invalid token in the CSS code. Let's clean up the CSS and ensure it's properly formatted.
+
+Here's the corrected version of your CSS file:
+
+// filepath: src/App.css
+```css
+.app {
+  font-family: Arial, sans-serif;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+form {
+  display: flex;
+  justify-content: space-between;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  margin-right: 10px;
+}
+
+button {
+  padding: 10px 20px;
+}
+
+.todo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.todo input[type="text"] {
+  flex: 1;
+  padding: 5px;
+}
+
+.todo button {
+  padding: 5px 10px;
+}
+```
+
+This should resolve the syntax error you're encountering. Make sure to replace the content of your `src/App.css` file with the above code and try building your project again.

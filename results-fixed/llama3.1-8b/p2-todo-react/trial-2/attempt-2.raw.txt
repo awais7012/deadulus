@@ -1,0 +1,65 @@
+The error is due to the fact that `axios` is not installed in your project. To fix this, you need to install `axios` using npm or yarn.
+
+Add the following line to your `package.json` file:
+```json
+"dependencies": {
+  "axios": "^0.27.2"
+}
+```
+Then, run the following command in your terminal:
+```
+npm install
+```
+This will install `axios` and its dependencies.
+
+However, since you are using Vite, you need to configure it to include `axios` in the build. You can do this by adding the following configuration to your `vite.config.js` file:
+```javascript
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  build: {
+    rollupOptions: {
+      external: ['axios'],
+    },
+  },
+});
+```
+This will tell Vite to include `axios` in the build.
+
+After making these changes, you should be able to run your application without any errors.
+
+Here are the complete updated files:
+
+**// package.json**
+```json
+{
+  "name": "vite-react",
+  "version": "0.0.0",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "axios": "^0.27.2"
+  }
+}
+```
+
+**// vite.config.js**
+```javascript
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  build: {
+    rollupOptions: {
+      external: ['axios'],
+    },
+  },
+});
+```
+
+Note that you may need to adjust the version of `axios` to match the one you want to use.

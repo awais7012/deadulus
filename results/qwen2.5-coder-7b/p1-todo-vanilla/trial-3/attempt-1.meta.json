@@ -1,0 +1,81 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "provider": "ollama",
+  "prompt_id": "p1",
+  "prompt_type": "vanilla",
+  "trial": 3,
+  "attempt": 1,
+  "kind": "initial",
+  "created_at": "2026-10-22T20:12:57+00:00",
+  "params": {
+    "temperature": 0.2,
+    "seed": 3,
+    "num_ctx": 8192,
+    "num_predict": 4096,
+    "think": null,
+    "system_prompt": null
+  },
+  "sent_chars": 333,
+  "content_chars": 2444,
+  "response_metadata": {
+    "model": "qwen2.5-coder:7b",
+    "created_at": "2026-10-22T20:12:52.327333Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 62954339583,
+    "load_duration": 24000916,
+    "prompt_eval_count": 106,
+    "prompt_eval_duration": 105868000,
+    "eval_count": 735,
+    "eval_duration": 62797394000,
+    "logprobs": null,
+    "model_name": "qwen2.5-coder:7b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 106,
+    "output_tokens": 735,
+    "total_tokens": 841
+  },
+  "token_counts": {
+    "prompt_eval_count": 106,
+    "eval_count": 735,
+    "input_tokens": 106,
+    "output_tokens": 735
+  },
+  "durations": {
+    "total_duration_ns": 62954339583,
+    "load_duration_ns": 24000916,
+    "prompt_eval_duration_ns": 105868000,
+    "eval_duration_ns": 62797394000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "extraction": {
+    "ok": true,
+    "files": [
+      "index.html"
+    ],
+    "blocks_total": 1,
+    "unterminated_blocks": 0,
+    "error": null
+  },
+  "check": {
+    "ok": true,
+    "stage": "ok",
+    "network_only_failures": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": []
+  },
+  "wall_seconds": 62.968
+}

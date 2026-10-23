@@ -1,0 +1,58 @@
+{
+  "key": "deepseek-coder-6.7b__p3__trial-1",
+  "suite": "ecommerce",
+  "mode": "react",
+  "blind_id": "A27",
+  "created_at": "2026-10-23T13:58:12+00:00",
+  "features": [
+    {
+      "feature": "E1 grid",
+      "status": "FAIL",
+      "detail": "no product entries with a visible name and price were found",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E2 add",
+      "status": "NOT_FOUND",
+      "detail": "no add-to-cart control found",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E3 increase",
+      "status": "NOT_FOUND",
+      "detail": "could not add a product to the cart",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E4 decrease",
+      "status": "NOT_FOUND",
+      "detail": "could not add products to the cart",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E5 remove",
+      "status": "NOT_FOUND",
+      "detail": "could not add a product to the cart",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E6 total",
+      "status": "NOT_FOUND",
+      "detail": "fewer than 2 priced products to total up",
+      "locator": "",
+      "required": true
+    }
+  ],
+  "screenshots": [
+    "evaluation/screens/A27/desktop-initial.png",
+    "evaluation/screens/A27/mobile-initial.png",
+    "evaluation/screens/A27/after-2-products-cart.png"
+  ],
+  "server": "static http",
+  "url": "http://127.0.0.1:53629/index.html"
+}

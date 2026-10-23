@@ -1,0 +1,45 @@
+The error you're encountering is due to a syntax issue in your CSS. The error message indicates that there is a whitespace in a pseudo-element, which is not allowed. This could be due to a missing or extra space in your CSS code.
+
+Let's clean up the CSS and ensure that there are no unnecessary spaces. Here is the updated `App.css` file:
+
+// filepath: src/App.css
+```css
+.app {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+.cart {
+  width: 300px;
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+.cart ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.cart ul li {
+  margin-bottom: 10px;
+}
+
+.cart button {
+  margin-left: 5px;
+}
+```
+
+This should resolve the syntax error you're encountering. Make sure to replace the old `App.css` file with this updated version and try building your project again.

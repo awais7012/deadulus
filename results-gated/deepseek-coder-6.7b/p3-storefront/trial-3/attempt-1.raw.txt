@@ -1,0 +1,161 @@
+Sure, here are the files you need to create or modify:
+
+1. `src/App.jsx`
+
+```jsx
+// filepath: src/App.jsx
+import React, { useState } from 'react';
+import ProductGrid from './components/ProductGrid';
+import CartPanel from './components/CartPanel';
+
+function App() {
+  const [cartItems, setCartItems] = useState([]);
+
+  const addToCart = (product) => {
+    setCartItems((prevItems) => [...prevItems, product]);
+  };
+
+  const updateCartItem = (product, quantity) => {
+    setCartItems((prevItems) => {
+      return prevItems.map((item) => {
+        if (item.id === product.id) {
+          return { ...product, quantity };
+        }
+        return item;
+      });
+    });
+  };
+
+  const removeFromCart = (product) => {
+    setCartItems((prevItems) => {
+      return prevItems.filter((item) => item.id !== product.id);
+    });
+  };
+
+  return (
+    <div className="app">
+      <ProductGrid addToCart={addToCart} />
+      <CartPanel
+        items={cartItems}
+        updateItem={updateCartItem}
+        removeItem={removeFromCart}
+      />
+    </div>
+  );
+}
+
+export default App;
+```
+
+2. `src/components/ProductGrid.jsx`
+
+```jsx
+// filepath: src/components/ProductGrid.jsx
+import React from 'react';
+
+const products = [
+  { id: 1, name: 'Product 1', price: 100, image: 'placeholder1' },
+  { id: 2, name: 'Product 2', price: 200, image: 'placeholder2' },
+  { id: 3, name: 'Product 3', price: 300, image: 'placeholder3' },
+  { id: 4, name: 'Product 4', price: 400, image: 'placeholder4' },
+  { id: 5, name: 'Product 5', price: 500, image: 'placeholder5' },
+  { id: 6, name: 'Product 6', price: 600, image: 'placeholder6' },
+  { id: 7, name: 'Product 7', price: 700, image: 'placeholder7' },
+  { id: 8, name: 'Product 8', price: 800, image: 'placeholder8' },
+];
+
+const ProductGrid = ({ addToCart }) => {
+  return (
+    <div className="product-grid">
+      {products.map((product) => (
+        <div key={product.id} className="product-card">
+          <img src={product.image} alt={product.name} />
+          <h2>{product.name}</h2>
+          <p>${product.price}</p>
+          <button onClick={() => addToCart(product)}>Add to cart</button>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default ProductGrid;
+```
+
+3. `src/components/CartPanel.jsx`
+
+```jsx
+// filepath: src/components/CartPanel.jsx
+import React from 'react';
+
+const CartPanel = ({ items, updateItem, removeItem }) => {
+  return (
+    <div className="cart-panel">
+      <h2>Cart</h2>
+      {items.map((item) => (
+        <div key={item.id} className="cart-item">
+          <h3>{item.name}</h3>
+          <p>${item.price}</p>
+          <input
+            type="number"
+            value={item.quantity || 1}
+            onChange={(e) => updateItem(item, e.target.value)}
+          />
+          <button onClick={() => removeItem(item)}>Remove</button>
+        </div>
+      ))}
+      <p>Total: ${items.reduce((total, item) => total + item.price * (item.quantity || 1), 0)}</p>
+    </div>
+  );
+};
+
+export default CartPanel;
+```
+
+4. `src/index.css`
+
+```css
+/* filepath: src/index.css */
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  padding: 10px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+```
+
+Please note that this is a very basic implementation and does not include any form of state persistence (e.g., local storage), error handling, or user feedback. For a real-world application, you would likely want to use a more robust state management solution (like Redux or Zustand), handle errors more gracefully, and provide better user feedback (like loading indicators or toasts).

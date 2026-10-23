@@ -1,0 +1,216 @@
+Here is a Todo App in React JS with a good UI and UX, interactive, and performing full CRUD operations.
+
+**// src/App.jsx**
+```jsx
+import React from 'react';
+import './App.css';
+import TodoList from './TodoList';
+
+function App() {
+  return (
+    <div className="app">
+      <h1>Todo App</h1>
+      <TodoList />
+    </div>
+  );
+}
+
+export default App;
+```
+
+**// src/TodoList.jsx**
+```jsx
+import React, { useState, useEffect } from 'react';
+import TodoForm from './TodoForm';
+import TodoItem from './TodoItem';
+
+function TodoList() {
+  const [todos, setTodos] = useState([]);
+  const [newTodo, setNewTodo] = useState('');
+
+  useEffect(() => {
+    fetch('/api/todos')
+      .then(response => response.json())
+      .then(data => setTodos(data));
+  }, []);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    fetch('/api/todos', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: newTodo }),
+    })
+      .then(() => setNewTodo(''));
+  };
+
+  const handleDelete = (id) => {
+    fetch(`/api/todos/${id}`, { method: 'DELETE' })
+      .then(() => setTodos(todos.filter((todo) => todo.id !== id)));
+  };
+
+  const handleUpdate = (id, text) => {
+    fetch(`/api/todos/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+    })
+      .then(() => setTodos(todos.map((todo) => (todo.id === id ? { ...todo, text } : todo))));
+  };
+
+  return (
+    <div className="todo-list">
+      <h2>Todo List</h2>
+      <TodoForm
+        onSubmit={handleSubmit}
+        value={newTodo}
+        onChange={(event) => setNewTodo(event.target.value)}
+      />
+      <ul>
+        {todos.map((todo) => (
+          <TodoItem
+            key={todo.id}
+            id={todo.id}
+            text={todo.text}
+            onDelete={handleDelete}
+            onUpdate={(text) => handleUpdate(todo.id, text)}
+          />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default TodoList;
+```
+
+**// src/TodoForm.jsx**
+```jsx
+import React from 'react';
+
+function TodoForm({ onSubmit, value, onChange }) {
+  return (
+    <form onSubmit={onSubmit}>
+      <input
+        type="text"
+        value={value}
+        onChange={onChange}
+        placeholder="Enter new todo"
+      />
+      <button type="submit">Add Todo</button>
+    </form>
+  );
+}
+
+export default TodoForm;
+```
+
+**// src/TodoItem.jsx**
+```jsx
+import React from 'react';
+
+function TodoItem({ id, text, onDelete, onUpdate }) {
+  return (
+    <li>
+      <span>{text}</span>
+      <button onClick={() => onDelete(id)}>Delete</button>
+      <input
+        type="text"
+        value={text}
+        onChange={(event) => onUpdate(event.target.value)}
+        placeholder="Edit todo"
+      />
+    </li>
+  );
+}
+
+export default TodoItem;
+```
+
+**// src/api/todos.js (for API endpoints)**
+```javascript
+const todos = [
+  { id: 1, text: 'Buy milk' },
+  { id: 2, text: 'Walk the dog' },
+  { id: 3, text: 'Do laundry' },
+];
+
+export function getTodos() {
+  return todos;
+}
+
+export function createTodo(text) {
+  const newTodo = { id: todos.length + 1, text };
+  todos.push(newTodo);
+  return newTodo;
+}
+
+export function updateTodo(id, text) {
+  const todo = todos.find((todo) => todo.id === id);
+  if (todo) {
+    todo.text = text;
+  }
+  return todo;
+}
+
+export function deleteTodo(id) {
+  const index = todos.findIndex((todo) => todo.id === id);
+  if (index !== -1) {
+    todos.splice(index, 1);
+  }
+  return id;
+}
+```
+
+**// src/App.css**
+```css
+.app {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #f7f7f7;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.todo-list {
+  margin-bottom: 40px;
+}
+
+.todo-list h2 {
+  margin-top: 0;
+}
+
+.todo-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-list li {
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.todo-list li:last-child {
+  border-bottom: none;
+}
+
+.todo-list button {
+  margin-left: 10px;
+}
+
+.todo-list input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+}
+
+.todo-list input[type="text"]:focus {
+  outline: none;
+  border-color: #aaa;
+}
+```
+
+This code creates a Todo App with a form to add new todos, a list to display existing todos, and buttons to delete and edit todos. The API endpoints are implemented in `src/api/todos.js`. The UI is styled with CSS in `src/App.css`.

@@ -1,0 +1,152 @@
+The error message indicates that the `axios` library is not being resolved by Vite. This is because `axios` is not a built-in library in Vite, and it's not being installed in your project.
+
+To fix this issue, you need to install `axios` as a dependency in your project. You can do this by running the following command in your terminal:
+
+```bash
+npm install axios
+```
+
+Alternatively, you can also install it using yarn:
+
+```bash
+yarn add axios
+```
+
+After installing `axios`, you should be able to run your project without any issues.
+
+Here are the complete updated files:
+
+**// src/TodoList.jsx**
+```jsx
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+
+function TodoList() {
+  const [todos, setTodos] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    axios.get('/api/todos')
+      .then(response => {
+        setTodos(response.data);
+        setLoading(false);
+      })
+      .catch(error => {
+        console.error(error);
+      });
+  }, []);
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
+  return (
+    <div className="todo-list">
+      <h2>Todo List</h2>
+      <ul>
+        {todos.map(todo => (
+          <li key={todo.id}>
+            <span>{todo.title}</span>
+            <button onClick={() => deleteTodo(todo.id)}>Delete</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function deleteTodo(id) {
+  axios.delete(`/api/todos/${id}`)
+    .then(() => {
+      window.location.reload();
+    })
+    .catch(error => {
+      console.error(error);
+    });
+}
+
+export default TodoList;
+```
+
+**// src/TodoForm.jsx**
+```jsx
+import React, { useState } from 'react';
+import axios from 'axios';
+
+function TodoForm() {
+  const [title, setTitle] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = e => {
+    e.preventDefault();
+    setLoading(true);
+    axios.post('/api/todos', { title })
+      .then(() => {
+        window.location.reload();
+      })
+      .catch(error => {
+        console.error(error);
+      });
+  };
+
+  return (
+    <div className="todo-form">
+      <h2>Add Todo</h2>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          value={title}
+          onChange={e => setTitle(e.target.value)}
+          placeholder="Title"
+        />
+        <button type="submit" disabled={loading}>
+          {loading ? 'Loading...' : 'Add Todo'}
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export default TodoForm;
+```
+
+**// src/api/todos.js**
+```javascript
+import express from 'express';
+import axios from 'axios';
+
+const app = express();
+app.use(express.json());
+
+const todos = [
+  { id: 1, title: 'Todo 1' },
+  { id: 2, title: 'Todo 2' },
+  { id: 3, title: 'Todo 3' },
+];
+
+app.get('/api/todos', (req, res) => {
+  res.json(todos);
+});
+
+app.post('/api/todos', (req, res) => {
+  const newTodo = { id: todos.length + 1, title: req.body.title };
+  todos.push(newTodo);
+  res.json(newTodo);
+});
+
+app.delete('/api/todos/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const index = todos.findIndex(todo => todo.id === id);
+  if (index !== -1) {
+    todos.splice(index, 1);
+  }
+  res.json({ message: 'Todo deleted' });
+});
+
+const port = 3000;
+app.listen(port, () => {
+  console.log(`Server listening on port ${port}`);
+});
+```
+
+Note that I've removed the `axios` import from `src/index.css` as it's not needed there.

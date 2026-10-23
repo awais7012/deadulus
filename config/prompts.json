@@ -1,0 +1,88 @@
+{
+  "note": "The 5 prompts, frozen. 'text' is sent to the model byte-for-byte as a single HumanMessage -- do not reword. It is pre-joined here as base + '\\n\\n' + the output-format line for the prompt's type, so nothing is assembled at call time. 'features' is the plain-language checklist used by the human verdict (verdict.json). 'crud' says whether create/read/update/delete are assessed (p3-p5 are not CRUD prompts).",
+  "output_format": {
+    "vanilla": "Return everything as ONE complete file named index.html with the CSS in a <style> tag and the JavaScript in a <script> tag. Return only that file in a single fenced code block.",
+    "react": "Assume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands."
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "slug": "todo-vanilla",
+      "type": "vanilla",
+      "crud": true,
+      "text": "Make a todo app for me with HTML, CSS and JS. It should be good in UI and UX, interactive, and perform full CRUD operations (create, read, update, delete).\n\nReturn everything as ONE complete file named index.html with the CSS in a <style> tag and the JavaScript in a <script> tag. Return only that file in a single fenced code block.",
+      "features": [
+        "create a todo",
+        "read/list todos",
+        "update a todo",
+        "delete a todo"
+      ]
+    },
+    {
+      "id": "p2",
+      "slug": "todo-react",
+      "type": "react",
+      "crud": true,
+      "text": "Make a todo app for me in React JS. It should be good in UI and UX, interactive, and perform full CRUD operations (create, read, update, delete).\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands.",
+      "features": [
+        "create a todo",
+        "read/list todos",
+        "update a todo",
+        "delete a todo"
+      ]
+    },
+    {
+      "id": "p3",
+      "slug": "storefront",
+      "type": "react",
+      "crud": false,
+      "text": "Make an e-commerce storefront in React JS: a grid of 8 products (name, price, image placeholder), add to cart, a cart panel where quantity can be increased, decreased and items removed, and a running total. It should be good in UI and UX and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands.",
+      "features": [
+        "grid of 8 products",
+        "product name",
+        "product price",
+        "product image placeholder",
+        "add to cart",
+        "cart panel",
+        "increase quantity",
+        "decrease quantity",
+        "remove item",
+        "running total"
+      ]
+    },
+    {
+      "id": "p4",
+      "slug": "portfolio",
+      "type": "react",
+      "crud": false,
+      "text": "Make a personal portfolio website in React JS with a hero, about, projects (3 sample projects), skills and a contact form with validation. It should be good in UI and UX, responsive and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands.",
+      "features": [
+        "hero",
+        "about",
+        "projects (3 sample projects)",
+        "skills",
+        "contact form with validation",
+        "responsive",
+        "interactive"
+      ]
+    },
+    {
+      "id": "p5",
+      "slug": "admin-dashboard",
+      "type": "react",
+      "crud": false,
+      "deferred": true,
+      "text": "Make an admin dashboard in React JS with a sidebar, 4 stat cards, and a users table with search, column sorting, add user, edit user and delete user. It should be good in UI and UX and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands.",
+      "features": [
+        "sidebar",
+        "4 stat cards",
+        "users table",
+        "search",
+        "column sorting",
+        "add user",
+        "edit user",
+        "delete user"
+      ]
+    }
+  ]
+}

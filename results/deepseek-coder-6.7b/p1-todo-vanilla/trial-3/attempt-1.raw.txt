@@ -1,0 +1,85 @@
+Sure, here is a simple Todo app using HTML, CSS, and JavaScript. This app allows you to create, read, update, and delete todos.
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .todo-list {
+            margin: 0 auto;
+            width: 50%;
+        }
+
+        .todo-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .todo-item input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        .todo-item button {
+            background-color: #f44336;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .todo-item button:hover {
+            background-color: #da1944;
+        }
+    </style>
+</head>
+<body>
+    <h1>Todo List</h1>
+    <div class="todo-list">
+        <div class="todo-item">
+            <input type="checkbox" id="todo1">
+            <label for="todo1">Buy groceries</label>
+            <button onclick="deleteTodo(1)">Delete</button>
+        </div>
+        <div class="todo-item">
+            <input type="checkbox" id="todo2">
+            <label for="todo2">Learn JavaScript</label>
+            <button onclick="deleteTodo(2)">Delete</button>
+        </div>
+    </div>
+    <input type="text" id="new-todo" placeholder="New todo...">
+    <button onclick="addTodo()">Add Todo</button>
+
+    <script>
+        function addTodo() {
+            var todoInput = document.getElementById('new-todo');
+            var todoText = todoInput.value.trim();
+            if (todoText) {
+                var todoItem = document.createElement('div');
+                todoItem.className = 'todo-item';
+                todoItem.innerHTML = `
+                    <input type="checkbox" id="todo${Date.now()}">
+                    <label for="todo${Date.now()}">${todoText}</label>
+                    <button onclick="deleteTodo(${Date.now()})">Delete</button>
+                `;
+                document.querySelector('.todo-list').appendChild(todoItem);
+                todoInput.value = '';
+            }
+        }
+
+        function deleteTodo(id) {
+            var todoItem = document.getElementById(id);
+            todoItem.remove();
+        }
+    </script>
+</body>
+</html>
+```
+
+This app has a simple UI with a text input for adding new todos and a button to add them. Each todo item is a div with a checkbox, a label, and a delete button. The JavaScript code is in the script tag at the bottom of the body. It defines two functions: `addTodo()` and `deleteTodo(id)`. The `addTodo()` function gets the value of the input, adds a new todo item with that text, and then clears the input. The `deleteTodo(id)` function removes the todo item with the given id.

@@ -1,0 +1,61 @@
+extraction mode: react
+code blocks found: 4
+unterminated (truncated) blocks: 0
+files written: src/App.jsx, src/components/ProductGrid.jsx, src/components/CartPanel.jsx, src/index.css
+result: OK
+extraction decisions:
+  - block 0: wrote src/App.jsx via // filepath: (965 chars, label inside, first line dropped)
+  - block 1: wrote src/components/ProductGrid.jsx via // filepath: (1037 chars, label inside, first line dropped)
+  - block 2: wrote src/components/CartPanel.jsx via // filepath: (687 chars, label inside, first line dropped)
+  - block 3: wrote src/index.css via /* filepath: */ (662 chars, label inside, first line dropped)
+
+$ npm install
+exit code: 0
+
+added 25 packages, and audited 26 packages in 723ms
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ npm run build
+exit code: 0
+
+> vite-react@0.0.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 18 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-Dh-P7RcZ.css    0.53 kB │ gzip:  0.26 kB
+dist/assets/index-CnWXAFDh.js   221.55 kB │ gzip: 69.34 kB
+
+✓ built in 639ms
+
+--- headless Chromium (serving dist/) ---
+URL: http://127.0.0.1:53949/index.html
+console errors: 8
+page errors: 0
+failed requests: 0  (network-only: 0)
+http >=400 responses: 8
+--- findings ---
+[console.error] Failed to load resource: the server responded with a status of 404 (File not found)
+[console.error] Failed to load resource: the server responded with a status of 404 (File not found)
+[console.error] Failed to load resource: the server responded with a status of 404 (File not found)
+[console.error] Failed to load resource: the server responded with a status of 404 (File not found)
+[console.error] Failed to load resource: the server responded with a status of 404 (File not found)
+[console.error] Failed to load resource: the server responded with a status of 404 (File not found)
+[console.error] Failed to load resource: the server responded with a status of 404 (File not found)
+[console.error] Failed to load resource: the server responded with a status of 404 (File not found)
+[http 404] http://127.0.0.1:53949/placeholder2
+[http 404] http://127.0.0.1:53949/placeholder1
+[http 404] http://127.0.0.1:53949/placeholder3
+[http 404] http://127.0.0.1:53949/placeholder5
+[http 404] http://127.0.0.1:53949/placeholder4
+[http 404] http://127.0.0.1:53949/placeholder6
+[http 404] http://127.0.0.1:53949/placeholder7
+[http 404] http://127.0.0.1:53949/placeholder8

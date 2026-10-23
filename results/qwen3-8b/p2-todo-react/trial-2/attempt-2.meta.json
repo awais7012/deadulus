@@ -1,0 +1,89 @@
+{
+  "model": "qwen3:8b",
+  "slug": "qwen3-8b",
+  "provider": "ollama",
+  "ollama_version": "0.40.8",
+  "profile": "react",
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "prompt_id": "p2",
+  "prompt_type": "react",
+  "trial": 2,
+  "attempt": 2,
+  "kind": "repair",
+  "created_at": "2026-10-23T11:53:25+00:00",
+  "params": {
+    "profile": "react",
+    "temperature": 0.2,
+    "seed": 2,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "think": null,
+    "system_prompt": null
+  },
+  "sent_chars": 146,
+  "content_chars": 6793,
+  "response_metadata": {
+    "model": "qwen3:8b",
+    "created_at": "2026-10-23T11:53:17.954419Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 266541781416,
+    "load_duration": 25875875,
+    "prompt_eval_count": 1997,
+    "prompt_eval_duration": 21664802000,
+    "eval_count": 2122,
+    "eval_duration": 244701185000,
+    "logprobs": null,
+    "model_name": "qwen3:8b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 1997,
+    "output_tokens": 2122,
+    "total_tokens": 4119
+  },
+  "token_counts": {
+    "prompt_eval_count": 1997,
+    "eval_count": 2122,
+    "input_tokens": 1997,
+    "output_tokens": 2122
+  },
+  "durations": {
+    "total_duration_ns": 266541781416,
+    "load_duration_ns": 25875875,
+    "prompt_eval_duration_ns": 21664802000,
+    "eval_duration_ns": 244701185000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "context_near_limit": false,
+  "window_used_tokens": 4119,
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/App.jsx",
+      "src/App.css"
+    ],
+    "blocks_total": 2,
+    "unterminated_blocks": 0,
+    "error": null
+  },
+  "check": {
+    "ok": false,
+    "stage": "runtime",
+    "network_only_failures": 0,
+    "console_errors": [],
+    "page_errors": [
+      "[pageerror] useState is not defined"
+    ],
+    "failed_requests": [],
+    "bad_responses": []
+  },
+  "wall_seconds": 266.571
+}

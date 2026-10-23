@@ -1,0 +1,35 @@
+{
+  "attempt": 3,
+  "kind": "repair",
+  "created_at": "2026-10-23T17:55:45+00:00",
+  "gate": "TEMPLATE_DEFAULT active",
+  "ollama_version": "0.40.8",
+  "eval_count": 819,
+  "prompt_eval_count": 1467,
+  "total_duration_ns": 81148084375,
+  "wall_seconds": 81.151,
+  "token_stats": "recorded",
+  "attempt1_source": null,
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/App.jsx",
+      "src/App.css"
+    ],
+    "unterminated": 0,
+    "error": null
+  },
+  "check": {
+    "ok": false,
+    "stage": "runtime",
+    "console_errors": [
+      "[console.error] Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "page_errors": [
+      "[pageerror] Failed to fetch"
+    ],
+    "failed_requests": [
+      "[requestfailed/local] http://localhost:3001/tasks :: net::ERR_CONNECTION_REFUSED"
+    ]
+  }
+}

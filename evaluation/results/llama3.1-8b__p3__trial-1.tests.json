@@ -1,0 +1,60 @@
+{
+  "key": "llama3.1-8b__p3__trial-1",
+  "blind_id": "Z18",
+  "suite": "ecommerce",
+  "trial": 1,
+  "attempt": 1,
+  "mode": "react",
+  "created_at": "2026-10-23T16:42:04+00:00",
+  "features": [
+    {
+      "feature": "E1 grid",
+      "status": "PASS",
+      "detail": "8 products, all with a price and an add control",
+      "locator": "smallest element with price+name, containing an add control",
+      "required": true
+    },
+    {
+      "feature": "E2 add",
+      "status": "FAIL",
+      "detail": "add-to-cart control not clickable: Locator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator(\"button\").first\n    - locator resolved to <button>Add to Cart</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <h2>Product 5</h2> from <div class=\"product\">\u2026</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <h2>Product 5</h2> from <div class=\"product\">\u2026</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    17 \u00d7 waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <h2>Product 5</h2> from <div class=\"product\">\u2026</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E3 increase",
+      "status": "NOT_FOUND",
+      "detail": "could not add a product to the cart",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E4 decrease",
+      "status": "NOT_FOUND",
+      "detail": "could not add products to the cart",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E5 remove",
+      "status": "NOT_FOUND",
+      "detail": "could not add a product to the cart",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E6 total",
+      "status": "NOT_FOUND",
+      "detail": "could not add any product",
+      "locator": "",
+      "required": true
+    }
+  ],
+  "screenshots": [
+    "evaluation/screens/Z18/desktop-initial.png",
+    "evaluation/screens/Z18/mobile-initial.png",
+    "evaluation/screens/Z18/after-2-products-cart.png"
+  ],
+  "server": "vite preview",
+  "url": "http://127.0.0.1:55939/"
+}

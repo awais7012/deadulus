@@ -1,0 +1,46 @@
+{
+  "model": "deepseek-coder:6.7b",
+  "slug": "deepseek-coder-6.7b",
+  "profile": "react",
+  "thinking": "default",
+  "prompt_id": "p3",
+  "prompt_type": "react",
+  "trial": 2,
+  "seed": 2,
+  "attempts_used": 3,
+  "passed": false,
+  "outcome": "UNRESOLVED at cap",
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "runtime",
+      "files": 3,
+      "token_stats": "not recorded"
+    },
+    {
+      "attempt": 2,
+      "check_ok": false,
+      "stage": "template_default",
+      "files": 1,
+      "eval_count": 480,
+      "prompt_eval_count": 1523,
+      "total_duration_ns": 59765398708,
+      "wall_seconds": 59.84
+    },
+    {
+      "attempt": 3,
+      "check_ok": false,
+      "stage": "build",
+      "files": 1,
+      "eval_count": 442,
+      "prompt_eval_count": 2151,
+      "total_duration_ns": 45308847042,
+      "wall_seconds": 45.356
+    }
+  ],
+  "finished_at": "2026-10-23T17:36:37+00:00",
+  "gate": "TEMPLATE_DEFAULT active",
+  "attempt1_source": "results-fixed",
+  "ollama_version": "0.40.8"
+}

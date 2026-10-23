@@ -1,0 +1,123 @@
+I apologize for the oversight. Let's ensure that each code block starts with a filepath comment as required. Here is the complete updated file with the correct filepath comments:
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import './App.css';
+
+const products = [
+  { id: 1, name: 'Product 1', price: 10, image: 'https://via.placeholder.com/150' },
+  { id: 2, name: 'Product 2', price: 20, image: 'https://via.placeholder.com/150' },
+  { id: 3, name: 'Product 3', price: 30, image: 'https://via.placeholder.com/150' },
+  { id: 4, name: 'Product 4', price: 40, image: 'https://via.placeholder.com/150' },
+  { id: 5, name: 'Product 5', price: 50, image: 'https://via.placeholder.com/150' },
+  { id: 6, name: 'Product 6', price: 60, image: 'https://via.placeholder.com/150' },
+  { id: 7, name: 'Product 7', price: 70, image: 'https://via.placeholder.com/150' },
+  { id: 8, name: 'Product 8', price: 80, image: 'https://via.placeholder.com/150' },
+];
+
+const App = () => {
+  const [cart, setCart] = useState({});
+
+  const addToCart = (product) => {
+    if (cart[product.id]) {
+      setCart({
+        ...cart,
+        [product.id]: cart[product.id] + 1,
+      });
+    } else {
+      setCart({
+        ...cart,
+        [product.id]: 1,
+      });
+    }
+  };
+
+  const removeFromCart = (productId) => {
+    setCart((prevCart) => {
+      const updatedCart = { ...prevCart };
+      if (updatedCart[productId] > 1) {
+        updatedCart[productId] -= 1;
+      } else {
+        delete updatedCart[productId];
+      }
+      return updatedCart;
+    });
+  };
+
+  const getTotal = () => {
+    return Object.values(cart).reduce((acc, quantity) => acc + quantity, 0);
+  };
+
+  return (
+    <div className="app">
+      <div className="product-grid">
+        {products.map((product) => (
+          <div key={product.id} className="product">
+            <img src={product.image} alt={product.name} />
+            <h3>{product.name}</h3>
+            <p>${product.price}</p>
+            <button onClick={() => addToCart(product)}>Add to Cart</button>
+          </div>
+        ))}
+      </div>
+      <div className="cart">
+        <h2>Cart</h2>
+        <ul>
+          {Object.entries(cart).map(([productId, quantity]) => (
+            <li key={productId}>
+              {products.find((product) => product.id === parseInt(productId)).name} x {quantity}
+              <button onClick={() => removeFromCart(productId)}>Remove</button>
+            </li>
+          ))}
+        </ul>
+        <p>Total: ${getTotal()}</p>
+      </div>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/App.css
+```css
+.app {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+.cart {
+  width: 300px;
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+.cart ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.cart ul li {
+  margin-bottom: 10px;
+}
+
+.cart button {
+  margin-left: 10px;
+}
+```
+
+Make sure to save these files with the correct file paths and try running the build again. If you encounter any further issues, please provide the error message, and I'll assist you further.

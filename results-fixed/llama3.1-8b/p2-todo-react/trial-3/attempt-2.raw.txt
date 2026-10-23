@@ -1,0 +1,136 @@
+The issue is that the server-side code is trying to serve the API endpoints at the root URL (`/api/todos`), but the client-side code is trying to fetch them from the same URL (`http://127.0.0.1:53901/api/todos`).
+
+To fix this, we need to change the server-side code to serve the API endpoints at a different URL, or use a proxy to forward requests from the client-side to the server-side.
+
+Here's an updated version of the server-side code that serves the API endpoints at a different URL:
+
+**// src/api/todos.js**
+```javascript
+import express from 'express';
+import { v4 as uuidv4 } from 'uuid';
+
+const app = express();
+app.use(express.json());
+
+const todos = [
+  { id: uuidv4(), text: 'Buy milk' },
+  { id: uuidv4(), text: 'Walk the dog' },
+];
+
+app.get('/api/todos', (req, res) => {
+  res.json(todos);
+});
+
+app.post('/api/todos', (req, res) => {
+  const newTodo = { id: uuidv4(), text: req.body.text };
+  todos.push(newTodo);
+  res.json(newTodo);
+});
+
+app.put('/api/todos/:id', (req, res) => {
+  const id = req.params.id;
+  const updatedTodo = todos.find((todo) => todo.id === id);
+  if (updatedTodo) {
+    updatedTodo.text = req.body.text;
+  }
+  res.json(updatedTodo);
+});
+
+app.delete('/api/todos/:id', (req, res) => {
+  const id = req.params.id;
+  const updatedTodos = todos.filter((todo) => todo.id !== id);
+  res.json(updatedTodos);
+});
+
+const PORT = 3000;
+app.listen(PORT, () => {
+  console.log(`Server listening on port ${PORT}`);
+});
+```
+
+However, this will not work because the client-side code is still trying to fetch the API endpoints from the same URL (`http://127.0.0.1:53901/api/todos`).
+
+To fix this, we need to use a proxy to forward requests from the client-side to the server-side. We can do this by adding a `proxy` field to the `vite.config.js` file:
+
+**// vite.config.js**
+```javascript
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  server: {
+    proxy: {
+      '/api': 'http://localhost:3000',
+    },
+  },
+});
+```
+
+This will forward any requests to `/api` to `http://localhost:3000`. We can then update the client-side code to use the proxy URL:
+
+**// src/TodoList.jsx**
+```jsx
+import React, { useState, useEffect } from 'react';
+import TodoForm from './TodoForm';
+import TodoItem from './TodoItem';
+
+function TodoList() {
+  const [todos, setTodos] = useState([]);
+  const [newTodo, setNewTodo] = useState('');
+
+  useEffect(() => {
+    fetch('/api/todos')
+      .then(response => response.json())
+      .then(data => setTodos(data));
+  }, []);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    fetch('/api/todos', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: newTodo }),
+    })
+      .then(() => setNewTodo(''));
+  };
+
+  const handleDelete = (id) => {
+    fetch(`/api/todos/${id}`, { method: 'DELETE' })
+      .then(() => setTodos(todos.filter((todo) => todo.id !== id)));
+  };
+
+  const handleUpdate = (id, text) => {
+    fetch(`/api/todos/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+    })
+      .then(() => setTodos(todos.map((todo) => (todo.id === id ? { ...todo, text } : todo))));
+  };
+
+  return (
+    <div className="todo-list">
+      <h2>Todo List</h2>
+      <TodoForm
+        newTodo={newTodo}
+        setNewTodo={setNewTodo}
+        handleSubmit={handleSubmit}
+      />
+      <ul>
+        {todos.map((todo) => (
+          <TodoItem
+            key={todo.id}
+            id={todo.id}
+            text={todo.text}
+            handleDelete={handleDelete}
+            handleUpdate={handleUpdate}
+          />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default TodoList;
+```
+
+This should fix the issue and allow the client-side code to fetch the API endpoints from the proxy URL.

@@ -1,0 +1,41 @@
+{
+  "model": "deepseek-coder:6.7b",
+  "slug": "deepseek-coder-6.7b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "p2",
+  "prompt_type": "react",
+  "trial": 1,
+  "seed": 1,
+  "attempts_used": 1,
+  "passed": true,
+  "outcome": "passed",
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": true,
+      "stage": "ok",
+      "truncated": false,
+      "truncated_inferred": false,
+      "done_reason": "stop",
+      "eval_count": 566,
+      "prompt_eval_count": 198,
+      "total_duration_ns": 59166630750,
+      "wall_seconds": 59.18,
+      "extraction_ok": true,
+      "unterminated_blocks": 0,
+      "files": [
+        "src/App.jsx",
+        "src/TodoList.jsx"
+      ],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "timeout": false
+    }
+  ],
+  "finished_at": "2026-10-23T01:13:49+00:00",
+  "open_path": "results/deepseek-coder-6.7b/p2-todo-react/trial-1/attempt-1/dist  (serve: python3 -m http.server 8899 --directory /Users/apple/coding/fyp-research/langchain-baseline/results/deepseek-coder-6.7b/p2-todo-react/trial-1/attempt-1)"
+}

@@ -1,0 +1,65 @@
+{
+  "model": "deepseek-coder:6.7b",
+  "slug": "deepseek-coder-6.7b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "p3",
+  "prompt_type": "react",
+  "trial": 1,
+  "seed": 1,
+  "attempts_used": 2,
+  "passed": true,
+  "outcome": "passed",
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "runtime",
+      "truncated": false,
+      "truncated_inferred": false,
+      "done_reason": "stop",
+      "eval_count": 1359,
+      "prompt_eval_count": 221,
+      "total_duration_ns": 115738695708,
+      "wall_seconds": 115.755,
+      "extraction_ok": true,
+      "unterminated_blocks": 0,
+      "files": [
+        "src/App.jsx",
+        "src/components/ProductGrid.jsx",
+        "src/components/CartPanel.jsx",
+        "src/index.css"
+      ],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "timeout": false,
+      "ollama_version": "0.40.8"
+    },
+    {
+      "attempt": 2,
+      "check_ok": true,
+      "stage": "ok",
+      "truncated": false,
+      "truncated_inferred": false,
+      "done_reason": "stop",
+      "eval_count": 622,
+      "prompt_eval_count": 1799,
+      "total_duration_ns": 71819582584,
+      "wall_seconds": 71.856,
+      "extraction_ok": true,
+      "unterminated_blocks": 0,
+      "files": [
+        "src/components/ProductGrid.jsx"
+      ],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "timeout": false,
+      "ollama_version": "0.40.8"
+    }
+  ],
+  "finished_at": "2026-10-23T12:51:50+00:00",
+  "open_path": "results/deepseek-coder-6.7b/p3-storefront/trial-1/attempt-2/dist  (serve: python3 -m http.server 8899 --directory /Users/apple/coding/fyp-research/langchain-baseline/results/deepseek-coder-6.7b/p3-storefront/trial-1/attempt-2)"
+}

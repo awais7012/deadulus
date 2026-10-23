@@ -1,0 +1,86 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "provider": "ollama",
+  "ollama_version": "0.40.8",
+  "profile": "react",
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "prompt_id": "p2",
+  "prompt_type": "react",
+  "trial": 2,
+  "attempt": 2,
+  "kind": "repair",
+  "created_at": "2026-10-23T11:14:07+00:00",
+  "params": {
+    "profile": "react",
+    "temperature": 0.2,
+    "seed": 2,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "think": null,
+    "system_prompt": null
+  },
+  "sent_chars": 3476,
+  "content_chars": 1056,
+  "response_metadata": {
+    "model": "qwen2.5-coder:7b",
+    "created_at": "2026-10-23T11:14:03.915008Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 32738090792,
+    "load_duration": 7497667,
+    "prompt_eval_count": 2024,
+    "prompt_eval_duration": 9619261000,
+    "eval_count": 302,
+    "eval_duration": 23097294000,
+    "logprobs": null,
+    "model_name": "qwen2.5-coder:7b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 2024,
+    "output_tokens": 302,
+    "total_tokens": 2326
+  },
+  "token_counts": {
+    "prompt_eval_count": 2024,
+    "eval_count": 302,
+    "input_tokens": 2024,
+    "output_tokens": 302
+  },
+  "durations": {
+    "total_duration_ns": 32738090792,
+    "load_duration_ns": 7497667,
+    "prompt_eval_duration_ns": 9619261000,
+    "eval_duration_ns": 23097294000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "context_near_limit": false,
+  "window_used_tokens": 2326,
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/App.css"
+    ],
+    "blocks_total": 1,
+    "unterminated_blocks": 0,
+    "error": null
+  },
+  "check": {
+    "ok": false,
+    "stage": "build",
+    "network_only_failures": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": []
+  },
+  "wall_seconds": 32.746
+}

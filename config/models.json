@@ -1,0 +1,76 @@
+{
+  "note": "Provider-agnostic model registry. 'provider' selects the LangChain chat client in runner/run.py. Five local ollama configs; the openrouter entry stays disabled. Parameters live in 'profiles'.",
+  "sampling": {
+    "temperature": 0.2,
+    "num_ctx": 8192,
+    "num_predict": 4096,
+    "seed_rule": "seed = trial number (1, 2, 3)",
+    "note": "Fixed for every model and every prompt. num_ctx/num_predict/seed are Ollama keywords and are NOT sent to OpenRouter (see provider_params)."
+  },
+  "models": [
+    {
+      "provider": "ollama",
+      "tag": "qwen2.5-coder:7b",
+      "slug": "qwen2.5-coder-7b",
+      "base_url": "http://localhost:11434",
+      "enabled": true
+    },
+    {
+      "provider": "ollama",
+      "tag": "qwen3:8b",
+      "slug": "qwen3-8b",
+      "base_url": "http://localhost:11434",
+      "enabled": true,
+      "thinking": "on-by-default",
+      "thinking_note": "Qwen3 native default is thinking ON; the 'think' field is never sent so the default applies. Reasoning tokens consume num_predict."
+    },
+    {
+      "provider": "ollama",
+      "tag": "llama3.1:8b",
+      "slug": "llama3.1-8b",
+      "base_url": "http://localhost:11434",
+      "enabled": true
+    },
+    {
+      "provider": "ollama",
+      "tag": "deepseek-coder:6.7b",
+      "slug": "deepseek-coder-6.7b",
+      "base_url": "http://localhost:11434",
+      "enabled": true
+    },
+    {
+      "provider": "ollama",
+      "tag": "qwen3:8b",
+      "slug": "qwen3-8b-nothink",
+      "base_url": "http://localhost:11434",
+      "enabled": true,
+      "reasoning": false,
+      "note": "Same Ollama tag as qwen3:8b; thinking OFF via ChatOllama(reasoning=False), which sends Ollama think:false. Reported as its own row, never merged with qwen3:8b's default row. Runs P1 (p1 profile) and the React prompts (react profile)."
+    },
+    {
+      "provider": "openrouter",
+      "tag": "TODO-set-model-id",
+      "slug": "openrouter-placeholder",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "enabled": false,
+      "provider_params": {
+        "note": "ChatOpenAI does not accept Ollama's num_ctx/num_predict. When enabled, only temperature (and seed where the provider honours it) are sent. This difference must be stated in the report if the OpenRouter stage is run."
+      }
+    }
+  ],
+  "profiles": {
+    "p1": {
+      "temperature": 0.2,
+      "num_ctx": 8192,
+      "num_predict": 4096,
+      "note": "P1 profile. Kept for P1 and for the qwen3-8b-nothink P1 runs."
+    },
+    "react": {
+      "temperature": 0.2,
+      "num_ctx": 12288,
+      "num_predict": 8192,
+      "note": "React profile. num_ctx lowered from the specified 16384 to 12288 on 2026-10-22 because deepseek-coder:6.7b did not fit 100% on GPU at 16384 (pre-flight, operator-approved). Applies to all five configs."
+    }
+  }
+}

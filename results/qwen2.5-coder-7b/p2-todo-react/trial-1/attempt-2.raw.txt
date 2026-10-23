@@ -1,0 +1,54 @@
+The error you're encountering is due to a syntax issue in your CSS file. Specifically, there seems to be an extra space in a pseudo-element declaration. Let's fix the CSS file and ensure it's correctly formatted.
+
+// filepath: src/App.css
+```css
+.App {
+  font-family: Arial, sans-serif;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.todo-form {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.todo-form input {
+  flex: 1;
+  padding: 10px;
+  margin-right: 10px;
+}
+
+.todo-form button {
+  padding: 10px;
+}
+
+.todo-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.todo-item input {
+  flex: 1;
+  padding: 5px;
+  margin-right: 10px;
+}
+
+.todo-item button {
+  padding: 5px 10px;
+}
+```
+
+This CSS file should be correctly formatted and should resolve the syntax error you're encountering. Make sure to replace the existing `src/App.css` file with this updated version and try building your project again.

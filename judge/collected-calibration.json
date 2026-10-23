@@ -1,0 +1,372 @@
+{
+  "D4": {
+    "label": "D4",
+    "model": "deepseek-coder-6.7b",
+    "prompt_id": "p1",
+    "trial": 1,
+    "artifact": "results/deepseek-coder-6.7b/p1-todo-vanilla/trial-1/attempt-1",
+    "ui_runs": [
+      2,
+      null
+    ],
+    "ux_runs": [
+      4,
+      null
+    ],
+    "ui_mean": 2.0,
+    "ux_mean": 4.0,
+    "ui_reason": [
+      "Unstyled default HTML: black text on plain white, default browser h1, a bare native input and a default grey Add button. No container, card, colour, or spacing system."
+    ],
+    "ux_reason": [
+      "Usable but with poor feedback: the heading is flush left while the form block is offset, input and button are cramped together, and there is no empty-state message when the list is empty."
+    ],
+    "issues": [
+      [
+        "no styling at all (default browser controls and typography)",
+        "heading and form misaligned / no layout container",
+        "no empty-state message when there are no todos"
+      ]
+    ],
+    "runs_present": 1
+  },
+  "E1": {
+    "label": "E1",
+    "model": "deepseek-coder-6.7b",
+    "prompt_id": "p1",
+    "trial": 2,
+    "artifact": "results/deepseek-coder-6.7b/p1-todo-vanilla/trial-2/attempt-1",
+    "ui_runs": [
+      4,
+      null
+    ],
+    "ux_runs": [
+      2,
+      null
+    ],
+    "ui_mean": 4.0,
+    "ux_mean": 2.0,
+    "ui_reason": [
+      "Some basic styling exists (red Delete buttons, checkbox rows, row dividers) but with clear flaws: the list is indented relative to the left-aligned heading, delete buttons form a ragged non-aligned column, and dividers are inconsistent."
+    ],
+    "ux_reason": [
+      "Barely usable as a todo app: only checkboxes and Delete buttons are present, with no text input and no add control anywhere, so new todos cannot be created. The page is mostly empty space."
+    ],
+    "issues": [
+      [
+        "no add control / no text input to create a todo",
+        "heading and list misaligned; delete buttons ragged",
+        "large empty areas, no container or empty-state messaging"
+      ]
+    ],
+    "runs_present": 1
+  },
+  "E9": {
+    "label": "E9",
+    "model": "deepseek-coder-6.7b",
+    "prompt_id": "p1",
+    "trial": 3,
+    "artifact": "results/deepseek-coder-6.7b/p1-todo-vanilla/trial-3/attempt-1",
+    "ui_runs": [
+      4,
+      null
+    ],
+    "ux_runs": [
+      4,
+      null
+    ],
+    "ui_mean": 4.0,
+    "ux_mean": 4.0,
+    "ui_reason": [
+      "Basic styling with clear flaws: red Delete buttons and row dividers give some design, but the add-input row sits far left while the list is centred/indented, item text is centred rather than aligned to the checkbox column, and button styles are inconsistent (heavy red vs small grey)."
+    ],
+    "ux_reason": [
+      "Usable with confusing layout: a text input and Add Todo button exist alongside checkboxes and Delete buttons, but their placement is decoupled from the list and there is no empty state, count or filter feedback."
+    ],
+    "issues": [
+      [
+        "add-input row misaligned and far from the list",
+        "todo text centred, not aligned with its checkbox",
+        "large empty regions, no container or empty state"
+      ]
+    ],
+    "runs_present": 1
+  },
+  "F1": {
+    "label": "F1",
+    "model": "llama3.1-8b",
+    "prompt_id": "p1",
+    "trial": 1,
+    "artifact": "results/llama3.1-8b/p1-todo-vanilla/trial-1/attempt-1",
+    "ui_runs": [
+      6,
+      null
+    ],
+    "ux_runs": [
+      5,
+      null
+    ],
+    "ui_mean": 6.0,
+    "ux_mean": 5.0,
+    "ui_reason": [
+      "Clean and consistent: a centred rounded card with a shadow, a dark charcoal header bar, and a matching dark Add Task button on a light grey page. Minor nits only (square button/header corners against a rounded card, header inset with a white margin)."
+    ],
+    "ux_reason": [
+      "The add form is clear and workable, but the initial state shows no list and no empty-state message, so it is unclear whether the list is empty or absent; much of the viewport is unused, especially on mobile."
+    ],
+    "issues": [
+      [
+        "no empty-state message when the list is empty",
+        "inconsistent corner treatments (square button/header vs rounded card)",
+        "form row does not fill the card width"
+      ]
+    ],
+    "runs_present": 1
+  },
+  "G4": {
+    "label": "G4",
+    "model": "llama3.1-8b",
+    "prompt_id": "p1",
+    "trial": 2,
+    "artifact": "results/llama3.1-8b/p1-todo-vanilla/trial-2/attempt-1",
+    "ui_runs": [
+      3,
+      null
+    ],
+    "ux_runs": [
+      3,
+      null
+    ],
+    "ui_mean": 3.0,
+    "ux_mean": 3.0,
+    "ui_reason": [
+      "A styled card (rounded, shadowed, green action buttons) but a visibly BROKEN render: raw array/PHP source text is dumped into the page in body font, the todo titles never render, and that text overflows and is clipped at the card edges."
+    ],
+    "ux_reason": [
+      "Barely usable: the list shows only a checkbox and a Delete button with no task text, so the content is unreadable, and the leaked source code is not flagged as an error. Add/Delete controls do exist."
+    ],
+    "issues": [
+      [
+        "raw source-code/array dump leaked into the UI",
+        "list item titles missing (only checkbox + Delete)",
+        "text overflows and is clipped at the card edges"
+      ]
+    ],
+    "runs_present": 1
+  },
+  "H1": {
+    "label": "H1",
+    "model": "llama3.1-8b",
+    "prompt_id": "p1",
+    "trial": 3,
+    "artifact": "results/llama3.1-8b/p1-todo-vanilla/trial-3/attempt-1",
+    "ui_runs": [
+      6,
+      null
+    ],
+    "ux_runs": [
+      5,
+      null
+    ],
+    "ui_mean": 6.0,
+    "ux_mean": 5.0,
+    "ui_reason": [
+      "Clean and consistent: a dark header bar, a centred column of two equally wide rounded white cards, consistent headings, input and full-width dark primary button. Minimal but nothing notably wrong; no accent colour and a lot of unused space."
+    ],
+    "ux_reason": [
+      "The add form is clear and workable, but the list card is completely empty with no empty-state message or count, and the page is dominated by unused background."
+    ],
+    "issues": [
+      [
+        "no empty-state message in the (empty) list card",
+        "large unused areas below the cards",
+        "no focus/hover states visible"
+      ]
+    ],
+    "runs_present": 1
+  },
+  "H4": {
+    "label": "H4",
+    "model": "qwen2.5-coder-7b",
+    "prompt_id": "p1",
+    "trial": 1,
+    "artifact": "results/qwen2.5-coder-7b/p1-todo-vanilla/trial-1/attempt-1",
+    "ui_runs": [
+      6,
+      null
+    ],
+    "ux_runs": [
+      5,
+      null
+    ],
+    "ui_mean": 6.0,
+    "ux_mean": 5.0,
+    "ui_reason": [
+      "Clean and consistent minimalist card: centred white card with shadow, bold centred heading, full-width input and a green primary button, even spacing. Nothing notably wrong, though it is very plain and the card is bottom-heavy with empty space."
+    ],
+    "ux_reason": [
+      "The single add flow is clear and workable, but the initial state shows only the form with a large empty region and no empty-state message, so it is unclear whether a list exists."
+    ],
+    "issues": [
+      [
+        "no empty-state message or list visible in the initial state",
+        "button much narrower than the input beneath it (minor asymmetry)",
+        "large unused whitespace above and below the card"
+      ]
+    ],
+    "runs_present": 1
+  },
+  "K2": {
+    "label": "K2",
+    "model": "qwen2.5-coder-7b",
+    "prompt_id": "p1",
+    "trial": 2,
+    "artifact": "results/qwen2.5-coder-7b/p1-todo-vanilla/trial-2/attempt-1",
+    "ui_runs": [
+      6,
+      null
+    ],
+    "ux_runs": [
+      5,
+      null
+    ],
+    "ui_mean": 6.0,
+    "ux_mean": 5.0,
+    "ui_reason": [
+      "Clean and readable: a centred white card with a subtle shadow, centred bold 'Todo App' heading, a labelled input and a green primary button on a light grey background. Good contrast, consistent typography; composition is top-heavy with a narrow container."
+    ],
+    "ux_reason": [
+      "The add flow is clear (label, input, button), but the initial state shows no list and no empty-state message and most of the viewport is unused, so there is no feedback about whether items exist."
+    ],
+    "issues": [
+      [
+        "no empty-state message; list area is blank",
+        "card not vertically centred, most of the page unused",
+        "button left-aligned and small relative to the input"
+      ]
+    ],
+    "runs_present": 1
+  },
+  "U5": {
+    "label": "U5",
+    "model": "qwen2.5-coder-7b",
+    "prompt_id": "p1",
+    "trial": 3,
+    "artifact": "results/qwen2.5-coder-7b/p1-todo-vanilla/trial-3/attempt-1",
+    "ui_runs": [
+      6,
+      null
+    ],
+    "ux_runs": [
+      5,
+      null
+    ],
+    "ui_mean": 6.0,
+    "ux_mean": 5.0,
+    "ui_reason": [
+      "Clean and balanced: a vertically centred white card with rounded corners and shadow, centred bold heading, an input and a full-width green primary button matched in width. Good contrast; minimal but nothing notably wrong."
+    ],
+    "ux_reason": [
+      "The single add flow is clear and workable, but the card shows no list and no empty-state message, so there is no feedback about existing items and the page reads as sparse."
+    ],
+    "issues": [
+      [
+        "no empty-state message or visible list",
+        "very large unused background around a small card",
+        "no visible focus styling on the input"
+      ]
+    ],
+    "runs_present": 1
+  },
+  "X6": {
+    "label": "X6",
+    "model": "qwen3-8b",
+    "prompt_id": "p1",
+    "trial": 1,
+    "artifact": "results/qwen3-8b/p1-todo-vanilla/trial-1/attempt-2",
+    "ui_runs": [
+      0,
+      null
+    ],
+    "ux_runs": [
+      0,
+      null
+    ],
+    "ui_mean": 0.0,
+    "ux_mean": 0.0,
+    "ui_reason": [
+      "Blank render: both the desktop and mobile captures show only a smooth light blue-grey page gradient with no text, controls, list or structure of any kind."
+    ],
+    "ux_reason": [
+      "Unusable: nothing is rendered, so there is no interface to interact with."
+    ],
+    "issues": [
+      [
+        "completely blank page (background gradient only)"
+      ]
+    ],
+    "runs_present": 1
+  },
+  "Y9": {
+    "label": "Y9",
+    "model": "qwen3-8b",
+    "prompt_id": "p1",
+    "trial": 2,
+    "artifact": "results/qwen3-8b/p1-todo-vanilla/trial-2/attempt-2",
+    "ui_runs": [
+      6,
+      null
+    ],
+    "ux_runs": [
+      5,
+      null
+    ],
+    "ui_mean": 6.0,
+    "ux_mean": 5.0,
+    "ui_reason": [
+      "Clean, consistent card UI: centred white card with soft shadow on a light slate background, bold centred heading, and a green primary button matched in height to the input. Nothing notably wrong; the card reads as top-heavy above a large empty canvas."
+    ],
+    "ux_reason": [
+      "The add flow is clear, but there is no list container and no empty-state message, so a user cannot tell whether tasks would appear here; large unused space."
+    ],
+    "issues": [
+      [
+        "no empty-state message or visible list container",
+        "card top-heavy, most of the canvas unused",
+        "no focus/hover indication visible"
+      ]
+    ],
+    "runs_present": 1
+  },
+  "Z4": {
+    "label": "Z4",
+    "model": "qwen3-8b",
+    "prompt_id": "p1",
+    "trial": 3,
+    "artifact": "results/qwen3-8b/p1-todo-vanilla/trial-3/attempt-2",
+    "ui_runs": [
+      6,
+      null
+    ],
+    "ux_runs": [
+      7,
+      null
+    ],
+    "ui_mean": 6.0,
+    "ux_mean": 7.0,
+    "ui_reason": [
+      "Clean, consistent card: centred white card with shadow, large bold centred heading, an input+green Add button row, and clear type hierarchy on a light grey background. The only notable niggle is that the card sits high with a large empty area below."
+    ],
+    "ux_reason": [
+      "Clear and workable AND it provides an empty state ('No tasks yet. Add one above!'), so the user knows what to do; no further feedback or error states exist yet."
+    ],
+    "issues": [
+      [
+        "card near the top with a large unused area below",
+        "no focus state visible on the input",
+        "empty-state text is small and low-contrast"
+      ]
+    ],
+    "runs_present": 1
+  }
+}

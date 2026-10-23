@@ -1,0 +1,66 @@
+The error you're encountering is due to the fact that the backend server is not running. The todo app is trying to fetch data from `http://localhost:3001/tasks`, but since no server is running on that port, it fails.
+
+To fix this, you need to set up a backend server that can handle the CRUD operations. For simplicity, I'll use a Node.js server with Express.
+
+First, create a new file `server.js` in the root of your project:
+
+// filepath: server.js
+```javascript
+const express = require('express');
+const bodyParser = require('body-parser');
+const app = express();
+const port = 3001;
+
+app.use(bodyParser.json());
+
+let tasks = [];
+
+app.get('/tasks', (req, res) => {
+  res.json(tasks);
+});
+
+app.post('/tasks', (req, res) => {
+  const newTask = { id: Date.now(), task: req.body.task };
+  tasks.push(newTask);
+  res.status(201).json(newTask);
+});
+
+app.put('/tasks/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const updatedTask = req.body.task;
+  tasks = tasks.map((task) => (task.id === id ? { ...task, task: updatedTask } : task));
+  res.json({ id, task: updatedTask });
+});
+
+app.delete('/tasks/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  tasks = tasks.filter((task) => task.id !== id);
+  res.status(204).send();
+});
+
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`);
+});
+```
+
+Next, install the required dependencies:
+
+```bash
+npm install express body-parser
+```
+
+Now, start the server:
+
+```bash
+node server.js
+```
+
+You should see the message `Server running at http://localhost:3001`.
+
+Finally, run your React app again:
+
+```bash
+npm run dev
+```
+
+This should resolve the `net::ERR_CONNECTION_REFUSED` error and allow your todo app to interact with the backend server.

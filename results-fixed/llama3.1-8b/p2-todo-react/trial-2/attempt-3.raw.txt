@@ -1,0 +1,49 @@
+The error is due to the fact that the `vite` command is not recognized in your system. This is because Vite is not installed globally.
+
+To fix this, you need to install Vite globally using npm or yarn. Run the following command in your terminal:
+```
+npm install -g vite
+```
+or
+```
+yarn global add vite
+```
+This will install Vite globally and make the `vite` command available in your system.
+
+After installing Vite globally, you should be able to run the `vite build` command without any errors.
+
+Here are the complete updated files:
+
+**// package.json**
+```json
+{
+  "name": "vite-react",
+  "version": "0.0.0",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "axios": "^0.27.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}
+```
+
+**// vite.config.js**
+```javascript
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  build: {
+    rollupOptions: {
+      external: ['axios'],
+    },
+  },
+});
+```
+
+Note that I also added `react` and `react-dom` to the `dependencies` in `package.json`, as they are required for the React project.

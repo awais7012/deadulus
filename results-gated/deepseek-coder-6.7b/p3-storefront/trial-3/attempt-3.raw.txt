@@ -1,0 +1,58 @@
+It seems like you're trying to use the code I provided in a project that doesn't have the necessary files and components. The error message you're seeing suggests that the `ProductGrid` component is not reachable from `src/App.jsx`.
+
+This could be due to a few reasons:
+
+1. The `ProductGrid` component is not being imported correctly.
+2. The `ProductGrid` component is not being used in `App.jsx`.
+3. The `ProductGrid` component is not being rendered by `App.jsx`.
+
+Let's assume you have `ProductGrid` and `CartPanel` components in your project and they are correctly imported and used in `App.jsx`. Here's how you can modify `src/App.jsx` to use these components:
+
+```jsx
+// filepath: src/App.jsx
+import React, { useState } from 'react';
+import ProductGrid from './components/ProductGrid';
+import CartPanel from './components/CartPanel';
+
+function App() {
+  const [cartItems, setCartItems] = useState([]);
+
+  const addToCart = (product) => {
+    setCartItems((prevItems) => [...prevItems, product]);
+  };
+
+  const updateCartItem = (product, quantity) => {
+    setCartItems((prevItems) => {
+      return prevItems.map((item) => {
+        if (item.id === product.id) {
+          return { ...product, quantity };
+        }
+        return item;
+      });
+    });
+  };
+
+  const removeFromCart = (product) => {
+    setCartItems((prevItems) => {
+      return prevItems.filter((item) => item.id !== product.id);
+    });
+  };
+
+  return (
+    <div className="app">
+      <ProductGrid addToCart={addToCart} />
+      <CartPanel
+        items={cartItems}
+        updateItem={updateCartItem}
+        removeItem={removeFromCart}
+      />
+    </div>
+  );
+}
+
+export default App;
+```
+
+In this code, `ProductGrid` and `CartPanel` are imported from their respective files and used in the `App` component. The `addToCart`, `updateCartItem`, and `removeFromCart` functions are passed as props to `ProductGrid` and used in `CartPanel`.
+
+Please ensure that the paths to the `ProductGrid` and `CartPanel` components in the import statements match the actual location of these files in your project.

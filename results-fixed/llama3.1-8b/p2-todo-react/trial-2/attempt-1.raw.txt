@@ -1,0 +1,237 @@
+Here is a simple Todo App in React JS with good UI and UX, interactive, and performing full CRUD operations.
+
+**// src/App.jsx**
+```jsx
+import React from 'react';
+import TodoList from './TodoList';
+import TodoForm from './TodoForm';
+
+function App() {
+  return (
+    <div className="app">
+      <h1>Todo App</h1>
+      <TodoList />
+      <TodoForm />
+    </div>
+  );
+}
+
+export default App;
+```
+
+**// src/TodoList.jsx**
+```jsx
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+
+function TodoList() {
+  const [todos, setTodos] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    axios.get('/api/todos')
+      .then(response => {
+        setTodos(response.data);
+        setLoading(false);
+      })
+      .catch(error => {
+        console.error(error);
+      });
+  }, []);
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
+  return (
+    <div className="todo-list">
+      <h2>Todo List</h2>
+      <ul>
+        {todos.map(todo => (
+          <li key={todo.id}>
+            <span>{todo.title}</span>
+            <button onClick={() => deleteTodo(todo.id)}>Delete</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function deleteTodo(id) {
+  axios.delete(`/api/todos/${id}`)
+    .then(() => {
+      window.location.reload();
+    })
+    .catch(error => {
+      console.error(error);
+    });
+}
+
+export default TodoList;
+```
+
+**// src/TodoForm.jsx**
+```jsx
+import React, { useState } from 'react';
+import axios from 'axios';
+
+function TodoForm() {
+  const [title, setTitle] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = e => {
+    e.preventDefault();
+    setLoading(true);
+    axios.post('/api/todos', { title })
+      .then(() => {
+        window.location.reload();
+      })
+      .catch(error => {
+        console.error(error);
+      });
+  };
+
+  return (
+    <div className="todo-form">
+      <h2>Add Todo</h2>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          value={title}
+          onChange={e => setTitle(e.target.value)}
+          placeholder="Title"
+        />
+        <button type="submit" disabled={loading}>
+          {loading ? 'Loading...' : 'Add Todo'}
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export default TodoForm;
+```
+
+**// src/api/todos.js**
+```javascript
+import express from 'express';
+import axios from 'axios';
+
+const app = express();
+app.use(express.json());
+
+const todos = [
+  { id: 1, title: 'Todo 1' },
+  { id: 2, title: 'Todo 2' },
+  { id: 3, title: 'Todo 3' },
+];
+
+app.get('/api/todos', (req, res) => {
+  res.json(todos);
+});
+
+app.post('/api/todos', (req, res) => {
+  const newTodo = { id: todos.length + 1, title: req.body.title };
+  todos.push(newTodo);
+  res.json(newTodo);
+});
+
+app.delete('/api/todos/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const index = todos.findIndex(todo => todo.id === id);
+  if (index !== -1) {
+    todos.splice(index, 1);
+  }
+  res.json({ message: 'Todo deleted' });
+});
+
+const port = 3000;
+app.listen(port, () => {
+  console.log(`Server listening on port ${port}`);
+});
+```
+
+**// src/index.jsx**
+```jsx
+import React from 'react';
+import ReactDOM from 'react-dom';
+import App from './App';
+
+ReactDOM.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+  document.getElementById('root')
+);
+```
+
+**// src/index.css**
+```css
+body {
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #f7f7f7;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.todo-list {
+  margin-bottom: 20px;
+}
+
+.todo-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-list li {
+  margin-bottom: 10px;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.todo-list li span {
+  font-weight: bold;
+}
+
+.todo-list li button {
+  margin-left: 10px;
+}
+
+.todo-form {
+  margin-bottom: 20px;
+}
+
+.todo-form input[type="text"] {
+  width: 100%;
+  height: 40px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+}
+
+.todo-form button[type="submit"] {
+  width: 100%;
+  height: 40px;
+  padding: 10px;
+  font-size: 16px;
+  background-color: #4CAF50;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.todo-form button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+```
+
+This code creates a simple Todo App with CRUD operations. The app has a list of todos, a form to add new todos, and buttons to delete existing todos. The app uses a JSON file to store the todos, but in a real-world application, you would use a database.

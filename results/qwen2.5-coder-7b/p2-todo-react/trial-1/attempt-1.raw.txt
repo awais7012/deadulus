@@ -1,0 +1,182 @@
+Sure! Below are the files you need to create or replace in your Vite + React project to build a simple, interactive, and user-friendly to-do app that performs full CRUD operations.
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+const App = () => {
+  const [todos, setTodos] = useState([]);
+  const [newTodo, setNewTodo] = useState('');
+
+  useEffect(() => {
+    fetchTodos();
+  }, []);
+
+  const fetchTodos = async () => {
+    const response = await fetch('/api/todos');
+    const data = await response.json();
+    setTodos(data);
+  };
+
+  const addTodo = async () => {
+    if (newTodo.trim() === '') return;
+    const response = await fetch('/api/todos', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ text: newTodo }),
+    });
+    const data = await response.json();
+    setTodos([...todos, data]);
+    setNewTodo('');
+  };
+
+  const updateTodo = async (id, text) => {
+    const response = await fetch(`/api/todos/${id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ text }),
+    });
+    const data = await response.json();
+    setTodos(todos.map(todo => (todo.id === id ? data : todo)));
+  };
+
+  const deleteTodo = async (id) => {
+    await fetch(`/api/todos/${id}`, {
+      method: 'DELETE',
+    });
+    setTodos(todos.filter(todo => todo.id !== id));
+  };
+
+  return (
+    <div className="App">
+      <h1>Todo App</h1>
+      <div className="todo-form">
+        <input
+          type="text"
+          value={newTodo}
+          onChange={(e) => setNewTodo(e.target.value)}
+          placeholder="Add a new todo"
+        />
+        <button onClick={addTodo}>Add</button>
+      </div>
+      <ul className="todo-list">
+        {todos.map(todo => (
+          <li key={todo.id} className="todo-item">
+            <input
+              type="text"
+              value={todo.text}
+              onChange={(e) => updateTodo(todo.id, e.target.value)}
+            />
+            <button onClick={() => deleteTodo(todo.id)}>Delete</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/App.css
+```css
+.App {
+  font-family: Arial, sans-serif;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.todo-form {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.todo-form input {
+  flex: 1;
+  padding: 10px;
+  margin-right: 10px;
+}
+
+.todo-form button {
+  padding: 10px;
+}
+
+.todo-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.todo-item input {
+  flex: 1;
+  padding: 5px;
+  margin-right: 10px;
+}
+
+.todo-item button {
+  padding: 5px 10px;
+}
+```
+
+// filepath: src/server.js
+```js
+const express = require('express');
+const bodyParser = require('body-parser');
+const app = express();
+const port = 3000;
+
+app.use(bodyParser.json());
+
+let todos = [];
+
+app.get('/api/todos', (req, res) => {
+  res.json(todos);
+});
+
+app.post('/api/todos', (req, res) => {
+  const newTodo = {
+    id: Date.now(),
+    text: req.body.text,
+  };
+  todos.push(newTodo);
+  res.status(201).json(newTodo);
+});
+
+app.put('/api/todos/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const updatedTodo = {
+    id,
+    text: req.body.text,
+  };
+  todos = todos.map(todo => (todo.id === id ? updatedTodo : todo));
+  res.json(updatedTodo);
+});
+
+app.delete('/api/todos/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  todos = todos.filter(todo => todo.id !== id);
+  res.status(204).send();
+});
+
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`);
+});
+```
+
+This setup includes a basic React app that communicates with a simple Node.js server using Express. The server handles CRUD operations for the to-do items. The React app provides a user-friendly interface for adding, updating, and deleting to-do items.

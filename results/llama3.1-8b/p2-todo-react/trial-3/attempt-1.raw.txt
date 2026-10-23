@@ -1,0 +1,212 @@
+Here is a simple Todo App in React JS with CRUD operations.
+
+**// src/App.jsx**
+```jsx
+import React from 'react';
+import './App.css';
+import TodoList from './TodoList';
+
+function App() {
+  return (
+    <div className="app">
+      <h1>Todo App</h1>
+      <TodoList />
+    </div>
+  );
+}
+
+export default App;
+```
+
+**// src/TodoList.jsx**
+```jsx
+import React, { useState, useEffect } from 'react';
+import TodoForm from './TodoForm';
+import TodoItem from './TodoItem';
+
+function TodoList() {
+  const [todos, setTodos] = useState([]);
+  const [newTodo, setNewTodo] = useState('');
+
+  useEffect(() => {
+    fetch('/api/todos')
+      .then(response => response.json())
+      .then(data => setTodos(data));
+  }, []);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    fetch('/api/todos', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: newTodo }),
+    })
+      .then(() => setNewTodo(''));
+  };
+
+  const handleDelete = (id) => {
+    fetch(`/api/todos/${id}`, { method: 'DELETE' })
+      .then(() => setTodos(todos.filter((todo) => todo.id !== id)));
+  };
+
+  const handleUpdate = (id, text) => {
+    fetch(`/api/todos/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+    })
+      .then(() => setTodos(todos.map((todo) => (todo.id === id ? { ...todo, text } : todo))));
+  };
+
+  return (
+    <div className="todo-list">
+      <h2>Todo List</h2>
+      <TodoForm
+        newTodo={newTodo}
+        setNewTodo={setNewTodo}
+        handleSubmit={handleSubmit}
+      />
+      <ul>
+        {todos.map((todo) => (
+          <TodoItem
+            key={todo.id}
+            id={todo.id}
+            text={todo.text}
+            handleDelete={handleDelete}
+            handleUpdate={handleUpdate}
+          />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default TodoList;
+```
+
+**// src/TodoForm.jsx**
+```jsx
+import React from 'react';
+
+function TodoForm({ newTodo, setNewTodo, handleSubmit }) {
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        type="text"
+        value={newTodo}
+        onChange={(event) => setNewTodo(event.target.value)}
+        placeholder="Add new todo"
+      />
+      <button type="submit">Add</button>
+    </form>
+  );
+}
+
+export default TodoForm;
+```
+
+**// src/TodoItem.jsx**
+```jsx
+import React from 'react';
+
+function TodoItem({ id, text, handleDelete, handleUpdate }) {
+  return (
+    <li>
+      <span>{text}</span>
+      <button onClick={() => handleDelete(id)}>Delete</button>
+      <button onClick={() => handleUpdate(id, 'Updated Todo')}>Update</button>
+    </li>
+  );
+}
+
+export default TodoItem;
+```
+
+**// src/api/todos.js**
+```javascript
+import express from 'express';
+import { v4 as uuidv4 } from 'uuid';
+
+const app = express();
+app.use(express.json());
+
+const todos = [
+  { id: uuidv4(), text: 'Buy milk' },
+  { id: uuidv4(), text: 'Walk the dog' },
+];
+
+app.get('/api/todos', (req, res) => {
+  res.json(todos);
+});
+
+app.post('/api/todos', (req, res) => {
+  const newTodo = { id: uuidv4(), text: req.body.text };
+  todos.push(newTodo);
+  res.json(newTodo);
+});
+
+app.put('/api/todos/:id', (req, res) => {
+  const id = req.params.id;
+  const updatedTodo = todos.find((todo) => todo.id === id);
+  if (updatedTodo) {
+    updatedTodo.text = req.body.text;
+  }
+  res.json(updatedTodo);
+});
+
+app.delete('/api/todos/:id', (req, res) => {
+  const id = req.params.id;
+  const updatedTodos = todos.filter((todo) => todo.id !== id);
+  res.json(updatedTodos);
+});
+
+const PORT = 3000;
+app.listen(PORT, () => {
+  console.log(`Server listening on port ${PORT}`);
+});
+```
+
+**// src/App.css**
+```css
+.app {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #f7f7f7;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.todo-list {
+  margin-top: 20px;
+}
+
+.todo-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-list li {
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.todo-list li:last-child {
+  border-bottom: none;
+}
+
+.todo-list button {
+  margin-left: 10px;
+}
+
+.todo-list input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+```
+This code creates a simple Todo App with CRUD operations. The `TodoList` component fetches the list of todos from the server, and the `TodoForm` component allows users to add new todos. The `TodoItem` component displays each todo and allows users to delete or update it. The server-side code uses Express.js to handle CRUD operations.

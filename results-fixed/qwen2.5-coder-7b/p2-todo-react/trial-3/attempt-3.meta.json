@@ -1,0 +1,26 @@
+{
+  "attempt": 3,
+  "kind": "repair",
+  "created_at": "2026-10-23T14:23:17+00:00",
+  "rebuilt_with": "fixed extractor (2026-10-23)",
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/App.jsx"
+    ],
+    "unterminated": 0,
+    "error": null
+  },
+  "check": {
+    "ok": false,
+    "stage": "runtime",
+    "console_errors": [
+      "[console.error] Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "[console.error] Failed to fetch todos: TypeError: Failed to fetch\n    at i (http://127.0.0.1:54331/assets/index-oo4thmlW.js:9:51210)\n    at http://127.0.0.1:54331/assets/index-oo4thmlW.js:9:51163\n    at El (http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:94924)\n    at Uu (http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:118085)\n    at Hu (http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:117858)\n    at Uu (http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:119301)\n    at Hu (http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:117858)\n    at Uu (http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:118131)\n    at ff (http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:132516)\n    at http://127.0.0.1:54331/assets/index-oo4thmlW.js:8:129529"
+    ],
+    "page_errors": [],
+    "failed_requests": [
+      "[requestfailed/local] http://localhost:3000/todos :: net::ERR_CONNECTION_REFUSED"
+    ]
+  }
+}

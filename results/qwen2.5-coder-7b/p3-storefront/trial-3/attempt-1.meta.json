@@ -1,0 +1,87 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "provider": "ollama",
+  "ollama_version": "0.40.8",
+  "profile": "react",
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "prompt_id": "p3",
+  "prompt_type": "react",
+  "trial": 3,
+  "attempt": 1,
+  "kind": "initial",
+  "created_at": "2026-10-23T12:27:44+00:00",
+  "params": {
+    "profile": "react",
+    "temperature": 0.2,
+    "seed": 3,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "think": null,
+    "system_prompt": null
+  },
+  "sent_chars": 631,
+  "content_chars": 3553,
+  "response_metadata": {
+    "model": "qwen2.5-coder:7b",
+    "created_at": "2026-10-23T12:27:41.129424Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 99314240833,
+    "load_duration": 4464583,
+    "prompt_eval_count": 166,
+    "prompt_eval_duration": 96824000,
+    "eval_count": 1052,
+    "eval_duration": 99174784000,
+    "logprobs": null,
+    "model_name": "qwen2.5-coder:7b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 166,
+    "output_tokens": 1052,
+    "total_tokens": 1218
+  },
+  "token_counts": {
+    "prompt_eval_count": 166,
+    "eval_count": 1052,
+    "input_tokens": 166,
+    "output_tokens": 1052
+  },
+  "durations": {
+    "total_duration_ns": 99314240833,
+    "load_duration_ns": 4464583,
+    "prompt_eval_duration_ns": 96824000,
+    "eval_duration_ns": 99174784000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "context_near_limit": false,
+  "window_used_tokens": 1218,
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/App.jsx",
+      "src/App.css"
+    ],
+    "blocks_total": 2,
+    "unterminated_blocks": 0,
+    "error": null
+  },
+  "check": {
+    "ok": false,
+    "stage": "build",
+    "network_only_failures": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": []
+  },
+  "wall_seconds": 99.319
+}

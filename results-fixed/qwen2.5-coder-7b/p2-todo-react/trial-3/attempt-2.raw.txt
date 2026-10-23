@@ -1,0 +1,150 @@
+The error you're encountering is due to the fact that the backend server (the one handling the CRUD operations) is not running. The code you provided assumes that there is a backend server running on `http://localhost:3000/todos` to handle the API requests. Since you haven't set up a backend server, you're seeing a connection refused error.
+
+To fix this, you need to set up a backend server that can handle the CRUD operations. For simplicity, we can use a Node.js server with Express. Below is a basic example of how you can set up a backend server using Express:
+
+1. Create a new directory for your backend server (e.g., `backend`).
+2. Initialize a new Node.js project in this directory:
+   ```sh
+   cd backend
+   npm init -y
+   ```
+3. Install Express and other necessary packages:
+   ```sh
+   npm install express cors body-parser
+   ```
+4. Create a file named `server.js` in the `backend` directory with the following content:
+   ```js
+   // filepath: backend/server.js
+   const express = require('express');
+   const cors = require('cors');
+   const bodyParser = require('body-parser');
+   const app = express();
+   const port = 3000;
+
+   app.use(cors());
+   app.use(bodyParser.json());
+
+   let todos = [];
+
+   app.get('/todos', (req, res) => {
+     res.json(todos);
+   });
+
+   app.post('/todos', (req, res) => {
+     const newTodo = { id: Date.now(), text: req.body.text };
+     todos.push(newTodo);
+     res.status(201).json(newTodo);
+   });
+
+   app.put('/todos/:id', (req, res) => {
+     const id = parseInt(req.params.id);
+     const updatedTodo = { id, text: req.body.text };
+     todos = todos.map(todo => (todo.id === id ? updatedTodo : todo));
+     res.json(updatedTodo);
+   });
+
+   app.delete('/todos/:id', (req, res) => {
+     const id = parseInt(req.params.id);
+     todos = todos.filter(todo => todo.id !== id);
+     res.status(204).send();
+   });
+
+   app.listen(port, () => {
+     console.log(`Server running at http://localhost:${port}`);
+   });
+   ```
+5. Start the backend server:
+   ```sh
+   node server.js
+   ```
+
+Now, your frontend should be able to communicate with the backend server, and you should no longer see the `net::ERR_CONNECTION_REFUSED` error.
+
+Here is the updated `src/App.jsx` file with the necessary changes to fetch data from the backend server:
+
+```jsx
+// filepath: src/App.jsx
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+const App = () => {
+  const [todos, setTodos] = useState([]);
+  const [newTodo, setNewTodo] = useState('');
+
+  useEffect(() => {
+    fetchTodos();
+  }, []);
+
+  const fetchTodos = async () => {
+    const response = await fetch('http://localhost:3000/todos');
+    const data = await response.json();
+    setTodos(data);
+  };
+
+  const addTodo = async (e) => {
+    e.preventDefault();
+    if (newTodo.trim()) {
+      const response = await fetch('http://localhost:3000/todos', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ text: newTodo }),
+      });
+      const data = await response.json();
+      setTodos([...todos, data]);
+      setNewTodo('');
+    }
+  };
+
+  const deleteTodo = async (id) => {
+    await fetch(`http://localhost:3000/todos/${id}`, {
+      method: 'DELETE',
+    });
+    setTodos(todos.filter(todo => todo.id !== id));
+  };
+
+  const updateTodo = async (id, text) => {
+    const response = await fetch(`http://localhost:3000/todos/${id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ text }),
+    });
+    const data = await response.json();
+    setTodos(todos.map(todo => (todo.id === id ? data : todo)));
+  };
+
+  return (
+    <div className="app">
+      <h1>Todo App</h1>
+      <form onSubmit={addTodo}>
+        <input
+          type="text"
+          value={newTodo}
+          onChange={(e) => setNewTodo(e.target.value)}
+          placeholder="Add a new todo"
+        />
+        <button type="submit">Add</button>
+      </form>
+      <ul>
+        {todos.map(todo => (
+          <li key={todo.id} className="todo">
+            <input
+              type="text"
+              value={todo.text}
+              onChange={(e) => updateTodo(todo.id, e.target.value)}
+            />
+            <button onClick={() => deleteTodo(todo.id)}>Delete</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+export default App;
+```
+
+This should resolve the issue and allow your frontend to interact with the backend server for CRUD operations.

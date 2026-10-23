@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        
+        .container {
+            width: 80%;
+            margin: 40px auto;
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .todo-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .todo-item {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .todo-item:last-child {
+            border-bottom: none;
+        }
+        
+        .todo-item input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        
+        .todo-item span {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .todo-item button {
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .todo-item button:hover {
+            background-color: #3e8e41;
+        }
+        
+        .add-todo {
+            padding: 10px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .add-todo:hover {
+            background-color: #3e8e41;
+        }
+        
+        .error-message {
+            color: #f44336;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Todo App</h2>
+        <ul class="todo-list">
+            <?php
+            // This is a PHP code to simulate a database
+            $todos = array(
+                array('id' => 1, 'title' => 'Buy milk', 'completed' => false),
+                array('id' => 2, 'title' => 'Walk the dog', 'completed' => false),
+                array('id' => 3, 'title' => 'Do laundry', 'completed' => false)
+            );
+            ?>
+            <?php foreach ($todos as $todo) { ?>
+            <li class="todo-item">
+                <input type="checkbox" id="todo-<?php echo $todo['id']; ?>" <?php if ($todo['completed']) { echo 'checked'; } ?>>
+                <span><?php echo $todo['title']; ?></span>
+                <button class="delete-todo" data-id="<?php echo $todo['id']; ?>">Delete</button>
+            </li>
+            <?php } ?>
+        </ul>
+        <input type="text" id="todo-title" placeholder="Enter a new todo">
+        <button class="add-todo">Add Todo</button>
+        <div class="error-message" id="error-message"></div>
+    </div>
+    <script>
+        const todoList = document.querySelector('.todo-list');
+        const todoTitle = document.getElementById('todo-title');
+        const addTodoButton = document.querySelector('.add-todo');
+        const errorMessage = document.getElementById('error-message');
+
+        addTodoButton.addEventListener('click', addTodo);
+        todoList.addEventListener('click', deleteTodo);
+
+        function addTodo() {
+            const todoTitleValue = todoTitle.value.trim();
+            if (todoTitleValue !== '') {
+                const newTodo = {
+                    id: Math.floor(Math.random() * 1000) + 1,
+                    title: todoTitleValue,
+                    completed: false
+                };
+                const newTodoHTML = `
+                    <li class="todo-item">
+                        <input type="checkbox" id="todo-${newTodo.id}" ${newTodo.completed ? 'checked' : ''}>
+                        <span>${newTodo.title}</span>
+                        <button class="delete-todo" data-id="${newTodo.id}">Delete</button>
+                    </li>
+                `;
+                todoList.insertAdjacentHTML('beforeend', newTodoHTML);
+                todoTitle.value = '';
+            } else {
+                errorMessage.textContent = 'Please enter a todo title';
+                setTimeout(() => {
+                    errorMessage.textContent = '';
+                }, 3000);
+            }
+        }
+
+        function deleteTodo(e) {
+            if (e.target.classList.contains('delete-todo')) {
+                const todoId = e.target.dataset.id;
+                const todoItem = e.target.parentNode;
+                todoItem.remove();
+                // Simulate a database update
+                const todos = JSON.parse(localStorage.getItem('todos')) || [];
+                const updatedTodos = todos.filter(todo => todo.id !== parseInt(todoId));
+                localStorage.setItem('todos', JSON.stringify(updatedTodos));
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+extraction mode: react
+code blocks found: 4
+unterminated (truncated) blocks: 0
+files written: src/App.jsx, src/TodoList.jsx, src/index.css, src/index.js
+result: OK
+extraction decisions:
+  - block 0: wrote src/App.jsx via // filepath: (554 chars)
+  - block 1: wrote src/TodoList.jsx via // filepath: (428 chars)
+  - block 2: wrote src/index.css via /* filepath: */ (944 chars)
+  - block 3: wrote src/index.js via // filepath: (219 chars)
+
+$ npm install
+exit code: 0
+
+added 25 packages, and audited 26 packages in 866ms
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ npm run build
+exit code: 0
+
+> vite-react@0.0.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-veCUXwqA.css    0.74 kB │ gzip:  0.34 kB
+dist/assets/index-De9sWQNo.js   220.51 kB │ gzip: 69.04 kB
+
+✓ built in 544ms
+
+--- headless Chromium (serving dist/) ---
+URL: http://127.0.0.1:51707/index.html
+console errors: 0
+page errors: 0
+failed requests: 0  (network-only: 0)
+http >=400 responses: 0
+--- no console errors, page errors or failed resources ---

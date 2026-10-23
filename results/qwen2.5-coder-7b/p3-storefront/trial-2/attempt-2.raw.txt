@@ -1,0 +1,44 @@
+The error you're encountering is due to a syntax issue in your CSS. Specifically, it seems that there might be an extra space or an invalid token in a pseudo-element or selector. Let's clean up the CSS and ensure it's valid.
+
+Here's the updated `App.css` file:
+
+```css
+.app {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+.cart {
+  width: 300px;
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+.cart ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.cart ul li {
+  margin-bottom: 10px;
+}
+
+.cart button {
+  margin-left: 10px;
+}
+```
+
+Make sure that there are no extra spaces or invalid tokens in the CSS. If the error persists, please provide the exact line of code that is causing the issue, and I can help you further.

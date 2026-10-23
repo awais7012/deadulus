@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo App</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    width: 600px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  h1 {
+    text-align: center;
+    color: #333;
+  }
+  .form-group {
+    margin-bottom: 15px;
+  }
+  label {
+    display: block;
+    margin-bottom: 5px;
+    color: #555;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  button {
+    padding: 8px 15px;
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #218838;
+  }
+  .todo-list {
+    list-style-type: none;
+    padding: 0;
+  }
+  .todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+  }
+  .todo-item:last-child {
+    border-bottom: none;
+  }
+  .todo-item button {
+    background-color: #dc3545;
+  }
+  .todo-item button:hover {
+    background-color: #c82333;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Todo App</h1>
+  <div class="form-group">
+    <label for="todo">Add New Todo</label>
+    <input type="text" id="todo" placeholder="Enter a new todo">
+    <button onclick="addTodo()">Add</button>
+  </div>
+  <ul id="todo-list" class="todo-list"></ul>
+</div>
+
+<script>
+  let todos = [];
+
+  function renderTodos() {
+    const todoList = document.getElementById('todo-list');
+    todoList.innerHTML = '';
+    todos.forEach((todo, index) => {
+      const li = document.createElement('li');
+      li.className = 'todo-item';
+      li.innerHTML = `
+        <span>${todo}</span>
+        <button onclick="updateTodo(${index})">Edit</button>
+        <button onclick="deleteTodo(${index})">Delete</button>
+      `;
+      todoList.appendChild(li);
+    });
+  }
+
+  function addTodo() {
+    const todoInput = document.getElementById('todo');
+    const todoText = todoInput.value.trim();
+    if (todoText !== '') {
+      todos.push(todoText);
+      todoInput.value = '';
+      renderTodos();
+    }
+  }
+
+  function updateTodo(index) {
+    const todoInput = document.getElementById('todo');
+    const todoText = todoInput.value.trim();
+    if (todoText !== '') {
+      todos[index] = todoText;
+      todoInput.value = '';
+      renderTodos();
+    }
+  }
+
+  function deleteTodo(index) {
+    todos.splice(index, 1);
+    renderTodos();
+  }
+
+  renderTodos();
+</script>
+</body>
+</html>

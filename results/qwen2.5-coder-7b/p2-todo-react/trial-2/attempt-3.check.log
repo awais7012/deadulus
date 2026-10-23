@@ -1,0 +1,57 @@
+extraction mode: react
+code blocks found: 1
+unterminated (truncated) blocks: 0
+files written: src/App.css
+result: OK
+extraction decisions:
+  - block 0: wrote src/App.css via // filepath: [line before fence] (561 chars)
+
+$ npm install
+exit code: 0
+
+added 25 packages, and audited 26 packages in 2s
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ npm run build
+exit code: 1
+
+> vite-react@0.0.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 20 modules transformed.
+✗ Build failed in 598ms
+error during build:
+Build failed with 1 error:
+
+[plugin vite:css-post]
+SyntaxError: [lightningcss minify] Invalid token in pseudo element: WhiteSpace(" ")
+110 |    background: var(--code-bg);
+111 |  }
+112 |    font-family: Arial, sans-serif;
+    |                 ^
+113 |    max-width: 600px;
+114 |    margin: 0 auto;
+    at Module.<anonymous> (/Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3/node_modules/lightningcss/node/index.js:56:14)
+    at minifyCSS (file:///Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3/node_modules/vite/dist/node/chunks/node.js:30867:59)
+    at async finalizeCss (file:///Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3/node_modules/vite/dist/node/chunks/node.js:30709:36)
+    at async Promise.all (index 1)
+    at async Object.run (file:///Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3/node_modules/vite/dist/node/chunks/node.js:3060:22)
+    at async PluginContextImpl.renderChunk (file:///Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3/node_modules/vite/dist/node/chunks/node.js:30217:19)
+    at async plugin (file:///Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3/node_modules/rolldown/dist/shared/bindingify-input-options-BMZwyvQ7.mjs:1785:16)
+    at async plugin.<computed> (file:///Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3/node_modules/rolldown/dist/shared/bindingify-input-options-BMZwyvQ7.mjs:2284:12)
+    at aggregateBindingErrorsIntoJsError (file:///Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3/node_modules/rolldown/dist/shared/error-D0SD8_tL.mjs:49:18)
+    at unwrapBindingResult (file:///Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3/node_modules/rolldown/dist/shared/error-D0SD8_tL.mjs:19:128)
+    at #build (file:///Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3/node_modules/rolldown/dist/shared/rolldown-CMhwwZPA.mjs:145:34)
+    at async buildEnvironment (file:///Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3/node_modules/vite/dist/node/chunks/node.js:34849:66)
+    at async Object.build (file:///Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3/node_modules/vite/dist/node/chunks/node.js:35270:19)
+    at async Object.buildApp (file:///Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3/node_modules/vite/dist/node/chunks/node.js:35267:153)
+    at async CAC.<anonymous> (file:///Users/apple/coding/fyp-research/langchain-baseline/results/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3/node_modules/vite/dist/node/cli.js:790:3) {
+  errors: [Getter/Setter]
+}
+

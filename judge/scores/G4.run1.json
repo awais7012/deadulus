@@ -1,0 +1,13 @@
+{
+  "label": "G4",
+  "run": 1,
+  "ui": 3,
+  "ux": 3,
+  "ui_reason": "A styled card (rounded, shadowed, green action buttons) but a visibly BROKEN render: raw array/PHP source text is dumped into the page in body font, the todo titles never render, and that text overflows and is clipped at the card edges.",
+  "ux_reason": "Barely usable: the list shows only a checkbox and a Delete button with no task text, so the content is unreadable, and the leaked source code is not flagged as an error. Add/Delete controls do exist.",
+  "issues": [
+    "raw source-code/array dump leaked into the UI",
+    "list item titles missing (only checkbox + Delete)",
+    "text overflows and is clipped at the card edges"
+  ]
+}

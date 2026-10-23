@@ -1,0 +1,89 @@
+{
+  "model": "deepseek-coder:6.7b",
+  "slug": "deepseek-coder-6.7b",
+  "provider": "ollama",
+  "ollama_version": "0.40.8",
+  "profile": "react",
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "prompt_id": "p2",
+  "prompt_type": "react",
+  "trial": 3,
+  "attempt": 1,
+  "kind": "initial",
+  "created_at": "2026-10-23T11:29:07+00:00",
+  "params": {
+    "profile": "react",
+    "temperature": 0.2,
+    "seed": 3,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "think": null,
+    "system_prompt": null
+  },
+  "sent_chars": 522,
+  "content_chars": 3351,
+  "response_metadata": {
+    "model": "deepseek-coder:6.7b",
+    "created_at": "2026-10-23T11:28:59.555565Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 91452350084,
+    "load_duration": 19954584,
+    "prompt_eval_count": 198,
+    "prompt_eval_duration": 119871000,
+    "eval_count": 1184,
+    "eval_duration": 91100814000,
+    "logprobs": null,
+    "model_name": "deepseek-coder:6.7b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 198,
+    "output_tokens": 1184,
+    "total_tokens": 1382
+  },
+  "token_counts": {
+    "prompt_eval_count": 198,
+    "eval_count": 1184,
+    "input_tokens": 198,
+    "output_tokens": 1184
+  },
+  "durations": {
+    "total_duration_ns": 91452350084,
+    "load_duration_ns": 19954584,
+    "prompt_eval_duration_ns": 119871000,
+    "eval_duration_ns": 91100814000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "context_near_limit": false,
+  "window_used_tokens": 1382,
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/App.jsx",
+      "src/TodoList.jsx",
+      "src/index.css",
+      "src/index.js"
+    ],
+    "blocks_total": 4,
+    "unterminated_blocks": 0,
+    "error": null
+  },
+  "check": {
+    "ok": true,
+    "stage": "ok",
+    "network_only_failures": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": []
+  },
+  "wall_seconds": 91.467
+}

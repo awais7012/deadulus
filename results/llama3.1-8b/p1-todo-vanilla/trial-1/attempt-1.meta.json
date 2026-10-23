@@ -1,0 +1,80 @@
+{
+  "model": "llama3.1:8b",
+  "slug": "llama3.1-8b",
+  "provider": "ollama",
+  "prompt_id": "p1",
+  "prompt_type": "vanilla",
+  "trial": 1,
+  "attempt": 1,
+  "kind": "initial",
+  "created_at": "2026-10-22T19:33:01+00:00",
+  "params": {
+    "temperature": 0.2,
+    "seed": 1,
+    "num_ctx": 8192,
+    "num_predict": 4096,
+    "think": null,
+    "system_prompt": null
+  },
+  "sent_chars": 333,
+  "content_chars": 5667,
+  "response_metadata": {
+    "model": "llama3.1:8b",
+    "created_at": "2026-10-22T19:32:58.651964Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 132218145584,
+    "load_duration": 4041863792,
+    "prompt_eval_count": 87,
+    "prompt_eval_duration": 779032000,
+    "eval_count": 1185,
+    "eval_duration": 127392385000,
+    "logprobs": null,
+    "model_name": "llama3.1:8b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 87,
+    "output_tokens": 1185,
+    "total_tokens": 1272
+  },
+  "token_counts": {
+    "prompt_eval_count": 87,
+    "eval_count": 1185,
+    "input_tokens": 87,
+    "output_tokens": 1185
+  },
+  "durations": {
+    "total_duration_ns": 132218145584,
+    "load_duration_ns": 4041863792,
+    "prompt_eval_duration_ns": 779032000,
+    "eval_duration_ns": 127392385000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "extraction": {
+    "ok": true,
+    "files": [
+      "index.html"
+    ],
+    "blocks_total": 1,
+    "error": null
+  },
+  "check": {
+    "ok": true,
+    "stage": "ok",
+    "network_only_failures": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": []
+  },
+  "wall_seconds": 132.224
+}

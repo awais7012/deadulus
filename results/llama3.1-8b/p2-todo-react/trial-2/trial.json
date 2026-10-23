@@ -1,0 +1,89 @@
+{
+  "model": "llama3.1:8b",
+  "slug": "llama3.1-8b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "p2",
+  "prompt_type": "react",
+  "trial": 2,
+  "seed": 2,
+  "attempts_used": 3,
+  "passed": false,
+  "outcome": "UNRESOLVED at cap",
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "build",
+      "truncated": false,
+      "truncated_inferred": false,
+      "done_reason": "stop",
+      "eval_count": 1262,
+      "prompt_eval_count": 125,
+      "total_duration_ns": 122039162417,
+      "wall_seconds": 122.048,
+      "extraction_ok": true,
+      "unterminated_blocks": 0,
+      "files": [
+        "src/App.jsx",
+        "src/TodoList.jsx",
+        "src/TodoForm.jsx",
+        "src/api/todos.js",
+        "src/index.jsx",
+        "src/index.css"
+      ],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "timeout": false,
+      "ollama_version": "0.40.8"
+    },
+    {
+      "attempt": 2,
+      "check_ok": false,
+      "stage": "build",
+      "truncated": false,
+      "truncated_inferred": false,
+      "done_reason": "stop",
+      "eval_count": 406,
+      "prompt_eval_count": 2424,
+      "total_duration_ns": 56334547042,
+      "wall_seconds": 56.344,
+      "extraction_ok": true,
+      "unterminated_blocks": 0,
+      "files": [
+        "src/index.css"
+      ],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "timeout": false,
+      "ollama_version": "0.40.8"
+    },
+    {
+      "attempt": 3,
+      "check_ok": false,
+      "stage": "build",
+      "truncated": false,
+      "truncated_inferred": false,
+      "done_reason": "stop",
+      "eval_count": 874,
+      "prompt_eval_count": 3865,
+      "total_duration_ns": 108512853500,
+      "wall_seconds": 108.526,
+      "extraction_ok": true,
+      "unterminated_blocks": 0,
+      "files": [
+        "src/index.css",
+        "src/index.css"
+      ],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "timeout": false,
+      "ollama_version": "0.40.8"
+    }
+  ],
+  "finished_at": "2026-10-23T11:22:32+00:00",
+  "open_path": "results/llama3.1-8b/p2-todo-react/trial-2/attempt-3/dist  (serve: python3 -m http.server 8899 --directory /Users/apple/coding/fyp-research/langchain-baseline/results/llama3.1-8b/p2-todo-react/trial-2/attempt-3)"
+}

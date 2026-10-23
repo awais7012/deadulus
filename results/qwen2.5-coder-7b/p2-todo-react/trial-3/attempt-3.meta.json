@@ -1,0 +1,86 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "provider": "ollama",
+  "ollama_version": "0.40.8",
+  "profile": "react",
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "prompt_id": "p2",
+  "prompt_type": "react",
+  "trial": 3,
+  "attempt": 3,
+  "kind": "repair",
+  "created_at": "2026-10-23T11:17:30+00:00",
+  "params": {
+    "profile": "react",
+    "temperature": 0.2,
+    "seed": 3,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "think": null,
+    "system_prompt": null
+  },
+  "sent_chars": 3476,
+  "content_chars": 1831,
+  "response_metadata": {
+    "model": "qwen2.5-coder:7b",
+    "created_at": "2026-10-23T11:17:26.637206Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 53296793375,
+    "load_duration": 6992917,
+    "prompt_eval_count": 3459,
+    "prompt_eval_duration": 11080771000,
+    "eval_count": 474,
+    "eval_duration": 42184709000,
+    "logprobs": null,
+    "model_name": "qwen2.5-coder:7b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 3459,
+    "output_tokens": 474,
+    "total_tokens": 3933
+  },
+  "token_counts": {
+    "prompt_eval_count": 3459,
+    "eval_count": 474,
+    "input_tokens": 3459,
+    "output_tokens": 474
+  },
+  "durations": {
+    "total_duration_ns": 53296793375,
+    "load_duration_ns": 6992917,
+    "prompt_eval_duration_ns": 11080771000,
+    "eval_duration_ns": 42184709000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "context_near_limit": false,
+  "window_used_tokens": 3933,
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/App.css"
+    ],
+    "blocks_total": 3,
+    "unterminated_blocks": 0,
+    "error": null
+  },
+  "check": {
+    "ok": false,
+    "stage": "build",
+    "network_only_failures": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": []
+  },
+  "wall_seconds": 53.303
+}
