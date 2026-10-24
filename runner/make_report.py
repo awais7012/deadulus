@@ -339,36 +339,34 @@ def gen() -> Path:
     V2R = EVAL / "v2" / "results"
     if PAID.exists():
         lines += ["## Paid model — openai/gpt-6-luna (OpenRouter)", "",
-                  "The 8192-token run is the **matched condition** (identical to the local runs). "
-                  "The 32768 run is **SUPPLEMENTARY**: a different condition, never pooled with it.",
-                  "",
-                  "| condition | max_tokens | outcome | attempts | finish | in/out/reasoning | cost | E1-E6 frozen | E7 frozen | E1-E6 v2 | E7 v2 |",
+                  "Primary rows are the **matched condition** (max_tokens 8192, temperature 0.2, "
+                  "seed = trial number, no system prompt). The **SUPPLEMENTARY** row uses "
+                  "max_tokens 32768 — a different condition, never pooled with the primary rows.",
+                  "", "| condition | prompt | trial | outcome | attempts | finish (last) | in/out/reasoning | cost | frozen | v2 | E7 |",
                   "|---|---|---|---|---|---|---|---|---|---|---|"]
-        for label, sub in (("primary (matched)", "trial-1"),
-                           ("**SUPPLEMENTARY** (different condition)", "supplementary-32k/trial-1")):
-            d = PAID / sub
-            tj = load(d / "trial.json")
-            if not tj:
-                lines.append(f"| {label} | - | not run | 0 | - | - | - | - | - | - | - |")
-                continue
-            a = (tj.get("attempts") or [{}])[0]
-            if a.get("api_error"):
-                lines.append(f"| {label} | 32768 | **BLOCKED: HTTP 402** — insufficient OpenRouter "
-                             f"credits (max affordable 26610 tokens) | 0 | - | - | $0 | - | - | - | - |")
-                continue
-            feats = load(d / "features.json") or {}
-            req = [f for f in feats.get("features", []) if f.get("required")]
-            v2f = load(V2R / "openai-gpt-6-luna__p3__trial-1.json") or {}
-            v2c = {(_code(n)): v.get("status") for n, v in (v2f.get("checks") or {}).items()}
-            e7 = load(d / "e7.json") or {}
-            lines.append(
-                f"| {label} | {8192 if sub=='trial-1' else 32768} | {tj.get('outcome')} | "
-                f"{tj.get('attempts_used')} | {a.get('finish_reason')}"
-                f"{' (TRUNCATED)' if a.get('finish_reason')=='length' else ''} | "
-                f"{a.get('input_tokens')}/{a.get('output_tokens')}/{a.get('reasoning_tokens')} | "
-                f"${tj.get('total_cost_usd')} computed | "
-                f"{sum(1 for f in req if f['status']=='PASS')}/{len(req)} | {e7.get('status')} | "
-                f"{sum(1 for c,s in v2c.items() if c!='E7' and s=='PASS')}/6 | {v2c.get('E7')} |")
+        for prompt, pdir in (("p2", "p2-todo-react"), ("p3", "p3-ecommerce-react")):
+            for tj in sorted((PAID.parent.parent / "openai-gpt-6-luna" / pdir).glob("**/trial.json")):
+                rec = load(tj)
+                rel = tj.parent.relative_to(PAID.parent.parent / "openai-gpt-6-luna" / pdir)
+                kind = "**SUPPLEMENTARY**" if "supplementary" in str(rel) else "primary (matched)"
+                a = (rec.get("attempts") or [{}])[-1]
+                if a.get("api_error"):
+                    lines.append(f"| {kind} | {prompt} | {rec.get('trial')} | BLOCKED (402) | 0 | - | - | $0 | - | - | - |")
+                    continue
+                feats = load(tj.parent / "features.json") or {}
+                req = [f for f in feats.get("features", []) if f.get("required")]
+                e7 = (load(tj.parent / "e7.json") or {}).get("status", "—")
+                key = "paid__" + str(rel).replace("/", "__")
+                v2f = (load(EVAL / "v2" / "results-paid" / f"{key}.json") or {}) if prompt == "p3" else {}
+                v2c = {_code(n): v.get("status") for n, v in (v2f.get("checks") or {}).items()}
+                v2s = (f"{sum(1 for c,s in v2c.items() if c!='E7' and s=='PASS')}/6"
+                       if v2c else "n/a")
+                lines.append(
+                    f"| {kind} | {prompt} | {rec.get('trial')} | {rec.get('outcome')} | "
+                    f"{rec.get('attempts_used')} | {a.get('finish_reason')} | "
+                    f"{a.get('input_tokens')}/{a.get('output_tokens')}/{a.get('reasoning_tokens')} | "
+                    f"${rec.get('total_cost_usd')} | "
+                    f"{sum(1 for f in req if f['status']=='PASS')}/{len(req)} | {v2s} | {e7} |")
         lines.append("")
 
     if V2R.exists():

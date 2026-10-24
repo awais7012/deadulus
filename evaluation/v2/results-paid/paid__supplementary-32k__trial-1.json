@@ -1,0 +1,35 @@
+{
+  "key": "paid__supplementary-32k__trial-1",
+  "trial_dir": "supplementary-32k/trial-1",
+  "checks": {
+    "E1 grid": {
+      "status": "PASS",
+      "detail": "8 product cards, each with a price and an add control (add control found, card = nearest ancestor with a price)"
+    },
+    "E2 add": {
+      "status": "PASS",
+      "detail": "cart count 0 -> 1"
+    },
+    "E3 increase": {
+      "status": "NOT_FOUND",
+      "detail": "could not read the quantity and cart text did not change"
+    },
+    "E4 decrease": {
+      "status": "PASS",
+      "detail": "cart count 2 -> 1"
+    },
+    "E5 remove": {
+      "status": "PASS",
+      "detail": "cart count 1 -> 0"
+    },
+    "E6 total": {
+      "status": "PASS",
+      "detail": "total 94.0 equals sum(price x quantity) = 94.0 (Total $94.00)"
+    },
+    "E7 stability": {
+      "status": "NOT_FOUND",
+      "detail": "after add product: no cart lines"
+    }
+  },
+  "created_at": "2026-10-23T19:13:28+00:00"
+}

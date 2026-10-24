@@ -68,3 +68,30 @@ correlated rather than independent.
 Attempts 2-3 were regenerated from the CORRECTED error only where the rebuilt attempt 1 failed;
 the two qwen3 e-commerce trials that never ran were generated from scratch.
 Old repair attempts were not reused (they were driven by the false build error).
+
+## Paid model batch @ 2026-10-23 (credit topped up)
+Credit before the run: total_credits 10.0, total_usage 5.133473232 -> remaining 4.866527 USD.
+Per-key limit 1.00 USD with 0.9958897 remaining at the key level.
+
+Runs (primary = matched condition, max_tokens 8192; supplementary = 32768):
+| kind | prompt | trial | attempts | mechanical | frozen | v2 | E7 | cost |
+|---|---|---|---|---|---|---|---|---|
+| primary | p3 | 2 | 3 | passed | 1/6 | 2/6 | NOT_FOUND | $0.0123761 |
+| primary | p3 | 3 | 1 | passed | 4/6 | 6/6 | **FAIL** | $0.0041103 |
+| primary | p2 | 1 | 1 | passed | 0/4 | n/a | n/a | $0.0041081 |
+| primary | p2 | 2 | 1 | passed | 0/4 | n/a | n/a | $0.0041081 |
+| primary | p2 | 3 | 3 | passed | 4/4 | n/a | n/a | $0.0125101 |
+| SUPPLEMENTARY | p3 | 1 | 1 | passed | 2/6 | 5/6 | NOT_FOUND | $0.0048588 |
+Total for the batch: $0.042071. No API errors; guard untouched.
+
+NOTABLE
+1. The supplementary 32768 run now SUCCEEDS (finish_reason=stop, 9689 output tokens) where the
+   earlier attempt was blocked by HTTP 402. It is a different condition and is kept separate.
+2. p3 trial 3 passes v2 E1-E6 but FAILS E7: after one increase the total reads 76.0 while
+   price x quantity is 152.0. That is exactly the instability E7 exists to catch, and the frozen
+   E1-E6 cannot see it.
+3. p2 trial 3 needed 3 attempts: attempt 2 was caught by the TEMPLATE_DEFAULT gate, attempt 3
+   produced a real app scoring 4/4 on the frozen todo suite.
+4. Every primary run was truncated on at least one attempt (finish_reason=length at 8192), yet
+   4 of 5 still passed the mechanical check. Truncation is a condition of this experiment, not an
+   accident: the answer is cut mid-file and only the JSX-complete cases survive.

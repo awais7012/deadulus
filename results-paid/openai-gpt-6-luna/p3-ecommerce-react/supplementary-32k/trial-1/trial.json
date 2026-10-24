@@ -4,15 +4,27 @@
   "prompt_id": "p3",
   "trial": 1,
   "attempts_used": 1,
-  "passed": false,
-  "outcome": "UNRESOLVED at cap",
+  "passed": true,
+  "outcome": "passed",
   "attempts": [
     {
       "attempt": 1,
-      "api_error": "APIStatusError: Error code: 402 - {'error': {'message': \"This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 26610. To increase, visit https://openrouter.ai/workspaces/default/keys/b1df07127e61734df3a497555c3faee1a20ccfa8e7210e1f20e96a997b84aef2 and adjust the key's total limit\", 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': None, 'previous_errors': [{'code': 402, 'message': \"This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 26610. To increase, visit https://openrouter.ai/workspaces/default/keys/b1df07127e61734df3a497555c3faee1a20ccfa8e7210e1f20e96a997b84aef2 and adjust the key's total limit\"}]}}, 'user_id': 'user_38QNBBvCctNRK082BNtVadPo8sR'}",
-      "wall_seconds": 1.012
+      "check_ok": true,
+      "stage": "ok",
+      "finish_reason": "stop",
+      "input_tokens": 143,
+      "output_tokens": 9689,
+      "reasoning_tokens": 1003,
+      "cost": 0.0048588,
+      "wall_seconds": 75.148,
+      "truncated": false,
+      "empty_content": false,
+      "files": [
+        "src/App.jsx",
+        "src/App.css"
+      ]
     }
   ],
-  "total_cost_usd": 0.0,
-  "finished_at": "2026-10-23T18:48:08+00:00"
+  "total_cost_usd": 0.0048588,
+  "finished_at": "2026-10-23T19:12:20+00:00"
 }

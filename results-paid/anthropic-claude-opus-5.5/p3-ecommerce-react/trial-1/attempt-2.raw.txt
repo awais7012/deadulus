@@ -1,0 +1,497 @@
+The previous response was cut off before `src/App.jsx` was written. Because of that, Vite kept rendering its starter page. Below is the complete set of files, including `src/App.jsx`, which now replaces the template.
+
+```jsx
+// filepath: src/main.jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+```js
+// filepath: src/data/products.js
+export const products = [
+  { id: 1, name: 'Aurora Wireless Headphones', price: 129.99, category: 'Audio', emoji: '🎧', colors: ['#818cf8', '#c084fc'], rating: 4.8, reviews: 312, tag: 'Bestseller' },
+  { id: 2, name: 'Nimbus Smart Watch', price: 199.0, category: 'Wearables', emoji: '⌚', colors: ['#38bdf8', '#6366f1'], rating: 4.6, reviews: 198 },
+  { id: 3, name: 'Pulse Bluetooth Speaker', price: 79.5, category: 'Audio', emoji: '🔊', colors: ['#f472b6', '#fb7185'], rating: 4.5, reviews: 154, tag: 'New' },
+  { id: 4, name: 'Lumen Desk Lamp', price: 49.99, category: 'Home', emoji: '💡', colors: ['#fde047', '#fb923c'], rating: 4.7, reviews: 89 },
+  { id: 5, name: 'Brew Pro Coffee Maker', price: 89.0, category: 'Home', emoji: '☕', colors: ['#d6a77a', '#92400e'], rating: 4.4, reviews: 241 },
+  { id: 6, name: 'Stride Running Shoes', price: 109.95, category: 'Apparel', emoji: '👟', colors: ['#4ade80', '#14b8a6'], rating: 4.9, reviews: 427, tag: 'Top rated' },
+  { id: 7, name: 'Trail Backpack 30L', price: 64.99, category: 'Apparel', emoji: '🎒', colors: ['#a3e635', '#65a30d'], rating: 4.6, reviews: 133 },
+  { id: 8, name: 'Snap Instant Camera', price: 149.0, category: 'Electronics', emoji: '📷', colors: ['#94a3b8', '#334155'], rating: 4.3, reviews: 76 },
+]
+
+export const categories = ['All', ...new Set(products.map((p) => p.category))]
+
+export const productMap = Object.fromEntries(products.map((p) => [p.id, p]))
+
+export const gradientOf = (product) =>
+  `linear-gradient(135deg, ${product.colors[0]}, ${product.colors[1]})`
+```
+
+```js
+// filepath: src/utils/format.js
+const currency = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+})
+
+export const formatPrice = (value) => currency.format(value)
+```
+
+```jsx
+// filepath: src/components/Icons.jsx
+const base = {
+  width: 18,
+  height: 18,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+  focusable: false,
+}
+
+export const CartIcon = (props) => (
+  <svg {...base} {...props}>
+    <circle cx="9" cy="21" r="1" />
+    <circle cx="20" cy="21" r="1" />
+    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+  </svg>
+)
+
+export const PlusIcon = (props) => (
+  <svg {...base} {...props}>
+    <line x1="12" y1="5" x2="12" y2="19" />
+    <line x1="5" y1="12" x2="19" y2="12" />
+  </svg>
+)
+
+export const MinusIcon = (props) => (
+  <svg {...base} {...props}>
+    <line x1="5" y1="12" x2="19" y2="12" />
+  </svg>
+)
+
+export const TrashIcon = (props) => (
+  <svg {...base} {...props}>
+    <polyline points="3 6 5 6 21 6" />
+    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+    <path d="M10 11v6M14 11v6" />
+    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+  </svg>
+)
+
+export const CloseIcon = (props) => (
+  <svg {...base} {...props}>
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+)
+
+export const SearchIcon = (props) => (
+  <svg {...base} {...props}>
+    <circle cx="11" cy="11" r="7" />
+    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+  </svg>
+)
+
+export const StarIcon = (props) => (
+  <svg {...base} fill="currentColor" stroke="none" {...props}>
+    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+  </svg>
+)
+
+export const CheckIcon = (props) => (
+  <svg {...base} {...props}>
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+)
+
+export const TruckIcon = (props) => (
+  <svg {...base} {...props}>
+    <rect x="1" y="3" width="15" height="13" />
+    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+    <circle cx="5.5" cy="18.5" r="2.5" />
+    <circle cx="18.5" cy="18.5" r="2.5" />
+  </svg>
+)
+```
+
+```jsx
+// filepath: src/components/QuantityStepper.jsx
+import { MinusIcon, PlusIcon, TrashIcon } from './Icons'
+
+export default function QuantityStepper({ qty, max, label, onIncrement, onDecrement, size = 'md' }) {
+  const atMax = qty >= max
+  const willRemove = qty === 1
+
+  return (
+    <div className={`stepper stepper-${size}`} role="group" aria-label={`Quantity for ${label}`}>
+      <button
+        type="button"
+        className={`stepper-btn ${willRemove ? 'is-remove' : ''}`}
+        onClick={onDecrement}
+        aria-label={willRemove ? `Remove ${label} from cart` : `Decrease quantity of ${label}`}
+        title={willRemove ? 'Remove' : 'Decrease'}
+      >
+        {willRemove ? <TrashIcon width={15} height={15} /> : <MinusIcon width={15} height={15} />}
+      </button>
+      <span className="stepper-value" aria-live="polite">
+        {qty}
+      </span>
+      <button
+        type="button"
+        className="stepper-btn"
+        onClick={onIncrement}
+        disabled={atMax}
+        aria-label={`Increase quantity of ${label}`}
+        title={atMax ? `Max ${max} per order` : 'Increase'}
+      >
+        <PlusIcon width={15} height={15} />
+      </button>
+    </div>
+  )
+}
+```
+
+```jsx
+// filepath: src/components/ProductCard.jsx
+import { gradientOf } from '../data/products'
+import { formatPrice } from '../utils/format'
+import { CartIcon, StarIcon } from './Icons'
+import QuantityStepper from './QuantityStepper'
+
+export default function ProductCard({ product, qty, maxQty, onAdd, onIncrement, onDecrement }) {
+  const inCart = qty > 0
+
+  return (
+    <article className={`card ${inCart ? 'card-in-cart' : ''}`}>
+      <div
+        className="card-media"
+        style={{ background: gradientOf(product) }}
+        role="img"
+        aria-label={`${product.name} image placeholder`}
+      >
+        <span className="card-emoji" aria-hidden="true">
+          {product.emoji}
+        </span>
+        {product.tag && <span className="card-tag">{product.tag}</span>}
+        {inCart && (
+          <span className="card-incart" aria-hidden="true">
+            {qty} in cart
+          </span>
+        )}
+      </div>
+
+      <div className="card-body">
+        <div className="card-meta">
+          <span className="card-category">{product.category}</span>
+          <span className="card-rating" title={`${product.rating} out of 5`}>
+            <StarIcon width={14} height={14} />
+            {product.rating}
+            <span className="card-reviews">({product.reviews})</span>
+          </span>
+        </div>
+
+        <h3 className="card-title">{product.name}</h3>
+
+        <div className="card-footer">
+          <span className="card-price">{formatPrice(product.price)}</span>
+          {inCart ? (
+            <QuantityStepper
+              qty={qty}
+              max={maxQty}
+              label={product.name}
+              onIncrement={onIncrement}
+              onDecrement={onDecrement}
+            />
+          ) : (
+            <button type="button" className="btn btn-primary btn-add" onClick={onAdd}>
+              <CartIcon width={16} height={16} />
+              Add
+            </button>
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}
+```
+
+```jsx
+// filepath: src/components/CartPanel.jsx
+import { useEffect, useRef } from 'react'
+import { gradientOf } from '../data/products'
+import { formatPrice } from '../utils/format'
+import { CartIcon, CheckIcon, CloseIcon, TrashIcon, TruckIcon } from './Icons'
+import QuantityStepper from './QuantityStepper'
+
+export default function CartPanel({
+  open,
+  onClose,
+  items,
+  totals,
+  freeShippingThreshold,
+  maxQty,
+  onIncrement,
+  onDecrement,
+  onRemove,
+  onClear,
+  checkoutState,
+  onCheckout,
+  onContinue,
+}) {
+  const closeRef = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const t = setTimeout(() => closeRef.current?.focus(), 50)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+      clearTimeout(t)
+    }
+  }, [open, onClose])
+
+  const itemCount = items.reduce((n, i) => n + i.qty, 0)
+  const remaining = Math.max(0, freeShippingThreshold - totals.subtotal)
+  const progress = Math.min(100, (totals.subtotal / freeShippingThreshold) * 100)
+  const processing = checkoutState === 'processing'
+
+  return (
+    <>
+      <div
+        className={`overlay ${open ? 'is-open' : ''}`}
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <aside
+        className={`drawer ${open ? 'is-open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-title"
+        aria-hidden={!open}
+        inert={!open ? '' : undefined}
+      >
+        <header className="drawer-header">
+          <h2 id="cart-title">
+            Your cart
+            {itemCount > 0 && <span className="drawer-count">{itemCount}</span>}
+          </h2>
+          <button
+            ref={closeRef}
+            type="button"
+            className="icon-btn"
+            onClick={onClose}
+            aria-label="Close cart"
+          >
+            <CloseIcon />
+          </button>
+        </header>
+
+        {checkoutState === 'success' ? (
+          <div className="drawer-state">
+            <div className="state-icon state-success">
+              <CheckIcon width={32} height={32} />
+            </div>
+            <h3>Order placed!</h3>
+            <p>Thanks for shopping with us. A confirmation is on its way to your inbox.</p>
+            <button type="button" className="btn btn-primary" onClick={onContinue}>
+              Continue shopping
+            </button>
+          </div>
+        ) : items.length === 0 ? (
+          <div className="drawer-state">
+            <div className="state-icon">
+              <CartIcon width={32} height={32} />
+            </div>
+            <h3>Your cart is empty</h3>
+            <p>Browse the collection and add something you love.</p>
+            <button type="button" className="btn btn-primary" onClick={onClose}>
+              Start shopping
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="shipping-meter">
+              <div className="shipping-text">
+                <TruckIcon width={16} height={16} />
+                {remaining > 0 ? (
+                  <span>
+                    Add <strong>{formatPrice(remaining)}</strong> for free shipping
+                  </span>
+                ) : (
+                  <span>
+                    You've unlocked <strong>free shipping</strong> 🎉
+                  </span>
+                )}
+              </div>
+              <div className="meter-track">
+                <div className="meter-fill" style={{ width: `${progress}%` }} />
+              </div>
+            </div>
+
+            <ul className="cart-list">
+              {items.map(({ product, qty }) => (
+                <li key={product.id} className="cart-item">
+                  <div
+                    className="cart-thumb"
+                    style={{ background: gradientOf(product) }}
+                    aria-hidden="true"
+                  >
+                    {product.emoji}
+                  </div>
+                  <div className="cart-info">
+                    <div className="cart-row">
+                      <span className="cart-name">{product.name}</span>
+                      <button
+                        type="button"
+                        className="icon-btn icon-btn-sm danger"
+                        onClick={() => onRemove(product.id)}
+                        aria-label={`Remove ${product.name}`}
+                        title="Remove"
+                      >
+                        <TrashIcon width={15} height={15} />
+                      </button>
+                    </div>
+                    <span className="cart-unit">{formatPrice(product.price)} each</span>
+                    <div className="cart-row">
+                      <QuantityStepper
+                        size="sm"
+                        qty={qty}
+                        max={maxQty}
+                        label={product.name}
+                        onIncrement={() => onIncrement(product.id)}
+                        onDecrement={() => onDecrement(product.id)}
+                      />
+                      <span className="cart-line">{formatPrice(product.price * qty)}</span>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <footer className="drawer-footer">
+              <dl className="summary">
+                <div>
+                  <dt>Subtotal</dt>
+                  <dd>{formatPrice(totals.subtotal)}</dd>
+                </div>
+                <div>
+                  <dt>Shipping</dt>
+                  <dd>{totals.shipping === 0 ? 'Free' : formatPrice(totals.shipping)}</dd>
+                </div>
+                <div>
+                  <dt>Estimated tax (8%)</dt>
+                  <dd>{formatPrice(totals.tax)}</dd>
+                </div>
+                <div className="summary-total">
+                  <dt>Total</dt>
+                  <dd aria-live="polite">{formatPrice(totals.total)}</dd>
+                </div>
+              </dl>
+              <button
+                type="button"
+                className="btn btn-primary btn-block"
+                onClick={onCheckout}
+                disabled={processing}
+              >
+                {processing ? (
+                  <>
+                    <span className="spinner" aria-hidden="true" /> Processing…
+                  </>
+                ) : (
+                  `Checkout · ${formatPrice(totals.total)}`
+                )}
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost btn-block"
+                onClick={onClear}
+                disabled={processing}
+              >
+                Clear cart
+              </button>
+            </footer>
+          </>
+        )}
+      </aside>
+    </>
+  )
+}
+```
+
+```jsx
+// filepath: src/components/Toasts.jsx
+import { useEffect } from 'react'
+import { CheckIcon, CloseIcon } from './Icons'
+
+function Toast({ toast, onDismiss }) {
+  useEffect(() => {
+    const t = setTimeout(() => onDismiss(toast.id), toast.duration ?? 3000)
+    return () => clearTimeout(t)
+  }, [toast.id, toast.duration, onDismiss])
+
+  return (
+    <div className={`toast toast-${toast.variant || 'success'}`} role="status">
+      <span className="toast-icon">
+        <CheckIcon width={14} height={14} />
+      </span>
+      <span className="toast-msg">{toast.message}</span>
+      {toast.action && (
+        <button
+          type="button"
+          className="toast-action"
+          onClick={() => {
+            toast.action.onClick()
+            onDismiss(toast.id)
+          }}
+        >
+          {toast.action.label}
+        </button>
+      )}
+      <button
+        type="button"
+        className="toast-close"
+        onClick={() => onDismiss(toast.id)}
+        aria-label="Dismiss notification"
+      >
+        <CloseIcon width={14} height={14} />
+      </button>
+    </div>
+  )
+}
+
+export default function Toasts({ toasts, onDismiss }) {
+  return (
+    <div className="toasts" aria-live="polite">
+      {toasts.map((t) => (
+        <Toast key={t.id} toast={t} onDismiss={onDismiss} />
+      ))}
+    </div>
+  )
+}
+```
+
+```jsx
+// filepath: src/App.jsx
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import './App.css'
+import { categories, productMap, products } from './data/products'
+import { formatPrice } from './utils/format'
+import ProductCard from './components/

@@ -1,0 +1,51 @@
+extraction mode: react
+code blocks found: 5
+unterminated (truncated) blocks: 0
+files written: src/main.jsx, src/App.jsx, src/App.jsx, src/index.css, src/App.css
+result: OK
+extraction decisions:
+  - block 0: wrote src/main.jsx via // filepath: (228 chars, label inside, first line dropped)
+  - block 1: wrote src/App.jsx via // filepath: (18627 chars, label inside, first line dropped)
+  - block 2: wrote src/App.jsx via // filepath: (18706 chars, label inside, first line dropped)
+  - block 3: wrote src/index.css via /* filepath: */ (1084 chars, label inside, first line dropped)
+  - block 4: wrote src/App.css via /* filepath: */ (14583 chars, label inside, first line dropped)
+  - note: src/App.jsx written 2 times; last one wins
+
+$ npm install
+exit code: 0
+
+added 25 packages, and audited 26 packages in 801ms
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ npm run build
+exit code: 0
+
+> vite-react@0.0.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-DgHQf3jp.css   12.19 kB │ gzip:  3.46 kB
+dist/assets/index-RJu-LPbA.js   232.58 kB │ gzip: 72.70 kB
+
+✓ built in 644ms
+
+--- template / unreachable-code gate ---
+flagged=False template_app=False unreachable_code=False
+model-written: src/App.css, src/index.css, src/main.jsx, src/App.jsx
+reachable model files: src/App.css, src/index.css, src/main.jsx, src/App.jsx
+--- headless Chromium (serving dist/) ---
+URL: http://127.0.0.1:63490/index.html
+console errors: 0
+page errors: 0
+failed requests: 0  (network-only: 0)
+http >=400 responses: 0
+--- no console errors, page errors or failed resources ---

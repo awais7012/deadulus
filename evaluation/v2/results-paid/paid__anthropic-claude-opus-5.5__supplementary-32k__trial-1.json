@@ -1,0 +1,35 @@
+{
+  "key": "paid__anthropic-claude-opus-5.5__supplementary-32k__trial-1",
+  "trial_dir": "supplementary-32k/trial-1",
+  "checks": {
+    "E1 grid": {
+      "status": "PASS",
+      "detail": "8 product cards, each with a price and an add control (add control found, card = nearest ancestor with a price)"
+    },
+    "E2 add": {
+      "status": "FAIL",
+      "detail": "cart count and content did not change after adding"
+    },
+    "E3 increase": {
+      "status": "NOT_FOUND",
+      "detail": "could not read the quantity and cart text did not change"
+    },
+    "E4 decrease": {
+      "status": "PASS",
+      "detail": "cart count 2 -> 1"
+    },
+    "E5 remove": {
+      "status": "FAIL",
+      "detail": "cart count, line and empty state all unchanged after remove"
+    },
+    "E6 total": {
+      "status": "FAIL",
+      "detail": "no element showing total/subtotal with a price"
+    },
+    "E7 stability": {
+      "status": "NOT_FOUND",
+      "detail": "after add product: no cart lines"
+    }
+  },
+  "created_at": "2026-10-23T20:38:03+00:00"
+}

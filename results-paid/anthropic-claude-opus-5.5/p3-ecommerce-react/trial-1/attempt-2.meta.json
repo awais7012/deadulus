@@ -1,0 +1,68 @@
+{
+  "attempt": 2,
+  "created_at": "2026-10-23T20:17:48+00:00",
+  "model_requested": "anthropic/claude-opus-5.5",
+  "model_returned_by_api": "anthropic/claude-opus-5.5",
+  "response_id": "gen-1792786603-8QalY4yLQBSYZhKHyd0a",
+  "params_sent": {
+    "temperature": 0.2,
+    "max_tokens": 8192,
+    "seed": 1,
+    "system_prompt": null,
+    "messages": [
+      "HumanMessage",
+      "AIMessage",
+      "HumanMessage",
+      "AIMessage"
+    ]
+  },
+  "seed_sent": 1,
+  "seed_honoured": "unknown (no seed echo in response)",
+  "system_fingerprint": null,
+  "finish_reason": "length",
+  "truncated": true,
+  "thinking_flag": {
+    "has_reasoning": true,
+    "reasoning_tokens": 1814,
+    "in_additional_kwargs": false,
+    "thinking_tags_count": 0
+  },
+  "content_chars": 16068,
+  "usage": {
+    "input_tokens": 3644,
+    "output_tokens": 8192,
+    "reasoning_tokens": 1814,
+    "total_tokens": 11836,
+    "cost_reported": null,
+    "cost_computed": 0.178416,
+    "cost_spend_delta": 0.0,
+    "cost_basis": "key spend delta",
+    "cost_used": 0.178416,
+    "raw_usage": {}
+  },
+  "wall_seconds": 61.937,
+  "cumulative_cost_usd": 0.343076,
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/main.jsx",
+      "src/data/products.js",
+      "src/utils/format.js",
+      "src/components/Icons.jsx",
+      "src/components/QuantityStepper.jsx",
+      "src/components/ProductCard.jsx",
+      "src/components/CartPanel.jsx",
+      "src/components/Toasts.jsx",
+      "src/App.jsx"
+    ],
+    "unterminated": 1,
+    "error": null
+  },
+  "check": {
+    "ok": false,
+    "stage": "build",
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

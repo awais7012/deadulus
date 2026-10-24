@@ -1,0 +1,2025 @@
+Below are four files: the entry point, the app component, and two stylesheets. They give you:
+
+- **Product grid:** 8 products with category filters and sorting.
+- **Add to cart:** once an item is in the cart, its button becomes an inline quantity stepper.
+- **Cart drawer:** slides in from the right, with increase, decrease and remove controls.
+- **Undo:** removed items can be restored from a toast message.
+- **Running totals:** subtotal, shipping, total, and a free-shipping progress bar.
+- **Extras:**
+  - The cart is saved in localStorage.
+  - A toast confirms each add to cart.
+  - The cart badge animates when the count changes.
+  - The drawer closes with the Escape key and locks page scrolling while open.
+  - The layout is responsive.
+
+```jsx
+// filepath: src/main.jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+```jsx
+// filepath: src/App.jsx
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import './App.css'
+
+/* ---------- Data ---------- */
+// Prices are stored in cents to avoid floating point errors.
+const PRODUCTS = [
+  { id: 1, name: 'Wireless Headphones', price: 12900, category: 'Audio', emoji: '🎧', hue: 260, rating: 4.8, tag: 'Bestseller' },
+  { id: 2, name: 'Smart Watch', price: 19900, category: 'Wearables', emoji: '⌚', hue: 200, rating: 4.6 },
+  { id: 3, name: 'Mechanical Keyboard', price: 8999, category: 'Accessories', emoji: '⌨️', hue: 30, rating: 4.7, tag: 'New' },
+  { id: 4, name: 'Portable Speaker', price: 5950, category: 'Audio', emoji: '🔊', hue: 340, rating: 4.4 },
+  { id: 5, name: 'Fitness Tracker', price: 4999, category: 'Wearables', emoji: '🏃', hue: 150, rating: 4.3, tag: 'Sale' },
+  { id: 6, name: 'Wireless Mouse', price: 3499, category: 'Accessories', emoji: '🖱️', hue: 220, rating: 4.5 },
+  { id: 7, name: 'LED Desk Lamp', price: 4200, category: 'Home', emoji: '💡', hue: 45, rating: 4.6 },
+  { id: 8, name: 'Ceramic Planter', price: 2400, category: 'Home', emoji: '🪴', hue: 110, rating: 4.9, tag: 'New' },
+]
+
+const PRODUCT_BY_ID = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]))
+const CATEGORIES = ['All', ...new Set(PRODUCTS.map((p) => p.category))]
+const MAX_QTY = 10
+const FREE_SHIPPING_THRESHOLD = 7500
+const SHIPPING_FEE = 599
+const STORAGE_KEY = 'storefront-cart-v1'
+
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+const money = (cents) => currency.format(cents / 100)
+
+/* ---------- Cart state ---------- */
+function cartReducer(state, action) {
+  switch (action.type) {
+    case 'add': {
+      const existing = state.find((i) => i.id === action.id)
+      if (existing) {
+        return state.map((i) =>
+          i.id === action.id ? { ...i, qty: Math.min(i.qty + 1, MAX_QTY) } : i
+        )
+      }
+      return [...state, { id: action.id, qty: 1 }]
+    }
+    case 'decrement':
+      return state.flatMap((i) => {
+        if (i.id !== action.id) return [i]
+        return i.qty > 1 ? [{ ...i, qty: i.qty - 1 }] : []
+      })
+    case 'remove':
+      return state.filter((i) => i.id !== action.id)
+    case 'restore': {
+      if (state.some((i) => i.id === action.item.id)) return state
+      const next = [...state]
+      next.splice(Math.min(action.index, next.length), 0, action.item)
+      return next
+    }
+    case 'clear':
+      return []
+    default:
+      return state
+  }
+}
+
+function loadCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    if (!Array.isArray(raw)) return []
+    return raw.filter(
+      (i) => PRODUCT_BY_ID[i?.id] && Number.isInteger(i.qty) && i.qty > 0 && i.qty <= MAX_QTY
+    )
+  } catch {
+    return []
+  }
+}
+
+/* ---------- Icons ---------- */
+const CartIcon = () => (
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="9" cy="21" r="1" />
+    <circle cx="20" cy="21" r="1" />
+    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+  </svg>
+)
+
+const TrashIcon = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polyline points="3 6 5 6 21 6" />
+    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+    <path d="M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+  </svg>
+)
+
+const CloseIcon = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <path d="M18 6 6 18M6 6l12 12" />
+  </svg>
+)
+
+/* ---------- Components ---------- */
+function QuantityStepper({ qty, onIncrement, onDecrement, label, size = 'md' }) {
+  return (
+    <div className={`stepper stepper--${size}`} role="group" aria-label={`Quantity for ${label}`}>
+      <button
+        type="button"
+        className="stepper__btn"
+        onClick={onDecrement}
+        aria-label={qty === 1 ? `Remove ${label}` : `Decrease ${label} quantity`}
+      >
+        {qty === 1 ? <TrashIcon /> : '−'}
+      </button>
+      <span className="stepper__value" aria-live="polite">{qty}</span>
+      <button
+        type="button"
+        className="stepper__btn"
+        onClick={onIncrement}
+        disabled={qty >= MAX_QTY}
+        aria-label={`Increase ${label} quantity`}
+        title={qty >= MAX_QTY ? `Maximum ${MAX_QTY} per item` : undefined}
+      >
+        +
+      </button>
+    </div>
+  )
+}
+
+function ProductImage({ product, size = 'lg' }) {
+  return (
+    <div
+      className={`product-image product-image--${size}`}
+      style={{ '--hue': product.hue }}
+      role="img"
+      aria-label={`${product.name} image placeholder`}
+    >
+      <span className="product-image__emoji">{product.emoji}</span>
+    </div>
+  )
+}
+
+function ProductCard({ product, qty, onAdd, onDecrement }) {
+  return (
+    <article className="card">
+      <div className="card__media">
+        <ProductImage product={product} />
+        {product.tag && (
+          <span className={`card__tag card__tag--${product.tag.toLowerCase()}`}>{product.tag}</span>
+        )}
+      </div>
+      <div className="card__body">
+        <span className="card__category">{product.category}</span>
+        <h3 className="card__title">{product.name}</h3>
+        <div className="card__rating" aria-label={`Rated ${product.rating} out of 5`}>
+          <span className="stars" style={{ '--rating': product.rating }} aria-hidden="true" />
+          <span>{product.rating.toFixed(1)}</span>
+        </div>
+        <div className="card__footer">
+          <span className="card__price">{money(product.price)}</span>
+          {qty > 0 ? (
+            <QuantityStepper
+              qty={qty}
+              label={product.name}
+              onIncrement={() => onAdd(product)}
+              onDecrement={() => onDecrement(product)}
+              size="sm"
+            />
+          ) : (
+            <button type="button" className="btn btn--primary btn--sm" onClick={() => onAdd(product)}>
+              Add to cart
+            </button>
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function CartItem({ item, onIncrement, onDecrement, onRemove }) {
+  const { product, qty } = item
+  return (
+    <li className="cart-item">
+      <ProductImage product={product} size="sm" />
+      <div className="cart-item__info">
+        <div className="cart-item__top">
+          <h4 className="cart-item__name">{product.name}</h4>
+          <button
+            type="button"
+            className="icon-btn icon-btn--danger"
+            onClick={onRemove}
+            aria-label={`Remove ${product.name} from cart`}
+            title="Remove"
+          >
+            <TrashIcon />
+          </button>
+        </div>
+        <span className="cart-item__unit">{money(product.price)} each</span>
+        <div className="cart-item__bottom">
+          <QuantityStepper
+            qty={qty}
+            label={product.name}
+            onIncrement={onIncrement}
+            onDecrement={onDecrement}
+            size="sm"
+          />
+          <span className="cart-item__line">{money(product.price * qty)}</span>
+        </div>
+      </div>
+    </li>
+  )
+}
+
+function CartDrawer({
+  open, onClose, items, itemCount, subtotal, shipping, total,
+  onIncrement, onDecrement, onRemove, onClear, onCheckout, orderPlaced,
+}) {
+  const closeRef = useRef(null)
+
+  useEffect(() => {
+    if (open) closeRef.current?.focus()
+  }, [open])
+
+  const remainingForFree = Math.max(FREE_SHIPPING_THRESHOLD - subtotal, 0)
+  const progress = Math.min((subtotal / FREE_SHIPPING_THRESHOLD) * 100, 100)
+
+  return (
+    <>
+      <div className={`overlay ${open ? 'is-open' : ''}`} onClick={onClose} aria-hidden="true" />
+      <aside
+        className={`drawer ${open ? 'is-open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-title"
+        aria-hidden={!open}
+      >
+        <header className="drawer__header">
+          <h2 id="cart-title">
+            Your cart {itemCount > 0 && <span className="drawer__count">{itemCount}</span>}
+          </h2>
+          <button ref={closeRef} type="button" className="icon-btn" onClick={onClose} aria-label="Close cart">
+            <CloseIcon />
+          </button>
+        </header>
+
+        {orderPlaced ? (
+          <div className="drawer__empty">
+            <div className="drawer__empty-icon success">✓</div>
+            <h3>Order placed!</h3>
+            <p>Thanks for shopping with us. A confirmation is on its way to your inbox.</p>
+            <button type="button" className="btn btn--primary" onClick={onClose}>
+              Continue shopping
+            </button>
+          </div>
+        ) : items.length === 0 ? (
+          <div className="drawer__empty">
+            <div className="drawer__empty-icon"><CartIcon /></div>
+            <h3>Your cart is empty</h3>
+            <p>Looks like you haven't added anything yet.</p>
+            <button type="button" className="btn btn--primary" onClick={onClose}>
+              Start shopping
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="shipping-progress">
+              <p>
+                {remainingForFree > 0 ? (
+                  <>Add <strong>{money(remainingForFree)}</strong> more for <strong>free shipping</strong></>
+                ) : (
+                  <>🎉 You've unlocked <strong>free shipping!</strong></>
+                )}
+              </p>
+              <div className="progress" aria-hidden="true">
+                <div className="progress__bar" style={{ width: `${progress}%` }} />
+              </div>
+            </div>
+
+            <ul className="drawer__items">
+              {items.map((item) => (
+                <CartItem
+                  key={item.id}
+                  item={item}
+                  onIncrement={() => onIncrement(item.product)}
+                  onDecrement={() => onDecrement(item.product)}
+                  onRemove={() => onRemove(item.product)}
+                />
+              ))}
+            </ul>
+
+            <footer className="drawer__footer">
+              <div className="summary">
+                <div className="summary__row">
+                  <span>Subtotal</span>
+                  <span>{money(subtotal)}</span>
+                </div>
+                <div className="summary__row">
+                  <span>Shipping</span>
+                  <span>{shipping === 0 ? <span className="free">Free</span> : money(shipping)}</span>
+                </div>
+                <div className="summary__row summary__row--total">
+                  <span>Total</span>
+                  <span>{money(total)}</span>
+                </div>
+              </div>
+              <button type="button" className="btn btn--primary btn--block btn--lg" onClick={onCheckout}>
+                Checkout · {money(total)}
+              </button>
+              <button type="button" className="btn btn--ghost btn--block" onClick={onClear}>
+                Clear cart
+              </button>
+            </footer>
+          </>
+        )}
+      </aside>
+    </>
+  )
+}
+
+function Toast({ toast, onDismiss }) {
+  useEffect(() => {
+    if (!toast) return
+    const t = setTimeout(onDismiss, toast.action ? 4000 : 2200)
+    return () => clearTimeout(t)
+  }, [toast, onDismiss])
+
+  return (
+    <div className="toast-region" aria-live="polite">
+      {toast && (
+        <div key={toast.id} className="toast">
+          <span>{toast.message}</span>
+          {toast.action && (
+            <button type="button" className="toast__action" onClick={toast.action.onClick}>
+              {toast.action.label}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ---------- App ---------- */
+export default function App() {
+  const [cart, dispatch] = useReducer(cartReducer, undefined, loadCart)
+  const [isCartOpen, setCartOpen] = useState(false)
+  const [category, setCategory] = useState('All')
+  const [sort, setSort] = useState('featured')
+  const [toast, setToast] = useState(null)
+  const [orderPlaced, setOrderPlaced] = useState(false)
+
+  // Persist cart
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart))
+  }, [cart])
+
+  // Escape key + scroll lock when drawer is open
+  useEffect(() => {
+    if (!isCartOpen) return
+    const onKey = (e) => e.key === 'Escape' && closeCart()
+    document.addEventListener('keydown', onKey)
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+    }
+  }, [isCartOpen])
+
+  const qtyById = useMemo(() => Object.fromEntries(cart.map((i) => [i.id, i.qty])), [cart])
+
+  const cartItems = useMemo(
+    () => cart.map((i) => ({ ...i, product: PRODUCT_BY_ID[i.id] })).filter((i) => i.product),
+    [cart]
+  )
+
+  const itemCount = cartItems.reduce((sum, i) => sum + i.qty, 0)
+  const subtotal = cartItems.reduce((sum, i) => sum + i.qty * i.product.price, 0)
+  const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE
+  const total = subtotal + shipping
+
+  const visibleProducts = useMemo(() => {
+    const list = category === 'All' ? [...PRODUCTS] : PRODUCTS.filter((p) => p.category === category)
+    if (sort === 'price-asc') list.sort((a, b) => a.price - b.price)
+    if (sort === 'price-desc') list.sort((a, b) => b.price - a.price)
+    if (sort === 'rating') list.sort((a, b) => b.rating - a.rating)
+    if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name))
+    return list
+  }, [category, sort])
+
+  const showToast = (message, action) => setToast({ id: Date.now(), message, action })
+  const dismissToast = useMemo(() => () => setToast(null), [])
+
+  const closeCart = () => {
+    setCartOpen(false)
+    // Reset the success screen after the drawer slide-out animation
+    setTimeout(() => setOrderPlaced(false), 300)
+  }
+
+  const handleAdd = (product) => {
+    const current = qtyById[product.id] || 0
+    if (current >= MAX_QTY) {
+      showToast(`Max ${MAX_QTY} per item`)
+      return
+    }
+    dispatch({ type: 'add', id: product.id })
+    showToast(current === 0 ? `Added ${product.name} to cart` : `${product.name} × ${current + 1}`)
+  }
+
+  const handleDecrement = (product) => {
+    if ((qtyById[product.id] || 0) <= 1) handleRemove(product)
+    else dispatch({ type: 'decrement', id: product.id })
+  }
+
+  const handleRemove = (product) => {
+    const index = cart.findIndex((i) => i.id === product.id)
+    if (index === -1) return
+    const item = cart[index]
+    dispatch({ type: 'remove', id: product.id })
+    showToast(`Removed ${product.name}`, {
+      label: 'Undo',
+      onClick: () => {
+        dispatch({ type: 'restore', item, index })
+        setToast(null)
+      },
+    })
+  }
+
+  const handleClear = () => {
+    const snapshot = cart
+    dispatch({ type: 'clear' })
+    showToast('Cart cleared', {
+      label: 'Undo',
+      onClick: () => {
+        snapshot.forEach((item, index) => dispatch({ type: 'restore', item, index }))
+        setToast(null)
+      },
+    })
+  }
+
+  const handleCheckout = () => {
+    dispatch({ type: 'clear' })
+    setOrderPlaced(true)
+  }
+
+  return (
+    <div className="app">
+      <header className="header">
+        <div className="header__inner">
+          <a href="#" className="logo" onClick={(e) => e.preventDefault()}>
+            <span className="logo__mark">◆</span> Nova<span className="logo__accent">Store</span>
+          </a>
+          <button
+            type="button"
+            className="cart-btn"
+            onClick={() => setCartOpen(true)}
+            aria label={`Open cart, ${itemCount} items`}
+          >
+            <CartIcon />
+            <span className="cart-btn__label">Cart</span>
+            {itemCount > 0 && (
+              <span key={itemCount} className="badge">{itemCount}</span>
+            )}
+          </button>
+        </div>
+      </header>
+
+      <main className="main">
+        <section className="hero">
+          <h1>Gear that sparks joy.</h1>
+          <p>Thoughtfully designed tech & home essentials. Free shipping on orders over {money(FREE_SHIPPING_THRESHOLD)}.</p>
+        </section>
+
+        <div className="toolbar">
+          <div className="chips" role="tablist" aria-label="Filter by category">
+            {CATEGORIES.map((c) => (
+              <button
+                key={c}
+                type="button"
+                role="tab"
+                aria-selected={category === c}
+                className={`chip ${category === c ? 'is-active' : ''}`}
+                onClick={() => setCategory(c)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+          <label className="sort">
+            <span>Sort by</span>
+            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+        </div>
+
+        <p className="result-count">{visibleProducts.length} products</p>
+
+        <section className="grid" aria-label="Products">
+          {visibleProducts.map((p) => (
+            <ProductCard
+              key={p.id}
+              product={p}
+              qty={qtyById[p.id] || 0}
+              onAdd={handleAdd}
+              onDecrement={handleDecrement}
+            />
+          ))}
+        </section>
+      </main>
+
+      <footer className="site-footer">© {new Date().getFullYear()} NovaStore · Demo storefront</footer>
+
+      {itemCount > 0 && !isCartOpen && (
+        <button type="button" className="mobile-cart-bar" onClick={() => setCartOpen(true)}>
+          <span>View cart ({itemCount})</span>
+          <strong>{money(total)}</strong>
+        </button>
+      )}
+
+      <CartDrawer
+        open={isCartOpen}
+        onClose={closeCart}
+        items={cartItems}
+        itemCount={itemCount}
+        subtotal={subtotal}
+        shipping={shipping}
+        total={total}
+        onIncrement={handleAdd}
+        onDecrement={handleDecrement}
+        onRemove={handleRemove}
+        onClear={handleClear}
+        onCheckout={handleCheckout}
+        orderPlaced={orderPlaced}
+      />
+
+      <Toast toast={toast} onDismiss={dismissToast} />
+    </div>
+  )
+}
+```
+
+Wait, I need to fix a typo in the cart button (`aria label` should be `aria-label`). Here is the corrected `App.jsx` in full:
+
+```jsx
+// filepath: src/App.jsx
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import './App.css'
+
+/* ---------- Data ---------- */
+// Prices are stored in cents to avoid floating point errors.
+const PRODUCTS = [
+  { id: 1, name: 'Wireless Headphones', price: 12900, category: 'Audio', emoji: '🎧', hue: 260, rating: 4.8, tag: 'Bestseller' },
+  { id: 2, name: 'Smart Watch', price: 19900, category: 'Wearables', emoji: '⌚', hue: 200, rating: 4.6 },
+  { id: 3, name: 'Mechanical Keyboard', price: 8999, category: 'Accessories', emoji: '⌨️', hue: 30, rating: 4.7, tag: 'New' },
+  { id: 4, name: 'Portable Speaker', price: 5950, category: 'Audio', emoji: '🔊', hue: 340, rating: 4.4 },
+  { id: 5, name: 'Fitness Tracker', price: 4999, category: 'Wearables', emoji: '🏃', hue: 150, rating: 4.3, tag: 'Sale' },
+  { id: 6, name: 'Wireless Mouse', price: 3499, category: 'Accessories', emoji: '🖱️', hue: 220, rating: 4.5 },
+  { id: 7, name: 'LED Desk Lamp', price: 4200, category: 'Home', emoji: '💡', hue: 45, rating: 4.6 },
+  { id: 8, name: 'Ceramic Planter', price: 2400, category: 'Home', emoji: '🪴', hue: 110, rating: 4.9, tag: 'New' },
+]
+
+const PRODUCT_BY_ID = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]))
+const CATEGORIES = ['All', ...new Set(PRODUCTS.map((p) => p.category))]
+const MAX_QTY = 10
+const FREE_SHIPPING_THRESHOLD = 7500
+const SHIPPING_FEE = 599
+const STORAGE_KEY = 'storefront-cart-v1'
+
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+const money = (cents) => currency.format(cents / 100)
+
+/* ---------- Cart state ---------- */
+function cartReducer(state, action) {
+  switch (action.type) {
+    case 'add': {
+      const existing = state.find((i) => i.id === action.id)
+      if (existing) {
+        return state.map((i) =>
+          i.id === action.id ? { ...i, qty: Math.min(i.qty + 1, MAX_QTY) } : i
+        )
+      }
+      return [...state, { id: action.id, qty: 1 }]
+    }
+    case 'decrement':
+      return state.flatMap((i) => {
+        if (i.id !== action.id) return [i]
+        return i.qty > 1 ? [{ ...i, qty: i.qty - 1 }] : []
+      })
+    case 'remove':
+      return state.filter((i) => i.id !== action.id)
+    case 'restore': {
+      if (state.some((i) => i.id === action.item.id)) return state
+      const next = [...state]
+      next.splice(Math.min(action.index, next.length), 0, action.item)
+      return next
+    }
+    case 'replace':
+      return action.items
+    case 'clear':
+      return []
+    default:
+      return state
+  }
+}
+
+function loadCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    if (!Array.isArray(raw)) return []
+    return raw.filter(
+      (i) => PRODUCT_BY_ID[i?.id] && Number.isInteger(i.qty) && i.qty > 0 && i.qty <= MAX_QTY
+    )
+  } catch {
+    return []
+  }
+}
+
+/* ---------- Icons ---------- */
+const CartIcon = () => (
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="9" cy="21" r="1" />
+    <circle cx="20" cy="21" r="1" />
+    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+  </svg>
+)
+
+const TrashIcon = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polyline points="3 6 5 6 21 6" />
+    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+    <path d="M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+  </svg>
+)
+
+const CloseIcon = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <path d="M18 6 6 18M6 6l12 12" />
+  </svg>
+)
+
+/* ---------- Components ---------- */
+function QuantityStepper({ qty, onIncrement, onDecrement, label }) {
+  return (
+    <div className="stepper" role="group" aria-label={`Quantity for ${label}`}>
+      <button
+        type="button"
+        className="stepper__btn"
+        onClick={onDecrement}
+        aria-label={qty === 1 ? `Remove ${label}` : `Decrease ${label} quantity`}
+      >
+        {qty === 1 ? <TrashIcon /> : '−'}
+      </button>
+      <span className="stepper__value" aria-live="polite">{qty}</span>
+      <button
+        type="button"
+        className="stepper__btn"
+        onClick={onIncrement}
+        disabled={qty >= MAX_QTY}
+        aria-label={`Increase ${label} quantity`}
+        title={qty >= MAX_QTY ? `Maximum ${MAX_QTY} per item` : undefined}
+      >
+        +
+      </button>
+    </div>
+  )
+}
+
+function ProductImage({ product, size = 'lg' }) {
+  return (
+    <div
+      className={`product-image product-image--${size}`}
+      style={{ '--hue': product.hue }}
+      role="img"
+      aria-label={`${product.name} image placeholder`}
+    >
+      <span className="product-image__emoji">{product.emoji}</span>
+    </div>
+  )
+}
+
+function ProductCard({ product, qty, onAdd, onDecrement }) {
+  return (
+    <article className="card">
+      <div className="card__media">
+        <ProductImage product={product} />
+        {product.tag && (
+          <span className={`card__tag card__tag--${product.tag.toLowerCase()}`}>{product.tag}</span>
+        )}
+      </div>
+      <div className="card__body">
+        <span className="card__category">{product.category}</span>
+        <h3 className="card__title">{product.name}</h3>
+        <div className="card__rating" aria-label={`Rated ${product.rating} out of 5`}>
+          <span className="stars" style={{ '--rating': product.rating }} aria-hidden="true" />
+          <span>{product.rating.toFixed(1)}</span>
+        </div>
+        <div className="card__footer">
+          <span className="card__price">{money(product.price)}</span>
+          {qty > 0 ? (
+            <QuantityStepper
+              qty={qty}
+              label={product.name}
+              onIncrement={() => onAdd(product)}
+              onDecrement={() => onDecrement(product)}
+            />
+          ) : (
+            <button type="button" className="btn btn--primary btn--sm" onClick={() => onAdd(product)}>
+              Add to cart
+            </button>
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function CartItem({ item, onIncrement, onDecrement, onRemove }) {
+  const { product, qty } = item
+  return (
+    <li className="cart-item">
+      <ProductImage product={product} size="sm" />
+      <div className="cart-item__info">
+        <div className="cart-item__top">
+          <h4 className="cart-item__name">{product.name}</h4>
+          <button
+            type="button"
+            className="icon-btn icon-btn--danger"
+            onClick={onRemove}
+            aria-label={`Remove ${product.name} from cart`}
+            title="Remove"
+          >
+            <TrashIcon />
+          </button>
+        </div>
+        <span className="cart-item__unit">{money(product.price)} each</span>
+        <div className="cart-item__bottom">
+          <QuantityStepper
+            qty={qty}
+            label={product.name}
+            onIncrement={onIncrement}
+            onDecrement={onDecrement}
+          />
+          <span className="cart-item__line">{money(product.price * qty)}</span>
+        </div>
+      </div>
+    </li>
+  )
+}
+
+function CartDrawer({
+  open, onClose, items, itemCount, subtotal, shipping, total,
+  onIncrement, onDecrement, onRemove, onClear, onCheckout, orderPlaced,
+}) {
+  const closeRef = useRef(null)
+
+  useEffect(() => {
+    if (open) closeRef.current?.focus()
+  }, [open])
+
+  const remainingForFree = Math.max(FREE_SHIPPING_THRESHOLD - subtotal, 0)
+  const progress = Math.min((subtotal / FREE_SHIPPING_THRESHOLD) * 100, 100)
+
+  return (
+    <>
+      <div className={`overlay ${open ? 'is-open' : ''}`} onClick={onClose} aria-hidden="true" />
+      <aside
+        className={`drawer ${open ? 'is-open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-title"
+        aria-hidden={!open}
+      >
+        <header className="drawer__header">
+          <h2 id="cart-title">
+            Your cart {itemCount > 0 && <span className="drawer__count">{itemCount}</span>}
+          </h2>
+          <button ref={closeRef} type="button" className="icon-btn" onClick={onClose} aria-label="Close cart">
+            <CloseIcon />
+          </button>
+        </header>
+
+        {orderPlaced ? (
+          <div className="drawer__empty">
+            <div className="drawer__empty-icon success">✓</div>
+            <h3>Order placed!</h3>
+            <p>Thanks for shopping with us. A confirmation is on its way to your inbox.</p>
+            <button type="button" className="btn btn--primary" onClick={onClose}>
+              Continue shopping
+            </button>
+          </div>
+        ) : items.length === 0 ? (
+          <div className="drawer__empty">
+            <div className="drawer__empty-icon"><CartIcon /></div>
+            <h3>Your cart is empty</h3>
+            <p>Looks like you haven't added anything yet.</p>
+            <button type="button" className="btn btn--primary" onClick={onClose}>
+              Start shopping
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="shipping-progress">
+              <p>
+                {remainingForFree > 0 ? (
+                  <>Add <strong>{money(remainingForFree)}</strong> more for <strong>free shipping</strong></>
+                ) : (
+                  <>🎉 You've unlocked <strong>free shipping!</strong></>
+                )}
+              </p>
+              <div className="progress" aria-hidden="true">
+                <div className="progress__bar" style={{ width: `${progress}%` }} />
+              </div>
+            </div>
+
+            <ul className="drawer__items">
+              {items.map((item) => (
+                <CartItem
+                  key={item.id}
+                  item={item}
+                  onIncrement={() => onIncrement(item.product)}
+                  onDecrement={() => onDecrement(item.product)}
+                  onRemove={() => onRemove(item.product)}
+                />
+              ))}
+            </ul>
+
+            <footer className="drawer__footer">
+              <div className="summary">
+                <div className="summary__row">
+                  <span>Subtotal</span>
+                  <span>{money(subtotal)}</span>
+                </div>
+                <div className="summary__row">
+                  <span>Shipping</span>
+                  <span>{shipping === 0 ? <span className="free">Free</span> : money(shipping)}</span>
+                </div>
+                <div className="summary__row summary__row--total">
+                  <span>Total</span>
+                  <span>{money(total)}</span>
+                </div>
+              </div>
+              <button type="button" className="btn btn--primary btn--block btn--lg" onClick={onCheckout}>
+                Checkout · {money(total)}
+              </button>
+              <button type="button" className="btn btn--ghost btn--block" onClick={onClear}>
+                Clear cart
+              </button>
+            </footer>
+          </>
+        )}
+      </aside>
+    </>
+  )
+}
+
+function Toast({ toast, onDismiss }) {
+  useEffect(() => {
+    if (!toast) return
+    const t = setTimeout(onDismiss, toast.action ? 4000 : 2200)
+    return () => clearTimeout(t)
+  }, [toast, onDismiss])
+
+  return (
+    <div className="toast-region" aria-live="polite">
+      {toast && (
+        <div key={toast.id} className="toast">
+          <span>{toast.message}</span>
+          {toast.action && (
+            <button type="button" className="toast__action" onClick={toast.action.onClick}>
+              {toast.action.label}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ---------- App ---------- */
+export default function App() {
+  const [cart, dispatch] = useReducer(cartReducer, undefined, loadCart)
+  const [isCartOpen, setCartOpen] = useState(false)
+  const [category, setCategory] = useState('All')
+  const [sort, setSort] = useState('featured')
+  const [toast, setToast] = useState(null)
+  const [orderPlaced, setOrderPlaced] = useState(false)
+
+  // Persist cart
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart))
+  }, [cart])
+
+  const closeCart = useCallback(() => {
+    setCartOpen(false)
+    // Reset the success screen after the slide-out animation finishes
+    setTimeout(() => setOrderPlaced(false), 300)
+  }, [])
+
+  // Escape key + scroll lock while drawer is open
+  useEffect(() => {
+    if (!isCartOpen) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') closeCart()
+    }
+    document.addEventListener('keydown', onKey)
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+    }
+  }, [isCartOpen, closeCart])
+
+  const qtyById = useMemo(() => Object.fromEntries(cart.map((i) => [i.id, i.qty])), [cart])
+
+  const cartItems = useMemo(
+    () => cart.map((i) => ({ ...i, product: PRODUCT_BY_ID[i.id] })).filter((i) => i.product),
+    [cart]
+  )
+
+  const itemCount = cartItems.reduce((sum, i) => sum + i.qty, 0)
+  const subtotal = cartItems.reduce((sum, i) => sum + i.qty * i.product.price, 0)
+  const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE
+  const total = subtotal + shipping
+
+  const visibleProducts = useMemo(() => {
+    const list = category === 'All' ? [...PRODUCTS] : PRODUCTS.filter((p) => p.category === category)
+    if (sort === 'price-asc') list.sort((a, b) => a.price - b.price)
+    if (sort === 'price-desc') list.sort((a, b) => b.price - a.price)
+    if (sort === 'rating') list.sort((a, b) => b.rating - a.rating)
+    if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name))
+    return list
+  }, [category, sort])
+
+  const showToast = (message, action) => setToast({ id: Date.now(), message, action })
+  const dismissToast = useCallback(() => setToast(null), [])
+
+  const handleAdd = (product) => {
+    const current = qtyById[product.id] || 0
+    if (current >= MAX_QTY) {
+      showToast(`Max ${MAX_QTY} per item`)
+      return
+    }
+    dispatch({ type: 'add', id: product.id })
+    showToast(current === 0 ? `Added ${product.name} to cart` : `${product.name} × ${current + 1}`)
+  }
+
+  const handleRemove = (product) => {
+    const index = cart.findIndex((i) => i.id === product.id)
+    if (index === -1) return
+    const item = cart[index]
+    dispatch({ type: 'remove', id: product.id })
+    showToast(`Removed ${product.name}`, {
+      label: 'Undo',
+      onClick: () => {
+        dispatch({ type: 'restore', item, index })
+        setToast(null)
+      },
+    })
+  }
+
+  const handleDecrement = (product) => {
+    if ((qtyById[product.id] || 0) <= 1) handleRemove(product)
+    else dispatch({ type: 'decrement', id: product.id })
+  }
+
+  const handleClear = () => {
+    const snapshot = cart
+    dispatch({ type: 'clear' })
+    showToast('Cart cleared', {
+      label: 'Undo',
+      onClick: () => {
+        dispatch({ type: 'replace', items: snapshot })
+        setToast(null)
+      },
+    })
+  }
+
+  const handleCheckout = () => {
+    dispatch({ type: 'clear' })
+    setOrderPlaced(true)
+    setToast(null)
+  }
+
+  return (
+    <div className="app">
+      <header className="header">
+        <div className="header__inner">
+          <a href="#" className="logo" onClick={(e) => e.preventDefault()}>
+            <span className="logo__mark">◆</span> Nova<span className="logo__accent">Store</span>
+          </a>
+          <button
+            type="button"
+            className="cart-btn"
+            onClick={() => setCartOpen(true)}
+            aria-label={`Open cart, ${itemCount} items`}
+          >
+            <CartIcon />
+            <span className="cart-btn__label">Cart</span>
+            {itemCount > 0 && (
+              <span key={itemCount} className="badge">{itemCount}</span>
+            )}
+          </button>
+        </div>
+      </header>
+
+      <main className="main">
+        <section className="hero">
+          <h1>Gear that sparks joy.</h1>
+          <p>
+            Thoughtfully designed tech & home essentials. Free shipping on orders over{' '}
+            {money(FREE_SHIPPING_THRESHOLD)}.
+          </p>
+        </section>
+
+        <div className="toolbar">
+          <div className="chips" aria-label="Filter by category">
+            {CATEGORIES.map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-pressed={category === c}
+                className={`chip ${category === c ? 'is-active' : ''}`}
+                onClick={() => setCategory(c)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+          <label className="sort">
+            <span>Sort by</span>
+            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+        </div>
+
+        <p className="result-count">
+          {visibleProducts.length} {visibleProducts.length === 1 ? 'product' : 'products'}
+        </p>
+
+        <section className="grid" aria-label="Products">
+          {visibleProducts.map((p) => (
+            <ProductCard
+              key={p.id}
+              product={p}
+              qty={qtyById[p.id] || 0}
+              onAdd={handleAdd}
+              onDecrement={handleDecrement}
+            />
+          ))}
+        </section>
+      </main>
+
+      <footer className="site-footer">© {new Date().getFullYear()} NovaStore · Demo storefront</footer>
+
+      {itemCount > 0 && !isCartOpen && (
+        <button type="button" className="mobile-cart-bar" onClick={() => setCartOpen(true)}>
+          <span>View cart ({itemCount})</span>
+          <strong>{money(total)}</strong>
+        </button>
+      )}
+
+      <CartDrawer
+        open={isCartOpen}
+        onClose={closeCart}
+        items={cartItems}
+        itemCount={itemCount}
+        subtotal={subtotal}
+        shipping={shipping}
+        total={total}
+        onIncrement={handleAdd}
+        onDecrement={handleDecrement}
+        onRemove={handleRemove}
+        onClear={handleClear}
+        onCheckout={handleCheckout}
+        orderPlaced={orderPlaced}
+      />
+
+      <Toast toast={toast} onDismiss={dismissToast} />
+    </div>
+  )
+}
+```
+
+```css
+/* filepath: src/index.css */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #16181d;
+  --muted: #6b7280;
+  --border: #e6e8ef;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eef2ff;
+  --danger: #e11d48;
+  --success: #059669;
+  --radius: 16px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 24px 48px rgba(16, 24, 40, 0.18);
+
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+```
+
+```css
+/* filepath: src/App.css */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo__mark {
+  color: var(--primary);
+}
+
+.logo__accent {
+  color: var(--primary);
+}
+
+.cart-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 600;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.cart-btn:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.cart-btn:active {
+  transform: scale(0.97);
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  animation: bump 0.35s ease;
+}
+
+@keyframes bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Main ---------- */
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.hero {
+  padding: 40px 32px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.25), transparent 40%),
+    linear-gradient(135deg, #4f46e5, #7c3aed 55%, #db2777);
+  color: #fff;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-md);
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  opacity: 0.9;
+  max-width: 520px;
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.chip.is-active {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.sort select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.result-count {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-bottom: 16px;
+}
+
+/* ---------- Grid & Cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: fadeUp 0.4s ease both;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card__media {
+  position: relative;
+}
+
+.product-image {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 25%, hsl(var(--hue) 90% 92%), transparent 60%),
+    linear-gradient(135deg, hsl(var(--hue) 80% 88%), hsl(calc(var(--hue) + 40) 70% 78%));
+  user-select: none;
+}
+
+.product-image--lg {
+  aspect-ratio: 4 / 3;
+}
+
+.product-image--lg .product-image__emoji {
+  font-size: 4rem;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.15));
+  transition: transform 0.35s ease;
+}
+
+.card:hover .product-image__emoji {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.product-image--sm {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.product-image--sm .product-image__emoji {
+  font-size: 2rem;
+}
+
+.card__tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.card__tag--new { color: var(--primary); }
+.card__tag--sale { color: var(--danger); }
+.card__tag--bestseller { color: #b45309; }
+
+.card__body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.card__category {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.card__title {
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.card__rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stars {
+  --percent: calc(var(--rating) / 5 * 100%);
+  display: inline-block;
+  font-size: 0.9rem;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.stars::before {
+  content: '★★★★★';
+  background: linear-gradient(90deg, #f59e0b var(--percent), #d1d5db var(--percent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card__footer {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 52px;
+}
+
+.card__price {
+  font-size: 1.2rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s, color 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.btn--primary:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.4);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+.btn--ghost:hover {
+  color: var(--danger);
+  background: #fff1f2;
+}
+
+.btn--sm {
+  padding: 8px 14px;
+  font-size: 0.875rem;
+  border-radius: 10px;
+}
+
+.btn--lg {
+  padding: 14px 20px;
+  font-size: 1rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s;
+}
+
+.icon-btn:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.icon-btn--danger:hover {
+  background: #fff1f2;
+  color: var(--danger);
+}
+
+/* ---------- Stepper ---------- */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+  animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.stepper__btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: background 0.15s, color 0.15s;
+}
+
+.stepper__btn:hover:not(:disabled) {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.stepper__btn:first-child:hover:not(:disabled) svg {
+  color: var(--danger);
+}
+
+.stepper__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.stepper__value {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Drawer ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+  z-index: 40;
+}
+
+.overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(420px, 100%);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s;
+}
+
+.drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer__header h2 {
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer__count {
+  font-size: 0.8rem;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.shipping-progress {
+  padding: 14px 24px;
+  background: var(--bg);
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.progress {
+  margin-top: 8px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progress__bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), #db2777);
+  transition: width 0.4s ease;
+}
+
+.drawer__items {
+  list-style: none;
+  margin: 0;
+  padding: 8px 24px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  animation: slideIn 0.3s ease both;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.cart-item__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cart-item__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cart-item__name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding-top: 6px;
+}
+
+.cart-item__top .icon-btn {
+  margin: -2px -8px 0 0;
+}
+
+.cart-item__unit {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.cart-item__bottom {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-item__line {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.drawer__footer {
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.summary__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.925rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary__row--total {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 1.15rem;
+  font-weight: 750;
+  color: var(--text);
+}
+
+.free {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.drawer__empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 32px;
+}
+
+.drawer__empty p {
+  color: var(--muted);
+  max-width: 280px;
+  margin-bottom: 10px;
+}
+
+.drawer__empty-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.drawer__empty-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.drawer__empty-icon.success {
+  background: #d1fae5;
+  color: var(--success);
+  font-size: 2rem;
+  font-weight: 700;
+  animation: pop 0.4s ease;
+}
+
+/* ---------- Toast ---------- */
+.toast-region {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #111827;
+  color: #fff;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-lg);
+  white-space: nowrap;
+  animation: toastIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.toast__action {
+  border: none;
+  background: transparent;
+  color: #a5b4fc;
+  font-weight: 700;
+  padding: 0;
+}
+
+.toast__action:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ---------- Footer & mobile ---------- */
+.site-footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.mobile-cart-bar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .header__inner {
+    padding: 12px 16px;
+  }
+
+  .cart-btn__label {
+    display: none;
+  }
+
+  .cart-btn {
+    padding: 10px;
+  }
+
+  .main {
+    padding: 20px 16px 96px;
+  }
+
+  .hero {
+    padding: 28px 22px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .card__body {
+    padding: 12px;
+  }
+
+  .card__title {
+    font-size: 0.95rem;
+  }
+
+  .card__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .card__footer .btn,
+  .card__footer .stepper {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .card__footer .btn {
+    justify-content: center;
+  }
+
+  .product-image--lg .product-image__emoji {
+    font-size: 3rem;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .chip {
+    flex-shrink: 0;
+  }
+
+  .mobile-cart-bar {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 30;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 14px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.45);
+    animation: toastIn 0.3s ease;
+  }
+
+  .toast-region {
+    bottom: 88px;
+    width: calc(100% - 32px);
+  }
+
+  .toast {
+    justify-content: space-between;
+    white-space: normal;
+  }
+}
+```
+
+**Notes:**
+- Use the second `src/App.jsx` block, which replaces the first. The second one fixes the `aria-label` typo and makes "Undo" after clearing the cart restore everything at once.
+- Prices are stored in cents so totals add up exactly.
+- Pressing the minus button when an item's quantity is 1 shows a trash icon and removes the item. You can undo this from the toast.
+- Orders of $75 or more ship free; below that, shipping is $5.99.
+- The cart allows at most 10 of each item.
+- On mobile, a sticky "View cart" bar shows the item count and total.

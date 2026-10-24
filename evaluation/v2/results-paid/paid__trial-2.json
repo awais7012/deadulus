@@ -1,0 +1,35 @@
+{
+  "key": "paid__trial-2",
+  "trial_dir": "trial-2",
+  "checks": {
+    "E1 grid": {
+      "status": "PASS",
+      "detail": "8 product cards, each with a price and an add control (add control found, card = nearest ancestor with a price)"
+    },
+    "E2 add": {
+      "status": "PASS",
+      "detail": "cart count 0 -> 1"
+    },
+    "E3 increase": {
+      "status": "NOT_FOUND",
+      "detail": "no increase/+ control found"
+    },
+    "E4 decrease": {
+      "status": "NOT_FOUND",
+      "detail": "no increase control, cannot set up a decrease"
+    },
+    "E5 remove": {
+      "status": "NOT_FOUND",
+      "detail": "no remove/delete control found"
+    },
+    "E6 total": {
+      "status": "FAIL",
+      "detail": "no element showing total/subtotal with a price"
+    },
+    "E7 stability": {
+      "status": "NOT_FOUND",
+      "detail": "after add product: no cart lines"
+    }
+  },
+  "created_at": "2026-10-23T19:13:42+00:00"
+}

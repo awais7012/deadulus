@@ -49,3 +49,27 @@
 - DATE: 2026-10-23.
 - LESSON: a mechanical check that only asks "does it build and run" cannot distinguish the
   model's app from the scaffold it was handed.
+
+## 2026-10-24 -- Paid Opus 5.5 runs executed through a different tool (Antigravity)
+- WHAT HAPPENED: the `anthropic/claude-opus-5.5` paid runs were executed through **Antigravity**,
+  not Command Code. They used `runner/paid_pilot_opus.py`, which is a superset of the
+  `runner/paid_pilot.py` the gpt-6-luna runs used (adds v2 checks and a blind-ratings screenshot
+  pair). All other stages were driven by Command Code.
+- CAUSE: the **Command Code usage limit ran out** part-way through the paid stage; Antigravity was
+  used to finish it.
+- WHAT IT AFFECTS: (a) provenance — two different tools produced the paid tree; (b) the harness is
+  not byte-identical — `paid_pilot_opus.py` differs from `paid_pilot.py` in the cost guard
+  (threshold 1.00 -> 1.40 and pre-call projected vs post-call cumulative), the `max_tokens` and
+  `SUBDIR` **defaults**, and the cost basis; the prompt text, temperature, seed, extractor, gate,
+  404 rule, repair loop, 3-attempt cap, truncation policy and frozen-suite + E7 invocation are the
+  same code path. Full comparison: `logs/opus-runner-comparison.md`.
+- WHAT WAS LOST / RISK: the Opus cost figures are OpenRouter *key spend delta* based, not
+  catalogue-price based, so they are not directly comparable to the gpt-6-luna cost figures. The
+  Antigravity driving agent model is **not recorded** anywhere in the repo (the Command Code
+  stages' agent model is the recorded one, `deepseek/deepseek-v4-flash`).
+- WHAT WE DID NOT DO: no existing result, screenshot or frozen test was changed; the gpt-6-luna
+  artefacts and every local result are untouched, and nothing was deleted or overwritten. The
+  Opus tree under `results-paid/anthropic-claude-opus-5.5/` is additive.
+- LESSON: when a stage is run under a different tool, record the tool its artefacts were produced
+  by alongside the model, because "same prompt, same parameters" is not the same as "same harness".
+- DATE: 2026-10-24.

@@ -1,0 +1,77 @@
+{
+  "model": "anthropic/claude-opus-5.5",
+  "slug": "anthropic-claude-opus-5.5",
+  "prompt_id": "p3",
+  "trial": 1,
+  "attempts_used": 3,
+  "passed": false,
+  "outcome": "UNRESOLVED at cap",
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "template_default",
+      "finish_reason": "length",
+      "input_tokens": 205,
+      "output_tokens": 8192,
+      "reasoning_tokens": 4849,
+      "cost": 0.16466,
+      "cost_basis": "key spend delta",
+      "wall_seconds": 72.212,
+      "truncated": true,
+      "empty_content": false,
+      "files": [
+        "src/main.jsx",
+        "src/data/products.js",
+        "src/utils/format.js",
+        "src/components/Icons.jsx",
+        "src/components/QuantityStepper.jsx",
+        "src/components/ProductCard.jsx"
+      ]
+    },
+    {
+      "attempt": 2,
+      "check_ok": false,
+      "stage": "build",
+      "finish_reason": "length",
+      "input_tokens": 3644,
+      "output_tokens": 8192,
+      "reasoning_tokens": 1814,
+      "cost": 0.178416,
+      "cost_basis": "key spend delta",
+      "wall_seconds": 61.937,
+      "truncated": true,
+      "empty_content": false,
+      "files": [
+        "src/main.jsx",
+        "src/data/products.js",
+        "src/utils/format.js",
+        "src/components/Icons.jsx",
+        "src/components/QuantityStepper.jsx",
+        "src/components/ProductCard.jsx",
+        "src/components/CartPanel.jsx",
+        "src/components/Toasts.jsx",
+        "src/App.jsx"
+      ]
+    },
+    {
+      "attempt": 3,
+      "check_ok": false,
+      "stage": "build",
+      "finish_reason": "length",
+      "input_tokens": 11363,
+      "output_tokens": 8192,
+      "reasoning_tokens": 5489,
+      "cost": 0.209292,
+      "cost_basis": "computed from catalogue price (verified by OpenRouter key usage)",
+      "wall_seconds": 65.728,
+      "truncated": true,
+      "empty_content": false,
+      "files": [
+        "src/App.jsx"
+      ]
+    }
+  ],
+  "total_cost_usd": 0.552368,
+  "finished_at": "2026-10-23T20:18:58+00:00"
+}

@@ -1,0 +1,54 @@
+extraction mode: react
+code blocks found: 2
+unterminated (truncated) blocks: 1
+files written: src/App.jsx, src/index.css
+result: OK
+extraction decisions:
+  - block 0: wrote src/App.jsx via // filepath: (20134 chars, label inside, first line dropped)
+  - block 1: wrote src/index.css via // filepath: (8622 chars, label inside, first line dropped) UNTERMINATED (truncated: partial, as produced)
+
+$ npm install
+exit code: 0
+
+added 25 packages, and audited 26 packages in 820ms
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ npm run build
+exit code: 1
+
+> vite-react@0.0.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 15 modules transformed.
+✗ Build failed in 52ms
+error during build:
+Build failed with 1 error:
+
+[plugin vite:css] /Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/src/index.css:531:2
+CssSyntaxError: [postcss] /Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/src/index.css:531:3: Unknown word padding
+    at Input.error (/Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/postcss/lib/input.js:135:16)
+    at Parser.unknownWord (/Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/postcss/lib/parser.js:610:22)
+    at Parser.other (/Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/postcss/lib/parser.js:447:12)
+    at Parser.parse (/Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/postcss/lib/parser.js:482:16)
+    at parse (/Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/postcss/lib/parse.js:11:12)
+    at new LazyResult (/Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/postcss/lib/lazy-result.js:171:16)
+    at Processor.process (/Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/postcss/lib/processor.js:53:14)
+    at runPostCSS (file:///Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/vite/dist/node/chunks/node.js:30606:66)
+    at async compilePostCSS (file:///Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/vite/dist/node/chunks/node.js:30590:6)
+    at async compileCSS (file:///Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/vite/dist/node/chunks/node.js:30520:26)
+    at aggregateBindingErrorsIntoJsError (file:///Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/rolldown/dist/shared/error-D0SD8_tL.mjs:49:18)
+    at unwrapBindingResult (file:///Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/rolldown/dist/shared/error-D0SD8_tL.mjs:19:128)
+    at #build (file:///Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/rolldown/dist/shared/rolldown-CMhwwZPA.mjs:145:34)
+    at async buildEnvironment (file:///Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/vite/dist/node/chunks/node.js:34849:66)
+    at async Object.build (file:///Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/vite/dist/node/chunks/node.js:35270:19)
+    at async Object.buildApp (file:///Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/vite/dist/node/chunks/node.js:35267:153)
+    at async CAC.<anonymous> (file:///Users/apple/coding/fyp-research/langchain-baseline/results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1/node_modules/vite/dist/node/cli.js:790:3) {
+  errors: [Getter/Setter]
+}
+

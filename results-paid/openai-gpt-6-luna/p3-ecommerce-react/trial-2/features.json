@@ -1,0 +1,54 @@
+{
+  "suite": "ecommerce",
+  "server": "vite preview",
+  "url": "http://127.0.0.1:61477/",
+  "features": [
+    {
+      "feature": "E1 grid",
+      "status": "FAIL",
+      "detail": "9 products but only 0 have an add control",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E2 add",
+      "status": "PASS",
+      "detail": "cart content changed after adding a product",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E3 increase",
+      "status": "NOT_FOUND",
+      "detail": "no cart region located",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E4 decrease",
+      "status": "NOT_FOUND",
+      "detail": "no cart region located",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E5 remove",
+      "status": "NOT_FOUND",
+      "detail": "no cart region located",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E6 total",
+      "status": "FAIL",
+      "detail": "no element showing a total/subtotal with a price was found",
+      "locator": "",
+      "required": true
+    }
+  ],
+  "screenshots": [
+    "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-2/shots/desktop-initial.png",
+    "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-2/shots/mobile-initial.png",
+    "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-2/shots/after-2-products-cart.png"
+  ]
+}

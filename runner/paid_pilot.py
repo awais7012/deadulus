@@ -42,16 +42,18 @@ load_dotenv(ROOT / ".env")
 
 MODEL_ID = "openai/gpt-6-luna"
 SLUG = "openai-gpt-6-luna"
-PROMPT_ID = "p3"
-TRIAL = 1
+PROMPT_ID = os.environ.get("PAID_PROMPT", "p3")
+TRIAL = int(os.environ.get("PAID_TRIAL", "1"))
 TEMPERATURE = 0.2
 MAX_OUT = int(os.environ.get("PAID_MAX_TOKENS", "8192"))
 SUBDIR = os.environ.get("PAID_SUBDIR", f"trial-{TRIAL}")
-SEED = 1
+SEED = TRIAL                     # seed = trial number, as for the local runs
 MAX_COST = 1.00
 PRICE_IN = 0.0000001      # per token, from OpenRouter catalogue (USD)
 PRICE_OUT = 0.0000005
-OUT_BASE = ROOT / "results-paid" / SLUG / "p3-ecommerce-react" / SUBDIR
+PROMPT_DIR = {"p2": "p2-todo-react", "p3": "p3-ecommerce-react"}.get(PROMPT_ID, PROMPT_ID)
+SUITE = "todo" if PROMPT_ID == "p2" else "ecommerce"
+OUT_BASE = ROOT / "results-paid" / SLUG / PROMPT_DIR / SUBDIR
 
 
 def stamp():
@@ -214,26 +216,27 @@ def main():
             browser = pw.chromium.launch()
             try:
                 with eval_suite.serve_website(final, "react") as (url, note):
-                    feats = eval_suite.run_suite("ecommerce", url, browser)
-                    shots = eval_suite.capture(browser, url, "ecommerce", OUT_BASE / "shots")
+                    feats = eval_suite.run_suite(SUITE, url, browser)
+                    shots = eval_suite.capture(browser, url, SUITE, OUT_BASE / "shots")
                 (OUT_BASE / "features.json").write_text(json.dumps(
-                    {"suite": "ecommerce", "server": note, "url": url,
+                    {"suite": SUITE, "server": note, "url": url,
                      "features": feats, "screenshots": shots}, indent=2))
                 req = [f for f in feats if f.get("required")]
-                print(f"\nE1-E6: {sum(1 for f in req if f['status']=='PASS')}/{len(req)} PASS")
+                print(f"\n{SUITE.upper()}: {sum(1 for f in req if f['status']=='PASS')}/{len(req)} PASS")
                 for f in req:
                     print(f"   {f['feature']:<32} {f['status']:<10} {f['detail'][:70]}")
-                ctxp = browser.new_context(viewport={"width": 1280, "height": 800})
-                page = ctxp.new_page(); page.set_default_timeout(9000)
-                ctx = Ctx(page=page, base_url="")
-                install_handlers(ctx)
-                with checkmod.serve(final / "dist") as u2:
-                    page.goto(u2, wait_until="load"); page.wait_for_timeout(300)
-                    r7 = e7_stability(ctx)
-                (OUT_BASE / "e7.json").write_text(json.dumps(
-                    {"status": r7.status, "detail": r7.detail}, indent=2))
-                print(f"E7: {r7.status} -- {r7.detail[:100]}")
-                ctxp.close()
+                if PROMPT_ID == "p3":
+                    ctxp = browser.new_context(viewport={"width": 1280, "height": 800})
+                    page = ctxp.new_page(); page.set_default_timeout(9000)
+                    ctx = Ctx(page=page, base_url="")
+                    install_handlers(ctx)
+                    with checkmod.serve(final / "dist") as u2:
+                        page.goto(u2, wait_until="load"); page.wait_for_timeout(300)
+                        r7 = e7_stability(ctx)
+                    (OUT_BASE / "e7.json").write_text(json.dumps(
+                        {"status": r7.status, "detail": r7.detail}, indent=2))
+                    print(f"E7: {r7.status} -- {r7.detail[:100]}")
+                    ctxp.close()
             finally:
                 browser.close()
     else:

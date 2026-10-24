@@ -234,3 +234,41 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
 - RESULT: 14 checks improved, 1 regressed (qwen2.5 p3 trial 1 E4 PASS -> NOT_FOUND, because that
   app exposes no increase control at all, so v2 cannot set up a decrease).
 - DATE: 2026-10-23.
+
+## 2026-10-24 -- Executing tool recorded per stage; the Opus 5.5 runs moved to Antigravity
+- WHAT: the study was driven through two different tools. Recorded per stage:
+  - WHAT IT IS FOR READERS: "tool" is the agentic IDE/CLI that ran the commands (the runner
+    scripts call Ollama/OpenRouter; the tool is what the operator drove the stage through).
+  - "driving agent model" is the LLM behind that tool, where the repo identifies it.
+
+  | stage | tool | driving agent model | notes |
+  |---|---|---|---|
+  | P1 vanilla todo generation (`runner/run.py stage1`/`stage2`) | Command Code | deepseek/deepseek-v4-flash | agent model = the Command Code session agent (the repo records this same model as the judge) |
+  | React generation R1/R3 (`runner/run_react_stage.py`) | Command Code | deepseek/deepseek-v4-flash | p2 pilot + p3 e-commerce |
+  | Extractor-fix rebuild + repair regeneration (`runner/rebuild_fixed.py`, `runner/repair_fixed.py`) | Command Code | deepseek/deepseek-v4-flash | no new model generation for attempt 1 |
+  | TEMPLATE_DEFAULT gated re-run (`runner/gated_rerun.py`) | Command Code | deepseek/deepseek-v4-flash | writes `results-gated/` only |
+  | Frozen-suite evaluation + screenshots (`runner/evaluate_fixed.py`, `runner/eval_suite.py`) | Command Code | deepseek/deepseek-v4-flash |  |
+  | E7 stability (`runner/e7_run.py`) | Command Code | deepseek/deepseek-v4-flash |  |
+  | v2 e-commerce suite (`evaluation/v2/run_v2.py`) | Command Code | deepseek/deepseek-v4-flash |  |
+  | Blinded judge (`runner/eval_judge.py`, `runner/judge.py`) | Command Code | deepseek/deepseek-v4-flash | recorded model: `deepseek/deepseek-v4-flash` (Command Code agent, vision tool) |
+  | Paid pilot -- `openai/gpt-6-luna` (`runner/paid_pilot.py`, `runner/paid_batch.py`) | Command Code | deepseek/deepseek-v4-flash |  |
+  | Paid pilot -- `anthropic/claude-opus-5.5` (`runner/paid_pilot_opus.py`) | **Antigravity** | **not recorded** | see below |
+  | Report + manifest (`runner/make_report.py`, `runner/make_evidence.py`) | Command Code | deepseek/deepseek-v4-flash |  |
+
+- WHY THE TOOL CHANGED: the **Command Code usage limit ran out**. To keep the paid comparison
+  going, the `anthropic/claude-opus-5.5` runs were executed through **Antigravity** instead.
+- WHAT CHANGED IN THE HARNESS: the Opus runs used a *different runner file*,
+  `runner/paid_pilot_opus.py`, which is a superset of `paid_pilot.py` (it adds v2 checks and a
+  blind-ratings pair). A full line-by-line comparison, with a verdict on each difference, is in
+  `logs/opus-runner-comparison.md`. The generation parameters that matter (prompt text,
+  temperature 0.2, seed=trial, no system prompt, fixed extractor, TEMPLATE_DEFAULT gate, strict
+  404 rule, 3-attempt repair loop fed verbatim errors, `max_tokens=8192` for the matched
+  condition, frozen-suite + E7 invocation) are the same code path. The differences that could
+  change an outcome are the cost guard (threshold and pre-call vs post-call semantics) and the
+  `max_tokens`/`SUBDIR` **defaults**, which were overridden by env for the matched run.
+- EFFECT ON COMPARABILITY: the Opus numbers are produced by a **newer, non-byte-identical**
+  harness, so they are not strictly comparable to the gpt-6-luna numbers at the level of
+  run-control; at the level of the sampled prompt/params they are. Cost figures use a different
+  basis (OpenRouter key spend delta) and must not be compared to the gpt catalogue-price figures.
+  Nothing already on disk was changed.
+- DATE: 2026-10-24.

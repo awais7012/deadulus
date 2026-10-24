@@ -1,0 +1,62 @@
+{
+  "attempt": 3,
+  "created_at": "2026-10-23T20:18:58+00:00",
+  "model_requested": "anthropic/claude-opus-5.5",
+  "model_returned_by_api": "anthropic/claude-opus-5.5",
+  "response_id": "gen-1792786669-w4fljxIj9m3rADujBbpF",
+  "params_sent": {
+    "temperature": 0.2,
+    "max_tokens": 8192,
+    "seed": 1,
+    "system_prompt": null,
+    "messages": [
+      "HumanMessage",
+      "AIMessage",
+      "HumanMessage",
+      "AIMessage",
+      "HumanMessage",
+      "AIMessage"
+    ]
+  },
+  "seed_sent": 1,
+  "seed_honoured": "unknown (no seed echo in response)",
+  "system_fingerprint": null,
+  "finish_reason": "length",
+  "truncated": true,
+  "thinking_flag": {
+    "has_reasoning": true,
+    "reasoning_tokens": 5489,
+    "in_additional_kwargs": false,
+    "thinking_tags_count": 0
+  },
+  "content_chars": 6457,
+  "usage": {
+    "input_tokens": 11363,
+    "output_tokens": 8192,
+    "reasoning_tokens": 5489,
+    "total_tokens": 19555,
+    "cost_reported": null,
+    "cost_computed": 0.209292,
+    "cost_spend_delta": 0.209292,
+    "cost_basis": "computed from catalogue price (verified by OpenRouter key usage)",
+    "cost_used": 0.209292,
+    "raw_usage": {}
+  },
+  "wall_seconds": 65.728,
+  "cumulative_cost_usd": 0.552368,
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/App.jsx"
+    ],
+    "unterminated": 1,
+    "error": null
+  },
+  "check": {
+    "ok": false,
+    "stage": "build",
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

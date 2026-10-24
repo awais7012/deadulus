@@ -1,2 +1,47 @@
-API ERROR after 1s
-APIStatusError: Error code: 402 - {'error': {'message': "This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 26610. To increase, visit https://openrouter.ai/workspaces/default/keys/b1df07127e61734df3a497555c3faee1a20ccfa8e7210e1f20e96a997b84aef2 and adjust the key's total limit", 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': None, 'previous_errors': [{'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 26610. To increase, visit https://openrouter.ai/workspaces/default/keys/b1df07127e61734df3a497555c3faee1a20ccfa8e7210e1f20e96a997b84aef2 and adjust the key's total limit"}]}}, 'user_id': 'user_38QNBBvCctNRK082BNtVadPo8sR'}
+extraction mode: react
+code blocks found: 2
+unterminated (truncated) blocks: 0
+files written: src/App.jsx, src/App.css
+result: OK
+extraction decisions:
+  - block 0: wrote src/App.jsx via // filepath: (12218 chars, label inside, first line dropped)
+  - block 1: wrote src/App.css via /* filepath: */ (16571 chars, label inside, first line dropped)
+
+$ npm install
+exit code: 0
+
+added 25 packages, and audited 26 packages in 967ms
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ npm run build
+exit code: 0
+
+> vite-react@0.0.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-Cf0ETjqm.css   14.71 kB │ gzip:  4.29 kB
+dist/assets/index-jbWsodES.js   229.14 kB │ gzip: 71.19 kB
+
+✓ built in 487ms
+
+--- template / unreachable-code gate ---
+flagged=False template_app=False unreachable_code=False
+model-written: src/App.css, src/App.jsx
+reachable model files: src/App.css, src/App.jsx
+--- headless Chromium (serving dist/) ---
+URL: http://127.0.0.1:61800/index.html
+console errors: 0
+page errors: 0
+failed requests: 0  (network-only: 0)
+http >=400 responses: 0
+--- no console errors, page errors or failed resources ---

@@ -1,0 +1,62 @@
+{
+  "model": "openai/gpt-6-luna",
+  "slug": "openai-gpt-6-luna",
+  "prompt_id": "p2",
+  "trial": 3,
+  "attempts_used": 3,
+  "passed": true,
+  "outcome": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "build",
+      "finish_reason": "length",
+      "input_tokens": 121,
+      "output_tokens": 8192,
+      "reasoning_tokens": 652,
+      "cost": 0.0041081,
+      "wall_seconds": 63.871,
+      "truncated": true,
+      "empty_content": false,
+      "files": [
+        "src/App.jsx",
+        "src/index.css"
+      ]
+    },
+    {
+      "attempt": 2,
+      "check_ok": false,
+      "stage": "template_default",
+      "finish_reason": "stop",
+      "input_tokens": 8848,
+      "output_tokens": 7289,
+      "reasoning_tokens": 141,
+      "cost": 0.0045293,
+      "wall_seconds": 48.466,
+      "truncated": false,
+      "empty_content": false,
+      "files": [
+        "src/index.css"
+      ]
+    },
+    {
+      "attempt": 3,
+      "check_ok": true,
+      "stage": "ok",
+      "finish_reason": "stop",
+      "input_tokens": 16062,
+      "output_tokens": 4533,
+      "reasoning_tokens": 63,
+      "cost": 0.0038727,
+      "wall_seconds": 31.815,
+      "truncated": false,
+      "empty_content": false,
+      "files": [
+        "src/App.jsx"
+      ]
+    }
+  ],
+  "total_cost_usd": 0.0125101,
+  "finished_at": "2026-10-23T19:10:34+00:00"
+}

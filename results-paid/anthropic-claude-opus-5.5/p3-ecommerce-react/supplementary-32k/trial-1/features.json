@@ -1,0 +1,54 @@
+{
+  "suite": "ecommerce",
+  "server": "vite preview",
+  "url": "http://127.0.0.1:63494/",
+  "features": [
+    {
+      "feature": "E1 grid",
+      "status": "PASS",
+      "detail": "9 products, all with a price and an add control",
+      "locator": "smallest element with price+name, containing an add control",
+      "required": true
+    },
+    {
+      "feature": "E2 add",
+      "status": "PASS",
+      "detail": "cart content changed after adding a product",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E3 increase",
+      "status": "NOT_FOUND",
+      "detail": "no cart region located",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E4 decrease",
+      "status": "NOT_FOUND",
+      "detail": "no cart region located",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E5 remove",
+      "status": "NOT_FOUND",
+      "detail": "no cart region located",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E6 total",
+      "status": "FAIL",
+      "detail": "no element showing a total/subtotal with a price was found",
+      "locator": "",
+      "required": true
+    }
+  ],
+  "screenshots": [
+    "results-paid/anthropic-claude-opus-5.5/p3-ecommerce-react/supplementary-32k/trial-1/shots/desktop-initial.png",
+    "results-paid/anthropic-claude-opus-5.5/p3-ecommerce-react/supplementary-32k/trial-1/shots/mobile-initial.png",
+    "results-paid/anthropic-claude-opus-5.5/p3-ecommerce-react/supplementary-32k/trial-1/shots/after-2-products-cart.png"
+  ]
+}

@@ -17,10 +17,41 @@ commit — see the scan recorded in the final report.
 | `results/` | original runs. P1 vanilla todo (4 configs × 3 trials) and the first React pass (p2 todo, p3 e-commerce) | P1 stage 1–2, R1–R3 | **P1 VALID.** React: **INVALID** for llama3.1, qwen2.5, qwen3‑8b, qwen3‑8b‑nothink (extractor bug). deepseek React valid but 5 trials are template-default builds |
 | `results-fixed/` | rebuilds from the saved attempt‑1 raw outputs using the fixed extractor, plus repair attempts regenerated from the corrected error | 24 trials: llama3.1 / qwen2.5 / both qwen3 variants × p2,p3 × 3 | **VALID** — supersedes the matching `results/` React trials |
 | `results-gated/` | the 7 template-default trials re-run with the TEMPLATE_DEFAULT gate active | deepseek p3 t1‑3; llama3.1 p2 t2,t3; qwen2.5 p2 t1,t2 | **VALID**, all UNRESOLVED; 5 of 7 changed from a false `passed` |
-| `results-paid/` | paid model `openai/gpt-6-luna` (OpenRouter), p3 e-commerce, trial 1 | 1 primary run at `max_tokens=8192`; 1 supplementary at 32768 | primary **VALID but TRUNCATED**; supplementary **BLOCKED (HTTP 402)** |
+| `results-paid/` | paid runs on OpenRouter: `openai/gpt-6-luna` (p2 todo t1–3, p3 e-commerce t1–3, plus p3 `supplementary-32k` t1) and `anthropic/claude-opus-5.5` (p3 e-commerce t1, plus p3 `supplementary-32k` t1) | matched condition (`max_tokens=8192`, temp 0.2, seed=trial) plus a separate 32k supplementary condition | gpt **VALID** (several attempts truncated at 8192); Opus matched **UNRESOLVED** (truncated at 8192), Opus supplementary **VALID**. The Opus runs were executed through **Antigravity** — see "Executing tool per stage" |
 
 Per-tree totals: `results` 43 trials / 94 raw, `results-fixed` 24 / 59, `results-gated` 7 / 21,
-`results-paid` 2 / 2.
+`results-paid` 9 / 15.
+
+## Executing tool per stage
+
+The runs were driven through **two** agent tools. The **Command Code usage limit ran out** during
+the paid stage, so the `anthropic/claude-opus-5.5` runs were executed through **Antigravity**
+instead of Command Code. The dated entry is in `logs/methodology-changes.md` (2026-10-24) and the
+harness diff in `logs/opus-runner-comparison.md`.
+
+| stage | tool | driving agent model |
+|---|---|---|
+| P1 vanilla todo generation (`runner/run.py`) | Command Code | deepseek/deepseek-v4-flash |
+| React generation R1/R3 (`runner/run_react_stage.py`) | Command Code | deepseek/deepseek-v4-flash |
+| extractor-fix rebuild + repair regeneration (`runner/rebuild_fixed.py`, `runner/repair_fixed.py`) | Command Code | deepseek/deepseek-v4-flash |
+| TEMPLATE_DEFAULT gated re-run (`runner/gated_rerun.py`) | Command Code | deepseek/deepseek-v4-flash |
+| frozen-suite evaluation + screenshots (`runner/evaluate_fixed.py`, `runner/eval_suite.py`) | Command Code | deepseek/deepseek-v4-flash |
+| E7 stability (`runner/e7_run.py`) | Command Code | deepseek/deepseek-v4-flash |
+| v2 e-commerce suite (`evaluation/v2/run_v2.py`) | Command Code | deepseek/deepseek-v4-flash |
+| blinded judge (`runner/eval_judge.py`, `runner/judge.py`) | Command Code | deepseek/deepseek-v4-flash |
+| paid pilot — `openai/gpt-6-luna` (`runner/paid_pilot.py`) | Command Code | deepseek/deepseek-v4-flash |
+| paid pilot — `anthropic/claude-opus-5.5` (`runner/paid_pilot_opus.py`) | **Antigravity** | not recorded |
+| report + manifest (`runner/make_report.py`, `runner/make_evidence.py`) | Command Code | deepseek/deepseek-v4-flash |
+
+Runners (sha256):
+
+- `runner/paid_pilot.py` — `130518e5d62c85672422285351918222024e2531d142803d985a14aa934a50a3`
+- `runner/paid_pilot_opus.py` — `dd5468de61ae44ab8f4b1db4e8a1f6aed658208cb96dfccf9f8aba9130bd29fb`
+
+The Opus runner is a superset of the gpt runner: the same prompt text, temperature, seed,
+extractor, gate, 404 rule, repair loop, 3-attempt cap and frozen-suite + E7 invocation, differing
+in the cost guard and the `max_tokens`/`SUBDIR` defaults. The Opus numbers therefore come from a
+newer, non-byte-identical harness.
 
 ## `evaluation/`
 
@@ -65,7 +96,7 @@ Per-tree totals: `results` 43 trials / 94 raw, `results-fixed` 24 / 59, `results
 | `judge/` | **SUPERSEDED** | earlier calibration scaffolding; rubric and thresholds were replaced. Not used in any current figure |
 | `tests/` (top level) | **SUPERSEDED** | replaced by the frozen `evaluation/tests/` |
 | `evaluation/v2` vs `evaluation/tests` | **both live, different roles** | v1 is frozen and still used for the todo prompt; v2 exists only for e-commerce, after v1 produced three false negatives |
-| `results-paid/…/supplementary-32k/trial-1/` | **BLOCKED** | HTTP 402, insufficient OpenRouter credits (max affordable 26,610 tokens). $0 spent; no artifact |
+| `results-paid/openai-gpt-6-luna/…/supplementary-32k/trial-1/` | first attempt **BLOCKED → SUPERSEDED** | the first 32k attempt was blocked by HTTP 402 (insufficient OpenRouter credits; max affordable 26,610 tokens, $0 spent, no artifact). After credit was topped up the 32k run was executed and **succeeded** (`finish_reason=stop`); the current artifact is that successful run |
 
 ## Which numbers to cite
 
@@ -75,3 +106,8 @@ Per-tree totals: `results` 43 trials / 94 raw, `results-fixed` 24 / 59, `results
   supplementary; the operator's scores are authoritative where given (`human-scores.csv`).
 - **Mechanical pass alone is not capability:** a pass means "built and ran without errors". Five
   such passes were the untouched scaffold.
+- **Paid runs:** cite the matched and the 32k supplementary conditions separately — they are never
+  pooled. The gpt-6-luna numbers come from `runner/paid_pilot.py` (Command Code); the Opus 5.5
+  numbers come from `runner/paid_pilot_opus.py` (Antigravity) and a non-byte-identical harness —
+  see "Executing tool per stage" and `logs/opus-runner-comparison.md`. Opus costs use a different
+  basis (OpenRouter key spend delta) and are not comparable to the gpt catalogue-price costs.

@@ -1,0 +1,35 @@
+{
+  "key": "paid__trial-3",
+  "trial_dir": "trial-3",
+  "checks": {
+    "E1 grid": {
+      "status": "PASS",
+      "detail": "8 product cards, each with a price and an add control (add control found, card = nearest ancestor with a price)"
+    },
+    "E2 add": {
+      "status": "PASS",
+      "detail": "cart count 0 -> 1"
+    },
+    "E3 increase": {
+      "status": "PASS",
+      "detail": "quantity 1 -> 2 (read between -/+ buttons)"
+    },
+    "E4 decrease": {
+      "status": "PASS",
+      "detail": "quantity 2 -> 1 after decrease"
+    },
+    "E5 remove": {
+      "status": "PASS",
+      "detail": "cart count 1 -> 0"
+    },
+    "E6 total": {
+      "status": "PASS",
+      "detail": "total 126.0 equals sum(price x quantity) = 126.0 (Subtotal $126.00)"
+    },
+    "E7 stability": {
+      "status": "FAIL",
+      "detail": "after increase #1: total 76.0 != 152.0"
+    }
+  },
+  "created_at": "2026-10-23T19:13:49+00:00"
+}

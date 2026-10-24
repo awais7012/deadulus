@@ -1,6 +1,6 @@
 # langchain-baseline — REPORT
 
-_Regenerated 2026-10-23T18:49:05+00:00 from results/ and evaluation/._
+_Regenerated 2026-10-23T19:15:07+00:00 from results/ and evaluation/._
 
 Raw-prompt baseline, two stages. One HumanMessage per attempt plus conversation history on repairs; no system prompt, no agent, no tools, no chain, no retrieval. The model's output is never edited, patched or completed; extraction only splits what the model produced.
 
@@ -160,12 +160,17 @@ The seven template-default trials re-run from their saved attempt-1 output, with
 
 ## Paid model — openai/gpt-6-luna (OpenRouter)
 
-The 8192-token run is the **matched condition** (identical to the local runs). The 32768 run is **SUPPLEMENTARY**: a different condition, never pooled with it.
+Primary rows are the **matched condition** (max_tokens 8192, temperature 0.2, seed = trial number, no system prompt). The **SUPPLEMENTARY** row uses max_tokens 32768 — a different condition, never pooled with the primary rows.
 
-| condition | max_tokens | outcome | attempts | finish | in/out/reasoning | cost | E1-E6 frozen | E7 frozen | E1-E6 v2 | E7 v2 |
+| condition | prompt | trial | outcome | attempts | finish (last) | in/out/reasoning | cost | frozen | v2 | E7 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| primary (matched) | 8192 | passed | 1 | length (TRUNCATED) | 143/8192/1674 | $0.0041103 computed | 3/6 | NOT_FOUND | 6/6 | PASS |
-| **SUPPLEMENTARY** (different condition) | 32768 | **BLOCKED: HTTP 402** — insufficient OpenRouter credits (max affordable 26610 tokens) | 0 | - | - | $0 | - | - | - | - |
+| primary (matched) | p2 | 1 | passed | 1 | length | 121/8192/1012 | $0.0041081 | 0/4 | n/a | — |
+| primary (matched) | p2 | 2 | passed | 1 | length | 121/8192/729 | $0.0041081 | 0/4 | n/a | — |
+| primary (matched) | p2 | 3 | passed | 3 | stop | 16062/4533/63 | $0.0125101 | 4/4 | n/a | — |
+| **SUPPLEMENTARY** | p3 | 1 | passed | 1 | stop | 143/9689/1003 | $0.0048588 | 2/6 | 5/6 | NOT_FOUND |
+| primary (matched) | p3 | 1 | passed | 1 | length | 143/8192/1674 | $0.0041103 | 3/6 | 6/6 | NOT_FOUND |
+| primary (matched) | p3 | 2 | passed | 3 | stop | 16146/4067/141 | $0.0123761 | 1/6 | 2/6 | NOT_FOUND |
+| primary (matched) | p3 | 3 | passed | 1 | length | 143/8192/513 | $0.0041103 | 4/6 | 6/6 | NOT_FOUND |
 
 ## Frozen (E1-E6, E7) vs v2 — every e-commerce artifact with real model code
 

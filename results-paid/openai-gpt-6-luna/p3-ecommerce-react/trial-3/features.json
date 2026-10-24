@@ -1,0 +1,54 @@
+{
+  "suite": "ecommerce",
+  "server": "vite preview",
+  "url": "http://127.0.0.1:61517/",
+  "features": [
+    {
+      "feature": "E1 grid",
+      "status": "FAIL",
+      "detail": "8 products but only 0 have an add control",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E2 add",
+      "status": "PASS",
+      "detail": "cart content changed after adding a product",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E3 increase",
+      "status": "PASS",
+      "detail": "cart changed after increasing quantity",
+      "locator": "get_by_role('button', name=/increase/i)",
+      "required": true
+    },
+    {
+      "feature": "E4 decrease",
+      "status": "PASS",
+      "detail": "cart changed after decreasing quantity",
+      "locator": "get_by_role('button', name=/decrease/i)",
+      "required": true
+    },
+    {
+      "feature": "E5 remove",
+      "status": "FAIL",
+      "detail": "cart did not change after clicking remove",
+      "locator": "get_by_role('button', name=/remove/i)",
+      "required": true
+    },
+    {
+      "feature": "E6 total",
+      "status": "PASS",
+      "detail": "total 126.0 equals the sum of displayed prices (126.0)",
+      "locator": "total element: 'Subtotal $126.00'",
+      "required": true
+    }
+  ],
+  "screenshots": [
+    "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-3/shots/desktop-initial.png",
+    "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-3/shots/mobile-initial.png",
+    "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-3/shots/after-2-products-cart.png"
+  ]
+}

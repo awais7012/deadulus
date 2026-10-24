@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-23T18:51:58+00:00",
+  "generated_at": "2026-10-24T20:37:45+00:00",
   "environment": {
     "ollama_server_version": "{\"version\":\"0.40.8\"}",
     "ollama_client_version": "ollama version is 0.40.8\nWarning: client version is 0.21.1",
@@ -40,7 +40,76 @@
     }
   },
   "openrouter_model_ids_returned": [
+    "anthropic/claude-opus-5.5",
     "openai/gpt-6-luna"
+  ],
+  "executing_tool_by_stage": [
+    {
+      "stage": "P1 vanilla todo generation",
+      "runner": "runner/run.py",
+      "tool": "Command Code",
+      "driving_agent_model": "deepseek/deepseek-v4-flash"
+    },
+    {
+      "stage": "React generation R1/R3",
+      "runner": "runner/run_react_stage.py",
+      "tool": "Command Code",
+      "driving_agent_model": "deepseek/deepseek-v4-flash"
+    },
+    {
+      "stage": "extractor-fix rebuild + repair regeneration",
+      "runner": "runner/rebuild_fixed.py, runner/repair_fixed.py",
+      "tool": "Command Code",
+      "driving_agent_model": "deepseek/deepseek-v4-flash"
+    },
+    {
+      "stage": "TEMPLATE_DEFAULT gated re-run",
+      "runner": "runner/gated_rerun.py",
+      "tool": "Command Code",
+      "driving_agent_model": "deepseek/deepseek-v4-flash"
+    },
+    {
+      "stage": "frozen-suite evaluation + screenshots",
+      "runner": "runner/evaluate_fixed.py, runner/eval_suite.py",
+      "tool": "Command Code",
+      "driving_agent_model": "deepseek/deepseek-v4-flash"
+    },
+    {
+      "stage": "E7 stability",
+      "runner": "runner/e7_run.py",
+      "tool": "Command Code",
+      "driving_agent_model": "deepseek/deepseek-v4-flash"
+    },
+    {
+      "stage": "v2 e-commerce suite",
+      "runner": "evaluation/v2/run_v2.py",
+      "tool": "Command Code",
+      "driving_agent_model": "deepseek/deepseek-v4-flash"
+    },
+    {
+      "stage": "blinded judge",
+      "runner": "runner/eval_judge.py, runner/judge.py",
+      "tool": "Command Code",
+      "driving_agent_model": "deepseek/deepseek-v4-flash"
+    },
+    {
+      "stage": "paid pilot -- openai/gpt-6-luna",
+      "runner": "runner/paid_pilot.py",
+      "tool": "Command Code",
+      "driving_agent_model": "deepseek/deepseek-v4-flash"
+    },
+    {
+      "stage": "paid pilot -- anthropic/claude-opus-5.5",
+      "runner": "runner/paid_pilot_opus.py",
+      "tool": "Antigravity",
+      "driving_agent_model": "not recorded"
+    },
+    {
+      "stage": "report + manifest",
+      "runner": "runner/make_report.py, runner/make_evidence.py",
+      "tool": "Command Code",
+      "driving_agent_model": "deepseek/deepseek-v4-flash"
+    }
   ],
   "stages": [
     {
@@ -63,9 +132,9 @@
     },
     {
       "tree": "results-paid",
-      "trials": 2,
+      "trials": 9,
       "first_finished_at": "2026-10-23T18:24:17+00:00",
-      "last_finished_at": "2026-10-23T18:48:08+00:00"
+      "last_finished_at": "2026-10-23T20:37:42+00:00"
     }
   ],
   "sha256": {
@@ -87,6 +156,10 @@
     "config": {
       "config/prompts.json": "561c251f0f931c85d4311778ab2470cad35d8a2b395732fc47d297966be6f05f",
       "config/models.json": "7cbff93077786fcb34c50d72e13e2b7cfc4e4571e8cb84f6e0a235ff3f258714"
+    },
+    "runners": {
+      "runner/paid_pilot.py": "130518e5d62c85672422285351918222024e2531d142803d985a14aa934a50a3",
+      "runner/paid_pilot_opus.py": "dd5468de61ae44ab8f4b1db4e8a1f6aed658208cb96dfccf9f8aba9130bd29fb"
     },
     "raw_model_outputs": {
       "results/deepseek-coder-6.7b/p1-todo-vanilla/trial-1/attempt-1.raw.txt": "8ced9e0d8342ca4706fb40d53a6741efaf8d82c24d371fd9f51968a7a8128d53",
@@ -263,12 +336,25 @@
       "results-gated/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-1.raw.txt": "8fb9b0e9d700989fcecde89ec2caf0d3d3b968c4d018c96c707a6eba335c24bb",
       "results-gated/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-2.raw.txt": "be389a9cc749dd63f680252407be60150abcba2a9efdc3706150cef6ba295927",
       "results-gated/qwen2.5-coder-7b/p2-todo-react/trial-2/attempt-3.raw.txt": "ca09f9eca75be1b58a14bc298f4b12a4977c71822f3bcad82170995142da9c9c",
-      "results-paid/openai-gpt-6-luna/p3-ecommerce-react/supplementary-32k/trial-1/attempt-1.raw.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-1/attempt-1.raw.txt": "5dcd173078bd6ba3b8c425790f6ddb9e76362dcab266e1a132f73d275715b791"
+      "results-paid/anthropic-claude-opus-5.5/p3-ecommerce-react/supplementary-32k/trial-1/attempt-1.raw.txt": "657bb36ea1000c4b2df0501acf375ab4231b5e5b50aea7c335e016b7faaa9c28",
+      "results-paid/anthropic-claude-opus-5.5/p3-ecommerce-react/trial-1/attempt-1.raw.txt": "2180e3450604e98388aff7f8cb77bf4063c34b2ce9daa2ca3d83452d78cc7eee",
+      "results-paid/anthropic-claude-opus-5.5/p3-ecommerce-react/trial-1/attempt-2.raw.txt": "09710ceff20200d8037c0668880e823d1b2ed786f6d3457e358d66fbe0c1d87c",
+      "results-paid/anthropic-claude-opus-5.5/p3-ecommerce-react/trial-1/attempt-3.raw.txt": "8cbc3175c8995ef718dfb0437138b282efd4242de035c16029b6e3fb307836e4",
+      "results-paid/openai-gpt-6-luna/p2-todo-react/trial-1/attempt-1.raw.txt": "27b975b45870adc9d6ac8f34c74143b41dd17f9c20d748fca793f8322698080e",
+      "results-paid/openai-gpt-6-luna/p2-todo-react/trial-2/attempt-1.raw.txt": "1b21656cadb494c5fc7898a5ed2629fdb4f4b6ea45cf39a640badb831db84cd8",
+      "results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-1.raw.txt": "7c9d7e3c8bcaafdd955c05b94b3ae3b9740d719d65e8e54157e35ef4861f9547",
+      "results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-2.raw.txt": "c476e2fc3e24726f1f4bc667bd33426c5c0e93c13df2dad8426b2d29ef588bdb",
+      "results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/attempt-3.raw.txt": "0d81ef83cd100d8f238ddf55d19124e0de0da569a6f639604a2bd87ccd5a3daf",
+      "results-paid/openai-gpt-6-luna/p3-ecommerce-react/supplementary-32k/trial-1/attempt-1.raw.txt": "b12ec0910bd7641a970b8533613c8cf48cc8c8f839f5c8c409d1a1f412f852ea",
+      "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-1/attempt-1.raw.txt": "5dcd173078bd6ba3b8c425790f6ddb9e76362dcab266e1a132f73d275715b791",
+      "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-2/attempt-1.raw.txt": "e4269fe51f631f6e0c2cd7d6910c477952b9e7da67395f5d1b216ee419bc61cf",
+      "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-2/attempt-2.raw.txt": "a48f0b27b4d60f3e498bbfb383c43bc80c11815bcb78b89c0f99d6f85fa2a862",
+      "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-2/attempt-3.raw.txt": "71e2e3a7c3192ae6b509215c27830bd20a1171429002312c40f4753eb47f1399",
+      "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-3/attempt-1.raw.txt": "516b489ebf3817816808ebe969b06bf7ea466e6d10d4f9f9d0d0b507c79a7f4c"
     }
   },
   "counts": {
-    "raw_model_outputs": 176,
+    "raw_model_outputs": 189,
     "raw_sha256_coverage": "every attempt-*.raw.txt under all four result trees"
   }
 }

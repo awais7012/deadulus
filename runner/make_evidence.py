@@ -90,6 +90,42 @@ def returned_models():
     return sorted(ids)
 
 
+# The agent tool that drove each stage. The Command Code usage limit ran out during the
+# paid stage, so the anthropic/claude-opus-5.5 runs were executed through Antigravity.
+# The Command Code session agent model is deepseek/deepseek-v4-flash (the model the repo
+# records as the judge, per runner/judge.py); Antigravity's model is not recorded.
+CC = "Command Code"
+ANTI = "Antigravity"
+CC_MODEL = "deepseek/deepseek-v4-flash"
+EXECUTING_TOOL_BY_STAGE = [
+    {"stage": "P1 vanilla todo generation", "runner": "runner/run.py",
+     "tool": CC, "driving_agent_model": CC_MODEL},
+    {"stage": "React generation R1/R3", "runner": "runner/run_react_stage.py",
+     "tool": CC, "driving_agent_model": CC_MODEL},
+    {"stage": "extractor-fix rebuild + repair regeneration",
+     "runner": "runner/rebuild_fixed.py, runner/repair_fixed.py",
+     "tool": CC, "driving_agent_model": CC_MODEL},
+    {"stage": "TEMPLATE_DEFAULT gated re-run", "runner": "runner/gated_rerun.py",
+     "tool": CC, "driving_agent_model": CC_MODEL},
+    {"stage": "frozen-suite evaluation + screenshots",
+     "runner": "runner/evaluate_fixed.py, runner/eval_suite.py",
+     "tool": CC, "driving_agent_model": CC_MODEL},
+    {"stage": "E7 stability", "runner": "runner/e7_run.py",
+     "tool": CC, "driving_agent_model": CC_MODEL},
+    {"stage": "v2 e-commerce suite", "runner": "evaluation/v2/run_v2.py",
+     "tool": CC, "driving_agent_model": CC_MODEL},
+    {"stage": "blinded judge", "runner": "runner/eval_judge.py, runner/judge.py",
+     "tool": CC, "driving_agent_model": CC_MODEL},
+    {"stage": "paid pilot -- openai/gpt-6-luna", "runner": "runner/paid_pilot.py",
+     "tool": CC, "driving_agent_model": CC_MODEL},
+    {"stage": "paid pilot -- anthropic/claude-opus-5.5", "runner": "runner/paid_pilot_opus.py",
+     "tool": ANTI, "driving_agent_model": "not recorded"},
+    {"stage": "report + manifest", "runner": "runner/make_report.py, runner/make_evidence.py",
+     "tool": CC, "driving_agent_model": CC_MODEL},
+]
+RUNNERS = ("runner/paid_pilot.py", "runner/paid_pilot_opus.py")
+
+
 def main():
     raw = {}
     for tree in ("results", "results-fixed", "results-gated", "results-paid"):
@@ -130,8 +166,10 @@ def main():
             "packages": packages(),
         },
         "openrouter_model_ids_returned": returned_models(),
+        "executing_tool_by_stage": EXECUTING_TOOL_BY_STAGE,
         "stages": stages(),
         "sha256": {"frozen_tests": frozen, "config": prompts,
+                   "runners": {r: sha256(ROOT / r) for r in RUNNERS if (ROOT / r).exists()},
                    "raw_model_outputs": raw},
         "counts": {"raw_model_outputs": len(raw),
                    "raw_sha256_coverage": "every attempt-*.raw.txt under all four result trees"},

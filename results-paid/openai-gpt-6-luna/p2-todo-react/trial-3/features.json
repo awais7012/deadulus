@@ -1,0 +1,61 @@
+{
+  "suite": "todo",
+  "server": "vite preview",
+  "url": "http://127.0.0.1:61745/",
+  "features": [
+    {
+      "feature": "T1 create",
+      "status": "PASS",
+      "detail": "typed 'zzqone' and it appeared",
+      "locator": "get_by_label(/new/i) + get_by_role('button', name=/add/i)",
+      "required": true
+    },
+    {
+      "feature": "T2 read",
+      "status": "PASS",
+      "detail": "all 3 added items (zzqone,zzqtwo,zzqthree) are visible together",
+      "locator": "get_by_label(/new/i) + get_by_role('button', name=/add/i)",
+      "required": true
+    },
+    {
+      "feature": "T3 update",
+      "status": "PASS",
+      "detail": "'zzqtwo' replaced by 'zzqedited'",
+      "locator": "visible field whose value contains 'zzqtwo'",
+      "required": true
+    },
+    {
+      "feature": "T4 delete",
+      "status": "PASS",
+      "detail": "'zzqone' removed and the other 2 items remain",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "X toggle complete",
+      "status": "PASS",
+      "detail": "clicking the toggle produced a visible state change",
+      "locator": "",
+      "required": false
+    },
+    {
+      "feature": "X survives reload",
+      "status": "PASS",
+      "detail": "the added item is still present after a reload",
+      "locator": "",
+      "required": false
+    },
+    {
+      "feature": "X empty submit",
+      "status": "FAIL",
+      "detail": "could not submit empty: Locator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=re.compile(r\"add\", re.IGNORECASE)).first\n    - locator resolved to <button disabled type=\"submit\" class=\"add-button\">\u2026</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n      - waiting 100ms\n    17 \u00d7 waiting for element to be visible, enabled and stable\n       - element is not enabled\n     - retrying click action\n       - waiting 500ms\n",
+      "locator": "",
+      "required": false
+    }
+  ],
+  "screenshots": [
+    "results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/shots/desktop-initial.png",
+    "results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/shots/mobile-initial.png",
+    "results-paid/openai-gpt-6-luna/p2-todo-react/trial-3/shots/after-3-items.png"
+  ]
+}
