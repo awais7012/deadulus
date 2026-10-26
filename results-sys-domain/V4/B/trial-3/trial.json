@@ -1,0 +1,80 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "profile": "react",
+  "condition": "B",
+  "variant": "V4",
+  "variant_slug": "plant-shop",
+  "prompt_id": "V4",
+  "prompt": "V4",
+  "prompt_type": "react",
+  "prompt_sha256": "8e86ea68265dbe677e4dfb87fa2a5b9eaeb8741e57a98844e8ef5382d059aa25",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "trial": 3,
+  "seed": 3,
+  "attempts_used": 3,
+  "passed": false,
+  "outcome": "UNRESOLVED at cap",
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "runtime",
+      "truncated": false,
+      "done_reason": "stop",
+      "eval_count": 1579,
+      "prompt_eval_count": 204,
+      "wall_seconds": 142.304,
+      "extraction_ok": true,
+      "files": [
+        "src/App.jsx",
+        "src/App.css"
+      ],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "ollama_version": "0.40.11"
+    },
+    {
+      "attempt": 2,
+      "check_ok": false,
+      "stage": "extract",
+      "truncated": false,
+      "done_reason": "stop",
+      "eval_count": 1236,
+      "prompt_eval_count": 2243,
+      "wall_seconds": 134.886,
+      "extraction_ok": false,
+      "files": [],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "ollama_version": "0.40.11"
+    },
+    {
+      "attempt": 3,
+      "check_ok": false,
+      "stage": "runtime",
+      "truncated": false,
+      "done_reason": "stop",
+      "eval_count": 1616,
+      "prompt_eval_count": 3550,
+      "wall_seconds": 153.712,
+      "extraction_ok": true,
+      "files": [
+        "src/App.jsx",
+        "src/App.css"
+      ],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "ollama_version": "0.40.11"
+    }
+  ],
+  "finished_at": "2026-10-26T15:32:34+00:00",
+  "experiment": "sys-domain",
+  "ollama_version": "0.40.11",
+  "ollama_version_pinned": "0.40.11"
+}

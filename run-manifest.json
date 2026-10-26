@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-24T20:37:45+00:00",
+  "generated_at": "2026-10-26T16:19:42+00:00",
   "environment": {
     "ollama_server_version": "{\"version\":\"0.40.8\"}",
     "ollama_client_version": "ollama version is 0.40.8\nWarning: client version is 0.21.1",
@@ -135,6 +135,24 @@
       "trials": 9,
       "first_finished_at": "2026-10-23T18:24:17+00:00",
       "last_finished_at": "2026-10-23T20:37:42+00:00"
+    },
+    {
+      "tree": "results-sys",
+      "trials": 14,
+      "first_finished_at": "2026-10-25T20:06:56+00:00",
+      "last_finished_at": "2026-10-25T22:35:15+00:00"
+    },
+    {
+      "tree": "results-sys-domain",
+      "trials": 30,
+      "first_finished_at": "2026-10-26T10:51:03+00:00",
+      "last_finished_at": "2026-10-26T16:03:55+00:00"
+    },
+    {
+      "tree": "results-sysdomain-probe",
+      "trials": 2,
+      "first_finished_at": "2026-10-26T14:54:40+00:00",
+      "last_finished_at": "2026-10-26T14:58:18+00:00"
     }
   ],
   "sha256": {
@@ -351,10 +369,72 @@
       "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-2/attempt-2.raw.txt": "a48f0b27b4d60f3e498bbfb383c43bc80c11815bcb78b89c0f99d6f85fa2a862",
       "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-2/attempt-3.raw.txt": "71e2e3a7c3192ae6b509215c27830bd20a1171429002312c40f4753eb47f1399",
       "results-paid/openai-gpt-6-luna/p3-ecommerce-react/trial-3/attempt-1.raw.txt": "516b489ebf3817816808ebe969b06bf7ea466e6d10d4f9f9d0d0b507c79a7f4c"
+    },
+    "experiments": {
+      "config/prompts_v2set.json": "be23db14a7bddad007c4f0fcc25bb1dbdd30a57de9598d64c9b5b8772b352b0a",
+      "config/system_prompts.json": "c043520ddaf21f2ee3478ac6800b5376a3b38c6bdfd46cc2a02fbae2246b421d",
+      "evaluation/sys-domain-plan.md": "ca67df7601266ed272496ba849bf34752d8d7bcfd21c2a473a39d6d8c4b56fd9",
+      "evaluation/sys-domain-plan.sha256": "825d72cc2cdc6dc58d655f2ff92997dc4ce3ecab55ea5e5efc20436ac0c92318",
+      "evaluation/sys-domain-plan-addendum-2.md": "90ee9de0c414acaf684791864c64a6227ca42cd23f766750fb058808d7620a44",
+      "runner/run_sysdomain.py": "55f9776b1c0c4b7515e99651d61a12ea66323e733c6316b41a1adebf371979a7",
+      "runner/smoke_v2set.py": "9f46e9d1dd7c32124de4184392a7b72d27e4e280ce322c2c36a0aed7f6ec9b3c",
+      "runner/blind_ratings_v2set.py": "3b2ac0f514af600ca40eb63effefdfaf430386106d90dc64e5938b7d19e998ff",
+      "runner/report_v2set.py": "79f0a54bbe4b5cf38910601df17c1dc530158231acd80b427798f2bb8359816b",
+      "runner/probe_compare.py": "5ee3298abc4308c1a9f535f6b8fd7a0fe6f26a60143aeff94b0c03505e175efd",
+      "system_prompt_texts": {
+        "sys-generic": {
+          "sha256": "2a2dbccedb762bbefdf0b54f51c32ade582bf97b33f0e9a00c425a1db52a9874",
+          "chars": 1165
+        },
+        "sys-domain": {
+          "sha256": "f128f5cdcb94fa9789e833e1f796aa8a18a2aaee982a8bddb84be6dc8b64c8e1",
+          "chars": 1937
+        }
+      },
+      "prompts_v2set": {
+        "V1": {
+          "slug": "coffee-shop",
+          "sha256": "77ba9e71c4f0265d5859823181c3172c7e1221ef57a6037295da38c5b0f01a3a",
+          "chars": 770
+        },
+        "V2": {
+          "slug": "sneaker-store",
+          "sha256": "4daca4d58bde6d83f3fe5b798733a462ff19d36046fa959d8b4e9b8cef0bb27c",
+          "chars": 788
+        },
+        "V3": {
+          "slug": "bookstore",
+          "sha256": "311672066ca2ee0c1ce714ba834d883776227b42ed2e406cfb29bac86d8eda01",
+          "chars": 758
+        },
+        "V4": {
+          "slug": "plant-shop",
+          "sha256": "8e86ea68265dbe677e4dfb87fa2a5b9eaeb8741e57a98844e8ef5382d059aa25",
+          "chars": 812
+        },
+        "V5": {
+          "slug": "gadget-store",
+          "sha256": "98c0600610e1963a2aa3d48bab2dd3f2a8d67abac13f58e714cf727702af46cf",
+          "chars": 792
+        }
+      },
+      "ollama_versions_per_tree": {
+        "results-sys": [
+          "0.40.8"
+        ],
+        "results-sys-domain": [
+          "0.40.11",
+          "0.40.8"
+        ],
+        "results-sysdomain-probe": [
+          "0.40.11"
+        ]
+      }
     }
   },
   "counts": {
-    "raw_model_outputs": 189,
-    "raw_sha256_coverage": "every attempt-*.raw.txt under all four result trees"
-  }
+    "raw_model_outputs": 257,
+    "raw_sha256_coverage": "every attempt-*.raw.txt under all result trees, including results-sys, results-sys-domain and the drift probe"
+  },
+  "experiments_note": "sys-generic (evaluation/sys-generic-plan.md) and sys-domain (evaluation/sys-domain-plan.md + addendum-2) are additive. The sys-domain cells split across two Ollama builds: the in-domain cells V1-V3 and V4-B-t1 ran on 0.40.8, the remaining cells on 0.40.11; V4-B-t1's 0.40.8 original is kept as a labelled extra under results-sys-domain/V4/B/extra-0.40.8-trial-1/ and is excluded from analysis. results-sysdomain-probe/ is a drift probe and never enters analysis."
 }

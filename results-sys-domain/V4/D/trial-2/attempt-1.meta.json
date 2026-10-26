@@ -1,0 +1,99 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "provider": "ollama",
+  "ollama_version": "0.40.11",
+  "profile": "react",
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "prompt_id": "V4",
+  "prompt_type": "react",
+  "trial": 2,
+  "attempt": 1,
+  "kind": "initial",
+  "created_at": "2026-10-26T15:24:48+00:00",
+  "params": {
+    "profile": "react",
+    "temperature": 0.2,
+    "seed": 2,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "think": null,
+    "system_prompt": null
+  },
+  "sent_chars": 812,
+  "content_chars": 8592,
+  "response_metadata": {
+    "model": "qwen2.5-coder:7b",
+    "created_at": "2026-10-26T15:24:40.167051Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 238210732292,
+    "load_duration": 26443125,
+    "prompt_eval_count": 670,
+    "prompt_eval_duration": 6538996000,
+    "eval_count": 2481,
+    "eval_duration": 231573056000,
+    "logprobs": null,
+    "model_name": "qwen2.5-coder:7b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 670,
+    "output_tokens": 2481,
+    "total_tokens": 3151
+  },
+  "token_counts": {
+    "prompt_eval_count": 670,
+    "eval_count": 2481,
+    "input_tokens": 670,
+    "output_tokens": 2481
+  },
+  "durations": {
+    "total_duration_ns": 238210732292,
+    "load_duration_ns": 26443125,
+    "prompt_eval_duration_ns": 6538996000,
+    "eval_duration_ns": 231573056000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "context_near_limit": false,
+  "window_used_tokens": 3151,
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/App.jsx",
+      "src/App.css"
+    ],
+    "blocks_total": 2,
+    "unterminated_blocks": 0,
+    "error": null
+  },
+  "check": {
+    "ok": true,
+    "stage": "ok",
+    "network_only_failures": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": []
+  },
+  "wall_seconds": 238.216,
+  "condition": "D",
+  "variant": "V4",
+  "prompt_sha256": "8e86ea68265dbe677e4dfb87fa2a5b9eaeb8741e57a98844e8ef5382d059aa25",
+  "system_prompt_id": "sys-domain",
+  "system_prompt_sha256": "f128f5cdcb94fa9789e833e1f796aa8a18a2aaee982a8bddb84be6dc8b64c8e1",
+  "message_roles": [
+    "SystemMessage",
+    "HumanMessage",
+    "AIMessage"
+  ],
+  "prompt_token_count": 670,
+  "ollama_version_pinned": "0.40.11"
+}

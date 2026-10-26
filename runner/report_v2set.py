@@ -50,7 +50,16 @@ def cell(v, c):
                 next((a.get("stage") for a in reversed(r["attempts"])
                       if a.get("stage") and a.get("stage") != "ok"), "?")) for r in rows
                if not r.get("passed")]
+    vers = set()
+    for t in (1, 2, 3):
+        tdir = TREE / v / c / f"trial-{t}"
+        for m in sorted(tdir.glob("attempt-*.meta.json")):
+            try:
+                vers.add(json.loads(m.read_text()).get("ollama_version"))
+            except Exception:
+                pass
     return {"n": len(rows), "valid": len(valid), "a1": len(a1),
+            "build": ", ".join(sorted(x for x in vers if x)) or "not recorded",
             "smoke_mean": round(sum(s[0] for s in sm) / len(sm), 2) if sm else None,
             "smoke_nf": [s[2] for s in sm],
             "out_tok_avg": round(sum(toks) / len(toks), 1) if toks else None,
@@ -80,13 +89,14 @@ def main():
              "loads with no console/page error and no failed resource. Smoke = 0-5 variant-agnostic "
              "checks; NOT_FOUND never counts as a pass.", "",
              "## Per variant and condition", "",
-             "| variant | condition | valid apps | attempt-1 passes | smoke mean | avg output tok | "
-             "avg wall s |", "|---|---|---|---|---|---|---|"]
+             "| variant | condition | Ollama build | valid apps | attempt-1 passes | smoke mean | "
+             "avg output tok | avg wall s |", "|---|---|---|---|---|---|---|---|"]
     for v in VARIANTS:
         for c in CONDITIONS:
             d = data[v][c]
             sm = f"{d['smoke_mean']}/5" if d["smoke_mean"] is not None else "not recorded"
-            lines.append(f"| {v} | {c} | {d['valid']}/{d['n']} | {d['a1']}/{d['n']} | {sm} | "
+            lines.append(f"| {v} | {c} | {d['build']} | {d['valid']}/{d['n']} | "
+                         f"{d['a1']}/{d['n']} | {sm} | "
                          f"{d['out_tok_avg'] if d['out_tok_avg'] is not None else 'not recorded'} | "
                          f"{d['wall_avg'] if d['wall_avg'] is not None else 'not recorded'} |")
 
@@ -114,6 +124,29 @@ def main():
                 lines.append(f"| {v} | {c} | {t} | {outcome} | {stage} |")
     if not any_invalid:
         lines.append("| — | — | — | none: all 30 runs produced a valid app | — |")
+
+    lines += ["", "## Smoke-check coverage (NOT_FOUND disclosure)", "",
+              "`NOT_FOUND` means the check could not be evaluated, not that the app failed; it never "
+              "counts as a pass. Counts are of cells, per set and condition.", "",
+              "| set | condition | cells | check 3 add-to-cart NOT_FOUND | check 5 remove NOT_FOUND |",
+              "|---|---|---|---|---|"]
+    for name, vs in sets.items():
+        for c in CONDITIONS:
+            keys = [f"{v}-{c}-t{t}" for v in vs for t in (1, 2, 3)]
+            rows_ = [smoke(k) for k in keys]
+            rows_ = [r for r in rows_ if r]
+            if not rows_:
+                continue
+            nf3 = sum(1 for r in rows_ if r[2] is not None and r[2] >= 0 and
+                      load(EVAL / "smoke-v2set" / f"{keys[0]}.json", {}).get("checks", {})
+                      .get("add_changes_count") == "NOT_FOUND")
+            # count directly from the saved files for both checks
+            nf_add = nf_rm = 0
+            for k in keys:
+                ch = (load(EVAL / "smoke-v2set" / f"{k}.json", {}) or {}).get("checks") or {}
+                nf_add += 1 if ch.get("add_changes_count") == "NOT_FOUND" else 0
+                nf_rm += 1 if ch.get("remove_reduces_count") == "NOT_FOUND" else 0
+            lines.append(f"| {name} | {c} | {len(rows_)} | {nf_add} | {nf_rm} |")
 
     ho_b = totals[("held-out V4-V5", "B")]
     ho_d = totals[("held-out V4-V5", "D")]

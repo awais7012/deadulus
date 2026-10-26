@@ -18,6 +18,10 @@ commit — see the scan recorded in the final report.
 | `results-fixed/` | rebuilds from the saved attempt‑1 raw outputs using the fixed extractor, plus repair attempts regenerated from the corrected error | 24 trials: llama3.1 / qwen2.5 / both qwen3 variants × p2,p3 × 3 | **VALID** — supersedes the matching `results/` React trials |
 | `results-gated/` | the 7 template-default trials re-run with the TEMPLATE_DEFAULT gate active | deepseek p3 t1‑3; llama3.1 p2 t2,t3; qwen2.5 p2 t1,t2 | **VALID**, all UNRESOLVED; 5 of 7 changed from a false `passed` |
 | `results-paid/` | paid runs on OpenRouter: `openai/gpt-6-luna` (p2 todo t1–3, p3 e-commerce t1–3, plus p3 `supplementary-32k` t1) and `anthropic/claude-opus-5.5` (p3 e-commerce t1, plus p3 `supplementary-32k` t1) | matched condition (`max_tokens=8192`, temp 0.2, seed=trial) plus a separate 32k supplementary condition | gpt **VALID** (several attempts truncated at 8192); Opus matched **UNRESOLVED** (truncated at 8192), Opus supplementary **VALID**. The Opus runs were executed through **Antigravity** — see "Executing tool per stage" |
+| `results-sys/` | **sys-generic experiment**: qwen2.5-coder and qwen3-8b on p3, conditions `sys-generic` (SystemMessage first) and `baseline-extra` (no system prompt) | 14 trials (7 per model) | **VALID.** No timeouts, no infrastructure errors. See `evaluation/sys-generic-report.md` |
+| `results-sys-domain/` | **sys-domain experiment**: qwen2.5-coder only, 5 e-commerce variants (V1–V5) × conditions B (no prompt) / D (SystemMessage) × 3 trials | 30 cells | **VALID**, but the cells split across **two Ollama builds** — see below |
+| `results-sys-domain/V4/B/extra-0.40.8-trial-1/` | the original V4-B-t1 generated on Ollama 0.40.8, before the thermal interruption | 1 cell | **EXCLUDED from all analysis** by `evaluation/sys-domain-plan-addendum-2.md`; kept as a labelled extra |
+| `results-sysdomain-probe/` | **drift probe**: V1-B-t1 and V1-D-t1 regenerated on Ollama 0.40.11 for comparison with their 0.40.8 originals | 2 cells | **Probe only — never enters analysis.** Result: byte-for-byte identical to the originals |
 
 Per-tree totals: `results` 43 trials / 94 raw, `results-fixed` 24 / 59, `results-gated` 7 / 21,
 `results-paid` 9 / 15.
@@ -85,7 +89,48 @@ newer, non-byte-identical harness.
 
 ---
 
-## INVALID and superseded, with reasons
+## System-prompt experiments (additive)
+
+Two experiments relax exactly one baseline constraint — a `SystemMessage` — holding everything else
+fixed. Both are additive: no existing result, frozen test or log was modified.
+
+| experiment | files | what it tests | status |
+|---|---|---|---|
+| **sys-generic** | `evaluation/sys-generic-plan.md` (+`.sha256`), `runner/run_sys.py`, `results-sys/`, `evaluation/sys-generic-report.md` | a generic engineering system prompt, p3, qwen2.5-coder + qwen3-8b, n=5 per condition per model | COMPLETE |
+| **sys-domain** | `evaluation/sys-domain-plan.md` (+`.sha256`, addendum 2), `config/prompts_v2set.json`, `config/system_prompts.json`, `runner/run_sysdomain.py`, `runner/smoke_v2set.py`, `runner/blind_ratings_v2set.py`, `runner/report_v2set.py`, `runner/probe_compare.py`, `results-sys-domain/`, `evaluation/smoke-v2set/`, `evaluation/blind-ratings-sys-domain/`, `evaluation/sys-domain-report.md`, `evaluation/drift-probe.json` | a domain system prompt (`sys-domain`), 5 e-commerce variants, qwen2.5-coder only, n=3 per cell | COMPLETE — **two Ollama builds**, see below |
+
+**System prompts** (text sha256, `config/system_prompts.json`):
+
+- `sys-generic` — `2a2dbccedb762bbefdf0b54f51c32ade582bf97b33f0e9a00c425a1db52a9874` (1165 chars)
+- `sys-domain` — `f128f5cdcb94fa9789e833e1f796aa8a18a2aaee982a8bddb84be6dc8b64c8e1` (1937 chars)
+
+### The sys-domain two-build split (must be reported with the numbers)
+
+Ollama auto-updated **0.40.8 → 0.40.11** during a thermal pause. Per
+`evaluation/sys-domain-plan-addendum-2.md`:
+
+- **in-domain cells V1–V3 (18 cells) ran on 0.40.8**;
+- **held-out cells V4–V5 (12 cells) ran on 0.40.11**;
+- V4-B-t1 was regenerated on 0.40.11; its 0.40.8 original is the labelled extra above;
+- the **B-vs-D comparison inside the held-out set is on a single build** and is internally valid;
+- **in-domain and held-out sets are on different builds and must never be compared by absolute
+  value** — only B-vs-D within a set is compared.
+
+**Drift probe** (`evaluation/drift-probe.json`): V1-B-t1 and V1-D-t1 regenerated on 0.40.11 came out
+**byte-for-byte identical** to their 0.40.8 originals (same raw sha256, same token counts, same
+build and smoke result; wall time within 2 s). This is n=2 evidence that the build change did not
+alter outputs, not proof.
+
+### Known limitation of the sys-domain smoke metric
+
+The pre-registered smoke check "add to cart changes a visible cart count" could not be evaluated
+(`NOT_FOUND`) in **27 of 30** cells, and "removing reduces the count" in **26 of 30** — the generic
+count-badge locator did not find an identifiable numeric cart badge in most apps. `NOT_FOUND` never
+counts as a pass, so these checks depress the 0–5 smoke score for both conditions roughly equally.
+The metric is reported as pre-registered and was **not** redefined after seeing results; the
+NOT_FOUND counts are in `evaluation/sys-domain-report.md`.
+
+
 
 | item | status | why |
 |---|---|---|

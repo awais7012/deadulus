@@ -1,0 +1,370 @@
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import './App.css';
+
+const products = [
+  { id: 1, name: 'Snake Plant', light: 'Low', price: 19.99 },
+  { id: 2, name: 'Pothos', light: 'Medium', price: 29.99 },
+  { id: 3, name: 'Monstera', light: 'Bright', price: 39.99 },
+  { id: 4, name: 'ZZ Plant', light: 'Low', price: 14.99 },
+  { id: 5, name: 'Fiddle Leaf Fig', light: 'Bright', price: 79.99 },
+  { id: 6, name: 'Peace Lily', light: 'Low', price: 24.99 },
+  { id: 7, name: 'Spider Plant', light: 'Medium', price: 19.99 },
+  { id: 8, name: 'Rubber Plant', light: 'Bright', price: 29.99 },
+];
+
+const App = () => {
+  const [cart, setCart] = useState([]);
+  const [wishlist, setWishlist] = useState([]);
+
+  const addToCart = (product) => {
+    const existingItem = cart.find((item) => item.id === product.id);
+    if (existingItem) {
+      setCart(
+        cart.map((item) =>
+          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+        )
+      );
+    } else {
+      setCart([...cart, { ...product, quantity: 1 }]);
+    }
+  };
+
+  const removeFromCart = (productId) => {
+    setCart(cart.filter((item) => item.id !== productId));
+  };
+
+  const toggleWishlist = (productId) => {
+    const existingItem = wishlist.find((item) => item.id === productId);
+    if (existingItem) {
+      setWishlist(wishlist.filter((item) => item.id !== productId));
+    } else {
+      setWishlist([...wishlist, products.find((product) => product.id === productId)]);
+    }
+  };
+
+  const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0).toFixed(2);
+
+  return (
+    <div className="App">
+      <header className="header">
+        <h1>Green Thumbs Up</h1>
+        <div className="search-filter">
+          <button>Low Light</button>
+          <button>Medium Light</button>
+          <button>Bright Light</button>
+        </div>
+        <button className="cart-button">Cart (0)</button>
+      </header>
+      <div className="hero-band">
+        <h2>Grow Your Green Paradise</h2>
+        <p>Find the perfect plants for your space</p>
+      </div>
+      <div className="product-grid">
+        {products.map((product) => (
+          <div key={product.id} className="product-card">
+            <div className="image-area" onClick={() => toggleWishlist(product.id)}>
+              {product.id === 1 && <span>❤️</span>}
+              {product.id === 2 && <span>❤️</span>}
+              {product.id === 3 && <span>❤️</span>}
+              {product.id === 4 && <span>❤️</span>}
+              {product.id === 5 && <span>❤️</span>}
+              {product.id === 6 && <span>❤️</span>}
+              {product.id === 7 && <span>❤️</span>}
+              {product.id === 8 && <span>❤️</span>}
+            </div>
+            <h3>{product.name}</h3>
+            <p>{product.light} Light</p>
+            <p>${product.price.toFixed(2)}</p>
+            <button onClick={() => addToCart(product)}>Add to Cart</button>
+          </div>
+        ))}
+      </div>
+      <div className="cart-drawer">
+        {cart.length > 0 ? (
+          <div>
+            {cart.map((item) => (
+              <div key={item.id} className="cart-item">
+                <h3>{item.name}</h3>
+                <p>${item.price.toFixed(2)}</p>
+                <div className="quantity-controls">
+                  <button onClick={() => setCart(cart.map((cartItem) => (cartItem.id === item.id ? { ...cartItem, quantity: cartItem.quantity - 1 } : cartItem)))}>-</button>
+                  <span>{item.quantity}</span>
+                  <button onClick={() => setCart(cart.map((cartItem) => (cartItem.id === item.id ? { ...cartItem, quantity: cartItem.quantity + 1 } : cartItem)))}>+</button>
+                </div>
+                <button onClick={() => removeFromCart(item.id)}>Remove</button>
+              </div>
+            ))}
+            <div className="subtotal">Subtotal: ${subtotal}</div>
+            <button>Checkout</button>
+          </div>
+        ) : (
+          <div className="empty-state">Your cart is empty</div>
+        )}
+      </div>
+      <footer>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact Us</a>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/App.css
+```css
+:root {
+  --bg: #FAFAF9;
+  --surface: #FFFFFF;
+  --text: #1C1917;
+  --muted: #78716C;
+  --border: #E7E5E4;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --danger: #DC2626;
+}
+
+.App {
+  font-family: system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.search-filter button {
+  margin-left: 8px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.search-filter button:hover {
+  background-color: var(--primary-hover);
+}
+
+.cart-button {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.cart-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.hero-band {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+  background-color: var(--primary);
+  color: var(--surface);
+}
+
+.hero-band h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.hero-band p {
+  margin: 8px 0 0;
+  font-size: 16px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.product-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.image-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 120px;
+  background-color: var(--muted);
+  border-radius: 12px 12px 0 0;
+  cursor: pointer;
+}
+
+.image-area span {
+  font-size: 24px;
+  color: var(--surface);
+}
+
+.product-card h3 {
+  margin: 8px 0 4px;
+  font-size: 18px;
+}
+
+.product-card p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.product-card button {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.product-card button:hover {
+  background-color: var(--primary-hover);
+}
+
+.cart-drawer {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 320px;
+  height: 100%;
+  background-color: var(--surface);
+  box-shadow: -4px 0 8px rgba(0, 0, 0, 0.1);
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.cart-drawer.active {
+  transform: translateX(0);
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.cart-item p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+}
+
+.quantity-controls button {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.quantity-controls button:hover {
+  background-color: var(--primary-hover);
+}
+
+.quantity-controls span {
+  margin: 0 8px;
+  font-size: 16px;
+}
+
+.cart-item button {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.cart-item button:hover {
+  background-color: var(--primary-hover);
+}
+
+.subtotal {
+  margin: 16px 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.cart-drawer button {
+  padding: 16px;
+  border: none;
+  border-radius: 0 0 12px 12px;
+  background-color: var(--primary);
+  color: var(--surface);
+  cursor: pointer;
+}
+
+.cart-drawer button:hover {
+  background-color: var(--primary-hover);
+}
+
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+footer a {
+  margin: 0 16px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+footer a:hover {
+  color: var(--primary);
+}
+```

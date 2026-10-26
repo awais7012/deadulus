@@ -70,6 +70,41 @@ Feature tests, screenshots, E7:
 .venv/bin/python evaluation/v2/run_v2.py         # v2 e-commerce checks, frozen vs v2 table
 ```
 
+## 4b. System-prompt experiments (sys-generic, sys-domain)
+
+Both relax exactly one constraint — a `SystemMessage` before the single `HumanMessage`, kept on
+repair attempts. Everything else (extractor, TEMPLATE_DEFAULT gate, strict 404 rule, 3-attempt
+repair loop, react profile) is unchanged. Plans are frozen and committed before generation.
+
+```bash
+# store the system prompt texts and hashes
+.venv/bin/python runner/make_sys_prompt.py        # config/system_prompts.json, id sys-generic
+.venv/bin/python runner/make_domain_configs.py    # config/prompts_v2set.json + id sys-domain
+
+# sys-generic: p3, qwen2.5-coder + qwen3-8b, n=5 per condition per model
+.venv/bin/python runner/run_sys.py --dry-run
+caffeinate -dimsu .venv/bin/python runner/run_sys.py
+.venv/bin/python runner/sys_eval.py               # frozen E1-E6 + v2 + E7 on results-sys
+.venv/bin/python runner/blind_ratings_sys.py
+.venv/bin/python runner/sys_report.py
+
+# sys-domain: 5 e-commerce variants, qwen2.5-coder only, 3 trials per cell, interleaved
+caffeinate -dimsu .venv/bin/python runner/run_sysdomain.py
+caffeinate -dimsu .venv/bin/python runner/run_sysdomain.py --resume   # skip finished cells
+.venv/bin/python runner/smoke_v2set.py            # 0-5 variant-agnostic smoke checks
+.venv/bin/python runner/blind_ratings_v2set.py    # seed 20261026
+.venv/bin/python runner/probe_compare.py          # drift probe vs the 0.40.8 originals
+.venv/bin/python runner/report_v2set.py
+```
+
+`--resume` skips any cell that has a `trial.json` (written only after `final/dist` is copied, so a
+completed cell is complete on disk) and renames a half-written cell to
+`trial-<n>.incomplete-<timestamp>` instead of overwriting it. `--resume --force` is refused.
+
+**The sys-domain numbers come from two Ollama builds.** The in-domain cells V1–V3 ran on 0.40.8 and
+the held-out cells V4–V5 on 0.40.11 (auto-update during a thermal pause); see
+`evaluation/sys-domain-plan-addendum-2.md`. Compare B vs D **within** a set only.
+
 ## 5. Paid model (OpenRouter)
 
 Key in `/Users/apple/coding/fyp-research/.env` as `OPENROUTER_API_KEY` (never logged).
@@ -106,9 +141,12 @@ result.**
    so the provider offers no determinism guarantee. The same prompt and parameters will very
    likely produce different text, and different truncation. The primary run is also truncated at
    `max_tokens=8192`, so the artifact depends on exactly where the cut fell.
-2. **Anything that depends on the Ollama version.** The server auto-upgraded **0.40.6 → 0.40.8**
-   mid-study (2026-10-22 16:39). Runs before and after are not strictly comparable, and re-running
-   now uses 0.40.8. Every attempt records the version it ran under; the split is visible in
+2. **Anything that depends on the Ollama version.** The server auto-upgraded twice:
+   **0.40.6 → 0.40.8** mid-study (2026-10-22 16:39) and **0.40.8 → 0.40.11** during the sys-domain
+   thermal pause (2026-10-26). Runs across those boundaries are not strictly comparable unless a
+   probe says otherwise: for the sys-domain pair the outputs were **byte-for-byte identical** across
+   the two builds (`evaluation/drift-probe.json`), which is n=2 evidence, not a guarantee. Every
+   attempt records the version it ran under, and the `results-sys-domain` split is visible in
    `run-manifest.json`.
 3. **Model digests / quantisation.** `qwen2.5-coder:7b`, `qwen3:8b`, `llama3.1:8b` are Q4_K_M and
    `deepseek-coder:6.7b` is Q4_0. A re-pull can yield a different digest, which changes outputs.

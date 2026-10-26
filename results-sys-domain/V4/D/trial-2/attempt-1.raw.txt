@@ -1,0 +1,384 @@
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import './App.css';
+
+const products = [
+  { id: 1, name: 'Snake Plant', light: 'Low', price: 19.99 },
+  { id: 2, name: 'Monstera', light: 'Medium', price: 29.99 },
+  { id: 3, name: 'Pothos', light: 'Low', price: 14.99 },
+  { id: 4, name: 'Fiddle Leaf Fig', light: 'Bright', price: 49.99 },
+  { id: 5, name: 'ZZ Plant', light: 'Low', price: 12.99 },
+  { id: 6, name: 'Peace Lily', light: 'Low', price: 17.99 },
+  { id: 7, name: 'Spider Plant', light: 'Low', price: 9.99 },
+  { id: 8, name: 'Rubber Plant', light: 'Medium', price: 24.99 },
+];
+
+const App = () => {
+  const [cart, setCart] = useState([]);
+  const [filter, setFilter] = useState('All');
+
+  const addToCart = (product) => {
+    const existingItem = cart.find((item) => item.id === product.id);
+    if (existingItem) {
+      setCart(
+        cart.map((item) =>
+          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+        )
+      );
+    } else {
+      setCart([...cart, { ...product, quantity: 1 }]);
+    }
+  };
+
+  const removeFromCart = (productId) => {
+    setCart(cart.filter((item) => item.id !== productId));
+  };
+
+  const increaseQuantity = (productId) => {
+    setCart(
+      cart.map((item) =>
+        item.id === productId ? { ...item, quantity: item.quantity + 1 } : item
+      )
+    );
+  };
+
+  const decreaseQuantity = (productId) => {
+    setCart(
+      cart.map((item) =>
+        item.id === productId ? { ...item, quantity: item.quantity - 1 } : item
+      )
+    );
+  };
+
+  const filteredProducts = products.filter((product) =>
+    filter === 'All' || product.light === filter
+  );
+
+  return (
+    <div className="app">
+      <header className="header">
+        <div className="store-name">Green Thumbs Up</div>
+        <div className="search-filter">
+          <button onClick={() => setFilter('All')}>All</button>
+          <button onClick={() => setFilter('Low')}>Low Light</button>
+          <button onClick={() => setFilter('Medium')}>Medium Light</button>
+          <button onClick={() => setFilter('Bright')}>Bright Light</button>
+        </div>
+        <div className="cart-button">
+          <span>{cart.reduce((total, item) => total + item.quantity, 0)}</span>
+        </div>
+      </header>
+      <div className="hero-band">
+        <h1>Welcome to Green Thumbs Up</h1>
+        <p>Find the perfect plant for your space</p>
+      </div>
+      <div className="product-grid">
+        {filteredProducts.map((product) => (
+          <div key={product.id} className="product-card">
+            <div className="product-image" style={{ background: 'linear-gradient(to right, #4F46E5, #4338CA)' }}></div>
+            <div className="product-details">
+              <div className="product-name">{product.name}</div>
+              <div className="product-light">{product.light} Light</div>
+              <div className="product-price">${product.price.toFixed(2)}</div>
+              <button onClick={() => addToCart(product)}>Add to Cart</button>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="cart-drawer">
+        <div className="cart-header">
+          <span>Cart</span>
+        </div>
+        <div className="cart-items">
+          {cart.length > 0 ? (
+            cart.map((item) => (
+              <div key={item.id} className="cart-item">
+                <div className="cart-item-details">
+                  <div className="cart-item-name">{item.name}</div>
+                  <div className="cart-item-price">${item.price.toFixed(2)}</div>
+                </div>
+                <div className="cart-item-quantity">
+                  <button onClick={() => decreaseQuantity(item.id)}>-</button>
+                  <span>{item.quantity}</span>
+                  <button onClick={() => increaseQuantity(item.id)}>+</button>
+                </div>
+                <button onClick={() => removeFromCart(item.id)}>Remove</button>
+              </div>
+            ))
+          ) : (
+            <div className="cart-empty">Your cart is empty</div>
+          )}
+        </div>
+        <div className="cart-total">
+          <span>Subtotal: ${cart.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2)}</span>
+        </div>
+        <button className="cart-checkout">Checkout</button>
+      </div>
+      <footer className="footer">
+        <div className="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/App.css
+```css
+:root {
+  --bg: #FAFAF9;
+  --surface: #FFFFFF;
+  --text: #1C1917;
+  --muted: #78716C;
+  --border: #E7E5E4;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --danger: #DC2626;
+}
+
+.app {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.store-name {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.search-filter button {
+  margin: 0 8px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.search-filter button:hover {
+  background: var(--primary-hover);
+}
+
+.cart-button {
+  position: relative;
+}
+
+.cart-button span {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--primary);
+  color: var(--surface);
+  border-radius: 50%;
+  padding: 2px 4px;
+  font-size: 12px;
+}
+
+.hero-band {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: var(--primary);
+  color: var(--surface);
+}
+
+.hero-band h1 {
+  font-size: 32px;
+  margin: 0;
+}
+
+.hero-band p {
+  font-size: 18px;
+  margin: 8px 0;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease-in-out;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-image {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+}
+
+.product-details {
+  padding: 16px;
+}
+
+.product-name {
+  font-size: 18px;
+  margin: 0;
+}
+
+.product-light {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.product-price {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.cart-drawer {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 320px;
+  height: 100vh;
+  background: var(--surface);
+  box-shadow: -4px 0 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease-in-out;
+  transform: translateX(100%);
+}
+
+.cart-drawer.open {
+  transform: translateX(0);
+}
+
+.cart-header {
+  background: var(--primary);
+  color: var(--surface);
+  padding: 16px;
+  text-align: center;
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-item-name {
+  font-size: 18px;
+  margin: 0;
+}
+
+.cart-item-price {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.cart-item-quantity {
+  display: flex;
+  align-items: center;
+}
+
+.cart-item-quantity button {
+  margin: 0 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.cart-item-quantity button:hover {
+  background: var(--primary-hover);
+}
+
+.cart-item-quantity span {
+  margin: 0 8px;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 16px;
+}
+
+.cart-total {
+  background: var(--primary);
+  color: var(--surface);
+  padding: 16px;
+  text-align: center;
+}
+
+.cart-checkout {
+  background: var(--primary);
+  color: var(--surface);
+  border: none;
+  border-radius: 4px;
+  padding: 16px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.cart-checkout:hover {
+  background: var(--primary-hover);
+}
+
+.footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 16px;
+  text-align: center;
+}
+
+.footer-links a {
+  margin: 0 16px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+```

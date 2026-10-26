@@ -30,7 +30,10 @@ import run as runner  # noqa: E402
 
 OUT = ROOT / "results-sys-domain"
 LOG = ROOT / "logs" / "sys-domain-2026-10-26.md"
-PINNED_OLLAMA_VERSION = "0.40.8"
+# Pin amended 2026-10-26: Ollama auto-updated 0.40.8 -> 0.40.11 during the thermal pause.
+# See evaluation/sys-domain-plan-addendum-2.md. The pin is NOT removed; cells run after the
+# amendment are generated on 0.40.11 and the pinned value is recorded per cell.
+PINNED_OLLAMA_VERSION = "0.40.11"
 MODEL_SLUG = "qwen2.5-coder-7b"
 SYSPROMPT_ID = "sys-domain"
 VARIANTS = ["V1", "V2", "V3", "V4", "V5"]
@@ -88,7 +91,26 @@ def trial_dir(vid: str, condition: str, trial: int) -> Path:
     return OUT / vid / condition / f"trial-{trial}"
 
 
-def run_trial(entry, prompt, condition, trial, sp, force=False, verbose=True) -> dict:
+def in_domain_wall_baseline(condition: str):
+    """Median mean-generation wall (s) over the in-domain cells V1-V3 for this condition.
+
+    Used only for the '2x slower than in-domain' log rule; never a stop condition.
+    """
+    vals = []
+    for v in ("V1", "V2", "V3"):
+        for t in TRIALS:
+            tj = trial_dir(v, condition, t) / "trial.json"
+            if tj.exists():
+                r = runner.load_json(tj)
+                w = [a.get("wall_seconds") or 0 for a in r.get("attempts", [])]
+                if w:
+                    vals.append(sum(w) / len(w))
+    vals.sort()
+    return vals[len(vals) // 2] if vals else None
+
+
+def run_trial(entry, prompt, condition, trial, sp, force=False, verbose=True,
+              baseline_wall=None) -> dict:
     from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
     tdir = trial_dir(prompt["id"], condition, trial)
@@ -166,6 +188,7 @@ def run_trial(entry, prompt, condition, trial, sp, force=False, verbose=True) ->
         meta["message_roles"] = [type(m).__name__ for m in messages]
         meta["prompt_token_count"] = meta["token_counts"]["prompt_eval_count"]
         meta["ollama_version"] = runner.ollama_version()
+        meta["ollama_version_pinned"] = PINNED_OLLAMA_VERSION
         (tdir / f"attempt-{k}.meta.json").write_text(json.dumps(meta, indent=2))
 
         attempts.append({"attempt": k, "check_ok": chk.ok, "stage": chk.stage,
@@ -182,6 +205,12 @@ def run_trial(entry, prompt, condition, trial, sp, force=False, verbose=True) ->
               f"{'PASS' if chk.ok else 'FAIL'} stage={chk.stage}"
               f"{' TRUNCATED' if meta['truncated'] else ''} "
               f"out={meta['token_counts']['eval_count']} ({wall:.0f}s)")
+
+        # Thermal/slow-generation rule: logged only, never a stop condition.
+        if baseline_wall and wall > 2 * baseline_wall:
+            log(f"SLOW (2x rule, logged only): {prompt['id']}-{condition}-t{trial} attempt {k} "
+                f"took {wall:.0f}s vs the in-domain baseline {baseline_wall:.0f}s "
+                f"(ollama {meta['ollama_version']})")
 
         if chk.ok:
             passed = True
@@ -214,7 +243,9 @@ def run_trial(entry, prompt, condition, trial, sp, force=False, verbose=True) ->
               "context_near_limit_any": any(a.get("context_near_limit") for a in attempts),
               "trial": trial, "seed": trial, "attempts_used": len(attempts), "passed": passed,
               "outcome": outcome, "truncated_any": truncated_any, "attempts": attempts,
-              "finished_at": runner.now_iso(), "experiment": "sys-domain"}
+              "finished_at": runner.now_iso(), "experiment": "sys-domain",
+              "ollama_version": runner.ollama_version(),
+              "ollama_version_pinned": PINNED_OLLAMA_VERSION}
     tjson.write_text(json.dumps(record, indent=2))
     print(f"  -> {record['outcome']} ({len(attempts)} attempt(s))")
     return record
@@ -253,7 +284,16 @@ def main():
                     help="skip cells that already have trial.json; quarantine any "
                          "half-written cell instead of overwriting it")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--out-dir", help="override the output tree (used by the drift probe)")
     a = ap.parse_args()
+
+    if a.out_dir:
+        global OUT
+        OUT = Path(a.out_dir) if Path(a.out_dir).is_absolute() else ROOT / a.out_dir
+        try:
+            OUT.resolve().relative_to(ROOT)
+        except ValueError:
+            sys.exit(f"--out-dir must stay inside the repo: {OUT}")
 
     variants = a.variants.split(",")
     conditions = a.conditions.split(",")
@@ -301,7 +341,8 @@ def main():
         print(f"\n=== {v} {prompt['slug']} | {c} | trial {t} | "
               f"sys={'sys-domain' if c == 'D' else 'none'} ===")
         try:
-            run_trial(entry, prompt, c, t, sp if c == "D" else None, force=a.force)
+            run_trial(entry, prompt, c, t, sp if c == "D" else None, force=a.force,
+                      baseline_wall=in_domain_wall_baseline(c))
             crash_streak = 0
         except runner.InfrastructureError as exc:
             crash_streak += 1

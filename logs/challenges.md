@@ -134,3 +134,24 @@
   frozen comparison. The guard is doing its job; the decision to continue at 0.40.11 -- or to
   restore 0.40.8 -- is the operator's, not the harness's.
 - DATE: 2026-10-26.
+
+## 2026-10-26 -- drift probe: 0.40.8 vs 0.40.11 reproduce byte-for-byte
+- WHAT: per `evaluation/sys-domain-plan-addendum-2.md`, V1-B-t1 and V1-D-t1 were regenerated on
+  **0.40.11** with the same seed and settings into `results-sysdomain-probe/` (a separate tree that
+  never enters analysis), and compared against the 0.40.8 originals in `results-sys-domain/`.
+  Comparison script: `runner/probe_compare.py`; raw data: `evaluation/drift-probe.json`.
+- RESULT (identical in every compared respect):
+
+  | cell | raw identical (byte-for-byte) | raw bytes/lines | extracted files | outcome / attempts / stage | output tokens | generation wall (s) | smoke |
+  |---|---|---|---|---|---|---|---|
+  | V1-B-t1 | **yes** (`6746d4a8e255a32c...`) | 4048/144 = 4048/144 | 12 = 12 | passed / 1 / ok = passed / 1 / ok | 1232 = 1232 | 104.389 -> 104.122 | 3/5 = 3/5 |
+  | V1-D-t1 | **yes** (`cdbbe87a0545e1a3...`) | 7379/315 = 7379/315 | 12 = 12 | passed / 1 / ok = passed / 1 / ok | 2128 = 2128 | 189.346 -> 190.953 | 3/5 = 3/5 |
+
+- READING: for these two requests the Ollama update changed **nothing** in the generated output --
+  same bytes, same token count, same build and smoke result -- and wall time moved by under 2 s.
+  This is evidence that the 19 cells generated on 0.40.8 and the cells generated on 0.40.11 are
+  comparable in practice, but it is n=2 and is reported as a probe, not as proof.
+- NOTE: the originals' `trial.json` predates the `ollama_version` field added with the amendment, so
+  it reads `None` there; their `attempt-1.meta.json` records **0.40.8**, and every cell generated
+  after the amendment records the observed version **and** the pinned version in both files.
+- DATE: 2026-10-26.

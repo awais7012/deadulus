@@ -1,0 +1,103 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "provider": "ollama",
+  "ollama_version": "0.40.11",
+  "profile": "react",
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "prompt_id": "V5",
+  "prompt_type": "react",
+  "trial": 3,
+  "attempt": 2,
+  "kind": "repair",
+  "created_at": "2026-10-26T15:57:18+00:00",
+  "params": {
+    "profile": "react",
+    "temperature": 0.2,
+    "seed": 3,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "think": null,
+    "system_prompt": null
+  },
+  "sent_chars": 260,
+  "content_chars": 3523,
+  "response_metadata": {
+    "model": "qwen2.5-coder:7b",
+    "created_at": "2026-10-26T15:57:09.289564Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 111613426708,
+    "load_duration": 8871541,
+    "prompt_eval_count": 1244,
+    "prompt_eval_duration": 780533000,
+    "eval_count": 933,
+    "eval_duration": 110805023000,
+    "logprobs": null,
+    "model_name": "qwen2.5-coder:7b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 1244,
+    "output_tokens": 933,
+    "total_tokens": 2177
+  },
+  "token_counts": {
+    "prompt_eval_count": 1244,
+    "eval_count": 933,
+    "input_tokens": 1244,
+    "output_tokens": 933
+  },
+  "durations": {
+    "total_duration_ns": 111613426708,
+    "load_duration_ns": 8871541,
+    "prompt_eval_duration_ns": 780533000,
+    "eval_duration_ns": 110805023000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "context_near_limit": false,
+  "window_used_tokens": 2177,
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/App.jsx"
+    ],
+    "blocks_total": 1,
+    "unterminated_blocks": 0,
+    "error": null
+  },
+  "check": {
+    "ok": false,
+    "stage": "runtime",
+    "network_only_failures": 0,
+    "console_errors": [
+      "[console.error] Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": [
+      "[http 404] http://127.0.0.1:51306/placeholder.jpg"
+    ]
+  },
+  "wall_seconds": 111.619,
+  "condition": "B",
+  "variant": "V5",
+  "prompt_sha256": "98c0600610e1963a2aa3d48bab2dd3f2a8d67abac13f58e714cf727702af46cf",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "message_roles": [
+    "HumanMessage",
+    "AIMessage",
+    "HumanMessage",
+    "AIMessage"
+  ],
+  "prompt_token_count": 1244,
+  "ollama_version_pinned": "0.40.11"
+}
