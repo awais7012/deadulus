@@ -1,0 +1,47 @@
+extraction mode: react
+code blocks found: 2
+unterminated (truncated) blocks: 0
+files written: src/App.jsx, src/App.css
+result: OK
+extraction decisions:
+  - block 0: wrote src/App.jsx via // filepath: [line before fence] (3870 chars, label outside, first line kept)
+  - block 1: wrote src/App.css via // filepath: [line before fence] (1075 chars, label outside, first line kept)
+
+$ npm install
+exit code: 0
+
+added 25 packages, and audited 26 packages in 1s
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ npm run build
+exit code: 0
+
+> vite-react@0.0.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-Da7brWN-.css    2.64 kB │ gzip:  1.04 kB
+dist/assets/index-Cnju4ZKV.js   222.79 kB │ gzip: 69.52 kB
+
+✓ built in 651ms
+
+--- template / unreachable-code gate ---
+flagged=False template_app=False unreachable_code=False
+model-written: src/App.css, src/App.jsx
+reachable model files: src/App.css, src/App.jsx
+--- headless Chromium (serving dist/) ---
+URL: http://127.0.0.1:54729/index.html
+console errors: 0
+page errors: 0
+failed requests: 0  (network-only: 0)
+http >=400 responses: 0
+--- no console errors, page errors or failed resources ---

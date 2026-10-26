@@ -1,0 +1,97 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "provider": "ollama",
+  "ollama_version": "0.40.8",
+  "profile": "react",
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "prompt_id": "V2",
+  "prompt_type": "react",
+  "trial": 2,
+  "attempt": 1,
+  "kind": "initial",
+  "created_at": "2026-10-26T11:21:49+00:00",
+  "params": {
+    "profile": "react",
+    "temperature": 0.2,
+    "seed": 2,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "think": null,
+    "system_prompt": null
+  },
+  "sent_chars": 788,
+  "content_chars": 3407,
+  "response_metadata": {
+    "model": "qwen2.5-coder:7b",
+    "created_at": "2026-10-26T11:21:40.185221Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 97553741500,
+    "load_duration": 12803833,
+    "prompt_eval_count": 201,
+    "prompt_eval_duration": 1693905000,
+    "eval_count": 914,
+    "eval_duration": 95790055000,
+    "logprobs": null,
+    "model_name": "qwen2.5-coder:7b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 201,
+    "output_tokens": 914,
+    "total_tokens": 1115
+  },
+  "token_counts": {
+    "prompt_eval_count": 201,
+    "eval_count": 914,
+    "input_tokens": 201,
+    "output_tokens": 914
+  },
+  "durations": {
+    "total_duration_ns": 97553741500,
+    "load_duration_ns": 12803833,
+    "prompt_eval_duration_ns": 1693905000,
+    "eval_duration_ns": 95790055000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "context_near_limit": false,
+  "window_used_tokens": 1115,
+  "extraction": {
+    "ok": true,
+    "files": [
+      "src/App.jsx",
+      "src/App.css"
+    ],
+    "blocks_total": 2,
+    "unterminated_blocks": 0,
+    "error": null
+  },
+  "check": {
+    "ok": true,
+    "stage": "ok",
+    "network_only_failures": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": []
+  },
+  "wall_seconds": 97.562,
+  "condition": "B",
+  "variant": "V2",
+  "prompt_sha256": "4daca4d58bde6d83f3fe5b798733a462ff19d36046fa959d8b4e9b8cef0bb27c",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "message_roles": [
+    "HumanMessage",
+    "AIMessage"
+  ],
+  "prompt_token_count": 201
+}

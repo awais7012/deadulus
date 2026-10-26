@@ -73,3 +73,19 @@
 - LESSON: when a stage is run under a different tool, record the tool its artefacts were produced
   by alongside the model, because "same prompt, same parameters" is not the same as "same harness".
 - DATE: 2026-10-24.
+
+## 2026-10-26 -- sys-domain run stopped mid-stage for laptop heat; resume path
+- PROBLEM: the sys-domain stage (30 generations) was running hot; at ~75 minutes the operator
+  stopped it. Local generation is the whole cost: the D condition (system prompt) produces much
+  longer answers than B, so D trials averaged 251-342 s of generation against 98-191 s for B on
+  the same variant. Projected total was roughly 100-115 minutes against the ~60-minute target,
+  so the 1-hour budget was not met. Cause: output length, not a fault in the harness.
+- HOW IT WAS STOPPED: not killed mid-write. The waiter watched for the next `trial.json` to appear
+  (which is written after `final/dist` is copied, i.e. the cell is complete), waited 2 s, then sent
+  SIGINT; SIGTERM followed when SIGINT was not enough. 19 of 30 cells were complete at that point
+  and no cell directory was left half-written. `ollama stop qwen2.5-coder:7b` unloaded the model;
+  no harness process was left running.
+- FIX: `run_sysdomain.py --resume` (see logs/methodology-changes.md, same date). Completed cells are
+  skipped by their `trial.json`; a half-written cell is quarantined by rename, never overwritten.
+- NO HAND-FIXING: no generated code was edited, and no result was re-run or re-scored.
+- DATE: 2026-10-26.

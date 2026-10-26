@@ -272,3 +272,28 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
   basis (OpenRouter key spend delta) and must not be compared to the gpt catalogue-price figures.
   Nothing already on disk was changed.
 - DATE: 2026-10-24.
+
+## 2026-10-26 -- sys-domain experiment: 5 e-commerce variants, B vs D, and a resume option
+- WHAT: a second system-prompt experiment. `sys-domain` (a concrete storefront brief) is compared
+  against no system prompt on 5 new e-commerce variants (V1 coffee, V2 sneakers, V3 bookstore,
+  V4 plants, V5 gadgets) with `qwen2.5-coder:7b` only. 5 variants x 2 conditions x 3 trials = 30
+  generations, interleaved (variant -> trial -> condition) so a crash leaves balanced cells, 20 s
+  between generations. New files only: `config/prompts_v2set.json` (per-variant sha256),
+  `config/system_prompts.json` extended with id `sys-domain`, `runner/run_sysdomain.py`,
+  `runner/smoke_v2set.py`, `runner/blind_ratings_v2set.py`, `runner/report_v2set.py`,
+  `results-sys-domain/`. Plan frozen and committed before the first generation
+  (`evaluation/sys-domain-plan.md`, sha256 `ca67df76...`).
+- WHAT IT REUSES WITHOUT CHANGE: `runner/extract.py`, `runner/check.py` (including the
+  TEMPLATE_DEFAULT gate and the strict 404 rule), `runner/run.py`'s `build_client`/`build_meta`/
+  `REPAIR_PREFIX`/`MAX_ATTEMPTS`, the 3-attempt repair loop fed only the verbatim mechanical error,
+  and the same react profile (temp 0.2, num_ctx 12288, num_predict 8192, seed = trial).
+- RESUME OPTION ADDED: `run_sysdomain.py --resume`. A cell counts as complete when `trial.json`
+  exists, which is written only after `final/dist` has been copied, so a completed cell is fully on
+  disk. `--resume` skips those cells and never overwrites them; a directory without `trial.json`
+  is a half-written cell and is renamed `trial-<n>.incomplete-<timestamp>` (files preserved) so the
+  cell can be regenerated from scratch. `--resume` with `--force` is refused, because `--force`
+  would overwrite results. Without `--resume` the driver already skipped completed cells; the flag
+  makes that explicit and makes the half-written case safe too.
+- WHY: the run was stopped deliberately mid-stage (laptop overheating, 2026-10-26) after 19 of 30
+  cells, and it has to be resumable without re-generating or overwriting finished work.
+- DATE: 2026-10-26.
