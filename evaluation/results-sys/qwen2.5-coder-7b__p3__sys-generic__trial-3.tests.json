@@ -1,0 +1,52 @@
+{
+  "key": "qwen2.5-coder-7b__p3__sys-generic__trial-3",
+  "suite": "ecommerce",
+  "mode": "react",
+  "condition": "sys-generic",
+  "created_at": "2026-10-26T06:02:14+00:00",
+  "server": "static dist",
+  "features": [
+    {
+      "feature": "E1 grid",
+      "status": "PASS",
+      "detail": "8 products, all with a price and an add control",
+      "locator": "smallest element with price+name, containing an add control",
+      "required": true
+    },
+    {
+      "feature": "E2 add",
+      "status": "PASS",
+      "detail": "cart content changed after adding a product",
+      "locator": "",
+      "required": true
+    },
+    {
+      "feature": "E3 increase",
+      "status": "PASS",
+      "detail": "cart changed after increasing quantity",
+      "locator": "get_by_role('button', name=/^\\+$/i)",
+      "required": true
+    },
+    {
+      "feature": "E4 decrease",
+      "status": "PASS",
+      "detail": "cart changed after decreasing quantity",
+      "locator": "get_by_role('button', name=/^-$/i)",
+      "required": true
+    },
+    {
+      "feature": "E5 remove",
+      "status": "PASS",
+      "detail": "cart shrank after remove",
+      "locator": "get_by_role('button', name=/remove/i)",
+      "required": true
+    },
+    {
+      "feature": "E6 total",
+      "status": "PASS",
+      "detail": "total 60.0 equals the sum of displayed prices (60.0)",
+      "locator": "total element: 'Total: $60'",
+      "required": true
+    }
+  ]
+}

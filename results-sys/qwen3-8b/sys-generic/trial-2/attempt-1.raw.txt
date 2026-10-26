@@ -1,0 +1,382 @@
+// filepath: src/App.jsx
+import React, { useState, useReducer } from 'react';
+import './styles.css';
+
+const App = () => {
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cart, dispatch] = useReducer(
+    (state, action) => {
+      switch (action.type) {
+        case 'ADD_TO_CART':
+          return {
+            ...state,
+            items: [
+              ...state.items,
+              { id: action.payload.id, name: action.payload.name, price: action.payload.price, quantity: 1 }
+            ]
+          };
+        case 'UPDATE_QUANTITY':
+          return {
+            ...state,
+            items: state.items.map(item =>
+              item.id === action.payload.id
+                ? { ...item, quantity: action.payload.quantity }
+                : item
+            )
+          };
+        case 'REMOVE_ITEM':
+          return {
+            ...state,
+            items: state.items.filter(item => item.id !== action.payload.id)
+          };
+        default:
+          return state;
+      }
+    },
+    {
+      items: []
+    }
+  );
+
+  const products = [
+    { id: 1, name: 'Wireless Headphones', price: 89.99, image: 'https://via.placeholder.com/150' },
+    { id: 2, name: 'Smart Watch', price: 129.99, image: 'https://via.placeholder.com/150' },
+    { id: 3, name: 'Bluetooth Speaker', price: 49.99, image: 'https://via.placeholder.com/150' },
+    { id: 4, name: 'E-Reader', price: 149.99, image: 'https://via.placeholder.com/150' },
+    { id: 5, name: 'Smart Ring', price: 69.99, image: 'https://via.placeholder.com/150' },
+    { id: 6, name: 'Noise-Canceling Earbuds', price: 79.99, image: 'https://via.placeholder.com/150' },
+    { id: 7, name: 'Fitness Tracker', price: 59.99, image: 'https://via.placeholder.com/150' },
+    { id: 8, name: 'Portable Charger', price: 29.99, image: 'https://via.placeholder.com/150' }
+  ];
+
+  const addToCart = (product) => {
+    dispatch({ type: 'ADD_TO_CART', payload: product });
+  };
+
+  const calculateTotal = () => {
+    return cart.items.reduce((total, item) => total + (item.price * item.quantity), 0).toFixed(2);
+  };
+
+  return (
+    <div className="app-container">
+      <header className="app-header">
+        <h1>My Store</h1>
+        <button onClick={() => setCartOpen(true)} className="cart-button">
+          Cart ({cart.items.length})
+        </button>
+      </header>
+      
+      <main className="app-main">
+        <ProductGrid products={products} onAddToCart={addToCart} />
+      </main>
+      
+      {cartOpen && (
+        <CartPanel 
+          cart={cart} 
+          dispatch={dispatch} 
+          onClose={() => setCartOpen(false)} 
+          total={calculateTotal()} 
+        />
+      )}
+    </div>
+  );
+};
+
+const ProductGrid = ({ products, onAddToCart }) => {
+  return (
+    <div className="product-grid">
+      {products.map(product => (
+        <div key={product.id} className="product-card">
+          <img src={product.image} alt={product.name} className="product-image" />
+          <h3 className="product-name">{product.name}</h3>
+          <p className="product-price">${product.price.toFixed(2)}</p>
+          <button 
+            onClick={() => onAddToCart(product)} 
+            className="add-to-cart-button"
+          >
+            Add to Cart
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const CartPanel = ({ cart, dispatch, onClose, total }) => {
+  return (
+    <div className="cart-panel">
+      <div className="cart-header">
+        <h2>Shopping Cart</h2>
+        <button onClick={onClose} className="close-button">X</button>
+      </div>
+      <div className="cart-items">
+        {cart.items.length === 0 ? (
+          <p>Your cart is empty</p>
+        ) : (
+          cart.items.map(item => (
+            <CartItem 
+              key={item.id} 
+              item={item} 
+              dispatch={dispatch} 
+            />
+          ))
+        )}
+      </div>
+      <div className="cart-total">
+        <h3>Total: ${total}</h3>
+        <button onClick={onClose} className="checkout-button">Checkout</button>
+      </div>
+    </div>
+  );
+};
+
+const CartItem = ({ item, dispatch }) => {
+  const handleQuantityChange = (e) => {
+    const quantity = parseInt(e.target.value);
+    if (quantity > 0) {
+      dispatch({ type: 'UPDATE_QUANTITY', payload: { ...item, quantity } });
+    }
+  };
+
+  const handleRemove = () => {
+    dispatch({ type: 'REMOVE_ITEM', payload: item });
+  };
+
+  return (
+    <div className="cart-item">
+      <div className="cart-item-content">
+        <h4>{item.name}</h4>
+        <p>${item.price.toFixed(2)} x {item.quantity}</p>
+      </div>
+      <div className="cart-item-actions">
+        <input 
+          type="number" 
+          min="1" 
+          value={item.quantity} 
+          onChange={handleQuantityChange} 
+          className="quantity-input"
+        />
+        <button onClick={handleRemove} className="remove-button">Remove</button>
+      </div>
+    </div>
+  );
+};
+
+export default App;
+
+// filepath: src/styles.css
+.app-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.app-header h1 {
+  font-size: 24px;
+  color: #333;
+}
+
+.cart-button {
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.cart-button:hover {
+  background-color: #e60000;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-name {
+  padding: 15px;
+  font-size: 18px;
+  color: #333;
+}
+
+.product-price {
+  padding: 0 15px;
+  font-size: 16px;
+  color: #555;
+}
+
+.add-to-cart-button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.add-to-cart-button:hover {
+  background-color: #218838;
+}
+
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 100vh;
+  background-color: #fff;
+  border-left: 1px solid #ddd;
+  box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.cart-header h2 {
+  font-size: 20px;
+  color: #333;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #555;
+}
+
+.cart-items {
+  padding: 20px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item-content {
+  flex: 1;
+}
+
+.cart-item-content h4 {
+  margin: 0 0 5px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.cart-item-content p {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.cart-item-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.quantity-input {
+  width: 60px;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.remove-button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.remove-button:hover {
+  background-color: #c82333;
+}
+
+.cart-total {
+  padding: 20px;
+  border-top: 1px solid #ddd;
+  text-align: right;
+}
+
+.cart-total h3 {
+  margin: 0 0 15px 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.checkout-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.checkout-button:hover {
+  background-color: #0056b3;
+}

@@ -1,0 +1,45 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "profile": "react",
+  "condition": "baseline-extra",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "p3",
+  "prompt_type": "react",
+  "trial": 4,
+  "seed": 4,
+  "attempts_used": 1,
+  "passed": true,
+  "outcome": "passed",
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": true,
+      "stage": "ok",
+      "truncated": false,
+      "truncated_inferred": false,
+      "done_reason": "stop",
+      "eval_count": 1029,
+      "prompt_eval_count": 166,
+      "total_duration_ns": 96228814709,
+      "wall_seconds": 96.233,
+      "extraction_ok": true,
+      "unterminated_blocks": 0,
+      "files": [
+        "src/App.jsx",
+        "src/App.css"
+      ],
+      "network_only_failures": 0,
+      "context_near_limit": false,
+      "timeout": false,
+      "ollama_version": "0.40.8"
+    }
+  ],
+  "finished_at": "2026-10-25T20:15:33+00:00",
+  "experiment": "sys-generic"
+}

@@ -1,0 +1,139 @@
+{
+  "qwen2.5-coder-7b": {
+    "baseline": {
+      "n": 5,
+      "valid": 5,
+      "attempt1": 5,
+      "stages": [
+        "none"
+      ],
+      "tokens_in_avg": 166.0,
+      "tokens_out_avg": 1076.5,
+      "wall_avg_s": 99.6,
+      "v2_mean": 5.0,
+      "v2_denom": 6,
+      "v2_per_artifact": [
+        [
+          4,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "e7": [
+        "NOT_FOUND",
+        "NOT_FOUND",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    "sys-generic": {
+      "n": 5,
+      "valid": 5,
+      "attempt1": 5,
+      "stages": [
+        "none"
+      ],
+      "tokens_in_avg": 388.0,
+      "tokens_out_avg": 1079.6,
+      "wall_avg_s": 94.7,
+      "v2_mean": 6.0,
+      "v2_denom": 6,
+      "v2_per_artifact": [
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "e7": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    }
+  },
+  "qwen3-8b": {
+    "baseline": {
+      "n": 5,
+      "valid": 2,
+      "attempt1": 0,
+      "stages": [
+        "extract"
+      ],
+      "tokens_in_avg": 6797.5,
+      "tokens_out_avg": 14371.5,
+      "wall_avg_s": 1665.2,
+      "v2_mean": 6.0,
+      "v2_denom": 6,
+      "v2_per_artifact": [
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "e7": [
+        "PASS",
+        "PASS"
+      ]
+    },
+    "sys-generic": {
+      "n": 5,
+      "valid": 1,
+      "attempt1": 1,
+      "stages": [
+        "extract"
+      ],
+      "tokens_in_avg": 6508.0,
+      "tokens_out_avg": 8557.0,
+      "wall_avg_s": 986.7,
+      "v2_mean": 6.0,
+      "v2_denom": 6,
+      "v2_per_artifact": [
+        [
+          6,
+          6
+        ]
+      ],
+      "e7": [
+        "NOT_FOUND"
+      ]
+    }
+  }
+}

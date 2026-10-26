@@ -1,0 +1,35 @@
+{
+  "key": "qwen2.5-coder-7b__p3__baseline-extra__trial-5",
+  "condition": "baseline-extra",
+  "created_at": "2026-10-26T06:02:14+00:00",
+  "checks": {
+    "E1 grid": {
+      "status": "PASS",
+      "detail": "8 product cards, each with a price and an add control (add control found, card = nearest ancestor with a price)"
+    },
+    "E2 add": {
+      "status": "PASS",
+      "detail": "cart count 0 -> 10"
+    },
+    "E3 increase": {
+      "status": "PASS",
+      "detail": "quantity 1 -> 2 (read between -/+ buttons)"
+    },
+    "E4 decrease": {
+      "status": "PASS",
+      "detail": "quantity 2 -> 1 after decrease"
+    },
+    "E5 remove": {
+      "status": "PASS",
+      "detail": "cart count 10 -> 0"
+    },
+    "E6 total": {
+      "status": "PASS",
+      "detail": "total 60.0 equals sum(price x quantity) = 60.0 (Total: $60)"
+    },
+    "E7 stability": {
+      "status": "PASS",
+      "detail": "stable through add, +3, -1 (no quantity input present)"
+    }
+  }
+}

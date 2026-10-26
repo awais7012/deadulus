@@ -1,0 +1,97 @@
+{
+  "model": "qwen3:8b",
+  "slug": "qwen3-8b",
+  "provider": "ollama",
+  "ollama_version": "0.40.8",
+  "profile": "react",
+  "thinking": {
+    "present": false,
+    "source": null,
+    "chars": 0,
+    "inline_think_tag": false
+  },
+  "prompt_id": "p3",
+  "prompt_type": "react",
+  "trial": 3,
+  "attempt": 3,
+  "kind": "repair",
+  "created_at": "2026-10-25T20:58:47+00:00",
+  "params": {
+    "profile": "react",
+    "temperature": 0.2,
+    "seed": 3,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "think": null,
+    "system_prompt": "sys-generic"
+  },
+  "sent_chars": 195,
+  "content_chars": 7241,
+  "response_metadata": {
+    "model": "qwen3:8b",
+    "created_at": "2026-10-25T20:58:47.144774Z",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 434346189500,
+    "load_duration": 11018000,
+    "prompt_eval_count": 4680,
+    "prompt_eval_duration": 26943368000,
+    "eval_count": 3055,
+    "eval_duration": 406938090000,
+    "logprobs": null,
+    "model_name": "qwen3:8b",
+    "model_provider": "ollama"
+  },
+  "usage_metadata": {
+    "input_tokens": 4680,
+    "output_tokens": 3055,
+    "total_tokens": 7735
+  },
+  "token_counts": {
+    "prompt_eval_count": 4680,
+    "eval_count": 3055,
+    "input_tokens": 4680,
+    "output_tokens": 3055
+  },
+  "durations": {
+    "total_duration_ns": 434346189500,
+    "load_duration_ns": 11018000,
+    "prompt_eval_duration_ns": 26943368000,
+    "eval_duration_ns": 406938090000
+  },
+  "done_reason": "stop",
+  "truncated": false,
+  "truncated_inferred": false,
+  "context_near_limit": false,
+  "window_used_tokens": 7735,
+  "extraction": {
+    "ok": false,
+    "files": [],
+    "blocks_total": 0,
+    "unterminated_blocks": 0,
+    "error": "No fenced code block could be found in your response, so nothing could be extracted."
+  },
+  "check": {
+    "ok": false,
+    "stage": "extract",
+    "network_only_failures": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": []
+  },
+  "wall_seconds": 434.355,
+  "condition": "sys-generic",
+  "system_prompt_id": "sys-generic",
+  "system_prompt_sha256": "2a2dbccedb762bbefdf0b54f51c32ade582bf97b33f0e9a00c425a1db52a9874",
+  "message_roles": [
+    "SystemMessage",
+    "HumanMessage",
+    "AIMessage",
+    "HumanMessage",
+    "AIMessage",
+    "HumanMessage",
+    "AIMessage"
+  ],
+  "prompt_token_count": 4680
+}
