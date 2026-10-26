@@ -89,3 +89,48 @@
   skipped by their `trial.json`; a half-written cell is quarantined by rename, never overwritten.
 - NO HAND-FIXING: no generated code was edited, and no result was re-run or re-scored.
 - DATE: 2026-10-26.
+
+## 2026-10-26 -- sys-domain run interrupted once for thermal reasons, then resumed
+- INTERRUPTION: the sys-domain stage was stopped **once**, deliberately, because the laptop was
+  overheating. It stopped **after V4-B-t1**, the 19th of 30 cells:
+  - `results-sys-domain/V4/B/trial-1/trial.json` written 2026-10-26T05:13:46-0700
+    (2026-10-26T12:13:46Z) -- the last cell completed before the stop.
+  - stop signalled 2026-10-26T05:12-05:13-0700 (2026-10-26T12:12-12:13Z): the waiter watched for the
+    next `trial.json` (written only after `final/dist` is copied, so the cell is complete), paused
+    2 s, then sent SIGINT, escalating to SIGTERM. `ollama stop qwen2.5-coder:7b` unloaded the model.
+  - No cell directory was left half-written; 19 complete cells, 11 remaining (V4-B-t2, V4-B-t3,
+    V4-D-t1..t3, V5-B-t1..t3, V5-D-t1..t3).
+- RESUMPTION: 2026-10-26T07:06-0700 (2026-10-26T14:06Z), `runner/run_sysdomain.py --resume`. The 19
+  completed cells are skipped by their `trial.json` and are not re-generated, re-scored or
+  overwritten; only the 11 missing cells are generated. Same model (`qwen2.5-coder:7b`), same
+  variants, same `sys-domain` system prompt (sha256 `f128f5cd...`), same seeds (seed = trial number),
+  same profile (temp 0.2, num_ctx 12288, num_predict 8192), same extractor, gate, strict 404 rule,
+  3-attempt repair loop and 20 s pause between generations.
+- CAVEAT RECORDED BEFORE THE FACT: the resumed cells start from a **cooler machine** -- the laptop
+  had cooled during the pause, and the first resumed generation did not face the sustained thermal
+  load of the earlier ones. Generation **wall time may therefore be shorter in the resumed cells**
+  than it would have been in a single continuous run. Seeds and every generation setting are
+  unchanged, so this affects **timing only, not the sampled outputs**; wall-time comparisons between
+  the pre-interruption cells (V1-V3, V4-B-t1) and the resumed cells (V4, V5) should be read with
+  that in mind. No temperature, sampling or context parameter differs.
+- DATE: 2026-10-26.
+
+## 2026-10-26 -- sys-domain resume blocked: Ollama auto-updated 0.40.8 -> 0.40.11
+- WHAT HAPPENED: the resume was started at 2026-10-26T07:06-0700 (14:06Z) with
+  `runner/run_sysdomain.py --resume`. It skipped the 19 completed cells, then the pre-flight
+  version guard fired and the stage aborted **before any generation**:
+  `STOP -- Ollama version drifted: 0.40.11 != pinned 0.40.8`.
+- EVIDENCE: `curl /api/version` reports **0.40.11** (the CLI also reports 0.40.11); all 19 completed
+  cells record `ollama_version: 0.40.8` in their `attempt-*.meta.json`. The update happened during
+  the thermal pause between the first run and the resume -- the same auto-update behaviour seen
+  earlier in the study (0.40.6 -> 0.40.8 on 2026-10-23), which is why the guard exists.
+- EFFECT: nothing was generated, nothing was overwritten, no cell is half-written. Still 19/30
+  complete, all at 0.40.8. The 11 remaining cells (V4-B-t2, V4-B-t3, V4-D-t1..t3, V5-B-t1..t3,
+  V5-D-t1..t3) were not run.
+- WHY NOT JUST CONTINUE: the pre-registered plan (`evaluation/sys-domain-plan.md`) names Ollama
+  version drift as a stop condition and requires the same runtime for the whole stage. Generating
+  the remaining cells (all of the held-out set V4/V5) on 0.40.11 would put the in-domain and
+  held-out halves of this experiment on two different Ollama builds, and would silently break the
+  frozen comparison. The guard is doing its job; the decision to continue at 0.40.11 -- or to
+  restore 0.40.8 -- is the operator's, not the harness's.
+- DATE: 2026-10-26.
