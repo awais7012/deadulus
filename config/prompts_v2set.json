@@ -1,0 +1,55 @@
+{
+  "note": "5 e-commerce variants for the sys-domain experiment. Each 'text' is p3's wording adapted to the product domain plus p3's react output-format section copied verbatim, pre-joined as base + '\\n\\n' + format so nothing is assembled at call time. Sent byte-for-byte as a single HumanMessage.",
+  "derived_from": {
+    "prompt_id": "p3",
+    "p3_text_sha256": "65a91e9c39a76453e3f62f91bada0e984d21701d78e4191f05fd7aeedf4b1417",
+    "output_format_sha256": "e5e3757e7ef4cfc888cf66651e855458902ec09458a65727b1c18771a25652c9"
+  },
+  "prompts": [
+    {
+      "id": "V1",
+      "slug": "coffee-shop",
+      "type": "react",
+      "crud": false,
+      "text": "Make an e-commerce storefront for a coffee shop in React JS: a grid of 8 products (name, roast level (light, medium or dark), weight, price, image placeholder), add to cart, a cart panel where quantity can be increased, decreased and items removed, and a running total. Roast-level filter chips above the grid filter the products by roast level. It should be good in UI and UX and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands.",
+      "chars": 770,
+      "sha256": "77ba9e71c4f0265d5859823181c3172c7e1221ef57a6037295da38c5b0f01a3a"
+    },
+    {
+      "id": "V2",
+      "slug": "sneaker-store",
+      "type": "react",
+      "crud": false,
+      "text": "Make an e-commerce storefront for a sneaker store in React JS: a grid of 8 products (name, brand, price, available sizes, image placeholder), add to cart, a cart panel where quantity can be increased, decreased and items removed, and a running total. The user must choose a size before a product can be added to the cart, and each cart line shows the chosen size. It should be good in UI and UX and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands.",
+      "chars": 788,
+      "sha256": "4daca4d58bde6d83f3fe5b798733a462ff19d36046fa959d8b4e9b8cef0bb27c"
+    },
+    {
+      "id": "V3",
+      "slug": "bookstore",
+      "type": "react",
+      "crud": false,
+      "text": "Make an e-commerce storefront for a bookstore in React JS: a grid of 8 products (title, author, genre, rating, price, image placeholder), add to cart, a cart panel where quantity can be increased, decreased and items removed, and a running total. A search box filters by title or author, and a sort-by-price toggle reorders the grid. It should be good in UI and UX and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands.",
+      "chars": 758,
+      "sha256": "311672066ca2ee0c1ce714ba834d883776227b42ed2e406cfb29bac86d8eda01"
+    },
+    {
+      "id": "V4",
+      "slug": "plant-shop",
+      "type": "react",
+      "crud": false,
+      "text": "Make an e-commerce storefront for a plant shop in React JS: a grid of 8 products (name, light need (low, medium or bright), price, image placeholder), add to cart, a cart panel where quantity can be increased, decreased and items removed, and a running total. Category filter chips are shown above the grid, and every card has a wishlist heart toggle with a wishlist count in the header. It should be good in UI and UX and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands.",
+      "chars": 812,
+      "sha256": "8e86ea68265dbe677e4dfb87fa2a5b9eaeb8741e57a98844e8ef5382d059aa25"
+    },
+    {
+      "id": "V5",
+      "slug": "gadget-store",
+      "type": "react",
+      "crud": false,
+      "text": "Make an e-commerce storefront for a gadget store in React JS: a grid of 8 products (name, short specs, price, stock, image placeholder), add to cart, a cart panel where quantity can be increased, decreased and items removed, and a running total. Out-of-stock items show \"Sold out\" and cannot be added, and a cart line's quantity can never exceed that product's stock. It should be good in UI and UX and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands.",
+      "chars": 792,
+      "sha256": "98c0600610e1963a2aa3d48bab2dd3f2a8d67abac13f58e714cf727702af46cf"
+    }
+  ]
+}
