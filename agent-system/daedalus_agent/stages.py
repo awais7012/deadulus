@@ -209,11 +209,14 @@ def run_brief(runner: ModelRunner, *, brief_prompt: str, task_text: str,
     return text
 
 
-def run_plan(runner: ModelRunner, *, plan_prompt: str, brief_text: str,
+def run_plan(runner: ModelRunner, *, plan_prompt: str, user_text: str,
              schema: dict, allowed_playbooks: list[str], allowed_palettes: list[str],
              context_id: str = "ctx-plan", stage: str = "plan",
              use_format: bool = False) -> tuple[dict | None, dict]:
-    """Return (plan_dict | None, info). Validates with jsonschema; retries once."""
+    """Return (plan_dict | None, info). Validates with jsonschema; retries once.
+
+    `user_text` is the RAW user request (Stage 7) or a brief when use_brief is on.
+    """
     import jsonschema
 
     runner.tracer.event("stage_start", agent="planner", context_id=context_id, stage=stage)
@@ -223,7 +226,7 @@ def run_plan(runner: ModelRunner, *, plan_prompt: str, brief_text: str,
             f"Schema:\n{json.dumps(schema, indent=2)}")
     messages = [
         {"role": "system", "content": plan_prompt},
-        {"role": "user", "content": brief_text + "\n\n" + hint},
+        {"role": "user", "content": user_text + "\n\n" + hint},
     ]
     fmt = schema if use_format else None
     info: dict = {"via": "format" if use_format else "text", "attempts": []}
@@ -388,6 +391,14 @@ def run_tool_loop(*, runner: ModelRunner, tracer, toolbox, cm, agent: str, conte
         finish_refused = False
         checked_failed = False
         for idx, action in enumerate(exec_actions, start=1):
+            # Stage 7 (section 1.6): an <<<OLD with no <<<NEW is answered with a
+            # controller message, not a format-failure strike.
+            if action.type == "edit_file" and action.old is not None and action.new is None:
+                tracer.event("edit_redirect", agent="controller", context_id=context_id,
+                             stage=stage_name, path=action.path)
+                lines.append(f"[{idx}] Use write_file with the whole file instead. "
+                             f"(edit_file had an <<<OLD block but no <<<NEW block.)")
+                continue
             if not budgets.take_tool_action():
                 last_status = "BUDGET_EXHAUSTED"
                 break

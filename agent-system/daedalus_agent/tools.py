@@ -16,6 +16,7 @@ from pathlib import Path
 
 from . import checks as checks_mod
 from . import config as cfg
+from . import protocol
 from .protocol import Action
 
 # Reason codes (closed-ish; free-form allowed but these are the expected ones).
@@ -41,6 +42,7 @@ R_NO_CHECK = "finish_refused_no_check"
 R_NO_BUILD = "no_build"
 R_BAD_ARGS = "bad_args"
 R_UNKNOWN_TOOL = "unknown_tool"
+R_TOOL_DISABLED = "tool_disabled"
 
 _PATH_OK_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
 
@@ -63,7 +65,7 @@ class Toolbox:
     def __init__(self, sandbox, tracer, config, *, site_type: str = "other",
                  palette_css: str = "", template_dir: Path | None = None, npm: str = "npm",
                  context_id: str = "ctx-main", agent: str = "coder", stage: str | None = None,
-                 allow_placeholder_playbooks: bool = False):
+                 allow_placeholder_playbooks: bool = False, tools_enabled=None):
         self.sandbox = sandbox
         self.tracer = tracer
         self.cfg = config
@@ -76,6 +78,9 @@ class Toolbox:
         self.agent = agent
         self.stage = stage
         self.allow_placeholder_playbooks = allow_placeholder_playbooks
+        if tools_enabled is None:
+            tools_enabled = config.get("tools_enabled") or protocol.DEFAULT_TOOLS
+        self.tools_enabled = set(tools_enabled)
 
         self.playbook_calls = 0
         self.last_check: checks_mod.CheckOutcome | None = None
@@ -129,6 +134,12 @@ class Toolbox:
         return ""
 
     def _dispatch(self, action: Action) -> ToolOutcome:
+        if action.type not in self.tools_enabled:
+            return ToolOutcome(
+                False,
+                f"the {action.type} tool is disabled; enabled tools are "
+                f"{', '.join(sorted(self.tools_enabled))}",
+                R_TOOL_DISABLED)
         d = {
             "write_file": self.write_file, "edit_file": self.edit_file,
             "read_file": self.read_file, "list_files": lambda a: self.list_files(),

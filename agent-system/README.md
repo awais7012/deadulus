@@ -25,11 +25,17 @@ measured.
 
 | Arm | Mode | Adds over the previous arm |
 |---|---|---|
-| **A1** | single_shot | Generic system prompt + playbooks chosen by a deterministic keyword router. No brief/plan/tools. Baseline output format + the existing extractor + the verbatim-error repair loop (max 3 attempts). |
-| **A2** | single_shot | + Brief stage + Plan stage. The planner's JSON spec picks the playbooks and a palette preset; the spec is injected into the coder prompt. Same baseline output format and repair loop. |
-| **A3** | tool_loop | + the 8 tools, the text action protocol, `check()`/`run_smoke()`, repair rounds, snapshots and rollback. **One shared message history** for brief → plan → code → repair. |
-| **A3m** | tool_loop | Same as A3 but with **separate contexts per role** (brief, plan, code, debug). Handoffs are built by code (plan JSON, file list with hashes, last check report), never free text. |
+| **A1** | single_shot | Generic system prompt + playbooks chosen by a deterministic keyword router. No plan, no tools. Baseline output format + the existing extractor + the verbatim-error repair loop (max 3 attempts). |
+| **A2** | single_shot | + Plan stage. The planner (Ollama JSON-schema `format`) produces a site spec with `must_have`, picks the playbooks and a palette preset, and the spec is injected into the coder prompt. Same baseline output format and repair loop. |
+| **A3** | tool_loop | + the 8 tools, the text action protocol, `check()`/`run_smoke()`, repair rounds, snapshots and rollback. **One shared message history** for plan → code → repair. |
+| **A3m** | tool_loop | Same as A3 but with **separate contexts per role** (plan, code, debug). Handoffs are built by code (plan JSON, file list with hashes, last check report), never free text. |
 | **A4** | (not built) | Best-of-n with selection. Only the `selector.py` stub exists. |
+
+Two deliberate simplifications (Stage 7): the **Brief stage is off by default** (`use_brief`)
+because the 7B model ignored the brief instruction and wrote `App.jsx` instead; and
+**`edit_file` is off by default** (`tools_enabled`) because the model cannot reproduce exact
+old text — the loop answers an `<<<OLD` with no `<<<NEW` with "Use write_file with the whole
+file instead". Both remain implemented and tested, behind flags, so they can be ablated.
 
 **Known confound:** A1/A2 use the baseline output format (fenced code blocks + a
 `// filepath:` label, one shot) and A3/A3m use the action protocol. So A2 → A3 changes
@@ -38,13 +44,12 @@ This is disclosed, not fixed.
 
 ## Playbooks
 
-Domain knowledge enters through short playbook files chosen by the planner/router.
-`config/playbooks/*.md` are **placeholders** until the user supplies the text. If a
-placeholder would be used and `--allow-placeholders` is not set, the run is refused;
-with the flag the run is marked `MECHANICS_ONLY` in `trial.json` and the trace and is
-never used in analysis. The six palette presets live as a machine-readable block inside
-`design-colour.md`; the planner picks a preset by name and the controller injects its
-CSS variables — the model never invents hex codes.
+Domain knowledge enters through short playbook files (`config/playbooks/*.md`, **v1 content
+installed**: the in-context instructions a site type needs) chosen by the planner (or the
+router for A1). The six palette presets live as a machine-readable block inside
+`design-colour.md`; the planner picks a preset by name and the controller injects its CSS
+variables — the model never invents hex codes. `tools_cli/playbook_sizes.py` reports the
+token estimate of each playbook and the largest injected block per site type.
 
 ## Layout
 

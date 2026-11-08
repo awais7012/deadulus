@@ -18,37 +18,37 @@ KNOWN_ACTIONS = {
     "get_playbook", "finish",
 }
 
-# The canonical protocol block. Inserted into config/stages/code.md and debug.md by
-# the controller (one source of truth). Never duplicated by hand into a prompt.
-PROTOCOL_TEXT = """ACTION: write_file
-PATH: src/App.jsx
-<<<BODY
-...full file content...
-BODY>>>
+# The canonical protocol block, generated from the enabled tools (one source of
+# truth). The controller substitutes it into config/stages/code.md and debug.md.
+TOOL_ORDER = ["write_file", "edit_file", "read_file", "list_files", "check",
+              "run_smoke", "get_playbook", "finish"]
 
-ACTION: edit_file
-PATH: src/App.jsx
-<<<OLD
-exact text to replace (must match exactly once)
-OLD>>>
-<<<NEW
-replacement text
-NEW>>>
+_TOOL_BLOCKS = {
+    "write_file": ("ACTION: write_file\nPATH: src/App.jsx\n<<<BODY\n"
+                   "...full file content...\nBODY>>>"),
+    "edit_file": ("ACTION: edit_file\nPATH: src/App.jsx\n<<<OLD\n"
+                  "exact text to replace (must match exactly once)\nOLD>>>\n<<<NEW\n"
+                  "replacement text\nNEW>>>"),
+    "read_file": "ACTION: read_file\nPATH: src/App.jsx\nSTART: 1\nEND: 80",
+    "list_files": "ACTION: list_files",
+    "check": "ACTION: check",
+    "run_smoke": "ACTION: run_smoke",
+    "get_playbook": "ACTION: get_playbook\nNAME: design-responsive",
+    "finish": "ACTION: finish\nSUMMARY: one line",
+}
 
-ACTION: read_file
-PATH: src/App.jsx
-START: 1
-END: 80
+# Default enabled tools (edit_file is implemented and tested but OFF by default).
+DEFAULT_TOOLS = ["write_file", "read_file", "list_files", "check", "run_smoke",
+                 "get_playbook", "finish"]
 
-ACTION: list_files
-ACTION: check
-ACTION: run_smoke
 
-ACTION: get_playbook
-NAME: design-responsive
+def protocol_text(enabled=None) -> str:
+    """The protocol block for the given enabled tools (disabled tools are omitted)."""
+    names = set(TOOL_ORDER if enabled is None else enabled)
+    return "\n\n".join(_TOOL_BLOCKS[n] for n in TOOL_ORDER if n in names)
 
-ACTION: finish
-SUMMARY: one line"""
+
+PROTOCOL_TEXT = protocol_text()  # the full list, for tests / back-compat
 
 
 @dataclass
@@ -211,8 +211,8 @@ def _to_actions(raw_actions: list[dict]) -> tuple[list[Action], list[str]]:
                 errors.append("edit_file: missing PATH")
             if act.old is None:
                 errors.append("edit_file: missing <<<OLD ... OLD>>> block")
-            if act.new is None:
-                errors.append("edit_file: missing <<<NEW ... NEW>>> block")
+            # An <<<OLD with no <<<NEW is NOT a parse error (Stage 7): the loop
+            # answers "Use write_file with the whole file instead" and logs edit_redirect.
         elif typ == "read_file":
             act.path = f.get("PATH")
             if not act.path:

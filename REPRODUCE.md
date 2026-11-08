@@ -196,3 +196,18 @@ mid-experiment upgrade). Comparing any agent-system number against those earlier
 therefore **not valid without re-running the baseline arms on the same 0.40.15 build**. The pin is
 kept at the installed version; the version is recorded in every run's `run_start` event.
 
+**Stage 7 (content + simplified protocol).** Playbooks v1 and stage prompts v1 are installed
+(Appendices A/B of the Stage-7 brief); the old prompts are kept as `config/stages/*.v0.md`. Two
+defaults changed: `use_brief=false` (the Brief stage is off; the planner takes the raw request) and
+`tools_enabled` excludes `edit_file` (a disabled tool returns `tool_disabled`). Mechanics runs are
+labelled `set=smoke` via `--set smoke` and are kept out of analysis. New helper scripts:
+
+```bash
+cd agent-system
+../.venv/bin/python tools_cli/playbook_sizes.py            # playbook + injected-block token estimates
+../.venv/bin/python tools_cli/planner_capability.py        # planner alone, 5 dev tasks x 3 seeds
+../.venv/bin/python -m daedalus_agent batch --arms A2,A3 --tasks dev-ecom-V1 --trials 1 \
+    --set smoke --cooldown 20
+../.venv/bin/python ../evaluation_agent/contrast_check.py  # WCAG contrast for the six presets
+```
+

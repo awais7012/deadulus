@@ -39,7 +39,8 @@ Validated against `schemas/trace_event.schema.json` by `tests/test_trace_complet
 `model_call_start`, `model_call_end`, `parse_result`, `plan_validation`,
 `playbook_inject`, `router_decision`, `tool_call`, `tool_result`, `guard_refusal`,
 `snapshot`, `rollback`, `check_result`, `smoke_result`, `budget_update`, `handoff`,
-`truncated_turn`, `format_retry`, `run_end`, `note`, `model_error`.
+`truncated_turn`, `format_retry`, `run_end`, `note`, `model_error`,
+`actions_truncated`, `tolerant_terminator`, `edit_redirect`.
 
 Key fields worth knowing:
 
@@ -49,7 +50,14 @@ Key fields worth knowing:
   `load_duration_ms`, `total_ms`, `wall_ms`, `done_reason`, `estimate_error` (the
   chars/4 estimate minus the real `prompt_eval_count`).
 * `tool_result` / `guard_refusal` — `reason_code` (e.g. `protected_file`,
-  `path_traversal`, `ambiguous_match`, `too_large`).
+  `path_traversal`, `ambiguous_match`, `too_large`, `tool_disabled`). A tool not in
+  `config.tools_enabled` returns `tool_disabled` with the enabled list (Stage 7).
+* `actions_truncated` — `count`, `kept`, `total`: a turn had more than 6 actions; the
+  first 6 ran and the model was told to resend the rest (Stage 6).
+* `tolerant_terminator` — `rule` (`old_terminated_by_new`, `new_ends_at_message_end`,
+  `body_ends_at_message_end`): a tolerant heredoc terminator fired (Stage 6).
+* `edit_redirect` — an `<<<OLD` with no `<<<NEW` was answered with a controller message
+  ("Use write_file with the whole file instead"), not a format strike (Stage 7).
 * `check_result` — `build_ok`, `gate_ok`, `forbidden_ok`, `runtime_ok`, `n_errors`,
   `first_errors`, `duration_ms`.
 * `rollback` — `to_snapshot`, `error_signature`.

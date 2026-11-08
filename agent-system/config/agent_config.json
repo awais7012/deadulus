@@ -20,6 +20,11 @@
   },
   "brief_stop_sequences": ["```", "\n\n"],
   "note_brief": "Stage 6: the brief num_predict was 768 and the model used it to emit a whole App.jsx (never a brief). Lowered to 300 and given stop sequences that cut as soon as the model leaves the brief block (a code fence or a blank line). The brief parser is tolerant of trailing text.",
+  "use_brief": false,
+  "note_use_brief": "Stage 7: the Brief stage is OFF by default (the 7B model ignored the brief instruction and wrote App.jsx). Kept behind this flag so it can be ablated. The planner receives the RAW user request.",
+  "plan_use_format": true,
+  "tools_enabled": ["write_file", "read_file", "list_files", "check", "run_smoke", "get_playbook", "finish"],
+  "note_tools_enabled": "Stage 7: edit_file is implemented and tested but OFF by default (the 7B model cannot reproduce exact OLD text). A disabled tool returns REFUSED reason tool_disabled. The protocol block in the code/debug prompts is generated from this list.",
   "request": {
     "stream": false,
     "timeout_seconds": 1800,

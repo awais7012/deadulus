@@ -52,7 +52,7 @@ SEVEN_ACTIONS = (
 
 
 def test_actions_truncated_keeps_first_six(fake_env, run_opts):
-    opts, model = run_opts(responses=[BRIEF, PLAN_JSON, SEVEN_ACTIONS, FINISH])
+    opts, model = run_opts(responses=[PLAN_JSON, SEVEN_ACTIONS, FINISH])
     rec = arms_mod.run_arm(opts)
     assert rec["status"] == "PASS"
     evs = events_of(opts)
@@ -76,7 +76,9 @@ TOLERANT_EDIT_TURN = (
 
 
 def test_tolerant_terminator_logged_and_edit_executed(fake_env, run_opts):
-    opts, model = run_opts(responses=[BRIEF, PLAN_JSON, TOLERANT_EDIT_TURN, FINISH])
+    opts, model = run_opts(responses=[PLAN_JSON, TOLERANT_EDIT_TURN, FINISH])
+    # edit_file is off by default (Stage 7); enable it for this Stage-6 test
+    opts.config["tools_enabled"] = list(opts.config["tools_enabled"]) + ["edit_file"]
     rec = arms_mod.run_arm(opts)
     assert rec["status"] == "PASS"
     evs = events_of(opts)
@@ -112,6 +114,7 @@ def test_brief_call_records_stop_sequences(fake_env, run_opts):
                                       "ACTION: write_file\nPATH: src/App.jsx\n<<<BODY\n"
                                       "export default function App(){ return 1 }\nBODY>>>\n\n"
                                       "ACTION: check", FINISH])
+    opts.config["use_brief"] = True  # brief stage is off by default (Stage 7)
     arms_mod.run_arm(opts)
     evs = events_of(opts)
     brief_calls = [e for e in evs if e["type"] == "model_call_start" and e["stage"] == "brief"]

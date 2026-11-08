@@ -353,3 +353,34 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
 - OLLAMA: agent-system runs on 0.40.15 (earlier trees: 0.40.8 / 0.40.11). REPRODUCE.md now warns that
   a comparison against those earlier baseline numbers needs the baseline re-run on 0.40.15.
 - DATE: 2026-11-08.
+
+## 2026-11-08 -- Stage 7: playbooks v1 + stage prompts v1, protocol simplified, edit_file off
+- WHAT: installed the supplied content and simplified the protocol.
+  1. `config/playbooks/*.md` replaced (v1 text from the Stage-7 brief); front-matter is
+     `name`, `version: v1`, `tokens_estimate = round(chars/4)`.
+  2. `config/stages/{plan,code,repair,debug}.md` replaced with v1; the previous versions are kept as
+     `{plan,code,repair,debug}.v0.md`.
+  3. `tasks/dev-portfolio-1.json` and `tasks/dev-landing-1.json` added (`set=dev`, `status=FINAL`),
+     wrapped with the same p3 output-format section as the e-commerce tasks; the two DRAFT entries
+     were removed from `tasks/draft_new_tasks.json`.
+  4. `tools_enabled` added; **edit_file is OFF by default** and returns REFUSED `tool_disabled`. The
+     code/debug protocol block is generated from `tools_enabled`.
+  5. **Brief stage OFF** (`use_brief=false`); the planner takes the RAW user request.
+  6. `plan.schema.json` requires `must_have`; the planner uses Ollama `format`.
+  7. `<<<OLD` with no `<<<NEW` -> controller message "Use write_file with the whole file instead"
+     (logged `edit_redirect`), not a format strike.
+  8. Playbooks injected as ONE `PLAYBOOKS` block (`context.playbooks_block`).
+- NEW HASHES (sha256, first 16):
+  stages v1 plan=4d489b140d205bd0 code=fbf374834e0c28f4 repair=51695c823d1d7c63 debug=8bd45e6aeab99a7b;
+  stages v0 plan=da900f0a86be55fb code=798880eeb91585cf repair=2463825bcb3949da debug=1598414ecaf87535;
+  playbooks site-ecommerce=2120cc83a3f342e4 site-portfolio=dc3bb0acff5abe5f site-landing=67fedc2b20c224e4
+  site-dashboard=a9df481ac78e8fca site-generic=a4c5ec06369762d7 design-layout=54c02a48a7d2ed3e
+  design-typography=5f2b264138bee44c design-responsive=052eca689313d348 design-colour=b1301418abd632a1
+  behaviour-state=2aa9bb342b79a879 behaviour-forms=9015ca06686fc98d behaviour-states=d92be00590c1767c.
+- FINDINGS REPORTED (not fixed): the injected PLAYBOOKS block exceeds 1,400 tokens for e-commerce
+  (1,700), dashboard (1,541), portfolio (1,466) and landing (1,427). All six palette presets pass
+  the WCAG contrast thresholds.
+- EFFECT ON COMPARABILITY: Stage 7 changes the prompt text, the tool set and the stage set, so its
+  runs are not comparable to Stage 5/6 runs; the mechanics-smoke runs are marked `set=smoke` and
+  kept out of analysis.
+- DATE: 2026-11-08.

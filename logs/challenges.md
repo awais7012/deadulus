@@ -211,3 +211,22 @@ Driven by the Stage 5 smoke. No frozen file touched; no prompt tuning for qualit
   0.40.11; pin kept at the installed version; REPRODUCE.md warns that cross-build comparison needs a
   baseline re-run.
 - DATE: 2026-11-08 (Stage 6).
+
+### 2026-11-08 -- Stage 7: content install + protocol simplification (agent-system only)
+- WHY: Stage 5/6 showed the 7B model follows the USER message, not the system message, and cannot
+  reproduce exact OLD text; so a stage other than "build the app" is better removed, and exact-match
+  edit_file is the wrong repair mechanism.
+- CHANGE (Brief removed): `use_brief=false` by default in all arms; the planner takes the RAW user
+  request. Code kept behind the flag for ablation. Cause: Stage 5/6 briefs were full App.jsx.
+- CHANGE (edit_file off): `tools_enabled` default excludes edit_file; a disabled tool returns REFUSED
+  `tool_disabled` + the enabled list; the code/debug protocol block is generated from `tools_enabled`.
+- CHANGE (unusable edit): `<<<OLD` with no `<<<NEW` -> controller message "Use write_file with the
+  whole file instead", logged `edit_redirect`, NOT a format strike. Cause: Stage 6 A3 failed format on
+  exactly this turn shape.
+- CHANGE (content): playbooks v1 (Appendix B), stage prompts v1 (Appendix A, old kept as *.v0.md),
+  dev-portfolio-1 / dev-landing-1 tasks (Appendix C, FINAL). Plan schema now requires `must_have`.
+- FLAGGED (not fixed): the injected PLAYBOOKS block is over the 1,400-token limit for e-commerce
+  (1,700), dashboard (1,541), portfolio (1,466) and landing (1,427); config/site_types.json lists
+  FOUR design-* playbooks (the brief's size note said three), which the v1 plan prompt also names.
+  design-colour alone is 405 tokens. All six palette presets PASS the WCAG contrast thresholds.
+- DATE: 2026-11-08 (Stage 7).

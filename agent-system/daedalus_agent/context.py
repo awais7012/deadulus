@@ -20,6 +20,21 @@ from dataclasses import dataclass, field
 STICKY_KEEP = {"plan", "check_report"}
 
 
+def playbooks_block(names) -> str:
+    """ONE 'PLAYBOOKS' block from the chosen playbook bodies (Stage 7, section 1.5)."""
+    from . import config as cfg
+
+    chunks = ["PLAYBOOKS"]
+    for n in names:
+        try:
+            body = cfg.playbook_body(n).strip()
+        except KeyError:
+            continue
+        if body:
+            chunks.append(f"### {n}\n{body}")
+    return "\n\n".join(chunks)
+
+
 def estimate_tokens(text: str, chars_per_token: int = 4) -> int:
     if not text:
         return 0

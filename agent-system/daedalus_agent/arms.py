@@ -45,23 +45,22 @@ def generic_system_prompt() -> str:
     return cfg.stage_prompt_text("generic").strip()
 
 
-def code_stage_prompt() -> str:
-    return cfg.stage_prompt_text("code").replace("{{PROTOCOL_BLOCK}}", protocol.PROTOCOL_TEXT)
+_PROTOCOL_MARKER = "[protocol block generated from tools_enabled]"
 
 
-def debug_stage_prompt() -> str:
-    return cfg.stage_prompt_text("debug").replace("{{PROTOCOL_BLOCK}}", protocol.PROTOCOL_TEXT)
+def _sub_protocol(text: str, enabled) -> str:
+    return text.replace(_PROTOCOL_MARKER, protocol.protocol_text(enabled))
 
 
-def playbooks_block(playbooks: list[str]) -> str:
-    chunks = []
-    for name in playbooks:
-        try:
-            text = cfg.playbook_body(name).strip()
-        except KeyError:
-            continue
-        chunks.append(f"### playbook: {name}\n{text}")
-    return "\n\n".join(chunks)
+def code_stage_prompt(enabled=None) -> str:
+    return _sub_protocol(cfg.stage_prompt_text("code"), enabled)
+
+
+def debug_stage_prompt(enabled=None) -> str:
+    return _sub_protocol(cfg.stage_prompt_text("debug"), enabled)
+
+
+playbooks_block = context_mod.playbooks_block
 
 
 @dataclass
@@ -77,6 +76,7 @@ class RunOpts:
     echo: bool = True
     npm: str = "npm"
     nm_cache: Path | None = None
+    run_set: str | None = None
 
 
 @dataclass
@@ -255,21 +255,36 @@ def _single_shot(state: RunState, *, system_prompt: str) -> stages_mod.LoopResul
     return res
 
 
+def _plan_stage(state: RunState, *, brief_ctx: str = "ctx-main", plan_ctx: str = "ctx-main"):
+    """Run the (optional) brief and then the planner.
+
+    Stage 7: the brief stage is OFF by default (`use_brief=false`); the planner
+    receives the RAW user request. The planner uses Ollama `format` when
+    `plan_use_format` is true, and logs which path was used.
+    """
+    runner = state.runner
+    raw = state.opts.task["prompt"]
+    brief = ""
+    if bool(state.opts.config.get("use_brief")):
+        brief = stages_mod.run_brief(runner, brief_prompt=cfg.stage_prompt_text("brief"),
+                                     task_text=raw, context_id=brief_ctx)
+    user_text = brief if brief else raw
+    plan, info = stages_mod.run_plan(
+        runner, plan_prompt=cfg.stage_prompt_text("plan"), user_text=user_text,
+        schema=cfg.load_json(cfg.SCHEMAS_DIR / "plan.schema.json"),
+        allowed_playbooks=cfg.PLAYBOOK_NAMES, allowed_palettes=cfg.PALETTE_NAMES,
+        context_id=plan_ctx, use_format=bool(state.opts.config.get("plan_use_format", True)))
+    return brief, plan, info
+
+
 def _run_a1(state: RunState) -> stages_mod.LoopResult:
     system = generic_system_prompt() + "\n\n" + playbooks_block(state.route["playbooks"])
     return _single_shot(state, system_prompt=system)
 
 
 def _run_a2(state: RunState) -> stages_mod.LoopResult:
-    runner, tracer = state.runner, state.tracer
-    brief = stages_mod.run_brief(runner, brief_prompt=cfg.stage_prompt_text("brief"),
-                                 task_text=state.opts.task["prompt"], context_id="ctx-main")
-    plan, info = stages_mod.run_plan(
-        runner, plan_prompt=cfg.stage_prompt_text("plan"), brief_text=brief,
-        schema=cfg.load_json(cfg.SCHEMAS_DIR / "plan.schema.json"),
-        allowed_playbooks=cfg.PLAYBOOK_NAMES, allowed_palettes=cfg.PALETTE_NAMES,
-        context_id="ctx-main", use_format=False)
-    # The planner's spec picks the playbooks; fall back to the router's selection.
+    tracer = state.tracer
+    brief, plan, info = _plan_stage(state)
     playbooks = (plan or {}).get("playbooks") or state.route["playbooks"]
     palette = (plan or {}).get("palette")
     try:
@@ -311,14 +326,9 @@ def _sandbox_of(state: RunState) -> Sandbox:
 
 def _run_a3(state: RunState) -> stages_mod.LoopResult:
     runner, tracer, budgets = state.runner, state.tracer, state.budgets
+    enabled = state.opts.config.get("tools_enabled")
 
-    brief = stages_mod.run_brief(runner, brief_prompt=cfg.stage_prompt_text("brief"),
-                                 task_text=state.opts.task["prompt"], context_id="ctx-main")
-    plan, info = stages_mod.run_plan(
-        runner, plan_prompt=cfg.stage_prompt_text("plan"), brief_text=brief,
-        schema=cfg.load_json(cfg.SCHEMAS_DIR / "plan.schema.json"),
-        allowed_playbooks=cfg.PLAYBOOK_NAMES, allowed_palettes=cfg.PALETTE_NAMES,
-        context_id="ctx-main", use_format=False)
+    brief, plan, info = _plan_stage(state)
     playbooks = (plan or {}).get("playbooks") or state.route["playbooks"]
     palette = (plan or {}).get("palette", "calm-indigo")
     try:
@@ -334,7 +344,7 @@ def _run_a3(state: RunState) -> stages_mod.LoopResult:
                                     chars_per_token=int(state.opts.config.context.chars_per_token),
                                     tracer=tracer, context_id="ctx-main", stage="code",
                                     agent="coder")
-    cm.set_sticky("stage_prompt", code_stage_prompt())
+    cm.set_sticky("stage_prompt", code_stage_prompt(enabled))
     cm.set_sticky("brief", f"BRIEF\n{brief}" if brief else "")
     cm.set_sticky("plan", f"SITE PLAN (JSON)\n{json.dumps(plan, indent=2)}" if plan else "")
     cm.set_sticky("palette", f"PALETTE (use only these variables)\n:root {{ {palette_css} }}"
@@ -358,15 +368,8 @@ def _run_a3m(state: RunState) -> stages_mod.LoopResult:
     runner, tracer, budgets = state.runner, state.tracer, state.budgets
     task_text = state.opts.task["prompt"]
 
-    # ctx-brief
-    brief = stages_mod.run_brief(runner, brief_prompt=cfg.stage_prompt_text("brief"),
-                                 task_text=task_text, context_id="ctx-brief", stage="brief")
-    # ctx-plan
-    plan, info = stages_mod.run_plan(
-        runner, plan_prompt=cfg.stage_prompt_text("plan"), brief_text=brief,
-        schema=cfg.load_json(cfg.SCHEMAS_DIR / "plan.schema.json"),
-        allowed_playbooks=cfg.PLAYBOOK_NAMES, allowed_palettes=cfg.PALETTE_NAMES,
-        context_id="ctx-plan", stage="plan", use_format=False)
+    # ctx-brief (optional) and ctx-plan
+    brief, plan, info = _plan_stage(state, brief_ctx="ctx-brief", plan_ctx="ctx-plan")
     playbooks = (plan or {}).get("playbooks") or state.route["playbooks"]
     palette = (plan or {}).get("palette", "calm-indigo")
     try:
@@ -385,12 +388,13 @@ def _run_a3m(state: RunState) -> stages_mod.LoopResult:
                  from_context="ctx-plan", to_context="ctx-code",
                  passed="plan_json", plan_sha256=cfg.sha256_text(json.dumps(plan, sort_keys=True)))
 
+    enabled = state.opts.config.get("tools_enabled")
     cmc = context_mod.ContextManager(num_ctx=int(state.opts.config.options.num_ctx),
                                      num_predict=int(state.opts.config.num_predict.code),
                                      reserve=int(state.opts.config.context.reserve_tokens),
                                      tracer=tracer, context_id="ctx-code", stage="code",
                                      agent="coder")
-    cmc.set_sticky("stage_prompt", code_stage_prompt())
+    cmc.set_sticky("stage_prompt", code_stage_prompt(enabled))
     cmc.set_sticky("plan", f"SITE PLAN (JSON)\n{json.dumps(plan, indent=2)}" if plan else "")
     cmc.set_sticky("palette", f"PALETTE (use only these variables)\n:root {{ {palette_css} }}"
                    if palette_css else "")
@@ -420,7 +424,7 @@ def _run_a3m(state: RunState) -> stages_mod.LoopResult:
                                          reserve=int(state.opts.config.context.reserve_tokens),
                                          tracer=tracer, context_id="ctx-debug", stage="debug",
                                          agent="debugger")
-        cmd.set_sticky("stage_prompt", debug_stage_prompt())
+        cmd.set_sticky("stage_prompt", debug_stage_prompt(enabled))
         cmd.set_sticky("check_report", report)
         cmd.add("user", _debug_user_text(state, plan, report), tag="task")
         state.contexts["ctx-debug"] = cmd
@@ -551,6 +555,7 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
         extra={
             "site_type": state.route["site_type"],
             "playbooks": state.route["playbooks"],
+            "set": opts.run_set or task.get("set"),
             "model_calls": state.budgets.model_calls,
             "tool_actions": state.budgets.tool_actions,
             "repair_rounds": result.repair_rounds,

@@ -3,9 +3,9 @@
   "arm": "A2",
   "task_id": "dev-ecom-V1",
   "trial": 1,
-  "status": "FAIL",
-  "failure_stage": "build",
-  "mechanics_only": true,
+  "status": "PASS",
+  "failure_stage": null,
+  "mechanics_only": false,
   "per_agent": {
     "controller": {
       "model_calls": 0,
@@ -27,35 +27,25 @@
       "refusals": {},
       "wall_ms": 0
     },
-    "brief": {
-      "model_calls": 1,
-      "tokens_in": 348,
-      "tokens_out": 768,
-      "model_ms": 68888,
-      "tool_actions": 0,
-      "format_retries": 0,
-      "refusals": {},
-      "wall_ms": 68892
-    },
     "planner": {
       "model_calls": 1,
-      "tokens_in": 1925,
-      "tokens_out": 520,
-      "model_ms": 67784,
+      "tokens_in": 1483,
+      "tokens_out": 599,
+      "model_ms": 59957,
       "tool_actions": 0,
       "format_retries": 0,
       "refusals": {},
-      "wall_ms": 67792
+      "wall_ms": 59967
     },
     "coder": {
-      "model_calls": 3,
-      "tokens_in": 10485,
-      "tokens_out": 2421,
-      "model_ms": 273627,
+      "model_calls": 1,
+      "tokens_in": 2864,
+      "tokens_out": 2443,
+      "model_ms": 288892,
       "tool_actions": 0,
       "format_retries": 0,
       "refusals": {},
-      "wall_ms": 273662
+      "wall_ms": 288911
     }
   },
   "per_stage": {
@@ -69,35 +59,25 @@
       "refusals": {},
       "wall_ms": 0
     },
-    "brief": {
-      "model_calls": 1,
-      "tokens_in": 348,
-      "tokens_out": 768,
-      "model_ms": 68888,
-      "tool_actions": 0,
-      "format_retries": 0,
-      "refusals": {},
-      "wall_ms": 68892
-    },
     "plan": {
       "model_calls": 1,
-      "tokens_in": 1925,
-      "tokens_out": 520,
-      "model_ms": 67784,
+      "tokens_in": 1483,
+      "tokens_out": 599,
+      "model_ms": 59957,
       "tool_actions": 0,
       "format_retries": 0,
       "refusals": {},
-      "wall_ms": 67792
+      "wall_ms": 59967
     },
     "code": {
-      "model_calls": 3,
-      "tokens_in": 10485,
-      "tokens_out": 2421,
-      "model_ms": 273627,
+      "model_calls": 1,
+      "tokens_in": 2864,
+      "tokens_out": 2443,
+      "model_ms": 288892,
       "tool_actions": 0,
       "format_retries": 0,
       "refusals": {},
-      "wall_ms": 273662
+      "wall_ms": 288911
     },
     "final": {
       "model_calls": 0,
@@ -111,16 +91,16 @@
     }
   },
   "refusals_by_reason": {},
-  "check_rounds": 4,
+  "check_rounds": 2,
   "smoke_runs": 0,
   "rollbacks": 0,
   "snapshots": 0,
-  "n_events": 29,
+  "n_events": 15,
   "tokens": {
-    "in": 12758,
-    "out": 3709
+    "in": 4347,
+    "out": 3042
   },
-  "model_calls": 5,
+  "model_calls": 2,
   "artifacts": {
     "trace": "trace.jsonl",
     "run_log": "run.log",

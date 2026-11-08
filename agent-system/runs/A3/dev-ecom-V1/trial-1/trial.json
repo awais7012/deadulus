@@ -21,14 +21,13 @@
       "check_ok": false,
       "stage": "build",
       "done_reason": null,
-      "eval_count": 4034,
-      "prompt_eval_count": 21562,
+      "eval_count": 6406,
+      "prompt_eval_count": 45049,
       "wall_seconds": null,
       "extraction_ok": null,
       "files": [
         "App.css",
         "index.css",
-        "components",
         "main.jsx",
         "data.js",
         "App.jsx",
@@ -37,21 +36,21 @@
       "ollama_version": "0.40.15"
     }
   ],
-  "finished_at": "2026-11-08T19:20:01.748+00:00",
+  "finished_at": "2026-11-08T21:00:57.283+00:00",
   "experiment": "daedalus-agent",
   "arm": "A3",
   "task_id": "dev-ecom-V1",
   "status": "FAIL",
-  "failure_stage": "format",
+  "failure_stage": "build",
   "flags": {
-    "mechanics_only": true
+    "mechanics_only": false
   },
   "ollama_version": "0.40.15",
   "tokens": {
-    "in": 21562,
-    "out": 4034
+    "in": 45049,
+    "out": 6406
   },
-  "wall_seconds": 404.016,
+  "wall_seconds": 823.849,
   "gate": {
     "template_default_flagged": null,
     "stage": "build"
@@ -67,8 +66,9 @@
     "behaviour-forms",
     "behaviour-states"
   ],
-  "model_calls": 7,
-  "tool_actions": 7,
+  "set": "smoke",
+  "model_calls": 9,
+  "tool_actions": 14,
   "repair_rounds": 0,
   "rollbacks": 0,
   "finished": false,

@@ -5,7 +5,7 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "site_type", "title", "sections", "components", "data",
+    "site_type", "title", "must_have", "sections", "components", "data",
     "interactions", "state", "playbooks", "palette", "files"
   ],
   "properties": {
@@ -13,6 +13,12 @@
       "enum": ["ecommerce", "portfolio", "landing", "dashboard", "blog", "other"]
     },
     "title": { "type": "string", "minLength": 1 },
+    "must_have": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1, "maxLength": 80 }
+    },
     "sections": {
       "type": "array",
       "minItems": 1,

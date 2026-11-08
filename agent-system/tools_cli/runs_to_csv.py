@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from daedalus_agent.trace import read_events  # noqa: E402
 
-COLUMNS = ["arm", "task_id", "trial", "status", "failure_stage", "valid", "rounds",
+COLUMNS = ["arm", "task_id", "trial", "set", "status", "failure_stage", "valid", "rounds",
            "tokens_in", "tokens_out", "model_calls", "tool_actions", "wall_seconds",
            "smoke_score", "smoke_applicable", "mechanics_only", "path"]
 
@@ -37,7 +37,8 @@ def collect(runs_root: Path) -> list[dict]:
         score, applicable = _smoke(tj.parent / "trace.jsonl")
         rows.append({
             "arm": rec.get("arm"), "task_id": rec.get("task_id") or rec.get("prompt_id"),
-            "trial": rec.get("trial"), "status": rec.get("status"),
+            "trial": rec.get("trial"), "set": rec.get("set"),
+            "status": rec.get("status"),
             "failure_stage": rec.get("failure_stage"), "valid": rec.get("passed"),
             "rounds": rec.get("repair_rounds", rec.get("attempts_used")),
             "tokens_in": (rec.get("tokens") or {}).get("in"),

@@ -148,19 +148,30 @@ def playbook_tokens_estimate(name: str) -> int:
 # --------------------------------------------------------------------------- #
 # palette presets (machine-readable block inside design-colour.md)
 # --------------------------------------------------------------------------- #
-_PALETTE_BLOCK_RE = re.compile(r"```palette\r?\n(.*?)```", re.DOTALL)
+_FENCED_BLOCK_RE = re.compile(r"```[^\n]*\r?\n(.*?)```", re.DOTALL)
+_PRESET_LINE_RE = re.compile(r"^\s*([a-z][a-z0-9-]*)\s*:\s*--")
+
+
+def _find_palette_block(text: str) -> str | None:
+    """Find the fenced block whose lines look like `<name>: --var: value; ...`."""
+    for m in _FENCED_BLOCK_RE.finditer(text):
+        body = m.group(1)
+        if any(_PRESET_LINE_RE.match(l) for l in body.splitlines() if l.strip()):
+            return body
+    return None
 
 
 def parse_palettes(text: str) -> dict[str, dict[str, str]]:
-    """Parse the fenced ```palette block.
+    """Parse the preset block.
 
     Line format: `<preset-name>: --var: value; --var: value; ...`
+    The fence may be tagged ```palette or a plain ``` fence.
     """
-    m = _PALETTE_BLOCK_RE.search(text)
-    if not m:
-        raise ValueError("no ```palette block found")
+    body = _find_palette_block(text)
+    if body is None:
+        raise ValueError("no palette preset block found")
     out: dict[str, dict[str, str]] = {}
-    for raw in m.group(1).splitlines():
+    for raw in body.splitlines():
         line = raw.strip()
         if not line:
             continue

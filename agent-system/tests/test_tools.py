@@ -16,9 +16,25 @@ def tb(tmp_path, fake_env):
     sb = sandbox_mod.Sandbox(project, fake_env["template"], run_install=False)
     sb.create()
     tracer = Tracer(tmp_path / "run", "r", "A3", "dev-ecom-V1", 1, echo=False)
+    cfgd = cfg.load_config()
+    # edit_file is off by default (Stage 7); these tool tests exercise it explicitly
+    box = Toolbox(sb, tracer, cfgd, site_type="ecommerce",
+                  template_dir=fake_env["template"], allow_placeholder_playbooks=True,
+                  tools_enabled=list(cfgd["tools_enabled"]) + ["edit_file"])
+    box._tracer = tracer
+    yield box, sb, tracer
+    tracer.close()
+
+
+@pytest.fixture
+def tb_default_tools(tmp_path, fake_env):
+    """A toolbox with the DEFAULT enabled tools (edit_file off)."""
+    project = tmp_path / "proj2"
+    sb = sandbox_mod.Sandbox(project, fake_env["template"], run_install=False)
+    sb.create()
+    tracer = Tracer(tmp_path / "run2", "r2", "A3", "dev-ecom-V1", 1, echo=False)
     box = Toolbox(sb, tracer, cfg.load_config(), site_type="ecommerce",
                   template_dir=fake_env["template"], allow_placeholder_playbooks=True)
-    box._tracer = tracer
     yield box, sb, tracer
     tracer.close()
 
@@ -124,6 +140,13 @@ def test_edit_file_no_match_includes_closest_lines(tb):
     # line numbers are shown and point at the real region (v7 is on line 7)
     assert "7: const v7 = 7;" in out.detail
     assert "write_file" in out.detail  # the under-150-lines hint
+
+
+def test_disabled_tool_returns_tool_disabled(tb_default_tools):
+    box, sb, _ = tb_default_tools
+    out = box.execute(Action(type="edit_file", path="src/App.jsx", old="x", new="y"))
+    assert not out.ok and out.reason_code == "tool_disabled"
+    assert "edit_file" in out.summary and "write_file" in out.summary
 
 
 def test_read_file_numbers_display_only(tb):

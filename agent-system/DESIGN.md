@@ -81,8 +81,31 @@ rule "use only react and react-dom".
    router/planner selects a placeholder playbook is refused before any call.
 7. **Role of `check` vs `finish`:** smoke does not gate `finish` (only `check` does), but
    the smoke score is recorded for analysis.
-8. **`num_predict` per stage** lives in `config/agent_config.json`
-   (brief 768, plan 2048, code 6144, repair 3072, debug 3072).
+8. **`num_predict` per stage** lives in `config/agent_config.json` (brief 300, plan 2048, code 6144,
+   repair 3072, debug 3072, single_shot 8192).
+
+### Stage 7 changes (protocol simplification + content)
+
+9. **Brief stage is OFF** (`use_brief=false`). The 7B model ignored the brief instruction and
+   wrote `App.jsx`; a stage that is not "build the app" is better removed or framed in the user
+   message. The planner receives the RAW user request. The brief code path is kept behind the flag
+   for ablation.
+10. **`edit_file` is OFF** (`tools_enabled`, default: write_file, read_file, list_files, check,
+   run_smoke, get_playbook, finish). It remains implemented and tested. A disabled tool returns
+   REFUSED `tool_disabled` plus the enabled list. The protocol block in the code/debug prompts is
+   generated from `tools_enabled` (one source of truth); disabled tools are not mentioned.
+11. **`<<<OLD` with no `<<<NEW`** is not a parse failure: the loop answers "Use write_file with the
+   whole file instead" and logs `edit_redirect`.
+12. **Plan schema requires `must_have`** (3-10 short strings); the planner call uses Ollama
+   `format` when `plan_use_format` is true, logging the path (`plan_validation.via`).
+13. **Playbook injection** is ONE `PLAYBOOKS` block (`context.playbooks_block`); `get_playbook`
+   stays available (max 3 calls).
+
+### Open items handed back
+
+* The injected `PLAYBOOKS` block exceeds the 1,400-token flag for e-commerce (1,700), dashboard
+  (1,541), portfolio (1,466) and landing (1,427) — see `STAGE7-RESULTS.md`. Not changed here.
+* All six presets pass the WCAG contrast thresholds (no preset needs editing).
 
 ## Hashing / reproducibility
 

@@ -4,8 +4,8 @@
   "task_id": "dev-ecom-V1",
   "trial": 1,
   "status": "FAIL",
-  "failure_stage": "format",
-  "mechanics_only": true,
+  "failure_stage": "build",
+  "mechanics_only": false,
   "per_agent": {
     "controller": {
       "model_calls": 0,
@@ -13,7 +13,7 @@
       "tokens_out": 0,
       "model_ms": 0,
       "tool_actions": 0,
-      "format_retries": 3,
+      "format_retries": 0,
       "refusals": {},
       "wall_ms": 0
     },
@@ -27,35 +27,25 @@
       "refusals": {},
       "wall_ms": 0
     },
-    "brief": {
-      "model_calls": 1,
-      "tokens_in": 348,
-      "tokens_out": 8,
-      "model_ms": 6911,
-      "tool_actions": 0,
-      "format_retries": 0,
-      "refusals": {},
-      "wall_ms": 6919
-    },
     "planner": {
       "model_calls": 1,
-      "tokens_in": 1163,
-      "tokens_out": 456,
-      "model_ms": 46286,
+      "tokens_in": 1483,
+      "tokens_out": 599,
+      "model_ms": 56485,
       "tool_actions": 0,
       "format_retries": 0,
       "refusals": {},
-      "wall_ms": 46291
+      "wall_ms": 56504
     },
     "coder": {
-      "model_calls": 5,
-      "tokens_in": 20051,
-      "tokens_out": 3570,
-      "model_ms": 349672,
-      "tool_actions": 7,
+      "model_calls": 8,
+      "tokens_in": 43566,
+      "tokens_out": 5807,
+      "model_ms": 763680,
+      "tool_actions": 14,
       "format_retries": 0,
       "refusals": {},
-      "wall_ms": 349711
+      "wall_ms": 763751
     },
     "tool": {
       "model_calls": 0,
@@ -65,7 +55,7 @@
       "tool_actions": 0,
       "format_retries": 0,
       "refusals": {
-        "bad_args": 1
+        "bad_args": 8
       },
       "wall_ms": 0
     }
@@ -81,37 +71,27 @@
       "refusals": {},
       "wall_ms": 0
     },
-    "brief": {
-      "model_calls": 1,
-      "tokens_in": 348,
-      "tokens_out": 8,
-      "model_ms": 6911,
-      "tool_actions": 0,
-      "format_retries": 0,
-      "refusals": {},
-      "wall_ms": 6919
-    },
     "plan": {
       "model_calls": 1,
-      "tokens_in": 1163,
-      "tokens_out": 456,
-      "model_ms": 46286,
+      "tokens_in": 1483,
+      "tokens_out": 599,
+      "model_ms": 56485,
       "tool_actions": 0,
       "format_retries": 0,
       "refusals": {},
-      "wall_ms": 46291
+      "wall_ms": 56504
     },
     "code": {
-      "model_calls": 5,
-      "tokens_in": 20051,
-      "tokens_out": 3570,
-      "model_ms": 349672,
-      "tool_actions": 7,
-      "format_retries": 3,
+      "model_calls": 8,
+      "tokens_in": 43566,
+      "tokens_out": 5807,
+      "model_ms": 763680,
+      "tool_actions": 14,
+      "format_retries": 0,
       "refusals": {
-        "bad_args": 1
+        "bad_args": 8
       },
-      "wall_ms": 349711
+      "wall_ms": 763751
     },
     "final": {
       "model_calls": 0,
@@ -125,18 +105,18 @@
     }
   },
   "refusals_by_reason": {
-    "bad_args": 1
+    "bad_args": 8
   },
-  "check_rounds": 2,
+  "check_rounds": 9,
   "smoke_runs": 0,
   "rollbacks": 0,
   "snapshots": 0,
-  "n_events": 71,
+  "n_events": 124,
   "tokens": {
-    "in": 21562,
-    "out": 4034
+    "in": 45049,
+    "out": 6406
   },
-  "model_calls": 7,
+  "model_calls": 9,
   "artifacts": {
     "trace": "trace.jsonl",
     "run_log": "run.log",

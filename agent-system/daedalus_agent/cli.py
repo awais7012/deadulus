@@ -43,7 +43,7 @@ def _prepare_opts(args, config, task):
         arm=args.arm, task=task, trial=args.trial, runs_root=cfg.RUNS_DIR,
         repo_root=cfg.REPO_ROOT, config=config, client=_client(config),
         allow_placeholders=args.allow_placeholders, echo=True, npm=shutil.which("npm") or "npm",
-        nm_cache=nm_cache)
+        nm_cache=nm_cache, run_set=getattr(args, "set", None))
 
 
 def cmd_run(args) -> int:
@@ -134,7 +134,8 @@ def cmd_batch(args) -> int:
         opts = arms_mod.RunOpts(arm=arm, task=task, trial=trial, runs_root=cfg.RUNS_DIR,
                                 repo_root=cfg.REPO_ROOT, config=config, client=_client(config),
                                 allow_placeholders=args.allow_placeholders, echo=True,
-                                npm=shutil.which("npm") or "npm", nm_cache=nm_cache)
+                                npm=shutil.which("npm") or "npm", nm_cache=nm_cache,
+                                run_set=args.set)
         print(f"\n=== {arm} | {task['id']} | trial {trial} ===")
         try:
             rec = arms_mod.run_arm(opts)
@@ -257,6 +258,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--trial", type=int, default=1)
     r.add_argument("--allow-placeholders", action="store_true")
     r.add_argument("--final", action="store_true")
+    r.add_argument("--set", dest="set", help="override the run's set label, e.g. smoke")
     r.set_defaults(fn=cmd_run)
 
     b = sub.add_parser("batch")
@@ -268,6 +270,7 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--resume", action="store_true")
     b.add_argument("--cooldown", type=int, default=None)
     b.add_argument("--unload", action="store_true", default=True)
+    b.add_argument("--set", dest="set", help="override the run's set label, e.g. smoke")
     b.set_defaults(fn=cmd_batch)
 
     u = sub.add_parser("unload")

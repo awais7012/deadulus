@@ -22,7 +22,7 @@ TRACE_EVENT_TYPES = [
     "playbook_inject", "router_decision", "tool_call", "tool_result",
     "guard_refusal", "snapshot", "rollback", "check_result", "smoke_result",
     "budget_update", "handoff", "truncated_turn", "format_retry", "run_end",
-    "note", "model_error", "actions_truncated", "tolerant_terminator",
+    "note", "model_error", "actions_truncated", "tolerant_terminator", "edit_redirect",
 ]
 
 # Closed failure taxonomy (used by summary.json and trial.json).
@@ -79,6 +79,8 @@ def _detail(ev: dict) -> str:
         return f"ignored={g('count')} (kept {g('kept')})"
     if t == "tolerant_terminator":
         return f"rule={g('rule')} key={g('key')}"
+    if t == "edit_redirect":
+        return f"{g('path')} OLD-with-no-NEW -> use write_file"
     if t == "snapshot":
         return f"id={g('snapshot_id')} tree={g('tree_hash')}"
     if t == "rollback":

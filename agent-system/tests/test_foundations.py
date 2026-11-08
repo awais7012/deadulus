@@ -128,12 +128,12 @@ def test_palette_parser():
     palettes = cfg.load_palettes()
     assert set(palettes) == set(cfg.PALETTE_NAMES)
     for name, decls in palettes.items():
-        assert "--color-accent" in decls
-        assert decls["--color-accent"].startswith("#")
+        assert "--primary" in decls
+        assert decls["--primary"].startswith("#")
 
 
 def test_palette_parser_rejects_unknown_name():
-    text = "```palette\nnot-a-real-palette: --color-accent: #fff;\n```"
+    text = "```palette\nnot-a-real-palette: --accent: #fff;\n```"
     with pytest.raises(ValueError):
         cfg.parse_palettes(text)
 
@@ -145,7 +145,7 @@ def test_palette_parser_rejects_missing_block():
 
 def test_palette_css_roundtrip():
     css = cfg.palette_css("calm-indigo")
-    assert "--color-accent:" in css and css.rstrip().endswith(";")
+    assert "--primary:" in css and css.rstrip().endswith(";")
 
 
 # --------------------------------------------------------------------------- #
@@ -178,6 +178,7 @@ def test_router_always_adds_design_and_behaviour():
 def _valid_plan():
     return {
         "site_type": "ecommerce", "title": "Coffee Shop",
+        "must_have": ["8 products", "add to cart", "cart panel"],
         "sections": [{"id": "hero", "purpose": "headline"}],
         "components": [{"name": "Card", "file": "src/Card.jsx", "purpose": "product"}],
         "data": [{"name": "products", "fields": ["name", "price"], "example_count": 8}],
@@ -200,6 +201,15 @@ def test_plan_schema_missing_app_jsx_fails():
     schema = json.loads((cfg.SCHEMAS_DIR / "plan.schema.json").read_text())
     plan = _valid_plan()
     plan["files"] = [{"path": "src/data.js", "purpose": "data"}]
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(plan, schema)
+
+
+def test_plan_schema_requires_must_have():
+    import jsonschema
+    schema = json.loads((cfg.SCHEMAS_DIR / "plan.schema.json").read_text())
+    plan = _valid_plan()
+    del plan["must_have"]
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(plan, schema)
 

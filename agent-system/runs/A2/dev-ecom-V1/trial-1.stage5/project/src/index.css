@@ -1,0 +1,95 @@
+:root {
+  --color-bg: #faf6f1;
+  --color-surface: #ffffff;
+  --color-text: #3a2b23;
+  --color-muted: #8a7566;
+  --color-accent: #8b5e34;
+  --color-accent-soft: #f0e2d4;
+  --color-border: #e6d8ca;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  padding: 1rem;
+  text-align: center;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1rem;
+  text-align: center;
+}
+
+.filter-buttons button {
+  margin: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.filter-buttons button:disabled {
+  background-color: var(--color-accent-soft);
+  cursor: not-allowed;
+}
+
+.cart {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1rem;
+  width: 300px;
+}
+
+.cart ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.cart li {
+  margin-bottom: 0.5rem;
+}
+
+.cart button {
+  margin: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+footer {
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  padding: 1rem;
+  text-align: center;
+}
