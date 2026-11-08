@@ -1,0 +1,77 @@
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import './App.css';
+
+const products = [
+  { id: 1, name: 'Espresso', roast: 'dark', weight: '100g', price: 5 },
+  { id: 2, name: 'Cappuccino', roast: 'medium', weight: '150g', price: 7 },
+  { id: 3, name: 'Latte', roast: 'light', weight: '200g', price: 8 },
+  { id: 4, name: 'Americano', roast: 'dark', weight: '120g', price: 6 },
+  { id: 5, name: 'Mocha', roast: 'medium', weight: '180g', price: 9 },
+  { id: 6, name: 'Flat White', roast: 'light', weight: '130g', price: 7 },
+  { id: 7, name: 'Espresso Macchiato', roast: 'dark', weight: '110g', price: 6 },
+  { id: 8, name: 'Cafe au Lait', roast: 'medium', weight: '160g', price: 8 }
+];
+
+const App = () => {
+  const [cart, setCart] = useState({});
+  const [filter, setFilter] = useState('all');
+
+  const addToCart = (product) => {
+    setCart((prevCart) => {
+      const newCart = { ...prevCart };
+      if (newCart[product.id]) {
+        newCart[product.id].quantity += 1;
+      } else {
+        newCart[product.id] = { ...product, quantity: 1 };
+      }
+      return newCart;
+    });
+  };
+
+  const removeFromCart = (productId) => {
+    setCart((prevCart) => {
+      const newCart = { ...prevCart };
+      if (newCart[productId].quantity > 1) {
+        newCart[productId].quantity -= 1;
+      } else {
+        delete newCart[productId];
+      }
+      return newCart;
+    });
+  };
+
+  const getTotal = () => {
+    return Object.values(cart).reduce((total, item) => total + item.price * item.quantity, 0);
+  };
+
+  const handleFilter = (roast) => {
+    setFilter(roast);
+  };
+
+  return (
+    <div className="App">
+      <div className="filters">
+        <button onClick={() => handleFilter('all')}>All</button>
+        <button onClick={() => handleFilter('light')}>Light</button>
+        <button onClick={() => handleFilter('medium')}>Medium</button>
+        <button onClick={() => handleFilter('dark')}>Dark</button>
+      </div>
+      <div className="product-grid">
+        {products
+          .filter((product) => filter === 'all' || product.roast === filter)
+          .map((product) => (
+            <div key={product.id} className="product">
+              <img src="placeholder.jpg" alt={product.name} />
+              <h3>{product.name}</h3>
+              <p>{product.roast} roast</p>
+              <p>{product.weight}</p>
+              <p>${product.price}</p>
+              <button onClick={() => addToCart(product)}>Add to Cart</button>
+            </div>
+          ))}
+      </div>
+      <div className="cart">
+        <h2>Cart</h2>
+        {Object.values(cart).map

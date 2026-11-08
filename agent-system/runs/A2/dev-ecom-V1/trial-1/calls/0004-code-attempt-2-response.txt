@@ -1,0 +1,33 @@
+It looks like there's an issue with the import path for the `products` data in the `ProductList.jsx` file. The error message indicates that Vite cannot resolve the import from `../data`. To fix this, you should ensure that the import path is correct and that the file exists at the specified location.
+
+Here's the corrected code for `ProductList.jsx`:
+
+```jsx
+// filepath: src/ProductList.jsx
+import React from 'react';
+import { products } from '../data'; // Ensure the path is correct
+
+const ProductList = ({ addToCart, filter }) => {
+  const filteredProducts = products.filter(product => filter === 'all' || product.roast === filter);
+
+  return (
+    <div className="product-list">
+      {filteredProducts.map(product => (
+        <ProductCard key={product.id} product={product} addToCart={addToCart} />
+      ))}
+    </div>
+  );
+};
+
+export default ProductList;
+```
+
+Make sure that the `data.js` file is located at `src/data.js` and contains the `products` array as defined in the `data.js` file provided earlier.
+
+After making this change, try running the build command again:
+
+```bash
+npm run build
+```
+
+This should resolve the import error and allow the build process to complete successfully.

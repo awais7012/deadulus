@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from daedalus_agent import config as cfg  # noqa: E402
 
-EXCLUDE_DIRS = {"runs", ".cache", "__pycache__", "project", ".snapshots", "node_modules"}
+EXCLUDE_DIRS = {".cache", "__pycache__", "project", ".snapshots", "node_modules"}
 INCLUDE_TOP = ["EVIDENCE.md", "REPRODUCE.md", "run-manifest.json",
                "logs/challenges.md", "logs/methodology-changes.md"]
 
@@ -37,8 +37,6 @@ def build(out: Path) -> Path:
             p = root / rel
             if p.exists():
                 z.write(p, rel)
-        # the hash manifest of the new system
-        z.write(cfg.AGENT_DIR / "MANIFEST.json", "agent-system/MANIFEST.json")
     return out
 
 

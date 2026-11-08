@@ -1,0 +1,254 @@
+// filepath: src/data.js
+```javascript
+export const products = [
+  { id: 1, name: "Espresso", roast: "dark", weight: "100g", price: 12 },
+  { id: 2, name: "Americano", roast: "medium", weight: "200g", price: 15 },
+  { id: 3, name: "Cappuccino", roast: "light", weight: "150g", price: 18 },
+  { id: 4, name: "Latte", roast: "medium", weight: "250g", price: 20 },
+  { id: 5, name: "Mocha", roast: "dark", weight: "120g", price: 16 },
+  { id: 6, name: "Flat White", roast: "medium", weight: "180g", price: 17 },
+  { id: 7, name: "Cafe au Lait", roast: "light", weight: "220g", price: 19 },
+  { id: 8, name: "Affogato", roast: "dark", weight: "110g", price: 22 }
+];
+```
+
+// filepath: src/ProductCard.jsx
+```jsx
+import React from 'react';
+
+const ProductCard = ({ product, addToCart }) => {
+  return (
+    <div className="product-card">
+      <img src={`https://via.placeholder.com/150?text=${product.name}`} alt={product.name} />
+      <h3>{product.name}</h3>
+      <p>{product.roast} roast</p>
+      <p>{product.weight}</p>
+      <p>${product.price}</p>
+      <button onClick={() => addToCart(product)}>Add to Cart</button>
+    </div>
+  );
+};
+
+export default ProductCard;
+```
+
+// filepath: src/ProductList.jsx
+```jsx
+import React from 'react';
+import ProductCard from './ProductCard';
+import { products } from '../data';
+
+const ProductList = ({ addToCart, filter }) => {
+  const filteredProducts = products.filter(product => filter === 'all' || product.roast === filter);
+
+  return (
+    <div className="product-list">
+      {filteredProducts.map(product => (
+        <ProductCard key={product.id} product={product} addToCart={addToCart} />
+      ))}
+    </div>
+  );
+};
+
+export default ProductList;
+```
+
+// filepath: src/FilterButtons.jsx
+```jsx
+import React from 'react';
+
+const FilterButtons = ({ handleFilter, filter }) => {
+  return (
+    <div className="filter-buttons">
+      <button onClick={() => handleFilter('all')} disabled={filter === 'all'}>All</button>
+      <button onClick={() => handleFilter('light')} disabled={filter === 'light'}>Light</button>
+      <button onClick={() => handleFilter('medium')} disabled={filter === 'medium'}>Medium</button>
+      <button onClick={() => handleFilter('dark')} disabled={filter === 'dark'}>Dark</button>
+    </div>
+  );
+};
+
+export default FilterButtons;
+```
+
+// filepath: src/Cart.jsx
+```jsx
+import React from 'react';
+
+const Cart = ({ cart, removeFromCart, increaseQuantity, decreaseQuantity }) => {
+  return (
+    <div className="cart">
+      <h2>Cart</h2>
+      <ul>
+        {cart.map(item => (
+          <li key={item.id}>
+            {item.name} - {item.quantity} x ${item.price} = ${item.quantity * item.price}
+            <button onClick={() => increaseQuantity(item)}>+</button>
+            <button onClick={() => decreaseQuantity(item)}>-</button>
+            <button onClick={() => removeFromCart(item)}>Remove</button>
+          </li>
+        ))}
+      </ul>
+      <p>Total: ${cart.reduce((acc, item) => acc + item.quantity * item.price, 0)}</p>
+    </div>
+  );
+};
+
+export default Cart;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import ProductList from './ProductList';
+import FilterButtons from './FilterButtons';
+import Cart from './Cart';
+import { products } from './data';
+
+const App = () => {
+  const [cart, setCart] = useState([]);
+  const [filter, setFilter] = useState('all');
+
+  const addToCart = (product) => {
+    const existingItem = cart.find(item => item.id === product.id);
+    if (existingItem) {
+      setCart(cart.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item));
+    } else {
+      setCart([...cart, { ...product, quantity: 1 }]);
+    }
+  };
+
+  const removeFromCart = (product) => {
+    setCart(cart.filter(item => item.id !== product.id));
+  };
+
+  const increaseQuantity = (product) => {
+    setCart(cart.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item));
+  };
+
+  const decreaseQuantity = (product) => {
+    setCart(cart.map(item => item.id === product.id ? { ...item, quantity: item.quantity - 1 } : item).filter(item => item.quantity > 0));
+  };
+
+  const handleFilter = (newFilter) => {
+    setFilter(newFilter);
+  };
+
+  return (
+    <div className="app">
+      <header>
+        <h1>Coffee Shop</h1>
+      </header>
+      <main>
+        <FilterButtons handleFilter={handleFilter} filter={filter} />
+        <ProductList addToCart={addToCart} filter={filter} />
+        <Cart cart={cart} removeFromCart={removeFromCart} increaseQuantity={increaseQuantity} decreaseQuantity={decreaseQuantity} />
+      </main>
+      <footer>
+        <p>&copy; 2023 Coffee Shop</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --color-bg: #faf6f1;
+  --color-surface: #ffffff;
+  --color-text: #3a2b23;
+  --color-muted: #8a7566;
+  --color-accent: #8b5e34;
+  --color-accent-soft: #f0e2d4;
+  --color-border: #e6d8ca;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  padding: 1rem;
+  text-align: center;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1rem;
+  text-align: center;
+}
+
+.filter-buttons button {
+  margin: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.filter-buttons button:disabled {
+  background-color: var(--color-accent-soft);
+  cursor: not-allowed;
+}
+
+.cart {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1rem;
+  width: 300px;
+}
+
+.cart ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.cart li {
+  margin-bottom: 0.5rem;
+}
+
+.cart button {
+  margin: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+footer {
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  padding: 1rem;
+  text-align: center;
+}
+```

@@ -1,0 +1,29 @@
+[0001      17ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=A2 mechanics_only=True
+[0002      17ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      17ms brief      ctx-main   brief   ] stage_start: stage=brief agent=brief
+[0004      17ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      17ms brief      ctx-main   brief   ] model_call_start: call=0001 stage=brief num_predict=768 msgs=2
+[0006   68911ms brief      ctx-main   brief   ] model_call_end: call=0001 in=348 out=768 done=length 68888ms est_err=19
+[0007   68912ms brief      ctx-main   brief   ] stage_end: stage=brief status=ok 68894ms
+[0008   68980ms planner    ctx-main   plan    ] stage_start: stage=plan agent=planner
+[0009   68981ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0010   68981ms planner    ctx-main   plan    ] model_call_start: call=0002 stage=plan num_predict=2048 msgs=2
+[0011  136775ms planner    ctx-main   plan    ] model_call_end: call=0002 in=1925 out=520 done=stop 67784ms est_err=-125
+[0012  136788ms planner    ctx-main   plan    ] plan_validation: schema_ok=True errors=0 via=text
+[0013  136788ms planner    ctx-main   plan    ] stage_end: stage=plan status=ok 67807ms
+[0014  136789ms controller ctx-main   -       ] playbook_inject: names=['site-ecommerce', 'behaviour-state', 'behaviour-forms'] tokens=0
+[0015  136802ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0016  136802ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=6144 msgs=2
+[0017  324720ms coder      ctx-main   code    ] model_call_end: call=0003 in=943 out=1866 done=stop 187905ms est_err=-60
+[0018  328208ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0019  328208ms controller ctx-main   -       ] budget_update: model_calls 4/14
+[0020  328209ms coder      ctx-main   code    ] model_call_start: call=0004 stage=code num_predict=6144 msgs=4
+[0021  369396ms coder      ctx-main   code    ] model_call_end: call=0004 in=4027 out=270 done=stop 41172ms est_err=-832
+[0022  370684ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0023  370685ms controller ctx-main   -       ] budget_update: model_calls 5/14
+[0024  370685ms coder      ctx-main   code    ] model_call_start: call=0005 stage=code num_predict=6144 msgs=6
+[0025  415251ms coder      ctx-main   code    ] model_call_end: call=0005 in=5515 out=285 done=stop 44550ms est_err=-1325
+[0026  416477ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0027  416761ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 283ms
+[0028  416767ms controller ctx-main   -       ] note
+[0029  416767ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=build

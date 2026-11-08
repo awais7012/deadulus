@@ -1,0 +1,75 @@
+```json
+{
+  "site_type": "ecommerce",
+  "title": "Coffee Shop",
+  "sections": [
+    {
+      "id": "home",
+      "purpose": "Display a list of coffee products"
+    },
+    {
+      "id": "cart",
+      "purpose": "Show the items in the shopping cart"
+    }
+  ],
+  "components": [
+    {
+      "name": "Product Card",
+      "file": "src/ProductCard.jsx",
+      "purpose": "Display a single coffee product"
+    },
+    {
+      "name": "Cart Item",
+      "file": "src/CartItem.jsx",
+      "purpose": "Display an item in the shopping cart"
+    },
+    {
+      "name": "Filter Chips",
+      "file": "src/FilterChips.jsx",
+      "purpose": "Allow users to filter products by roast"
+    }
+  ],
+  "data": [
+    {
+      "name": "Products",
+      "fields": ["id", "name", "roast", "weight", "price"],
+      "example_count": 8
+    }
+  ],
+  "interactions": [
+    "addToCart",
+    "removeFromCart",
+    "updateCartItemQuantity"
+  ],
+  "state": [
+    "cart",
+    "filter"
+  ],
+  "playbooks": [
+    "site-ecommerce"
+  ],
+  "palette": "warm-coffee",
+  "files": [
+    {
+      "path": "src/data.js",
+      "purpose": "Store product data"
+    },
+    {
+      "path": "src/ProductCard.jsx",
+      "purpose": "Component for displaying a single product"
+    },
+    {
+      "path": "src/CartItem.jsx",
+      "purpose": "Component for displaying a cart item"
+    },
+    {
+      "path": "src/FilterChips.jsx",
+      "purpose": "Component for filtering products"
+    },
+    {
+      "path": "src/App.jsx",
+      "purpose": "Main application component"
+    }
+  ]
+}
+```
