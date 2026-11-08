@@ -181,3 +181,33 @@ All fixes are in NEW files under `agent-system/` (and `evaluation_agent/`); no f
   check passing with no file changed since, matching the baseline's meaning, rather than trusting a
   model's `finish`.
 - DATE: 2026-11-08.
+
+### 2026-11-08 -- Stage 6: protocol-robustness fixes (agent-system only)
+Driven by the Stage 5 smoke. No frozen file touched; no prompt tuning for quality.
+- CHANGE 1 (too many actions): >6 ACTION blocks per turn was a parse failure (Stage 5: A3m hit it at
+  8 and 7). Now the parser returns every action and the loop executes the FIRST 6, ignores the rest,
+  tells the model in TOOL RESULTS ("N further actions were ignored; send them in your next turn"),
+  and logs `actions_truncated` (count/kept/total). Files: protocol.py, stages.py, trace.py, schema.
+  Cause: an over-strict parser rule; Effect: format retries and wasted turns. Tests added.
+- CHANGE 2 (unterminated blocks, tolerant): (a) `<<<OLD` with no `OLD>>>` is terminated by the next
+  `<<<NEW`; (b) `<<<NEW`/`<<<BODY` with no terminator is accepted ONLY when done_reason=stop, ending
+  at the message end; a length turn is still rejected as truncated. Each logs `tolerant_terminator`
+  with the rule name. Files: protocol.py, stages.py. Cause: the model emits edit blocks with the OLD
+  marker left open (Stage 5 A3m). Tests added, incl. the length case.
+- CHANGE 3 (stale OLD text): `edit_file` no_exact_match now returns the 8 best-matching lines of the
+  current file (difflib, with line numbers) plus a "rewrite small files with write_file" hint, and
+  that text is appended to the TOOL RESULTS line the model sees. read_file numbering is display-only.
+  code.md/repair.md gained the under-150-lines rule (v0.1 draft, new hashes). Files: tools.py,
+  stages.py, config/stages/{code,repair}.md. Cause: Stage 5 A3 burned 4/8 tool actions on stale OLD.
+- CHANGE 4 (brief runaway): CAUSE established by reading the Stage 5 brief responses -- the model
+  ignored the brief instruction and emitted a full src/App.jsx, cut off by the 768 cap; it was not
+  repetition or rambling. FIX: brief num_predict 768 -> 300, stop sequences ["```","\n\n"], and a
+  tolerant brief parser that strips code and keeps only the SITE_TYPE..STYLE block. Files:
+  config/agent_config.json, stages.py.
+- CHANGE 5 (baseline compatibility): diffed A1 against the sys-domain/B path. One real difference:
+  num_predict was 6144 vs the baseline react profile's 8192 -> fixed (num_predict.single_shot=8192).
+  The extra SystemMessage is intended (A1 is the system-prompt arm).
+- CHANGE 6 (Ollama): recorded that agent-system runs on 0.40.15 while earlier trees ran on 0.40.8 /
+  0.40.11; pin kept at the installed version; REPRODUCE.md warns that cross-build comparison needs a
+  baseline re-run.
+- DATE: 2026-11-08 (Stage 6).

@@ -114,6 +114,27 @@ def test_edit_file_missing_file(tb):
     assert not out.ok and out.reason_code == "file_not_found"
 
 
+def test_edit_file_no_match_includes_closest_lines(tb):
+    box, sb, _ = tb
+    write(box, "src/a.js", "\n".join(f"const v{i} = {i};" for i in range(1, 21)))
+    out = box.execute(Action(type="edit_file", path="src/a.js",
+                             old="const v7 = 999;\nconst v8 = 888;", new="x"))
+    assert not out.ok and out.reason_code == "no_exact_match"
+    assert "Closest lines" in out.detail
+    # line numbers are shown and point at the real region (v7 is on line 7)
+    assert "7: const v7 = 7;" in out.detail
+    assert "write_file" in out.detail  # the under-150-lines hint
+
+
+def test_read_file_numbers_display_only(tb):
+    box, sb, _ = tb
+    write(box, "src/a.js", "alpha\nbeta\ngamma\n")
+    out = box.execute(Action(type="read_file", path="src/a.js", start=1, end=3))
+    assert out.payload["text"].splitlines()[0] == "1: alpha"
+    # the numbered text is never written back into the file
+    assert (sb.project_dir / "src" / "a.js").read_text() == "alpha\nbeta\ngamma\n"
+
+
 def test_read_file_range_and_cap(tb):
     box, sb, _ = tb
     write(box, "src/a.js", "\n".join(f"line{i}" for i in range(1, 201)))

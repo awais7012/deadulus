@@ -1,5 +1,20 @@
-```json
-{
-  "response": "No errors found in the provided files. The build process completed successfully."
-}
+ACTION: edit_file
+PATH: src/App.jsx
+OLD:
+```jsx
+import { createApp } from 'vue';
+import App from './App.vue';
+
+createApp(App).mount('#app');
 ```
+NEW:
+```jsx
+import React from 'react';
+import ReactDOM from 'react-dom';
+import App from './App.jsx';
+
+ReactDOM.render(<App />, document.getElementById('app'));
+```
+
+ACTION: check
+ACTION: run_smoke

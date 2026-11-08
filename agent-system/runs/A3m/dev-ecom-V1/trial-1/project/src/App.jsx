@@ -1,57 +1,47 @@
 import React, { useState } from 'react';
 import { products } from './data';
-import ProductCard from './ProductCard';
-import CartItem from './CartItem';
-import FilterChips from './FilterChips';
+import ProductCard from './components/ProductCard';
+import CartPanel from './components/CartPanel';
 
 const App = () => {
-  const [cart, setCart] = useState({});
-  const [filters, setFilters] = useState([]);
+  const [cart, setCart] = useState([]);
+  const [filter, setFilter] = useState('all');
 
   const addToCart = (product) => {
-    if (cart[product.id]) {
-      setCart({ ...cart, [product.id]: cart[product.id] + 1 });
+    const existingItem = cart.find(item => item.id === product.id);
+    if (existingItem) {
+      setCart(cart.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item));
     } else {
-      setCart({ ...cart, [product.id]: 1 });
+      setCart([...cart, { ...product, quantity: 1 }]);
     }
   };
 
-  const removeFromCart = (id) => {
-    const newCart = { ...cart };
-    delete newCart[id];
-    setCart(newCart);
+  const updateQuantity = (product, quantity) => {
+    setCart(cart.map(item => item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item));
   };
 
-  const updateCartItemQuantity = (id, quantity) => {
-    if (quantity > 0) {
-      setCart({ ...cart, [id]: quantity });
-    } else {
-      removeFromCart(id);
-    }
+  const removeFromCart = (product) => {
+    setCart(cart.filter(item => item.id !== product.id));
   };
 
-  const filteredProducts = products.filter(product => filters.length === 0 || filters.includes(product.roast));
+  const filteredProducts = filter === 'all' ? products : products.filter(product => product.roast === filter);
+
+  const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
   return (
-    <div className="app">
-      <FilterChips filters={filters} setFilters={setFilters} />
-      <div className="product-grid">
+    <div className="container">
+      <div className="filter-chips">
+        <div className="filter-chip" onClick={() => setFilter('all')} className={filter === 'all' ? 'active' : ''}>All</div>
+        <div className="filter-chip" onClick={() => setFilter('light')} className={filter === 'light' ? 'active' : ''}>Light</div>
+        <div className="filter-chip" onClick={() => setFilter('medium')} className={filter === 'medium' ? 'active' : ''}>Medium</div>
+        <div className="filter-chip" onClick={() => setFilter('dark')} className={filter === 'dark' ? 'active' : ''}>Dark</div>
+      </div>
+      <div className="grid">
         {filteredProducts.map(product => (
           <ProductCard key={product.id} product={product} addToCart={addToCart} />
         ))}
       </div>
-      <div className="cart-panel">
-        <h2>Cart</h2>
-        {Object.keys(cart).map(id => (
-          <CartItem
-            key={id}
-            item={products.find(product => product.id === parseInt(id))}
-            updateCartItemQuantity={updateCartItemQuantity}
-            removeFromCart={removeFromCart}
-          />
-        ))}
-        <p>Total: ${Object.keys(cart).reduce((total, id) => total + cart[id] * products.find(product => product.id === parseInt(id)).price, 0)}</p>
-      </div>
+      <CartPanel cart={cart} updateQuantity={updateQuantity} removeFromCart={removeFromCart} total={total} />
     </div>
   );
 };

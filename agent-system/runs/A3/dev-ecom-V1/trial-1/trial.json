@@ -19,40 +19,42 @@
     {
       "attempt": 1,
       "check_ok": false,
-      "stage": "gate",
+      "stage": "build",
       "done_reason": null,
-      "eval_count": 4584,
-      "prompt_eval_count": 34223,
+      "eval_count": 4034,
+      "prompt_eval_count": 21562,
       "wall_seconds": null,
       "extraction_ok": null,
       "files": [
         "App.css",
         "index.css",
+        "components",
         "main.jsx",
+        "data.js",
         "App.jsx",
         "assets"
       ],
       "ollama_version": "0.40.15"
     }
   ],
-  "finished_at": "2026-11-08T18:39:41.682+00:00",
+  "finished_at": "2026-11-08T19:20:01.748+00:00",
   "experiment": "daedalus-agent",
   "arm": "A3",
   "task_id": "dev-ecom-V1",
   "status": "FAIL",
-  "failure_stage": "gate",
+  "failure_stage": "format",
   "flags": {
     "mechanics_only": true
   },
   "ollama_version": "0.40.15",
   "tokens": {
-    "in": 34223,
-    "out": 4584
+    "in": 21562,
+    "out": 4034
   },
-  "wall_seconds": 596.6,
+  "wall_seconds": 404.016,
   "gate": {
     "template_default_flagged": null,
-    "stage": "gate"
+    "stage": "build"
   },
   "site_type": "ecommerce",
   "playbooks": [
@@ -65,8 +67,8 @@
     "behaviour-forms",
     "behaviour-states"
   ],
-  "model_calls": 10,
-  "tool_actions": 8,
+  "model_calls": 7,
+  "tool_actions": 7,
   "repair_rounds": 0,
   "rollbacks": 0,
   "finished": false,

@@ -9,6 +9,7 @@ reader can reconstruct exactly what each agent saw, said and did, in order.
 from __future__ import annotations
 
 import json
+import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,7 +22,7 @@ TRACE_EVENT_TYPES = [
     "playbook_inject", "router_decision", "tool_call", "tool_result",
     "guard_refusal", "snapshot", "rollback", "check_result", "smoke_result",
     "budget_update", "handoff", "truncated_turn", "format_retry", "run_end",
-    "note", "model_error",
+    "note", "model_error", "actions_truncated", "tolerant_terminator",
 ]
 
 # Closed failure taxonomy (used by summary.json and trial.json).
@@ -33,6 +34,10 @@ FAILURE_STAGES = [
 
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+
+def _one_line(s, cap: int = 240) -> str:
+    return re.sub(r"\s+", " ", str(s or "")).strip()[:cap]
 
 
 def _detail(ev: dict) -> str:
@@ -66,9 +71,14 @@ def _detail(ev: dict) -> str:
     if t == "tool_call":
         return f"{g('name')} {g('args_summary')}"
     if t == "tool_result":
-        return f"{g('name')} ok={g('ok')} reason={g('reason_code')} {g('output_summary')}"
+        return (f"{g('name')} ok={g('ok')} reason={g('reason_code')} "
+                f"{_one_line(g('output_summary'))}")
     if t == "guard_refusal":
-        return f"{g('tool')} reason={g('reason_code')} detail={g('detail')}"
+        return f"{g('tool')} reason={g('reason_code')} detail={_one_line(g('detail'))}"
+    if t == "actions_truncated":
+        return f"ignored={g('count')} (kept {g('kept')})"
+    if t == "tolerant_terminator":
+        return f"rule={g('rule')} key={g('key')}"
     if t == "snapshot":
         return f"id={g('snapshot_id')} tree={g('tree_hash')}"
     if t == "rollback":

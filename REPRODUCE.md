@@ -190,3 +190,9 @@ A checked-in FakeModel example (no model, no npm) is under
 the run before the first call. Results are write-once; `--resume` renames a half-written run folder
 to `<name>.incomplete-<timestamp>` rather than deleting it.
 
+**Ollama build note (Stage 6):** the agent-system runs use Ollama **0.40.15**. The earlier baseline
+experiments ran on **0.40.8** (`results-sys`) and **0.40.11** (`results-sys-domain`, after the
+mid-experiment upgrade). Comparing any agent-system number against those earlier baseline numbers is
+therefore **not valid without re-running the baseline arms on the same 0.40.15 build**. The pin is
+kept at the installed version; the version is recorded in every run's `run_start` event.
+

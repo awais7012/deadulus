@@ -59,10 +59,13 @@ rule "use only react and react-dom".
    3 invalid turns in a row → stage fails `format`. One format-help retry is sent after
    each parse failure (`protocol.format_help`), and a `format_retry` event is logged.
 2. **A parse failure executes nothing.** Structural/field errors (missing PATH,
-   unterminated `<<<BODY`, unknown action, >6 actions) fail the whole turn; the model
+   unterminated `<<<BODY`, unknown action) fail the whole turn; the model
    re-sends. Conservative over partial execution. Tool *guard* refusals (protected file,
    etc.) are different: actions run in order and execution stops at the first refusal.
-2b. **`>6` actions per turn is a parse failure**, not a silent truncation.
+2b. **`>6` actions per turn:** changed in Stage 6. The parser now accepts any count; the loop
+   executes the first 6, ignores the rest, tells the model in TOOL RESULTS, and logs
+   `actions_truncated`. (Before: a parse failure. A whole turn is still rejected if any action in
+   it is structurally malformed.)
 3. **"Passed" = the final build+gate+runtime check passes and no file changed since the
    last passing check.** This matches the baseline's meaning of "passed" and makes the
    arms comparable. `finish` is the model's signal, but validity is decided by the check.

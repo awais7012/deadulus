@@ -15,7 +15,7 @@ from daedalus_agent import config as cfg  # noqa: E402
 def main():
     flat = cfg.manifest_hashes_flat()
     # also hash the tooling and docs that define behaviour
-    for rel in ("README.md", "DESIGN.md", "LOGGING.md", "STAGE5-RESULTS.md",
+    for rel in ("README.md", "DESIGN.md", "LOGGING.md", "STAGE5-RESULTS.md", "STAGE6-RESULTS.md",
                 "tools_cli/summarize_trace.py", "tools_cli/trace_to_html.py",
                 "tools_cli/runs_to_csv.py"):
         p = cfg.AGENT_DIR / rel

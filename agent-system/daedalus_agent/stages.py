@@ -16,6 +16,7 @@ from pathlib import Path
 from . import protocol
 from . import results as results_mod
 from . import trace as trace_mod
+from .protocol import MAX_ACTIONS_PER_TURN
 
 
 # --------------------------------------------------------------------------- #
@@ -89,17 +90,20 @@ class ModelRunner:
         self.tokens_out = 0
         self.model_ms = 0
 
-    def _options(self, num_predict: int) -> dict:
-        return {
+    def _options(self, num_predict: int, stop=None) -> dict:
+        opts = {
             "temperature": float(self.cfg.options.temperature),
             "num_ctx": int(self.cfg.options.num_ctx),
             "num_predict": int(num_predict),
             "seed": int(self.seed),
         }
+        if stop:
+            opts["stop"] = list(stop)
+        return opts
 
     def call(self, messages: list[dict], *, stage: str, agent: str, context_id: str,
              num_predict: int, fmt=None, est_tokens: int | None = None,
-             call_label: str | None = None):
+             call_label: str | None = None, stop=None):
         if self.budgets is not None and not self.budgets.take_model_call():
             return None
         self.call_seq += 1
@@ -107,12 +111,13 @@ class ModelRunner:
         label = call_label or stage
         req_path = self.calls_dir / f"{cid}-{label}-request.json"
         resp_path = self.calls_dir / f"{cid}-{label}-response.txt"
-        options = self._options(num_predict)
+        options = self._options(num_predict, stop)
 
         parent = self.tracer.event("model_call_start", agent=agent, context_id=context_id,
                                    stage=stage, call_id=cid, num_predict=num_predict,
                                    n_messages=len(messages), model=self.model,
                                    seed=self.seed, est_tokens=est_tokens,
+                                   stop=stop,
                                    request_file=str(req_path.relative_to(self.run_dir)))
         results_mod.write_json_once(req_path, {
             "call_id": cid, "label": label, "model": self.model, "options": options,
@@ -153,6 +158,34 @@ class ModelRunner:
 # --------------------------------------------------------------------------- #
 # brief + plan (single calls)
 # --------------------------------------------------------------------------- #
+def normalize_brief(text: str) -> str:
+    """Tolerant brief parser (Stage 6).
+
+    The small model often ignores the brief instruction and starts writing the app.
+    Keep only the structured brief block (SITE_TYPE .. STYLE); if there is none,
+    drop fenced code blocks and return the first few non-empty lines.
+    """
+    import re
+    t = text or ""
+    # Strip fenced code blocks (the runaway case: the model emitted App.jsx).
+    t = re.sub(r"```[^\n]*\n.*?(?:```|\Z)", "", t, flags=re.DOTALL)
+    t = t.replace("```", "")
+    lines = t.splitlines()
+    start = next((i for i, l in enumerate(lines)
+                  if l.strip().upper().startswith("SITE_TYPE:")), None)
+    if start is not None:
+        keep: list[str] = []
+        for l in lines[start:]:
+            keep.append(l.rstrip())
+            if l.strip().upper().startswith("STYLE:"):
+                break
+        block = "\n".join(keep).strip()
+        if block:
+            return block
+    kept = [l.rstrip() for l in lines if l.strip()][:12]
+    return "\n".join(kept).strip() or "(no brief produced)"
+
+
 def run_brief(runner: ModelRunner, *, brief_prompt: str, task_text: str,
               context_id: str = "ctx-brief", stage: str = "brief") -> str:
     runner.tracer.event("stage_start", agent="brief", context_id=context_id, stage=stage)
@@ -161,12 +194,17 @@ def run_brief(runner: ModelRunner, *, brief_prompt: str, task_text: str,
         {"role": "system", "content": brief_prompt},
         {"role": "user", "content": task_text},
     ]
+    stop = list(runner.cfg.get("brief_stop_sequences") or []) or None
     resp = runner.call(messages, stage=stage, agent="brief", context_id=context_id,
                        num_predict=int(runner.cfg.num_predict.brief),
+                       stop=stop,
                        est_tokens=sum(len(m["content"]) // 4 for m in messages))
-    text = (resp.content if resp else "").strip()
+    raw = (resp.content if resp else "")
+    text = normalize_brief(raw)
     runner.tracer.event("stage_end", agent="brief", context_id=context_id, stage=stage,
                         status="ok" if text else "empty",
+                        done_reason=(resp.done_reason if resp else None),
+                        raw_chars=len(raw), chars=len(text),
                         duration_ms=int((time.monotonic() - t0) * 1000))
     return text
 
@@ -303,11 +341,15 @@ def run_tool_loop(*, runner: ModelRunner, tracer, toolbox, cm, agent: str, conte
             break
         content = resp.content or ""
 
-        pr = protocol.parse(content)
+        pr = protocol.parse(content, done_reason=resp.done_reason)
         tracer.event("parse_result", agent="controller", context_id=context_id, stage=stage_name,
                      ok=pr.ok, n_actions=len(pr.actions), n_errors=len(pr.errors),
                      errors=pr.errors[:5], tolerant_pass_used=pr.tolerant_pass_used,
-                     stray_text_chars=pr.stray_text_chars)
+                     stray_text_chars=pr.stray_text_chars,
+                     tolerant_terminators=pr.tolerant_terminators)
+        for rule in pr.tolerant_terminators:
+            tracer.event("tolerant_terminator", agent="controller", context_id=context_id,
+                         stage=stage_name, rule=rule, key=rule.split("_")[0])
 
         # Truncated turn: last BODY unterminated and the call ran out of room.
         if resp.done_reason == "length" and pr.unterminated:
@@ -335,16 +377,26 @@ def run_tool_loop(*, runner: ModelRunner, tracer, toolbox, cm, agent: str, conte
         invalid_streak = 0
 
         cm.add("assistant", content, tag="turn")
+        exec_actions = pr.actions[:MAX_ACTIONS_PER_TURN]
+        truncated_count = max(0, len(pr.actions) - MAX_ACTIONS_PER_TURN)
+        if truncated_count:
+            tracer.event("actions_truncated", agent="controller", context_id=context_id,
+                         stage=stage_name, count=truncated_count, kept=len(exec_actions),
+                         total=len(pr.actions))
         lines: list[str] = []
         finish_called = False
         finish_refused = False
         checked_failed = False
-        for idx, action in enumerate(pr.actions, start=1):
+        for idx, action in enumerate(exec_actions, start=1):
             if not budgets.take_tool_action():
                 last_status = "BUDGET_EXHAUSTED"
                 break
             outcome = toolbox.execute(action)
-            lines.append(f"[{idx}] " + outcome.result_line(action.type))
+            line = f"[{idx}] " + outcome.result_line(action.type)
+            if (action.type == "edit_file" and outcome.reason_code == "no_exact_match"
+                    and outcome.detail):
+                line += "\n" + outcome.detail
+            lines.append(line)
             if action.type == "check":
                 if outcome.ok:
                     last_errors = []
@@ -361,6 +413,9 @@ def run_tool_loop(*, runner: ModelRunner, tracer, toolbox, cm, agent: str, conte
                 break  # finish ends the turn's action list
             if not outcome.ok:
                 break  # execution stops at the first refused action
+        if truncated_count:
+            lines.append(f"{truncated_count} further actions were ignored; "
+                         f"send them in your next turn.")
         if last_status == "BUDGET_EXHAUSTED":
             break
 

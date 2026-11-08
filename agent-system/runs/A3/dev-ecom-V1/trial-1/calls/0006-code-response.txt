@@ -1,75 +1,59 @@
 ACTION: edit_file
 PATH: src/App.jsx
 <<<OLD
-import React from 'react';
-import './App.css';
-
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <p>
-          Edit <code>src/App.jsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-OLD>>>
-<<<NEW
 import React, { useState } from 'react';
-import './App.css';
-import { products } from './data';
-import ProductCard from './ProductCard';
-import CartItem from './CartItem';
-import FilterChips from './FilterChips';
+import data from './data';
+import ProductCard from './components/ProductCard';
+import CartPanel from './components/CartPanel';
+import FilterChips from './components/FilterChips';
 
 const App = () => {
   const [cart, setCart] = useState([]);
-  const [filter, setFilter] = useState('all');
+  const [activeFilter, setActiveFilter] = useState('all');
 
   const addToCart = (product) => {
-    setCart([...cart, { ...product, quantity: 1 }]);
+    const existingItem = cart.find(item => item.id === product.id);
+    if (existingItem) {
+      setCart(cart.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item));
+    } else {
+      setCart([...cart, { ...product, quantity: 1 }]);
+    }
   };
 
-  const removeFromCart = (productId) => {
-    setCart(cart.filter(item => item.id !== productId));
+  const increaseQuantity = (id) => {
+    setCart(cart.map(item => item.id === id ? { ...item, quantity: item.quantity + 1 } : item));
   };
 
-  const updateCartItemQuantity = (productId, quantity) => {
-    setCart(cart.map(item => 
-      item.id === productId ? { ...item, quantity } : item
-    ));
+  const decreaseQuantity = (id) => {
+    setCart(cart.map(item => item.id === id ? { ...item, quantity: item.quantity - 1 } : item).filter(item => item.quantity > 0));
   };
 
-  const filteredProducts = filter === 'all' ? products : products.filter(product => product.roast === filter);
+  const removeItem = (id) => {
+    setCart(cart.filter(item => item.id !== id));
+  };
+
+  const filters = ['all', 'light', 'medium', 'dark'];
+  const filteredProducts = activeFilter === 'all' ? data : data.filter(product => product.roast === activeFilter);
+
+  const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
   return (
-    <div className="App">
-      <FilterChips filter={filter} setFilter={setFilter} />
+    <div className="app">
+      <FilterChips filters={filters} activeFilter={activeFilter} onFilterChange={setActiveFilter} />
       <div className="product-grid">
         {filteredProducts.map(product => (
           <ProductCard key={product.id} product={product} addToCart={addToCart} />
         ))}
       </div>
-      <div className="cart-panel">
-        <h3>Cart</h3>
-        {cart.map(item => (
-          <CartItem key={item.id} item={item} removeFromCart={removeFromCart} updateCartItemQuantity={updateCartItemQuantity} />
-        ))}
-        <p>Total: ${cart.reduce((total, item) => total + item.price * item.quantity, 0)}</p>
-      </div>
+      <CartPanel cart={cart} increaseQuantity={increaseQuantity} decreaseQuantity={decreaseQuantity} removeItem={removeItem} total={total} />
     </div>
   );
 };
 
 export default App;
-NEW>>>
+BODY>>>
 
 ACTION: check
+ACTION: run_smoke
+ACTION: finish
+SUMMARY: Created an e-commerce storefront for a coffee shop with a grid of products, add to cart functionality, cart panel with quantity control, and roast-level filter chips.

@@ -72,6 +72,7 @@ class ParseResult:
     stray_text: str = ""
     tolerant_pass_used: bool = False
     unterminated: bool = False
+    tolerant_terminators: list[str] = field(default_factory=list)
 
     @property
     def stray_text_chars(self) -> int:
@@ -105,7 +106,8 @@ def _unwrap_fence(text: str) -> str:
     return "\n".join(lines[start:end])
 
 
-def _scan(text: str, strict: bool) -> tuple[list[dict], str, list[str], bool]:
+def _scan(text: str, strict: bool, done_reason: str | None = None
+          ) -> tuple[list[dict], str, list[str], bool, list[str]]:
     if not strict:
         text = _unwrap_fence(text)
     action_re = _ACTION_STRICT if strict else _ACTION_TOLERANT
@@ -114,6 +116,7 @@ def _scan(text: str, strict: bool) -> tuple[list[dict], str, list[str], bool]:
     actions: list[dict] = []
     stray: list[str] = []
     errors: list[str] = []
+    tolerants: list[str] = []
     unterminated = False
     cur: dict | None = None
     i = 0
@@ -137,19 +140,40 @@ def _scan(text: str, strict: bool) -> tuple[list[dict], str, list[str], bool]:
             body: list[str] = []
             j = i + 1
             closed = False
+            terminated_by: str | None = None
             while j < n:
-                if lines[j].strip() == end_marker:
+                bl = lines[j]
+                if bl.strip() == end_marker:
                     closed = True
                     break
-                body.append(lines[j])
+                # tolerant rule (a): an <<<OLD block with no OLD>>> is terminated
+                # by the next <<<NEW line.
+                if not strict and key == "OLD":
+                    nm = _HEREDOC.match(bl)
+                    if nm and nm.group(1).upper() == "NEW":
+                        closed = True
+                        terminated_by = "old_terminated_by_new"
+                        break
+                body.append(bl)
                 j += 1
             cur["heredocs"][key] = "\n".join(body)
-            if not closed:
-                unterminated = True
-                errors.append(f"unterminated <<<{key} (no {end_marker} before the end of the response)")
-                break
-            i = j + 1
-            continue
+            if closed:
+                if terminated_by:
+                    tolerants.append(terminated_by)
+                    i = j          # leave the <<<NEW line to be parsed next
+                else:
+                    i = j + 1
+                continue
+            # not closed
+            # tolerant rule (b): an <<<NEW / <<<BODY with no terminator is accepted
+            # ONLY when the model stopped of its own accord (never on length).
+            if not strict and key in ("NEW", "BODY") and done_reason == "stop":
+                tolerants.append(f"{key.lower()}_ends_at_message_end")
+                i = n
+                continue
+            unterminated = True
+            errors.append(f"unterminated <<<{key} (no {end_marker} before the end of the response)")
+            break
         fm = field_re.match(line)
         if fm:
             cur["fields"][fm.group(1).upper()] = fm.group(2).strip()
@@ -157,7 +181,7 @@ def _scan(text: str, strict: bool) -> tuple[list[dict], str, list[str], bool]:
             continue
         stray.append(line)
         i += 1
-    return actions, "\n".join(stray), errors, unterminated
+    return actions, "\n".join(stray), errors, unterminated, tolerants
 
 
 def _to_actions(raw_actions: list[dict]) -> tuple[list[Action], list[str]]:
@@ -211,32 +235,39 @@ def _to_actions(raw_actions: list[dict]) -> tuple[list[Action], list[str]]:
     return actions, errors
 
 
-def _parse_pass(text: str, strict: bool) -> tuple[bool, list[Action], list[str], str, bool]:
-    raw, stray, errors, unterm = _scan(text, strict=strict)
-    if len(raw) > MAX_ACTIONS_PER_TURN:
-        errors = errors + [f"too many actions ({len(raw)}); the maximum is "
-                           f"{MAX_ACTIONS_PER_TURN} per turn"]
+def _parse_pass(text: str, strict: bool, done_reason: str | None = None
+                ) -> tuple[bool, list[Action], list[str], str, bool, list[str]]:
+    raw, stray, errors, unterm, tolerants = _scan(text, strict=strict, done_reason=done_reason)
     actions, aerr = _to_actions(raw)
     ok = (not errors) and (not unterm) and (not aerr) and bool(actions)
-    return ok, actions, (errors + aerr), stray, unterm
+    return ok, actions, (errors + aerr), stray, unterm, tolerants
 
 
-def parse(text: str) -> ParseResult:
-    """Parse a model turn. Strict pass first; one tolerant pass if strict fails."""
+def parse(text: str, done_reason: str | None = None) -> ParseResult:
+    """Parse a model turn. Strict pass first; one tolerant pass if strict fails.
+
+    More than MAX_ACTIONS_PER_TURN actions is NOT a parse failure any more: the
+    parser returns every action and the loop executes only the first
+    MAX_ACTIONS_PER_TURN, telling the model to resend the rest.
+    """
     if text is None:
         return ParseResult(ok=False, errors=["empty response"])
 
-    ok, actions, errors, stray, unterm = _parse_pass(text, strict=True)
+    ok, actions, errors, stray, unterm, tolerants = _parse_pass(text, strict=True,
+                                                               done_reason=done_reason)
     if ok:
         return ParseResult(ok=True, actions=actions, stray_text=stray)
 
-    ok2, actions2, errors2, stray2, unterm2 = _parse_pass(text, strict=False)
+    ok2, actions2, errors2, stray2, unterm2, tol2 = _parse_pass(text, strict=False,
+                                                               done_reason=done_reason)
     if ok2:
-        return ParseResult(ok=True, actions=actions2, stray_text=stray2, tolerant_pass_used=True)
+        return ParseResult(ok=True, actions=actions2, stray_text=stray2, tolerant_pass_used=True,
+                           tolerant_terminators=tol2)
 
     final_errors = errors or errors2 or ["no ACTION block found in the response"]
     return ParseResult(ok=False, actions=actions or actions2, errors=final_errors,
-                       stray_text=stray or stray2, unterminated=unterm or unterm2)
+                       stray_text=stray or stray2, unterminated=unterm or unterm2,
+                       tolerant_terminators=tol2)
 
 
 def format_help(problems: list[str]) -> str:

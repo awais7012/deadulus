@@ -1,0 +1,75 @@
+ACTION: edit_file
+PATH: src/App.jsx
+<<<OLD
+import React from 'react';
+import './App.css';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="App-header">
+        <p>
+          Edit <code>src/App.jsx</code> and save to reload.
+        </p>
+        <a
+          className="App-link"
+          href="https://reactjs.org"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Learn React
+        </a>
+      </header>
+    </div>
+OLD>>>
+<<<NEW
+import React, { useState } from 'react';
+import './App.css';
+import { products } from './data';
+import ProductCard from './ProductCard';
+import CartItem from './CartItem';
+import FilterChips from './FilterChips';
+
+const App = () => {
+  const [cart, setCart] = useState([]);
+  const [filter, setFilter] = useState('all');
+
+  const addToCart = (product) => {
+    setCart([...cart, { ...product, quantity: 1 }]);
+  };
+
+  const removeFromCart = (productId) => {
+    setCart(cart.filter(item => item.id !== productId));
+  };
+
+  const updateCartItemQuantity = (productId, quantity) => {
+    setCart(cart.map(item => 
+      item.id === productId ? { ...item, quantity } : item
+    ));
+  };
+
+  const filteredProducts = filter === 'all' ? products : products.filter(product => product.roast === filter);
+
+  return (
+    <div className="App">
+      <FilterChips filter={filter} setFilter={setFilter} />
+      <div className="product-grid">
+        {filteredProducts.map(product => (
+          <ProductCard key={product.id} product={product} addToCart={addToCart} />
+        ))}
+      </div>
+      <div className="cart-panel">
+        <h3>Cart</h3>
+        {cart.map(item => (
+          <CartItem key={item.id} item={item} removeFromCart={removeFromCart} updateCartItemQuantity={updateCartItemQuantity} />
+        ))}
+        <p>Total: ${cart.reduce((total, item) => total + item.price * item.quantity, 0)}</p>
+      </div>
+    </div>
+  );
+};
+
+export default App;
+NEW>>>
+
+ACTION: check

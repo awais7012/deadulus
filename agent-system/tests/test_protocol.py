@@ -71,10 +71,42 @@ def test_unknown_action():
     assert not r.ok and any("unknown action" in e for e in r.errors)
 
 
-def test_too_many_actions():
+def test_more_than_six_actions_is_not_a_parse_error():
+    # Stage 6: >6 actions parse fine; the loop executes the first 6 and ignores the rest.
     text = "\n".join("ACTION: list_files" for _ in range(7))
     r = parse(text)
-    assert not r.ok and any("too many actions" in e for e in r.errors)
+    assert r.ok and len(r.actions) == 7
+
+
+def test_tolerant_old_terminated_by_new():
+    text = ("ACTION: edit_file\nPATH: src/a.js\n"
+            "<<<OLD\nconst x = 1\n"
+            "<<<NEW\nconst x = 2\nNEW>>>")
+    r = parse(text, done_reason="stop")
+    assert r.ok and r.tolerant_pass_used
+    assert "old_terminated_by_new" in r.tolerant_terminators
+    assert r.actions[0].old == "const x = 1"
+    assert r.actions[0].new == "const x = 2"
+
+
+def test_tolerant_body_ends_at_end_only_when_stop():
+    cut = "ACTION: write_file\nPATH: src/a.js\n<<<BODY\nexport default 1"
+    ok = parse(cut, done_reason="stop")
+    assert ok.ok and "body_ends_at_message_end" in ok.tolerant_terminators
+    assert ok.actions[0].body == "export default 1"
+
+    bad = parse(cut, done_reason="length")
+    assert not bad.ok and bad.unterminated
+
+
+def test_tolerant_new_ends_at_end_only_when_stop():
+    cut = ("ACTION: edit_file\nPATH: src/a.js\n<<<OLD\nx = 1\nOLD>>>\n<<<NEW\nx = 2")
+    ok = parse(cut, done_reason="stop")
+    assert ok.ok and "new_ends_at_message_end" in ok.tolerant_terminators
+    assert ok.actions[0].new == "x = 2"
+
+    bad = parse(cut, done_reason="length")
+    assert not bad.ok and bad.unterminated
 
 
 def test_no_actions_at_all():

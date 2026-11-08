@@ -1,196 +1,50 @@
-ACTION: edit_file
+ACTION: write_file
 PATH: src/App.jsx
-<<<OLD
+<<<BODY
 import React, { useState } from 'react';
 import { products } from './data';
-import ProductCard from './ProductCard';
-import CartItem from './CartItem';
-import FilterChips from './FilterChips';
+import ProductCard from './components/ProductCard';
+import CartPanel from './components/CartPanel';
 
 const App = () => {
-  const [cart, setCart] = useState({});
-  const [filters, setFilters] = useState([]);
+  const [cart, setCart] = useState([]);
+  const [filter, setFilter] = useState('all');
 
   const addToCart = (product) => {
-    if (cart[product.id]) {
-      setCart({ ...cart, [product.id]: cart[product.id] + 1 });
+    const existingItem = cart.find(item => item.id === product.id);
+    if (existingItem) {
+      setCart(cart.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item));
     } else {
-      setCart({ ...cart, [product.id]: 1 });
+      setCart([...cart, { ...product, quantity: 1 }]);
     }
   };
 
-  const removeFromCart = (id) => {
-    const newCart = { ...cart };
-    delete newCart[id];
-    setCart(newCart);
+  const updateQuantity = (product, quantity) => {
+    setCart(cart.map(item => item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item));
   };
 
-  const updateCartItemQuantity = (id, quantity) => {
-    if (quantity > 0) {
-      setCart({ ...cart, [id]: quantity });
-    } else {
-      removeFromCart(id);
-    }
+  const removeFromCart = (product) => {
+    setCart(cart.filter(item => item.id !== product.id));
   };
 
-  const filteredProducts = products.filter(product => filters.length === 0 || filters.includes(product.roast));
+  const filteredProducts = filter === 'all' ? products : products.filter(product => product.roast === filter);
+
+  const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
   return (
-    <div className="app">
-      <FilterChips filters={filters} setFilters={setFilters} />
-      <div className="product-grid">
+    <div className="container">
+      <div className="filter-chips">
+        <div className="filter-chip" onClick={() => setFilter('all')} className={filter === 'all' ? 'active' : ''}>All</div>
+        <div className="filter-chip" onClick={() => setFilter('light')} className={filter === 'light' ? 'active' : ''}>Light</div>
+        <div className="filter-chip" onClick={() => setFilter('medium')} className={filter === 'medium' ? 'active' : ''}>Medium</div>
+        <div className="filter-chip" onClick={() => setFilter('dark')} className={filter === 'dark' ? 'active' : ''}>Dark</div>
+      </div>
+      <div className="grid">
         {filteredProducts.map(product => (
           <ProductCard key={product.id} product={product} addToCart={addToCart} />
         ))}
       </div>
-      <div className="cart-panel">
-        <h2>Cart</h2>
-        {Object.keys(cart).map(id => (
-          <CartItem
-            key={id}
-            item={products.find(product => product.id === parseInt(id))}
-            updateCartItemQuantity={updateCartItemQuantity}
-            removeFromCart={removeFromCart}
-          />
-        ))}
-        <p>Total: ${Object.keys(cart).reduce((total, id) => total + cart[id] * products.find(product => product.id === parseInt(id)).price, 0)}</p>
-      </div>
-    </div>
-  );
-};
-
-export default App;
-BODY>>>
-
-ACTION: edit_file
-PATH: src/ProductCard.jsx
-<<<OLD
-import React from 'react';
-
-const ProductCard = ({ product, addToCart }) => {
-  return (
-    <div className="product-card">
-      <img src="https://via.placeholder.com/150" alt={product.name} />
-      <h3>{product.name}</h3>
-      <p>Roast: {product.roast}</p>
-      <p>Weight: {product.weight}</p>
-      <p>Price: ${product.price}</p>
-      <button onClick={() => addToCart(product)}>Add to Cart</button>
-    </div>
-  );
-};
-
-export default ProductCard;
-BODY>>>
-
-ACTION: edit_file
-PATH: src/CartItem.jsx
-<<<OLD
-import React from 'react';
-
-const CartItem = ({ item, updateCartItemQuantity, removeFromCart }) => {
-  return (
-    <div className="cart-item">
-      <h3>{item.name}</h3>
-      <p>Roast: {item.roast}</p>
-      <p>Weight: {item.weight}</p>
-      <p>Price: ${item.price}</p>
-      <div>
-        <button onClick={() => updateCartItemQuantity(item.id, item.quantity - 1)}>-</button>
-        <span>{item.quantity}</span>
-        <button onClick={() => updateCartItemQuantity(item.id, item.quantity + 1)}>+</button>
-      </div>
-      <button onClick={() => removeFromCart(item.id)}>Remove</button>
-    </div>
-  );
-};
-
-export default CartItem;
-BODY>>>
-
-ACTION: edit_file
-PATH: src/FilterChips.jsx
-<<<OLD
-import React from 'react';
-
-const FilterChips = ({ filters, setFilters }) => {
-  const handleFilterChange = (roast) => {
-    if (filters.includes(roast)) {
-      setFilters(filters.filter(filter => filter !== roast));
-    } else {
-      setFilters([...filters, roast]);
-    }
-  };
-
-  return (
-    <div className="filter-chips">
-      <button onClick={() => handleFilterChange('light')}>Light</button>
-      <button onClick={() => handleFilterChange('medium')}>Medium</button>
-      <button onClick={() => handleFilterChange('dark')}>Dark</button>
-    </div>
-  );
-};
-
-export default FilterChips;
-BODY>>>
-
-ACTION: edit_file
-PATH: src/App.jsx
-<<<OLD
-import React, { useState } from 'react';
-import { products } from './data';
-import ProductCard from './ProductCard';
-import CartItem from './CartItem';
-import FilterChips from './FilterChips';
-
-const App = () => {
-  const [cart, setCart] = useState({});
-  const [filters, setFilters] = useState([]);
-
-  const addToCart = (product) => {
-    if (cart[product.id]) {
-      setCart({ ...cart, [product.id]: cart[product.id] + 1 });
-    } else {
-      setCart({ ...cart, [product.id]: 1 });
-    }
-  };
-
-  const removeFromCart = (id) => {
-    const newCart = { ...cart };
-    delete newCart[id];
-    setCart(newCart);
-  };
-
-  const updateCartItemQuantity = (id, quantity) => {
-    if (quantity > 0) {
-      setCart({ ...cart, [id]: quantity });
-    } else {
-      removeFromCart(id);
-    }
-  };
-
-  const filteredProducts = products.filter(product => filters.length === 0 || filters.includes(product.roast));
-
-  return (
-    <div className="app">
-      <FilterChips filters={filters} setFilters={setFilters} />
-      <div className="product-grid">
-        {filteredProducts.map(product => (
-          <ProductCard key={product.id} product={product} addToCart={addToCart} />
-        ))}
-      </div>
-      <div className="cart-panel">
-        <h2>Cart</h2>
-        {Object.keys(cart).map(id => (
-          <CartItem
-            key={id}
-            item={products.find(product => product.id === parseInt(id))}
-            updateCartItemQuantity={updateCartItemQuantity}
-            removeFromCart={removeFromCart}
-          />
-        ))}
-        <p>Total: ${Object.keys(cart).reduce((total, id) => total + cart[id] * products.find(product => product.id === parseInt(id)).price, 0)}</p>
-      </div>
+      <CartPanel cart={cart} updateQuantity={updateQuantity} removeFromCart={removeFromCart} total={total} />
     </div>
   );
 };
@@ -199,6 +53,3 @@ export default App;
 BODY>>>
 
 ACTION: run_smoke
-ACTION: check
-ACTION: finish
-SUMMARY: Fixed errors and successfully built the project.

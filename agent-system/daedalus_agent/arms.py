@@ -202,7 +202,9 @@ def _single_shot(state: RunState, *, system_prompt: str) -> stages_mod.LoopResul
     last_errors: list[str] = []
     status = "FAIL"
     failure_stage = None
-    num_predict = int(opts.config.num_predict.code)
+    # A1/A2 mirror the baseline sys-domain/B harness, whose react profile used
+    # num_predict=8192 (Stage 6 compatibility fix; see STAGE6-RESULTS.md).
+    num_predict = int(opts.config.num_predict.single_shot)
 
     for k in range(1, MAX_ATTEMPTS + 1):
         resp = runner.call(messages, stage="code", agent="coder", context_id="ctx-main",

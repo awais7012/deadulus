@@ -1,74 +1,85 @@
 ```json
 {
-  "site_type": "ecommerce",
-  "title": "Coffee Shop",
+  "site_type": "landing",
+  "title": "My Portfolio",
   "sections": [
     {
       "id": "home",
-      "purpose": "Display a list of coffee products"
+      "purpose": "Welcome and introduction"
     },
     {
-      "id": "cart",
-      "purpose": "Show the items in the shopping cart"
+      "id": "projects",
+      "purpose": "List of projects"
+    },
+    {
+      "id": "contact",
+      "purpose": "Contact information"
     }
   ],
   "components": [
     {
-      "name": "Product Card",
-      "file": "src/ProductCard.jsx",
-      "purpose": "Display a single coffee product"
+      "name": "Header",
+      "file": "src/components/Header.jsx",
+      "purpose": "Site header with navigation"
     },
     {
-      "name": "Cart Item",
-      "file": "src/CartItem.jsx",
-      "purpose": "Display an item in the shopping cart"
+      "name": "ProjectCard",
+      "file": "src/components/ProjectCard.jsx",
+      "purpose": "Card for displaying a project"
     },
     {
-      "name": "Filter Chips",
-      "file": "src/FilterChips.jsx",
-      "purpose": "Allow users to filter products by roast"
+      "name": "Footer",
+      "file": "src/components/Footer.jsx",
+      "purpose": "Site footer with contact information"
     }
   ],
   "data": [
     {
-      "name": "Products",
-      "fields": ["id", "name", "roast", "weight", "price"],
-      "example_count": 8
+      "name": "projects",
+      "fields": ["title", "description", "image", "link"],
+      "example_count": 3
     }
   ],
   "interactions": [
-    "addToCart",
-    "removeFromCart",
-    "updateCartItemQuantity"
+    "scroll",
+    "click"
   ],
   "state": [
-    "cart",
-    "filter"
+    "activeSection"
   ],
   "playbooks": [
-    "site-ecommerce"
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms"
   ],
-  "palette": "warm-coffee",
+  "palette": "forest-green",
   "files": [
     {
       "path": "src/data.js",
-      "purpose": "Store product data"
+      "purpose": "Data storage"
     },
     {
-      "path": "src/ProductCard.jsx",
-      "purpose": "Component for displaying a single product"
+      "path": "src/components/Header.jsx",
+      "purpose": "Header component"
     },
     {
-      "path": "src/CartItem.jsx",
-      "purpose": "Component for displaying a cart item"
+      "path": "src/components/ProjectCard.jsx",
+      "purpose": "Project card component"
     },
     {
-      "path": "src/FilterChips.jsx",
-      "purpose": "Component for filtering products"
+      "path": "src/components/Footer.jsx",
+      "purpose": "Footer component"
     },
     {
       "path": "src/App.jsx",
       "purpose": "Main application component"
+    },
+    {
+      "path": "src/index.css",
+      "purpose": "Global styles"
     }
   ]
 }

@@ -329,3 +329,27 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
 - EFFECT ON COMPARABILITY: the agent arms are a new interface, not a tweak of the baseline; they are
   compared to the baseline arms, not pooled with them. Nothing already on disk was changed.
 - DATE: 2026-11-08.
+
+## 2026-11-08 -- Stage 6: agent-system protocol/format robustness fixes (new hashes)
+- WHAT: four mechanics fixes to `agent-system/`, driven by the Stage 5 smoke. No frozen file touched;
+  no prompt tuning for quality.
+  1. >6 actions per turn is no longer a parse failure: the loop executes the first 6, ignores the
+     rest, tells the model in TOOL RESULTS, and logs `actions_truncated`.
+  2. Tolerant terminators: `<<<OLD` may be terminated by the next `<<<NEW`; `<<<NEW`/`<<<BODY` may end
+     at the message end ONLY when done_reason=stop (never on length). Logged as `tolerant_terminator`.
+  3. `edit_file` no_exact_match now returns the 8 closest current-file lines (difflib, line-numbered)
+     plus an under-150-lines hint; `config/stages/code.md` and `repair.md` gained the rule "if a file
+     is under 150 lines, fix it by rewriting the whole file with write_file".
+  4. Brief runaway: the Stage 5 briefs were full App.jsx code (not briefs); brief `num_predict`
+     lowered 768 -> 300, stop sequences `["```", "\n\n"]` added, and the brief parser is now tolerant.
+- NEW CONFIG KEYS: `num_predict.single_shot` (8192), `brief_stop_sequences`, `note_brief`.
+- BASELINE COMPATIBILITY: A1/A2's single-shot call now uses `num_predict=8192`, matching the baseline
+  react profile (was 6144). The extra SystemMessage is intended (A1 = the system-prompt arm).
+- CHANGED PROMPT HASHES: `config/stages/code.md` and `config/stages/repair.md` changed (v0 -> v0.1
+  drafts), so their sha256 in the run `run_start` event and in MANIFEST.json are new. `agent_config.json`,
+  `brief.md` unchanged except the num_predict/stop entries above.
+- EFFECT ON COMPARABILITY: agent-system Stage 5 and Stage 6 runs are not byte-identical harnesses; the
+  Stage 5 A3/A3m runs are preserved as `trial-1.stage5/` and are not pooled with the Stage 6 re-run.
+- OLLAMA: agent-system runs on 0.40.15 (earlier trees: 0.40.8 / 0.40.11). REPRODUCE.md now warns that
+  a comparison against those earlier baseline numbers needs the baseline re-run on 0.40.15.
+- DATE: 2026-11-08.

@@ -221,6 +221,30 @@ class Toolbox:
             return 0
         return sum(1 for p in src.rglob("*") if p.is_file())
 
+    @staticmethod
+    def _closest_block(text: str, old: str, n: int = 8) -> str:
+        """The n lines of `text` that best match `old`, with line numbers (Stage 6)."""
+        import difflib
+
+        file_lines = text.splitlines()
+        old_lines = old.splitlines()
+        if not file_lines:
+            return "(the file is empty)"
+        m = max(1, len(old_lines))
+        best_start, best_ratio = 0, -1.0
+        for s in range(len(file_lines)):
+            window = file_lines[s:s + m]
+            if not window:
+                break
+            ratio = difflib.SequenceMatcher(None, old_lines, window).ratio()
+            if ratio > best_ratio:
+                best_ratio, best_start = ratio, s
+        start = max(0, best_start - 2)
+        block = file_lines[start:start + n]
+        numbered = "\n".join(f"{start + i + 1}: {l}" for i, l in enumerate(block))
+        return ("Closest lines of the current file (line numbers are NOT part of the "
+                "file; the text you must match is what follows the colon):\n" + numbered)
+
     # -- the eight tools --------------------------------------------------- #
     def write_file(self, action: Action) -> ToolOutcome:
         rel, err = self._safe_relpath(action.path)
@@ -265,7 +289,11 @@ class Toolbox:
         text = target.read_text(errors="replace")
         count = text.count(action.old)
         if count == 0:
-            return ToolOutcome(False, "the OLD text does not appear in the file", R_NO_MATCH)
+            hint = (f"If {rel} is under 150 lines, rewrite the whole file with "
+                    f"write_file instead of edit_file.\n")
+            return ToolOutcome(False, "the OLD text does not appear in the file.",
+                               R_NO_MATCH,
+                               detail=hint + self._closest_block(text, action.old))
         if count > 1:
             return ToolOutcome(False, f"the OLD text appears {count} times; it must appear "
                                       f"exactly once", R_AMBIGUOUS)

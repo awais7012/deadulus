@@ -10,13 +10,16 @@
     "seed_rule": "seed = trial number"
   },
   "num_predict": {
-    "brief": 768,
+    "brief": 300,
     "plan": 2048,
     "code": 6144,
     "repair": 3072,
     "debug": 3072,
+    "single_shot": 8192,
     "default": 3072
   },
+  "brief_stop_sequences": ["```", "\n\n"],
+  "note_brief": "Stage 6: the brief num_predict was 768 and the model used it to emit a whole App.jsx (never a brief). Lowered to 300 and given stop sequences that cut as soon as the model leaves the brief block (a code fence or a blank line). The brief parser is tolerant of trailing text.",
   "request": {
     "stream": false,
     "timeout_seconds": 1800,
