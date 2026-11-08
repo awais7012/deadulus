@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "daedalus-agent/trace_event.schema.json",
+  "title": "Daedalus trace event",
+  "description": "One JSONL line in a run's trace.jsonl. Every event carries the common envelope; type-specific fields follow and are validated by the tests for the event types exercised in this build.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "seq", "ts", "t_ms", "run_id", "arm", "task_id", "trial",
+    "agent", "context_id", "stage", "type", "parent_seq"
+  ],
+  "properties": {
+    "seq": { "type": "integer", "minimum": 1 },
+    "ts": { "type": "string", "minLength": 1 },
+    "t_ms": { "type": "integer", "minimum": 0 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "arm": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "trial": { "type": "integer", "minimum": 1 },
+    "agent": {
+      "enum": ["controller", "brief", "planner", "coder", "repairer", "debugger", "router", "tool"]
+    },
+    "context_id": { "type": "string", "pattern": "^ctx-[a-z0-9-]+$" },
+    "stage": { "type": ["string", "null"] },
+    "type": {
+      "enum": [
+        "run_start", "stage_start", "stage_end", "context_build", "context_trim",
+        "model_call_start", "model_call_end", "parse_result", "plan_validation",
+        "playbook_inject", "router_decision", "tool_call", "tool_result",
+        "guard_refusal", "snapshot", "rollback", "check_result", "smoke_result",
+        "budget_update", "handoff", "truncated_turn", "format_retry", "run_end",
+        "note", "model_error"
+      ]
+    },
+    "parent_seq": { "type": ["integer", "null"] }
+  }
+}

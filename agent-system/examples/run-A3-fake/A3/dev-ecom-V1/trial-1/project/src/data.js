@@ -1,0 +1,1 @@
+export const products = [{ id: 1, name: 'Light Roast', price: 12.0 }]

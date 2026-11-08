@@ -1,0 +1,276 @@
+"""The text action protocol (build spec section 4): model -> controller.
+
+The model answers each turn with one or more ACTION blocks and nothing else.
+Commentary outside blocks is ignored and logged as stray_text. Parsing is strict
+first, then ONE tolerant pass (a whole-response code fence, extra blank lines,
+different ACTION capitalisation). Max 6 actions per turn.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+MAX_ACTIONS_PER_TURN = 6
+
+KNOWN_ACTIONS = {
+    "write_file", "edit_file", "read_file", "list_files", "check", "run_smoke",
+    "get_playbook", "finish",
+}
+
+# The canonical protocol block. Inserted into config/stages/code.md and debug.md by
+# the controller (one source of truth). Never duplicated by hand into a prompt.
+PROTOCOL_TEXT = """ACTION: write_file
+PATH: src/App.jsx
+<<<BODY
+...full file content...
+BODY>>>
+
+ACTION: edit_file
+PATH: src/App.jsx
+<<<OLD
+exact text to replace (must match exactly once)
+OLD>>>
+<<<NEW
+replacement text
+NEW>>>
+
+ACTION: read_file
+PATH: src/App.jsx
+START: 1
+END: 80
+
+ACTION: list_files
+ACTION: check
+ACTION: run_smoke
+
+ACTION: get_playbook
+NAME: design-responsive
+
+ACTION: finish
+SUMMARY: one line"""
+
+
+@dataclass
+class Action:
+    type: str
+    path: str | None = None
+    body: str | None = None
+    old: str | None = None
+    new: str | None = None
+    start: int | None = None
+    end: int | None = None
+    name: str | None = None
+    summary: str | None = None
+
+
+@dataclass
+class ParseResult:
+    ok: bool
+    actions: list[Action] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
+    stray_text: str = ""
+    tolerant_pass_used: bool = False
+    unterminated: bool = False
+
+    @property
+    def stray_text_chars(self) -> int:
+        return len(self.stray_text)
+
+
+_ACTION_STRICT = re.compile(r"^ACTION:[ \t]*([A-Za-z_]+)[ \t]*$")
+_ACTION_TOLERANT = re.compile(r"^[ \t]*ACTION[ \t]*:[ \t]*([A-Za-z_]+)[ \t]*$", re.IGNORECASE)
+_FIELD_STRICT = re.compile(r"^([A-Z_]+)[ \t]*:[ \t]*(.*)$")
+_FIELD_TOLERANT = re.compile(r"^[ \t]*([A-Za-z_]+)[ \t]*:[ \t]*(.*)$", re.IGNORECASE)
+_HEREDOC = re.compile(r"^[ \t]*<<<([A-Za-z_]+)[ \t]*$")
+
+
+def _unwrap_fence(text: str) -> str:
+    lines = text.split("\n")
+    # drop a leading ``` line and a trailing ``` line when the whole answer is fenced
+    start = 0
+    end = len(lines)
+    stripped = [ln for ln in lines if ln.strip()]
+    if stripped and stripped[0].lstrip().startswith("```"):
+        for i, ln in enumerate(lines):
+            if ln.strip():
+                start = i + 1
+                break
+    if stripped and stripped[-1].strip().startswith("```") and stripped[-1].strip() != "":
+        for i in range(len(lines) - 1, -1, -1):
+            if lines[i].strip():
+                if lines[i].strip().startswith("```"):
+                    end = i
+                break
+    return "\n".join(lines[start:end])
+
+
+def _scan(text: str, strict: bool) -> tuple[list[dict], str, list[str], bool]:
+    if not strict:
+        text = _unwrap_fence(text)
+    action_re = _ACTION_STRICT if strict else _ACTION_TOLERANT
+    field_re = _FIELD_STRICT if strict else _FIELD_TOLERANT
+    lines = text.split("\n")
+    actions: list[dict] = []
+    stray: list[str] = []
+    errors: list[str] = []
+    unterminated = False
+    cur: dict | None = None
+    i = 0
+    n = len(lines)
+    while i < n:
+        line = lines[i]
+        am = action_re.match(line)
+        if am:
+            cur = {"raw_type": am.group(1), "fields": {}, "heredocs": {}}
+            actions.append(cur)
+            i += 1
+            continue
+        if cur is None:
+            stray.append(line)
+            i += 1
+            continue
+        hm = _HEREDOC.match(line)
+        if hm:
+            key = hm.group(1).upper()
+            end_marker = key + ">>>"
+            body: list[str] = []
+            j = i + 1
+            closed = False
+            while j < n:
+                if lines[j].strip() == end_marker:
+                    closed = True
+                    break
+                body.append(lines[j])
+                j += 1
+            cur["heredocs"][key] = "\n".join(body)
+            if not closed:
+                unterminated = True
+                errors.append(f"unterminated <<<{key} (no {end_marker} before the end of the response)")
+                break
+            i = j + 1
+            continue
+        fm = field_re.match(line)
+        if fm:
+            cur["fields"][fm.group(1).upper()] = fm.group(2).strip()
+            i += 1
+            continue
+        stray.append(line)
+        i += 1
+    return actions, "\n".join(stray), errors, unterminated
+
+
+def _to_actions(raw_actions: list[dict]) -> tuple[list[Action], list[str]]:
+    actions: list[Action] = []
+    errors: list[str] = []
+    for a in raw_actions:
+        typ = a["raw_type"].lower()
+        f = a["fields"]
+        h = a["heredocs"]
+        act = Action(type=typ)
+        if typ not in KNOWN_ACTIONS:
+            errors.append(f"unknown action {typ!r}; known actions are {sorted(KNOWN_ACTIONS)}")
+            actions.append(act)
+            continue
+        if typ == "write_file":
+            act.path = f.get("PATH")
+            act.body = h.get("BODY")
+            if not act.path:
+                errors.append("write_file: missing PATH")
+            if act.body is None:
+                errors.append("write_file: missing <<<BODY ... BODY>>> block")
+        elif typ == "edit_file":
+            act.path = f.get("PATH")
+            act.old = h.get("OLD")
+            act.new = h.get("NEW")
+            if not act.path:
+                errors.append("edit_file: missing PATH")
+            if act.old is None:
+                errors.append("edit_file: missing <<<OLD ... OLD>>> block")
+            if act.new is None:
+                errors.append("edit_file: missing <<<NEW ... NEW>>> block")
+        elif typ == "read_file":
+            act.path = f.get("PATH")
+            if not act.path:
+                errors.append("read_file: missing PATH")
+            for key, attr in (("START", "start"), ("END", "end")):
+                if key in f:
+                    try:
+                        setattr(act, attr, int(f[key]))
+                    except ValueError:
+                        errors.append(f"read_file: {key} must be an integer, got {f[key]!r}")
+        elif typ == "get_playbook":
+            act.name = f.get("NAME")
+            if not act.name:
+                errors.append("get_playbook: missing NAME")
+        elif typ == "finish":
+            act.summary = f.get("SUMMARY")
+            if act.summary is None:
+                errors.append("finish: missing SUMMARY")
+        actions.append(act)
+    return actions, errors
+
+
+def _parse_pass(text: str, strict: bool) -> tuple[bool, list[Action], list[str], str, bool]:
+    raw, stray, errors, unterm = _scan(text, strict=strict)
+    if len(raw) > MAX_ACTIONS_PER_TURN:
+        errors = errors + [f"too many actions ({len(raw)}); the maximum is "
+                           f"{MAX_ACTIONS_PER_TURN} per turn"]
+    actions, aerr = _to_actions(raw)
+    ok = (not errors) and (not unterm) and (not aerr) and bool(actions)
+    return ok, actions, (errors + aerr), stray, unterm
+
+
+def parse(text: str) -> ParseResult:
+    """Parse a model turn. Strict pass first; one tolerant pass if strict fails."""
+    if text is None:
+        return ParseResult(ok=False, errors=["empty response"])
+
+    ok, actions, errors, stray, unterm = _parse_pass(text, strict=True)
+    if ok:
+        return ParseResult(ok=True, actions=actions, stray_text=stray)
+
+    ok2, actions2, errors2, stray2, unterm2 = _parse_pass(text, strict=False)
+    if ok2:
+        return ParseResult(ok=True, actions=actions2, stray_text=stray2, tolerant_pass_used=True)
+
+    final_errors = errors or errors2 or ["no ACTION block found in the response"]
+    return ParseResult(ok=False, actions=actions or actions2, errors=final_errors,
+                       stray_text=stray or stray2, unterminated=unterm or unterm2)
+
+
+def format_help(problems: list[str]) -> str:
+    """The controller message shown to the model after a parse failure."""
+    lines = [
+        "Your last response could not be understood. You must answer with ACTION blocks "
+        "in exactly this format and nothing else (commentary outside blocks is ignored).",
+        "",
+        PROTOCOL_TEXT,
+        "",
+        "Problems found in your last response:",
+    ]
+    lines += [f"- {p}" for p in problems]
+    lines += ["", "Re-send ONLY the ACTION blocks you meant to send, in this format."]
+    return "\n".join(lines)
+
+
+def render_action(a: Action) -> str:
+    """Rebuild an ACTION block from an Action (for traces/tests)."""
+    out = [f"ACTION: {a.type}"]
+    if a.path is not None:
+        out.append(f"PATH: {a.path}")
+    if a.body is not None:
+        out += ["<<<BODY", a.body, "BODY>>>"]
+    if a.old is not None:
+        out += ["<<<OLD", a.old, "OLD>>>"]
+    if a.new is not None:
+        out += ["<<<NEW", a.new, "NEW>>>"]
+    if a.start is not None:
+        out.append(f"START: {a.start}")
+    if a.end is not None:
+        out.append(f"END: {a.end}")
+    if a.name is not None:
+        out.append(f"NAME: {a.name}")
+    if a.summary is not None:
+        out.append(f"SUMMARY: {a.summary}")
+    return "\n".join(out)

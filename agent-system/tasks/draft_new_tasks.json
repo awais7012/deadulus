@@ -1,0 +1,22 @@
+{
+  "note": "DRAFT tasks for user review. Not runnable by the batch driver until status is changed to 'approved' and they are split into tasks/<id>.json. Written to the same wording style as the p3 / V1-V5 react prompts.",
+  "status": "DRAFT-for-user-review",
+  "tasks": [
+    {
+      "id": "dev-portfolio-1",
+      "set": "dev",
+      "site_type": "portfolio",
+      "output_format_ref": "react",
+      "prompt": "Make a personal portfolio website in React JS for a frontend developer: a hero with the name, role and a call-to-action button, an about section, a projects grid with 3 sample projects (title, description, tags, link), a skills list grouped by category, and a contact form with name, email and message fields plus validation. It should be good in UI and UX, responsive and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands.",
+      "checks": ["S1", "S2", "S3", "S4", "S5"]
+    },
+    {
+      "id": "dev-landing-1",
+      "set": "dev",
+      "site_type": "landing",
+      "output_format_ref": "react",
+      "prompt": "Make a landing page for a SaaS product in React JS: a hero with a headline, a subheadline and a primary call-to-action button, a features section with 4 feature cards (icon placeholder, title, description), a pricing section with 3 tiers (name, price, feature list, button), a short FAQ, and a footer with links. It should be good in UI and UX, responsive and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands.",
+      "checks": ["S1", "S2", "S3", "S4", "S5"]
+    }
+  ]
+}

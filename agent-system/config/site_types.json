@@ -1,0 +1,55 @@
+{
+  "note": "Deterministic keyword router + playbook/check selection. The router maps task text to exactly one site-* playbook, always adds the design-* playbooks, and adds the behaviour-* playbooks listed for the chosen site type. The smoke section says which checks apply.",
+  "design_playbooks": ["design-layout", "design-typography", "design-responsive", "design-colour"],
+  "behaviour_by_type": {
+    "ecommerce": ["behaviour-state", "behaviour-forms", "behaviour-states"],
+    "portfolio": ["behaviour-state", "behaviour-forms"],
+    "landing": ["behaviour-state", "behaviour-forms"],
+    "dashboard": ["behaviour-state", "behaviour-forms", "behaviour-states"],
+    "blog": ["behaviour-state"],
+    "other": ["behaviour-state"]
+  },
+  "precedence": ["ecommerce", "dashboard", "portfolio", "landing", "blog"],
+  "types": {
+    "ecommerce": {
+      "site_playbook": "site-ecommerce",
+      "keywords": ["shop", "store", "storefront", "cart", "product", "products", "ecommerce", "e-commerce", "checkout", "buy", "price", "prices", "catalog", "catalogue", "bag", "basket", "order", "inventory", "stock"],
+      "smoke_sections": 6,
+      "smoke_check": "six_items"
+    },
+    "dashboard": {
+      "site_playbook": "site-dashboard",
+      "keywords": ["dashboard", "analytics", "admin", "metrics", "kpi", "stats", "statistics", "chart", "charts", "table", "sidebar", "panel"],
+      "smoke_sections": 3,
+      "smoke_check": "three_sections"
+    },
+    "portfolio": {
+      "site_playbook": "site-portfolio",
+      "keywords": ["portfolio", "resume", "cv", "personal", "personal site", "about me", "projects", "hire", "freelance", "skills"],
+      "smoke_sections": 3,
+      "smoke_check": "three_sections"
+    },
+    "landing": {
+      "site_playbook": "site-landing",
+      "keywords": ["landing", "landing page", "launch", "startup", "saas", "waitlist", "signup", "sign up", "hero", "call to action", "cta", "pricing page"],
+      "smoke_sections": 3,
+      "smoke_check": "three_sections"
+    },
+    "blog": {
+      "site_playbook": "site-generic",
+      "keywords": ["blog", "article", "articles", "post", "posts", "news", "magazine"],
+      "smoke_sections": 3,
+      "smoke_check": "three_sections"
+    }
+  },
+  "fallback": {
+    "site_playbook": "site-generic",
+    "site_type": "other",
+    "smoke_sections": 3,
+    "smoke_check": "three_sections"
+  },
+  "smoke_checks": {
+    "always": ["S1", "S2", "S3", "S4", "S5"],
+    "ecommerce_only": ["E-a", "E-b", "E-c"]
+  }
+}

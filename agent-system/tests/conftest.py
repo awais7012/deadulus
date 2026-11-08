@@ -1,0 +1,125 @@
+import sys
+import shutil
+from pathlib import Path
+
+import pytest
+
+AGENT_DIR = Path(__file__).resolve().parent.parent          # agent-system
+REPO_ROOT = AGENT_DIR.parent                                # langchain-baseline
+for p in (str(AGENT_DIR), str(REPO_ROOT)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+from daedalus_agent import checks, config as cfg  # noqa: E402
+from daedalus_agent import sandbox as sandbox_mod  # noqa: E402
+from daedalus_agent.ollama_client import ChatResponse  # noqa: E402
+
+
+class FakeModel:
+    """A scripted model: pops one canned response per call. Matches OllamaClient.chat.
+
+    A response may be a plain string (done_reason="stop") or a dict with keys
+    content / done_reason.
+    """
+
+    def __init__(self, responses, version="0.40.15"):
+        self.responses = list(responses)
+        self.calls = 0
+        self.version_str = version
+        self.sent = []
+
+    def version(self):
+        return self.version_str
+
+    def chat(self, messages, *, model, options=None, fmt=None, retries=None, **kw):
+        self.calls += 1
+        self.sent.append(messages)
+        item = self.responses.pop(0) if self.responses else ""
+        if isinstance(item, dict):
+            content = item.get("content", "")
+            done = item.get("done_reason", "stop")
+        else:
+            content, done = item, "stop"
+        return ChatResponse(content=content, model=model, prompt_eval_count=100,
+                            eval_count=50, eval_duration_ns=10 ** 6, load_duration_ns=10 ** 5,
+                            total_duration_ns=2 * 10 ** 6, done_reason=done, wall_seconds=0.01)
+
+
+def make_fake_template(root: Path) -> Path:
+    t = root / "template"
+    (t / "src").mkdir(parents=True, exist_ok=True)
+    (t / "src" / "main.jsx").write_text("import App from './App.jsx'\nexport default App\n")
+    (t / "src" / "App.jsx").write_text("export default function App(){ return null }\n")
+    (t / "src" / "index.css").write_text("body { margin: 0; }\n")
+    (t / "index.html").write_text("<!doctype html><html><body><div id=root></div></body></html>\n")
+    (t / "package.json").write_text('{"name":"fake","private":true}\n')
+    (t / "vite.config.js").write_text("export default {}\n")
+    return t
+
+
+@pytest.fixture
+def fake_env(tmp_path, monkeypatch):
+    """Patch the project lifecycle so no npm/playwright runs. Returns a dict of hooks."""
+    template = make_fake_template(tmp_path)
+
+    def fake_prepare(project, template_dir=None, *a, **k):
+        shutil.copytree(str(template), str(project), dirs_exist_ok=True)
+
+    monkeypatch.setattr(checks, "prepare_react_project", fake_prepare)
+    monkeypatch.setattr(sandbox_mod, "prepare_react_project", fake_prepare)
+
+    def fake_create(self):
+        fake_prepare(self.project_dir)
+        return self
+
+    monkeypatch.setattr(sandbox_mod.Sandbox, "create", fake_create)
+
+    state = {"check_ok": True, "check": None, "results": []}
+
+    def _make_dist(project):
+        dist = Path(project) / "dist"
+        dist.mkdir(parents=True, exist_ok=True)
+        (dist / "index.html").write_text("<!doctype html><html><body>fake</body></html>")
+
+    def _next_ok():
+        if state["results"]:
+            return bool(state["results"].pop(0))
+        return bool(state["check_ok"])
+
+    def fake_check_project(project, *, template_dir=None, npm="npm", with_runtime=True):
+        if state["check"] is not None:
+            return state["check"]
+        if _next_ok():
+            _make_dist(project)
+            return checks.CheckOutcome(ok=True, stage="ok", build_ok=True, gate_ok=True,
+                                       forbidden_ok=True, runtime_ok=True)
+        return checks.CheckOutcome(ok=False, stage="build", build_ok=False,
+                                   errors=["error: boom (build)"])
+
+    monkeypatch.setattr(checks, "check_project", fake_check_project)
+
+    def fake_check_react(project, npm="npm"):
+        if _next_ok():
+            _make_dist(project)
+            return checks.CheckResult(ok=True, stage="ok", log_text="fake ok\n")
+        return checks.CheckResult(ok=False, stage="build", log_text="fake fail\n",
+                                  error_text="error: boom")
+
+    monkeypatch.setattr(checks, "check_react", fake_check_react)
+    return {"template": template, "state": state}
+
+
+@pytest.fixture
+def run_opts(tmp_path):
+    from daedalus_agent import arms as arms_mod
+
+    def _make(task_id="dev-ecom-V1", arm="A3", trial=1, responses=None, version="0.40.15",
+              allow_placeholders=True):
+        model = FakeModel(responses or [], version=version)
+        opts = arms_mod.RunOpts(
+            arm=arm, task=cfg.load_task(task_id), trial=trial,
+            runs_root=tmp_path / "runs", repo_root=REPO_ROOT,
+            config=cfg.load_config(), client=model, allow_placeholders=allow_placeholders,
+            echo=False, npm="npm", nm_cache=None)
+        return opts, model
+    return _make

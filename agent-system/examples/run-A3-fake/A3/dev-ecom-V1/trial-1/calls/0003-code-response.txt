@@ -1,0 +1,14 @@
+ACTION: write_file
+PATH: src/data.js
+<<<BODY
+export const products = [{ id: 1, name: 'Light Roast', price: 12.0 }]
+BODY>>>
+
+ACTION: write_file
+PATH: src/App.jsx
+<<<BODY
+import { products } from './data.js'
+export default function App(){ return null }
+BODY>>>
+
+ACTION: check

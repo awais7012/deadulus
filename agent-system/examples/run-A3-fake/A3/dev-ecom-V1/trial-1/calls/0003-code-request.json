@@ -1,0 +1,22 @@
+{
+  "call_id": "0003",
+  "label": "code",
+  "model": "qwen2.5-coder:7b",
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 12288,
+    "num_predict": 6144,
+    "seed": 1
+  },
+  "format": null,
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an expert React engineer working inside a small Vite + React project. You work only through actions. Each turn, output one or more ACTION blocks in the exact format below and nothing else.\n\nACTION: write_file\nPATH: src/App.jsx\n<<<BODY\n...full file content...\nBODY>>>\n\nACTION: edit_file\nPATH: src/App.jsx\n<<<OLD\nexact text to replace (must match exactly once)\nOLD>>>\n<<<NEW\nreplacement text\nNEW>>>\n\nACTION: read_file\nPATH: src/App.jsx\nSTART: 1\nEND: 80\n\nACTION: list_files\nACTION: check\nACTION: run_smoke\n\nACTION: get_playbook\nNAME: design-responsive\n\nACTION: finish\nSUMMARY: one line\n\nRules:\n- Follow the site plan. Write shared data and state first, then components, then App.jsx last.\n- Never write src/main.jsx, index.html or package.json.\n- Use only the CSS variables of the chosen palette. Layouts must work at 375 px and 1280 px wide.\n- Never show NaN or undefined. Every button must do something.\n- After writing all planned files, call check. Fix errors with edit_file. Call run_smoke once check passes. Call finish only after a passing check.\n\n\nBRIEF\nSITE_TYPE: ecommerce\nGOAL: coffee shop storefront\nMUST_HAVE:\n- 8 products\n- add to cart\n- cart panel\nSTYLE: none stated\n\nSITE PLAN (JSON)\n{\n  \"site_type\": \"ecommerce\",\n  \"title\": \"Coffee Shop\",\n  \"sections\": [\n    {\n      \"id\": \"products\",\n      \"purpose\": \"product grid\"\n    },\n    {\n      \"id\": \"cart\",\n      \"purpose\": \"cart panel\"\n    }\n  ],\n  \"components\": [\n    {\n      \"name\": \"Card\",\n      \"file\": \"src/Card.jsx\",\n      \"purpose\": \"product card\"\n    }\n  ],\n  \"data\": [\n    {\n      \"name\": \"products\",\n      \"fields\": [\n        \"name\",\n        \"price\"\n      ],\n      \"example_count\": 8\n    }\n  ],\n  \"interactions\": [\n    \"add to cart\",\n    \"remove item\"\n  ],\n  \"state\": [\n    \"cart items\"\n  ],\n  \"playbooks\": [\n    \"site-ecommerce\",\n    \"design-layout\"\n  ],\n  \"palette\": \"warm-coffee\",\n  \"files\": [\n    {\n      \"path\": \"src/data.js\",\n      \"purpose\": \"data\"\n    },\n    {\n      \"path\": \"src/App.jsx\",\n      \"purpose\": \"app\"\n    }\n  ]\n}\n\nPALETTE (use only these variables)\n:root { --color-bg: #faf6f1; --color-surface: #ffffff; --color-text: #3a2b23; --color-muted: #8a7566; --color-accent: #8b5e34; --color-accent-soft: #f0e2d4; --color-border: #e6d8ca; }\n\n### playbook: site-ecommerce\nPLACEHOLDER - text to be supplied\n\n### playbook: design-layout\nPLACEHOLDER - text to be supplied\n\nFILES UNDER src/ (path bytes sha8)\n  src/App.jsx 45 c7b2da3e\n  src/index.css 7 2708d73b\n  src/main.jsx 47 185ffd7a"
+    },
+    {
+      "role": "user",
+      "content": "Make an e-commerce storefront for a coffee shop in React JS: a grid of 8 products (name, roast level (light, medium or dark), weight, price, image placeholder), add to cart, a cart panel where quantity can be increased, decreased and items removed, and a running total. Roast-level filter chips above the grid filter the products by roast level. It should be good in UI and UX and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands."
+    }
+  ]
+}

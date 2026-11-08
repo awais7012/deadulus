@@ -1,0 +1,22 @@
+{
+  "call_id": "0001",
+  "label": "brief",
+  "model": "qwen2.5-coder:7b",
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 12288,
+    "num_predict": 768,
+    "seed": 1
+  },
+  "format": null,
+  "messages": [
+    {
+      "role": "system",
+      "content": "You restate a website request as a short structured brief. Output exactly this format and nothing else.\n\nSITE_TYPE: one of ecommerce | portfolio | landing | dashboard | blog | other\nGOAL: one sentence\nMUST_HAVE:\n- feature the user asked for (3 to 8 lines)\nSTYLE: one short line, or \"none stated\"\n\nRules:\n- Use only what the request says. Do not invent features.\n- If the request is unclear, choose the closest SITE_TYPE and say so in GOAL.\n\nExample request: \"Make a site for my bakery with a menu and opening hours.\"\nSITE_TYPE: landing\nGOAL: A one-page site for a bakery showing its menu and opening hours.\nMUST_HAVE:\n- menu with items and prices\n- opening hours\n- contact details\nSTYLE: none stated\n"
+    },
+    {
+      "role": "user",
+      "content": "Make an e-commerce storefront for a coffee shop in React JS: a grid of 8 products (name, roast level (light, medium or dark), weight, price, image placeholder), add to cart, a cart panel where quantity can be increased, decreased and items removed, and a running total. Roast-level filter chips above the grid filter the products by roast level. It should be good in UI and UX and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands."
+    }
+  ]
+}

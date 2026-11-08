@@ -1,0 +1,72 @@
+{
+  "note": "Single source of truth for the Daedalus agent system. Everything that affects a run is hashed by config.py and recorded in every run's trace run_start event. Change a value here and every future run records a new config hash.",
+  "model": "qwen2.5-coder:7b",
+  "model_slug": "qwen2.5-coder-7b",
+  "ollama_base_url": "http://localhost:11434",
+  "ollama_version_pin": "0.40.15",
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 12288,
+    "seed_rule": "seed = trial number"
+  },
+  "num_predict": {
+    "brief": 768,
+    "plan": 2048,
+    "code": 6144,
+    "repair": 3072,
+    "debug": 3072,
+    "default": 3072
+  },
+  "request": {
+    "stream": false,
+    "timeout_seconds": 1800,
+    "transport_retries": 2
+  },
+  "budgets": {
+    "max_model_calls": 14,
+    "max_tool_actions": 40,
+    "max_repair_rounds": 4,
+    "max_turns_per_stage": 8,
+    "max_wall_seconds": 1500,
+    "rollback_after_same_error": 2,
+    "playbook_calls": 3
+  },
+  "protocol": {
+    "max_actions_per_turn": 6,
+    "max_format_retries_per_turn": 1,
+    "invalid_turns_to_fail_stage": 3
+  },
+  "tools": {
+    "max_file_bytes": 61440,
+    "max_files": 40,
+    "read_max_lines": 120,
+    "write_extensions": [".jsx", ".js", ".css", ".json"],
+    "protected_files": ["src/main.jsx", "index.html", "package.json"],
+    "protected_globs": ["vite.config.js", "vite.config.ts", "vite.config.mjs", "*.lock.json"],
+    "src_root": "src"
+  },
+  "context": {
+    "reserve_tokens": 500,
+    "chars_per_token": 4
+  },
+  "sandbox": {
+    "npm_timeout_seconds": 900,
+    "build_timeout_seconds": 420,
+    "run_npm_install_on_create": true
+  },
+  "smoke": {
+    "timeout_ms": 9000,
+    "viewport_widths": [375, 1280]
+  },
+  "batch": {
+    "cooldown_seconds": 20
+  },
+  "paths": {
+    "template": "runner/.cache/vite-react",
+    "runs": "agent-system/runs",
+    "stages": "agent-system/config/stages",
+    "playbooks": "agent-system/config/playbooks",
+    "schemas": "agent-system/schemas",
+    "tasks": "agent-system/tasks"
+  }
+}

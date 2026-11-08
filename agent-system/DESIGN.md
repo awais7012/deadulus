@@ -1,0 +1,95 @@
+# DESIGN
+
+Stage-0 design record. Written before code; updated to match what was built.
+
+## What is reused from where (nothing copied, nothing in `runner/` modified)
+
+| need | reused from | how |
+|---|---|---|
+| fresh project from the pristine Vite template | `runner/check.py::prepare_react_project` | imported, `copytree` excluding `node_modules/dist/.git` |
+| npm install / build invocation | `runner/check.py::_run` (as `checks.run_cmd`) | imported; argument list + timeout + cwd |
+| build + TEMPLATE_DEFAULT gate | `runner/check.py::check_react`, `template_default_gate` | A1/A2 call `check_react`; A3/A3m `check_project` calls `_run` + `template_default_gate` |
+| headless 404 / console / page-error rule | `runner/check.py::playwright_findings`, `serve` | imported and called after the build |
+| baseline output-format extraction | `runner/extract.py::extract` | imported (`checks.extract_text`); A1/A2 use it |
+| verbatim-error repair prefix, 3-attempt cap | `runner/run.py::REPAIR_PREFIX`, `MAX_ATTEMPTS` | re-declared identically in `arms.py` (the constants, not the langchain loop) |
+| template location | `runner/.cache/vite-react` | referenced by path (`checks.DEFAULT_TEMPLATE`) |
+
+**Not reused:** `runner/run.py`'s LangChain client. A1/A2 drive the model through this
+project's own HTTP client, which sends the same Ollama options. The output format, the
+extractor, the build, the gate and the 3-attempt repair loop are the baseline's; only the
+transport differs. This is the closest achievable match to "the same harness path".
+
+**New adapter in `checks.py`:** a "forbidden-import" scan. The spec says `check()` does
+"build + TEMPLATE_DEFAULT gate + forbidden imports + 404 check (reuse runner/check.py)",
+but the baseline has no named forbidden-import check. We define it as: any bare module
+specifier in `src/**` other than `react` / `react-dom` / `react/jsx-runtime` /
+`react/jsx-dev-runtime` (relative and `#` imports are allowed). This matches the plan
+rule "use only react and react-dom".
+
+## Module list
+
+| module | responsibility |
+|---|---|
+| `config.py` | load config/site-types/tasks; sha256 every config, stage prompt, playbook, schema, task, and the smoke file; closed lists; palette parser |
+| `ollama_client.py` | HTTP client (`/api/version`, `/api/chat` stream=false); version pin; transport-only retries; response timing block |
+| `trace.py` | the tracer (built first): append-only `trace.jsonl`, `run.log` mirror, summary builder, schema validation helper |
+| `results.py` | write-once guard for every result file; `trial.json` builder (baseline superset) |
+| `sandbox.py` | fresh project per run; shared `node_modules` cache; `src/` snapshots + rollback |
+| `protocol.py` | the text action protocol: parser (strict then one tolerant pass) + the one canonical protocol text |
+| `tools.py` | the 8 tools + all guards + reason codes |
+| `checks.py` | adapters over `runner/check.py`; `check_project`; forbidden-import scan; smoke adapter |
+| `context.py` | named-part context builder + trimmer with token accounting |
+| `stages.py` | budgets, `ModelRunner` (call artifacts + timings), brief/plan calls, the tool loop |
+| `arms.py` | A1/A2/A3/A3m orchestration + finalisation + summary |
+| `router.py` | deterministic keyword router + playbook selection |
+| `selector.py` | A4 stub: `select_best` by valid → smoke score → fewest check errors |
+| `cli.py` | `run`, `batch` (cooldown, `--resume`), `unload`, `capabilities`, `version` |
+
+## The failure taxonomy (closed list)
+
+`format`, `truncated`, `context_overflow`, `build`, `gate`, `runtime`, `smoke`,
+`guard_violation`, `budget`, `model_error`, `version_drift`.
+
+`trial.json.failure_stage` uses this list; `summary.json.status` is one of
+`PASS`, `FAIL`, `BUDGET_EXHAUSTED`, `REFUSED_PLACEHOLDER`.
+
+## Open questions, and the default chosen (per "pick the more conservative option")
+
+1. **A "turn" = one model call.** A turn is invalid if its output does not parse.
+   3 invalid turns in a row → stage fails `format`. One format-help retry is sent after
+   each parse failure (`protocol.format_help`), and a `format_retry` event is logged.
+2. **A parse failure executes nothing.** Structural/field errors (missing PATH,
+   unterminated `<<<BODY`, unknown action, >6 actions) fail the whole turn; the model
+   re-sends. Conservative over partial execution. Tool *guard* refusals (protected file,
+   etc.) are different: actions run in order and execution stops at the first refusal.
+2b. **`>6` actions per turn is a parse failure**, not a silent truncation.
+3. **"Passed" = the final build+gate+runtime check passes and no file changed since the
+   last passing check.** This matches the baseline's meaning of "passed" and makes the
+   arms comparable. `finish` is the model's signal, but validity is decided by the check.
+4. **Budget exhaustion** ends the run with `status=BUDGET_EXHAUSTED`; the artifact is the
+   last passing snapshot if one exists (restored before the final check), otherwise the
+   last state. The run is flagged.
+5. **A3 shared context** is implemented as one context whose system is the code prompt;
+   brief and plan instructions are delivered as user messages in the same history
+   (`ctx-main`). **A3m** uses four contexts (`ctx-brief`, `ctx-plan`, `ctx-code`,
+   `ctx-debug`); the code context receives the plan JSON (structured), never the brief
+   role's messages. Only context separation differs; prompts and budgets are identical.
+6. **`--allow-placeholders`** marks a run `MECHANICS_ONLY`; without it, a run whose
+   router/planner selects a placeholder playbook is refused before any call.
+7. **Role of `check` vs `finish`:** smoke does not gate `finish` (only `check` does), but
+   the smoke score is recorded for analysis.
+8. **`num_predict` per stage** lives in `config/agent_config.json`
+   (brief 768, plan 2048, code 6144, repair 3072, debug 3072).
+
+## Hashing / reproducibility
+
+`config.py::manifest_hashes()` hashes every config file, stage prompt, playbook, schema,
+task, and `evaluation_agent/smoke_v2.py`. Every run records these plus the Ollama version
+in its `run_start` event, so a run is tied to the exact inputs that produced it.
+`agent-system/MANIFEST.json` holds the current flat hash map.
+
+## Ollama pin
+
+Pinned to **0.40.15** (the version installed when this build was made). Every run calls
+`/api/version` before its first call; a mismatch raises `VersionDriftError` and the run
+stops (this guard exists because Ollama auto-updated twice in earlier work).

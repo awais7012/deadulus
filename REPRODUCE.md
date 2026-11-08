@@ -164,3 +164,29 @@ result.**
    re-derive conclusions from them; use `results-fixed/`.
 8. **Wall-clock and cost figures.** Machine load, model load time and OpenRouter pricing tiers
    change. Cost was computed from catalogue prices where the API did not report it.
+
+---
+
+## Agent system (Daedalus) — `agent-system/`
+
+```bash
+cd agent-system
+../.venv/bin/python -m pip install -r requirements.txt   # requests, jsonschema, pytest, playwright
+../.venv/bin/python -m pytest tests -q                   # full suite; only smoke_v2 launches Chromium
+
+../.venv/bin/python -m daedalus_agent capabilities       # log the format-schema + `ollama show` probe
+../.venv/bin/python -m daedalus_agent run   --arm A3 --task dev-ecom-V1 --trial 1 --allow-placeholders
+../.venv/bin/python -m daedalus_agent batch --arms A1,A2,A3,A3m --tasks dev-ecom-V1 --trials 1 \
+    --allow-placeholders --cooldown 20 --resume
+../.venv/bin/python -m daedalus_agent unload             # ollama stop <model>
+
+../.venv/bin/python tools_cli/summarize_trace.py runs/A3/dev-ecom-V1/trial-1
+../.venv/bin/python tools_cli/trace_to_html.py   runs/A3/dev-ecom-V1/trial-1
+../.venv/bin/python tools_cli/runs_to_csv.py      runs
+```
+
+A checked-in FakeModel example (no model, no npm) is under
+`agent-system/examples/run-A3-fake/`. The Ollama version is pinned to **0.40.15**; a mismatch stops
+the run before the first call. Results are write-once; `--resume` renames a half-written run folder
+to `<name>.incomplete-<timestamp>` rather than deleting it.
+

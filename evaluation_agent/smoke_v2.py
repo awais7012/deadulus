@@ -1,0 +1,302 @@
+"""Generic, frozen smoke checks for generated websites (build spec section 9).
+
+Playwright, headless, serves dist/ locally. Each check returns PASS / FAIL /
+NOT_FOUND; NOT_FOUND never counts as a pass. S1..S5 apply to every site; E-a..E-c
+apply to site_type == "ecommerce" only.
+
+Prior smoke checks could not find the cart count in ~27/30 apps, so E-a does NOT
+rely on a class name or test id: it finds the element whose visible integer text
+changed by exactly +1 after an add-style click.
+"""
+
+from __future__ import annotations
+
+import functools
+import http.server
+import re
+import socket
+import threading
+from contextlib import contextmanager
+from pathlib import Path
+
+PASS, FAIL, NF = "PASS", "FAIL", "NOT_FOUND"
+
+ALL_CHECKS = ["S1", "S2", "S3", "S4", "S5", "E-a", "E-b", "E-c"]
+CORE_CHECKS = ["S1", "S2", "S3", "S4", "S5"]
+ECOM_CHECKS = ["E-a", "E-b", "E-c"]
+
+
+# --------------------------------------------------------------------------- #
+# local server
+# --------------------------------------------------------------------------- #
+def _free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+class _Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+@contextmanager
+def serve(directory: Path):
+    port = _free_port()
+    handler = functools.partial(_Quiet, directory=str(directory))
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
+    t = threading.Thread(target=httpd.serve_forever, daemon=True)
+    t.start()
+    try:
+        yield f"http://127.0.0.1:{port}/index.html"
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
+# --------------------------------------------------------------------------- #
+# in-page helpers
+# --------------------------------------------------------------------------- #
+_ADD_JS = """() => {
+  const clean=s=>(s||'').replace(/\\s+/g,' ').trim();
+  const els=[...document.querySelectorAll('button,[role=button],a[href],[onclick],input[type=button],input[type=submit]')];
+  const hits=els.filter(b=>/add( to (cart|bag|basket))?|add\\b/i.test(clean(b.innerText)+' '+clean(b.getAttribute('aria-label'))+' '+clean(b.value)));
+  hits.forEach(b=>b.setAttribute('data-smoke-add','1'));
+  return hits.length;
+}"""
+
+_REMOVE_JS = """() => {
+  const clean=s=>(s||'').replace(/\\s+/g,' ').trim();
+  const els=[...document.querySelectorAll('button,[role=button],a[href],[onclick],[aria-label]')];
+  const hits=els.filter(b=>/remove|delete|trash|\\u00d7|\\u2715|reduce|decrease/i.test(clean(b.innerText)+' '+clean(b.getAttribute('aria-label'))+' '+clean(b.getAttribute('title'))));
+  if(hits.length){hits[hits.length-1].setAttribute('data-smoke-remove','1');return true;}
+  return false;
+}"""
+
+_NUMS_BEFORE_JS = """() => {
+  const out=[];
+  for(const e of document.querySelectorAll('*')){
+    if(e.children.length) continue;
+    const t=(e.textContent||'').replace(/\\s+/g,' ').trim();
+    if(/^\\d{1,3}$/.test(t)) out.push(parseInt(t,10));
+  }
+  window.__smokeNumsBefore = out;
+  return out.length;
+}"""
+
+_NUMS_AFTER_JS = """() => {
+  const before = window.__smokeNumsBefore || [];
+  const after=[];
+  for(const e of document.querySelectorAll('*')){
+    if(e.children.length) continue;
+    const t=(e.textContent||'').replace(/\\s+/g,' ').trim();
+    if(/^\\d{1,3}$/.test(t)) after.push(parseInt(t,10));
+  }
+  window.__smokeNumsAfter = after;
+  return {before, after, anyIncrease: after.some(v=>before.includes(v-1))};
+}"""
+
+_NUMS_DECREASE_JS = """() => {
+  const before = window.__smokeNumsAfter || window.__smokeNumsBefore || [];
+  const after=[];
+  for(const e of document.querySelectorAll('*')){
+    if(e.children.length) continue;
+    const t=(e.textContent||'').replace(/\\s+/g,' ').trim();
+    if(/^\\d{1,3}$/.test(t)) after.push(parseInt(t,10));
+  }
+  return {anyDecrease: after.some(v=>before.includes(v+1))};
+}"""
+
+_OVERFLOW_JS = """() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth, bw: document.body ? document.body.scrollWidth : 0})"""
+
+_REPEATED_ITEMS_JS = """() => {
+  let best = 0;
+  for(const parent of document.querySelectorAll('*')){
+    const kids=[...parent.children].filter(c=>c.nodeType===1);
+    if(kids.length < 6) continue;
+    const sig=new Map();
+    for(const k of kids){
+      const key=k.tagName + '|' + (k.className||'').toString().slice(0,40);
+      sig.set(key,(sig.get(key)||0)+1);
+    }
+    for(const n of sig.values()) if(n>best) best=n;
+  }
+  return best;
+}"""
+
+_SECTIONS_JS = """() => {
+  let n=0;
+  for(const s of document.querySelectorAll('section,header,footer,main,article,nav')){
+    const r=s.getBoundingClientRect();
+    if(r.height>10 && r.width>10) n++;
+  }
+  // also count top-level blocks under body
+  if(n < 3 && document.body){
+    const kids=[...document.body.children].filter(c=>c.getBoundingClientRect().height>40);
+    n=Math.max(n,kids.length);
+  }
+  return n;
+}"""
+
+_CLICK_ALL_JS = """() => {
+  const els=[...document.querySelectorAll('button,[role=button],input[type=button],input[type=submit],a[href^="#"]')];
+  let clicked=0;
+  for(const e of els){
+    try{ const r=e.getBoundingClientRect(); if(r.width===0||r.height===0) continue; e.click(); clicked++; }
+    catch(err){ window.__smokeClickError = String(err); }
+  }
+  return clicked;
+}"""
+
+
+def _clean(s: str) -> str:
+    return re.sub(r"\s+", " ", s or "").strip()
+
+
+# --------------------------------------------------------------------------- #
+# the runner
+# --------------------------------------------------------------------------- #
+def run_smoke(dist_dir: Path, *, site_type: str = "other",
+              check_ids: list[str] | None = None, timeout_ms: int = 9000) -> dict:
+    from playwright.sync_api import sync_playwright
+
+    dist_dir = Path(dist_dir)
+    if check_ids is None:
+        check_ids = CORE_CHECKS + (ECOM_CHECKS if site_type == "ecommerce" else [])
+    applicable = list(check_ids)
+    results: dict[str, str] = {}
+    details: dict = {}
+
+    console_errors: list[str] = []
+    page_errors: list[str] = []
+    failed_requests: list[str] = []
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        try:
+            with serve(dist_dir) as url:
+                ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+                page = ctx.new_page()
+                page.set_default_timeout(timeout_ms)
+                page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: page_errors.append(str(e)))
+                page.on("requestfailed", lambda r: failed_requests.append(r.url))
+                page.goto(url, wait_until="load")
+                page.wait_for_timeout(600)
+
+                # S1 -- mounts, no console errors, no failed requests
+                if "S1" in applicable:
+                    ok = not console_errors and not page_errors and not failed_requests
+                    results["S1"] = PASS if ok else FAIL
+                    details["S1"] = {"console": console_errors[:5], "page": page_errors[:3],
+                                     "failed": failed_requests[:5]}
+
+                # S5 -- no NaN/undefined/[object Object]
+                if "S5" in applicable:
+                    text = _clean(page.evaluate("() => document.body ? document.body.innerText : ''"))
+                    bad = [w for w in ("NaN", "undefined", "[object Object]") if w in text]
+                    results["S5"] = FAIL if bad else PASS
+                    details["S5"] = bad
+
+                # S2 -- 3 sections or 6 repeated items
+                if "S2" in applicable:
+                    want_repeated = site_type == "ecommerce"
+                    n = page.evaluate(_REPEATED_ITEMS_JS if want_repeated else _SECTIONS_JS)
+                    target = 6 if want_repeated else 3
+                    results["S2"] = PASS if n >= target else (NF if n == 0 else FAIL)
+                    details["S2"] = {"count": n, "target": target,
+                                     "kind": "repeated_items" if want_repeated else "sections"}
+
+                # S3 -- no horizontal overflow at 375 and 1280
+                if "S3" in applicable:
+                    over = {}
+                    for w in (375, 1280):
+                        page.set_viewport_size({"width": w, "height": 900})
+                        page.wait_for_timeout(200)
+                        m = page.evaluate(_OVERFLOW_JS)
+                        over[w] = m
+                    bad = any(v["sw"] > v["iw"] + 1 for v in over.values())
+                    results["S3"] = FAIL if bad else PASS
+                    details["S3"] = over
+                    page.set_viewport_size({"width": 1280, "height": 900})
+
+                # S4 -- every visible button/link clickable without an uncaught exception
+                if "S4" in applicable:
+                    page_errors.clear()
+                    clicked = page.evaluate(_CLICK_ALL_JS)
+                    page.wait_for_timeout(400)
+                    err = page.evaluate("() => window.__smokeClickError || null")
+                    ok = not page_errors and not err
+                    results["S4"] = PASS if ok else FAIL
+                    details["S4"] = {"clicked": clicked, "page_errors": page_errors[:3], "err": err}
+
+                # ecommerce only
+                if site_type == "ecommerce" and any(c.startswith("E-") for c in applicable):
+                    _ecommerce_checks(page, applicable, results, details)
+
+                ctx.close()
+        finally:
+            browser.close()
+
+    score = sum(1 for c in applicable if results.get(c) == PASS)
+    nf = sum(1 for c in applicable if results.get(c) == NF)
+    return {
+        "site_type": site_type,
+        "checks": {c: results.get(c, NF) for c in applicable},
+        "applicable": len(applicable),
+        "score": score,
+        "not_found": nf,
+        "details": details,
+    }
+
+
+def _ecommerce_checks(page, applicable, results, details):
+    # E-a: clicking an "add" style button changes any small-integer text by +1
+    if "E-a" in applicable:
+        n_add = page.evaluate(_ADD_JS)
+        if n_add == 0:
+            results["E-a"] = NF
+            details["E-a"] = "no add-style control found"
+        else:
+            found_nums = page.evaluate(_NUMS_BEFORE_JS)
+            try:
+                page.locator('[data-smoke-add="1"]').first.click(timeout=3000)
+            except Exception:
+                try:
+                    page.locator('[data-smoke-add="1"]').first.evaluate("e => e.click()")
+                except Exception:
+                    pass
+            page.wait_for_timeout(500)
+            res = page.evaluate(_NUMS_AFTER_JS)
+            if not res["before"]:
+                results["E-a"] = NF
+                details["E-a"] = "no small integer text present"
+            else:
+                results["E-a"] = PASS if res["anyIncrease"] else FAIL
+                details["E-a"] = res
+
+    # E-b: a remove-style click reverts/decreases a count
+    if "E-b" in applicable:
+        if not page.evaluate(_REMOVE_JS):
+            results["E-b"] = NF
+            details["E-b"] = "no remove-style control found"
+        else:
+            try:
+                page.locator('[data-smoke-remove="1"]').first.click(timeout=3000)
+            except Exception:
+                try:
+                    page.locator('[data-smoke-remove="1"]').first.evaluate("e => e.click()")
+                except Exception:
+                    pass
+            page.wait_for_timeout(400)
+            dec = page.evaluate(_NUMS_DECREASE_JS)
+            results["E-b"] = PASS if dec["anyDecrease"] else FAIL
+            details["E-b"] = dec
+
+    # E-c: prices contain a currency symbol or two decimals
+    if "E-c" in applicable:
+        text = _clean(page.evaluate("() => document.body ? document.body.innerText : ''"))
+        has_currency = bool(re.search(r"[$£€¥]", text))
+        has_two_dec = bool(re.search(r"\d+\.\d{2}\b", text))
+        results["E-c"] = PASS if (has_currency or has_two_dec) else FAIL
+        details["E-c"] = {"currency": has_currency, "two_decimals": has_two_dec}

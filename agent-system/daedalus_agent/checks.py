@@ -1,0 +1,209 @@
+"""Adapters over the frozen baseline harness (runner/check.py, runner/extract.py).
+
+Nothing in runner/ is modified. This module inserts runner/ on sys.path and calls
+the same functions the baseline used:
+
+  * prepare_react_project / build / TEMPLATE_DEFAULT gate / headless Chromium 404
+    rule  -> runner/check.py
+  * verbatim-output extraction -> runner/extract.py
+
+`check_project` is the tool-loop `check()`: build + gate + forbidden-import scan +
+the 404/runtime rule, with errors trimmed to <=5 errors of <=6 lines / 300 chars.
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from . import config as cfg
+
+RUNNER_DIR = cfg.REPO_ROOT / "runner"
+if str(RUNNER_DIR) not in sys.path:
+    sys.path.insert(0, str(RUNNER_DIR))
+
+import check as _check  # noqa: E402  (frozen baseline harness)
+import extract as _extract  # noqa: E402
+
+# Re-export the pieces everything else reuses.
+CheckResult = _check.CheckResult
+serve = _check.serve
+playwright_findings = _check.playwright_findings
+template_default_gate = _check.template_default_gate
+prepare_react_project = _check.prepare_react_project
+check_react = _check.check_react
+extract_text = _extract.extract
+ExtractionResult = _extract.ExtractionResult
+run_cmd = _check._run
+INSTALL_TIMEOUT = _check.INSTALL_TIMEOUT
+BUILD_TIMEOUT = _check.BUILD_TIMEOUT
+
+DEFAULT_TEMPLATE = cfg.REPO_ROOT / "runner" / ".cache" / "vite-react"
+
+MAX_ERRORS = 5
+MAX_ERR_LINES = 6
+MAX_ERR_CHARS = 300
+
+# Only these bare specifiers may be imported. Everything else that is not a
+# relative import is a forbidden import (no network, no extra packages).
+ALLOWED_BARE = {"react", "react-dom", "react-dom/client", "react/jsx-runtime",
+                "react/jsx-dev-runtime"}
+
+
+@dataclass
+class CheckOutcome:
+    ok: bool
+    stage: str
+    build_ok: bool = False
+    gate_ok: bool = False
+    forbidden_ok: bool = True
+    runtime_ok: bool = False
+    errors: list[str] = field(default_factory=list)
+    log_text: str = ""
+    duration_ms: int = 0
+    console_errors: list[str] = field(default_factory=list)
+    page_errors: list[str] = field(default_factory=list)
+    failed_requests: list[str] = field(default_factory=list)
+    bad_responses: list[str] = field(default_factory=list)
+    gate: dict = field(default_factory=dict)
+
+    @property
+    def n_errors(self) -> int:
+        return len(self.errors)
+
+    @property
+    def error_text(self) -> str:
+        return "\n".join(self.errors)
+
+
+def _trim(text: str) -> str:
+    text = (text or "").strip()
+    lines = text.splitlines()[:MAX_ERR_LINES]
+    return "\n".join(lines)[:MAX_ERR_CHARS]
+
+
+def cap_errors(errors: list[str]) -> list[str]:
+    """At most MAX_ERRORS errors, each trimmed to 6 lines / 300 chars."""
+    return [_trim(e) for e in errors[:MAX_ERRORS]]
+
+
+# --------------------------------------------------------------------------- #
+# forbidden imports
+# --------------------------------------------------------------------------- #
+def _iter_src_files(project_dir: Path):
+    src = Path(project_dir) / "src"
+    if not src.exists():
+        return []
+    return [p for p in src.rglob("*") if p.is_file() and p.suffix in (".js", ".jsx", ".ts", ".tsx", ".mjs")]
+
+
+def forbidden_imports(project_dir: Path) -> list[str]:
+    violations = []
+    for f in _iter_src_files(project_dir):
+        text = f.read_text(errors="replace")
+        for spec in _check._IMPORT_RE.findall(text):
+            if spec.startswith(".") or spec.startswith("/") or spec.startswith("#"):
+                continue
+            bare = spec
+            if bare in ALLOWED_BARE:
+                continue
+            violations.append(f"{f.relative_to(project_dir)}: forbidden import {spec!r}")
+    return violations
+
+
+# --------------------------------------------------------------------------- #
+# build + full check
+# --------------------------------------------------------------------------- #
+def build_project(project_dir: Path, npm: str = "npm") -> tuple[bool, str, int]:
+    code, out = _check._run([npm, "run", "build"], project_dir, _check.BUILD_TIMEOUT)
+    dist = Path(project_dir) / "dist"
+    ok = code == 0 and (dist / "index.html").exists()
+    if code == 0 and not ok:
+        out += "\n[build reported success but dist/index.html is missing]\n"
+    return ok, out, code
+
+
+def check_project(project_dir: Path, *, template_dir: Path | None = None,
+                  npm: str = "npm", with_runtime: bool = True) -> CheckOutcome:
+    """The tool-loop check(): build -> gate -> forbidden imports -> 404 rule."""
+    template_dir = Path(template_dir or DEFAULT_TEMPLATE)
+    project_dir = Path(project_dir)
+    t0 = time.monotonic()
+    log: list[str] = []
+    errors: list[str] = []
+
+    build_ok, build_out, code = build_project(project_dir, npm)
+    log += ["$ npm run build", f"exit code: {code}", build_out.rstrip(), ""]
+    if not build_ok:
+        errors = cap_errors([_trim(build_out)] if build_out.strip() else ["build failed"])
+        return CheckOutcome(ok=False, stage="build", build_ok=False, errors=errors,
+                            log_text="\n".join(log) + "\n",
+                            duration_ms=int((time.monotonic() - t0) * 1000))
+
+    gate = template_default_gate(project_dir, template_dir)
+    log += ["--- template / unreachable-code gate ---",
+            f"flagged={gate['flagged']} template_app={gate['template_app']} "
+            f"unreachable_code={gate['unreachable_code']}"]
+    if gate["flagged"]:
+        errors = cap_errors([f"TEMPLATE_DEFAULT: {gate['reason']}"])
+        return CheckOutcome(ok=False, stage="gate", build_ok=True, gate_ok=False,
+                            errors=errors, log_text="\n".join(log) + "\n", gate=gate,
+                            duration_ms=int((time.monotonic() - t0) * 1000))
+
+    viol = forbidden_imports(project_dir)
+    log += ["--- forbidden imports ---", f"violations={len(viol)}"]
+    if viol:
+        errors = cap_errors(viol)
+        return CheckOutcome(ok=False, stage="gate", build_ok=True, gate_ok=True,
+                            forbidden_ok=False, errors=cap_errors(viol),
+                            log_text="\n".join(log) + "\n", gate=gate,
+                            duration_ms=int((time.monotonic() - t0) * 1000))
+
+    outcome = CheckOutcome(ok=True, stage="ok", build_ok=True, gate_ok=True,
+                           forbidden_ok=True, runtime_ok=False, gate=gate,
+                           duration_ms=int((time.monotonic() - t0) * 1000))
+    if with_runtime:
+        dist = project_dir / "dist"
+        with serve(dist) as url:
+            res = playwright_findings(url)
+        log += ["--- headless Chromium (serving dist/) ---", res.log_text.rstrip()]
+        outcome.console_errors = res.console_errors
+        outcome.page_errors = res.page_errors
+        outcome.failed_requests = res.failed_requests
+        outcome.bad_responses = res.bad_responses
+        if not res.ok:
+            findings = res.console_errors + res.page_errors + res.failed_requests + res.bad_responses
+            outcome.ok = False
+            outcome.stage = "runtime"
+            outcome.errors = cap_errors(findings or ["runtime check failed"])
+        else:
+            outcome.runtime_ok = True
+            outcome.stage = "ok"
+    outcome.log_text = "\n".join(log) + "\n"
+    outcome.duration_ms = int((time.monotonic() - t0) * 1000)
+    return outcome
+
+
+def normalised_error_signature(outcome: CheckOutcome) -> str:
+    """A stable signature for 'the same error twice in a row' rollback rule."""
+    joined = " ".join(outcome.errors) or outcome.stage
+    joined = re.sub(r"\d+", "N", joined)
+    joined = re.sub(r"\s+", " ", joined).strip().lower()
+    return (outcome.stage + ": " + joined)[:300]
+
+
+# --------------------------------------------------------------------------- #
+# smoke
+# --------------------------------------------------------------------------- #
+def run_smoke(dist_dir: Path, *, site_type: str, check_ids: list[str] | None = None,
+              timeout_ms: int = 9000) -> dict:
+    """Generic smoke checks from evaluation_agent/smoke_v2.py."""
+    if str(cfg.REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(cfg.REPO_ROOT))
+    from evaluation_agent import smoke_v2
+
+    return smoke_v2.run_smoke(Path(dist_dir), site_type=site_type,
+                              check_ids=check_ids, timeout_ms=timeout_ms)

@@ -1,0 +1,115 @@
+# Daedalus agent system
+
+A build-and-evaluate system for a **small local model generating React websites**,
+built for a final-year project. It turns one prompt into a working Vite + React app
+through an explicit, fully-traced pipeline. Plain Python: no LangChain, no LangGraph,
+no agent framework — the control flow is ordinary Python so every step can be traced.
+
+Everything new lives in `agent-system/`. Nothing frozen was changed: `runner/*`,
+`evaluation/tests`, `evaluation/v2`, `config/prompts*.json` and the existing
+`results*` trees are read-only to this build. The new smoke suite is a separate
+folder, `evaluation_agent/`.
+
+## Why it exists
+
+Baseline results: small open models (qwen2.5-coder:7b, qwen3:8b, llama3.1:8b,
+deepseek-coder:6.7b) are far behind paid models at website generation. A generic
+system prompt did not help; an e-commerce-specific one did help qwen2.5-coder-7b
+(valid apps 15/15 vs 12/15, first-attempt 15/15 vs 9/15), because it told the model
+what such a site contains. This system does the same for **any** site type through
+short "playbooks" chosen by a planner (or a deterministic router), not one big domain
+prompt. It is built as a **ladder of arms** so each component's contribution can be
+measured.
+
+## The arms
+
+| Arm | Mode | Adds over the previous arm |
+|---|---|---|
+| **A1** | single_shot | Generic system prompt + playbooks chosen by a deterministic keyword router. No brief/plan/tools. Baseline output format + the existing extractor + the verbatim-error repair loop (max 3 attempts). |
+| **A2** | single_shot | + Brief stage + Plan stage. The planner's JSON spec picks the playbooks and a palette preset; the spec is injected into the coder prompt. Same baseline output format and repair loop. |
+| **A3** | tool_loop | + the 8 tools, the text action protocol, `check()`/`run_smoke()`, repair rounds, snapshots and rollback. **One shared message history** for brief → plan → code → repair. |
+| **A3m** | tool_loop | Same as A3 but with **separate contexts per role** (brief, plan, code, debug). Handoffs are built by code (plan JSON, file list with hashes, last check report), never free text. |
+| **A4** | (not built) | Best-of-n with selection. Only the `selector.py` stub exists. |
+
+**Known confound:** A1/A2 use the baseline output format (fenced code blocks + a
+`// filepath:` label, one shot) and A3/A3m use the action protocol. So A2 → A3 changes
+both the interface *and* the tools; the two effects cannot be separated in this build.
+This is disclosed, not fixed.
+
+## Playbooks
+
+Domain knowledge enters through short playbook files chosen by the planner/router.
+`config/playbooks/*.md` are **placeholders** until the user supplies the text. If a
+placeholder would be used and `--allow-placeholders` is not set, the run is refused;
+with the flag the run is marked `MECHANICS_ONLY` in `trial.json` and the trace and is
+never used in analysis. The six palette presets live as a machine-readable block inside
+`design-colour.md`; the planner picks a preset by name and the controller injects its
+CSS variables — the model never invents hex codes.
+
+## Layout
+
+```
+agent-system/
+  README.md DESIGN.md LOGGING.md requirements.txt
+  config/agent_config.json config/site_types.json
+  config/stages/{brief,plan,code,repair,debug,generic}.md
+  config/playbooks/*.md
+  schemas/plan.schema.json schemas/trace_event.schema.json
+  tasks/*.json                       # dev (V1-V3) + test (V4-V5) + draft_new_tasks.json
+  daedalus_agent/                    # the package (see DESIGN.md)
+  tools_cli/{summarize_trace,trace_to_html,runs_to_csv}.py
+  tests/                             # pytest suite (no model, no npm, no browser except smoke)
+  examples/run-A3-fake/              # a complete FakeModel run + summary.txt + trace.html
+  runs/                              # live results (created at run time)
+evaluation_agent/smoke_v2.py         # new generic smoke suite (frozen)
+```
+
+## Running
+
+```bash
+cd agent-system
+# unit + integration tests (no Ollama, no npm; smoke tests launch Chromium)
+../.venv/bin/python -m pytest tests -q
+
+# one run (mechanics only, since playbooks are placeholders)
+../.venv/bin/python -m daedalus_agent run --arm A3 --task dev-ecom-V1 --trial 1 --allow-placeholders
+
+# a batch with a 20 s cooldown, resumable, model unloaded at the end
+../.venv/bin/python -m daedalus_agent batch \
+    --arms A1,A2,A3,A3m --tasks dev-ecom-V1 --trials 1 \
+    --allow-placeholders --cooldown 20
+
+../.venv/bin/python -m daedalus_agent unload          # ollama stop <model>
+../.venv/bin/python -m daedalus_agent capabilities    # format-schema + ollama show, logged
+```
+
+`set=test` tasks are refused unless `--final` is passed.
+
+## Results layout
+
+```
+agent-system/runs/<arm>/<task_id>/trial-<n>/
+  final/src/            # final source
+  final/dist/           # built site (works with the existing blind-pack/gallery tools)
+  trace.jsonl           # one JSON event per line (append-only, flushed per event)
+  run.log               # human-readable mirror, also printed to console
+  summary.json          # per-agent and per-stage tables, status, failure stage
+  calls/                # 0007-code-request.json / 0007-code-response.txt (exact artifacts)
+```
+
+`trial.json` is a superset of the baseline trial keys (`valid`, attempts/rounds, gate
+result, ollama version, tokens, wall time) plus `arm`, `status`, `failure_stage`, `flags`.
+Every result file is written through a write-once guard: an existing result is never
+overwritten (the write is refused and logged); `--resume` renames a half-written run
+folder to `<name>.incomplete-<timestamp>` instead of deleting it.
+
+## Trace tooling
+
+```bash
+../.venv/bin/python tools_cli/summarize_trace.py  runs/A3/dev-ecom-V1/trial-1
+../.venv/bin/python tools_cli/trace_to_html.py    runs/A3/dev-ecom-V1/trial-1
+../.venv/bin/python tools_cli/runs_to_csv.py       runs
+```
+
+A worked example is checked in at `examples/run-A3-fake/A3/dev-ecom-V1/trial-1/`
+(`summary.txt`, `trace.html`, `runs.csv`).

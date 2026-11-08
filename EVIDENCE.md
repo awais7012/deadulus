@@ -156,3 +156,25 @@ NOT_FOUND counts are in `evaluation/sys-domain-report.md`.
   numbers come from `runner/paid_pilot_opus.py` (Antigravity) and a non-byte-identical harness —
   see "Executing tool per stage" and `logs/opus-runner-comparison.md`. Opus costs use a different
   basis (OpenRouter key spend delta) and are not comparable to the gpt catalogue-price costs.
+
+---
+
+## Agent system (Daedalus) — `agent-system/`
+
+An additive, separate build: a fully-traced pipeline that turns one prompt into a Vite + React app
+through a ladder of arms — A1/A2 (single-shot, baseline output format) and A3/A3m (tool loops with
+the text action protocol; A3m separates contexts per role), with an A4 `selector.py` stub. New files
+only: nothing in `runner/`, `evaluation/tests`, `evaluation/v2`, `config/prompts*.json` or the
+existing `results*` trees was modified. The new generic smoke suite is `evaluation_agent/smoke_v2.py`,
+kept outside the frozen suites.
+
+- Model `qwen2.5-coder:7b`, Ollama pinned to **0.40.15**, temperature 0.2, seed = trial, `num_ctx` 12288.
+- Playbooks are **placeholders** until supplied; a run that would use one without `--allow-placeholders`
+  is refused, and with the flag is flagged `MECHANICS_ONLY` (excluded from analysis).
+- Results: `agent-system/runs/<arm>/<task>/trial-<n>/` with `trace.jsonl`, `run.log`, `summary.json`,
+  `calls/`, `final/{src,dist}` and a `trial.json` that is a superset of the baseline keys.
+- `agent-system/MANIFEST.json` hashes every new file that can affect a run.
+- Build status: code, tests and tooling complete — the full suite passes with no model, no npm and no
+  browser (except the three smoke fixtures). A real-model mechanics-only smoke is the only generation
+  performed in this build.
+

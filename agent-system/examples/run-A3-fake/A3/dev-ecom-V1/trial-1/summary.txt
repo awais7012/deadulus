@@ -1,0 +1,66 @@
+# /Users/apple/coding/fyp-research/langchain-baseline/agent-system/examples/run-A3-fake/A3/dev-ecom-V1/trial-1
+status=PASS failure_stage=None mechanics_only=True events=43
+check_rounds=2 smoke_runs=0 rollbacks=0 snapshots=1
+
+seq    t_ms agent      context    stage    event: detail
+----------------------------------------------------------------------------------------------------
+[0001       4ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=A3 mechanics_only=True
+[0002       4ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003       4ms brief      ctx-main   brief   ] stage_start: stage=brief agent=brief
+[0004       4ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005       4ms brief      ctx-main   brief   ] model_call_start: call=0001 stage=brief num_predict=768 msgs=2
+[0006       4ms brief      ctx-main   brief   ] model_call_end: call=0001 in=120 out=60 done=stop 2ms est_err=247
+[0007       4ms brief      ctx-main   brief   ] stage_end: stage=brief status=ok 0ms
+[0008      39ms planner    ctx-main   plan    ] stage_start: stage=plan agent=planner
+[0009      39ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0010      39ms planner    ctx-main   plan    ] model_call_start: call=0002 stage=plan num_predict=2048 msgs=2
+[0011      39ms planner    ctx-main   plan    ] model_call_end: call=0002 in=120 out=60 done=stop 2ms est_err=1060
+[0012      44ms planner    ctx-main   plan    ] plan_validation: schema_ok=True errors=0 via=text
+[0013      44ms planner    ctx-main   plan    ] stage_end: stage=plan status=ok 5ms
+[0014      44ms controller ctx-main   -       ] playbook_inject: names=['site-ecommerce', 'design-layout'] tokens=0
+[0015      46ms coder      ctx-main   code    ] stage_start: stage=code agent=coder
+[0016      46ms coder      ctx-main   code    ] context_build: agent=coder parts=2 est_tokens=811
+[0017      46ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0018      46ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=6144 msgs=2
+[0019      46ms coder      ctx-main   code    ] model_call_end: call=0003 in=120 out=60 done=stop 2ms est_err=691
+[0020      46ms controller ctx-main   code    ] parse_result: ok=True actions=3 errors=0 tolerant=False stray=1
+[0021      46ms controller ctx-main   -       ] budget_update: tool_actions 1/40
+[0022      46ms coder      ctx-main   code    ] tool_call: write_file src/data.js (69 chars)
+[0023      47ms tool       ctx-main   code    ] tool_result: write_file ok=True reason=None 0.1 KB, syntax ok
+[0024      47ms controller ctx-main   -       ] budget_update: tool_actions 2/40
+[0025      47ms coder      ctx-main   code    ] tool_call: write_file src/App.jsx (81 chars)
+[0026      47ms tool       ctx-main   code    ] tool_result: write_file ok=True reason=None 0.1 KB, syntax ok
+[0027      47ms controller ctx-main   -       ] budget_update: tool_actions 3/40
+[0028      47ms coder      ctx-main   code    ] tool_call: check 
+[0029      47ms tool       ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0030      48ms controller ctx-main   code    ] snapshot: id=snap-1-d97e368c tree=d97e368c7be67c05c68baecb9f95742a26d749f64926cc3ad1c61639dc102689
+[0031      48ms tool       ctx-main   code    ] tool_result: check ok=True reason=None build + gate + runtime ok (0ms)
+[0032      48ms coder      ctx-main   code    ] context_build: agent=coder parts=4 est_tokens=916
+[0033      48ms controller ctx-main   -       ] budget_update: model_calls 4/14
+[0034      48ms coder      ctx-main   code    ] model_call_start: call=0004 stage=code num_predict=6144 msgs=4
+[0035      49ms coder      ctx-main   code    ] model_call_end: call=0004 in=120 out=60 done=stop 2ms est_err=796
+[0036      49ms controller ctx-main   code    ] parse_result: ok=True actions=1 errors=0 tolerant=False stray=0
+[0037      49ms controller ctx-main   -       ] budget_update: tool_actions 4/40
+[0038      49ms coder      ctx-main   code    ] tool_call: finish summary='done'
+[0039      49ms tool       ctx-main   code    ] tool_result: finish ok=True reason=None finished: done
+[0040      49ms coder      ctx-main   code    ] stage_end: stage=code status=PASS 2ms
+[0041      49ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0042      51ms controller ctx-main   -       ] note
+[0043      51ms controller ctx-main   -       ] run_end: status=PASS reason=done failure_stage=None
+
+per-agent
+agent        calls   tok_in  tok_out  model_ms  tools fmt_retry
+controller       0        0        0         0      0         0
+router           0        0        0         0      0         0
+brief            1      120       60         2      0         0
+planner          1      120       60         2      0         0
+coder            2      240      120         4      4         0
+tool             0        0        0         0      0         0
+
+per-stage
+stage        calls   tok_in  tok_out  model_ms  tools fmt_retry
+-                0        0        0         0      0         0
+brief            1      120       60         2      0         0
+plan             1      120       60         2      0         0
+code             2      240      120         4      4         0
+final            0        0        0         0      0         0

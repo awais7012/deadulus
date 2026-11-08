@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Fixture: good</title></head>
+<body>
+  <header><h1>Coffee Shop</h1></header>
+  <main>
+    <section id="products">
+      <article class="card"><h2>Light Roast</h2><p class="price">$12.00</p><button add>Add to cart</button></article>
+      <article class="card"><h2>Medium Roast</h2><p class="price">$13.00</p><button add>Add to cart</button></article>
+      <article class="card"><h2>Dark Roast</h2><p class="price">$14.00</p><button add>Add to cart</button></article>
+      <article class="card"><h2>Espresso</h2><p class="price">$15.00</p><button add>Add to cart</button></article>
+      <article class="card"><h2>Decaf</h2><p class="price">$11.00</p><button add>Add to cart</button></article>
+      <article class="card"><h2>Cold Brew</h2><p class="price">$16.00</p><button add>Add to cart</button></article>
+    </section>
+    <section id="cart">
+      <h2>Cart</h2>
+      <span id="count">0</span>
+      <button remove onclick="removeItem()">Remove</button>
+    </section>
+  </main>
+  <footer><p>Open 8-5</p></footer>
+  <script>
+    let count = 0;
+    document.querySelectorAll('button[add]').forEach(function(b){
+      b.addEventListener('click', function(){ count += 1; document.getElementById('count').textContent = count; });
+    });
+    function removeItem(){ if (count > 0) { count -= 1; document.getElementById('count').textContent = count; } }
+  </script>
+</body>
+</html>

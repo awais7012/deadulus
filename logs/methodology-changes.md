@@ -297,3 +297,35 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
 - WHY: the run was stopped deliberately mid-stage (laptop overheating, 2026-10-26) after 19 of 30
   cells, and it has to be resumable without re-generating or overwriting finished work.
 - DATE: 2026-10-26.
+
+## 2026-11-08 -- Daedalus agent system added (agent-system/): arms A1-A3m, tracing, smoke_v2
+- WHAT: a new, additive build under `agent-system/` (package + config + tasks + tools_cli + tests)
+  and a new smoke suite at `evaluation_agent/smoke_v2.py`. It turns one prompt into a Vite + React app
+  through a ladder of arms: A1/A2 single-shot using the BASELINE output format (the frozen
+  `runner/extract.py` extractor, `runner/check.py` build + TEMPLATE_DEFAULT gate + 404 rule, and the
+  verbatim-error repair loop, max 3 attempts); A3/A3m tool loops using a text action protocol and 8
+  guarded tools; A4 is a `selector.py` stub only. A3 uses one shared context; A3m separates the
+  brief/plan/code/debug contexts, with hand-offs built by code (plan JSON, file list + hashes, last
+  check report), never free text.
+- MODEL / PARAMS: only `qwen2.5-coder:7b`; temperature 0.2, seed = trial, `num_ctx` 12288, per-stage
+  `num_predict` (brief 768, plan 2048, code 6144, repair 3072, debug 3072). Ollama pinned to **0.40.15**;
+  a version mismatch stops the run before the first call.
+- WHAT IS REUSED UNCHANGED: the pristine Vite template and its project-creation; the build/gate/404
+  path; the extractor; the repair prefix and 3-attempt cap. A1/A2 differ from the baseline only in the
+  transport (this project's own HTTP client instead of LangChain) -- the output format, extractor,
+  build, gate and repair loop are the baseline's.
+- NEW ASSET, OUTSIDE THE FROZEN SUITES: `evaluation_agent/smoke_v2.py` (S1-S5 generic + E-a..E-c
+  e-commerce). E-a finds the element whose visible integer text changed by +1 after an add click and
+  does NOT rely on a class name or test id, because the earlier smoke could not find the cart count in
+  ~27/30 apps. Hashed; the hash is recorded in every run.
+- KNOWN CONFOUND (disclosed, not fixed): A1/A2 use the baseline output format and A3/A3m use the action
+  protocol, so A2 -> A3 changes both the interface and the tools.
+- MECHANICS_ONLY: playbooks are placeholders until supplied. A run that would use a placeholder without
+  `--allow-placeholders` is refused; with the flag it runs but is flagged `MECHANICS_ONLY` in
+  `trial.json` and the trace, and is never used in analysis.
+- RESULT LAYOUT: `agent-system/runs/<arm>/<task>/trial-<n>/` with `final/{src,dist}`, `trace.jsonl`,
+  `run.log`, `summary.json`, `calls/` and a `trial.json` superset of the baseline keys. Write-once
+  guard on every result file; `--resume` renames a half-written run folder to `.incomplete-<timestamp>`.
+- EFFECT ON COMPARABILITY: the agent arms are a new interface, not a tweak of the baseline; they are
+  compared to the baseline arms, not pooled with them. Nothing already on disk was changed.
+- DATE: 2026-11-08.

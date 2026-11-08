@@ -1,5 +1,18 @@
 {
   "generated_at": "2026-10-26T16:19:42+00:00",
+  "agent_system": {
+    "what": "Daedalus agent system (agent-system/): a build-and-evaluate pipeline for a small local model generating React websites. Ladder of arms A1/A2/A3/A3m (A4 stub). New files only; runner/*, evaluation/tests, evaluation/v2, config/prompts*.json and the existing results* trees were not modified. New smoke suite at evaluation_agent/smoke_v2.py.",
+    "model": "qwen2.5-coder:7b",
+    "ollama_version_pin": "0.40.15",
+    "build_status": "Stages 0-4 complete (code + tests + tooling + FakeModel example). Stage 5 (real-model mechanics-only smoke) is the only generation stage in this build.",
+    "reads_from_frozen": [
+      "runner/check.py (prepare_react_project, _run, template_default_gate, playwright_findings, serve, check_react)",
+      "runner/extract.py (extract)",
+      "runner/.cache/vite-react (pristine template)"
+    ],
+    "new_top_level_folders": ["agent-system/", "evaluation_agent/"],
+    "manifest": "agent-system/MANIFEST.json"
+  },
   "environment": {
     "ollama_server_version": "{\"version\":\"0.40.8\"}",
     "ollama_client_version": "ollama version is 0.40.8\nWarning: client version is 0.21.1",

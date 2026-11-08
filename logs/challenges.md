@@ -155,3 +155,29 @@
   it reads `None` there; their `attempt-1.meta.json` records **0.40.8**, and every cell generated
   after the amendment records the observed version **and** the pinned version in both files.
 - DATE: 2026-10-26.
+
+### 2026-11-08 -- Daedalus agent system: bugs found and fixed while building and testing (new files only)
+All fixes are in NEW files under `agent-system/` (and `evaluation_agent/`); no frozen file was touched.
+- BUG: the action-protocol parser only tried its tolerant pass when the strict pass produced an error,
+  so a response in all-lowercase `action:` form (no structural error, just no recognised blocks) was
+  reported "no ACTION block found" instead of being parsed. FIX: `parse()` now tries the tolerant pass
+  whenever the strict pass does not yield a valid action list. CAUSE: the tolerant-pass gate was on
+  `errors or unterminated`, not on "parsed nothing". EFFECT: would have wasted format retries on every
+  lowercase turn. TEST: `tests/test_protocol.py::test_tolerant_lowercase_action`.
+- BUG: `Toolbox._dispatch` passed the Action to `list_files`/`check`/`run_smoke`, which take no
+  argument, raising `TypeError` (surfaced as a `tool_error` refusal). FIX: zero-arg tools are called
+  through lambdas. TEST: `tests/test_tools.py::test_list_files`, `test_run_smoke_requires_build`.
+- BUG: budget exhaustion was overwritten to `PASS` by the final check in `_finalize`, so a run that
+  ran out of calls could be reported as a success. FIX: a `BUDGET_EXHAUSTED` run keeps that status and
+  is flagged; the artifact is the last passing snapshot (restored) or the last state. TEST:
+  `tests/test_integration_fake.py::test_a3_budget_exhaustion`.
+- BUG: the tracer's summary double-counted refusals (once from `guard_refusal`, once from
+  `tool_result ok=false`). FIX: count refusals from `guard_refusal` only. TEST: exercised by the
+  integration runs; `summary.json.refusals_by_reason`.
+- NOTE (ambiguity, conservative default chosen -- see DESIGN.md "Open questions"): the build spec does
+  not define what happens if a model emits more than 6 actions in one turn; we treat it as a parse
+  failure rather than silently truncating.
+- NOTE (ambiguity, conservative default chosen): "passed" is defined as the final build+gate+runtime
+  check passing with no file changed since, matching the baseline's meaning, rather than trusting a
+  model's `finish`.
+- DATE: 2026-11-08.
