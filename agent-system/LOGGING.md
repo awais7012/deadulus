@@ -42,11 +42,16 @@ Validated against `schemas/trace_event.schema.json` by `tests/test_trace_complet
 `truncated_turn`, `format_retry`, `run_end`, `note`, `model_error`,
 `actions_truncated`, `tolerant_terminator`, `edit_redirect`,
 `repair_round_start`, `repair_round_end`, `problem_report`, `apply_result`,
-`plan_path_normalised`, `paused`.
+`plan_path_normalised`, `paused`, `repair_files_selected`, `repair_no_change`.
 
 Key fields worth knowing:
 * `repair_round_start` — `round`, `problems` (the bullet lines sent), `files` (paths sent).
-* `repair_round_end` — `round`, `files`, `accepted`, `refused`, `result`.
+* `repair_files_selected` — `round`, `files`: one entry per file with `path`, `reason` (why the
+  evidence-based selector chose it), `lines`, `truncated`.
+* `repair_no_change` — `round`, `files`, `seed`, `note`: the repair answer left every source file
+  byte-identical, so the next round's message begins with the "changed nothing" line.
+* `repair_round_end` — `round`, `files`, `accepted`, `refused`, `changed`, `seed`, `result`.
+* Every model call records its `seed`; repair round *r* uses `seed = trial + 1000*r`.
 * `problem_report` — `round`, full `text`, `files`: the exact code-written report the model saw.
 * `apply_result` — `path`, `accepted`, `reason_code`, `bytes`: one per file extracted from a repair
   answer, applied through the write_file guards.

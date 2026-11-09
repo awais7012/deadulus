@@ -156,6 +156,25 @@ rule "use only react and react-dom".
     a no-op: A3 re-emitted byte-identical files every round, and the S4 `toFixed` crash lives in
     `CartPanel.jsx`/`ProductCard.jsx`, which the controller never sends. Not fixed in this stage.
 
+### Stage 9b changes (repair-path bug fix — see `evaluation_agent/dev-sweep-plan-addendum-1.md`)
+
+29. **File selection by evidence** (`repair.select_repair_files`): runtime identifiers from the
+    S1/S4 messages (`reading 'X'`, `X is not defined`, `X is not a function`) → the src files
+    containing them, ranked by match count; S3 → the files using the offending element's class/id
+    plus `src/index.css`; S5/E-c → files ranked by price-formatting token weight (`toFixed` /
+    `toLocaleString` / `Intl.NumberFormat` > `price`); a check error → the files it names; else
+    App.jsx's imports by size. Cap ≤3 files / ≤400 lines, truncated files flagged. Logged as
+    `repair_files_selected` with a reason per file.
+30. **Specific reports**: S3 names the offending element with px numbers, S5 quotes the offending
+    text, S1/S4 quote the full message, E-c shows the numbers seen; `smoke_v2` returns the offending
+    elements (S3) and the NaN/undefined text snippets (S5). A failed build's excerpt now picks the
+    informative lines instead of the vite banner (`checks.build_error_excerpt`).
+31. **Distinct seed per repair round**: `seed = trial + 1000*round` (recorded per call).
+32. **No repeated answers**: after each round the src tree hash is compared; an unchanged answer logs
+    `repair_no_change` and the next round's message **begins** with "Your previous answer changed
+    nothing, so the problem is still there."
+33. Not a tuning iteration; the sweep plan is unchanged (addendum 1).
+
 ## Hashing / reproducibility
 
 `config.py::manifest_hashes()` hashes every config file, stage prompt, playbook, schema,

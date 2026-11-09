@@ -1,0 +1,107 @@
+{
+  "site_type": "ecommerce",
+  "title": "Coffee Shop Storefront",
+  "must_have": [
+    "Product grid",
+    "Add to cart",
+    "Cart panel",
+    "Roast-level filter chips",
+    "Running total"
+  ],
+  "sections": [
+    {
+      "id": "product-grid",
+      "purpose": "Display a grid of coffee products"
+    },
+    {
+      "id": "cart-panel",
+      "purpose": "Show the cart with items and total"
+    }
+  ],
+  "components": [
+    {
+      "name": "ProductCard",
+      "file": "src/ProductCard.jsx",
+      "purpose": "Display a single coffee product"
+    },
+    {
+      "name": "ProductGrid",
+      "file": "src/ProductGrid.jsx",
+      "purpose": "Display a grid of coffee products"
+    },
+    {
+      "name": "CartPanel",
+      "file": "src/CartPanel.jsx",
+      "purpose": "Show the cart with items and total"
+    },
+    {
+      "name": "RoastFilter",
+      "file": "src/RoastFilter.jsx",
+      "purpose": "Filter products by roast level"
+    }
+  ],
+  "data": [
+    {
+      "name": "products",
+      "fields": [
+        "name",
+        "roastLevel",
+        "weight",
+        "price",
+        "image"
+      ],
+      "example_count": 8
+    }
+  ],
+  "interactions": [
+    "Add to cart",
+    "Remove from cart",
+    "Increase quantity",
+    "Decrease quantity",
+    "Filter products by roast level"
+  ],
+  "state": [
+    "cartItems",
+    "totalPrice"
+  ],
+  "playbooks": [
+    "site-ecommerce",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms"
+  ],
+  "palette": "warm-coffee",
+  "files": [
+    {
+      "path": "src/App.jsx",
+      "purpose": "Main application component"
+    },
+    {
+      "path": "src/index.css",
+      "purpose": "Global styles"
+    },
+    {
+      "path": "src/data.js",
+      "purpose": "Product data"
+    },
+    {
+      "path": "src/ProductCard.jsx",
+      "purpose": "Product card component"
+    },
+    {
+      "path": "src/ProductGrid.jsx",
+      "purpose": "Product grid component"
+    },
+    {
+      "path": "src/CartPanel.jsx",
+      "purpose": "Cart panel component"
+    },
+    {
+      "path": "src/RoastFilter.jsx",
+      "purpose": "Roast filter component"
+    }
+  ]
+}

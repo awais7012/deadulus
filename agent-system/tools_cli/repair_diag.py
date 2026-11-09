@@ -73,6 +73,9 @@ def report(run_dir: Path) -> str:
     reports = {e["round"]: e for e in evs if e["type"] == "problem_report"}
     starts = {e["round"]: e for e in evs if e["type"] == "repair_round_start"}
     ends = {e["round"]: e for e in evs if e["type"] == "repair_round_end"}
+    selected = {e["round"]: (e.get("files") or []) for e in evs
+                if e["type"] == "repair_files_selected"}
+    nochange = {e.get("round") for e in evs if e["type"] == "repair_no_change"}
     applies = [e for e in evs if e["type"] == "apply_result"]
     smokes = {e.get("round"): e for e in evs if e["type"] == "smoke_result"}
     rollbacks = [e for e in evs if e["type"] == "rollback"]
@@ -97,9 +100,15 @@ def report(run_dir: Path) -> str:
         after_base = _snapshot_src(run_dir, after_id) if after_id else run_dir / "project" / "src"
 
         out.append(f"\n#### Round {r}")
-        out.append(f"\n**Problems sent** ({len(rep.get('text','').splitlines())} lines), "
-                   f"files sent: {', '.join(files_sent) or '(none)'}")
+        out.append(f"\n**Problems sent** ({len(rep.get('text','').splitlines())} lines)")
         out.append("\n```\n" + (rep.get("text") or "(none)") + "\n```")
+        out.append("**Files sent (and why)**")
+        if selected.get(r):
+            for f in selected[r]:
+                out.append(f"- `{f.get('path')}` — {f.get('reason')}"
+                           f"{' [truncated]' if f.get('truncated') else ''} ({f.get('lines')} lines)")
+        else:
+            out.append("- " + (", ".join(f"`{x}`" for x in files_sent) or "(none)"))
         out.append("**Files the model returned**: " +
                    (", ".join(f"`{e['path']}` ({'applied' if e['accepted'] else 'REFUSED ' + str(e.get('reason_code'))})"
                               for e in returned) or "(none)"))
@@ -145,9 +154,11 @@ def report(run_dir: Path) -> str:
         else:
             out.append("- after:  (no smoke result)")
 
-        out.append(f"\n**Conclusion:** Round {r}: the model "
-                   f"{'changed' if changed_files else 'did NOT change'} the code the report "
-                   f"pointed at ({', '.join(changed_files) if changed_files else 'no watched file changed'}).")
+        no_change = r in nochange
+        verdict = ("did NOT change" if (not changed_files or no_change) else "changed")
+        out.append(f"\n**Conclusion:** Round {r}: the model {verdict} the code the report "
+                   f"pointed at ({', '.join(changed_files) if changed_files else 'no watched file changed'})"
+                   + (" — `repair_no_change` (byte-identical answer)." if no_change else "."))
 
     if rollbacks:
         out.append("\n**Rollbacks:** " + "; ".join(

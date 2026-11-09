@@ -89,7 +89,7 @@ def test_smoke_problem_report_templates():
         "E-a": {}, "E-b": {}, "E-c": {},
     })
     rep = checks_mod.smoke_problem_report(s)
-    assert "page logged a console/page error" in rep and "boom one" in rep
+    assert "the page logged a console error when it loaded" in rep and "boom one" in rep
     assert "shows only 2 repeated item(s); at least 6" in rep
     assert "At 375 px wide the page scrolls sideways: make wide elements use max-width:100%" in rep
     assert "TypeError: x is not a function" in rep

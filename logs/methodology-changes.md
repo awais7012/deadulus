@@ -443,3 +443,27 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
   harness; their sweep runs are `set=dev-sweep` and must be compared only against each other on the
   same Ollama build (0.40.15).
 - DATE: 2026-11-09.
+
+## 2026-11-09 -- Stage 9b: repair-path fix (harness bug, before iteration 0)
+- WHAT (addendum committed first: evaluation_agent/dev-sweep-plan-addendum-1.md + .sha256;
+  dev-sweep-plan.md unchanged):
+  1. Evidence-based repair file selection (`repair.select_repair_files`): runtime identifiers
+     (S1/S4) -> files containing them ranked by match count; S3 -> files using the offending
+     element's class/id + src/index.css; S5/E-c -> files ranked by price-formatting token weight;
+     check error -> files it names; else App.jsx imports by size. Cap <=3 files / <=400 lines,
+     truncation flagged; logged as `repair_files_selected` with a reason per file.
+  2. Specific reports (checks.py): S3 names the element with px numbers, S5 quotes the offending
+     text, S1/S4 quote the full message, E-c shows the numbers seen; smoke_v2 returns the S3
+     offending elements and the S5 text snippets; `build_error_excerpt` surfaces the real build
+     error instead of the vite banner.
+  3. A distinct seed per repair round: seed = trial + 1000*round (recorded per call).
+  4. No repeated answers: an unchanged src tree hash logs `repair_no_change` and the next round's
+     message begins with the "changed nothing" line.
+- SCOPE: this is a HARNESS BUG FIX, not a tuning iteration. It changes which files are sent, what
+  the report says, and the seed. It does not change the model, the tasks, the tools, the guards,
+  the budgets, the smoke checks or the loop control flow, and it does not consume one of the two
+  tuning iterations. The sweep plan's arms/tasks/trials/count/metrics are unchanged.
+- NEW/CHANGED FILES: `evaluation_agent/dev-sweep-plan-addendum-1.md`(+`.sha256`), changed
+  `daedalus_agent/{repair,checks,stages,trace}.py`, `schemas/trace_event.schema.json`,
+  `evaluation_agent/smoke_v2.py`, `tools_cli/repair_diag.py`, docs, `tests/test_stage9b.py` (new).
+- DATE: 2026-11-09.

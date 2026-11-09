@@ -90,6 +90,21 @@ def cap_errors(errors: list[str]) -> list[str]:
     return [_trim(e) for e in errors[:MAX_ERRORS]]
 
 
+# Stage 9b: a failed vite build prints a banner first; pick the informative lines so the
+# repair report says what is actually broken (e.g. "Could not resolve './ProductGrid'").
+_BUILD_ERR_RE = re.compile(
+    r"(error|failed|Could not resolve|Rollup|\[vite\]|\.jsx:\d|\.js:\d|is not exported|"
+    r"Expected|Unexpected)", re.IGNORECASE)
+
+
+def build_error_excerpt(out: str) -> str:
+    lines = [l.rstrip() for l in (out or "").splitlines()]
+    hits = [l for l in lines if l.strip() and _BUILD_ERR_RE.search(l)]
+    if not hits:
+        hits = [l for l in lines if l.strip()][-MAX_ERR_LINES:]
+    return _trim("\n".join(hits[:MAX_ERR_LINES]))
+
+
 # --------------------------------------------------------------------------- #
 # forbidden imports
 # --------------------------------------------------------------------------- #
@@ -138,7 +153,8 @@ def check_project(project_dir: Path, *, template_dir: Path | None = None,
     build_ok, build_out, code = build_project(project_dir, npm)
     log += ["$ npm run build", f"exit code: {code}", build_out.rstrip(), ""]
     if not build_ok:
-        errors = cap_errors([_trim(build_out)] if build_out.strip() else ["build failed"])
+        errors = cap_errors([build_error_excerpt(build_out)] if build_out.strip()
+                            else ["build failed"])
         return CheckOutcome(ok=False, stage="build", build_ok=False, errors=errors,
                             log_text="\n".join(log) + "\n",
                             duration_ms=int((time.monotonic() - t0) * 1000))
@@ -225,8 +241,8 @@ def _smoke_line(cid: str, d) -> str:
     d = d if isinstance(d, dict) else {}
     if cid == "S1":
         errs = [*(d.get("console") or []), *(d.get("page") or [])]
-        first = "; ".join(_one_line(e) for e in errs[:3]) or "unknown error"
-        return f"the page logged a console/page error when it loaded: {first}"
+        first = "; ".join(f'"{_one_line(e, 300)}"' for e in errs[:3]) or "unknown error"
+        return f"the page logged a console error when it loaded: {first}"
     if cid == "S2":
         if d.get("kind") == "repeated_items":
             return (f"the product list shows only {d.get('count')} repeated item(s); at least "
@@ -234,16 +250,19 @@ def _smoke_line(cid: str, d) -> str:
         return (f"the page shows only {d.get('count')} section(s); at least "
                 f"{d.get('target')} sections are needed")
     if cid == "S3":
-        return ("At 375 px wide the page scrolls sideways: make wide elements use "
-                "max-width:100% and let grids wrap")
+        return _s3_line(d)
     if cid == "S4":
         msg = d.get("err") or ((d.get("page_errors") or ["an error"])[0])
-        return f"clicking a button or link threw an error: {_one_line(msg)}"
+        return f"clicking a button or link threw an error: {_one_line(msg, 300)}"
     if cid == "S5":
-        words = d if isinstance(d, list) else []
-        shown = ", ".join(str(w) for w in words) or "NaN/undefined/[object Object]"
-        return (f"the visible text shows {shown}; it must never show NaN, undefined or "
-                f"[object Object]")
+        snippets = d.get("snippets") or []
+        if snippets:
+            s = snippets[0]
+            return (f'the visible text shows {s.get("word")} in: "{_one_line(s.get("text"), 160)}"; '
+                    f'it must never show NaN, undefined or [object Object]')
+        words = d.get("words") or []
+        return (f"the visible text shows {', '.join(str(w) for w in words) or 'NaN/undefined'}; "
+                f"it must never show NaN, undefined or [object Object]")
     if cid == "E-a":
         return ("clicking an add-to-cart button did not raise any visible count by 1; the cart "
                 "count must increase by exactly 1 when a product is added")
@@ -251,9 +270,27 @@ def _smoke_line(cid: str, d) -> str:
         return ("clicking a remove/decrease control did not lower any visible count by 1; "
                 "removing an item must decrease the count")
     if cid == "E-c":
+        sample = d.get("sample") or []
+        tail = f" (numbers on the page: {', '.join(map(str, sample))})" if sample else ""
         return ("prices are not shown with a currency symbol or two decimals; money must be "
-                "shown with two decimals")
+                f"shown with two decimals{tail}")
     return f"{cid} failed"
+
+
+def _s3_line(d) -> str:
+    offs = d.get("offenders") or []
+    parts = []
+    for o in offs[:5]:
+        name = str(o.get("tag") or "element")
+        if o.get("id"):
+            name += f"#{o['id']}"
+        elif o.get("cls"):
+            name += "." + str(o["cls"]).split()[0]
+        parts.append(f"{name} is {o.get('width')} px wide (right edge {o.get('right')} px) "
+                     f"at a {o.get('viewport')} px viewport")
+    detail = ("; ".join(parts) + ". ") if parts else ""
+    return ("At 375 px wide the page scrolls sideways: " + detail +
+            "make wide elements use max-width:100% and let grids wrap")
 
 
 def smoke_problem_report(smoke: dict) -> str:

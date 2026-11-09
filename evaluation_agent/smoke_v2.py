@@ -109,6 +109,40 @@ _NUMS_DECREASE_JS = """() => {
 
 _OVERFLOW_JS = """() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth, bw: document.body ? document.body.scrollWidth : 0})"""
 
+# Stage 9b: up to 5 elements whose right edge leaves the viewport, with enough detail for
+# the controller to name the offending element in the problem report.
+_OVERFLOW_ELEMENTS_JS = """() => {
+  const vw = window.innerWidth;
+  const out = [];
+  for (const e of document.querySelectorAll('*')) {
+    const r = e.getBoundingClientRect();
+    if (r.width > 0 && r.right > vw + 1) {
+      out.push({tag: e.tagName.toLowerCase(), id: e.id || '',
+                cls: (typeof e.className === 'string' ? e.className : '').slice(0, 60),
+                right: Math.round(r.right), width: Math.round(r.width), viewport: vw});
+      if (out.length >= 5) break;
+    }
+  }
+  return out;
+}"""
+
+# Stage 9b: the exact visible text snippets that show NaN / undefined / [object Object].
+_S5_JS = """() => {
+  const bads = ['NaN', 'undefined', '[object Object]'];
+  const out = [];
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    const t = (n.textContent || '').replace(/\\s+/g, ' ').trim();
+    if (!t) continue;
+    for (const b of bads) {
+      if (t.includes(b)) { out.push({word: b, text: t.slice(0, 120)}); }
+    }
+    if (out.length >= 5) break;
+  }
+  return out.slice(0, 5);
+}"""
+
 _REPEATED_ITEMS_JS = """() => {
   let best = 0;
   for(const parent of document.querySelectorAll('*')){
@@ -191,12 +225,11 @@ def run_smoke(dist_dir: Path, *, site_type: str = "other",
                     details["S1"] = {"console": console_errors[:5], "page": page_errors[:3],
                                      "failed": failed_requests[:5]}
 
-                # S5 -- no NaN/undefined/[object Object]
+                # S5 -- no NaN/undefined/[object Object] (with the exact offending text)
                 if "S5" in applicable:
-                    text = _clean(page.evaluate("() => document.body ? document.body.innerText : ''"))
-                    bad = [w for w in ("NaN", "undefined", "[object Object]") if w in text]
-                    results["S5"] = FAIL if bad else PASS
-                    details["S5"] = bad
+                    s5 = page.evaluate(_S5_JS)
+                    results["S5"] = FAIL if s5 else PASS
+                    details["S5"] = {"snippets": s5, "words": sorted({s["word"] for s in s5})}
 
                 # S2 -- 3 sections or 6 repeated items
                 if "S2" in applicable:
@@ -207,17 +240,22 @@ def run_smoke(dist_dir: Path, *, site_type: str = "other",
                     details["S2"] = {"count": n, "target": target,
                                      "kind": "repeated_items" if want_repeated else "sections"}
 
-                # S3 -- no horizontal overflow at 375 and 1280
+                # S3 -- no horizontal overflow at 375 and 1280 (with the offending elements)
                 if "S3" in applicable:
                     over = {}
+                    offenders = []
                     for w in (375, 1280):
                         page.set_viewport_size({"width": w, "height": 900})
                         page.wait_for_timeout(200)
                         m = page.evaluate(_OVERFLOW_JS)
                         over[w] = m
+                        if m["sw"] > m["iw"] + 1:
+                            for o in page.evaluate(_OVERFLOW_ELEMENTS_JS):
+                                if len(offenders) < 5:
+                                    offenders.append({**o, "viewport": w})
                     bad = any(v["sw"] > v["iw"] + 1 for v in over.values())
                     results["S3"] = FAIL if bad else PASS
-                    details["S3"] = over
+                    details["S3"] = {"viewports": over, "offenders": offenders}
                     page.set_viewport_size({"width": 1280, "height": 900})
 
                 # S4 -- every visible button/link clickable without an uncaught exception
@@ -298,5 +336,7 @@ def _ecommerce_checks(page, applicable, results, details):
         text = _clean(page.evaluate("() => document.body ? document.body.innerText : ''"))
         has_currency = bool(re.search(r"[$£€¥]", text))
         has_two_dec = bool(re.search(r"\d+\.\d{2}\b", text))
+        nums = re.findall(r"[$£€¥]?\s*\d+(?:\.\d+)?", text)[:5]
         results["E-c"] = PASS if (has_currency or has_two_dec) else FAIL
-        details["E-c"] = {"currency": has_currency, "two_decimals": has_two_dec}
+        details["E-c"] = {"currency": has_currency, "two_decimals": has_two_dec,
+                          "sample": nums}

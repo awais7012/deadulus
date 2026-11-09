@@ -91,12 +91,12 @@ class ModelRunner:
         self.tokens_out = 0
         self.model_ms = 0
 
-    def _options(self, num_predict: int, stop=None) -> dict:
+    def _options(self, num_predict: int, stop=None, seed: int | None = None) -> dict:
         opts = {
             "temperature": float(self.cfg.options.temperature),
             "num_ctx": int(self.cfg.options.num_ctx),
             "num_predict": int(num_predict),
-            "seed": int(self.seed),
+            "seed": int(self.seed if seed is None else seed),
         }
         if stop:
             opts["stop"] = list(stop)
@@ -104,7 +104,7 @@ class ModelRunner:
 
     def call(self, messages: list[dict], *, stage: str, agent: str, context_id: str,
              num_predict: int, fmt=None, est_tokens: int | None = None,
-             call_label: str | None = None, stop=None):
+             call_label: str | None = None, stop=None, seed: int | None = None):
         if self.budgets is not None and not self.budgets.take_model_call():
             return None
         self.call_seq += 1
@@ -112,12 +112,13 @@ class ModelRunner:
         label = call_label or stage
         req_path = self.calls_dir / f"{cid}-{label}-request.json"
         resp_path = self.calls_dir / f"{cid}-{label}-response.txt"
-        options = self._options(num_predict, stop)
+        call_seed = int(self.seed if seed is None else seed)
+        options = self._options(num_predict, stop, seed=call_seed)
 
         parent = self.tracer.event("model_call_start", agent=agent, context_id=context_id,
                                    stage=stage, call_id=cid, num_predict=num_predict,
                                    n_messages=len(messages), model=self.model,
-                                   seed=self.seed, est_tokens=est_tokens,
+                                   seed=call_seed, est_tokens=est_tokens,
                                    stop=stop,
                                    request_file=str(req_path.relative_to(self.run_dir)))
         results_mod.write_json_once(req_path, {

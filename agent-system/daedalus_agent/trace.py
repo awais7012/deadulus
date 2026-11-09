@@ -24,7 +24,7 @@ TRACE_EVENT_TYPES = [
     "budget_update", "handoff", "truncated_turn", "format_retry", "run_end",
     "note", "model_error", "actions_truncated", "tolerant_terminator", "edit_redirect",
     "repair_round_start", "repair_round_end", "problem_report", "apply_result",
-    "plan_path_normalised", "paused",
+    "plan_path_normalised", "paused", "repair_files_selected", "repair_no_change",
 ]
 
 # Closed failure taxonomy (used by summary.json and trial.json).
@@ -88,7 +88,13 @@ def _detail(ev: dict) -> str:
                 f"files={g('files')}")
     if t == "repair_round_end":
         return (f"round={g('round')} applied={g('accepted')}/{g('files')} "
-                f"result={g('result')}")
+                f"changed={g('changed')} seed={g('seed')} result={g('result')}")
+    if t == "repair_files_selected":
+        fs = g("files") or []
+        return f"round={g('round')} files={[f.get('path') for f in fs]}"
+    if t == "repair_no_change":
+        return (f"round={g('round')} files={g('files')} seed={g('seed')} "
+                f"(answer was byte-identical)")
     if t == "problem_report":
         return f"round={g('round')} files={g('files')} chars={len(str(g('text') or ''))}"
     if t == "apply_result":

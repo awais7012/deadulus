@@ -299,3 +299,28 @@ Driven by the Stage 5 smoke. No frozen file touched; no prompt tuning for qualit
 - CHANGE (pause): the batch starts nothing new while agent-system/STOP exists or --max-minutes is
   spent; logs a `paused` event to runs/paused.jsonl, unloads the model, exits 0. --resume continues.
 - DATE: 2026-11-09 (Stage 9a).
+
+### 2026-11-09 -- Stage 9b: repair-path fix (harness bug, not a tuning iteration)
+- WHY (from the Stage 9a diagnostics): the repair loop sent the wrong files and the model returned
+  byte-identical answers. Fixed BEFORE iteration 0; recorded in
+  evaluation_agent/dev-sweep-plan-addendum-1.md (+ .sha256), committed before any code change. The
+  sweep plan itself is unchanged.
+- FIX 1 (file selection by evidence): repair.select_repair_files picks files by evidence —
+  runtime identifiers from S1/S4 messages (`reading 'X'`, `X is not defined`, `X is not a function`)
+  -> the src files containing them, ranked by match count; S3 -> files using the offending element's
+  class/id + src/index.css; S5/E-c -> files ranked by price-formatting token weight (toFixed /
+  toLocaleString / Intl.NumberFormat > price); a check error -> the files it names; else App.jsx's
+  imports by size. Cap <=3 files / <=400 lines, truncation flagged. Logged as `repair_files_selected`
+  with a reason per file.
+- FIX 2 (specific reports): S3 names the offending element with px numbers, S5 quotes the offending
+  text, S1/S4 quote the full message, E-c shows the numbers seen. smoke_v2 now returns the offending
+  elements (S3) and the NaN/undefined text snippets (S5); a failed build's excerpt now picks the
+  informative lines instead of the vite banner (checks.build_error_excerpt).
+- FIX 3 (seed): every repair round uses seed = trial + 1000*round (recorded per call).
+- FIX 4 (no repeated answers): after each round the src tree hash is compared; an unchanged answer
+  logs `repair_no_change` and the next round's message BEGINS with "Your previous answer changed
+  nothing, so the problem is still there."
+- SCOPE: changes which files are sent, what the report says, and the seed. It does NOT change the
+  model, tools, guards, budgets, tasks, the smoke checks or the repair-path control flow, and it does
+  NOT consume a tuning iteration.
+- DATE: 2026-11-09 (Stage 9b).

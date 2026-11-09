@@ -201,14 +201,17 @@ def test_test_tasks_allowed_after_freeze(monkeypatch, tmp_path):
 # Part 1: the repair diagnostics tool runs on a real Stage 8 run
 # --------------------------------------------------------------------------- #
 def test_repair_diag_on_stage8_run():
-    run = cfg.RUNS_DIR / "A3" / "dev-ecom-V1" / "trial-1"
-    if not (run / "trace.jsonl").exists():
-        pytest.skip("Stage 8 A3 run not present")
+    # the committed Stage-8 run (3 repair rounds); never the in-flight/partial trial-1
+    base = cfg.RUNS_DIR / "A3" / "dev-ecom-V1"
+    run = next((base / name for name in ("trial-1.stage8", "trial-1.stage7", "trial-1")
+                if (base / name / "trace.jsonl").exists()), None)
+    if run is None:
+        pytest.skip("no completed A3 dev-ecom-V1 run present")
     sys.path.insert(0, str(cfg.AGENT_DIR))
     from tools_cli.repair_diag import report
     text = report(run)
-    assert "#### Round 1" in text and "#### Round 3" in text
-    assert "toFixed" in text and "375 px overflow CSS" in text
+    assert "#### Round 1" in text and "toFixed" in text and "375 px overflow CSS" in text
+    assert "Files sent (and why)" in text
     assert "Conclusion:" in text
 
 

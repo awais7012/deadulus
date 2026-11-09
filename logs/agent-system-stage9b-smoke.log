@@ -1,0 +1,170 @@
+batch: 2 cells | arms=['A3', 'A3m'] | cooldown=20s | resume=False | allow_placeholders=False | max_minutes=None
+
+=== A3 | dev-ecom-V1 | trial 1 ===
+[0001      12ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=A3 mechanics_only=False
+[0002      13ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      47ms planner    ctx-main   plan    ] stage_start: stage=plan agent=planner
+[0004      47ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      48ms planner    ctx-main   plan    ] model_call_start: call=0001 stage=plan num_predict=2048 msgs=2
+[0006   80000ms planner    ctx-main   plan    ] model_call_end: call=0001 in=1483 out=599 done=stop 79938ms est_err=15
+[0007   80019ms planner    ctx-main   plan    ] plan_validation: schema_ok=True errors=0 via=format
+[0008   80019ms planner    ctx-main   plan    ] stage_end: stage=plan status=ok 79971ms
+[0009   80031ms controller ctx-main   -       ] playbook_inject: names=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] tokens=0
+[0010   80031ms coder      ctx-main   code    ] stage_start: stage=code agent=coder
+[0011   80032ms coder      ctx-main   code    ] context_build: agent=coder parts=2 est_tokens=2414
+[0012   80032ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0013   80032ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=2
+[0014  362973ms coder      ctx-main   code    ] model_call_end: call=0002 in=2864 out=2443 done=stop 282924ms est_err=-450
+[0015  362982ms tool       ctx-main   code    ] apply_result: src/data.js accepted=True reason=None 834B
+[0016  362983ms tool       ctx-main   code    ] apply_result: src/ProductCard.jsx accepted=True reason=None 522B
+[0017  362984ms tool       ctx-main   code    ] apply_result: src/ProductGrid.jsx accepted=True reason=None 338B
+[0018  362986ms tool       ctx-main   code    ] apply_result: src/CartPanel.jsx accepted=True reason=None 892B
+[0019  362987ms tool       ctx-main   code    ] apply_result: src/RoastFilter.jsx accepted=True reason=None 479B
+[0020  362987ms tool       ctx-main   code    ] apply_result: src/App.jsx accepted=True reason=None 1849B
+[0021  362988ms tool       ctx-main   code    ] apply_result: src/index.css accepted=True reason=None 2936B
+[0022  362988ms controller ctx-main   code    ] note
+[0023  362989ms coder      ctx-main   code    ] stage_end: stage=code status=ok Nonems
+[0024  367224ms controller ctx-main   repair  ] check_result: build_ok=True gate_ok=True errors=0 4234ms
+[0025  369670ms controller ctx-main   repair  ] smoke_result: score=3/8 nf=2
+[0026  369678ms controller ctx-main   repair  ] snapshot: id=snap-1-cf273ecc tree=cf273ecc2c2d1abec0e7b6f3228526607e4a6be45022bb217f80b75e8fcd41b2
+[0027  369687ms controller ctx-main   repair  ] repair_files_selected: round=1 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx']
+[0028  369688ms repairer   ctx-main   repair  ] repair_round_start: round=1 problems=3 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx']
+[0029  369688ms controller ctx-main   repair  ] problem_report: round=1 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx'] chars=705
+[0030  369688ms coder      ctx-main   code    ] context_build: agent=coder parts=4 est_tokens=5515
+[0031  369688ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0032  369688ms repairer   ctx-main   repair  ] model_call_start: call=0003 stage=repair num_predict=3072 msgs=4
+[0033  481696ms repairer   ctx-main   repair  ] model_call_end: call=0003 in=6412 out=851 done=stop 111997ms est_err=-897
+[0034  481705ms tool       ctx-main   repair  ] apply_result: src/CartPanel.jsx accepted=True reason=None 892B
+[0035  481706ms tool       ctx-main   repair  ] apply_result: src/ProductCard.jsx accepted=True reason=None 522B
+[0036  481707ms tool       ctx-main   repair  ] apply_result: src/App.jsx accepted=True reason=None 1849B
+[0037  481707ms controller ctx-main   repair  ] note
+[0038  481709ms controller ctx-main   repair  ] repair_no_change: round=1 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx'] seed=1001 (answer was byte-identical)
+[0039  481709ms repairer   ctx-main   repair  ] repair_round_end: round=1 applied=3/3 changed=False seed=1001 result=applied
+[0040  485523ms controller ctx-main   repair  ] check_result: build_ok=True gate_ok=True errors=0 3812ms
+[0041  487962ms controller ctx-main   repair  ] smoke_result: score=3/8 nf=2
+[0042  487969ms controller ctx-main   repair  ] snapshot: id=snap-2-cf273ecc tree=cf273ecc2c2d1abec0e7b6f3228526607e4a6be45022bb217f80b75e8fcd41b2
+[0043  487979ms controller ctx-main   repair  ] repair_files_selected: round=2 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx']
+[0044  487979ms repairer   ctx-main   repair  ] repair_round_start: round=2 problems=3 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx']
+[0045  487979ms controller ctx-main   repair  ] problem_report: round=2 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx'] chars=705
+[0046  487979ms coder      ctx-main   code    ] context_build: agent=coder parts=6 est_tokens=7452
+[0047  487979ms controller ctx-main   -       ] budget_update: model_calls 4/14
+[0048  487979ms repairer   ctx-main   repair  ] model_call_start: call=0004 stage=repair num_predict=3072 msgs=6
+[0049  590315ms repairer   ctx-main   repair  ] model_call_end: call=0004 in=8381 out=851 done=stop 102322ms est_err=-929
+[0050  590324ms tool       ctx-main   repair  ] apply_result: src/CartPanel.jsx accepted=True reason=None 892B
+[0051  590325ms tool       ctx-main   repair  ] apply_result: src/ProductCard.jsx accepted=True reason=None 522B
+[0052  590326ms tool       ctx-main   repair  ] apply_result: src/App.jsx accepted=True reason=None 1849B
+[0053  590326ms controller ctx-main   repair  ] note
+[0054  590328ms controller ctx-main   repair  ] repair_no_change: round=2 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx'] seed=2001 (answer was byte-identical)
+[0055  590328ms repairer   ctx-main   repair  ] repair_round_end: round=2 applied=3/3 changed=False seed=2001 result=applied
+[0056  594164ms controller ctx-main   repair  ] check_result: build_ok=True gate_ok=True errors=0 3835ms
+[0057  596573ms controller ctx-main   repair  ] smoke_result: score=3/8 nf=2
+[0058  596580ms controller ctx-main   repair  ] snapshot: id=snap-3-cf273ecc tree=cf273ecc2c2d1abec0e7b6f3228526607e4a6be45022bb217f80b75e8fcd41b2
+[0059  596590ms controller ctx-main   repair  ] repair_files_selected: round=3 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx']
+[0060  596590ms repairer   ctx-main   repair  ] repair_round_start: round=3 problems=3 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx']
+[0061  596590ms controller ctx-main   repair  ] problem_report: round=3 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx'] chars=705
+[0062  596590ms coder      ctx-main   code    ] context_build: agent=coder parts=7 est_tokens=7360
+[0063  596590ms coder      ctx-main   code    ] context_trim: rule=drop_oldest_turns freed=2029 detail=oldest droppable turns removed (plan and last check kept)
+[0064  596590ms controller ctx-main   -       ] budget_update: model_calls 5/14
+[0065  596590ms repairer   ctx-main   repair  ] model_call_start: call=0005 stage=repair num_predict=3072 msgs=7
+[0066  743218ms repairer   ctx-main   repair  ] model_call_end: call=0005 in=7898 out=851 done=stop 146613ms est_err=-538
+[0067  743226ms tool       ctx-main   repair  ] apply_result: src/CartPanel.jsx accepted=True reason=None 892B
+[0068  743227ms tool       ctx-main   repair  ] apply_result: src/ProductCard.jsx accepted=True reason=None 522B
+[0069  743228ms tool       ctx-main   repair  ] apply_result: src/App.jsx accepted=True reason=None 1849B
+[0070  743228ms controller ctx-main   repair  ] note
+[0071  743230ms controller ctx-main   repair  ] repair_no_change: round=3 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx'] seed=3001 (answer was byte-identical)
+[0072  743230ms repairer   ctx-main   repair  ] repair_round_end: round=3 applied=3/3 changed=False seed=3001 result=applied
+[0073  746901ms controller ctx-main   repair  ] check_result: build_ok=True gate_ok=True errors=0 3670ms
+[0074  749309ms controller ctx-main   repair  ] smoke_result: score=3/8 nf=2
+[0075  749316ms controller ctx-main   repair  ] snapshot: id=snap-4-cf273ecc tree=cf273ecc2c2d1abec0e7b6f3228526607e4a6be45022bb217f80b75e8fcd41b2
+[0076  749328ms repairer   ctx-main   repair  ] stage_end: stage=repair status=FAIL Nonems
+[0077  752451ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3123ms
+[0078  752468ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=smoke
+  -> FAIL calls=5 tools=0
+  cooldown 20s ...
+
+=== A3m | dev-ecom-V1 | trial 1 ===
+[0001      21ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=A3m mechanics_only=False
+[0002      21ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      22ms planner    ctx-plan   plan    ] stage_start: stage=plan agent=planner
+[0004      22ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      22ms planner    ctx-plan   plan    ] model_call_start: call=0001 stage=plan num_predict=2048 msgs=2
+[0006   53685ms planner    ctx-plan   plan    ] model_call_end: call=0001 in=1483 out=599 done=stop 53643ms est_err=15
+[0007   53703ms planner    ctx-plan   plan    ] plan_validation: schema_ok=True errors=0 via=format
+[0008   53703ms planner    ctx-plan   plan    ] stage_end: stage=plan status=ok 53681ms
+[0009   53716ms controller ctx-code   -       ] handoff: ctx-plan->ctx-code passed=plan_json
+[0010   53719ms controller ctx-code   -       ] playbook_inject: names=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] tokens=0
+[0011   53719ms coder      ctx-code   code    ] stage_start: stage=code agent=coder
+[0012   53719ms coder      ctx-code   code    ] context_build: agent=coder parts=2 est_tokens=2414
+[0013   53719ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0014   53719ms coder      ctx-code   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=2
+[0015  295317ms coder      ctx-code   code    ] model_call_end: call=0002 in=2864 out=2443 done=stop 241563ms est_err=-450
+[0016  295323ms tool       ctx-code   code    ] apply_result: src/data.js accepted=True reason=None 834B
+[0017  295324ms tool       ctx-code   code    ] apply_result: src/ProductCard.jsx accepted=True reason=None 522B
+[0018  295325ms tool       ctx-code   code    ] apply_result: src/ProductGrid.jsx accepted=True reason=None 338B
+[0019  295325ms tool       ctx-code   code    ] apply_result: src/CartPanel.jsx accepted=True reason=None 892B
+[0020  295326ms tool       ctx-code   code    ] apply_result: src/RoastFilter.jsx accepted=True reason=None 479B
+[0021  295327ms tool       ctx-code   code    ] apply_result: src/App.jsx accepted=True reason=None 1849B
+[0022  295327ms tool       ctx-code   code    ] apply_result: src/index.css accepted=True reason=None 2936B
+[0023  295328ms controller ctx-code   code    ] note
+[0024  295328ms coder      ctx-code   code    ] stage_end: stage=code status=ok Nonems
+[0025  299361ms controller ctx-debug  debug   ] check_result: build_ok=True gate_ok=True errors=0 4032ms
+[0026  301771ms controller ctx-debug  debug   ] smoke_result: score=3/8 nf=2
+[0027  301780ms controller ctx-debug  debug   ] snapshot: id=snap-1-cf273ecc tree=cf273ecc2c2d1abec0e7b6f3228526607e4a6be45022bb217f80b75e8fcd41b2
+[0028  301790ms controller ctx-debug  debug   ] repair_files_selected: round=1 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx']
+[0029  301790ms debugger   ctx-debug  debug   ] repair_round_start: round=1 problems=3 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx']
+[0030  301790ms controller ctx-debug  debug   ] problem_report: round=1 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx'] chars=705
+[0031  301791ms controller ctx-debug  -       ] handoff: ctx-code->ctx-debug passed=plan+problem_report+files
+[0032  301791ms debugger   ctx-debug  debug   ] context_build: agent=debugger parts=2 est_tokens=1696
+[0033  301791ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0034  301791ms debugger   ctx-debug  debug   ] model_call_start: call=0003 stage=debug num_predict=3072 msgs=2
+[0035  389322ms debugger   ctx-debug  debug   ] model_call_end: call=0003 in=1769 out=851 done=stop 87512ms est_err=-73
+[0036  389330ms tool       ctx-debug  debug   ] apply_result: src/CartPanel.jsx accepted=True reason=None 892B
+[0037  389330ms tool       ctx-debug  debug   ] apply_result: src/ProductCard.jsx accepted=True reason=None 522B
+[0038  389331ms tool       ctx-debug  debug   ] apply_result: src/App.jsx accepted=True reason=None 1849B
+[0039  389331ms controller ctx-debug  debug   ] note
+[0040  389334ms controller ctx-debug  debug   ] repair_no_change: round=1 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx'] seed=1001 (answer was byte-identical)
+[0041  389334ms debugger   ctx-debug  debug   ] repair_round_end: round=1 applied=3/3 changed=False seed=1001 result=applied
+[0042  393094ms controller ctx-debug  debug   ] check_result: build_ok=True gate_ok=True errors=0 3759ms
+[0043  394985ms controller ctx-debug  debug   ] smoke_result: score=3/8 nf=2
+[0044  394991ms controller ctx-debug  debug   ] snapshot: id=snap-2-cf273ecc tree=cf273ecc2c2d1abec0e7b6f3228526607e4a6be45022bb217f80b75e8fcd41b2
+[0045  395000ms controller ctx-debug  debug   ] repair_files_selected: round=2 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx']
+[0046  395000ms debugger   ctx-debug  debug   ] repair_round_start: round=2 problems=3 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx']
+[0047  395000ms controller ctx-debug  debug   ] problem_report: round=2 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx'] chars=705
+[0048  395000ms controller ctx-debug  -       ] handoff: ctx-code->ctx-debug passed=plan+problem_report+files
+[0049  395000ms debugger   ctx-debug  debug   ] context_build: agent=debugger parts=2 est_tokens=1714
+[0050  395000ms controller ctx-main   -       ] budget_update: model_calls 4/14
+[0051  395000ms debugger   ctx-debug  debug   ] model_call_start: call=0004 stage=debug num_predict=3072 msgs=2
+[0052  478411ms debugger   ctx-debug  debug   ] model_call_end: call=0004 in=1782 out=851 done=stop 83400ms est_err=-68
+[0053  478420ms tool       ctx-debug  debug   ] apply_result: src/CartPanel.jsx accepted=True reason=None 892B
+[0054  478421ms tool       ctx-debug  debug   ] apply_result: src/ProductCard.jsx accepted=True reason=None 522B
+[0055  478422ms tool       ctx-debug  debug   ] apply_result: src/App.jsx accepted=True reason=None 1849B
+[0056  478422ms controller ctx-debug  debug   ] note
+[0057  478425ms controller ctx-debug  debug   ] repair_no_change: round=2 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx'] seed=2001 (answer was byte-identical)
+[0058  478425ms debugger   ctx-debug  debug   ] repair_round_end: round=2 applied=3/3 changed=False seed=2001 result=applied
+[0059  482155ms controller ctx-debug  debug   ] check_result: build_ok=True gate_ok=True errors=0 3730ms
+[0060  484554ms controller ctx-debug  debug   ] smoke_result: score=3/8 nf=2
+[0061  484561ms controller ctx-debug  debug   ] snapshot: id=snap-3-cf273ecc tree=cf273ecc2c2d1abec0e7b6f3228526607e4a6be45022bb217f80b75e8fcd41b2
+[0062  484570ms controller ctx-debug  debug   ] repair_files_selected: round=3 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx']
+[0063  484570ms debugger   ctx-debug  debug   ] repair_round_start: round=3 problems=3 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx']
+[0064  484570ms controller ctx-debug  debug   ] problem_report: round=3 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx'] chars=705
+[0065  484571ms controller ctx-debug  -       ] handoff: ctx-code->ctx-debug passed=plan+problem_report+files
+[0066  484571ms debugger   ctx-debug  debug   ] context_build: agent=debugger parts=2 est_tokens=1714
+[0067  484571ms controller ctx-main   -       ] budget_update: model_calls 5/14
+[0068  484571ms debugger   ctx-debug  debug   ] model_call_start: call=0005 stage=debug num_predict=3072 msgs=2
+[0069  559810ms debugger   ctx-debug  debug   ] model_call_end: call=0005 in=1782 out=851 done=stop 75231ms est_err=-68
+[0070  559818ms tool       ctx-debug  debug   ] apply_result: src/CartPanel.jsx accepted=True reason=None 892B
+[0071  559819ms tool       ctx-debug  debug   ] apply_result: src/ProductCard.jsx accepted=True reason=None 522B
+[0072  559819ms tool       ctx-debug  debug   ] apply_result: src/App.jsx accepted=True reason=None 1849B
+[0073  559820ms controller ctx-debug  debug   ] note
+[0074  559822ms controller ctx-debug  debug   ] repair_no_change: round=3 files=['src/CartPanel.jsx', 'src/ProductCard.jsx', 'src/App.jsx'] seed=3001 (answer was byte-identical)
+[0075  559822ms debugger   ctx-debug  debug   ] repair_round_end: round=3 applied=3/3 changed=False seed=3001 result=applied
+[0076  563511ms controller ctx-debug  debug   ] check_result: build_ok=True gate_ok=True errors=0 3689ms
+[0077  565916ms controller ctx-debug  debug   ] smoke_result: score=3/8 nf=2
+[0078  565922ms controller ctx-debug  debug   ] snapshot: id=snap-4-cf273ecc tree=cf273ecc2c2d1abec0e7b6f3228526607e4a6be45022bb217f80b75e8fcd41b2
+[0079  565933ms debugger   ctx-debug  debug   ] stage_end: stage=debug status=FAIL Nonems
+[0080  569047ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3113ms
+[0081  569064ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=smoke
+  -> FAIL calls=5 tools=0
+unload qwen2.5-coder:7b: True [?25l[?2026h[?25l[1G[K[?25h[?2026l[2K[1G[?25h
+
+batch done: 2 runs

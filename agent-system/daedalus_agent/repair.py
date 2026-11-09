@@ -97,53 +97,195 @@ def extract_and_apply(content: str, sandbox, toolbox, tracer, *, stage: str,
 # --------------------------------------------------------------------------- #
 # files involved + repair message
 # --------------------------------------------------------------------------- #
-def involved_files(oc, smoke, project: Path, *, max_files: int = 3,
-                   max_lines: int = 400) -> list[tuple[str, str]]:
-    """The current content of the files involved, at most `max_files` and `max_lines`.
+NO_CHANGE_NOTE = "Your previous answer changed nothing, so the problem is still there."
 
-    For a check problem: the files named in the errors (filled from src/App.jsx,
-    src/index.css, src/data.js). For a smoke problem: src/App.jsx and src/index.css.
+# Stage 9b: tokens that identify price formatting (used for S5 / E-c file selection).
+PRICE_TOKENS = ["toFixed", "toLocaleString", "Intl.NumberFormat", "price"]
+# Stage 9b: identifier extractors for runtime errors (S1 / S4).
+_IDENTIFIER_RES = [
+    re.compile(r"reading '([A-Za-z_$][\w$]*)'"),
+    re.compile(r"([A-Za-z_$][\w$]*) is not defined"),
+    re.compile(r"([A-Za-z_$][\w$]*) is not a function"),
+    re.compile(r"([A-Za-z_$][\w$]*) is not a constructor"),
+]
+_SRC_EXTS = (".js", ".jsx", ".css", ".json")
+
+
+def _identifiers_from(messages: list[str]) -> list[str]:
+    out: list[str] = []
+    for msg in messages:
+        for rx in _IDENTIFIER_RES:
+            for ident in rx.findall(msg or ""):
+                if ident not in out:
+                    out.append(ident)
+    return out
+
+
+def _src_files(project: Path) -> list[str]:
+    src = Path(project) / "src"
+    if not src.exists():
+        return []
+    return sorted(str(p.relative_to(project)) for p in src.rglob("*")
+                  if p.is_file() and p.suffix.lower() in _SRC_EXTS)
+
+
+def _grep_counts(project: Path, ident: str) -> list[tuple[str, int]]:
+    """src files containing `ident` as a whole word, most matches first."""
+    rx = re.compile(r"(?<![\w$])" + re.escape(ident) + r"(?![\w$])")
+    hits = []
+    for rel in _src_files(project):
+        try:
+            text = (Path(project) / rel).read_text(errors="replace")
+        except OSError:
+            continue
+        n = len(rx.findall(text))
+        if n:
+            hits.append((rel, n))
+    hits.sort(key=lambda t: (-t[1], t[0]))
+    return hits
+
+
+def _contains(project: Path, token: str) -> list[str]:
+    out = []
+    for rel in _src_files(project):
+        try:
+            if token in (Path(project) / rel).read_text(errors="replace"):
+                out.append(rel)
+        except OSError:
+            continue
+    return out
+
+
+def _app_jsx_imports(project: Path) -> list[str]:
+    """src files imported by App.jsx, largest first (the fallback selection)."""
+    app = Path(project) / "src" / "App.jsx"
+    if not app.exists():
+        return []
+    text = app.read_text(errors="replace")
+    rels = []
+    for spec in re.findall(r"""from\s+['"](\.[^'"]+)['"]""", text):
+        base = spec.lstrip("./")
+        for ext in ("", ".jsx", ".js", "/index.jsx", "/index.js"):
+            cand = f"src/{base}{ext}"
+            if (Path(project) / cand).is_file() and cand not in rels:
+                rels.append(cand)
+                break
+    rels.sort(key=lambda r: -(Path(project) / r).stat().st_size)
+    return rels
+
+
+def _failed_checks(smoke) -> list[str]:
+    if not smoke:
+        return []
+    return [c for c, st in (smoke.get("checks") or {}).items() if st == "FAIL"]
+
+
+def select_repair_files(oc, smoke, project: Path, *, max_files: int = 3,
+                        max_lines: int = 400) -> list[dict]:
+    """Choose the files to send for a repair round, by EVIDENCE (Stage 9b).
+
+    Priority: runtime identifiers (S1/S4) -> S3 offending element classes/ids + index.css ->
+    price-format tokens (S5/E-c) -> files named in a check error -> App.jsx imports by size.
+    At most `max_files` files and `max_lines` lines in total.
     """
     project = Path(project)
-    cands: list[str] = []
+    cands: list[tuple[str, str]] = []   # (rel, reason), in priority order
+
+    def add(rel, reason):
+        if rel and (rel, reason) not in cands and all(r != rel for r, _ in cands):
+            cands.append((rel, reason))
+
+    fails = _failed_checks(smoke)
+    details = (smoke or {}).get("details") or {}
+
+    # (a) runtime errors: identifiers in the console/page/click messages
+    if any(c in ("S1", "S4") for c in fails):
+        msgs = []
+        for cid in ("S1", "S4"):
+            d = details.get(cid) or {}
+            if isinstance(d, dict):
+                msgs += list(d.get("console") or []) + list(d.get("page") or [])
+                msgs += list(d.get("page_errors") or [])
+                if d.get("err"):
+                    msgs.append(d["err"])
+            elif isinstance(d, list):
+                msgs += [str(x) for x in d]
+        for ident in _identifiers_from(msgs):
+            for rel, n in _grep_counts(project, ident):
+                add(rel, f"runtime error mentions '{ident}' ({n} match(es) in this file)")
+
+    # (b) S3 overflow: files containing the offending element classes/ids, plus index.css
+    if "S3" in fails:
+        offs = ((details.get("S3") or {}).get("offenders") or [])
+        for o in offs:
+            for token in [o.get("id")] + (o.get("cls") or "").split():
+                if not token or len(token) < 3:
+                    continue
+                for rel in _contains(project, token):
+                    add(rel, f"S3 overflow element uses '{token}' "
+                             f"({o.get('tag')} {o.get('width')}px at {o.get('viewport')}px)")
+        add("src/index.css", "S3 overflow: layout/spacing lives in the stylesheet")
+        if not any(r == "src/App.jsx" for r, _ in cands):
+            add("src/App.jsx", "S3 overflow: the page container usually lives in App.jsx")
+
+    # (c) price formatting: S5 / E-c — rank by formatting-token weight so files that actually
+    #     format money outrank files that merely contain the word "price".
+    if "S5" in fails or "E-c" in fails:
+        formatting = {"toFixed", "toLocaleString", "Intl.NumberFormat"}
+        weights = {t: (3 if t in formatting else 1) for t in PRICE_TOKENS}
+        scored = []
+        for rel in _src_files(project):
+            text = (Path(project) / rel).read_text(errors="replace")
+            score = sum(w * text.count(tok) for tok, w in weights.items())
+            if score:
+                top = next((t for t in PRICE_TOKENS if t in formatting and t in text), "price")
+                scored.append((rel, score, top))
+        scored.sort(key=lambda t: (-t[1], t[0]))
+        for rel, _, top in scored:
+            add(rel, f"price-formatting token '{top}' is in this file")
+
+    # check problems: the files named in the check errors
     if oc is not None and not oc.ok:
         for e in (oc.errors or []):
             for m in _ERR_PATH_RE.findall(e):
-                if m not in cands:
-                    cands.append(m)
-        fill = ["src/App.jsx", "src/index.css", "src/data.js"]
-    else:
-        fill = ["src/App.jsx", "src/index.css"]
-    for d in fill:
-        if d not in cands:
-            cands.append(d)
+                add(m, "named in the check error")
 
-    out: list[tuple[str, str]] = []
+    # (d) fallback: App.jsx imports, largest first
+    if not cands:
+        for rel in _app_jsx_imports(project):
+            add(rel, "imported by App.jsx (largest first)")
+        add("src/App.jsx", "the app entry, always relevant")
+
+    out: list[dict] = []
     lines_left = max_lines
-    for rel in cands:
+    for rel, reason in cands:
         if len(out) >= max_files or lines_left <= 0:
             break
         p = project / rel
-        if not p.exists():
+        if not p.is_file():
             continue
         lines = p.read_text(errors="replace").splitlines()
         take = lines[:lines_left]
         lines_left -= len(take)
-        text = "\n".join(take)
-        if len(take) < len(lines):
-            text += "\n... (truncated)"
-        out.append((rel, text))
+        truncated = len(take) < len(lines)
+        text = "\n".join(take) + ("\n... (truncated)" if truncated else "")
+        if truncated:
+            reason += f" (truncated to {len(take)} lines)"
+        out.append({"path": rel, "reason": reason, "text": text, "truncated": truncated})
     return out
 
 
-def build_repair_message(report: str, files: list[tuple[str, str]],
-                         rollback_note: str = "") -> str:
-    parts = [REPAIR_INSTRUCTION]
+def build_repair_message(report: str, files: list[dict], rollback_note: str = "",
+                         no_change_note: str = "") -> str:
+    parts: list[str] = []
+    if no_change_note:
+        parts.append(no_change_note)   # the message BEGINS with this when the last round was a no-op
+    parts.append(REPAIR_INSTRUCTION)
     if rollback_note:
         parts.append(rollback_note)
     parts.append(report)
-    for rel, text in files:
-        parts.append(f"CURRENT FILE {rel}:\n{text}")
+    for f in files:
+        parts.append(f"CURRENT FILE {f['path']}:\n{f['text']}")
     return "\n\n".join(parts)
 
 
@@ -232,6 +374,7 @@ def run_oneshot_repair(state, *, plan, playbooks, palette_css: str, toolbox,
     rollbacks = 0
     last_report = ""
     rollback_note = ""
+    no_change_note = ""
     smoke_ok: bool | None = None
     smoke_score: int | None = None
     smoke_applicable: int | None = None
@@ -278,7 +421,7 @@ def run_oneshot_repair(state, *, plan, playbooks, palette_css: str, toolbox,
         attempts.append({"attempt": rnd + 1, "check_ok": oc.ok, "stage": oc.stage,
                          "done_reason": None, "eval_count": None, "prompt_eval_count": None,
                          "wall_seconds": None, "extraction_ok": None,
-                         "files": [f for f, _ in involved_files(oc, smoke, project)],
+                         "files": [f["path"] for f in select_repair_files(oc, smoke, project)],
                          "ollama_version": state.version})
 
         worse = _worse_than(cand, best)
@@ -312,16 +455,23 @@ def run_oneshot_repair(state, *, plan, playbooks, palette_css: str, toolbox,
             break
 
         rounds += 1
-        files = involved_files(oc, smoke, project)
+        files = select_repair_files(oc, smoke, project)
+        tracer.event("repair_files_selected", agent="controller", context_id=repair_ctx,
+                     stage=repair_stage, round=rounds,
+                     files=[{"path": f["path"], "reason": f["reason"], "lines": f["text"].count("\n") + 1,
+                             "truncated": f["truncated"]} for f in files])
         problems_list = [ln for ln in last_report.splitlines() if ln.startswith("- ")]
         tracer.event("repair_round_start", agent=repair_agent, context_id=repair_ctx,
                      stage=repair_stage, round=rounds, problems=problems_list[:8],
-                     files=[f for f, _ in files])
+                     files=[f["path"] for f in files])
         tracer.event("problem_report", agent="controller", context_id=repair_ctx,
                      stage=repair_stage, round=rounds, text=last_report,
-                     files=[f for f, _ in files])
-        message = build_repair_message(last_report, files, rollback_note)
+                     files=[f["path"] for f in files])
+        message = build_repair_message(last_report, files, rollback_note, no_change_note)
         rollback_note = ""
+        no_change_note = ""
+        # Stage 9b: a distinct seed per repair round (the trial seed for round 0).
+        repair_seed = int(state.opts.trial) + 1000 * rounds
 
         if share_context:
             cm.num_predict = repair_num_predict   # less output reserved for a repair
@@ -344,7 +494,8 @@ def run_oneshot_repair(state, *, plan, playbooks, palette_css: str, toolbox,
             tracer.event("handoff", agent="controller", context_id="ctx-debug",
                          from_context=gen_ctx, to_context="ctx-debug",
                          passed="plan+problem_report+files", round=rounds,
-                         files_sha256={f: cfg.sha256_file(project / f) for f, _ in files},
+                         files_sha256={f["path"]: cfg.sha256_file(project / f["path"])
+                                       for f in files},
                          report_sha256=cfg.sha256_text(last_report), report_chars=len(last_report))
             built2 = cmd.build()
             if built2.overflow:
@@ -354,7 +505,7 @@ def run_oneshot_repair(state, *, plan, playbooks, palette_css: str, toolbox,
             call_messages, est = built2.messages, built2.est_total
 
         resp2 = runner.call(call_messages, stage=repair_stage, agent=repair_agent,
-                            context_id=repair_ctx, num_predict=repair_num_predict,
+                            context_id=repair_ctx, num_predict=repair_num_predict, seed=repair_seed,
                             call_label=f"repair-round-{rounds}", est_tokens=est)
         if resp2 is None:
             status = "BUDGET_EXHAUSTED"
@@ -362,12 +513,21 @@ def run_oneshot_repair(state, *, plan, playbooks, palette_css: str, toolbox,
         rcontent = resp2.content or ""
         if share_context:
             cm.add("assistant", rcontent, tag="turn")
+        h_before = sandbox.src_tree_hash()
         applied = extract_and_apply(rcontent, sandbox, toolbox, tracer, stage=repair_stage,
                                     context_id=repair_ctx, label=f"repair-round-{rounds}")
+        h_after = sandbox.src_tree_hash()
         accepted = sum(1 for a in applied if a["accepted"])
+        changed = h_before != h_after
+        if not changed:
+            tracer.event("repair_no_change", agent="controller", context_id=repair_ctx,
+                         stage=repair_stage, round=rounds, seed=repair_seed,
+                         files=[a["path"] for a in applied],
+                         note="the answer left every source file byte-identical")
+            no_change_note = NO_CHANGE_NOTE
         tracer.event("repair_round_end", agent=repair_agent, context_id=repair_ctx,
                      stage=repair_stage, round=rounds, files=len(applied), accepted=accepted,
-                     refused=len(applied) - accepted,
+                     refused=len(applied) - accepted, changed=changed, seed=repair_seed,
                      result=("applied" if accepted else "no_files"))
 
     # final artifact = the best snapshot

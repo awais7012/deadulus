@@ -1,0 +1,140 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "dev-ecom-V1",
+  "prompt_type": "react",
+  "prompt_sha256": "77ba9e71c4f0265d5859823181c3172c7e1221ef57a6037295da38c5b0f01a3a",
+  "trial": 1,
+  "seed": 1,
+  "attempts_used": 5,
+  "passed": false,
+  "outcome": "FAIL",
+  "flagged": true,
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 0,
+      "check_ok": false,
+      "stage": "generation",
+      "done_reason": "stop",
+      "eval_count": 2443,
+      "prompt_eval_count": 2864,
+      "wall_seconds": 280.043,
+      "extraction_ok": true,
+      "files": [
+        "src/data.js",
+        "src/ProductCard.jsx",
+        "src/ProductGrid.jsx",
+        "src/CartPanel.jsx",
+        "src/RoastFilter.jsx",
+        "src/App.jsx",
+        "src/index.css"
+      ],
+      "ollama_version": "0.40.15"
+    },
+    {
+      "attempt": 1,
+      "check_ok": true,
+      "stage": "ok",
+      "done_reason": null,
+      "eval_count": null,
+      "prompt_eval_count": null,
+      "wall_seconds": null,
+      "extraction_ok": null,
+      "files": [
+        "src/App.jsx",
+        "src/index.css"
+      ],
+      "ollama_version": "0.40.15"
+    },
+    {
+      "attempt": 2,
+      "check_ok": true,
+      "stage": "ok",
+      "done_reason": null,
+      "eval_count": null,
+      "prompt_eval_count": null,
+      "wall_seconds": null,
+      "extraction_ok": null,
+      "files": [
+        "src/App.jsx",
+        "src/index.css"
+      ],
+      "ollama_version": "0.40.15"
+    },
+    {
+      "attempt": 3,
+      "check_ok": true,
+      "stage": "ok",
+      "done_reason": null,
+      "eval_count": null,
+      "prompt_eval_count": null,
+      "wall_seconds": null,
+      "extraction_ok": null,
+      "files": [
+        "src/App.jsx",
+        "src/index.css"
+      ],
+      "ollama_version": "0.40.15"
+    },
+    {
+      "attempt": 4,
+      "check_ok": true,
+      "stage": "ok",
+      "done_reason": null,
+      "eval_count": null,
+      "prompt_eval_count": null,
+      "wall_seconds": null,
+      "extraction_ok": null,
+      "files": [
+        "src/App.jsx",
+        "src/index.css"
+      ],
+      "ollama_version": "0.40.15"
+    }
+  ],
+  "finished_at": "2026-11-09T11:01:29.111+00:00",
+  "experiment": "daedalus-agent",
+  "arm": "A3",
+  "task_id": "dev-ecom-V1",
+  "status": "FAIL",
+  "failure_stage": "smoke",
+  "flags": {
+    "mechanics_only": false
+  },
+  "ollama_version": "0.40.15",
+  "tokens": {
+    "in": 30340,
+    "out": 7497
+  },
+  "wall_seconds": 1096.644,
+  "gate": {
+    "template_default_flagged": null,
+    "stage": "ok"
+  },
+  "site_type": "ecommerce",
+  "playbooks": [
+    "site-ecommerce",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms",
+    "behaviour-states"
+  ],
+  "set": "smoke",
+  "generation_mode": "oneshot",
+  "model_calls": 5,
+  "tool_actions": 0,
+  "repair_rounds": 3,
+  "rollbacks": 0,
+  "finished": false,
+  "ollama_version_pin": "0.40.15",
+  "trace": "trace.jsonl",
+  "summary": "summary.json"
+}
