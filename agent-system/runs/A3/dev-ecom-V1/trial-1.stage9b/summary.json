@@ -1,0 +1,152 @@
+{
+  "run_id": "A3-dev-ecom-V1-t1",
+  "arm": "A3",
+  "task_id": "dev-ecom-V1",
+  "trial": 1,
+  "status": "FAIL",
+  "failure_stage": "smoke",
+  "mechanics_only": false,
+  "per_agent": {
+    "controller": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "router": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "planner": {
+      "model_calls": 1,
+      "tokens_in": 1483,
+      "tokens_out": 599,
+      "model_ms": 79938,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 79950
+    },
+    "coder": {
+      "model_calls": 1,
+      "tokens_in": 2864,
+      "tokens_out": 2443,
+      "model_ms": 282924,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 282939
+    },
+    "tool": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "repairer": {
+      "model_calls": 3,
+      "tokens_in": 22691,
+      "tokens_out": 2553,
+      "model_ms": 360932,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 3,
+      "refusals": {},
+      "wall_ms": 360961
+    }
+  },
+  "per_stage": {
+    "-": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "plan": {
+      "model_calls": 1,
+      "tokens_in": 1483,
+      "tokens_out": 599,
+      "model_ms": 79938,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 79950
+    },
+    "code": {
+      "model_calls": 1,
+      "tokens_in": 2864,
+      "tokens_out": 2443,
+      "model_ms": 282924,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 282939
+    },
+    "repair": {
+      "model_calls": 3,
+      "tokens_in": 22691,
+      "tokens_out": 2553,
+      "model_ms": 360932,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 3,
+      "refusals": {},
+      "wall_ms": 360961
+    },
+    "final": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    }
+  },
+  "refusals_by_reason": {},
+  "check_rounds": 5,
+  "smoke_runs": 4,
+  "rollbacks": 0,
+  "snapshots": 4,
+  "n_events": 78,
+  "tokens": {
+    "in": 27038,
+    "out": 5595
+  },
+  "model_calls": 5,
+  "artifacts": {
+    "trace": "trace.jsonl",
+    "run_log": "run.log",
+    "calls": "calls/",
+    "final_src": "final/src",
+    "final_dist": "final/dist"
+  }
+}

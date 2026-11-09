@@ -43,6 +43,8 @@ R_NO_BUILD = "no_build"
 R_BAD_ARGS = "bad_args"
 R_UNKNOWN_TOOL = "unknown_tool"
 R_TOOL_DISABLED = "tool_disabled"
+R_IDENTICAL = "identical_replacement"
+R_REPLACEMENT_TOO_LARGE = "replacement_too_large"
 
 _PATH_OK_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
 
@@ -294,6 +296,48 @@ class Toolbox:
 
     def write_file(self, action: Action) -> ToolOutcome:
         return self.apply_file(action.path, action.body)
+
+    def apply_patch(self, raw_path, start: int, end: int, original: str,
+                    replacement: str) -> ToolOutcome:
+        """Replace lines start..end in place (Stage 9c line_patch), through the write_file guards."""
+        rel, err = self._safe_relpath(raw_path)
+        if err:
+            return ToolOutcome(False, f"path rejected ({err})", err, detail=str(raw_path))
+        if self._is_protected(rel):
+            return ToolOutcome(False, f"{rel} is a protected file", R_PROTECTED)
+        suffix = Path(rel).suffix.lower()
+        if suffix not in set(self.tools_cfg.write_extensions):
+            return ToolOutcome(False, f"extension {suffix!r} is not allowed", R_BAD_EXT)
+        target = self.sandbox.project_dir / rel
+        if not target.exists():
+            return ToolOutcome(False, f"{rel} does not exist", R_NOT_FOUND)
+        text = target.read_text(errors="replace")
+        lines = text.splitlines()
+        if not (1 <= int(start) <= int(end) <= len(lines)):
+            return ToolOutcome(False, f"line range {start}-{end} is out of bounds "
+                                      f"(the file has {len(lines)} lines)", R_BAD_ARGS)
+        current = "\n".join(lines[int(start) - 1:int(end)])
+        if current.strip() != (original or "").strip():
+            return ToolOutcome(False, "the file changed since the patch was planned", R_NO_MATCH)
+        repl = (replacement or "").rstrip("\n")
+        if repl.strip() == current.strip():
+            return ToolOutcome(False, "the replacement is identical to the original", R_IDENTICAL)
+        if len(repl) > 3 * max(1, len(current)):
+            return ToolOutcome(False, f"the replacement is {len(repl)} chars, more than 3x the "
+                                      f"original {len(current)}", R_REPLACEMENT_TOO_LARGE)
+        new_lines = lines[:int(start) - 1] + repl.split("\n") + lines[int(end):]
+        new_text = "\n".join(new_lines) + ("\n" if text.endswith("\n") else "")
+        syn = self._syntax_check(rel, new_text)
+        if syn is not None:
+            return ToolOutcome(False, syn, R_SYNTAX)
+        size = len(new_text.encode("utf-8"))
+        if size > int(self.tools_cfg.max_file_bytes):
+            return ToolOutcome(False, f"{size} bytes exceeds the {self.tools_cfg.max_file_bytes} "
+                                      f"byte limit", R_TOO_LARGE)
+        target.write_text(new_text)
+        self.dirty = True
+        return ToolOutcome(True, f"{int(end) - int(start) + 1} line(s) replaced, syntax ok",
+                           payload={"path": rel, "start": int(start), "end": int(end)})
 
     def edit_file(self, action: Action) -> ToolOutcome:
         rel, err = self._safe_relpath(action.path)

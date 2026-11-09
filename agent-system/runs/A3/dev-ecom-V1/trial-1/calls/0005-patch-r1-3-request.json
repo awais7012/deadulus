@@ -1,0 +1,18 @@
+{
+  "call_id": "0005",
+  "label": "patch-r1-3",
+  "model": "qwen2.5-coder:7b",
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 12288,
+    "num_predict": 3072,
+    "seed": 1004
+  },
+  "format": null,
+  "messages": [
+    {
+      "role": "user",
+      "content": "The smoke test on the built page reported these problems:\n- At 375 px wide the page scrolls sideways: header.header is 433 px wide (right edge 521 px) at a 375 px viewport; div.roast-filter is 222 px wide (right edge 464 px) at a 375 px viewport; button is 81 px wide (right edge 394 px) at a 375 px viewport; button is 62 px wide (right edge 464 px) at a 375 px viewport; button.cart-button is 57 px wide (right edge 521 px) at a 375 px viewport. make wide elements use max-width:100% and let grids wrap\n- clicking a button or link threw an error: Cannot read properties of undefined (reading 'toFixed')\n- prices are not shown with a currency symbol or two decimals; money must be shown with two decimals\n\nThe problem is in src/index.css, lines 151-155 (S3 overflow: rule for 'roast-filter'). Line numbers are shown for reference ('>' marks the lines to replace); they are NOT part of the file.\n\n```\n  148:   background-color: var(--primary-hover);\n  149: }\n  150: \n> 151: .roast-filter {\n> 152:   display: flex;\n> 153:   gap: 8px;\n> 154:   margin-bottom: 16px;\n> 155: }\n  156: \n  157: .roast-filter button {\n  158:   background-color: var(--surface);\n```\n\nReply with ONLY the replacement for lines 151 to 155, in one fenced code block, same indentation, nothing else."
+    }
+  ]
+}

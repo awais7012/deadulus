@@ -29,6 +29,7 @@ def main(argv=None):
           f"mechanics_only={s['mechanics_only']} events={s['n_events']}")
     print(f"check_rounds={s['check_rounds']} smoke_runs={s['smoke_runs']} "
           f"repair_rounds={s['repair_rounds']} "
+          f"patches={s['patches_accepted']}/{s['patches_proposed']} accepted "
           f"rollbacks={s['rollbacks']} snapshots={s['snapshots']}")
     print()
     print("seq    t_ms agent      context    stage    event: detail")

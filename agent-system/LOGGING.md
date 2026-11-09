@@ -42,7 +42,8 @@ Validated against `schemas/trace_event.schema.json` by `tests/test_trace_complet
 `truncated_turn`, `format_retry`, `run_end`, `note`, `model_error`,
 `actions_truncated`, `tolerant_terminator`, `edit_redirect`,
 `repair_round_start`, `repair_round_end`, `problem_report`, `apply_result`,
-`plan_path_normalised`, `paused`, `repair_files_selected`, `repair_no_change`.
+`plan_path_normalised`, `paused`, `repair_files_selected`, `repair_no_change`,
+`patch_request`, `patch_result`.
 
 Key fields worth knowing:
 * `repair_round_start` — `round`, `problems` (the bullet lines sent), `files` (paths sent).
@@ -51,7 +52,12 @@ Key fields worth knowing:
 * `repair_no_change` — `round`, `files`, `seed`, `note`: the repair answer left every source file
   byte-identical, so the next round's message begins with the "changed nothing" line.
 * `repair_round_end` — `round`, `files`, `accepted`, `refused`, `changed`, `seed`, `result`.
-* Every model call records its `seed`; repair round *r* uses `seed = trial + 1000*r`.
+* Every model call records its `seed`; repair round *r* uses `seed = trial + 1000*r`
+  (`line_patch`: `seed = trial + 1000*round + patch index`).
+* `patch_request` — `round`, `index`, `file`, `start`, `end`, `original` (the exact span), `problem`.
+* `patch_result` — `round`, `index`, `file`, `start`, `end`, `accepted`, `reason_code`, `reason`,
+  `original`, `replacement` (the before/after text). `repair_round_end` carries `mode`
+  (`file_rewrite` | `line_patch`).
 * `problem_report` — `round`, full `text`, `files`: the exact code-written report the model saw.
 * `apply_result` — `path`, `accepted`, `reason_code`, `bytes`: one per file extracted from a repair
   answer, applied through the write_file guards.

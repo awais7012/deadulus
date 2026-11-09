@@ -1,0 +1,15 @@
+level,scope,variant,condition,n_valid,n_trials,mean_fraction,best_of_3,difference,note
+cell,V1/B,V1,B,3,3,0.625,0.625,0.0,selecting and scoring on this metric inflates it
+cell,V1/D,V1,D,3,3,0.8333,1.0,0.1667,selecting and scoring on this metric inflates it
+cell,V2/B,V2,B,2,3,0.4583,0.75,0.2917,selecting and scoring on this metric inflates it
+cell,V2/D,V2,D,3,3,0.75,0.875,0.125,selecting and scoring on this metric inflates it
+cell,V3/B,V3,B,3,3,0.5417,0.625,0.0833,selecting and scoring on this metric inflates it
+cell,V3/D,V3,D,3,3,0.75,0.75,0.0,selecting and scoring on this metric inflates it
+cell,V4/B,V4,B,2,3,0.5,0.875,0.375,selecting and scoring on this metric inflates it
+cell,V4/D,V4,D,3,3,0.9167,1.0,0.0833,selecting and scoring on this metric inflates it
+cell,V5/B,V5,B,2,3,0.4583,0.75,0.2917,selecting and scoring on this metric inflates it
+cell,V5/D,V5,D,3,3,0.75,0.75,0.0,selecting and scoring on this metric inflates it
+condition,B,,B,12,3,0.5167,0.725,0.2083,mean over the 5 variants of the per-variant mean / best-of-3
+condition,D,,D,15,3,0.8,0.875,0.075,mean over the 5 variants of the per-variant mean / best-of-3
+set,0.40.8,,B+D,17,3,0.6597,0.7708,0.1111,variants V1/V2/V3 on this Ollama build
+set,0.40.11,,B+D,10,3,0.6562,0.8438,0.1875,variants V4/V5 on this Ollama build

@@ -1,0 +1,18 @@
+{
+  "call_id": "0006",
+  "label": "patch-r3-1",
+  "model": "qwen2.5-coder:7b",
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 12288,
+    "num_predict": 3072,
+    "seed": 3002
+  },
+  "format": null,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Your previous answer changed nothing, so the problem is still there.\n\nThe smoke test on the built page reported these problems:\n- At 375 px wide the page scrolls sideways: header.header is 433 px wide (right edge 521 px) at a 375 px viewport; div.roast-filter is 222 px wide (right edge 464 px) at a 375 px viewport; button is 81 px wide (right edge 394 px) at a 375 px viewport; button is 62 px wide (right edge 464 px) at a 375 px viewport; button.cart-button is 57 px wide (right edge 521 px) at a 375 px viewport. make wide elements use max-width:100% and let grids wrap\n- clicking a button or link threw an error: Cannot read properties of undefined (reading 'toFixed')\n- prices are not shown with a currency symbol or two decimals; money must be shown with two decimals\n\nThe problem is in src/CartPanel.jsx, lines 11-11 (S4: the crash mentions 'toFixed'). Line numbers are shown for reference ('>' marks the lines to replace); they are NOT part of the file.\n\n```\n    8:         <ul>\n    9:           {cartItems.map(item => (\n   10:             <li key={item.id}>\n>  11:               {item.name} - ${item.price.toFixed(2)} x {item.qty}\n   12:               <button onClick={() => decreaseQuantity(item.id)}>-</button>\n   13:               <button onClick={() => increaseQuantity(item.id)}>+</button>\n   14:               <button onClick={() => removeFromCart(item.id)}>Remove</button>\n```\n\nReply with ONLY the replacement for lines 11 to 11, in one fenced code block, same indentation, nothing else."
+    }
+  ]
+}

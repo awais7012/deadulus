@@ -467,3 +467,32 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
   `daedalus_agent/{repair,checks,stages,trace}.py`, `schemas/trace_event.schema.json`,
   `evaluation_agent/smoke_v2.py`, `tools_cli/repair_diag.py`, docs, `tests/test_stage9b.py` (new).
 - DATE: 2026-11-09.
+
+## 2026-11-09 -- Stage 9c: copy-through check, best-of-n upper bound, line_patch attempt (result: retire A3/A3m)
+- WHAT:
+  1. Copy-through check (`tools_cli/copy_through.py`, read-only): the Stage 9b repair answers returned
+     their input unchanged (content, ignoring the final newline) in every round of A3 and A3m, and the
+     returned bytes were identical across rounds.
+  2. Best-of-n upper bound (`evaluation_agent/rescore/best_of_n.py` -> `best-of-n.csv` +
+     `README-best-of-n.md`): mean vs best-of-3 smoke fraction per variant/condition, per condition
+     and per Ollama set. Selecting and scoring on the same metric inflates the number; this is an
+     upper bound and human scores are needed.
+  3. Addendum 2 committed before code. `repair_mode` switch added (default `file_rewrite`);
+     `line_patch` localizes the exact span in code, makes one small model call per problem, and
+     applies the reply through `apply_patch` (write_file guards + span-must-match, not-identical,
+     not->3x, esbuild syntax check). New events `patch_request` / `patch_result`.
+- RESULT of the single verification run (A3, dev-ecom-V1, trial 1, line_patch, set=smoke): FAIL,
+  final smoke 3/8. The model copied the line-number gutter into its replacements, so the accepted
+  CSS patch was invalid CSS that esbuild accepted and lightningcss (at vite build) rejected; the
+  build broke and was rolled back both times. No defect was removed. Per the pre-registered rule,
+  **A3 and A3m are retired from the sweep**; the sweep will be reduced by a further addendum to
+  B, D, A1, A2 with A4 (best-of-n among trials) from existing outputs.
+- NOT DONE (by design): nothing was changed to make the run pass and it was not repeated. The
+  gutter-echo and the esbuild-CSS-vs-lightningcss gap are recorded findings for a later stage.
+- NEW/CHANGED FILES: `evaluation_agent/dev-sweep-plan-addendum-2.md`(+`.sha256`),
+  `evaluation_agent/rescore/{best_of_n.py,best-of-n.csv,README-best-of-n.md}` (new),
+  `agent-system/tools_cli/copy_through.py` (new), changed
+  `daedalus_agent/{repair,tools,trace,cli,arms,config}.py` (+`config/agent_config.json`),
+  `schemas/trace_event.schema.json`, `tools_cli/summarize_trace.py`, `tests/conftest.py`,
+  docs, `tests/test_stage9c.py` (new).
+- DATE: 2026-11-09.

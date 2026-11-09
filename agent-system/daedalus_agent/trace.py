@@ -25,6 +25,7 @@ TRACE_EVENT_TYPES = [
     "note", "model_error", "actions_truncated", "tolerant_terminator", "edit_redirect",
     "repair_round_start", "repair_round_end", "problem_report", "apply_result",
     "plan_path_normalised", "paused", "repair_files_selected", "repair_no_change",
+    "patch_request", "patch_result",
 ]
 
 # Closed failure taxonomy (used by summary.json and trial.json).
@@ -95,6 +96,12 @@ def _detail(ev: dict) -> str:
     if t == "repair_no_change":
         return (f"round={g('round')} files={g('files')} seed={g('seed')} "
                 f"(answer was byte-identical)")
+    if t == "patch_request":
+        return (f"round={g('round')} #{g('index')} {g('file')}:{g('start')}-{g('end')} "
+                f"seed={g('seed')} {_one_line(g('problem'))}")
+    if t == "patch_result":
+        return (f"round={g('round')} #{g('index')} {g('file')}:{g('start')}-{g('end')} "
+                f"accepted={g('accepted')} reason={g('reason_code')}")
     if t == "problem_report":
         return f"round={g('round')} files={g('files')} chars={len(str(g('text') or ''))}"
     if t == "apply_result":
@@ -233,6 +240,8 @@ def summarize_events(events: list[dict]) -> dict:
     check_rounds = 0
     smoke_runs = 0
     repair_rounds = 0
+    patches_proposed = 0
+    patches_accepted = 0
     rollback_count = 0
     snapshot_count = 0
     status = None
@@ -275,6 +284,10 @@ def summarize_events(events: list[dict]) -> dict:
             repair_rounds += 1
             a["repair_rounds"] += 1
             s["repair_rounds"] += 1
+        elif t == "patch_result":
+            patches_proposed += 1
+            if ev.get("accepted"):
+                patches_accepted += 1
         elif t == "rollback":
             rollback_count += 1
         elif t == "snapshot":
@@ -291,6 +304,8 @@ def summarize_events(events: list[dict]) -> dict:
         "check_rounds": check_rounds,
         "smoke_runs": smoke_runs,
         "repair_rounds": repair_rounds,
+        "patches_proposed": patches_proposed,
+        "patches_accepted": patches_accepted,
         "rollbacks": rollback_count,
         "snapshots": snapshot_count,
         "status": status,

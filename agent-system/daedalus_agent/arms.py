@@ -691,6 +691,7 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
             "playbooks": state.route["playbooks"],
             "set": opts.run_set or task.get("set"),
             "generation_mode": str(opts.config.get("generation_mode", "oneshot")),
+            "repair_mode": str(opts.config.get("repair_mode", "file_rewrite")),
             "system_prompt_id": getattr(state, "system_prompt_id", None),
             "system_prompt_sha256": getattr(state, "system_prompt_sha256", None),
             # Stage 9a: a uniform comparison field + measurement-only smoke numbers.

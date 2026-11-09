@@ -175,6 +175,25 @@ rule "use only react and react-dom".
     nothing, so the problem is still there."
 33. Not a tuning iteration; the sweep plan is unchanged (addendum 1).
 
+### Stage 9c changes (line-level patching — see `evaluation_agent/dev-sweep-plan-addendum-2.md`)
+
+34. **`repair_mode`** (`config/agent_config.json`): `file_rewrite` (default) or `line_patch`. A run
+    can override it with `--repair-mode`.
+35. **`line_patch`**: the controller localizes the exact code in code (the identifier's line for a
+    runtime crash; the CSS rule / layout line for S3; the price-formatting line for S5/E-c; the line
+    a check error names), shows it with line numbers and 3 lines of context, and makes **one small
+    model call per problem** (max 3/round) asking for only that span. The replacement is applied
+    through the `apply_patch` guards (path, protected files, extension, line-range bounds, the
+    original span must still match, not identical, not >3x, esbuild syntax check, size cap).
+    `seed = trial + 1000*round + patch index`. Budgets, snapshots, rollback and the best-snapshot
+    rule are unchanged; `check()`/`smoke_v2` re-run after each round.
+36. New events `patch_request` / `patch_result` (file, line range, original, replacement,
+    accepted/refused + reason); `repair_round_end` carries `mode`.
+37. **Copy-through finding** (`tools_cli/copy_through.py`): the Stage 9b repairs returned their
+    input unchanged (content, ignoring the final newline) in every round of both A3 and A3m.
+38. **Best-of-n upper bound** (`evaluation_agent/rescore/best_of_n.py`): selecting and scoring on the
+    same metric inflates it; the numbers are an upper bound and human scores are needed.
+
 ## Hashing / reproducibility
 
 `config.py::manifest_hashes()` hashes every config file, stage prompt, playbook, schema,

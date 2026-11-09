@@ -324,3 +324,30 @@ Driven by the Stage 5 smoke. No frozen file touched; no prompt tuning for qualit
   model, tools, guards, budgets, tasks, the smoke checks or the repair-path control flow, and it does
   NOT consume a tuning iteration.
 - DATE: 2026-11-09 (Stage 9b).
+
+### 2026-11-09 -- Stage 9c: copy-through, best-of-n upper bound, line_patch (one attempt)
+- FINDING (no model run): the Stage 9b repair responses are COPY-THROUGH — the model returned its
+  input unchanged (content, ignoring the final newline) in every round of both A3 and A3m, and the
+  returned bytes were identical across rounds. tools_cli/copy_through.py.
+- FINDING (no model run): best-of-3 vs mean smoke_fraction on the stored baseline (rescore):
+  condition B 0.725 vs 0.517, condition D 0.875 vs 0.800; V1-V3 0.771 vs 0.660, V4-V5 0.844 vs 0.656.
+  Selecting and scoring on the same metric inflates it: UPPER BOUND only, human scores needed.
+  evaluation_agent/rescore/best-of-n.csv + README-best-of-n.md.
+- CHANGE (addendum 2 first, committed before code): line-level patching as a last attempt, with a
+  pre-registered decision rule (raise smoke above 3/8 OR remove >=1 of {S3 overflow, S4 toFixed
+  crash, E-c prices} -> keep repair with line_patch; else RETIRE A3/A3m and reduce the sweep to
+  B, D, A1, A2 with A4 best-of-n from existing outputs).
+- CHANGE: repair_mode config switch (default file_rewrite; --repair-mode CLI override). line_patch
+  localizes the exact span in code, makes ONE small model call per problem (max 3/round), applies the
+  reply through apply_patch (same guards as write_file + span-still-matches, not-identical, not->3x,
+  esbuild syntax check), seeds trial+1000*round+index. New events patch_request/patch_result.
+- VERIFY (A3, dev-ecom-V1, trial 1, line_patch, set=smoke): FAIL. 8 calls, 3 rounds, final smoke
+  3/8. Round 1 and 3 proposed 3 patches each and accepted 2 (the third refused no_exact_match), but
+  the model copied the LINE-NUMBER GUTTER into its replacements (`11:`, `   32:`), so the accepted CSS
+  patch produced invalid CSS; esbuild's loader accepted it while lightningcss at vite build rejected
+  it ("Invalid empty selector") -> build broke -> rolled back to snap-1. The rollback also discarded
+  the accepted toFixed fix. Round 2 proposed 0 patches (the build error names no src file/line).
+  S3/S4/E-c all still FAIL -> per the pre-registered rule: A3 and A3m are RETIRED from the sweep.
+- NOTE: not fixed and not re-run, per the brief ("do not change anything to make it pass"). The
+  gutter-echo is a finding for the next stage, not a silent fix.
+- DATE: 2026-11-09 (Stage 9c).

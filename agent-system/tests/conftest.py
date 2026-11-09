@@ -13,6 +13,8 @@ for p in (str(AGENT_DIR), str(REPO_ROOT)):
 from daedalus_agent import checks, config as cfg  # noqa: E402
 from daedalus_agent import sandbox as sandbox_mod  # noqa: E402
 from daedalus_agent.ollama_client import ChatResponse  # noqa: E402
+from daedalus_agent.tools import Toolbox  # noqa: E402
+from daedalus_agent.trace import Tracer  # noqa: E402
 
 
 class FakeModel:
@@ -140,3 +142,32 @@ def run_opts(tmp_path):
             echo=False, npm="npm", nm_cache=None)
         return opts, model
     return _make
+
+
+@pytest.fixture
+def tb(tmp_path, fake_env):
+    project = tmp_path / "proj"
+    sb = sandbox_mod.Sandbox(project, fake_env["template"], run_install=False)
+    sb.create()
+    tracer = Tracer(tmp_path / "run", "r", "A3", "dev-ecom-V1", 1, echo=False)
+    cfgd = cfg.load_config()
+    # edit_file is off by default (Stage 7); these tool tests exercise it explicitly
+    box = Toolbox(sb, tracer, cfgd, site_type="ecommerce",
+                  template_dir=fake_env["template"], allow_placeholder_playbooks=True,
+                  tools_enabled=list(cfgd["tools_enabled"]) + ["edit_file"])
+    box._tracer = tracer
+    yield box, sb, tracer
+    tracer.close()
+
+
+@pytest.fixture
+def tb_default_tools(tmp_path, fake_env):
+    """A toolbox with the DEFAULT enabled tools (edit_file off)."""
+    project = tmp_path / "proj2"
+    sb = sandbox_mod.Sandbox(project, fake_env["template"], run_install=False)
+    sb.create()
+    tracer = Tracer(tmp_path / "run2", "r2", "A3", "dev-ecom-V1", 1, echo=False)
+    box = Toolbox(sb, tracer, cfg.load_config(), site_type="ecommerce",
+                  template_dir=fake_env["template"], allow_placeholder_playbooks=True)
+    yield box, sb, tracer
+    tracer.close()

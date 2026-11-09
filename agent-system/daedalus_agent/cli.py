@@ -61,7 +61,15 @@ def _client(config) -> OllamaClient:
 # --------------------------------------------------------------------------- #
 # run
 # --------------------------------------------------------------------------- #
+def _apply_overrides(args, config):
+    """Stage 9c: a run can override config switches from the command line."""
+    if getattr(args, "repair_mode", None):
+        config["repair_mode"] = args.repair_mode
+    return config
+
+
 def _prepare_opts(args, config, task):
+    config = _apply_overrides(args, config)
     nm_cache = None
     if args.arm in ("A3", "A3m"):
         from .sandbox import ensure_node_modules_cache
@@ -122,7 +130,7 @@ def _handle_resume(run_dir: Path, resume: bool) -> bool:
 
 
 def cmd_batch(args) -> int:
-    config = cfg.load_config()
+    config = _apply_overrides(args, cfg.load_config())
     arms = [a.strip() for a in args.arms.split(",") if a.strip()]
     bad = [a for a in arms if a not in arms_mod.ARMS]
     if bad:
@@ -295,6 +303,8 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--allow-placeholders", action="store_true")
     r.add_argument("--final", action="store_true")
     r.add_argument("--set", dest="set", help="override the run's set label, e.g. smoke")
+    r.add_argument("--repair-mode", choices=["file_rewrite", "line_patch"], default=None,
+                   help="override config.repair_mode for this run")
     r.set_defaults(fn=cmd_run)
 
     b = sub.add_parser("batch")
@@ -309,6 +319,8 @@ def build_parser() -> argparse.ArgumentParser:
                    help="finish the current run, then pause (exit 0)")
     b.add_argument("--unload", action="store_true", default=True)
     b.add_argument("--set", dest="set", help="override the run's set label, e.g. smoke")
+    b.add_argument("--repair-mode", choices=["file_rewrite", "line_patch"], default=None,
+                   help="override config.repair_mode for these runs")
     b.set_defaults(fn=cmd_batch)
 
     u = sub.add_parser("unload")

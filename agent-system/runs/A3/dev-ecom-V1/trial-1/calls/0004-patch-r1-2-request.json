@@ -1,0 +1,18 @@
+{
+  "call_id": "0004",
+  "label": "patch-r1-2",
+  "model": "qwen2.5-coder:7b",
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 12288,
+    "num_predict": 3072,
+    "seed": 1003
+  },
+  "format": null,
+  "messages": [
+    {
+      "role": "user",
+      "content": "The smoke test on the built page reported these problems:\n- At 375 px wide the page scrolls sideways: header.header is 433 px wide (right edge 521 px) at a 375 px viewport; div.roast-filter is 222 px wide (right edge 464 px) at a 375 px viewport; button is 81 px wide (right edge 394 px) at a 375 px viewport; button is 62 px wide (right edge 464 px) at a 375 px viewport; button.cart-button is 57 px wide (right edge 521 px) at a 375 px viewport. make wide elements use max-width:100% and let grids wrap\n- clicking a button or link threw an error: Cannot read properties of undefined (reading 'toFixed')\n- prices are not shown with a currency symbol or two decimals; money must be shown with two decimals\n\nThe problem is in src/index.css, lines 32-37 (S3 overflow: rule for 'header'). Line numbers are shown for reference ('>' marks the lines to replace); they are NOT part of the file.\n\n```\n   29:   margin: 0 auto;\n   30: }\n   31: \n>  32: .header {\n>  33:   grid-area: header;\n>  34:   display: flex;\n>  35:   justify-content: space-between;\n>  36:   align-items: center;\n>  37: }\n   38: \n   39: .header h1 {\n   40:   font-size: clamp(2rem, 5vw, 3.25rem);\n```\n\nReply with ONLY the replacement for lines 32 to 37, in one fenced code block, same indentation, nothing else."
+    }
+  ]
+}
