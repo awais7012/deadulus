@@ -42,7 +42,7 @@ Validated against `schemas/trace_event.schema.json` by `tests/test_trace_complet
 `truncated_turn`, `format_retry`, `run_end`, `note`, `model_error`,
 `actions_truncated`, `tolerant_terminator`, `edit_redirect`,
 `repair_round_start`, `repair_round_end`, `problem_report`, `apply_result`,
-`plan_path_normalised`.
+`plan_path_normalised`, `paused`.
 
 Key fields worth knowing:
 * `repair_round_start` — `round`, `problems` (the bullet lines sent), `files` (paths sent).
@@ -51,6 +51,11 @@ Key fields worth knowing:
 * `apply_result` — `path`, `accepted`, `reason_code`, `bytes`: one per file extracted from a repair
   answer, applied through the write_file guards.
 * `plan_path_normalised` — `index`, `before`, `after`.
+* `paused` — `reason` (`stop_file` | `max_minutes`), `detail`. Written to `runs/paused.jsonl`
+  (same envelope as a trace event: `run_id`/`arm`/`task_id` = `batch`) when the batch starts
+  nothing new because `agent-system/STOP` exists or `--max-minutes` is spent.
+* `smoke_result` — `score`, `applicable`, `not_found`, `results`; `measurement: true` marks the
+  measurement-only smoke run for arms B, D, A1, A2 (it never gates).
 
 * `run_start` — `config_hashes`, `task_sha256`, `playbook_hashes`, `ollama_version`,
   `ollama_version_pin`, `model`, `options`, `seed`, `mechanics_only`.

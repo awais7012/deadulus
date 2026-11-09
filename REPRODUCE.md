@@ -220,3 +220,14 @@ kept as `generation_mode=tool_loop` (unmaintained). A3 keeps one conversation; A
 context per round. Compare Stage 8 A3/A3m only with each other — earlier A3/A3m runs used a different
 mechanism.
 
+**Stage 9a (baseline arms, measurement smoke, pause, freeze).** Two baseline arms are available:
+**B** (no system prompt) and **D** (the stored `sys-domain` prompt from `config/system_prompts.json`)
+— both e-commerce only, both using the baseline harness path. Every run now writes a uniform `valid`
+field and smoke numbers; for B/D/A1/A2 the smoke is measurement-only. The batch can be paused with
+`agent-system/STOP` or `--max-minutes N` (it finishes the current run, logs a `paused` event to
+`runs/paused.jsonl`, unloads the model and exits 0); `--resume` continues. Test-set tasks are refused
+in code until `agent-system/FROZEN.json` exists (write it with `tools_cli/make_frozen.py` after
+tuning). The dev sweep plan is frozen at `evaluation_agent/dev-sweep-plan.md` (+ `.sha256`).
+The stored baseline rescore lives in `evaluation_agent/rescore/` (0.40.8 / 0.40.11 sources,
+reference only).
+

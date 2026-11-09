@@ -270,3 +270,32 @@ Driven by the Stage 5 smoke. No frozen file touched; no prompt tuning for qualit
   `toFixed`-on-undefined crash, unformatted prices; smoke stuck at 3/8). No rollback was needed.
   A3/A3m produced identical outcomes; A3 input tokens 30,340 vs A3m 11,207 (shared vs fresh context).
 - DATE: 2026-11-09 (Stage 8).
+
+### 2026-11-09 -- Stage 9a: repair diagnostics, baseline arms B/D, measurement smoke, pause + freeze
+- WHY: prepare the dev sweep and explain why the Stage-8 repair loop did not improve the ecom runs.
+- FINDING (no code change): the Stage-8 repair loop was a NO-OP. A3 returned byte-identical
+  `App.jsx`+`index.css` in all three rounds (sha256 12261b7832d08470..., 4859 bytes); A3m changed
+  `index.css` once (+2 lines, one `max-width`) but the smoke stayed 3/8. The S4 crash
+  (`Cannot read properties of undefined (reading 'toFixed')`) is thrown by `src/CartPanel.jsx` and
+  `src/ProductCard.jsx`, which the controller NEVER sends for a smoke problem (it sends
+  App.jsx + index.css). No `toFixed` line was in any sent file, before or after. Logged in
+  STAGE9-RESULTS.md; the repair path is unchanged per the stage brief.
+- CHANGE (arms): added **B** (no system prompt) and **D** (stored `sys-domain` prompt), thin
+  wrappers over the baseline harness path (`baseline_messages`, num_predict 8192, frozen extractor,
+  check_react, verbatim-error repair, max 3 attempts), e-commerce only. Verified by a test against
+  the stored baseline `attempt-1.meta.json` (roles, sent_chars 770, sys-domain sha256).
+- CHANGE (measurement): uniform `valid` (builds, gate ok, no 404) plus smoke_fraction /
+  smoke_score / smoke_applicable / smoke_pass / smoke_not_found on every trial.json; a
+  MEASUREMENT-ONLY smoke for B/D/A1/A2 (never gates). runs_to_csv gained those columns.
+- CHANGE (rescore): evaluation_agent/rescore/{rescore.py,rescore.csv,README.md} re-scores the
+  stored B/D builds (27 valid of 30; V1-V3 on 0.40.8, V4-V5 on 0.40.11) as REFERENCE ONLY. Old
+  results folders were read-only.
+- CHANGE (plan): evaluation_agent/dev-sweep-plan.md + .sha256 written BEFORE anything runs
+  (52 runs; trial->task->arm interleaving; descriptive reporting; <=2 tuning iterations limited to
+  playbook/plan-prompt/repair-prompt/smoke-template text; then freeze).
+- CHANGE (freeze): tools_cli/make_frozen.py writes agent-system/FROZEN.json after tuning; test-set
+  tasks are refused in code until it exists (config.require_frozen_for, called from run_arm and
+  cmd_batch). FROZEN.json is deliberately NOT created in this stage.
+- CHANGE (pause): the batch starts nothing new while agent-system/STOP exists or --max-minutes is
+  spent; logs a `paused` event to runs/paused.jsonl, unloads the model, exits 0. --resume continues.
+- DATE: 2026-11-09 (Stage 9a).

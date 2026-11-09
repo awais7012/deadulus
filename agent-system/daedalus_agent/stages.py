@@ -350,6 +350,7 @@ class LoopResult:
     smoke_ok: bool | None = None
     smoke_score: int | None = None
     smoke_applicable: int | None = None
+    smoke_not_found: int | None = None
 
 
 def format_tool_results(lines: list[str]) -> str:

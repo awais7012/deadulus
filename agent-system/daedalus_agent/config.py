@@ -23,6 +23,9 @@ TASKS_DIR = AGENT_DIR / "tasks"
 RUNS_DIR = AGENT_DIR / "runs"
 EVALUATION_AGENT_DIR = REPO_ROOT / "evaluation_agent"
 SMOKE_V2_PATH = EVALUATION_AGENT_DIR / "smoke_v2.py"
+# Stage 9a: the baseline sys-domain text (arm D) and the freeze marker.
+SYSTEM_PROMPTS_PATH = REPO_ROOT / "config" / "system_prompts.json"
+FROZEN_PATH = AGENT_DIR / "FROZEN.json"
 
 # Closed lists (section 2 of the build spec). The loader/validator refuse anything else.
 PLAYBOOK_NAMES = [
@@ -281,3 +284,41 @@ def require_final_for(tasks, final: bool) -> None:
         raise ValueError(
             f"refusing to run test-set tasks {test_ids} without --final "
             f"(test tasks are never used while tuning prompts or playbooks)")
+
+
+# --------------------------------------------------------------------------- #
+# baseline system prompts (Stage 9a: arm D uses the stored sys-domain text)
+# --------------------------------------------------------------------------- #
+def load_system_prompt(sid: str) -> dict:
+    data = json.loads(SYSTEM_PROMPTS_PATH.read_text())
+    for p in data["system_prompts"]:
+        if p["id"] == sid:
+            return p
+    raise KeyError(f"unknown system prompt {sid!r} in {SYSTEM_PROMPTS_PATH}")
+
+
+def sys_domain_text() -> str:
+    """The exact sys-domain system prompt string (arm D), byte-for-byte."""
+    return load_system_prompt("sys-domain")["text"]
+
+
+def sys_domain_sha256() -> str:
+    return load_system_prompt("sys-domain")["sha256"]
+
+
+# --------------------------------------------------------------------------- #
+# freeze marker (Stage 9a): test tasks must not run before FROZEN.json exists
+# --------------------------------------------------------------------------- #
+def frozen_exists() -> bool:
+    return FROZEN_PATH.exists()
+
+
+def require_frozen_for(tasks) -> None:
+    """Refuse to run set=test tasks until agent-system/FROZEN.json exists."""
+    if frozen_exists():
+        return
+    test_ids = [t["id"] for t in tasks if t["set"] == "test"]
+    if test_ids:
+        raise ValueError(
+            f"refusing to run test-set tasks {test_ids}: {FROZEN_PATH.name} does not exist yet "
+            f"(freeze the config/prompts/playbooks/tasks/smoke hashes first)")

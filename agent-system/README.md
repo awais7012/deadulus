@@ -30,6 +30,18 @@ measured.
 | **A3** | oneshot + controller repair | + Plan stage (as A2). The site is generated in **one shot** with the exact A2 message construction; the **controller** then runs `check()` and `smoke_v2()` itself, writes the problem report, and asks for corrected files in the baseline output format. **One shared conversation** for plan → generation → repair. |
 | **A3m** | oneshot + controller repair | Identical to A3 except context sharing: the **repair runs in a fresh context** each round (debug.md + plan JSON + problem report + the files involved) with a `handoff` event carrying sizes and hashes. No messages are shared with the generation context. |
 | **A4** | (not built) | Best-of-n with selection. Only the `selector.py` stub exists. |
+| **B** | single_shot | **Baseline wrapper** — no system prompt at all (`[Human]`). E-commerce tasks only. |
+| **D** | single_shot | **Baseline wrapper** — the stored `sys-domain` system prompt (`[System, Human]`), byte-for-byte from `config/system_prompts.json`. E-commerce tasks only. |
+
+B and D are thin wrappers over the **baseline harness path**: identical message construction to
+`runner/run_sysdomain.py`, `num_predict` 8192, the frozen extractor, `check_react` (build +
+TEMPLATE_DEFAULT gate + 404) and the verbatim-error repair loop (max 3 attempts). They refuse any
+task that is not e-commerce. A test compares their messages against the stored baseline
+`attempt-1.meta.json` (roles, `sent_chars`, system-prompt sha256).
+
+Every run records a uniform `valid` field (builds, gate ok, no 404) and the smoke numbers
+(`smoke_fraction`, `smoke_score`, `smoke_applicable`, `smoke_pass`, `smoke_not_found`). For arms
+**B, D, A1, A2** the smoke is a **measurement only** — it never gates or repairs; A3/A3m gate on it.
 
 **A3 and A3m differ only on runs that need repair.** If generation passes both `check()` and
 `smoke_v2()` on the first try, they are the same run (same prompts, same model calls). They diverge

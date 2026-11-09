@@ -23,6 +23,33 @@ from . import results as results_mod
 from .ollama_client import OllamaClient, VersionDriftError, unload_model
 
 LOGS_DIR = cfg.REPO_ROOT / "logs"
+# Stage 9a: the batch runner starts nothing new while this file exists.
+STOP_FILE = cfg.AGENT_DIR / "STOP"
+
+
+def _write_paused_event(runs_root: Path, reason: str, detail: str) -> Path:
+    """Append a `paused` event (same envelope as a trace event) to runs/paused.jsonl."""
+    path = Path(runs_root) / "paused.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    ev = {
+        "seq": 1, "ts": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="milliseconds"),
+        "t_ms": 0, "run_id": "batch", "arm": "batch", "task_id": "batch", "trial": 1,
+        "agent": "controller", "context_id": "ctx-main", "stage": None, "type": "paused",
+        "parent_seq": None, "reason": reason, "detail": detail,
+    }
+    with path.open("a") as fh:
+        fh.write(json.dumps(ev) + "\n")
+    return path
+
+
+def _pause(args, config, reason: str, detail: str) -> int:
+    print(f"\nPAUSED ({reason}): {detail}")
+    path = _write_paused_event(cfg.RUNS_DIR, reason, detail)
+    print(f"  paused event: {path}")
+    if getattr(args, "unload", True):
+        ok, msg = unload_model(config.model, config.ollama_base_url)
+        print(f"unload {config.model}: {ok} {msg}")
+    return 0
 
 
 def _client(config) -> OllamaClient:
@@ -106,6 +133,7 @@ def cmd_batch(args) -> int:
     else:
         tasks = list(cfg.iter_tasks())
     cfg.require_final_for(tasks, args.final)
+    cfg.require_frozen_for(tasks)
     trials = [int(x) for x in str(args.trials).split(",") if x.strip()]
 
     nm_cache = None
@@ -115,10 +143,18 @@ def cmd_batch(args) -> int:
 
     cells = list(_plan_cells(arms, tasks, trials))
     print(f"batch: {len(cells)} cells | arms={arms} | cooldown={args.cooldown}s | "
-          f"resume={args.resume} | allow_placeholders={args.allow_placeholders}")
+          f"resume={args.resume} | allow_placeholders={args.allow_placeholders} | "
+          f"max_minutes={args.max_minutes}")
     done = 0
     first = True
+    started = time.monotonic()
     for arm, task, trial in cells:
+        # Graceful pause: start nothing new while STOP exists or the time budget is spent.
+        if STOP_FILE.exists():
+            return _pause(args, config, "stop_file", f"{STOP_FILE} present")
+        if args.max_minutes is not None and (time.monotonic() - started) / 60.0 >= args.max_minutes:
+            return _pause(args, config, "max_minutes",
+                          f"elapsed >= {args.max_minutes} min")
         run_dir = results_mod.trial_dir(cfg.RUNS_DIR, arm, task["id"], trial)
         try:
             if _handle_resume(run_dir, args.resume):
@@ -269,6 +305,8 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--final", action="store_true")
     b.add_argument("--resume", action="store_true")
     b.add_argument("--cooldown", type=int, default=None)
+    b.add_argument("--max-minutes", type=float, default=None,
+                   help="finish the current run, then pause (exit 0)")
     b.add_argument("--unload", action="store_true", default=True)
     b.add_argument("--set", dest="set", help="override the run's set label, e.g. smoke")
     b.set_defaults(fn=cmd_batch)

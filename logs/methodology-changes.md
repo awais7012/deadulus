@@ -410,3 +410,36 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
   runs; those are NOT comparable and are preserved as `trial-1.stage5/6/7`. The Stage 8 mechanics
   smoke is `set=smoke` and kept out of analysis.
 - DATE: 2026-11-09.
+
+## 2026-11-09 -- Stage 9a: baseline arms B/D, uniform valid + measurement smoke, pause, sweep plan, freeze guard
+- WHAT:
+  1. **Arms B and D** added as thin wrappers over the BASELINE harness path (B = no system prompt,
+     D = the stored `sys-domain` text). E-commerce only; refuse otherwise. Same message
+     construction as `runner/run_sysdomain.py`, `num_predict` 8192, frozen extractor, `check_react`,
+     verbatim-error repair (max 3). Verified by a test against the stored baseline
+     `attempt-1.meta.json` (roles, `sent_chars` 770, sys-domain sha256).
+  2. **Uniform `valid`** (builds, gate ok, no 404) and smoke fields (`smoke_fraction`,
+     `smoke_score`, `smoke_applicable`, `smoke_pass`, `smoke_not_found`) on every `trial.json`;
+     MEASUREMENT-ONLY smoke for B/D/A1/A2 (never gates). `runs_to_csv.py` gained the columns.
+  3. **Rescore** of the stored baseline B/D builds with smoke_v2 ->
+     `evaluation_agent/rescore/` (27 valid of 30; V1-V3 on Ollama 0.40.8, V4-V5 on 0.40.11;
+     REFERENCE ONLY). Old results folders never written to.
+  4. **Dev sweep plan** frozen + hashed before any run: `evaluation_agent/dev-sweep-plan.md`
+     (+ `.sha256`); 52 runs; trial->task->arm interleaving; descriptive reporting only; at most two
+     tuning iterations limited to playbook texts / plan prompt / repair prompt / smoke templates.
+  5. **Freeze guard**: `tools_cli/make_frozen.py` writes `agent-system/FROZEN.json` (after tuning);
+     test-set tasks are refused in code until it exists (`config.require_frozen_for`). Not created in
+     this stage.
+  6. **Graceful pause**: `agent-system/STOP` or `--max-minutes N` -> the batch starts nothing new,
+     logs a `paused` event to `runs/paused.jsonl`, unloads the model, exits 0; `--resume` continues.
+- FINDING (no code change): the Stage-8 repair loop was a no-op on dev-ecom-V1 — A3 returned
+  byte-identical files every round; the `toFixed` crash lives in files the controller never sends.
+  Recorded in `STAGE9-RESULTS.md`.
+- NEW/CHANGED FILES: `evaluation_agent/dev-sweep-plan.md`(+`.sha256`), `evaluation_agent/rescore/*`
+  (new); `agent-system/tools_cli/{repair_diag,make_frozen}.py` (new); changed `arms.py`, `cli.py`,
+  `config.py`, `repair.py`, `stages.py`, `trace.py`, `schemas/trace_event.schema.json`,
+  `tools_cli/runs_to_csv.py`, docs, `tests/test_stage9a.py` (new).
+- EFFECT ON COMPARABILITY: B/D reproduce the frozen baseline conditions on the agent-system
+  harness; their sweep runs are `set=dev-sweep` and must be compared only against each other on the
+  same Ollama build (0.40.15).
+- DATE: 2026-11-09.

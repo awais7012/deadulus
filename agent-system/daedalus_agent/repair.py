@@ -235,6 +235,7 @@ def run_oneshot_repair(state, *, plan, playbooks, palette_css: str, toolbox,
     smoke_ok: bool | None = None
     smoke_score: int | None = None
     smoke_applicable: int | None = None
+    smoke_not_found: int | None = None
 
     for rnd in range(0, max_rounds + 1):
         if budgets.exhausted():
@@ -254,6 +255,7 @@ def run_oneshot_repair(state, *, plan, playbooks, palette_css: str, toolbox,
                                          timeout_ms=int(cfgd.smoke.timeout_ms))
             smoke_score = int(smoke["score"])
             smoke_applicable = int(smoke["applicable"])
+            smoke_not_found = int(smoke["not_found"])
             smoke_ok = smoke_applicable > 0 and smoke_score == smoke_applicable
             frac = (smoke_score / smoke_applicable) if smoke_applicable else 1.0
             tracer.event("smoke_result", agent="controller", context_id=repair_ctx,
@@ -265,7 +267,9 @@ def run_oneshot_repair(state, *, plan, playbooks, palette_css: str, toolbox,
                          round=rnd)
             problems = checks_mod.smoke_problem_report(smoke)
             cand = {"id": snap["id"], "build_ok": True, "gate_ok": True, "frac": frac,
-                    "problems": problems}
+                    "problems": problems,
+                    "smoke": {"score": smoke_score, "applicable": smoke_applicable,
+                              "not_found": smoke["not_found"]}}
         else:
             problems = checks_mod.check_problem_report(oc)
             cand = {"id": None, "build_ok": oc.build_ok, "gate_ok": False, "frac": None,
@@ -369,6 +373,12 @@ def run_oneshot_repair(state, *, plan, playbooks, palette_css: str, toolbox,
     # final artifact = the best snapshot
     if best is not None and best.get("id"):
         sandbox.rollback(best["id"])
+    # report the smoke numbers of the FINAL artifact (the best snapshot)
+    if best is not None and best.get("smoke"):
+        smoke_score = int(best["smoke"]["score"])
+        smoke_applicable = int(best["smoke"]["applicable"])
+        smoke_not_found = int(best["smoke"]["not_found"])
+        smoke_ok = smoke_applicable > 0 and smoke_score == smoke_applicable
     tracer.event("stage_end", agent=repair_agent, context_id=repair_ctx, stage=repair_stage,
                  status=status, rounds=rounds)
 
@@ -377,6 +387,6 @@ def run_oneshot_repair(state, *, plan, playbooks, palette_css: str, toolbox,
                      rollbacks=rollbacks, invalid_streak=0,
                      last_errors=[last_report] if last_report else [],
                      smoke_ok=smoke_ok, smoke_score=smoke_score,
-                     smoke_applicable=smoke_applicable)
+                     smoke_applicable=smoke_applicable, smoke_not_found=smoke_not_found)
     setattr(res, "attempts", attempts)
     return res

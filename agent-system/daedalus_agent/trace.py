@@ -24,7 +24,7 @@ TRACE_EVENT_TYPES = [
     "budget_update", "handoff", "truncated_turn", "format_retry", "run_end",
     "note", "model_error", "actions_truncated", "tolerant_terminator", "edit_redirect",
     "repair_round_start", "repair_round_end", "problem_report", "apply_result",
-    "plan_path_normalised",
+    "plan_path_normalised", "paused",
 ]
 
 # Closed failure taxonomy (used by summary.json and trial.json).
@@ -96,6 +96,8 @@ def _detail(ev: dict) -> str:
                 f"{g('bytes')}B")
     if t == "plan_path_normalised":
         return f"{g('before')!r} -> {g('after')!r}"
+    if t == "paused":
+        return f"reason={g('reason')} {_one_line(g('detail'))}"
     if t == "snapshot":
         return f"id={g('snapshot_id')} tree={g('tree_hash')}"
     if t == "rollback":

@@ -136,6 +136,26 @@ rule "use only react and react-dom".
     `File:`, backticks, quotes), logged as `plan_path_normalised`.
 22. `budgets.max_repair_rounds` is **3** on this path.
 
+### Stage 9a changes (measurement + sweep preparation)
+
+23. **Arms B and D** are thin wrappers over the baseline harness path: B = no system prompt,
+    D = the stored `sys-domain` text. E-commerce only. They reuse `_single_shot` (single shot,
+    `num_predict` 8192, frozen extractor, `check_react`, verbatim-error repair loop, max 3).
+    A test compares `baseline_messages()` against the stored baseline `attempt-1.meta.json`.
+24. **Uniform `valid`** (builds, gate ok, no 404) and **measurement-only smoke** for B, D, A1, A2
+    (never gates). Every `trial.json` carries `valid`, `smoke_fraction`, `smoke_score`,
+    `smoke_applicable`, `smoke_pass`, `smoke_not_found`; A3/A3m report the final artifact's numbers.
+25. **Graceful pause**: `agent-system/STOP` or `--max-minutes N` pauses the batch (logs a `paused`
+    event to `runs/paused.jsonl`, unloads the model, exits 0); `--resume` continues.
+26. **Freeze marker**: `FROZEN.json` (written by `tools_cli/make_frozen.py` after tuning) gates
+    test-set tasks in code (`require_frozen_for`).
+27. **Dev sweep plan** frozen and hashed before any run: `evaluation_agent/dev-sweep-plan.md`
+    (+ `.sha256`) — 52 runs, descriptive reporting only, at most two tuning iterations limited to
+    playbook/plan-prompt/repair-prompt/smoke-template text.
+28. **Repair diagnostics** (`tools_cli/repair_diag.py`, read-only) showed the Stage-8 repair loop was
+    a no-op: A3 re-emitted byte-identical files every round, and the S4 `toFixed` crash lives in
+    `CartPanel.jsx`/`ProductCard.jsx`, which the controller never sends. Not fixed in this stage.
+
 ## Hashing / reproducibility
 
 `config.py::manifest_hashes()` hashes every config file, stage prompt, playbook, schema,

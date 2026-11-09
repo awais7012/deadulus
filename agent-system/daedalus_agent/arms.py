@@ -29,7 +29,9 @@ from .stages import Budgets, ModelRunner
 from .tools import Toolbox
 from .trace import Tracer, read_events
 
-ARMS = ["A1", "A2", "A3", "A3m"]
+ARMS = ["A1", "A2", "A3", "A3m", "B", "D"]
+BASELINE_ARMS = ["A1", "A2", "B", "D"]   # single-shot baseline path (measurement smoke)
+ECOMMERCE_ONLY_ARMS = ["B", "D"]         # the baseline sys-domain arms are e-commerce only
 REPAIR_PREFIX = ("I ran your code and got this error. Please fix it and return the complete "
                  "updated file(s) in the same format.")
 MAX_ATTEMPTS = 3
@@ -91,6 +93,8 @@ class RunState:
     runner: ModelRunner | None = None
     budgets: Budgets | None = None
     oneshot: bool = False
+    system_prompt_id: str | None = None
+    system_prompt_sha256: str | None = None
 
 
 # --------------------------------------------------------------------------- #
@@ -100,6 +104,7 @@ def run_arm(opts: RunOpts) -> dict:
     if opts.arm not in ARMS:
         raise ValueError(f"unknown arm {opts.arm!r}")
     task = opts.task
+    cfg.require_frozen_for([task])
     trial = int(opts.trial)
     run_dir = results_mod.trial_dir(opts.runs_root, opts.arm, task["id"], trial)
     run_id = results_mod.run_id_for(opts.arm, task["id"], trial)
@@ -143,6 +148,10 @@ def run_arm(opts: RunOpts) -> dict:
             result = _run_a1(state)
         elif opts.arm == "A2":
             result = _run_a2(state)
+        elif opts.arm == "B":
+            result = _run_b(state)
+        elif opts.arm == "D":
+            result = _run_d(state)
         elif opts.arm == "A3":
             result = _run_a3(state)
         else:
@@ -190,15 +199,33 @@ def _write_coder_message(state, *, brief=None, plan=None, palette_css=None) -> s
     return "\n\n".join(parts)
 
 
-def _single_shot(state: RunState, *, system_prompt: str) -> stages_mod.LoopResult:
+def baseline_messages(task_prompt: str, system_prompt: str | None) -> list[dict]:
+    """The baseline harness message list: an optional SystemMessage then one HumanMessage.
+
+    Mirrors runner/run.py + runner/run_sysdomain.py exactly: arm B sends
+    [Human(prompt)], arm D sends [System(sys-domain), Human(prompt)].
+    """
+    msgs: list[dict] = []
+    if system_prompt:
+        msgs.append({"role": "system", "content": system_prompt})
+    msgs.append({"role": "user", "content": task_prompt})
+    return msgs
+
+
+def _single_shot(state: RunState, *, system_prompt: str | None) -> stages_mod.LoopResult:
+    """The baseline harness path: one HumanMessage (+ optional SystemMessage first),
+    the frozen extractor, and the verbatim-error repair loop (max 3 attempts).
+
+    `system_prompt=None` means NO system message at all (arm B, and the baseline's
+    `baseline-extra` condition).
+    """
     opts, tracer, runner = state.opts, state.tracer, state.runner
     task = opts.task
     project = state.run_dir / "project"
     project.mkdir(parents=True, exist_ok=True)
     checks_mod.prepare_react_project(project, checks_mod.DEFAULT_TEMPLATE)
 
-    messages = [{"role": "system", "content": system_prompt},
-                {"role": "user", "content": task["prompt"]}]
+    messages = baseline_messages(task["prompt"], system_prompt)
     attempts = []
     passed = False
     last_errors: list[str] = []
@@ -302,6 +329,36 @@ def _run_a2(state: RunState) -> stages_mod.LoopResult:
         playbooks_block(playbooks),
     ])
     return _single_shot(state, system_prompt=system)
+
+
+# --------------------------------------------------------------------------- #
+# B / D -- thin wrappers over the baseline harness path (e-commerce only)
+# --------------------------------------------------------------------------- #
+def _baseline_arm(state: RunState, system_prompt: str | None, *,
+                  system_prompt_id: str | None) -> stages_mod.LoopResult:
+    """Arms B and D: exactly the baseline harness (single shot, frozen extractor,
+    verbatim-error repair loop, num_predict 8192), e-commerce tasks only."""
+    if state.route["site_type"] != "ecommerce":
+        raise RefuseToRun(
+            f"arm {state.opts.arm} is e-commerce only; task {state.opts.task['id']!r} routes to "
+            f"site_type={state.route['site_type']!r}")
+    state.system_prompt_id = system_prompt_id
+    state.system_prompt_sha256 = (cfg.sha256_text(system_prompt) if system_prompt else None)
+    state.tracer.event("note", agent="controller",
+                       message=f"baseline arm {state.opts.arm}",
+                       system_prompt=system_prompt_id or "none",
+                       system_prompt_sha256=state.system_prompt_sha256)
+    return _single_shot(state, system_prompt=system_prompt)
+
+
+def _run_b(state: RunState) -> stages_mod.LoopResult:
+    """B = no system prompt (the baseline `baseline-extra` condition)."""
+    return _baseline_arm(state, None, system_prompt_id=None)
+
+
+def _run_d(state: RunState) -> stages_mod.LoopResult:
+    """D = the sys-domain system prompt exactly as stored in config/system_prompts.json."""
+    return _baseline_arm(state, cfg.sys_domain_text(), system_prompt_id="sys-domain")
 
 
 # --------------------------------------------------------------------------- #
@@ -546,6 +603,39 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
                  n_errors=final_oc.n_errors, first_errors=final_oc.errors[:3],
                  duration_ms=final_oc.duration_ms, stage_failed=final_oc.stage)
 
+    # Stage 9a: MEASUREMENT-ONLY smoke for the arms that do not gate on it (B, D, A1, A2).
+    # It never changes the status/valid flags; it only records the numbers.
+    measure = None
+    if opts.arm in BASELINE_ARMS and (project / "dist" / "index.html").exists():
+        try:
+            measure = checks_mod.run_smoke(project / "dist", site_type=state.route["site_type"],
+                                           check_ids=None,
+                                           timeout_ms=int(opts.config.smoke.timeout_ms))
+            tracer.event("smoke_result", agent="controller", context_id="ctx-main", stage="final",
+                         score=measure["score"], applicable=measure["applicable"],
+                         not_found=measure["not_found"], results=measure["checks"],
+                         measurement=True)
+        except Exception as exc:
+            tracer.event("note", agent="controller", context_id="ctx-main", stage="final",
+                         message="smoke_measurement_failed",
+                         error=f"{type(exc).__name__}: {exc}")
+
+    if measure is not None:
+        smoke_score, smoke_applicable = measure["score"], measure["applicable"]
+        smoke_not_found = measure["not_found"]
+    elif getattr(result, "smoke_score", None) is not None:
+        smoke_score, smoke_applicable = result.smoke_score, result.smoke_applicable
+        smoke_not_found = getattr(result, "smoke_not_found", None)
+    else:
+        smoke_score = smoke_applicable = smoke_not_found = None
+    smoke_fraction = (round(smoke_score / smoke_applicable, 4)
+                      if smoke_score is not None and smoke_applicable else None)
+    smoke_pass = ((smoke_score == smoke_applicable)
+                  if smoke_score is not None and smoke_applicable else None)
+
+    # `valid` is the uniform definition across arms: it builds, passes the gate and has no 404.
+    valid = bool(final_oc.ok)
+
     passed = bool(final_oc.ok)
     # Stage 8: on the oneshot path smoke_v2 gates PASS (check + smoke must both be clean).
     smoke_ok = getattr(result, "smoke_ok", None)
@@ -601,6 +691,15 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
             "playbooks": state.route["playbooks"],
             "set": opts.run_set or task.get("set"),
             "generation_mode": str(opts.config.get("generation_mode", "oneshot")),
+            "system_prompt_id": getattr(state, "system_prompt_id", None),
+            "system_prompt_sha256": getattr(state, "system_prompt_sha256", None),
+            # Stage 9a: a uniform comparison field + measurement-only smoke numbers.
+            "valid": valid,
+            "smoke_score": smoke_score,
+            "smoke_applicable": smoke_applicable,
+            "smoke_fraction": smoke_fraction,
+            "smoke_pass": smoke_pass,
+            "smoke_not_found": smoke_not_found,
             "model_calls": state.budgets.model_calls,
             "tool_actions": state.budgets.tool_actions,
             "repair_rounds": result.repair_rounds,
