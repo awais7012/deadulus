@@ -31,7 +31,9 @@ from .trace import Tracer, read_events
 
 ARMS = ["A1", "A2", "A3", "A3m", "B", "D"]
 BASELINE_ARMS = ["A1", "A2", "B", "D"]   # single-shot baseline path (measurement smoke)
-ECOMMERCE_ONLY_ARMS = ["B", "D"]         # the baseline sys-domain arms are e-commerce only
+ECOMMERCE_ONLY_ARMS = ["D"]               # D carries the e-commerce sys-domain prompt; B is generic
+# Stage 10: B is the plain no-system-prompt baseline and runs on every site type (that is what
+# makes the pre-registered 15 B runs); only D is e-commerce only.
 REPAIR_PREFIX = ("I ran your code and got this error. Please fix it and return the complete "
                  "updated file(s) in the same format.")
 MAX_ATTEMPTS = 3
@@ -337,8 +339,8 @@ def _run_a2(state: RunState) -> stages_mod.LoopResult:
 def _baseline_arm(state: RunState, system_prompt: str | None, *,
                   system_prompt_id: str | None) -> stages_mod.LoopResult:
     """Arms B and D: exactly the baseline harness (single shot, frozen extractor,
-    verbatim-error repair loop, num_predict 8192), e-commerce tasks only."""
-    if state.route["site_type"] != "ecommerce":
+    verbatim-error repair loop, num_predict 8192). D is e-commerce only; B runs on any site type."""
+    if state.opts.arm in ECOMMERCE_ONLY_ARMS and state.route["site_type"] != "ecommerce":
         raise RefuseToRun(
             f"arm {state.opts.arm} is e-commerce only; task {state.opts.task['id']!r} routes to "
             f"site_type={state.route['site_type']!r}")

@@ -1,0 +1,22 @@
+{
+  "call_id": "0001",
+  "label": "code-attempt-1",
+  "model": "qwen2.5-coder:7b",
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "seed": 2
+  },
+  "format": null,
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an expert front-end engineer building a polished e-commerce storefront in React. Follow the output format in the user message exactly and never leave a file half-written.\n\nSTRUCTURE (build all of these):\n1. Sticky header: store name left, search or filter area in the middle, cart button right with a count badge.\n2. Hero band: headline, one-line subtitle, accent background.\n3. Product grid: 1 column on phones, 2 on tablets, 4 on desktop. At least 8 products with realistic names, prices and fields.\n4. Product card: image area at the top, name, one detail line, price, \"Add to cart\" button.\n5. Cart drawer sliding in from the right with a dim overlay: each line has name, price, quantity - and + buttons, remove button; subtotal at the bottom; \"Checkout\" button; a friendly empty state.\n6. Footer with two or three short links.\n\nVISUAL SYSTEM (put these as CSS variables in the stylesheet and use only them):\n--bg #FAFAF9; --surface #FFFFFF; --text #1C1917; --muted #78716C; --border #E7E5E4; --primary #4F46E5; --primary-hover #4338CA; --danger #DC2626.\nSpacing in multiples of 4px. Cards: white surface, 1px border, 12px radius, soft shadow, slight lift on hover. Buttons: primary fill, 8px radius, visible hover and focus states. Font: system-ui. Large clear prices. No external images: use gradient blocks or emoji as product images.\n\nBEHAVIOR:\n- Keep all state in React (useState or useReducer). No backend, no network calls, no localStorage.\n- Derive totals from the cart array; format prices with toFixed(2). Never show NaN or undefined.\n- Adding the same product twice increases its quantity. Quantity can't go below 1; use remove instead.\n- Every list item needs a stable key. Every interactive element must actually work.\n\nBEFORE YOU FINISH: check that imports resolve, every component used is defined, the app mounts from main.jsx, and App.jsx renders the full storefront. Put no commentary outside the code blocks."
+    },
+    {
+      "role": "user",
+      "content": "Make an e-commerce storefront for a coffee shop in React JS: a grid of 8 products (name, roast level (light, medium or dark), weight, price, image placeholder), add to cart, a cart panel where quantity can be increased, decreased and items removed, and a running total. Roast-level filter chips above the grid filter the products by roast level. It should be good in UI and UX and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands."
+    }
+  ]
+}

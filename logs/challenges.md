@@ -351,3 +351,28 @@ Driven by the Stage 5 smoke. No frozen file touched; no prompt tuning for qualit
 - NOTE: not fixed and not re-run, per the brief ("do not change anything to make it pass"). The
   gutter-echo is a finding for the next stage, not a silent fix.
 - DATE: 2026-11-09 (Stage 9c).
+
+### 2026-11-09 -- Stage 10: the reduced dev sweep (no harness bug; two scoping changes)
+- NO BUG: the 54-run sweep ran 23 runs with no crash, no `WriteOnceError`, no `RefusedToRun` other
+  than the intended D cells, and no infrastructure error. All 23 runs recorded `set=dev` and
+  `ollama_version=0.40.15` (matches the pin). Nothing was overwritten; the pre-sweep trial-1 runs
+  were renamed to `trial-1.pre-sweep/` **before** the sweep, so the sweep wrote fresh directories.
+- CHANGE 1 (interleaving): `_plan_cells` yielded arm -> task -> trial, which would have left an
+  unbalanced prefix on a pause (all of B, then all of D, ...). It now yields task -> trial -> arm so
+  a prefix holds whole (task, trial) blocks across arms. Required by addendum 3(c).
+- CHANGE 2 (B/D scoping): `ECOMMERCE_ONLY_ARMS` was `["B", "D"]`, so arm B was refused on
+  non-e-commerce tasks. The pre-registered matrix (addendum 3(c)) is 15 B + 9 D + 15 A1 + 15 A2 = 54,
+  and 15 B is only reachable if B runs on all five tasks. B is the plain no-system-prompt baseline
+  (that is the baseline's `baseline-extra` condition) and needs no e-commerce-specific prompt, so the
+  guard now applies to D alone (`ECOMMERCE_ONLY_ARMS = ["D"]`; D carries the e-commerce
+  `sys-domain` prompt). The Stage 9a test that asserted B is refused was updated to assert it for D.
+  This does not change A1/A2/A3/A3m behaviour or any B/D number already recorded.
+- PAUSE (by design): the batch paused itself at `--max-minutes 120` after 23 of 54 runs — it finished
+  the run in flight, unloaded the model, appended a `paused` event to `runs/paused.jsonl`
+  (`reason=max_minutes`) and exited 0. Resumed with `--resume`. Not a failure.
+- DATA: 20 of 23 valid. Invalid: `A2/dev-ecom-V1/trial-3` build (3 attempts used),
+  `A2/dev-ecom-V2/trial-1` build (3 attempts), `B/dev-ecom-V2/trial-3` runtime (a `console.error`
+  from a failed sub-resource load; the app builds and passes the gate but `runtime_ok=false`).
+  These count as 0 in every mean, by the pre-registered rule.
+- NOTE: no tuning, no test task, no paid model. A4 is computed from existing runs only.
+- DATE: 2026-11-09 (Stage 10).

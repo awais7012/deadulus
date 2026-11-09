@@ -62,9 +62,12 @@ def test_baseline_repair_prefix_matches():
 
 
 # --------------------------------------------------------------------------- #
-# Part 2: B/D refuse non-e-commerce tasks
+# Part 2: D refuses non-e-commerce tasks
 # --------------------------------------------------------------------------- #
-@pytest.mark.parametrize("arm", ["B", "D"])
+# Stage 10: only D carries the e-commerce sys-domain prompt and is refused elsewhere; B, the
+# plain no-system-prompt baseline, runs on every site type (see addendum 3). The Stage 10 tests
+# cover B on a non-e-commerce task and the 54-run matrix.
+@pytest.mark.parametrize("arm", ["D"])
 def test_bd_refuse_non_ecommerce(fake_env, run_opts, arm):
     opts, model = run_opts(arm=arm, task_id="dev-landing-1", responses=["x"])
     with pytest.raises(arms_mod.RefuseToRun):

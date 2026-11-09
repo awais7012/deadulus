@@ -1,0 +1,93 @@
+The error message indicates that the `cartSlice` is not being exported from the `src/cartSlice.js` file. To fix this, you need to ensure that the `cartSlice` is correctly exported from the `src/cartSlice.js` file.
+
+Here's the corrected code:
+
+// filepath: src/cartSlice.js
+```javascript
+import { createSlice } from '@reduxjs/toolkit';
+
+const cartSlice = createSlice({
+  name: 'cart',
+  initialState: {
+    items: []
+  },
+  reducers: {
+    addToCart: (state, action) => {
+      const { id, size } = action.payload;
+      const existingItem = state.items.find((item) => item.id === id && item.size === size);
+      if (existingItem) {
+        existingItem.qty += 1;
+      } else {
+        state.items.push({ id, size, qty: 1 });
+      }
+    },
+    removeFromCart: (state, action) => {
+      const { id } = action.payload;
+      state.items = state.items.filter((item) => item.id !== id);
+    },
+    increaseQuantity: (state, action) => {
+      const { id } = action.payload;
+      const item = state.items.find((item) => item.id === id);
+      if (item) {
+        item.qty += 1;
+      }
+    },
+    decreaseQuantity: (state, action) => {
+      const { id } = action.payload;
+      const item = state.items.find((item) => item.id === id);
+      if (item && item.qty > 1) {
+        item.qty -= 1;
+      } else if (item) {
+        state.items = state.items.filter((item) => item.id !== id);
+      }
+    }
+  }
+});
+
+export const { addToCart, removeFromCart, increaseQuantity, decreaseQuantity } = cartSlice.actions;
+export default cartSlice.reducer;
+```
+
+// filepath: src/App.jsx
+```javascript
+import React from 'react';
+import { Provider } from 'react-redux';
+import { configureStore } from '@reduxjs/toolkit';
+import { cartSlice } from './cartSlice';
+import ProductCard from './ProductCard';
+import CartPanel from './CartPanel';
+import { products } from './data';
+
+const store = configureStore({
+  reducer: {
+    cart: cartSlice.reducer
+  }
+});
+
+const App = () => {
+  return (
+    <Provider store={store}>
+      <div className="app">
+        <header className="header">
+          <h1>Sneaker Store</h1>
+          <button>Cart (0)</button>
+        </header>
+        <main className="main">
+          <div className="product-grid">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} addToCart={addToCart} />
+            ))}
+          </div>
+        </main>
+        <aside className="cart-panel">
+          <CartPanel />
+        </aside>
+      </div>
+    </Provider>
+  );
+};
+
+export default App;
+```
+
+With these changes, the `cartSlice` should be correctly exported, and the build process should no longer fail.

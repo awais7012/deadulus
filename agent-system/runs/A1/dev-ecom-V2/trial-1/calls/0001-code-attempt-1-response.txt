@@ -1,0 +1,467 @@
+// filepath: src/data.js
+```javascript
+export const products = [
+  {
+    id: 1,
+    name: "Air Max 97",
+    brand: "Nike",
+    price: 199.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Iconic design with a responsive foam midsole.",
+    visual: "👟"
+  },
+  {
+    id: 2,
+    name: "Yeezy Boost 350",
+    brand: "Adidas",
+    price: 249.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Comfortable and stylish with a responsive foam sole.",
+    visual: "👟"
+  },
+  {
+    id: 3,
+    name: "Ultra Boost",
+    brand: "Adidas",
+    price: 199.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Lightweight and responsive with a Continental Rubber outsole.",
+    visual: "👟"
+  },
+  {
+    id: 4,
+    name: "Puma RS-X",
+    brand: "Puma",
+    price: 149.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Modern design with a responsive foam midsole.",
+    visual: "👟"
+  },
+  {
+    id: 5,
+    name: "Vans Old Skool",
+    brand: "Vans",
+    price: 79.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Classic style with a durable canvas upper.",
+    visual: "👟"
+  },
+  {
+    id: 6,
+    name: "New Balance 990",
+    brand: "New Balance",
+    price: 199.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Comfortable and stylish with a responsive foam midsole.",
+    visual: "👟"
+  },
+  {
+    id: 7,
+    name: "Skechers Go Walk",
+    brand: "Skechers",
+    price: 99.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Comfortable and supportive with a cushioned midsole.",
+    visual: "👟"
+  },
+  {
+    id: 8,
+    name: "Reebok Classic",
+    brand: "Reebok",
+    price: 89.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Classic design with a comfortable and responsive foam midsole.",
+    visual: "👟"
+  }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { products } from './data';
+import './App.css';
+
+const App = () => {
+  const [cart, setCart] = useState([]);
+  const [selectedSize, setSelectedSize] = useState(null);
+
+  const addToCart = (id) => {
+    if (!selectedSize) {
+      alert('Please select a size before adding to cart.');
+      return;
+    }
+
+    setCart(prevCart =>
+      prevCart.some(item => item.id === id)
+        ? prevCart.map(item => (item.id === id ? { ...item, qty: item.qty + 1 } : item))
+        : [...prevCart, { id, qty: 1, size: selectedSize }]
+    );
+  };
+
+  const removeFromCart = (id) => {
+    setCart(prevCart => prevCart.filter(item => item.id !== id));
+  };
+
+  const increaseQuantity = (id) => {
+    setCart(prevCart =>
+      prevCart.map(item => (item.id === id ? { ...item, qty: item.qty + 1 } : item))
+    );
+  };
+
+  const decreaseQuantity = (id) => {
+    setCart(prevCart =>
+      prevCart.map(item => (item.id === id ? { ...item, qty: item.qty - 1 } : item))
+    );
+  };
+
+  const getTotal = () => {
+    return cart.reduce((total, item) => total + item.qty * item.price, 0);
+  };
+
+  return (
+    <div className="App">
+      <header className="header">
+        <h1 className="store-name">Sneaker Store</h1>
+        <div className="cart">
+          <button className="cart-button" onClick={() => setCart([])}>
+            Cart ({cart.length})
+          </button>
+        </div>
+      </header>
+      <main className="main">
+        <div className="product-grid">
+          {products.map(product => (
+            <div key={product.id} className="product-card">
+              <div className="product-image">{product.visual}</div>
+              <h2 className="product-name">{product.name}</h2>
+              <p className="product-detail">{product.detail}</p>
+              <p className="product-price">${product.price.toFixed(2)}</p>
+              <select
+                className="product-size"
+                value={selectedSize}
+                onChange={e => setSelectedSize(e.target.value)}
+              >
+                <option value="">Select Size</option>
+                {product.sizes.map(size => (
+                  <option key={size} value={size}>
+                    {size}
+                  </option>
+                ))}
+              </select>
+              <button
+                className="add-to-cart-button"
+                onClick={() => addToCart(product.id)}
+              >
+                Add to Cart
+              </button>
+            </div>
+          ))}
+        </div>
+      </main>
+      <aside className="cart-drawer">
+        <h2 className="cart-title">Cart</h2>
+        {cart.length > 0 ? (
+          <ul className="cart-items">
+            {cart.map(item => (
+              <li key={item.id} className="cart-item">
+                <div className="cart-item-details">
+                  <span className="cart-item-name">{item.name}</span>
+                  <span className="cart-item-size">Size: {item.size}</span>
+                </div>
+                <div className="cart-item-quantity">
+                  <button
+                    className="quantity-button"
+                    onClick={() => decreaseQuantity(item.id)}
+                  >
+                    -
+                  </button>
+                  <span className="quantity">{item.qty}</span>
+                  <button
+                    className="quantity-button"
+                    onClick={() => increaseQuantity(item.id)}
+                  >
+                    +
+                  </button>
+                </div>
+                <span className="cart-item-total">
+                  ${item.qty * item.price.toFixed(2)}
+                </span>
+                <button
+                  className="remove-button"
+                  onClick={() => removeFromCart(item.id)}
+                >
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="cart-empty">No items in cart</div>
+        )}
+        <div className="cart-total">
+          <span>Subtotal:</span>
+          <span>${getTotal().toFixed(2)}</span>
+        </div>
+        <button className="checkout-button">Checkout</button>
+      </aside>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 16px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.store-name {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cart {
+  position: relative;
+}
+
+.cart-button {
+  padding: 8px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  background-color: var(--primary);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.cart-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.main {
+  flex: 1;
+  padding: 24px 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease-in-out;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-image {
+  font-size: 4rem;
+  text-align: center;
+  padding: 16px;
+  background-color: var(--muted);
+}
+
+.product-name {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 8px 16px;
+}
+
+.product-detail {
+  font-size: 0.875rem;
+  margin: 4px 16px;
+}
+
+.product-price {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 8px 16px;
+}
+
+.product-size {
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin: 8px 16px;
+}
+
+.add-to-cart-button {
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  background-color: var(--primary);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-to-cart-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.cart-drawer {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: min(420px, 100vw);
+  height: 100vh;
+  background-color: var(--surface);
+  box-shadow: -4px 0 8px rgba(0, 0, 0, 0.1);
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.cart-drawer.open {
+  transform: translateX(0);
+}
+
+.cart-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.cart-items {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.cart-item-details {
+  flex: 1;
+}
+
+.cart-item-name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cart-item-size {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.cart-item-quantity {
+  display: flex;
+  align-items: center;
+}
+
+.quantity-button {
+  padding: 4px 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.quantity-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.quantity {
+  margin: 0 8px;
+}
+
+.cart-item-total {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.remove-button {
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  background-color: var(--danger);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.remove-button:hover {
+  background-color: var(--danger-hover);
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.checkout-button {
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  background-color: var(--primary);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 24px;
+}
+
+.checkout-button:hover {
+  background-color: var(--primary-hover);
+}
+```

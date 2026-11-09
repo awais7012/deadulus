@@ -107,9 +107,11 @@ def cmd_run(args) -> int:
 # batch
 # --------------------------------------------------------------------------- #
 def _plan_cells(arms, tasks, trials):
-    for arm in arms:
-        for task in tasks:
-            for tr in trials:
+    """Stage 10: interleave by task and trial (task -> trial -> arm) so that a pause leaves
+    balanced data — a prefix of the schedule holds whole (task, trial) blocks across arms."""
+    for task in tasks:
+        for tr in trials:
+            for arm in arms:
                 yield arm, task, tr
 
 

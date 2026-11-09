@@ -496,3 +496,40 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
   `schemas/trace_event.schema.json`, `tools_cli/summarize_trace.py`, `tests/conftest.py`,
   docs, `tests/test_stage9c.py` (new).
 - DATE: 2026-11-09.
+
+## 2026-11-09 -- Stage 10: addendum 3, the reduced dev sweep (B, D, A1, A2), and A4
+- PRE-REGISTERED (committed before anything ran): `evaluation_agent/dev-sweep-plan-addendum-3.md`
+  (+`.sha256`). (a) A3/A3m are retired from the sweep — the addendum-2 rule required the single
+  line_patch verification run to raise smoke above 3/8 or remove one of {S3, S4, E-c}; it did
+  neither. (b) Near-miss findings recorded, not acted on; `line_patch` stays in the harness
+  unmaintained; a follow-up "A5 localized patch repair" may be considered post-hoc, after the main
+  results, never before the test phase. (c) The sweep is reduced to arms B, D (D e-commerce only),
+  A1, A2 over dev-ecom-V1/V2/V3, dev-portfolio-1, dev-landing-1, 3 trials (seeds 1, 2, 3) =
+  15 B + 9 D + 15 A1 + 15 A2 = 54 runs. (d) A4 = best-of-3 selection per arm and task over the
+  existing runs, no extra generation, rule fixed now: highest valid, then highest smoke_fraction,
+  then fewest check errors (the error count of the run's final `check_result`), then lowest trial
+  number; reported as an upper bound because it selects and scores on the same metric.
+  (e) Per-run metrics: valid, smoke_fraction (applicable checks only; invalid = 0 in means), model
+  calls, tokens in/out, minutes; descriptive reporting only, no helpful/harmful labels.
+- HARNESS CHANGES (both required by addendum 3(c), both logged in challenges.md): batch cells are
+  interleaved task -> trial -> arm (a pause leaves whole (task, trial) blocks across arms), and the
+  e-commerce-only guard now applies to arm D alone (`ECOMMERCE_ONLY_ARMS = ["D"]`), so B runs on all
+  five tasks — the only way to reach the pre-registered 15 B runs.
+- RAN: `python -m daedalus_agent batch --arms B,D,A1,A2 --tasks dev-ecom-V1,dev-ecom-V2,dev-ecom-V3,
+  dev-portfolio-1,dev-landing-1 --trials 1,2,3 --set dev --cooldown 20 --max-minutes 120`.
+  It paused itself at 120.0 min after 23 of 54 runs (finish current run, `ollama stop`, `paused`
+  event, exit 0). Version pin 0.40.15 held; 0 mechanics-only runs; 3 pre-sweep trial-1 runs were
+  preserved by renaming to `trial-1.pre-sweep/` before the sweep started.
+- RESULTS (partial, 23 runs): 20 valid, 3 invalid (A2 dev-ecom-V1 t3 build; A2 dev-ecom-V2 t1 build;
+  B dev-ecom-V2 t3 runtime). Mean smoke_fraction (invalid = 0): B 0.5417, D 0.7917, A1 0.7500,
+  A2 0.3250. A4 best-of-3 (upper bound): B 0.6875, D 0.9375, A1 0.7500, A2 0.6250. Only e-commerce
+  tasks have run so far, because the interleaved order puts them first.
+- REPORT ARTIFACTS: `evaluation_agent/dev-sweep-results.csv` (per run, 23 rows),
+  `evaluation_agent/dev-sweep-a4.csv`, generators `evaluation_agent/dev_sweep_report.py` and
+  `evaluation_agent/a4_best_of_3.py` (both no-model), and `agent-system/STAGE10-RESULTS.md`.
+  EVIDENCE.md, REPRODUCE.md and run-manifest.json updated; evidence zip rebuilt.
+- HISTORICAL REFERENCE ONLY: the stored baseline rescore stays B 0.646 (n=12), D 0.800 (n=15) — those
+  cells ran on Ollama 0.40.8/0.40.11, this sweep on 0.40.15. Never pooled.
+- NOT DONE: no tuning iteration, no test task, no paid model. The remaining 31 runs were not started
+  in this stage (the brief reserves the resume; run the same command with `--resume`).
+- DATE: 2026-11-09.

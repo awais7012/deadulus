@@ -222,7 +222,8 @@ mechanism.
 
 **Stage 9a (baseline arms, measurement smoke, pause, freeze).** Two baseline arms are available:
 **B** (no system prompt) and **D** (the stored `sys-domain` prompt from `config/system_prompts.json`)
-— both e-commerce only, both using the baseline harness path. Every run now writes a uniform `valid`
+— both using the baseline harness path; **D** is e-commerce only, **B** runs on every site type
+(Stage 10). Every run now writes a uniform `valid`
 field and smoke numbers; for B/D/A1/A2 the smoke is measurement-only. The batch can be paused with
 `agent-system/STOP` or `--max-minutes N` (it finishes the current run, logs a `paused` event to
 `runs/paused.jsonl`, unloads the model and exits 0); `--resume` continues. Test-set tasks are refused
@@ -230,4 +231,57 @@ in code until `agent-system/FROZEN.json` exists (write it with `tools_cli/make_f
 tuning). The dev sweep plan is frozen at `evaluation_agent/dev-sweep-plan.md` (+ `.sha256`).
 The stored baseline rescore lives in `evaluation_agent/rescore/` (0.40.8 / 0.40.11 sources,
 reference only).
+
+**Stage 9b (repair path fixed; A3/A3m still did not repair).** The A3/A3m repair round now selects
+the files by evidence (the identifiers in the crash message, the S3 offending classes plus the
+stylesheet, the price-formatting lines), writes a specific report with exact numbers, and uses a
+distinct seed per round (`trial + 1000*round`). An answer that leaves the source tree byte-identical
+logs `repair_no_change` and the next message **begins** with "Your previous answer changed nothing,
+so the problem is still there."
+
+```bash
+cd agent-system
+../.venv/bin/python tools_cli/repair_diag.py runs/A3/dev-ecom-V1/trial-1   # per-round repair report
+../.venv/bin/python -m daedalus_agent batch --arms A3,A3m --tasks dev-ecom-V1 --trials 1 \
+    --set smoke --cooldown 20
+```
+
+**Stage 9c (copy-through check, best-of-n upper bound, line_patch).** Read-only tooling plus one
+last repair attempt. `repair_mode` (`config/agent_config.json`) is `file_rewrite` by default;
+`line_patch` localizes the exact span in code and asks the model for only that span (overridable per
+run with `--repair-mode`). The verification run used `line_patch`, failed, and **A3/A3m were retired
+from the sweep** (see addendum 2 and `agent-system/STAGE9C-RESULTS.md`).
+
+```bash
+cd agent-system
+../.venv/bin/python tools_cli/copy_through.py runs/A3/dev-ecom-V1/trial-1.stage9b
+../.venv/bin/python -m daedalus_agent batch --arms A3 --tasks dev-ecom-V1 --trials 1 \
+    --set smoke --repair-mode line_patch
+../.venv/bin/python ../evaluation_agent/rescore/best_of_n.py
+```
+
+**Stage 10 (the reduced dev sweep + A4).** A3/A3m are gone; the sweep is **arms B, D, A1, A2** over
+**dev-ecom-V1/V2/V3, dev-portfolio-1, dev-landing-1**, **3 trials** (seeds 1, 2, 3) = **54 runs**
+(15 B + 9 D + 15 A1 + 15 A2). **D is e-commerce only**; **B now runs on every site type**. Cells are
+interleaved by task and trial so a pause leaves balanced data. The version pin is **0.40.15**.
+
+```bash
+cd agent-system
+../.venv/bin/python -m daedalus_agent batch --arms B,D,A1,A2 \
+    --tasks dev-ecom-V1,dev-ecom-V2,dev-ecom-V3,dev-portfolio-1,dev-landing-1 \
+    --trials 1,2,3 --set dev --cooldown 20 --max-minutes 120
+# ... pauses itself after ~2 h (finishes the current run, unloads, writes a `paused` event, exit 0)
+../.venv/bin/python -m daedalus_agent batch --arms B,D,A1,A2 \
+    --tasks dev-ecom-V1,dev-ecom-V2,dev-ecom-V3,dev-portfolio-1,dev-landing-1 \
+    --trials 1,2,3 --set dev --cooldown 20 --max-minutes 120 --resume
+
+# analysis (no model):
+../.venv/bin/python ../evaluation_agent/dev_sweep_report.py    # per-run CSV + summary tables
+../.venv/bin/python ../evaluation_agent/a4_best_of_3.py        # A4 best-of-3 (upper bound)
+```
+
+The pre-sweep trial-1 runs from earlier stages are kept as `trial-1.pre-sweep/` and are never
+overwritten. A4 selects, per arm and task, one of the three existing trials (highest valid, then
+highest `smoke_fraction`, then fewest check errors, then lowest trial); it selects and scores on the
+same metric, so it is an **upper bound** (`evaluation_agent/dev-sweep-a4.csv`).
 

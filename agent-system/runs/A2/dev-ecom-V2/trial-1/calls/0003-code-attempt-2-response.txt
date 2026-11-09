@@ -1,0 +1,168 @@
+It seems like you're encountering two errors during the build process:
+
+1. The `cartSlice` is not exported by `src/cartSlice.js`.
+2. The default export is not exported by `src/data.js`.
+
+To fix these errors, you need to ensure that the `cartSlice` is correctly exported from `src/cartSlice.js` and that the `products` array is correctly exported from `src/data.js`.
+
+Here's the corrected code:
+
+// filepath: src/cartSlice.js
+```javascript
+import { createSlice } from '@reduxjs/toolkit';
+
+const cartSlice = createSlice({
+  name: 'cart',
+  initialState: {
+    items: []
+  },
+  reducers: {
+    addToCart: (state, action) => {
+      const { id, size } = action.payload;
+      const existingItem = state.items.find((item) => item.id === id && item.size === size);
+      if (existingItem) {
+        existingItem.qty += 1;
+      } else {
+        state.items.push({ id, size, qty: 1 });
+      }
+    },
+    removeFromCart: (state, action) => {
+      const { id } = action.payload;
+      state.items = state.items.filter((item) => item.id !== id);
+    },
+    increaseQuantity: (state, action) => {
+      const { id } = action.payload;
+      const item = state.items.find((item) => item.id === id);
+      if (item) {
+        item.qty += 1;
+      }
+    },
+    decreaseQuantity: (state, action) => {
+      const { id } = action.payload;
+      const item = state.items.find((item) => item.id === id);
+      if (item && item.qty > 1) {
+        item.qty -= 1;
+      } else if (item) {
+        state.items = state.items.filter((item) => item.id !== id);
+      }
+    }
+  }
+});
+
+export const { addToCart, removeFromCart, increaseQuantity, decreaseQuantity } = cartSlice.actions;
+export default cartSlice.reducer;
+```
+
+// filepath: src/data.js
+```javascript
+export const products = [
+  {
+    id: 1,
+    name: "Air Max 97",
+    brand: "Nike",
+    price: 129.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    image: "Nike Air Max 97"
+  },
+  {
+    id: 2,
+    name: "Yeezy Boost 350",
+    brand: "Adidas",
+    price: 249.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    image: "Adidas Yeezy Boost 350"
+  },
+  {
+    id: 3,
+    name: "Ultra Boost",
+    brand: "Adidas",
+    price: 199.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    image: "Adidas Ultra Boost"
+  },
+  {
+    id: 4,
+    name: "Vans Old Skool",
+    brand: "Vans",
+    price: 79.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    image: "Vans Old Skool"
+  },
+  {
+    id: 5,
+    name: "Converse Chuck Taylor",
+    brand: "Converse",
+    price: 59.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    image: "Converse Chuck Taylor"
+  },
+  {
+    id: 6,
+    name: "New Balance 574",
+    brand: "New Balance",
+    price: 119.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    image: "New Balance 574"
+  },
+  {
+    id: 7,
+    name: "Puma RS-X",
+    brand: "Puma",
+    price: 149.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    image: "Puma RS-X"
+  },
+  {
+    id: 8,
+    name: "Reebok Classic",
+    brand: "Reebok",
+    price: 69.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    image: "Reebok Classic"
+  }
+];
+```
+
+// filepath: src/App.jsx
+```javascript
+import React from 'react';
+import { Provider } from 'react-redux';
+import { configureStore } from '@reduxjs/toolkit';
+import { cartSlice } from './cartSlice';
+import ProductCard from './ProductCard';
+import CartPanel from './CartPanel';
+import { products } from './data';
+
+const store = configureStore({
+  reducer: {
+    cart: cartSlice.reducer
+  }
+});
+
+const App = () => {
+  return (
+    <Provider store={store}>
+      <div className="app">
+        <header className="header">
+          <h1>Sneaker Store</h1>
+          <button>Cart (0)</button>
+        </header>
+        <main className="main">
+          <div className="product-grid">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} addToCart={addToCart} />
+            ))}
+          </div>
+        </main>
+        <aside className="cart-panel">
+          <CartPanel />
+        </aside>
+      </div>
+    </Provider>
+  );
+};
+
+export default App;
+```
+
+With these changes, the `cartSlice` and `products` should be correctly exported, and the build process should no longer fail.

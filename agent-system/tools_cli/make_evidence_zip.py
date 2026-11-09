@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Build the agent-system evidence zip (written OUTSIDE the repo, like demo/).
 
-Includes agent-system/ (excluding runs/, .cache/, __pycache__, example project and
-snapshot trees), evaluation_agent/, and the touched top-level docs.
+Includes agent-system/ and evaluation_agent/ (each excluding .cache/, __pycache__, the
+pristine example `project/` tree, `.snapshots/` and node_modules) plus the touched
+top-level docs. The run tree (agent-system/runs/) IS included — its `trial.json`,
+`trace.jsonl`, `calls/`, `run.log`, `final/{src,dist}` are evidence. Build output under
+each run's `final/dist/` and `project/*/node_modules` are the only bulky parts.
 
   python tools_cli/make_evidence_zip.py [out.zip]
 """

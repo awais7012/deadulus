@@ -1,0 +1,54 @@
+The error you're encountering is due to the fact that the emoji characters in the product images are not being correctly interpreted by the browser. To fix this, we need to replace the emoji characters with actual image files or use a different method to display the images.
+
+Let's replace the emoji characters with actual image files. First, create a folder named `images` in the `src` directory and add the following image files:
+
+- `espresso-roast.png`
+- `french-roast.png`
+- `sumatra-roast.png`
+- `guatemalan-roast.png`
+- `ethiopian-roast.png`
+- `colombian-roast.png`
+- `kenyan-roast.png`
+- `brazilian-roast.png`
+
+Next, update the `products` array in `src/data.js` to use the image file names instead of emoji characters:
+
+```javascript
+export const products = [
+  { id: 1, name: "Espresso Roast", roastLevel: "Dark", weight: "100g", price: 12.99, image: "espresso-roast.png" },
+  { id: 2, name: "French Roast", roastLevel: "Dark", weight: "200g", price: 14.99, image: "french-roast.png" },
+  { id: 3, name: "Sumatra Roast", roastLevel: "Medium", weight: "150g", price: 11.99, image: "sumatra-roast.png" },
+  { id: 4, name: "Guatemalan Roast", roastLevel: "Medium", weight: "250g", price: 13.99, image: "guatemalan-roast.png" },
+  { id: 5, name: "Ethiopian Roast", roastLevel: "Light", weight: "100g", price: 10.99, image: "ethiopian-roast.png" },
+  { id: 6, name: "Colombian Roast", roastLevel: "Light", weight: "200g", price: 12.99, image: "colombian-roast.png" },
+  { id: 7, name: "Kenyan Roast", roastLevel: "Light", weight: "150g", price: 11.99, image: "kenyan-roast.png" },
+  { id: 8, name: "Brazilian Roast", roastLevel: "Medium", weight: "250g", price: 13.99, image: "brazilian-roast.png" }
+];
+```
+
+Finally, update the `ProductGrid` component in `src/ProductGrid.jsx` to use the image file names instead of emoji characters:
+
+```jsx
+import React from 'react';
+import { products } from '../data';
+
+const ProductGrid = ({ addToCart }) => {
+  return (
+    <div className="product-grid">
+      {products.map(product => (
+        <div key={product.id} className="product-card">
+          <img src={`/src/images/${product.image}`} alt={product.name} />
+          <div className="name">{product.name}</div>
+          <div className="detail">{product.roastLevel} roast, {product.weight}</div>
+          <div className="price">${product.price.toFixed(2)}</div>
+          <button onClick={() => addToCart(product.id)}>Add to Cart</button>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default ProductGrid;
+```
+
+With these changes, the product images should be displayed correctly in the product grid.

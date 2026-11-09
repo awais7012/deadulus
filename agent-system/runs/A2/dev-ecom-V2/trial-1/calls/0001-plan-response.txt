@@ -1,0 +1,94 @@
+{
+  "site_type": "ecommerce",
+  "title": "Sneaker Store",
+  "must_have": [
+    "Product grid",
+    "Add to cart",
+    "Cart panel",
+    "Running total",
+    "Size selection",
+    "Quantity adjustment",
+    "Item removal"
+  ],
+  "sections": [
+    {
+      "id": "product-grid",
+      "purpose": "Display a grid of products"
+    },
+    {
+      "id": "cart-panel",
+      "purpose": "Show the cart with quantity adjustment and item removal"
+    }
+  ],
+  "components": [
+    {
+      "name": "ProductCard",
+      "file": "src/ProductCard.jsx",
+      "purpose": "Display a single product with size selection"
+    },
+    {
+      "name": "CartItem",
+      "file": "src/CartItem.jsx",
+      "purpose": "Display a single item in the cart with quantity adjustment and removal"
+    },
+    {
+      "name": "CartPanel",
+      "file": "src/CartPanel.jsx",
+      "purpose": "Show the cart panel with running total"
+    }
+  ],
+  "data": [
+    {
+      "name": "products",
+      "fields": ["name", "brand", "price", "sizes", "image"],
+      "example_count": 8
+    }
+  ],
+  "interactions": [
+    "Add to cart",
+    "Remove from cart",
+    "Increase quantity",
+    "Decrease quantity",
+    "Select size"
+  ],
+  "state": [
+    "cartItems",
+    "totalPrice"
+  ],
+  "playbooks": [
+    "site-ecommerce",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms"
+  ],
+  "palette": "sunset-coral",
+  "files": [
+    {
+      "path": "src/App.jsx",
+      "purpose": "Main application component"
+    },
+    {
+      "path": "src/index.css",
+      "purpose": "Global styles"
+    },
+    {
+      "path": "src/data.js",
+      "purpose": "Product data"
+    },
+    {
+      "path": "src/ProductCard.jsx",
+      "purpose": "Product card component"
+    },
+    {
+      "path": "src/CartItem.jsx",
+      "purpose": "Cart item component"
+    },
+    {
+      "path": "src/CartPanel.jsx",
+      "purpose": "Cart panel component"
+    }
+  ]
+}

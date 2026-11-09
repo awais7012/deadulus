@@ -5,7 +5,7 @@
   "trial": 1,
   "status": "PASS",
   "failure_stage": null,
-  "mechanics_only": true,
+  "mechanics_only": false,
   "per_agent": {
     "controller": {
       "model_calls": 0,
@@ -14,6 +14,7 @@
       "model_ms": 0,
       "tool_actions": 0,
       "format_retries": 0,
+      "repair_rounds": 0,
       "refusals": {},
       "wall_ms": 0
     },
@@ -24,18 +25,20 @@
       "model_ms": 0,
       "tool_actions": 0,
       "format_retries": 0,
+      "repair_rounds": 0,
       "refusals": {},
       "wall_ms": 0
     },
     "coder": {
       "model_calls": 1,
-      "tokens_in": 977,
-      "tokens_out": 1720,
-      "model_ms": 175877,
+      "tokens_in": 2291,
+      "tokens_out": 1542,
+      "model_ms": 151295,
       "tool_actions": 0,
       "format_retries": 0,
+      "repair_rounds": 0,
       "refusals": {},
-      "wall_ms": 175884
+      "wall_ms": 151299
     }
   },
   "per_stage": {
@@ -46,18 +49,20 @@
       "model_ms": 0,
       "tool_actions": 0,
       "format_retries": 0,
+      "repair_rounds": 0,
       "refusals": {},
       "wall_ms": 0
     },
     "code": {
       "model_calls": 1,
-      "tokens_in": 977,
-      "tokens_out": 1720,
-      "model_ms": 175877,
+      "tokens_in": 2291,
+      "tokens_out": 1542,
+      "model_ms": 151295,
       "tool_actions": 0,
       "format_retries": 0,
+      "repair_rounds": 0,
       "refusals": {},
-      "wall_ms": 175884
+      "wall_ms": 151299
     },
     "final": {
       "model_calls": 0,
@@ -66,19 +71,20 @@
       "model_ms": 0,
       "tool_actions": 0,
       "format_retries": 0,
+      "repair_rounds": 0,
       "refusals": {},
       "wall_ms": 0
     }
   },
   "refusals_by_reason": {},
   "check_rounds": 2,
-  "smoke_runs": 0,
+  "smoke_runs": 1,
   "rollbacks": 0,
   "snapshots": 0,
   "n_events": 9,
   "tokens": {
-    "in": 977,
-    "out": 1720
+    "in": 2291,
+    "out": 1542
   },
   "model_calls": 1,
   "artifacts": {

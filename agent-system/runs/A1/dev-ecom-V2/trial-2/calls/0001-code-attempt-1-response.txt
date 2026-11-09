@@ -1,0 +1,282 @@
+// filepath: src/data.js
+```javascript
+const products = [
+  {
+    id: 1,
+    name: "Air Max 97",
+    brand: "Nike",
+    price: 199.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Iconic design with a responsive foam midsole."
+  },
+  {
+    id: 2,
+    name: "Yeezy Boost 350",
+    brand: "Adidas",
+    price: 249.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Comfortable and stylish with a responsive rubber sole."
+  },
+  {
+    id: 3,
+    name: "Ultra Boost",
+    brand: "Adidas",
+    price: 199.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Lightweight and responsive with a Continental Rubber outsole."
+  },
+  {
+    id: 4,
+    name: "Pulse React",
+    brand: "New Balance",
+    price: 149.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Elastic cushioning for a soft and responsive ride."
+  },
+  {
+    id: 5,
+    name: "VaporMax",
+    brand: "Nike",
+    price: 179.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Lightweight and breathable with a responsive foam midsole."
+  },
+  {
+    id: 6,
+    name: "Sole Support",
+    brand: "New Balance",
+    price: 129.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Supportive and comfortable with a responsive foam midsole."
+  },
+  {
+    id: 7,
+    name: "Adidas Originals Superstar",
+    brand: "Adidas",
+    price: 129.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Iconic design with a comfortable and responsive rubber sole."
+  },
+  {
+    id: 8,
+    name: "Nike Air Force 1",
+    brand: "Nike",
+    price: 199.99,
+    sizes: ["US 7", "US 8", "US 9"],
+    detail: "Iconic design with a responsive foam midsole and durable rubber outsole."
+  }
+];
+
+export default products;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import products from './data.js';
+import './index.css';
+
+const App = () => {
+  const [cart, setCart] = useState([]);
+  const [selectedSize, setSelectedSize] = useState(null);
+
+  const addToCart = (id) => {
+    if (!selectedSize) {
+      alert('Please select a size before adding to cart.');
+      return;
+    }
+
+    setCart((prevCart) =>
+      prevCart.some(item => item.id === id)
+        ? prevCart.map(item => item.id === id ? { ...item, qty: item.qty + 1 } : item)
+        : [...prevCart, { id, qty: 1, size: selectedSize }]
+    );
+  };
+
+  const removeFromCart = (id) => {
+    setCart(prevCart => prevCart.filter(item => item.id !== id));
+  };
+
+  const increaseQuantity = (id) => {
+    setCart(prevCart =>
+      prevCart.map(item => item.id === id ? { ...item, qty: item.qty + 1 } : item)
+    );
+  };
+
+  const decreaseQuantity = (id) => {
+    setCart(prevCart =>
+      prevCart.map(item => item.id === id ? { ...item, qty: item.qty - 1 } : item)
+    );
+  };
+
+  const getTotal = () => {
+    return cart.reduce((total, item) => total + item.price * item.qty, 0);
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Sneaker Store</h1>
+        <button className="cart-button" onClick={() => console.log('Open cart')}>
+          Cart ({cart.length})
+        </button>
+      </header>
+      <main className="main">
+        <section className="product-grid">
+          {products.map(product => (
+            <div key={product.id} className="product-card">
+              <img src="placeholder.jpg" alt={product.name} className="product-image" />
+              <h2>{product.name}</h2>
+              <p>{product.brand}</p>
+              <p>{product.detail}</p>
+              <p>${product.price.toFixed(2)}</p>
+              <select
+                value={selectedSize}
+                onChange={(e) => setSelectedSize(e.target.value)}
+                className="size-select"
+              >
+                <option value="">Select Size</option>
+                {product.sizes.map(size => (
+                  <option key={size} value={size}>
+                    {size}
+                  </option>
+                ))}
+              </select>
+              <button onClick={() => addToCart(product.id)} className="add-to-cart-button">
+                Add to Cart
+              </button>
+            </div>
+          ))}
+        </section>
+      </main>
+      <footer className="footer">
+        <p>&copy; 2023 Sneaker Store</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+.app {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.cart-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.main {
+  padding: 24px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-card h2 {
+  margin: 8px 16px;
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+.product-card p {
+  margin: 8px 16px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.product-card p:last-child {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.size-select {
+  margin: 8px 16px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.add-to-cart-button {
+  margin: 8px 16px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.add-to-cart-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.footer {
+  padding: 24px;
+  text-align: center;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+```

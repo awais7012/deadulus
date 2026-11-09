@@ -1,0 +1,18 @@
+[0001      20ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=B mechanics_only=False
+[0002      20ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      21ms controller ctx-main   -       ] note
+[0004      32ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      32ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=1
+[0006  110549ms coder      ctx-main   code    ] model_call_end: call=0001 in=201 out=1223 done=stop 110506ms est_err=-4
+[0007  118950ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0008  118950ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0009  118950ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=3
+[0010  258804ms coder      ctx-main   code    ] model_call_end: call=0002 in=1510 out=1176 done=stop 139832ms est_err=-260
+[0011  263554ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0012  263555ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0013  263555ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=5
+[0014  400821ms coder      ctx-main   code    ] model_call_end: call=0003 in=2774 out=1122 done=stop 137251ms est_err=-458
+[0015  405945ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0016  409202ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=2 3256ms
+[0017  412660ms controller ctx-main   final   ] smoke_result: score=6/8 nf=0
+[0018  412667ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=runtime

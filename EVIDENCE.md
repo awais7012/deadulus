@@ -162,19 +162,54 @@ NOT_FOUND counts are in `evaluation/sys-domain-report.md`.
 ## Agent system (Daedalus) — `agent-system/`
 
 An additive, separate build: a fully-traced pipeline that turns one prompt into a Vite + React app
-through a ladder of arms — A1/A2 (single-shot, baseline output format) and A3/A3m (tool loops with
-the text action protocol; A3m separates contexts per role), with an A4 `selector.py` stub. New files
-only: nothing in `runner/`, `evaluation/tests`, `evaluation/v2`, `config/prompts*.json` or the
-existing `results*` trees was modified. The new generic smoke suite is `evaluation_agent/smoke_v2.py`,
-kept outside the frozen suites.
+through a ladder of arms. New files only: nothing in `runner/`, `evaluation/tests`, `evaluation/v2`,
+`config/prompts*.json` or the existing `results*` trees was modified. The generic smoke suite is
+`evaluation_agent/smoke_v2.py`, kept outside the frozen suites.
 
-- Model `qwen2.5-coder:7b`, Ollama pinned to **0.40.15**, temperature 0.2, seed = trial, `num_ctx` 12288.
-- Playbooks are **placeholders** until supplied; a run that would use one without `--allow-placeholders`
-  is refused, and with the flag is flagged `MECHANICS_ONLY` (excluded from analysis).
+**Ladder.** A1 one-shot in the baseline output format; A2 planner → one-shot; **B** the baseline
+harness with no system prompt; **D** the baseline harness with the stored `sys-domain` prompt
+(e-commerce only). A3/A3m (planner → one-shot → controller-driven repair) were built and tested and
+then **retired from the sweep** after two failed attempts (Stage 9b: the model returned its input
+unchanged; Stage 9c: with line-level patching it proposed a correct `toFixed` fix but echoed the
+line-number gutter into its answers, and the CSS it produced passed esbuild but broke the
+lightningcss build step). A4 is a selection rule, not a generation arm. A follow-up "A5 localized
+patch repair" may be considered post-hoc, after the main results; it was not run.
+
+- Model `qwen2.5-coder:7b`, Ollama pinned to **0.40.15**, temperature 0.2, seed = trial,
+  `num_ctx` 12288. A build mismatch stops a run before its first call.
+- Playbooks **v1** are installed (`config/playbooks/`, real text); stage prompts v1 are installed and
+  the older ones are kept as `config/stages/*.v0.md`. `use_brief=false`; `edit_file` is implemented
+  but disabled by default (`tools_enabled`), so a disabled tool returns `tool_disabled`.
+- One-shot generation (`generation_mode=oneshot`) with the controller — not the model — running the
+  repair loop; `repair_mode=file_rewrite` by default, with `line_patch` kept, unmaintained.
+- Every run writes a uniform `valid` field (builds, gate ok, no 404) and smoke numbers;
+  `smoke_fraction` is over applicable checks only and `NOT_FOUND` never counts as a pass. For
+  B/D/A1/A2 the smoke is **measurement only**; it gates PASS in the (retired) repair arms.
 - Results: `agent-system/runs/<arm>/<task>/trial-<n>/` with `trace.jsonl`, `run.log`, `summary.json`,
-  `calls/`, `final/{src,dist}` and a `trial.json` that is a superset of the baseline keys.
+  `calls/`, `final/{src,dist}` and a `trial.json` that is a superset of the baseline keys. Results are
+  **write-once**; earlier stages' runs are preserved by renaming (`trial-1.stage5`, `.stage9b`,
+  `.pre-sweep`, …) and never deleted.
 - `agent-system/MANIFEST.json` hashes every new file that can affect a run.
+
+**The reduced dev sweep (Stage 10).** Arms B, D, A1, A2 × dev-ecom-V1/V2/V3, dev-portfolio-1,
+dev-landing-1 × 3 trials (seeds 1, 2, 3) = **54 runs** (`set=dev`), interleaved by task and trial.
+The pre-registered decision to drop A3/A3m and the A4 rule are in
+`evaluation_agent/dev-sweep-plan-addendum-3.md` (+ earlier `dev-sweep-plan.md` and addenda 1-2).
+A4 selects one of the three existing trials per arm and task (highest valid, then highest
+`smoke_fraction`, then fewest check errors, then lowest trial) — it **selects and scores on the same
+metric**, so it is reported as an **upper bound**, not a capability claim.
+
+<!--SWEEP-->
+
+*Sweep status (Stage 10, running):* **23 of 54 runs done** — the batch paused itself at its
+120-minute budget, 20 valid, 3 invalid (A2 ×2 build failures; B ×1 runtime error). Arms so far:
+B mean `smoke_fraction` 0.542 (5/6 valid), D 0.792 (6/6), A1 0.750 (6/6), A2 0.325 (3/5); A4
+best-of-3 (upper bound: it selects and scores on the same metric) 0.688 / 0.938 / 0.750 / 0.625.
+Per-run data: `evaluation_agent/dev-sweep-results.csv`; tables and the full statement in
+`agent-system/STAGE10-RESULTS.md`. The stored-baseline B/D rescore (0.646 / 0.800) is **reference
+only** — those cells ran on Ollama 0.40.8/0.40.11, this sweep on 0.40.15. The 31 remaining runs
+resume with `--resume`.
+
 - Build status: code, tests and tooling complete — the full suite passes with no model, no npm and no
-  browser (except the three smoke fixtures). A real-model mechanics-only smoke is the only generation
-  performed in this build.
+  browser (except the smoke fixtures).
 

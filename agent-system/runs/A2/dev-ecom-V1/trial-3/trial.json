@@ -1,0 +1,119 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "dev-ecom-V1",
+  "prompt_type": "react",
+  "prompt_sha256": "77ba9e71c4f0265d5859823181c3172c7e1221ef57a6037295da38c5b0f01a3a",
+  "trial": 3,
+  "seed": 3,
+  "attempts_used": 3,
+  "passed": false,
+  "outcome": "FAIL",
+  "flagged": true,
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "runtime",
+      "done_reason": "stop",
+      "eval_count": 2490,
+      "prompt_eval_count": 2834,
+      "wall_seconds": 305.93,
+      "extraction_ok": true,
+      "files": [
+        "src/data.js",
+        "src/App.jsx",
+        "src/index.css",
+        "src/ProductGrid.jsx",
+        "src/CartPanel.jsx",
+        "src/RoastLevelFilter.jsx"
+      ],
+      "ollama_version": "0.40.15"
+    },
+    {
+      "attempt": 2,
+      "check_ok": false,
+      "stage": "extract",
+      "done_reason": "stop",
+      "eval_count": 782,
+      "prompt_eval_count": 5423,
+      "wall_seconds": 90.997,
+      "extraction_ok": false,
+      "files": [],
+      "ollama_version": "0.40.15"
+    },
+    {
+      "attempt": 3,
+      "check_ok": false,
+      "stage": "build",
+      "done_reason": "stop",
+      "eval_count": 2583,
+      "prompt_eval_count": 6276,
+      "wall_seconds": 413.413,
+      "extraction_ok": true,
+      "files": [
+        "src/data.js",
+        "src/App.jsx",
+        "src/index.css",
+        "src/ProductGrid.jsx",
+        "src/CartPanel.jsx",
+        "src/RoastLevelFilter.jsx"
+      ],
+      "ollama_version": "0.40.15"
+    }
+  ],
+  "finished_at": "2026-11-09T18:05:45.799+00:00",
+  "experiment": "daedalus-agent",
+  "arm": "A2",
+  "task_id": "dev-ecom-V1",
+  "status": "FAIL",
+  "failure_stage": "build",
+  "flags": {
+    "mechanics_only": false
+  },
+  "ollama_version": "0.40.15",
+  "tokens": {
+    "in": 16016,
+    "out": 6424
+  },
+  "wall_seconds": 878.429,
+  "gate": {
+    "template_default_flagged": null,
+    "stage": "build"
+  },
+  "site_type": "ecommerce",
+  "playbooks": [
+    "site-ecommerce",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms",
+    "behaviour-states"
+  ],
+  "set": "dev",
+  "generation_mode": "oneshot",
+  "repair_mode": "file_rewrite",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "valid": false,
+  "smoke_score": 5,
+  "smoke_applicable": 8,
+  "smoke_fraction": 0.625,
+  "smoke_pass": false,
+  "smoke_not_found": 1,
+  "model_calls": 4,
+  "tool_actions": 0,
+  "repair_rounds": 2,
+  "rollbacks": 0,
+  "finished": false,
+  "ollama_version_pin": "0.40.15",
+  "trace": "trace.jsonl",
+  "summary": "summary.json"
+}

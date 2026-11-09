@@ -1,0 +1,93 @@
+{
+  "site_type": "ecommerce",
+  "title": "Sneaker Store",
+  "must_have": [
+    "Product grid",
+    "Add to cart",
+    "Cart panel",
+    "Size selection",
+    "Quantity adjustment",
+    "Remove items",
+    "Running total"
+  ],
+  "sections": [
+    {
+      "id": "product-grid",
+      "purpose": "Display a grid of products"
+    },
+    {
+      "id": "cart-panel",
+      "purpose": "Show the cart with item details and total"
+    }
+  ],
+  "components": [
+    {
+      "name": "ProductCard",
+      "file": "src/ProductCard.jsx",
+      "purpose": "Display a single product with name, brand, price, and size selection"
+    },
+    {
+      "name": "CartItem",
+      "file": "src/CartItem.jsx",
+      "purpose": "Display an item in the cart with quantity adjustment and removal"
+    },
+    {
+      "name": "CartPanel",
+      "file": "src/CartPanel.jsx",
+      "purpose": "Show the cart panel with all items and running total"
+    }
+  ],
+  "data": [
+    {
+      "name": "products",
+      "fields": ["name", "brand", "price", "sizes", "image"],
+      "example_count": 8
+    }
+  ],
+  "interactions": [
+    "Click to add product to cart",
+    "Select size before adding to cart",
+    "Increase or decrease quantity in cart",
+    "Remove item from cart"
+  ],
+  "state": [
+    "products",
+    "cartItems"
+  ],
+  "playbooks": [
+    "site-ecommerce",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms"
+  ],
+  "palette": "sunset-coral",
+  "files": [
+    {
+      "path": "src/App.jsx",
+      "purpose": "Main application component"
+    },
+    {
+      "path": "src/index.css",
+      "purpose": "Global styles"
+    },
+    {
+      "path": "src/data.js",
+      "purpose": "Product data"
+    },
+    {
+      "path": "src/ProductCard.jsx",
+      "purpose": "Product card component"
+    },
+    {
+      "path": "src/CartItem.jsx",
+      "purpose": "Cart item component"
+    },
+    {
+      "path": "src/CartPanel.jsx",
+      "purpose": "Cart panel component"
+    }
+  ]
+}

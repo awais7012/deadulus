@@ -1,0 +1,242 @@
+:root {
+  --bg: #FAFAF9;
+  --surface: #FFFFFF;
+  --text: #1C1917;
+  --muted: #78716C;
+  --border: #E7E5E4;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --danger: #DC2626;
+  --spacing: 4px;
+  --card-radius: 12px;
+  --card-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --button-radius: 8px;
+}
+
+.App {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing) * 2;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.store-name {
+  font-size: 1.5rem;
+}
+
+.search-filter button {
+  margin: 0 var(--spacing);
+  padding: var(--spacing) * 0.5;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--button-radius);
+  cursor: pointer;
+}
+
+.search-filter button:hover {
+  background: var(--primary-hover);
+}
+
+.cart-button {
+  padding: var(--spacing) * 0.5;
+  background: var(--primary);
+  color: var(--surface);
+  border-radius: var(--button-radius);
+  cursor: pointer;
+}
+
+.cart-button span {
+  margin-left: var(--spacing);
+}
+
+.hero-band {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing) * 4;
+  background: var(--primary);
+  color: var(--surface);
+}
+
+.hero-band h1 {
+  font-size: 2rem;
+}
+
+.hero-band p {
+  font-size: 1.25rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--spacing) * 2;
+  padding: var(--spacing) * 2;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease-in-out;
+}
+
+.product-card:hover {
+  transform: translateY(-var(--spacing));
+}
+
+.image {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+}
+
+.details {
+  padding: var(--spacing) * 2;
+}
+
+.details h3 {
+  margin: 0 0 var(--spacing);
+}
+
+.details p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.details button {
+  margin-top: var(--spacing) * 2;
+  padding: var(--spacing) * 0.5;
+  background: var(--primary);
+  color: var(--surface);
+  border: none;
+  border-radius: var(--button-radius);
+  cursor: pointer;
+}
+
+.details button:hover {
+  background: var(--primary-hover);
+}
+
+.cart-drawer {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 300px;
+  height: 100vh;
+  background: var(--surface);
+  box-shadow: -2px 0 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow-y: auto;
+}
+
+.cart-items {
+  flex: 1;
+  padding: var(--spacing) * 2;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing) * 2;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.item-details {
+  flex: 1;
+}
+
+.item-details p {
+  margin: 0;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+}
+
+.quantity-controls button {
+  margin: 0 var(--spacing) * 0.5;
+  padding: var(--spacing) * 0.5;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--button-radius);
+  cursor: pointer;
+}
+
+.quantity-controls button:hover {
+  background: var(--primary-hover);
+}
+
+.quantity-controls span {
+  margin: 0 var(--spacing);
+}
+
+.cart-item button {
+  padding: var(--spacing) * 0.5;
+  background: var(--danger);
+  color: var(--surface);
+  border: none;
+  border-radius: var(--button-radius);
+  cursor: pointer;
+}
+
+.cart-item button:hover {
+  background: var(--danger-hover);
+}
+
+.subtotal {
+  padding: var(--spacing) * 2;
+  background: var(--primary);
+  color: var(--surface);
+}
+
+.checkout-button {
+  padding: var(--spacing) * 2;
+  background: var(--primary);
+  color: var(--surface);
+  border: none;
+  border-radius: var(--button-radius);
+  cursor: pointer;
+}
+
+.checkout-button:hover {
+  background: var(--primary-hover);
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing) * 2;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.footer a {
+  margin: 0 var(--spacing);
+  text-decoration: none;
+  color: var(--text);
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}

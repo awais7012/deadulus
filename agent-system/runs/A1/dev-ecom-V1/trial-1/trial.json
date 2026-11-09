@@ -21,32 +21,33 @@
       "check_ok": true,
       "stage": "ok",
       "done_reason": "stop",
-      "eval_count": 1720,
-      "prompt_eval_count": 977,
-      "wall_seconds": 175.884,
+      "eval_count": 1542,
+      "prompt_eval_count": 2291,
+      "wall_seconds": 151.299,
       "extraction_ok": true,
       "files": [
+        "src/data.js",
         "src/App.jsx",
-        "src/App.css"
+        "src/index.css"
       ],
       "ollama_version": "0.40.15"
     }
   ],
-  "finished_at": "2026-11-08T18:22:08.300+00:00",
+  "finished_at": "2026-11-09T17:17:03.006+00:00",
   "experiment": "daedalus-agent",
   "arm": "A1",
   "task_id": "dev-ecom-V1",
   "status": "PASS",
   "failure_stage": null,
   "flags": {
-    "mechanics_only": true
+    "mechanics_only": false
   },
   "ollama_version": "0.40.15",
   "tokens": {
-    "in": 977,
-    "out": 1720
+    "in": 2291,
+    "out": 1542
   },
-  "wall_seconds": 188.721,
+  "wall_seconds": 164.204,
   "gate": {
     "template_default_flagged": null,
     "stage": "ok"
@@ -62,6 +63,17 @@
     "behaviour-forms",
     "behaviour-states"
   ],
+  "set": "dev",
+  "generation_mode": "oneshot",
+  "repair_mode": "file_rewrite",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "valid": true,
+  "smoke_score": 6,
+  "smoke_applicable": 8,
+  "smoke_fraction": 0.75,
+  "smoke_pass": false,
+  "smoke_not_found": 2,
   "model_calls": 1,
   "tool_actions": 0,
   "repair_rounds": 0,
