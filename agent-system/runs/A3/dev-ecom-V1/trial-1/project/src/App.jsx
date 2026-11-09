@@ -6,7 +6,7 @@ import { products } from './data';
 
 const App = () => {
   const [cartItems, setCartItems] = useState([]);
-  const [selectedRoast, setSelectedRoast] = useState('all');
+  const [selectedRoast, setSelectedRoast] = useState('');
 
   const addToCart = (id) => {
     setCartItems(prevItems =>
@@ -21,32 +21,39 @@ const App = () => {
   };
 
   const increaseQuantity = (id) => {
-    setCartItems(prevItems => prevItems.map(item => (item.id === id ? { ...item, qty: item.qty + 1 } : item)));
+    setCartItems(prevItems =>
+      prevItems.map(item => (item.id === id ? { ...item, qty: item.qty + 1 } : item))
+    );
   };
 
   const decreaseQuantity = (id) => {
     setCartItems(prevItems =>
-      prevItems.some(item => item.id === id && item.qty > 1)
-        ? prevItems.map(item => (item.id === id ? { ...item, qty: item.qty - 1 } : item))
-        : prevItems
+      prevItems.map(item => (item.id === id ? { ...item, qty: item.qty > 1 ? item.qty - 1 : 1 } : item))
     );
   };
 
-  const filteredProducts = selectedRoast === 'all' ? products : products.filter(product => product.roastLevel === selectedRoast);
-
-  const totalPrice = cartItems.reduce((total, item) => total + item.price * item.qty, 0);
+  const filteredProducts = selectedRoast
+    ? products.filter(product => product.roastLevel === selectedRoast)
+    : products;
 
   return (
-    <div className="container">
-      <RoastFilter selectedRoast={selectedRoast} onRoastChange={setSelectedRoast} />
-      <ProductGrid products={filteredProducts} addToCart={addToCart} />
-      <CartPanel
-        cartItems={cartItems}
-        removeFromCart={removeFromCart}
-        increaseQuantity={increaseQuantity}
-        decreaseQuantity={decreaseQuantity}
-        totalPrice={totalPrice}
-      />
+    <div className="app">
+      <header className="header">
+        <h1>Coffee Shop Storefront</h1>
+        <RoastFilter selectedRoast={selectedRoast} setSelectedRoast={setSelectedRoast} />
+        <button className="cart-button">Cart (0)</button>
+      </header>
+      <main className="main">
+        <ProductGrid products={filteredProducts} addToCart={addToCart} />
+      </main>
+      <aside className="cart-panel">
+        <CartPanel
+          cartItems={cartItems}
+          removeFromCart={removeFromCart}
+          increaseQuantity={increaseQuantity}
+          decreaseQuantity={decreaseQuantity}
+        />
+      </aside>
     </div>
   );
 };

@@ -196,6 +196,81 @@ def normalised_error_signature(outcome: CheckOutcome) -> str:
 
 
 # --------------------------------------------------------------------------- #
+# controller-written problem reports (Stage 8, section 4)
+#
+# Plain-words, deterministic messages. NO model writes these. The smoke templates
+# name exactly which check failed and what was expected; a NOT_FOUND check is never
+# reported as a problem.
+# --------------------------------------------------------------------------- #
+def _one_line(s, cap: int = 200) -> str:
+    return re.sub(r"\s+", " ", str(s or "")).strip()[:cap]
+
+
+def check_problem_report(oc) -> str:
+    """A plain-words report from a controller check() outcome."""
+    if oc.stage == "build":
+        head = "The project does not build. Fix these build errors:"
+    elif oc.stage == "gate":
+        head = ("The project builds, but it fails the content gate (it still looks like the "
+                "pristine starter page, or it imports a package that is not allowed):")
+    elif oc.stage == "runtime":
+        head = "The built page throws errors when it loads. Fix these:"
+    else:
+        head = "The check reported these problems:"
+    body = "\n".join(f"- {_one_line(e, 300)}" for e in (oc.errors or [])) or "- (no error text)"
+    return head + "\n" + body
+
+
+def _smoke_line(cid: str, d) -> str:
+    d = d if isinstance(d, dict) else {}
+    if cid == "S1":
+        errs = [*(d.get("console") or []), *(d.get("page") or [])]
+        first = "; ".join(_one_line(e) for e in errs[:3]) or "unknown error"
+        return f"the page logged a console/page error when it loaded: {first}"
+    if cid == "S2":
+        if d.get("kind") == "repeated_items":
+            return (f"the product list shows only {d.get('count')} repeated item(s); at least "
+                    f"{d.get('target')} repeated product items are needed")
+        return (f"the page shows only {d.get('count')} section(s); at least "
+                f"{d.get('target')} sections are needed")
+    if cid == "S3":
+        return ("At 375 px wide the page scrolls sideways: make wide elements use "
+                "max-width:100% and let grids wrap")
+    if cid == "S4":
+        msg = d.get("err") or ((d.get("page_errors") or ["an error"])[0])
+        return f"clicking a button or link threw an error: {_one_line(msg)}"
+    if cid == "S5":
+        words = d if isinstance(d, list) else []
+        shown = ", ".join(str(w) for w in words) or "NaN/undefined/[object Object]"
+        return (f"the visible text shows {shown}; it must never show NaN, undefined or "
+                f"[object Object]")
+    if cid == "E-a":
+        return ("clicking an add-to-cart button did not raise any visible count by 1; the cart "
+                "count must increase by exactly 1 when a product is added")
+    if cid == "E-b":
+        return ("clicking a remove/decrease control did not lower any visible count by 1; "
+                "removing an item must decrease the count")
+    if cid == "E-c":
+        return ("prices are not shown with a currency symbol or two decimals; money must be "
+                "shown with two decimals")
+    return f"{cid} failed"
+
+
+def smoke_problem_report(smoke: dict) -> str:
+    """A plain-words report from a smoke_v2 result dict. FAIL only; NOT_FOUND never counts."""
+    checks = smoke.get("checks") or {}
+    details = smoke.get("details") or {}
+    lines = ["The smoke test on the built page reported these problems:"]
+    for cid, status in checks.items():
+        if status != "FAIL":
+            continue
+        lines.append(f"- {_smoke_line(cid, details.get(cid))}")
+    if len(lines) == 1:
+        return "The smoke test reported no problems."
+    return "\n".join(lines)
+
+
+# --------------------------------------------------------------------------- #
 # smoke
 # --------------------------------------------------------------------------- #
 def run_smoke(dist_dir: Path, *, site_type: str, check_ids: list[str] | None = None,

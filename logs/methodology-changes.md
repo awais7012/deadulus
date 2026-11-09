@@ -384,3 +384,29 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
   runs are not comparable to Stage 5/6 runs; the mechanics-smoke runs are marked `set=smoke` and
   kept out of analysis.
 - DATE: 2026-11-08.
+
+## 2026-11-09 -- Stage 8: A3/A3m = oneshot generation + controller-driven feedback repair
+- WHAT:
+  1. `generation_mode` (`config/agent_config.json`): `oneshot` (default for A3/A3m) or `tool_loop`
+     (kept, unmaintained). The model-driven ACTION loop failed mechanics in **5 of 5 runs**
+     (A3 x3, A3m x2) and is retired.
+  2. A3/A3m generate in ONE shot via the exact A2 path (same system/user messages, baseline output
+     format with `// filepath:` labels, the frozen extractor).
+  3. The CONTROLLER runs `check()` then `smoke_v2` and drives repair: code-written problem reports,
+     a bounded repair loop (`max_repair_rounds` 4 -> 3), files added through the write_file guards
+     (`Toolbox.apply_file`), snapshots after every passing check, rollback when a round is worse.
+     The final artifact is the best snapshot ranked by (build ok, gate ok, smoke fraction).
+  4. `check()` / `run_smoke()` are controller functions, not model tools. smoke_v2 now gates PASS.
+  5. A3 = one conversation; A3m = fresh ctx-debug per repair round (handoff with sizes/hashes).
+     They differ only on runs that need repair (noted in README).
+  6. `plan.files[].path` normalised in code before schema validation (`plan_path_normalised`).
+  7. New trace events: `repair_round_start`, `repair_round_end`, `problem_report`, `apply_result`,
+     `plan_path_normalised`.
+- NEW/CHANGED FILES: `daedalus_agent/repair.py` (new); changed `arms.py`, `stages.py`, `checks.py`,
+  `tools.py`, `trace.py`, `schemas/trace_event.schema.json`, `config/agent_config.json`,
+  `tools_cli/summarize_trace.py`; docs `README.md`, `DESIGN.md`, `LOGGING.md`, `STAGE8-RESULTS.md`;
+  tests `tests/test_stage8.py` (new), `tests/test_trace_completeness.py`, `tests/conftest.py`.
+- EFFECT ON COMPARABILITY: A3/A3m are a different (code-driven) mechanism from the Stage 5-7 A3/A3m
+  runs; those are NOT comparable and are preserved as `trial-1.stage5/6/7`. The Stage 8 mechanics
+  smoke is `set=smoke` and kept out of analysis.
+- DATE: 2026-11-09.

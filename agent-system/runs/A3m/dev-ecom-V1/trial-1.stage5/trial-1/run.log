@@ -1,0 +1,135 @@
+[0001       8ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=A3m mechanics_only=True
+[0002       9ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003       9ms brief      ctx-brief  brief   ] stage_start: stage=brief agent=brief
+[0004       9ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005       9ms brief      ctx-brief  brief   ] model_call_start: call=0001 stage=brief num_predict=300 msgs=2
+[0006     324ms brief      ctx-brief  brief   ] model_call_end: call=0001 in=348 out=1 done=stop 310ms est_err=19
+[0007     324ms brief      ctx-brief  brief   ] stage_end: stage=brief status=ok 315ms
+[0008     325ms planner    ctx-plan   plan    ] stage_start: stage=plan agent=planner
+[0009     325ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0010     325ms planner    ctx-plan   plan    ] model_call_start: call=0002 stage=plan num_predict=2048 msgs=2
+[0011   61706ms planner    ctx-plan   plan    ] model_call_end: call=0002 in=1160 out=456 done=stop 61370ms est_err=-5
+[0012   61724ms planner    ctx-plan   plan    ] plan_validation: schema_ok=True errors=0 via=text
+[0013   61724ms planner    ctx-plan   plan    ] stage_end: stage=plan status=ok 61399ms
+[0014   61725ms controller ctx-code   -       ] playbook_inject: names=['design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] tokens=0
+[0015   61737ms controller ctx-code   -       ] handoff: ctx-plan->ctx-code passed=plan_json
+[0016   61740ms coder      ctx-code   code    ] stage_start: stage=code agent=coder
+[0017   61740ms coder      ctx-code   code    ] context_build: agent=coder parts=2 est_tokens=1486
+[0018   61740ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0019   61740ms coder      ctx-code   code    ] model_call_start: call=0003 stage=code num_predict=6144 msgs=2
+[0020  300683ms coder      ctx-code   code    ] model_call_end: call=0003 in=1830 out=2113 done=stop 238921ms est_err=-344
+[0021  300684ms controller ctx-code   code    ] parse_result: ok=True actions=1 errors=0 tolerant=False stray=6936
+[0022  300685ms controller ctx-main   -       ] budget_update: tool_actions 1/40
+[0023  300685ms coder      ctx-code   code    ] tool_call: run_smoke 
+[0024  300685ms tool       ctx-code   code    ] tool_result: run_smoke ok=False reason=no_build no build to smoke-test; run check first
+[0025  300685ms tool       ctx-code   code    ] guard_refusal: run_smoke reason=no_build detail=no build to smoke-test; run check first
+[0026  300686ms coder      ctx-code   code    ] context_build: agent=coder parts=4 est_tokens=3248
+[0027  300686ms controller ctx-main   -       ] budget_update: model_calls 4/14
+[0028  300686ms coder      ctx-code   code    ] model_call_start: call=0004 stage=code num_predict=6144 msgs=4
+[0029  301784ms coder      ctx-code   code    ] model_call_end: call=0004 in=3979 out=4 done=stop 1085ms est_err=-731
+[0030  301784ms controller ctx-code   code    ] parse_result: ok=True actions=1 errors=0 tolerant=False stray=0
+[0031  301784ms controller ctx-main   -       ] budget_update: tool_actions 2/40
+[0032  301784ms coder      ctx-code   code    ] tool_call: check 
+[0033  302365ms tool       ctx-code   code    ] check_result: build_ok=True gate_ok=False errors=1 580ms
+[0034  302365ms tool       ctx-code   code    ] tool_result: check ok=False reason=bad_args 1 error(s): TEMPLATE_DEFAULT: src/App.jsx is identical to the pristine Vite template, so the built app renders the starter page (Count is 0) rather than the model's work.
+[0035  302365ms tool       ctx-code   code    ] guard_refusal: check reason=bad_args detail=1 error(s): TEMPLATE_DEFAULT: src/App.jsx is identical to the pristine Vite template, so the built app renders the starter page (Count is 0) rather than the model's work.
+[0036  302365ms coder      ctx-code   code    ] context_build: agent=coder parts=6 est_tokens=3306
+[0037  302366ms controller ctx-main   -       ] budget_update: model_calls 5/14
+[0038  302366ms coder      ctx-code   code    ] model_call_start: call=0005 stage=code num_predict=6144 msgs=6
+[0039  362518ms coder      ctx-code   code    ] model_call_end: call=0005 in=4049 out=594 done=stop 60144ms est_err=-743
+[0040  362520ms controller ctx-code   code    ] parse_result: ok=True actions=1 errors=0 tolerant=True stray=0
+[0041  362520ms controller ctx-code   code    ] tolerant_terminator: rule=new_ends_at_message_end key=new
+[0042  362520ms controller ctx-main   -       ] budget_update: tool_actions 3/40
+[0043  362521ms coder      ctx-code   code    ] tool_call: edit_file src/App.jsx (old 244 chars -> new 2031 chars)
+[0044  362530ms tool       ctx-code   code    ] tool_result: edit_file ok=False reason=no_exact_match the OLD text does not appear in the file.
+[0045  362530ms tool       ctx-code   code    ] guard_refusal: edit_file reason=no_exact_match detail=If src/App.jsx is under 150 lines, rewrite the whole file with write_file instead of edit_file. Closest lines of the current file (line numbers are NOT part of the file; the text you must match is what follows the colon): 113: </div> 114: <
+[0046  362530ms coder      ctx-code   code    ] context_build: agent=coder parts=8 est_tokens=4010
+[0047  362531ms controller ctx-main   -       ] budget_update: model_calls 6/14
+[0048  362531ms coder      ctx-code   code    ] model_call_start: call=0006 stage=code num_predict=6144 msgs=8
+[0049  417854ms coder      ctx-code   code    ] model_call_end: call=0006 in=4796 out=526 done=stop 55308ms est_err=-786
+[0050  417856ms controller ctx-code   code    ] parse_result: ok=True actions=2 errors=0 tolerant=False stray=0
+[0051  417856ms controller ctx-main   -       ] budget_update: tool_actions 4/40
+[0052  417856ms coder      ctx-code   code    ] tool_call: write_file src/App.jsx (2005 chars)
+[0053  417858ms tool       ctx-code   code    ] tool_result: write_file ok=True reason=None 2.0 KB, syntax ok
+[0054  417858ms controller ctx-main   -       ] budget_update: tool_actions 5/40
+[0055  417858ms coder      ctx-code   code    ] tool_call: run_smoke 
+[0056  420297ms tool       ctx-code   code    ] smoke_result: score=4/8 nf=2
+[0057  420298ms tool       ctx-code   code    ] tool_result: run_smoke ok=True reason=None 4/8 pass; S1=PASS S2=FAIL S3=PASS S4=PASS S5=PASS E-a=NOT_FOUND E-b=NOT_FOUND E-c=FAIL
+[0058  420298ms coder      ctx-code   code    ] context_build: agent=coder parts=10 est_tokens=4571
+[0059  420298ms controller ctx-main   -       ] budget_update: model_calls 7/14
+[0060  420298ms coder      ctx-code   code    ] model_call_start: call=0007 stage=code num_predict=6144 msgs=10
+[0061  432788ms coder      ctx-code   code    ] model_call_end: call=0007 in=5400 out=125 done=stop 12483ms est_err=-829
+[0062  432789ms controller ctx-code   code    ] parse_result: ok=True actions=1 errors=0 tolerant=True stray=0
+[0063  432789ms controller ctx-code   code    ] tolerant_terminator: rule=new_ends_at_message_end key=new
+[0064  432789ms controller ctx-main   -       ] budget_update: tool_actions 6/40
+[0065  432789ms coder      ctx-code   code    ] tool_call: edit_file src/App.jsx (old 244 chars -> new 193 chars)
+[0066  432793ms tool       ctx-code   code    ] tool_result: edit_file ok=False reason=no_exact_match the OLD text does not appear in the file.
+[0067  432793ms tool       ctx-code   code    ] guard_refusal: edit_file reason=no_exact_match detail=If src/App.jsx is under 150 lines, rewrite the whole file with write_file instead of edit_file. Closest lines of the current file (line numbers are NOT part of the file; the text you must match is what follows the colon): 43: </div> 44: <Ca
+[0068  432793ms coder      ctx-code   code    ] context_build: agent=coder parts=12 est_tokens=4823
+[0069  432794ms controller ctx-main   -       ] budget_update: model_calls 8/14
+[0070  432794ms coder      ctx-code   code    ] model_call_start: call=0008 stage=code num_predict=6144 msgs=12
+[0071  484387ms coder      ctx-code   code    ] model_call_end: call=0008 in=5677 out=526 done=stop 51586ms est_err=-854
+[0072  484388ms controller ctx-code   code    ] parse_result: ok=True actions=2 errors=0 tolerant=False stray=0
+[0073  484388ms controller ctx-main   -       ] budget_update: tool_actions 7/40
+[0074  484388ms coder      ctx-code   code    ] tool_call: write_file src/App.jsx (2005 chars)
+[0075  484390ms tool       ctx-code   code    ] tool_result: write_file ok=True reason=None 2.0 KB, syntax ok
+[0076  484390ms controller ctx-main   -       ] budget_update: tool_actions 8/40
+[0077  484390ms coder      ctx-code   code    ] tool_call: run_smoke 
+[0078  486770ms tool       ctx-code   code    ] smoke_result: score=4/8 nf=2
+[0079  486770ms tool       ctx-code   code    ] tool_result: run_smoke ok=True reason=None 4/8 pass; S1=PASS S2=FAIL S3=PASS S4=PASS S5=PASS E-a=NOT_FOUND E-b=NOT_FOUND E-c=FAIL
+[0080  486771ms coder      ctx-code   code    ] context_build: agent=coder parts=14 est_tokens=5384
+[0081  486771ms controller ctx-main   -       ] budget_update: model_calls 9/14
+[0082  486771ms coder      ctx-code   code    ] model_call_start: call=0009 stage=code num_predict=6144 msgs=14
+[0083  496430ms coder      ctx-code   code    ] model_call_end: call=0009 in=6281 out=97 done=stop 9652ms est_err=-897
+[0084  496430ms controller ctx-code   code    ] parse_result: ok=True actions=1 errors=0 tolerant=True stray=0
+[0085  496430ms controller ctx-code   code    ] tolerant_terminator: rule=new_ends_at_message_end key=new
+[0086  496431ms controller ctx-main   -       ] budget_update: tool_actions 9/40
+[0087  496431ms coder      ctx-code   code    ] tool_call: edit_file src/App.jsx (old 167 chars -> new 193 chars)
+[0088  496433ms tool       ctx-code   code    ] tool_result: edit_file ok=False reason=no_exact_match the OLD text does not appear in the file.
+[0089  496433ms tool       ctx-code   code    ] guard_refusal: edit_file reason=no_exact_match detail=If src/App.jsx is under 150 lines, rewrite the whole file with write_file instead of edit_file. Closest lines of the current file (line numbers are NOT part of the file; the text you must match is what follows the colon): 46: ); 47: }; 48: 
+[0090  496434ms coder      ctx-code   code    ] context_build: agent=coder parts=16 est_tokens=5580
+[0091  496434ms controller ctx-main   -       ] budget_update: model_calls 10/14
+[0092  496434ms coder      ctx-code   code    ] model_call_start: call=0010 stage=code num_predict=6144 msgs=16
+[0093  548369ms coder      ctx-code   code    ] model_call_end: call=0010 in=6487 out=526 done=stop 51926ms est_err=-907
+[0094  548370ms controller ctx-code   code    ] parse_result: ok=True actions=2 errors=0 tolerant=False stray=0
+[0095  548370ms controller ctx-main   -       ] budget_update: tool_actions 10/40
+[0096  548370ms coder      ctx-code   code    ] tool_call: write_file src/App.jsx (2005 chars)
+[0097  548371ms tool       ctx-code   code    ] tool_result: write_file ok=True reason=None 2.0 KB, syntax ok
+[0098  548372ms controller ctx-main   -       ] budget_update: tool_actions 11/40
+[0099  548372ms coder      ctx-code   code    ] tool_call: run_smoke 
+[0100  550602ms tool       ctx-code   code    ] smoke_result: score=4/8 nf=2
+[0101  550602ms tool       ctx-code   code    ] tool_result: run_smoke ok=True reason=None 4/8 pass; S1=PASS S2=FAIL S3=PASS S4=PASS S5=PASS E-a=NOT_FOUND E-b=NOT_FOUND E-c=FAIL
+[0102  550602ms coder      ctx-code   code    ] stage_end: stage=code status=FAIL 488862ms
+[0103  550606ms controller ctx-debug  -       ] handoff: ctx-code->ctx-debug passed=plan+files+check_report
+[0104  550608ms debugger   ctx-debug  debug   ] stage_start: stage=debug agent=debugger
+[0105  550608ms debugger   ctx-debug  debug   ] context_build: agent=debugger parts=2 est_tokens=766
+[0106  550608ms controller ctx-main   -       ] budget_update: model_calls 11/14
+[0107  550608ms debugger   ctx-debug  debug   ] model_call_start: call=0011 stage=debug num_predict=3072 msgs=2
+[0108  566273ms debugger   ctx-debug  debug   ] model_call_end: call=0011 in=875 out=89 done=stop 15659ms est_err=-109
+[0109  566274ms controller ctx-debug  debug   ] parse_result: ok=False actions=3 errors=2 tolerant=False stray=264
+[0110  566274ms controller ctx-debug  debug   ] format_retry: attempt=1 problem=['edit_file: missing <<<OLD ... OLD>>> block', 'edit_file: missing <<<NEW ... NEW>>> block']
+[0111  566274ms debugger   ctx-debug  debug   ] context_build: agent=debugger parts=4 est_tokens=1039
+[0112  566274ms controller ctx-main   -       ] budget_update: model_calls 12/14
+[0113  566274ms debugger   ctx-debug  debug   ] model_call_start: call=0012 stage=debug num_predict=3072 msgs=4
+[0114  576196ms debugger   ctx-debug  debug   ] model_call_end: call=0012 in=1165 out=89 done=stop 9913ms est_err=-126
+[0115  576196ms controller ctx-debug  debug   ] parse_result: ok=False actions=3 errors=2 tolerant=False stray=264
+[0116  576197ms controller ctx-debug  debug   ] format_retry: attempt=2 problem=['edit_file: missing <<<OLD ... OLD>>> block', 'edit_file: missing <<<NEW ... NEW>>> block']
+[0117  576197ms debugger   ctx-debug  debug   ] context_build: agent=debugger parts=6 est_tokens=1312
+[0118  576197ms controller ctx-main   -       ] budget_update: model_calls 13/14
+[0119  576197ms debugger   ctx-debug  debug   ] model_call_start: call=0013 stage=debug num_predict=3072 msgs=6
+[0120  586178ms debugger   ctx-debug  debug   ] model_call_end: call=0013 in=1455 out=89 done=stop 9972ms est_err=-143
+[0121  586178ms controller ctx-debug  debug   ] parse_result: ok=False actions=3 errors=2 tolerant=False stray=264
+[0122  586179ms controller ctx-debug  debug   ] format_retry: attempt=3 problem=['edit_file: missing <<<OLD ... OLD>>> block', 'edit_file: missing <<<NEW ... NEW>>> block']
+[0123  586179ms debugger   ctx-debug  debug   ] stage_end: stage=debug status=FAIL 35571ms
+[0124  586181ms controller ctx-debug  -       ] handoff: ctx-code->ctx-debug passed=plan+files+check_report
+[0125  586184ms debugger   ctx-debug  debug   ] stage_start: stage=debug agent=debugger
+[0126  586184ms debugger   ctx-debug  debug   ] context_build: agent=debugger parts=2 est_tokens=766
+[0127  586184ms controller ctx-main   -       ] budget_update: model_calls 14/14
+[0128  586184ms debugger   ctx-debug  debug   ] model_call_start: call=0014 stage=debug num_predict=3072 msgs=2
+[0129  594000ms debugger   ctx-debug  debug   ] model_call_end: call=0014 in=875 out=89 done=stop 7809ms est_err=-109
+[0130  594000ms controller ctx-debug  debug   ] parse_result: ok=False actions=3 errors=2 tolerant=False stray=264
+[0131  594000ms controller ctx-debug  debug   ] format_retry: attempt=1 problem=['edit_file: missing <<<OLD ... OLD>>> block', 'edit_file: missing <<<NEW ... NEW>>> block']
+[0132  594001ms debugger   ctx-debug  debug   ] stage_end: stage=debug status=BUDGET_EXHAUSTED 7816ms
+[0133  594376ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 374ms
+[0134  594382ms controller ctx-main   -       ] note
+[0135  594382ms controller ctx-main   -       ] run_end: status=BUDGET_EXHAUSTED reason= failure_stage=format

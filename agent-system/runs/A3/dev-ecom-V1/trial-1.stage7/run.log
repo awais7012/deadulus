@@ -1,0 +1,124 @@
+[0001      29ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=A3 mechanics_only=False
+[0002      30ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      31ms planner    ctx-main   plan    ] stage_start: stage=plan agent=planner
+[0004      31ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      31ms planner    ctx-main   plan    ] model_call_start: call=0001 stage=plan num_predict=2048 msgs=2
+[0006   56540ms planner    ctx-main   plan    ] model_call_end: call=0001 in=1483 out=599 done=stop 56485ms est_err=15
+[0007   56560ms planner    ctx-main   plan    ] plan_validation: schema_ok=True errors=0 via=format
+[0008   56560ms planner    ctx-main   plan    ] stage_end: stage=plan status=ok 56529ms
+[0009   56561ms controller ctx-main   -       ] playbook_inject: names=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] tokens=0
+[0010   56573ms coder      ctx-main   code    ] stage_start: stage=code agent=coder
+[0011   56574ms coder      ctx-main   code    ] context_build: agent=coder parts=2 est_tokens=2705
+[0012   56574ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0013   56574ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=6144 msgs=2
+[0014  324645ms coder      ctx-main   code    ] model_call_end: call=0002 in=3226 out=2162 done=stop 268050ms est_err=-521
+[0015  324647ms controller ctx-main   code    ] parse_result: ok=True actions=4 errors=0 tolerant=False stray=7004
+[0016  324648ms controller ctx-main   -       ] budget_update: tool_actions 1/40
+[0017  324648ms coder      ctx-main   code    ] tool_call: check 
+[0018  325081ms tool       ctx-main   code    ] check_result: build_ok=True gate_ok=False errors=1 433ms
+[0019  325081ms tool       ctx-main   code    ] tool_result: check ok=False reason=bad_args 1 error(s): TEMPLATE_DEFAULT: src/App.jsx is identical to the pristine Vite template, so the built app renders the starter page (Count is 0) rather than the model's work.
+[0020  325082ms tool       ctx-main   code    ] guard_refusal: check reason=bad_args detail=1 error(s): TEMPLATE_DEFAULT: src/App.jsx is identical to the pristine Vite template, so the built app renders the starter page (Count is 0) rather than the model's work.
+[0021  325082ms coder      ctx-main   code    ] context_build: agent=coder parts=4 est_tokens=4579
+[0022  325082ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0023  325082ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=6144 msgs=4
+[0024  383089ms coder      ctx-main   code    ] model_call_end: call=0003 in=5454 out=529 done=stop 58000ms est_err=-875
+[0025  383090ms controller ctx-main   code    ] parse_result: ok=True actions=4 errors=0 tolerant=False stray=1814
+[0026  383090ms controller ctx-main   -       ] budget_update: tool_actions 2/40
+[0027  383091ms coder      ctx-main   code    ] tool_call: check 
+[0028  383522ms tool       ctx-main   code    ] check_result: build_ok=True gate_ok=False errors=1 430ms
+[0029  383522ms tool       ctx-main   code    ] tool_result: check ok=False reason=bad_args 1 error(s): TEMPLATE_DEFAULT: src/App.jsx is identical to the pristine Vite template, so the built app renders the starter page (Count is 0) rather than the model's work.
+[0030  383522ms tool       ctx-main   code    ] guard_refusal: check reason=bad_args detail=1 error(s): TEMPLATE_DEFAULT: src/App.jsx is identical to the pristine Vite template, so the built app renders the starter page (Count is 0) rather than the model's work.
+[0031  383522ms controller ctx-main   code    ] note
+[0032  383522ms coder      ctx-main   code    ] context_build: agent=coder parts=6 est_tokens=5183
+[0033  383522ms controller ctx-main   -       ] budget_update: model_calls 4/14
+[0034  383522ms coder      ctx-main   code    ] model_call_start: call=0004 stage=code num_predict=6144 msgs=6
+[0035  443663ms coder      ctx-main   code    ] model_call_end: call=0004 in=6071 out=534 done=stop 60134ms est_err=-888
+[0036  443664ms controller ctx-main   code    ] parse_result: ok=True actions=5 errors=0 tolerant=False stray=3
+[0037  443665ms controller ctx-main   -       ] budget_update: tool_actions 3/40
+[0038  443665ms coder      ctx-main   code    ] tool_call: write_file src/App.jsx (1774 chars)
+[0039  443667ms tool       ctx-main   code    ] tool_result: write_file ok=True reason=None 1.7 KB, syntax ok
+[0040  443667ms controller ctx-main   -       ] budget_update: tool_actions 4/40
+[0041  443667ms coder      ctx-main   code    ] tool_call: check 
+[0042  444049ms tool       ctx-main   code    ] check_result: build_ok=False gate_ok=False errors=1 381ms
+[0043  444050ms tool       ctx-main   code    ] tool_result: check ok=False reason=bad_args 1 error(s): > vite-react@0.0.0 build > vite build vite v8.3.5 building client environment for production... transforming... ✓ 16 modules transformed.
+[0044  444050ms tool       ctx-main   code    ] guard_refusal: check reason=bad_args detail=1 error(s): > vite-react@0.0.0 build > vite build vite v8.3.5 building client environment for production... transforming... ✓ 16 modules transformed.
+[0045  444050ms coder      ctx-main   code    ] context_build: agent=coder parts=8 est_tokens=5639
+[0046  444051ms coder      ctx-main   code    ] context_trim: rule=shorten_tool_results freed=130 detail=old tool results reduced to one line
+[0047  444051ms controller ctx-main   -       ] budget_update: model_calls 5/14
+[0048  444051ms coder      ctx-main   code    ] model_call_start: call=0005 stage=code num_predict=6144 msgs=8
+[0049  518519ms coder      ctx-main   code    ] model_call_end: call=0005 in=6560 out=534 done=stop 74453ms est_err=-921
+[0050  518521ms controller ctx-main   code    ] parse_result: ok=True actions=5 errors=0 tolerant=False stray=3
+[0051  518521ms controller ctx-main   -       ] budget_update: tool_actions 5/40
+[0052  518521ms coder      ctx-main   code    ] tool_call: write_file src/App.jsx (1774 chars)
+[0053  518523ms tool       ctx-main   code    ] tool_result: write_file ok=True reason=None 1.7 KB, syntax ok
+[0054  518523ms controller ctx-main   -       ] budget_update: tool_actions 6/40
+[0055  518523ms coder      ctx-main   code    ] tool_call: check 
+[0056  518915ms tool       ctx-main   code    ] check_result: build_ok=False gate_ok=False errors=1 391ms
+[0057  518915ms tool       ctx-main   code    ] tool_result: check ok=False reason=bad_args 1 error(s): > vite-react@0.0.0 build > vite build vite v8.3.5 building client environment for production... transforming... ✓ 16 modules transformed.
+[0058  518915ms tool       ctx-main   code    ] guard_refusal: check reason=bad_args detail=1 error(s): > vite-react@0.0.0 build > vite build vite v8.3.5 building client environment for production... transforming... ✓ 16 modules transformed.
+[0059  518915ms controller ctx-main   code    ] note
+[0060  518915ms coder      ctx-main   code    ] context_build: agent=coder parts=9 est_tokens=4375
+[0061  518915ms coder      ctx-main   code    ] context_trim: rule=shorten_tool_results freed=187 detail=old tool results reduced to one line
+[0062  518915ms coder      ctx-main   code    ] context_trim: rule=drop_oldest_turns freed=1820 detail=oldest droppable turns removed (plan and last check kept)
+[0063  518915ms controller ctx-main   -       ] budget_update: model_calls 6/14
+[0064  518916ms coder      ctx-main   code    ] model_call_start: call=0006 stage=code num_predict=6144 msgs=9
+[0065  590335ms coder      ctx-main   code    ] model_call_end: call=0006 in=4957 out=446 done=stop 71399ms est_err=-582
+[0066  590337ms controller ctx-main   code    ] parse_result: ok=True actions=5 errors=0 tolerant=False stray=3
+[0067  590337ms controller ctx-main   -       ] budget_update: tool_actions 7/40
+[0068  590337ms coder      ctx-main   code    ] tool_call: write_file src/data.js (856 chars)
+[0069  590340ms tool       ctx-main   code    ] tool_result: write_file ok=True reason=None 0.8 KB, syntax ok
+[0070  590340ms controller ctx-main   -       ] budget_update: tool_actions 8/40
+[0071  590341ms coder      ctx-main   code    ] tool_call: check 
+[0072  590742ms tool       ctx-main   code    ] check_result: build_ok=False gate_ok=False errors=1 401ms
+[0073  590743ms tool       ctx-main   code    ] tool_result: check ok=False reason=bad_args 1 error(s): > vite-react@0.0.0 build > vite build vite v8.3.5 building client environment for production... transforming... ✓ 16 modules transformed.
+[0074  590743ms tool       ctx-main   code    ] guard_refusal: check reason=bad_args detail=1 error(s): > vite-react@0.0.0 build > vite build vite v8.3.5 building client environment for production... transforming... ✓ 16 modules transformed.
+[0075  590743ms coder      ctx-main   code    ] context_build: agent=coder parts=11 est_tokens=4648
+[0076  590743ms coder      ctx-main   code    ] context_trim: rule=shorten_tool_results freed=271 detail=old tool results reduced to one line
+[0077  590743ms coder      ctx-main   code    ] context_trim: rule=drop_oldest_turns freed=1820 detail=oldest droppable turns removed (plan and last check kept)
+[0078  590743ms controller ctx-main   -       ] budget_update: model_calls 7/14
+[0079  590743ms coder      ctx-main   code    ] model_call_start: call=0007 stage=code num_predict=6144 msgs=11
+[0080  657336ms coder      ctx-main   code    ] model_call_end: call=0007 in=5393 out=534 done=stop 66585ms est_err=-745
+[0081  657338ms controller ctx-main   code    ] parse_result: ok=True actions=5 errors=0 tolerant=False stray=3
+[0082  657338ms controller ctx-main   -       ] budget_update: tool_actions 9/40
+[0083  657338ms coder      ctx-main   code    ] tool_call: write_file src/App.jsx (1774 chars)
+[0084  657340ms tool       ctx-main   code    ] tool_result: write_file ok=True reason=None 1.7 KB, syntax ok
+[0085  657340ms controller ctx-main   -       ] budget_update: tool_actions 10/40
+[0086  657341ms coder      ctx-main   code    ] tool_call: check 
+[0087  657720ms tool       ctx-main   code    ] check_result: build_ok=False gate_ok=False errors=1 379ms
+[0088  657721ms tool       ctx-main   code    ] tool_result: check ok=False reason=bad_args 1 error(s): > vite-react@0.0.0 build > vite build vite v8.3.5 building client environment for production... transforming... ✓ 16 modules transformed.
+[0089  657721ms tool       ctx-main   code    ] guard_refusal: check reason=bad_args detail=1 error(s): > vite-react@0.0.0 build > vite build vite v8.3.5 building client environment for production... transforming... ✓ 16 modules transformed.
+[0090  657721ms controller ctx-main   code    ] note
+[0091  657721ms coder      ctx-main   code    ] context_build: agent=coder parts=13 est_tokens=5204
+[0092  657721ms coder      ctx-main   code    ] context_trim: rule=shorten_tool_results freed=328 detail=old tool results reduced to one line
+[0093  657721ms coder      ctx-main   code    ] context_trim: rule=drop_oldest_turns freed=1820 detail=oldest droppable turns removed (plan and last check kept)
+[0094  657721ms controller ctx-main   -       ] budget_update: model_calls 8/14
+[0095  657721ms coder      ctx-main   code    ] model_call_start: call=0008 stage=code num_predict=6144 msgs=13
+[0096  726821ms coder      ctx-main   code    ] model_call_end: call=0008 in=5961 out=534 done=stop 69093ms est_err=-757
+[0097  726823ms controller ctx-main   code    ] parse_result: ok=True actions=5 errors=0 tolerant=False stray=3
+[0098  726823ms controller ctx-main   -       ] budget_update: tool_actions 11/40
+[0099  726823ms coder      ctx-main   code    ] tool_call: write_file src/App.jsx (1774 chars)
+[0100  726824ms tool       ctx-main   code    ] tool_result: write_file ok=True reason=None 1.7 KB, syntax ok
+[0101  726825ms controller ctx-main   -       ] budget_update: tool_actions 12/40
+[0102  726825ms coder      ctx-main   code    ] tool_call: check 
+[0103  727203ms tool       ctx-main   code    ] check_result: build_ok=False gate_ok=False errors=1 378ms
+[0104  727203ms tool       ctx-main   code    ] tool_result: check ok=False reason=bad_args 1 error(s): > vite-react@0.0.0 build > vite build vite v8.3.5 building client environment for production... transforming... ✓ 16 modules transformed.
+[0105  727203ms tool       ctx-main   code    ] guard_refusal: check reason=bad_args detail=1 error(s): > vite-react@0.0.0 build > vite build vite v8.3.5 building client environment for production... transforming... ✓ 16 modules transformed.
+[0106  727203ms coder      ctx-main   code    ] context_build: agent=coder parts=13 est_tokens=5181
+[0107  727203ms coder      ctx-main   code    ] context_trim: rule=shorten_tool_results freed=412 detail=old tool results reduced to one line
+[0108  727203ms coder      ctx-main   code    ] context_trim: rule=drop_oldest_turns freed=2345 detail=oldest droppable turns removed (plan and last check kept)
+[0109  727204ms controller ctx-main   -       ] budget_update: model_calls 9/14
+[0110  727204ms coder      ctx-main   code    ] model_call_start: call=0009 stage=code num_predict=6144 msgs=13
+[0111  823182ms coder      ctx-main   code    ] model_call_end: call=0009 in=5944 out=534 done=stop 95966ms est_err=-763
+[0112  823184ms controller ctx-main   code    ] parse_result: ok=True actions=5 errors=0 tolerant=False stray=3
+[0113  823184ms controller ctx-main   -       ] budget_update: tool_actions 13/40
+[0114  823184ms coder      ctx-main   code    ] tool_call: write_file src/App.jsx (1774 chars)
+[0115  823185ms tool       ctx-main   code    ] tool_result: write_file ok=True reason=None 1.7 KB, syntax ok
+[0116  823185ms controller ctx-main   -       ] budget_update: tool_actions 14/40
+[0117  823185ms coder      ctx-main   code    ] tool_call: check 
+[0118  823588ms tool       ctx-main   code    ] check_result: build_ok=False gate_ok=False errors=1 402ms
+[0119  823588ms tool       ctx-main   code    ] tool_result: check ok=False reason=bad_args 1 error(s): > vite-react@0.0.0 build > vite build vite v8.3.5 building client environment for production... transforming... ✓ 16 modules transformed.
+[0120  823588ms tool       ctx-main   code    ] guard_refusal: check reason=bad_args detail=1 error(s): > vite-react@0.0.0 build > vite build vite v8.3.5 building client environment for production... transforming... ✓ 16 modules transformed.
+[0121  823588ms controller ctx-main   code    ] note
+[0122  823588ms coder      ctx-main   code    ] stage_end: stage=code status=FAIL 767014ms
+[0123  823840ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 251ms
+[0124  823849ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=build

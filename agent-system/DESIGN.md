@@ -107,6 +107,35 @@ rule "use only react and react-dom".
   (1,541), portfolio (1,466) and landing (1,427) — see `STAGE7-RESULTS.md`. Not changed here.
 * All six presets pass the WCAG contrast thresholds (no preset needs editing).
 
+### Stage 8 changes (controller-driven feedback repair)
+
+14. **The model-driven ACTION tool loop is retired** as the A3/A3m path. It failed mechanics in
+    **5 of 5 runs** (A3 ×3, A3m ×2): the model wrote a subset of the planned files, repeated the
+    same `App.jsx`, and kept calling `check` against a project whose imports were missing. The code
+    is kept as `generation_mode=tool_loop` but is **unmaintained**.
+15. **`generation_mode=oneshot` (default).** A3/A3m generate in ONE shot using the *exact* A2
+    message construction (same system prompt, same user prompt, the frozen extractor).
+16. **`check()` and `smoke_v2()` are controller functions, not model tools.** The controller runs
+    them after generation and after every repair round, and turns failures into code-written
+    problem reports (`checks.check_problem_report` / `checks.smoke_problem_report`; FAIL only,
+    NOT_FOUND never counts).
+17. **Repair turn:** the controller sends the report + the current content of the files involved
+    (files named in the errors; for smoke, `src/App.jsx` + `src/index.css`; ≤3 files, ≤400 lines)
+    and the model returns whole files in the baseline output format. Each file is applied through
+    the **same guards as write_file** (`Toolbox.apply_file`); refusals are logged as
+    `guard_refusal` + `apply_result`.
+18. **Snapshots + rollback:** a snapshot is taken after every passing check; if a round makes things
+    worse (build breaks after it had passed, or the smoke pass fraction drops) the controller rolls
+    back to the best snapshot and says so in the next round. The final artifact is the best snapshot
+    ranked by (build ok, gate ok, smoke fraction).
+19. **smoke_v2 gates PASS** on this path: `passed` requires both a clean `check()` and a fully
+    passing smoke.
+20. **A3 vs A3m** differ only on runs that need repair: A3 keeps one conversation; A3m starts a
+    fresh debug context per round (debug.md + plan JSON + report + files) with a `handoff` event.
+21. **Plan paths are normalised** in code before schema validation (`// filepath:`, `filepath:`,
+    `File:`, backticks, quotes), logged as `plan_path_normalised`.
+22. `budgets.max_repair_rounds` is **3** on this path.
+
 ## Hashing / reproducibility
 
 `config.py::manifest_hashes()` hashes every config file, stage prompt, playbook, schema,

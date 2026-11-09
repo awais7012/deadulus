@@ -23,6 +23,8 @@ TRACE_EVENT_TYPES = [
     "guard_refusal", "snapshot", "rollback", "check_result", "smoke_result",
     "budget_update", "handoff", "truncated_turn", "format_retry", "run_end",
     "note", "model_error", "actions_truncated", "tolerant_terminator", "edit_redirect",
+    "repair_round_start", "repair_round_end", "problem_report", "apply_result",
+    "plan_path_normalised",
 ]
 
 # Closed failure taxonomy (used by summary.json and trial.json).
@@ -81,6 +83,19 @@ def _detail(ev: dict) -> str:
         return f"rule={g('rule')} key={g('key')}"
     if t == "edit_redirect":
         return f"{g('path')} OLD-with-no-NEW -> use write_file"
+    if t == "repair_round_start":
+        return (f"round={g('round')} problems={len(g('problems') or [])} "
+                f"files={g('files')}")
+    if t == "repair_round_end":
+        return (f"round={g('round')} applied={g('accepted')}/{g('files')} "
+                f"result={g('result')}")
+    if t == "problem_report":
+        return f"round={g('round')} files={g('files')} chars={len(str(g('text') or ''))}"
+    if t == "apply_result":
+        return (f"{g('path')} accepted={g('accepted')} reason={g('reason_code')} "
+                f"{g('bytes')}B")
+    if t == "plan_path_normalised":
+        return f"{g('before')!r} -> {g('after')!r}"
     if t == "snapshot":
         return f"id={g('snapshot_id')} tree={g('tree_hash')}"
     if t == "rollback":
@@ -195,7 +210,7 @@ def read_events(path: Path | str) -> list[dict]:
 def _blank_bucket() -> dict:
     return {
         "model_calls": 0, "tokens_in": 0, "tokens_out": 0, "model_ms": 0,
-        "tool_actions": 0, "format_retries": 0, "refusals": {}, "wall_ms": 0,
+        "tool_actions": 0, "format_retries": 0, "repair_rounds": 0, "refusals": {}, "wall_ms": 0,
     }
 
 
@@ -209,6 +224,7 @@ def summarize_events(events: list[dict]) -> dict:
     refusals: dict[str, int] = {}
     check_rounds = 0
     smoke_runs = 0
+    repair_rounds = 0
     rollback_count = 0
     snapshot_count = 0
     status = None
@@ -247,6 +263,10 @@ def summarize_events(events: list[dict]) -> dict:
             check_rounds += 1
         elif t == "smoke_result":
             smoke_runs += 1
+        elif t == "repair_round_start":
+            repair_rounds += 1
+            a["repair_rounds"] += 1
+            s["repair_rounds"] += 1
         elif t == "rollback":
             rollback_count += 1
         elif t == "snapshot":
@@ -262,6 +282,7 @@ def summarize_events(events: list[dict]) -> dict:
         "refusals_total": refusals,
         "check_rounds": check_rounds,
         "smoke_runs": smoke_runs,
+        "repair_rounds": repair_rounds,
         "rollbacks": rollback_count,
         "snapshots": snapshot_count,
         "status": status,

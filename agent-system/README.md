@@ -27,20 +27,30 @@ measured.
 |---|---|---|
 | **A1** | single_shot | Generic system prompt + playbooks chosen by a deterministic keyword router. No plan, no tools. Baseline output format + the existing extractor + the verbatim-error repair loop (max 3 attempts). |
 | **A2** | single_shot | + Plan stage. The planner (Ollama JSON-schema `format`) produces a site spec with `must_have`, picks the playbooks and a palette preset, and the spec is injected into the coder prompt. Same baseline output format and repair loop. |
-| **A3** | tool_loop | + the 8 tools, the text action protocol, `check()`/`run_smoke()`, repair rounds, snapshots and rollback. **One shared message history** for plan → code → repair. |
-| **A3m** | tool_loop | Same as A3 but with **separate contexts per role** (plan, code, debug). Handoffs are built by code (plan JSON, file list with hashes, last check report), never free text. |
+| **A3** | oneshot + controller repair | + Plan stage (as A2). The site is generated in **one shot** with the exact A2 message construction; the **controller** then runs `check()` and `smoke_v2()` itself, writes the problem report, and asks for corrected files in the baseline output format. **One shared conversation** for plan → generation → repair. |
+| **A3m** | oneshot + controller repair | Identical to A3 except context sharing: the **repair runs in a fresh context** each round (debug.md + plan JSON + problem report + the files involved) with a `handoff` event carrying sizes and hashes. No messages are shared with the generation context. |
 | **A4** | (not built) | Best-of-n with selection. Only the `selector.py` stub exists. |
 
-Two deliberate simplifications (Stage 7): the **Brief stage is off by default** (`use_brief`)
-because the 7B model ignored the brief instruction and wrote `App.jsx` instead; and
-**`edit_file` is off by default** (`tools_enabled`) because the model cannot reproduce exact
-old text — the loop answers an `<<<OLD` with no `<<<NEW` with "Use write_file with the whole
-file instead". Both remain implemented and tested, behind flags, so they can be ablated.
+**A3 and A3m differ only on runs that need repair.** If generation passes both `check()` and
+`smoke_v2()` on the first try, they are the same run (same prompts, same model calls). They diverge
+only when a repair round happens, because A3 keeps one conversation and A3m starts a fresh debug
+context per round.
 
-**Known confound:** A1/A2 use the baseline output format (fenced code blocks + a
-`// filepath:` label, one shot) and A3/A3m use the action protocol. So A2 → A3 changes
-both the interface *and* the tools; the two effects cannot be separated in this build.
-This is disclosed, not fixed.
+Three deliberate simplifications:
+* **Brief stage off** (`use_brief=false`): the 7B model ignored the brief instruction and wrote
+  `App.jsx`; the planner takes the raw request.
+* **`edit_file` off** (`tools_enabled`): the model cannot reproduce exact old text; the loop answers
+  an `<<<OLD` with no `<<<NEW` with "Use write_file with the whole file instead".
+* **The model no longer drives a tool loop.** `generation_mode=oneshot` (default) makes the
+  controller own check/smoke/repair/rollback; the old model-driven ACTION loop is kept as
+  `generation_mode=tool_loop` but is **unmaintained — it failed mechanics in 5 of 5 runs** (A3 ×3,
+  A3m ×2). `check()` and `run_smoke()` are now controller functions, not model tools.
+
+**A2 → A3 confound (Stage 8 note).** A1/A2/A3/A3m now all *generate* with the same baseline
+output format (fenced blocks with `// filepath:` labels, one shot, the frozen extractor). What A3/A3m
+add over A2 is **feedback repair**: the controller runs `check()` + `smoke_v2()` and, if they fail,
+feeds a plain-words problem report and the files back for a bounded number of rounds. So A2 → A3 is
+"same generator, plus a code-driven feedback loop" — the interface is no longer a confound.
 
 ## Playbooks
 

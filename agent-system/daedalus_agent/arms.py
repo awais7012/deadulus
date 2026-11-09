@@ -18,6 +18,7 @@ from . import checks as checks_mod
 from . import config as cfg
 from . import context as context_mod
 from . import protocol
+from . import repair
 from . import results as results_mod
 from . import router as router_mod
 from . import stages as stages_mod
@@ -89,6 +90,7 @@ class RunState:
     mechanics_only: bool
     runner: ModelRunner | None = None
     budgets: Budgets | None = None
+    oneshot: bool = False
 
 
 # --------------------------------------------------------------------------- #
@@ -325,6 +327,42 @@ def _sandbox_of(state: RunState) -> Sandbox:
 
 
 def _run_a3(state: RunState) -> stages_mod.LoopResult:
+    if str(state.opts.config.get("generation_mode", "oneshot")) == "tool_loop":
+        return _run_a3_tool_loop(state)
+    return _run_a3_oneshot(state, share_context=True)
+
+
+def _run_a3m(state: RunState) -> stages_mod.LoopResult:
+    if str(state.opts.config.get("generation_mode", "oneshot")) == "tool_loop":
+        return _run_a3m_tool_loop(state)
+    return _run_a3_oneshot(state, share_context=False)
+
+
+def _run_a3_oneshot(state: RunState, *, share_context: bool) -> stages_mod.LoopResult:
+    """Stage 8: planner -> ONE-shot generation (the A2 path) -> controller repair loop."""
+    brief, plan, info = _plan_stage(
+        state,
+        brief_ctx=("ctx-main" if share_context else "ctx-brief"),
+        plan_ctx=("ctx-main" if share_context else "ctx-plan"))
+    playbooks = (plan or {}).get("playbooks") or state.route["playbooks"]
+    palette = (plan or {}).get("palette", "calm-indigo")
+    try:
+        palette_css = cfg.palette_css(palette)
+    except KeyError:
+        palette_css = ""
+    ctx_id = "ctx-main" if share_context else "ctx-code"
+    toolbox = _make_toolbox(state, agent="coder", context_id=ctx_id, stage="code",
+                            palette_css=palette_css)
+    state.toolbox = toolbox
+    state.oneshot = True
+    result = repair.run_oneshot_repair(state, plan=plan, playbooks=playbooks,
+                                       palette_css=palette_css, toolbox=toolbox,
+                                       share_context=share_context)
+    setattr(result, "project", state.run_dir / "project")
+    return result
+
+
+def _run_a3_tool_loop(state: RunState) -> stages_mod.LoopResult:
     runner, tracer, budgets = state.runner, state.tracer, state.budgets
     enabled = state.opts.config.get("tools_enabled")
 
@@ -364,7 +402,7 @@ def _run_a3(state: RunState) -> stages_mod.LoopResult:
     return res
 
 
-def _run_a3m(state: RunState) -> stages_mod.LoopResult:
+def _run_a3m_tool_loop(state: RunState) -> stages_mod.LoopResult:
     runner, tracer, budgets = state.runner, state.tracer, state.budgets
     task_text = state.opts.task["prompt"]
 
@@ -490,7 +528,7 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
     # Budget exhaustion: the artifact is the last passing snapshot (or the last
     # state if none), and the run stays flagged BUDGET_EXHAUSTED.
     budget_exhausted = result.status == "BUDGET_EXHAUSTED"
-    if budget_exhausted:
+    if budget_exhausted and not getattr(state, "oneshot", False):
         tb = getattr(state, "toolbox", None)
         if tb is not None:
             snap = tb.sandbox.last_passing_snapshot()
@@ -509,6 +547,10 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
                  duration_ms=final_oc.duration_ms, stage_failed=final_oc.stage)
 
     passed = bool(final_oc.ok)
+    # Stage 8: on the oneshot path smoke_v2 gates PASS (check + smoke must both be clean).
+    smoke_ok = getattr(result, "smoke_ok", None)
+    if passed and smoke_ok is False:
+        passed = False
     if budget_exhausted:
         status = "BUDGET_EXHAUSTED"
     elif passed:
@@ -516,6 +558,8 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
     else:
         status = "FAIL"
     failure_stage = result.failure_stage
+    if not passed and failure_stage is None and smoke_ok is False:
+        failure_stage = "smoke"
     if not passed and failure_stage is None:
         failure_stage = {"template_default": "gate", "extract": "format"}.get(final_oc.stage,
                                                                              final_oc.stage)
@@ -556,6 +600,7 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
             "site_type": state.route["site_type"],
             "playbooks": state.route["playbooks"],
             "set": opts.run_set or task.get("set"),
+            "generation_mode": str(opts.config.get("generation_mode", "oneshot")),
             "model_calls": state.budgets.model_calls,
             "tool_actions": state.budgets.tool_actions,
             "repair_rounds": result.repair_rounds,

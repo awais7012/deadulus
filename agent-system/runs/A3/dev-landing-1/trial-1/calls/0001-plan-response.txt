@@ -1,0 +1,157 @@
+{
+  "site_type": "landing",
+  "title": "PlateWise",
+  "must_have": [
+    "Hero with call-to-action",
+    "Features section",
+    "How it works section",
+    "Pricing section",
+    "Customer testimonials",
+    "FAQ section",
+    "Email signup form with validation"
+  ],
+  "sections": [
+    {
+      "id": "hero",
+      "purpose": "Promote PlateWise with a call-to-action"
+    },
+    {
+      "id": "features",
+      "purpose": "List key features of PlateWise"
+    },
+    {
+      "id": "how-it-works",
+      "purpose": "Explain the process of using PlateWise in three steps"
+    },
+    {
+      "id": "pricing",
+      "purpose": "Display pricing plans for PlateWise"
+    },
+    {
+      "id": "testimonials",
+      "purpose": "Show customer satisfaction through testimonials"
+    },
+    {
+      "id": "faq",
+      "purpose": "Answer common questions about PlateWise"
+    },
+    {
+      "id": "signup",
+      "purpose": "Collect user email for signup"
+    }
+  ],
+  "components": [
+    {
+      "name": "Hero",
+      "file": "src/sections/Hero.jsx",
+      "purpose": "Displays the hero section with a call-to-action"
+    },
+    {
+      "name": "Features",
+      "file": "src/sections/Features.jsx",
+      "purpose": "Lists the features of PlateWise"
+    },
+    {
+      "name": "HowItWorks",
+      "file": "src/sections/HowItWorks.jsx",
+      "purpose": "Explains the process of using PlateWise in three steps"
+    },
+    {
+      "name": "Pricing",
+      "file": "src/sections/Pricing.jsx",
+      "purpose": "Displays pricing plans for PlateWise"
+    },
+    {
+      "name": "Testimonials",
+      "file": "src/sections/Testimonials.jsx",
+      "purpose": "Shows customer satisfaction through testimonials"
+    },
+    {
+      "name": "FAQ",
+      "file": "src/sections/FAQ.jsx",
+      "purpose": "Answers common questions about PlateWise"
+    },
+    {
+      "name": "SignupForm",
+      "file": "src/components/SignupForm.jsx",
+      "purpose": "Collects user email for signup with validation"
+    }
+  ],
+  "data": [
+    {
+      "name": "features",
+      "fields": ["feature1", "feature2", "feature3"],
+      "example_count": 3
+    },
+    {
+      "name": "how-it-works",
+      "fields": ["step1", "step2", "step3"],
+      "example_count": 3
+    },
+    {
+      "name": "pricing",
+      "fields": ["plan1", "plan2", "plan3"],
+      "example_count": 3
+    },
+    {
+      "name": "testimonials",
+      "fields": ["testimonial1", "testimonial2", "testimonial3"],
+      "example_count": 3
+    },
+    {
+      "name": "faq",
+      "fields": ["question1", "answer1", "question2", "answer2"],
+      "example_count": 2
+    }
+  ],
+  "interactions": [
+    "behaviour-forms"
+  ],
+  "state": [
+    "behaviour-state"
+  ],
+  "playbooks": [
+    "site-landing",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-forms",
+    "behaviour-state"
+  ],
+  "palette": "calm-indigo",
+  "files": [
+    {
+      "path": "src/App.jsx",
+      "purpose": "Main application component"
+    },
+    {
+      "path": "src/index.css",
+      "purpose": "Global styles"
+    },
+    {
+      "path": "src/data.js",
+      "purpose": "Shared data and state"
+    },
+    {
+      "path": "src/sections/Hero.jsx",
+      "purpose": "Hero section component"
+    },
+    {
+      "path": "src/sections/Features.jsx",
+      "purpose": "Features section component"
+    },
+    {
+      "path": "src/sections/HowItWorks.jsx",
+      "purpose": "How it works section component"
+    },
+    {
+      "path": "src/sections/Pricing.jsx",
+      "purpose": "Pricing section component"
+    },
+    {
+      "path": "src/sections/Testimonials.jsx",
+      "purpose": "Testimonials section component"
+    }
+  ]
+}

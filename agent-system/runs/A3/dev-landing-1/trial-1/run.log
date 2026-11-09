@@ -1,0 +1,31 @@
+[0001      27ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=A3 mechanics_only=False
+[0002      28ms router     ctx-main   -       ] router_decision: site_type=landing playbooks=['site-landing', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['landing', 'landing page', 'signup', 'hero']
+[0003      28ms planner    ctx-main   plan    ] stage_start: stage=plan agent=planner
+[0004      29ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      29ms planner    ctx-main   plan    ] model_call_start: call=0001 stage=plan num_predict=2048 msgs=2
+[0006  143533ms planner    ctx-main   plan    ] model_call_end: call=0001 in=1458 out=1009 done=stop 143491ms est_err=14
+[0007  143544ms planner    ctx-main   plan    ] plan_validation: schema_ok=True errors=0 via=format
+[0008  143544ms planner    ctx-main   plan    ] stage_end: stage=plan status=ok 143515ms
+[0009  143555ms controller ctx-main   -       ] playbook_inject: names=['site-landing', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-forms', 'behaviour-state'] tokens=0
+[0010  143555ms coder      ctx-main   code    ] stage_start: stage=code agent=coder
+[0011  143555ms coder      ctx-main   code    ] context_build: agent=coder parts=2 est_tokens=2680
+[0012  143555ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0013  143555ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=2
+[0014  416932ms coder      ctx-main   code    ] model_call_end: call=0002 in=3145 out=2061 done=stop 273363ms est_err=-465
+[0015  416940ms tool       ctx-main   code    ] apply_result: src/index.css accepted=True reason=None 1863B
+[0016  416941ms tool       ctx-main   code    ] apply_result: src/data.js accepted=True reason=None 1090B
+[0017  416942ms tool       ctx-main   code    ] apply_result: src/sections/Hero.jsx accepted=True reason=None 289B
+[0018  416944ms tool       ctx-main   code    ] apply_result: src/sections/Features.jsx accepted=True reason=None 516B
+[0019  416945ms tool       ctx-main   code    ] apply_result: src/sections/HowItWorks.jsx accepted=True reason=None 484B
+[0020  416946ms tool       ctx-main   code    ] apply_result: src/sections/Pricing.jsx accepted=True reason=None 537B
+[0021  416947ms tool       ctx-main   code    ] apply_result: src/sections/Testimonials.jsx accepted=True reason=None 505B
+[0022  416948ms tool       ctx-main   code    ] apply_result: src/components/SignupForm.jsx accepted=True reason=None 1084B
+[0023  416949ms tool       ctx-main   code    ] apply_result: src/App.jsx accepted=True reason=None 514B
+[0024  416949ms controller ctx-main   code    ] note
+[0025  416951ms coder      ctx-main   code    ] stage_end: stage=code status=ok Nonems
+[0026  420553ms controller ctx-main   repair  ] check_result: build_ok=True gate_ok=True errors=0 3601ms
+[0027  422949ms controller ctx-main   repair  ] smoke_result: score=5/5 nf=0
+[0028  422957ms controller ctx-main   repair  ] snapshot: id=snap-1-41f00e72 tree=41f00e721c6e0cec639993c28cd7e29e623e77cc9007e0ef683ad8faca2af258
+[0029  422964ms repairer   ctx-main   repair  ] stage_end: stage=repair status=PASS Nonems
+[0030  426076ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3111ms
+[0031  426094ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None

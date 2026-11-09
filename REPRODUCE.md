@@ -211,3 +211,12 @@ cd agent-system
 ../.venv/bin/python ../evaluation_agent/contrast_check.py  # WCAG contrast for the six presets
 ```
 
+**Stage 8 (controller-driven repair).** A3/A3m no longer drive a tool loop. `generation_mode`
+(`config/agent_config.json`) is `oneshot` by default: the site is generated in one shot using the
+exact A2 path, then the **controller** runs `check()` + `smoke_v2` and drives a bounded repair loop
+(≤3 rounds) with code-written problem reports, guarded file application, snapshots and rollback.
+`check()`/`run_smoke()` are controller functions now, and smoke failure gates PASS. The old loop is
+kept as `generation_mode=tool_loop` (unmaintained). A3 keeps one conversation; A3m repairs in a fresh
+context per round. Compare Stage 8 A3/A3m only with each other — earlier A3/A3m runs used a different
+mechanism.
+

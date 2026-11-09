@@ -80,3 +80,41 @@ def test_placeholder_playbooks_refused_without_flag(fake_env, run_opts, monkeypa
                            allow_placeholders=False)
     with pytest.raises(arms_mod.RefuseToRun):
         arms_mod.run_arm(opts)
+
+
+# --------------------------------------------------------------------------- #
+# Stage 8: the controller-repair events also satisfy the completeness rules
+# --------------------------------------------------------------------------- #
+def test_oneshot_repair_trace_completeness(fake_env, run_opts):
+    from tests.test_stage8 import FENCED_GEN, FENCED_FIX, smoke
+
+    fake_env["state"]["smoke_results"] = [smoke(fails=["S3"]), smoke()]
+    opts, model = run_opts(arm="A3m", responses=[PLAN_JSON, FENCED_GEN, FENCED_FIX],
+                           generation_mode="oneshot")
+    arms_mod.run_arm(opts)
+    events = read_events(run_dir_of(opts) / "trace.jsonl")
+    schema = json.loads((cfg.SCHEMAS_DIR / "trace_event.schema.json").read_text())
+
+    seqs = [e["seq"] for e in events]
+    assert seqs == list(range(1, len(seqs) + 1))
+    from daedalus_agent.trace import AGENTS, validate_event
+    for e in events:
+        assert e["agent"] in AGENTS
+        validate_event(e, schema)
+
+    types = {e["type"] for e in events}
+    assert {"repair_round_start", "repair_round_end", "problem_report",
+            "apply_result"} <= types
+    # every model call is paired, every stage has an end
+    starts = {e["call_id"] for e in events if e["type"] == "model_call_start"}
+    ends = {e["call_id"] for e in events if e["type"] == "model_call_end"}
+    assert starts == ends
+    pairs = {(e["agent"], e["context_id"], e["stage"]) for e in events
+             if e["type"] == "stage_start"}
+    for key in pairs:
+        assert any(k == key for k in
+                   ((e["agent"], e["context_id"], e["stage"]) for e in events
+                    if e["type"] == "stage_end"))
+    # repair_round_start / repair_round_end come in pairs
+    assert (sum(1 for e in events if e["type"] == "repair_round_start")
+            == sum(1 for e in events if e["type"] == "repair_round_end"))

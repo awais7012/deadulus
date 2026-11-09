@@ -23,6 +23,8 @@
   "use_brief": false,
   "note_use_brief": "Stage 7: the Brief stage is OFF by default (the 7B model ignored the brief instruction and wrote App.jsx). Kept behind this flag so it can be ablated. The planner receives the RAW user request.",
   "plan_use_format": true,
+  "generation_mode": "oneshot",
+  "note_generation_mode": "Stage 8: A3/A3m generate in ONE shot (the exact A2 path) and the CONTROLLER drives feedback repair (check + smoke_v2, problem reports, guarded file application, snapshots/rollback). The old model-driven ACTION tool loop is kept as generation_mode=tool_loop but is unmaintained: it failed mechanics in 5 of 5 runs (A3 x3, A3m x2).",
   "tools_enabled": ["write_file", "read_file", "list_files", "check", "run_smoke", "get_playbook", "finish"],
   "note_tools_enabled": "Stage 7: edit_file is implemented and tested but OFF by default (the 7B model cannot reproduce exact OLD text). A disabled tool returns REFUSED reason tool_disabled. The protocol block in the code/debug prompts is generated from this list.",
   "request": {
@@ -33,7 +35,7 @@
   "budgets": {
     "max_model_calls": 14,
     "max_tool_actions": 40,
-    "max_repair_rounds": 4,
+    "max_repair_rounds": 3,
     "max_turns_per_stage": 8,
     "max_wall_seconds": 1500,
     "rollback_after_same_error": 2,

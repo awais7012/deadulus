@@ -1,47 +1,59 @@
 import React, { useState } from 'react';
+import ProductGrid from './ProductGrid';
+import CartPanel from './CartPanel';
+import RoastFilter from './RoastFilter';
 import { products } from './data';
-import ProductCard from './components/ProductCard';
-import CartPanel from './components/CartPanel';
 
 const App = () => {
-  const [cart, setCart] = useState([]);
-  const [filter, setFilter] = useState('all');
+  const [cartItems, setCartItems] = useState([]);
+  const [selectedRoast, setSelectedRoast] = useState('');
 
-  const addToCart = (product) => {
-    const existingItem = cart.find(item => item.id === product.id);
-    if (existingItem) {
-      setCart(cart.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item));
-    } else {
-      setCart([...cart, { ...product, quantity: 1 }]);
-    }
+  const addToCart = (id) => {
+    setCartItems(prevItems =>
+      prevItems.some(item => item.id === id)
+        ? prevItems.map(item => (item.id === id ? { ...item, qty: item.qty + 1 } : item))
+        : [...prevItems, { id, qty: 1 }]
+    );
   };
 
-  const updateQuantity = (product, quantity) => {
-    setCart(cart.map(item => item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item));
+  const removeFromCart = (id) => {
+    setCartItems(prevItems => prevItems.filter(item => item.id !== id));
   };
 
-  const removeFromCart = (product) => {
-    setCart(cart.filter(item => item.id !== product.id));
+  const increaseQuantity = (id) => {
+    setCartItems(prevItems =>
+      prevItems.map(item => (item.id === id ? { ...item, qty: item.qty + 1 } : item))
+    );
   };
 
-  const filteredProducts = filter === 'all' ? products : products.filter(product => product.roast === filter);
+  const decreaseQuantity = (id) => {
+    setCartItems(prevItems =>
+      prevItems.map(item => (item.id === id ? { ...item, qty: item.qty > 1 ? item.qty - 1 : 1 } : item))
+    );
+  };
 
-  const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const filteredProducts = selectedRoast
+    ? products.filter(product => product.roastLevel === selectedRoast)
+    : products;
 
   return (
-    <div className="container">
-      <div className="filter-chips">
-        <div className="filter-chip" onClick={() => setFilter('all')} className={filter === 'all' ? 'active' : ''}>All</div>
-        <div className="filter-chip" onClick={() => setFilter('light')} className={filter === 'light' ? 'active' : ''}>Light</div>
-        <div className="filter-chip" onClick={() => setFilter('medium')} className={filter === 'medium' ? 'active' : ''}>Medium</div>
-        <div className="filter-chip" onClick={() => setFilter('dark')} className={filter === 'dark' ? 'active' : ''}>Dark</div>
-      </div>
-      <div className="grid">
-        {filteredProducts.map(product => (
-          <ProductCard key={product.id} product={product} addToCart={addToCart} />
-        ))}
-      </div>
-      <CartPanel cart={cart} updateQuantity={updateQuantity} removeFromCart={removeFromCart} total={total} />
+    <div className="app">
+      <header className="header">
+        <h1>Coffee Shop Storefront</h1>
+        <RoastFilter selectedRoast={selectedRoast} setSelectedRoast={setSelectedRoast} />
+        <button className="cart-button">Cart (0)</button>
+      </header>
+      <main className="main">
+        <ProductGrid products={filteredProducts} addToCart={addToCart} />
+      </main>
+      <aside className="cart-panel">
+        <CartPanel
+          cartItems={cartItems}
+          removeFromCart={removeFromCart}
+          increaseQuantity={increaseQuantity}
+          decreaseQuantity={decreaseQuantity}
+        />
+      </aside>
     </div>
   );
 };

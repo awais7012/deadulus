@@ -1,0 +1,358 @@
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+button {
+  padding: 12px 24px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  margin: 16px 0;
+}
+
+.card p {
+  margin: 0 16px;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.form-group input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.form-group .error {
+  color: var(--danger);
+  margin-top: 4px;
+}
+
+.success-message {
+  color: var(--primary);
+  margin-top: 24px;
+}
+```
+
+// filepath: src/data.js
+```javascript
+export const features = [
+  { feature1: "Meal planning made easy" },
+  { feature2: "Customizable meal ideas" },
+  { feature3: "Integration with popular grocery stores" }
+];
+
+export const howItWorks = [
+  { step1: "Sign up for an account" },
+  { step2: "Create your meal plan" },
+  { step3: "Receive grocery list and shopping reminders" }
+];
+
+export const pricing = [
+  { plan1: "Basic", price: 0, description: "Up to 5 meals per week" },
+  { plan2: "Premium", price: 10, description: "Up to 10 meals per week" },
+  { plan3: "Pro", price: 20, description: "Unlimited meals per week" }
+];
+
+export const testimonials = [
+  { testimonial1: "I love PlateWise! It saves me so much time." },
+  { testimonial2: "Great app for busy professionals." },
+  { testimonial3: "Easy to use and very affordable." }
+];
+
+export const faq = [
+  { question1: "What is PlateWise?", answer1: "PlateWise is a meal planning app that helps you create and manage your meals." },
+  { question2: "How does it work?", answer2: "You sign up, create your meal plan, and receive a grocery list and shopping reminders." }
+];
+```
+
+// filepath: src/sections/Hero.jsx
+```jsx
+import React from 'react';
+
+const Hero = () => {
+  return (
+    <section className="hero">
+      <div className="container">
+        <h1>PlateWise</h1>
+        <p>Your personal meal planner</p>
+        <button>Get Started</button>
+      </div>
+    </section>
+  );
+};
+
+export default Hero;
+```
+
+// filepath: src/sections/Features.jsx
+```jsx
+import React from 'react';
+import { features } from '../data';
+
+const Features = () => {
+  return (
+    <section className="features">
+      <div className="container">
+        <h2>Features</h2>
+        <div className="grid">
+          {features.map((feature, index) => (
+            <div key={index} className="card">
+              <h3>{feature.feature1}</h3>
+              <p>Customizable meal ideas</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Features;
+```
+
+// filepath: src/sections/HowItWorks.jsx
+```jsx
+import React from 'react';
+import { howItWorks } from '../data';
+
+const HowItWorks = () => {
+  return (
+    <section className="how-it-works">
+      <div className="container">
+        <h2>How it works</h2>
+        <ol>
+          {howItWorks.map((step, index) => (
+            <li key={index}>
+              <h3>{step.step1}</h3>
+              <p>Sign up for an account</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+};
+
+export default HowItWorks;
+```
+
+// filepath: src/sections/Pricing.jsx
+```jsx
+import React from 'react';
+import { pricing } from '../data';
+
+const Pricing = () => {
+  return (
+    <section className="pricing">
+      <div className="container">
+        <h2>Pricing</h2>
+        <div className="grid">
+          {pricing.map((plan, index) => (
+            <div key={index} className="card">
+              <h3>{plan.plan1}</h3>
+              <p>${plan.price}/month</p>
+              <p>{plan.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Pricing;
+```
+
+// filepath: src/sections/Testimonials.jsx
+```jsx
+import React from 'react';
+import { testimonials } from '../data';
+
+const Testimonials = () => {
+  return (
+    <section className="testimonials">
+      <div className="container">
+        <h2>Testimonials</h2>
+        <div className="grid">
+          {testimonials.map((testimonial, index) => (
+            <div key={index} className="card">
+              <p>{testimonial.testimonial1}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Testimonials;
+```
+
+// filepath: src/components/SignupForm.jsx
+```jsx
+import React, { useState } from 'react';
+
+const SignupForm = () => {
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!email) {
+      setError('Email is required');
+      return;
+    }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      setError('Invalid email address');
+      return;
+    }
+    setError('');
+    setSuccess('Thank you for signing up!');
+    setEmail('');
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="form">
+      <div className="form-group">
+        <label htmlFor="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+        {error && <div className="error" role="alert">{error}</div>}
+      </div>
+      {success && <div className="success-message">{success}</div>}
+      <button type="submit">Sign Up</button>
+    </form>
+  );
+};
+
+export default SignupForm;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React from 'react';
+import Hero from './sections/Hero';
+import Features from './sections/Features';
+import HowItWorks from './sections/HowItWorks';
+import Pricing from './sections/Pricing';
+import Testimonials from './sections/Testimonials';
+import SignupForm from './components/SignupForm';
+
+const App = () => {
+  return (
+    <div className="App">
+      <Hero />
+      <Features />
+      <HowItWorks />
+      <Pricing />
+      <Testimonials />
+      <SignupForm />
+    </div>
+  );
+};
+
+export default App;
+```

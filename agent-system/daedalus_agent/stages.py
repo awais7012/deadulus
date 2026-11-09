@@ -9,6 +9,7 @@ writes the exact request/response artifacts into calls/ and emits model_call_sta
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -249,6 +250,7 @@ def run_plan(runner: ModelRunner, *, plan_prompt: str, user_text: str,
             if candidate is None:
                 errs.append("no JSON object found in the response")
         if candidate is not None:
+            normalise_plan_paths(candidate, runner.tracer, context_id, stage)
             try:
                 jsonschema.validate(candidate, schema)
                 plan = candidate
@@ -287,6 +289,49 @@ def _extract_json(text: str):
 
 
 # --------------------------------------------------------------------------- #
+# plan path normalisation (Stage 8, section 6)
+# --------------------------------------------------------------------------- #
+_PLAN_PATH_STRIP_RE = re.compile(
+    r"^\s*(?://\s*)?(?:/\*\s*)?(?:<!--\s*)?(?:filepath\s*:|file\s*:)?\s*", re.IGNORECASE)
+
+
+def normalise_plan_path(raw) -> str:
+    """Strip label decoration the model copies into plan.files[].path.
+
+    Handles `// filepath: src/App.jsx`, `filepath: src/App.jsx`, `File: src/App.jsx`,
+    backticks and quotes, backslashes and a leading `./`.
+    """
+    p = str(raw if raw is not None else "").strip()
+    p = p.strip("`'\"")
+    p = _PLAN_PATH_STRIP_RE.sub("", p)
+    p = p.strip("`'\"*/ ")
+    p = p.replace("\\", "/")
+    if p.startswith("./"):
+        p = p[2:]
+    return p
+
+
+def normalise_plan_paths(plan, tracer, context_id: str, stage: str) -> list[dict]:
+    """Normalise plan.files[].path in place; log every change as plan_path_normalised."""
+    if not isinstance(plan, dict):
+        return []
+    changes: list[dict] = []
+    files = plan.get("files")
+    if isinstance(files, list):
+        for i, f in enumerate(files):
+            if isinstance(f, dict) and "path" in f:
+                before = f["path"]
+                after = normalise_plan_path(before)
+                if after != before:
+                    f["path"] = after
+                    changes.append({"index": i, "before": before, "after": after})
+    for c in changes:
+        tracer.event("plan_path_normalised", agent="planner", context_id=context_id, stage=stage,
+                     index=c["index"], before=c["before"], after=c["after"])
+    return changes
+
+
+# --------------------------------------------------------------------------- #
 # the tool loop
 # --------------------------------------------------------------------------- #
 @dataclass
@@ -301,6 +346,10 @@ class LoopResult:
     invalid_streak: int
     last_errors: list[str] = field(default_factory=list)
     summary_text: str = ""
+    # Stage 8 (oneshot + controller repair): the smoke outcome now gates PASS.
+    smoke_ok: bool | None = None
+    smoke_score: int | None = None
+    smoke_applicable: int | None = None
 
 
 def format_tool_results(lines: list[str]) -> str:

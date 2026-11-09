@@ -40,9 +40,17 @@ Validated against `schemas/trace_event.schema.json` by `tests/test_trace_complet
 `playbook_inject`, `router_decision`, `tool_call`, `tool_result`, `guard_refusal`,
 `snapshot`, `rollback`, `check_result`, `smoke_result`, `budget_update`, `handoff`,
 `truncated_turn`, `format_retry`, `run_end`, `note`, `model_error`,
-`actions_truncated`, `tolerant_terminator`, `edit_redirect`.
+`actions_truncated`, `tolerant_terminator`, `edit_redirect`,
+`repair_round_start`, `repair_round_end`, `problem_report`, `apply_result`,
+`plan_path_normalised`.
 
 Key fields worth knowing:
+* `repair_round_start` — `round`, `problems` (the bullet lines sent), `files` (paths sent).
+* `repair_round_end` — `round`, `files`, `accepted`, `refused`, `result`.
+* `problem_report` — `round`, full `text`, `files`: the exact code-written report the model saw.
+* `apply_result` — `path`, `accepted`, `reason_code`, `bytes`: one per file extracted from a repair
+  answer, applied through the write_file guards.
+* `plan_path_normalised` — `index`, `before`, `after`.
 
 * `run_start` — `config_hashes`, `task_sha256`, `playbook_hashes`, `ollama_version`,
   `ollama_version_pin`, `model`, `options`, `seed`, `mechanics_only`.

@@ -230,3 +230,43 @@ Driven by the Stage 5 smoke. No frozen file touched; no prompt tuning for qualit
   FOUR design-* playbooks (the brief's size note said three), which the v1 plan prompt also names.
   design-colour alone is 405 tokens. All six palette presets PASS the WCAG contrast thresholds.
 - DATE: 2026-11-08 (Stage 7).
+
+### 2026-11-09 -- Stage 8: A3/A3m become controller-driven oneshot + feedback repair
+- WHY: the model-driven ACTION tool loop failed mechanics in 5 of 5 runs (A3 x3, A3m x2). The Stage 7
+  A3 run produced 8 bad_args refusals (2 TEMPLATE_DEFAULT gate + 6 build) and wrote only 3 of the 7
+  planned files: the model wrote App.jsx five times, all identical, importing four component files it
+  never wrote; the build could not resolve them, and it looped. The failure is mechanical, not
+  coding-quality, so check/smoke/repair move into code.
+- CHANGE: `generation_mode` added; default `oneshot` for A3/A3m. Generation now uses the EXACT A2 path
+  (same system/user messages, baseline output format, frozen extractor). `tool_loop` is kept but
+  unmaintained.
+- CHANGE: `check()` and `run_smoke()` are controller functions on this path, not model tools. Smoke
+  FAIL now gates PASS (previously smoke never gated).
+- CHANGE: problem reports are code-written (`checks.check_problem_report`, `checks.smoke_problem_report`;
+  FAIL only, NOT_FOUND never counts). Repair turns send the report + the involved files' current
+  content (<=3 files, <=400 lines). Every returned file is applied through the SAME guards as
+  write_file (`Toolbox.apply_file`); refusals log `guard_refusal` + `apply_result`.
+- CHANGE: snapshots after every passing check; a round that makes things worse is rolled back to the
+  best snapshot and explained. Final artifact = best snapshot ranked by (build ok, gate ok, smoke
+  fraction).
+- CHANGE: `budgets.max_repair_rounds` 4 -> 3 (per the Stage-8 spec).
+- CHANGE: plan.files[].path is normalised in code before schema validation (strip `// filepath:`,
+  `filepath:`, `File:`, backticks, quotes); logged as `plan_path_normalised`.
+- CHANGE: new trace events `repair_round_start`, `repair_round_end`, `problem_report`, `apply_result`,
+  `plan_path_normalised`; summarize_trace shows repair rounds per agent/stage.
+- CHANGE: A3 keeps ONE conversation; A3m repairs in a FRESH ctx-debug per round (debug.md + plan JSON
+  + report + files) with a handoff event carrying sizes/hashes. They differ only on runs that need
+  repair.
+- EFFECT: A3/A3m no longer share the A1/A2 baseline repair loop; A2 -> A3 is now "same generator, plus
+  a code-driven feedback loop" (the interface confound is gone). Set-comparability with Stages 5-7
+  A3/A3m runs is broken by design.
+- BUG FOUND + FIXED during the smoke: the first attempt failed dev-ecom-V1 with `context_overflow`
+  because the repair call reserved the generation's `num_predict` (8192), leaving too little input
+  budget for the accumulated conversation. Repair calls now reserve `num_predict.repair` (3072).
+  Regression test: `test_a3_oneshot_repair_context_reserves_less_output`.
+- SMOKE (set=smoke, 6 runs, 20 s cooldown, ollama stop): A2 both PASS (2 calls); A3 dev-landing-1 PASS
+  and A3m dev-landing-1 PASS first try (smoke 5/5); A3 dev-ecom-V1 FAIL smoke and A3m dev-ecom-V1 FAIL
+  smoke (3 repair rounds each, all files applied, but the same 3 defects recurred: 375 px overflow, a
+  `toFixed`-on-undefined crash, unformatted prices; smoke stuck at 3/8). No rollback was needed.
+  A3/A3m produced identical outcomes; A3 input tokens 30,340 vs A3m 11,207 (shared vs fresh context).
+- DATE: 2026-11-09 (Stage 8).

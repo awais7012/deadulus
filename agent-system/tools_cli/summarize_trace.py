@@ -28,6 +28,7 @@ def main(argv=None):
     print(f"status={s['status']} failure_stage={s['failure_stage']} "
           f"mechanics_only={s['mechanics_only']} events={s['n_events']}")
     print(f"check_rounds={s['check_rounds']} smoke_runs={s['smoke_runs']} "
+          f"repair_rounds={s['repair_rounds']} "
           f"rollbacks={s['rollbacks']} snapshots={s['snapshots']}")
     print()
     print("seq    t_ms agent      context    stage    event: detail")
@@ -38,17 +39,19 @@ def main(argv=None):
     print()
     print("per-agent")
     print(f"{'agent':<12}{'calls':>6}{'tok_in':>9}{'tok_out':>9}{'model_ms':>10}"
-          f"{'tools':>7}{'fmt_retry':>10}")
+          f"{'tools':>7}{'repair':>7}{'fmt_retry':>10}")
     for agent, b in s["by_agent"].items():
         print(f"{agent:<12}{b['model_calls']:>6}{b['tokens_in']:>9}{b['tokens_out']:>9}"
-              f"{b['model_ms']:>10}{b['tool_actions']:>7}{b['format_retries']:>10}")
+              f"{b['model_ms']:>10}{b['tool_actions']:>7}{b['repair_rounds']:>7}"
+              f"{b['format_retries']:>10}")
     print()
     print("per-stage")
     print(f"{'stage':<12}{'calls':>6}{'tok_in':>9}{'tok_out':>9}{'model_ms':>10}"
-          f"{'tools':>7}{'fmt_retry':>10}")
+          f"{'tools':>7}{'repair':>7}{'fmt_retry':>10}")
     for stage, b in s["by_stage"].items():
         print(f"{stage:<12}{b['model_calls']:>6}{b['tokens_in']:>9}{b['tokens_out']:>9}"
-              f"{b['model_ms']:>10}{b['tool_actions']:>7}{b['format_retries']:>10}")
+              f"{b['model_ms']:>10}{b['tool_actions']:>7}{b['repair_rounds']:>7}"
+              f"{b['format_retries']:>10}")
     if s["refusals_total"]:
         print()
         print("refusals by reason:", json.dumps(s["refusals_total"], indent=2))

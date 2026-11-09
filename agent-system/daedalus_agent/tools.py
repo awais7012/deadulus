@@ -257,18 +257,23 @@ class Toolbox:
                 "file; the text you must match is what follows the colon):\n" + numbered)
 
     # -- the eight tools --------------------------------------------------- #
-    def write_file(self, action: Action) -> ToolOutcome:
-        rel, err = self._safe_relpath(action.path)
+    def apply_file(self, raw_path, body, *, syntax_check: bool = True) -> ToolOutcome:
+        """The write_file guards, reusable by the controller (Stage 8 oneshot repair).
+
+        Same checks as write_file: only src/**, allowed extensions, protected files,
+        size cap, file-count cap and the syntax check. Writes on success.
+        """
+        rel, err = self._safe_relpath(raw_path)
         if err:
-            return ToolOutcome(False, f"path rejected ({err})", err, detail=str(action.path))
-        if action.body is None:
+            return ToolOutcome(False, f"path rejected ({err})", err, detail=str(raw_path))
+        if body is None:
             return ToolOutcome(False, "missing body", R_BAD_ARGS)
         if self._is_protected(rel):
             return ToolOutcome(False, f"{rel} is a protected file", R_PROTECTED)
         suffix = Path(rel).suffix.lower()
         if suffix not in set(self.tools_cfg.write_extensions):
             return ToolOutcome(False, f"extension {suffix!r} is not allowed", R_BAD_EXT)
-        size = len(action.body.encode("utf-8"))
+        size = len(body.encode("utf-8"))
         if size > int(self.tools_cfg.max_file_bytes):
             return ToolOutcome(False, f"{size} bytes exceeds the {self.tools_cfg.max_file_bytes} "
                                       f"byte limit", R_TOO_LARGE)
@@ -277,14 +282,18 @@ class Toolbox:
         if not exists and self._src_count >= int(self.tools_cfg.max_files):
             return ToolOutcome(False, f"already {self._src_count} files (max "
                                       f"{self.tools_cfg.max_files})", R_TOO_MANY_FILES)
-        syn = self._syntax_check(rel, action.body)
-        if syn is not None:
-            return ToolOutcome(False, syn, R_SYNTAX)
+        if syntax_check:
+            syn = self._syntax_check(rel, body)
+            if syn is not None:
+                return ToolOutcome(False, syn, R_SYNTAX)
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(action.body)
+        target.write_text(body)
         self.dirty = True
         kb = size / 1024
         return ToolOutcome(True, f"{kb:.1f} KB, syntax ok", payload={"path": rel, "bytes": size})
+
+    def write_file(self, action: Action) -> ToolOutcome:
+        return self.apply_file(action.path, action.body)
 
     def edit_file(self, action: Action) -> ToolOutcome:
         rel, err = self._safe_relpath(action.path)

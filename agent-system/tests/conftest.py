@@ -74,7 +74,7 @@ def fake_env(tmp_path, monkeypatch):
 
     monkeypatch.setattr(sandbox_mod.Sandbox, "create", fake_create)
 
-    state = {"check_ok": True, "check": None, "results": []}
+    state = {"check_ok": True, "check": None, "results": [], "smoke": None, "smoke_results": []}
 
     def _make_dist(project):
         dist = Path(project) / "dist"
@@ -98,6 +98,18 @@ def fake_env(tmp_path, monkeypatch):
 
     monkeypatch.setattr(checks, "check_project", fake_check_project)
 
+    def fake_run_smoke(dist_dir, *, site_type="other", check_ids=None, timeout_ms=9000):
+        if state["smoke"] is not None:
+            return state["smoke"]
+        if state["smoke_results"]:
+            return state["smoke_results"].pop(0)
+        ids = (check_ids or ["S1", "S2", "S3", "S4", "S5"]) + \
+              (["E-a", "E-b", "E-c"] if site_type == "ecommerce" else [])
+        return {"site_type": site_type, "checks": {c: "PASS" for c in ids},
+                "applicable": len(ids), "score": len(ids), "not_found": 0, "details": {}}
+
+    monkeypatch.setattr(checks, "run_smoke", fake_run_smoke)
+
     def fake_check_react(project, npm="npm"):
         if _next_ok():
             _make_dist(project)
@@ -114,12 +126,17 @@ def run_opts(tmp_path):
     from daedalus_agent import arms as arms_mod
 
     def _make(task_id="dev-ecom-V1", arm="A3", trial=1, responses=None, version="0.40.15",
-              allow_placeholders=True):
+              allow_placeholders=True, generation_mode="tool_loop", config_overrides=None):
         model = FakeModel(responses or [], version=version)
+        config = cfg.load_config()
+        # The tool-loop tests opt into the retained tool_loop path; Stage 8 tests use oneshot.
+        config["generation_mode"] = generation_mode
+        if config_overrides:
+            config.update(config_overrides)
         opts = arms_mod.RunOpts(
             arm=arm, task=cfg.load_task(task_id), trial=trial,
             runs_root=tmp_path / "runs", repo_root=REPO_ROOT,
-            config=cfg.load_config(), client=model, allow_placeholders=allow_placeholders,
+            config=config, client=model, allow_placeholders=allow_placeholders,
             echo=False, npm="npm", nm_cache=None)
         return opts, model
     return _make

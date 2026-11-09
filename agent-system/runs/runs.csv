@@ -1,9 +1,14 @@
 arm,task_id,trial,set,status,failure_stage,valid,rounds,tokens_in,tokens_out,model_calls,tool_actions,wall_seconds,smoke_score,smoke_applicable,mechanics_only,path
 A1,dev-ecom-V1,1,,PASS,,True,0,977,1720,1,0,188.721,,,True,runs/A1/dev-ecom-V1/trial-1
-A2,dev-ecom-V1,1,smoke,PASS,,True,0,4347,3042,2,0,359.459,,,False,runs/A2/dev-ecom-V1/trial-1
+A2,dev-ecom-V1,1,smoke,PASS,,True,0,4347,3042,2,0,353.441,,,False,runs/A2/dev-ecom-V1/trial-1
 A2,dev-ecom-V1,1,,FAIL,build,False,2,12758,3709,5,0,416.767,,,True,runs/A2/dev-ecom-V1/trial-1.stage5
-A3,dev-ecom-V1,1,smoke,FAIL,build,False,0,45049,6406,9,14,823.849,,,False,runs/A3/dev-ecom-V1/trial-1
+A2,dev-ecom-V1,1,smoke,PASS,,True,0,4347,3042,2,0,359.459,,,False,runs/A2/dev-ecom-V1/trial-1.stage7
+A2,dev-landing-1,1,smoke,PASS,,True,0,4603,3070,2,0,350.914,,,False,runs/A2/dev-landing-1/trial-1
+A3,dev-ecom-V1,1,smoke,FAIL,smoke,False,3,30340,7497,5,0,1096.644,3,8,False,runs/A3/dev-ecom-V1/trial-1
 A3,dev-ecom-V1,1,,FAIL,gate,False,0,34223,4584,10,8,596.6,,,True,runs/A3/dev-ecom-V1/trial-1.stage5
 A3,dev-ecom-V1,1,,FAIL,format,False,0,21562,4034,7,7,404.016,,,True,runs/A3/dev-ecom-V1/trial-1.stage6
-A3m,dev-ecom-V1,1,,BUDGET_EXHAUSTED,format,False,0,44377,5324,14,11,594.381,4,8,True,runs/A3m/dev-ecom-V1/trial-1
+A3,dev-ecom-V1,1,smoke,FAIL,build,False,0,45049,6406,9,14,823.849,,,False,runs/A3/dev-ecom-V1/trial-1.stage7
+A3,dev-landing-1,1,smoke,PASS,,True,0,4603,3070,2,0,426.093,5,5,False,runs/A3/dev-landing-1/trial-1
+A3m,dev-ecom-V1,1,smoke,FAIL,smoke,False,3,11207,7545,5,0,906.696,3,8,False,runs/A3m/dev-ecom-V1/trial-1
 A3m,dev-ecom-V1,1,,FAIL,format,False,0,28607,7624,14,3,1005.866,,,True,runs/A3m/dev-ecom-V1/trial-1.stage5
+A3m,dev-landing-1,1,smoke,PASS,,True,0,4603,3070,2,0,350.787,5,5,False,runs/A3m/dev-landing-1/trial-1
