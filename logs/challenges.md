@@ -376,3 +376,27 @@ Driven by the Stage 5 smoke. No frozen file touched; no prompt tuning for qualit
   These count as 0 in every mean, by the pre-registered rule.
 - NOTE: no tuning, no test task, no paid model. A4 is computed from existing runs only.
 - DATE: 2026-11-09 (Stage 10).
+
+### 2026-11-10 -- Stage 10 status check after an interruption (0 partial runs)
+- PROCESS: **no harness process is running.** `ps` finds no python at all and nothing matching
+  `daedalus_agent`, `vite`, `esbuild` or Chromium. The only Ollama processes are the launchd-started
+  daemon `Ollama.app` (pid 1287) and its `ollama serve` child (pid 1298), up for ~2 days;
+  `ollama ps` shows **no loaded model**. Nothing was killed by this check; nothing was deleted.
+- VERSION: Ollama **0.40.15** = the pin (`ollama_version_pin`), so the version guard would pass.
+- STATE: the runs tree is exactly the paused state and **nothing was left half-written**.
+  23 DONE (B 6, D 6, A1 6, A2 5), each with `trial.json` + `summary.json` + a `run_end` event;
+  **0 PARTIAL**; 31 NOT STARTED. No `.incomplete-*` directories, no `trial-*` directory without a
+  `trial.json`, and no writes anywhere under `runs/` after the `paused` event
+  (2026-11-09T19:10:50Z) — i.e. no partial run from the interruption. `runs/paused.jsonl` still holds
+  the single `max_minutes` event.
+- ACTION: **nothing to rename** — the rule for PARTIAL folders (`<name>.interrupted`, never delete)
+  was not exercised because there are none. No file was deleted or overwritten.
+- WHY THIS MATTERS: a killed batch would normally leave a `trial-<N>/` with a `calls/` entry and no
+  `summary.json`; the interleaved schedule plus the batch's own write pattern means a run is only
+  ever visible as complete or absent.
+- ADDED (no model calls): a static gallery, `agent-system/gallery/index.html` (one card per completed
+  run: arm / task / trial, valid, smoke_fraction, a playwright screenshot and an "open app" link),
+  built by `tools_cli/gallery.py`; and `tools_cli/serve_apps.py`, which serves the gallery at `/` and
+  each app from its OWN dist root at `/app/<arm>/<task>/t<trial>/` (needed because a Vite build
+  references `/assets/...` absolutely).
+- DATE: 2026-11-10 (Stage 10 status check).

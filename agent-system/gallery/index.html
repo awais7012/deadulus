@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Daedalus dev sweep — gallery (23 runs)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; padding:24px; background:#111318; color:#e7e9ee;
+         font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  .sub { color:#9aa3b2; margin-bottom:20px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+  .card { background:#181b22; border:1px solid #262a33; border-radius:10px; overflow:hidden;
+          display:flex; flex-direction:column; }
+  .card header { display:flex; gap:8px; align-items:baseline; padding:10px 12px;
+                 border-bottom:1px solid #262a33; }
+  .arm { font-weight:700; letter-spacing:.02em; }
+  .task { color:#c8cdd8; }
+  .trial { color:#8a93a3; margin-left:auto; font-variant-numeric:tabular-nums; }
+  .card img { display:block; width:100%; height:auto; background:#0b0d11; }
+  .noimg { padding:40px 12px; text-align:center; color:#69707d; background:#0b0d11; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px; padding:10px 12px; align-items:center; }
+  .badge { padding:2px 8px; border-radius:999px; font-weight:600; font-size:12px; }
+  .badge.ok { background:#12351f; color:#7ee2a8; border:1px solid #1e5c37; }
+  .badge.bad { background:#3a1518; color:#ff9aa2; border:1px solid #6b2229; }
+  .frac { font-variant-numeric:tabular-nums; }
+  .dim { color:#8a93a3; font-size:12px; width:100%; }
+  .fail { color:#ff9aa2; font-size:12px; }
+  footer { padding:10px 12px; border-top:1px solid #262a33; display:flex; gap:10px;
+           align-items:center; flex-wrap:wrap; }
+  a { color:#8ab4ff; }
+  code { color:#8a93a3; font-size:11px; word-break:break-all; }
+</style></head>
+<body>
+<h1>Daedalus dev sweep — 23 completed runs</h1>
+<div class="sub">arms B, D, A1, A2 · set=dev · Ollama 0.40.15
+ · 20 valid / 3 invalid · smoke_fraction counts an invalid run as 0 in
+ the aggregate means.<br>
+Open the whole gallery with the bundled server (the apps need it — their build references
+<code>/assets/…</code>): <code>python tools_cli/serve_apps.py</code></div>
+<div class="grid">
+<article class="card">
+  <header><span class="arm">B</span>
+    <span class="task">dev-ecom-V1</span>
+    <span class="trial">trial 1</span></header>
+  <a href="shots/B-dev-ecom-V1-t1.png"><img src="shots/B-dev-ecom-V1-t1.png" alt="B-dev-ecom-V1-t1 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.625 (5/8)</span>
+    <span class="dim">ecommerce · 1 calls · 1.97 min
+      · NOT_FOUND 1</span>
+    
+  </div>
+  <footer><a href="app/B/dev-ecom-V1/t1/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/B/dev-ecom-V1/trial-1/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">D</span>
+    <span class="task">dev-ecom-V1</span>
+    <span class="trial">trial 1</span></header>
+  <a href="shots/D-dev-ecom-V1-t1.png"><img src="shots/D-dev-ecom-V1-t1.png" alt="D-dev-ecom-V1-t1 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.750 (6/8)</span>
+    <span class="dim">ecommerce · 1 calls · 3.25 min
+      · NOT_FOUND 0</span>
+    
+  </div>
+  <footer><a href="app/D/dev-ecom-V1/t1/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/D/dev-ecom-V1/trial-1/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">A1</span>
+    <span class="task">dev-ecom-V1</span>
+    <span class="trial">trial 1</span></header>
+  <a href="shots/A1-dev-ecom-V1-t1.png"><img src="shots/A1-dev-ecom-V1-t1.png" alt="A1-dev-ecom-V1-t1 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.750 (6/8)</span>
+    <span class="dim">ecommerce · 1 calls · 2.74 min
+      · NOT_FOUND 2</span>
+    
+  </div>
+  <footer><a href="app/A1/dev-ecom-V1/t1/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A1/dev-ecom-V1/trial-1/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">A2</span>
+    <span class="task">dev-ecom-V1</span>
+    <span class="trial">trial 1</span></header>
+  <a href="shots/A2-dev-ecom-V1-t1.png"><img src="shots/A2-dev-ecom-V1-t1.png" alt="A2-dev-ecom-V1-t1 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.375 (3/8)</span>
+    <span class="dim">ecommerce · 2 calls · 5.51 min
+      · NOT_FOUND 2</span>
+    
+  </div>
+  <footer><a href="app/A2/dev-ecom-V1/t1/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A2/dev-ecom-V1/trial-1/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">B</span>
+    <span class="task">dev-ecom-V1</span>
+    <span class="trial">trial 2</span></header>
+  <a href="shots/B-dev-ecom-V1-t2.png"><img src="shots/B-dev-ecom-V1-t2.png" alt="B-dev-ecom-V1-t2 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.625 (5/8)</span>
+    <span class="dim">ecommerce · 1 calls · 2.75 min
+      · NOT_FOUND 1</span>
+    
+  </div>
+  <footer><a href="app/B/dev-ecom-V1/t2/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/B/dev-ecom-V1/trial-2/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">D</span>
+    <span class="task">dev-ecom-V1</span>
+    <span class="trial">trial 2</span></header>
+  <a href="shots/D-dev-ecom-V1-t2.png"><img src="shots/D-dev-ecom-V1-t2.png" alt="D-dev-ecom-V1-t2 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.750 (6/8)</span>
+    <span class="dim">ecommerce · 1 calls · 4.23 min
+      · NOT_FOUND 0</span>
+    
+  </div>
+  <footer><a href="app/D/dev-ecom-V1/t2/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/D/dev-ecom-V1/trial-2/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">A1</span>
+    <span class="task">dev-ecom-V1</span>
+    <span class="trial">trial 2</span></header>
+  <a href="shots/A1-dev-ecom-V1-t2.png"><img src="shots/A1-dev-ecom-V1-t2.png" alt="A1-dev-ecom-V1-t2 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.750 (6/8)</span>
+    <span class="dim">ecommerce · 1 calls · 2.62 min
+      · NOT_FOUND 2</span>
+    
+  </div>
+  <footer><a href="app/A1/dev-ecom-V1/t2/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A1/dev-ecom-V1/trial-2/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">A2</span>
+    <span class="task">dev-ecom-V1</span>
+    <span class="trial">trial 2</span></header>
+  <a href="shots/A2-dev-ecom-V1-t2.png"><img src="shots/A2-dev-ecom-V1-t2.png" alt="A2-dev-ecom-V1-t2 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.625 (5/8)</span>
+    <span class="dim">ecommerce · 3 calls · 6.47 min
+      · NOT_FOUND 1</span>
+    
+  </div>
+  <footer><a href="app/A2/dev-ecom-V1/t2/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A2/dev-ecom-V1/trial-2/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">B</span>
+    <span class="task">dev-ecom-V1</span>
+    <span class="trial">trial 3</span></header>
+  <a href="shots/B-dev-ecom-V1-t3.png"><img src="shots/B-dev-ecom-V1-t3.png" alt="B-dev-ecom-V1-t3 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.625 (5/8)</span>
+    <span class="dim">ecommerce · 1 calls · 2.32 min
+      · NOT_FOUND 1</span>
+    
+  </div>
+  <footer><a href="app/B/dev-ecom-V1/t3/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/B/dev-ecom-V1/trial-3/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">D</span>
+    <span class="task">dev-ecom-V1</span>
+    <span class="trial">trial 3</span></header>
+  <a href="shots/D-dev-ecom-V1-t3.png"><img src="shots/D-dev-ecom-V1-t3.png" alt="D-dev-ecom-V1-t3 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 1.000 (8/8)</span>
+    <span class="dim">ecommerce · 1 calls · 4.05 min
+      · NOT_FOUND 0</span>
+    
+  </div>
+  <footer><a href="app/D/dev-ecom-V1/t3/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/D/dev-ecom-V1/trial-3/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">A1</span>
+    <span class="task">dev-ecom-V1</span>
+    <span class="trial">trial 3</span></header>
+  <a href="shots/A1-dev-ecom-V1-t3.png"><img src="shots/A1-dev-ecom-V1-t3.png" alt="A1-dev-ecom-V1-t3 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.750 (6/8)</span>
+    <span class="dim">ecommerce · 1 calls · 3.12 min
+      · NOT_FOUND 2</span>
+    
+  </div>
+  <footer><a href="app/A1/dev-ecom-V1/t3/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A1/dev-ecom-V1/trial-3/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">A2</span>
+    <span class="task">dev-ecom-V1</span>
+    <span class="trial">trial 3</span></header>
+  <a href="shots/A2-dev-ecom-V1-t3.png"><img src="shots/A2-dev-ecom-V1-t3.png" alt="A2-dev-ecom-V1-t3 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge bad">invalid</span>
+    <span class="frac">smoke_fraction 0.625 (5/8)</span>
+    <span class="dim">ecommerce · 4 calls · 14.64 min
+      · NOT_FOUND 1</span>
+    <div class="fail">failure_stage: build</div>
+  </div>
+  <footer><a href="app/A2/dev-ecom-V1/t3/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A2/dev-ecom-V1/trial-3/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">B</span>
+    <span class="task">dev-ecom-V2</span>
+    <span class="trial">trial 1</span></header>
+  <a href="shots/B-dev-ecom-V2-t1.png"><img src="shots/B-dev-ecom-V2-t1.png" alt="B-dev-ecom-V2-t1 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.625 (5/8)</span>
+    <span class="dim">ecommerce · 2 calls · 4.25 min
+      · NOT_FOUND 1</span>
+    
+  </div>
+  <footer><a href="app/B/dev-ecom-V2/t1/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/B/dev-ecom-V2/trial-1/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">D</span>
+    <span class="task">dev-ecom-V2</span>
+    <span class="trial">trial 1</span></header>
+  <a href="shots/D-dev-ecom-V2-t1.png"><img src="shots/D-dev-ecom-V2-t1.png" alt="D-dev-ecom-V2-t1 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.750 (6/8)</span>
+    <span class="dim">ecommerce · 1 calls · 5.62 min
+      · NOT_FOUND 0</span>
+    
+  </div>
+  <footer><a href="app/D/dev-ecom-V2/t1/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/D/dev-ecom-V2/trial-1/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">A1</span>
+    <span class="task">dev-ecom-V2</span>
+    <span class="trial">trial 1</span></header>
+  <a href="shots/A1-dev-ecom-V2-t1.png"><img src="shots/A1-dev-ecom-V2-t1.png" alt="A1-dev-ecom-V2-t1 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.750 (6/8)</span>
+    <span class="dim">ecommerce · 1 calls · 5.55 min
+      · NOT_FOUND 2</span>
+    
+  </div>
+  <footer><a href="app/A1/dev-ecom-V2/t1/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A1/dev-ecom-V2/trial-1/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">A2</span>
+    <span class="task">dev-ecom-V2</span>
+    <span class="trial">trial 1</span></header>
+  <div class="noimg">no screenshot</div>
+  <div class="meta">
+    <span class="badge bad">invalid</span>
+    <span class="frac">smoke_fraction n/a</span>
+    <span class="dim">ecommerce · 4 calls · 10.5 min
+      · NOT_FOUND None</span>
+    <div class="fail">failure_stage: build</div>
+  </div>
+  <footer><a href="app/A2/dev-ecom-V2/t1/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A2/dev-ecom-V2/trial-1/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">B</span>
+    <span class="task">dev-ecom-V2</span>
+    <span class="trial">trial 2</span></header>
+  <a href="shots/B-dev-ecom-V2-t2.png"><img src="shots/B-dev-ecom-V2-t2.png" alt="B-dev-ecom-V2-t2 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.750 (6/8)</span>
+    <span class="dim">ecommerce · 1 calls · 1.56 min
+      · NOT_FOUND 0</span>
+    
+  </div>
+  <footer><a href="app/B/dev-ecom-V2/t2/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/B/dev-ecom-V2/trial-2/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">D</span>
+    <span class="task">dev-ecom-V2</span>
+    <span class="trial">trial 2</span></header>
+  <a href="shots/D-dev-ecom-V2-t2.png"><img src="shots/D-dev-ecom-V2-t2.png" alt="D-dev-ecom-V2-t2 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.875 (7/8)</span>
+    <span class="dim">ecommerce · 1 calls · 4.53 min
+      · NOT_FOUND 1</span>
+    
+  </div>
+  <footer><a href="app/D/dev-ecom-V2/t2/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/D/dev-ecom-V2/trial-2/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">A1</span>
+    <span class="task">dev-ecom-V2</span>
+    <span class="trial">trial 2</span></header>
+  <a href="shots/A1-dev-ecom-V2-t2.png"><img src="shots/A1-dev-ecom-V2-t2.png" alt="A1-dev-ecom-V2-t2 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.750 (6/8)</span>
+    <span class="dim">ecommerce · 2 calls · 4.51 min
+      · NOT_FOUND 2</span>
+    
+  </div>
+  <footer><a href="app/A1/dev-ecom-V2/t2/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A1/dev-ecom-V2/trial-2/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">A2</span>
+    <span class="task">dev-ecom-V2</span>
+    <span class="trial">trial 2</span></header>
+  <a href="shots/A2-dev-ecom-V2-t2.png"><img src="shots/A2-dev-ecom-V2-t2.png" alt="A2-dev-ecom-V2-t2 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.625 (5/8)</span>
+    <span class="dim">ecommerce · 3 calls · 10.34 min
+      · NOT_FOUND 2</span>
+    
+  </div>
+  <footer><a href="app/A2/dev-ecom-V2/t2/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A2/dev-ecom-V2/trial-2/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">B</span>
+    <span class="task">dev-ecom-V2</span>
+    <span class="trial">trial 3</span></header>
+  <a href="shots/B-dev-ecom-V2-t3.png"><img src="shots/B-dev-ecom-V2-t3.png" alt="B-dev-ecom-V2-t3 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge bad">invalid</span>
+    <span class="frac">smoke_fraction 0.750 (6/8)</span>
+    <span class="dim">ecommerce · 3 calls · 6.88 min
+      · NOT_FOUND 0</span>
+    <div class="fail">failure_stage: runtime</div>
+  </div>
+  <footer><a href="app/B/dev-ecom-V2/t3/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/B/dev-ecom-V2/trial-3/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">D</span>
+    <span class="task">dev-ecom-V2</span>
+    <span class="trial">trial 3</span></header>
+  <a href="shots/D-dev-ecom-V2-t3.png"><img src="shots/D-dev-ecom-V2-t3.png" alt="D-dev-ecom-V2-t3 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.625 (5/8)</span>
+    <span class="dim">ecommerce · 1 calls · 4.58 min
+      · NOT_FOUND 0</span>
+    
+  </div>
+  <footer><a href="app/D/dev-ecom-V2/t3/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/D/dev-ecom-V2/trial-3/final/dist</code></footer>
+</article>
+<article class="card">
+  <header><span class="arm">A1</span>
+    <span class="task">dev-ecom-V2</span>
+    <span class="trial">trial 3</span></header>
+  <a href="shots/A1-dev-ecom-V2-t3.png"><img src="shots/A1-dev-ecom-V2-t3.png" alt="A1-dev-ecom-V2-t3 screenshot" loading="lazy"></a>
+  <div class="meta">
+    <span class="badge ok">valid</span>
+    <span class="frac">smoke_fraction 0.750 (6/8)</span>
+    <span class="dim">ecommerce · 1 calls · 3.09 min
+      · NOT_FOUND 2</span>
+    
+  </div>
+  <footer><a href="app/A1/dev-ecom-V2/t3/index.html">open app</a>
+    <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A1/dev-ecom-V2/trial-3/final/dist</code></footer>
+</article>
+</div>
+</body></html>
