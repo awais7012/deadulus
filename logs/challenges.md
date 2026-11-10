@@ -459,3 +459,18 @@ prompt or run file changed.
   three times. Cause ranking: plan-induced architecture (primary) > extra context (real cost, no
   outcome change) > repair attempts (overhead, helpful in exactly 1 of 5 runs). Not tuned here.
 - DATE: 2026-11-10 (diagnosis).
+
+### 2026-11-10 -- Diagnosis (read-only): error mining across all runs
+Deliverables: `evaluation_agent/error-catalog-draft.csv` (33 signatures, 411 occurrences) +
+`evaluation_agent/error-catalog.md` (top 15 as junior mistakes). No code change, no model call, no
+re-run. Sources mined: `agent-system/runs/**/trace.jsonl` (check_result, smoke_result,
+guard_refusal, format_retry) and `results*/*/*/*/attempt-*.check.log` (extraction + npm/vite build +
+playwright runtime findings) plus `trial.json` outcome strings.
+- Most common: an asset that was never created — 82 generic 404s + 45 `placeholder.jpg` 404s.
+- Runner-up: an answer with **no fenced code block at all** (77, every qwen3-8b / -nothink run).
+- 52 terminal `UNRESOLVED at cap` outcomes: the repair loop exhausted without clearing the error.
+- 32 lightningcss "invalid token in pseudo element" build failures (llama3.1, qwen2.5-coder); 9
+  answers were cut off mid-code-block (unterminated fence) in the paid/thinking models.
+- Contract errors (a missing export, a wrong relative path, a component never written) repeat to
+  the cap rather than being fixed; shallow single-location errors do get fixed by a later attempt.
+- DATE: 2026-11-10 (error mining).
