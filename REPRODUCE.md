@@ -278,7 +278,19 @@ cd agent-system
 # analysis (no model):
 ../.venv/bin/python ../evaluation_agent/dev_sweep_report.py    # per-run CSV + summary tables
 ../.venv/bin/python ../evaluation_agent/a4_best_of_3.py        # A4 best-of-3 (upper bound)
+
+# the sweep gallery: static cards (arm/task/trial, valid, smoke_fraction, screenshot)
+../.venv/bin/python tools_cli/gallery.py                       # rebuild cards + shots (playwright)
+../.venv/bin/python tools_cli/serve_apps.py                    # gallery :8099, an app per port 8100+
+#   open http://127.0.0.1:8099/ and click "open app"
 ```
+
+The gallery's "open app" links need that server: a Vite build references `/assets/…`
+absolutely, so each app is served with **its own `final/dist` as the root** (one server per app,
+on `8100 + index`); under a single shared root the browser gets 404 for the bundle and the page
+is blank. `tools_cli/app_server.py` owns the run order and the port mapping, so a card's port and
+the server's port always agree — re-run `gallery.py` after a resume, when new runs shift the
+ports. Details: `agent-system/tools_cli/README.md`.
 
 The pre-sweep trial-1 runs from earlier stages are kept as `trial-1.pre-sweep/` and are never
 overwritten. A4 selects, per arm and task, one of the three existing trials (highest valid, then

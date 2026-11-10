@@ -22,7 +22,7 @@
   .badge.ok { background:#12351f; color:#7ee2a8; border:1px solid #1e5c37; }
   .badge.bad { background:#3a1518; color:#ff9aa2; border:1px solid #6b2229; }
   .frac { font-variant-numeric:tabular-nums; }
-  .dim { color:#8a93a3; font-size:12px; width:100%; }
+  .dim { color:#8a93a3; font-size:12px; }
   .fail { color:#ff9aa2; font-size:12px; }
   footer { padding:10px 12px; border-top:1px solid #262a33; display:flex; gap:10px;
            align-items:center; flex-wrap:wrap; }
@@ -34,8 +34,10 @@
 <div class="sub">arms B, D, A1, A2 · set=dev · Ollama 0.40.15
  · 20 valid / 3 invalid · smoke_fraction counts an invalid run as 0 in
  the aggregate means.<br>
-Open the whole gallery with the bundled server (the apps need it — their build references
-<code>/assets/…</code>): <code>python tools_cli/serve_apps.py</code></div>
+<b>The "open app" links need the server running</b> (22 of 23 runs have a built app):
+<code>python tools_cli/serve_apps.py</code> → this gallery at
+<code>http://127.0.0.1:8099/</code>, each app on its own port (8100 + index, printed on
+every card). The screenshots below were taken through those served URLs.</div>
 <div class="grid">
 <article class="card">
   <header><span class="arm">B</span>
@@ -49,7 +51,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 1</span>
     
   </div>
-  <footer><a href="app/B/dev-ecom-V1/t1/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8100/">open app</a><span class="dim">port 8100</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/B/dev-ecom-V1/trial-1/final/dist</code></footer>
 </article>
 <article class="card">
@@ -64,7 +66,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 0</span>
     
   </div>
-  <footer><a href="app/D/dev-ecom-V1/t1/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8101/">open app</a><span class="dim">port 8101</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/D/dev-ecom-V1/trial-1/final/dist</code></footer>
 </article>
 <article class="card">
@@ -79,7 +81,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 2</span>
     
   </div>
-  <footer><a href="app/A1/dev-ecom-V1/t1/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8102/">open app</a><span class="dim">port 8102</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A1/dev-ecom-V1/trial-1/final/dist</code></footer>
 </article>
 <article class="card">
@@ -94,7 +96,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 2</span>
     
   </div>
-  <footer><a href="app/A2/dev-ecom-V1/t1/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8103/">open app</a><span class="dim">port 8103</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A2/dev-ecom-V1/trial-1/final/dist</code></footer>
 </article>
 <article class="card">
@@ -109,7 +111,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 1</span>
     
   </div>
-  <footer><a href="app/B/dev-ecom-V1/t2/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8104/">open app</a><span class="dim">port 8104</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/B/dev-ecom-V1/trial-2/final/dist</code></footer>
 </article>
 <article class="card">
@@ -124,7 +126,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 0</span>
     
   </div>
-  <footer><a href="app/D/dev-ecom-V1/t2/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8105/">open app</a><span class="dim">port 8105</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/D/dev-ecom-V1/trial-2/final/dist</code></footer>
 </article>
 <article class="card">
@@ -139,7 +141,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 2</span>
     
   </div>
-  <footer><a href="app/A1/dev-ecom-V1/t2/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8106/">open app</a><span class="dim">port 8106</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A1/dev-ecom-V1/trial-2/final/dist</code></footer>
 </article>
 <article class="card">
@@ -154,7 +156,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 1</span>
     
   </div>
-  <footer><a href="app/A2/dev-ecom-V1/t2/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8107/">open app</a><span class="dim">port 8107</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A2/dev-ecom-V1/trial-2/final/dist</code></footer>
 </article>
 <article class="card">
@@ -169,7 +171,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 1</span>
     
   </div>
-  <footer><a href="app/B/dev-ecom-V1/t3/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8108/">open app</a><span class="dim">port 8108</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/B/dev-ecom-V1/trial-3/final/dist</code></footer>
 </article>
 <article class="card">
@@ -184,7 +186,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 0</span>
     
   </div>
-  <footer><a href="app/D/dev-ecom-V1/t3/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8109/">open app</a><span class="dim">port 8109</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/D/dev-ecom-V1/trial-3/final/dist</code></footer>
 </article>
 <article class="card">
@@ -199,7 +201,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 2</span>
     
   </div>
-  <footer><a href="app/A1/dev-ecom-V1/t3/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8110/">open app</a><span class="dim">port 8110</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A1/dev-ecom-V1/trial-3/final/dist</code></footer>
 </article>
 <article class="card">
@@ -214,7 +216,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 1</span>
     <div class="fail">failure_stage: build</div>
   </div>
-  <footer><a href="app/A2/dev-ecom-V1/t3/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8111/">open app</a><span class="dim">port 8111</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A2/dev-ecom-V1/trial-3/final/dist</code></footer>
 </article>
 <article class="card">
@@ -229,7 +231,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 1</span>
     
   </div>
-  <footer><a href="app/B/dev-ecom-V2/t1/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8112/">open app</a><span class="dim">port 8112</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/B/dev-ecom-V2/trial-1/final/dist</code></footer>
 </article>
 <article class="card">
@@ -244,7 +246,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 0</span>
     
   </div>
-  <footer><a href="app/D/dev-ecom-V2/t1/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8113/">open app</a><span class="dim">port 8113</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/D/dev-ecom-V2/trial-1/final/dist</code></footer>
 </article>
 <article class="card">
@@ -259,7 +261,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 2</span>
     
   </div>
-  <footer><a href="app/A1/dev-ecom-V2/t1/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8114/">open app</a><span class="dim">port 8114</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A1/dev-ecom-V2/trial-1/final/dist</code></footer>
 </article>
 <article class="card">
@@ -274,7 +276,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND None</span>
     <div class="fail">failure_stage: build</div>
   </div>
-  <footer><a href="app/A2/dev-ecom-V2/t1/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8115/">open app</a><span class="dim">port 8115</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A2/dev-ecom-V2/trial-1/final/dist</code></footer>
 </article>
 <article class="card">
@@ -289,7 +291,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 0</span>
     
   </div>
-  <footer><a href="app/B/dev-ecom-V2/t2/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8116/">open app</a><span class="dim">port 8116</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/B/dev-ecom-V2/trial-2/final/dist</code></footer>
 </article>
 <article class="card">
@@ -304,7 +306,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 1</span>
     
   </div>
-  <footer><a href="app/D/dev-ecom-V2/t2/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8117/">open app</a><span class="dim">port 8117</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/D/dev-ecom-V2/trial-2/final/dist</code></footer>
 </article>
 <article class="card">
@@ -319,7 +321,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 2</span>
     
   </div>
-  <footer><a href="app/A1/dev-ecom-V2/t2/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8118/">open app</a><span class="dim">port 8118</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A1/dev-ecom-V2/trial-2/final/dist</code></footer>
 </article>
 <article class="card">
@@ -334,7 +336,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 2</span>
     
   </div>
-  <footer><a href="app/A2/dev-ecom-V2/t2/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8119/">open app</a><span class="dim">port 8119</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A2/dev-ecom-V2/trial-2/final/dist</code></footer>
 </article>
 <article class="card">
@@ -349,7 +351,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 0</span>
     <div class="fail">failure_stage: runtime</div>
   </div>
-  <footer><a href="app/B/dev-ecom-V2/t3/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8120/">open app</a><span class="dim">port 8120</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/B/dev-ecom-V2/trial-3/final/dist</code></footer>
 </article>
 <article class="card">
@@ -364,7 +366,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 0</span>
     
   </div>
-  <footer><a href="app/D/dev-ecom-V2/t3/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8121/">open app</a><span class="dim">port 8121</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/D/dev-ecom-V2/trial-3/final/dist</code></footer>
 </article>
 <article class="card">
@@ -379,7 +381,7 @@ Open the whole gallery with the bundled server (the apps need it — their build
       · NOT_FOUND 2</span>
     
   </div>
-  <footer><a href="app/A1/dev-ecom-V2/t3/index.html">open app</a>
+  <footer><a href="http://127.0.0.1:8122/">open app</a><span class="dim">port 8122</span>
     <code>/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs/A1/dev-ecom-V2/trial-3/final/dist</code></footer>
 </article>
 </div>

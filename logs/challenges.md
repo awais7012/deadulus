@@ -400,3 +400,36 @@ Driven by the Stage 5 smoke. No frozen file touched; no prompt tuning for qualit
   each app from its OWN dist root at `/app/<arm>/<task>/t<trial>/` (needed because a Vite build
   references `/assets/...` absolutely).
 - DATE: 2026-11-10 (Stage 10 status check).
+
+### 2026-11-10 -- BUG: the gallery's "open app" links were blank (single-root serving)
+- CAUSE: a Vite build references its assets with **absolute** paths (`/assets/index-*.js`,
+  `/favicon.svg`). The first `serve_apps.py` served the whole tree under ONE root and mapped
+  `/app/<arm>/<task>/t<trial>/` to the app's `final/dist`. A browser loading that URL then asked
+  the SERVER ROOT for `/assets/...`, which resolved to `gallery/assets/...` -> **404**, the bundle
+  never loaded and `#root` stayed empty: a white screen.
+- WHY THE EARLIER CHECK MISSED IT: the check was `curl` on `/app/<arm>/<task>/t<trial>/assets/...`
+  — i.e. it prefixed the app path itself, which is NOT the URL the browser requests. It returned
+  200 and looked fine. A `curl` cannot see the white screen; only a browser can.
+- REPRODUCED in a real browser: loading the first card's link gave
+  `#root innerHTML length: 0`, two 404s (`/assets/index-DQj4iHlG.css`, `/assets/index-D6IuMKwB.js`)
+  and two console errors.
+- FIX (preferred approach: one server per app): the app's own `final/dist` is the server root, one
+  static server per app on `APP_PORT_BASE + index` (8100, 8101, ...), and each card links straight
+  to `http://127.0.0.1:<port>/`. The run order and the port mapping now live in ONE place,
+  `tools_cli/app_server.py`, so the port on a card and the port the server binds cannot drift;
+  `serve_apps.py` also warns when the gallery's link count disagrees with the runs found. The
+  broken `/app/...` route was removed rather than kept.
+- VERIFIED (playwright, through the gallery links): the first three valid cards — B/dev-ecom-V1/t1
+  (:8100), D/dev-ecom-V1/t1 (:8101), A1/dev-ecom-V1/t1 (:8102) — each rendered with a non-empty
+  `#root` (1811 / 2408 / 1588 chars) and **0 console errors, 0 responses >= 400** (before the fix:
+  0-char `#root`, 2 x 404, 2 console errors).
+- SHOTS: all 22 app screenshots were re-captured **through those served URLs** (log lines
+  `shot <slug> via http://127.0.0.1:<port>/ ok`, fresh mtimes); 20 came out byte-identical to the
+  previous capture — the old capture also used each dist as its own root, only on a different
+  port — and 2 differ. The two apps that log a console error are the two invalid runs
+  (`A2/dev-ecom-V1/t3`, `B/dev-ecom-V2/t3`), which is the app's own behaviour, not serving.
+- TESTS: `tests/test_gallery_links.py` (contiguous unique ports, every card links to its app port,
+  no `/app/` links, a shot for every built app, and a browser check that the served app is neither
+  blank nor noisy). Suite: 190 pass.
+- NO run file was touched; the runs tree is unchanged (the tools only read it).
+- DATE: 2026-11-10 (Stage 10 gallery fix).
