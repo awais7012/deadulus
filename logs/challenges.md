@@ -433,3 +433,29 @@ Driven by the Stage 5 smoke. No frozen file touched; no prompt tuning for qualit
   blank nor noisy). Suite: 190 pass.
 - NO run file was touched; the runs tree is unchanged (the tools only read it).
 - DATE: 2026-11-10 (Stage 10 gallery fix).
+
+### 2026-11-10 -- Diagnosis (read-only, no model calls): routing audit + A2 vs A1
+Docs: `evaluation_agent/routing-audit.md`, `evaluation_agent/a2-diagnosis.md`. No code, task,
+prompt or run file changed.
+- ROUTING: all 7 tasks route to the site type they declare, each with exactly one `site-*`
+  playbook; no task fell back (`site-generic` and `site-dashboard` are never selected, and the
+  fallback path is unexercised). Four tasks are "conflicting": every ecommerce prompt scores 1 on
+  `dashboard` via the keyword **`panel`** ("cart panel"), and the portfolio prompt scores 1 on
+  `landing` via **`hero`** — cross-type keyword collisions that never changed a winner (no ties, so
+  `precedence` never decided anything). One real substring false positive: `order` inside
+  "reorders the grid" (dev-ecom-V3). No unrelated playbook was ever injected.
+- ROUTING, A2-SPECIFIC: `_run_a2` prefers the PLAN's playbook list, and all 5 A2 plans dropped
+  `behaviour-states` (8 routed → 7 injected, confirmed by `playbook_inject`). The router is
+  therefore advisory for A2 only.
+- DEAD CONFIG: `site_types.json`'s `smoke_check` / `smoke_sections` are computed/declared and never
+  read; the smoke suite selects checks from `site_type`.
+- A2 vs A1: A1 is 6/6 valid at 0.750 with 1 call and ~2.3k input tokens; A2 is 3/5 valid, 0.375-
+  0.625, 2-4 calls, 4.3k-21.3k input tokens. All 5 A2 plans are valid JSON and the coder wrote
+  every planned file/component (deviations are additions, e.g. an unplanned `cartSlice.js`). Both
+  A2 build failures are broken cross-file contracts in model-written code (a wrong `../data` import;
+  a missing `cartSlice` export). A1's app has 1 real import edge, A2's has 4-6 — the plan converts a
+  1-file generation into a multi-file one whose edges the model cannot keep consistent. The repair
+  loop re-sends the conversation (input 2.8k → 9.7k) while producing less output and the same error
+  three times. Cause ranking: plan-induced architecture (primary) > extra context (real cost, no
+  outcome change) > repair attempts (overhead, helpful in exactly 1 of 5 runs). Not tuned here.
+- DATE: 2026-11-10 (diagnosis).
