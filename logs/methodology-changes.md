@@ -701,3 +701,24 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
   per condition), EVIDENCE.md, REPRODUCE.md and run-manifest.json updated, evidence zip rebuilt.
 - NOT DONE: no tuning iteration, no test tasks, no FROZEN.json, no other model.
 - DATE: 2026-11-11.
+
+## 2026-11-11 -- Stage 14: offline re-extraction of the hosted deepseek answers (post-hoc)
+- NO MODEL OR API CALLS. This stage only re-reads answers already on disk and rebuilds them
+  locally. It changes no recorded result, adds no arm, and is **not a pre-registered metric**.
+- NEW FILES: `evaluation_agent/tolerant_extract.py` (label-tolerant parser; the frozen
+  `runner/extract.py` path is untouched and remains the only extractor used by a run),
+  `evaluation_agent/reextract_hosted.py` (offline rebuild + `check_react` + `smoke_v2`),
+  `agent-system/tests/test_stage14.py` (23 tests), `evaluation_agent/STAGE14-REEXTRACT.md`,
+  `evaluation_agent/reextract-deepseek-v4.1-flash-results.csv` (12 rows), and the re-extracted tree
+  `agent-system/runs-hosted/reextract-deepseek-v4.1-flash/` (`final/src`, `final/dist`,
+  `result.json` per answer; build scratch removed).
+- SCOPE: 22 fence-less answers in the deepseek-v4.1-flash condition; 10 excluded as planner answers;
+  **12 coder answers in 4 runs** re-extracted.
+- RESULT (descriptive, post-hoc): **22/24 valid instead of 19/24** — B 4→6 (0.6250→0.8750), K1 5→6
+  (0.8333→0.9583), A1 and A2 unchanged. Three runs change (B/dev-portfolio-1/t1, B/dev-portfolio-1/t2,
+  K1/dev-portfolio-1/t2, each to 6/8 = 0.75). 8 of 12 individual answers would have been valid;
+  A1's three answers contain only `src/data.js` and stay invalid at the `template_default` gate.
+- RETRY/REPAIR, from the stored traces: A2 1 repair (JSX `margin-top` build error cleared on attempt
+  2) + 7 planner format retries; A1 2 failed first answers / 0 recovered; B 2 / 0; K1 1 / 0.
+- The official Stage 12 tables are unchanged; `STAGE12-HOSTED.md` now points at this reading.
+- DATE: 2026-11-11.

@@ -1,0 +1,50 @@
+  re-extract A1/dev-ecom-V1/t1 0001-code-attempt-1 …
+  re-extract A1/dev-ecom-V1/t1 0002-code-attempt-2 …
+  re-extract A1/dev-ecom-V1/t1 0003-code-attempt-3 …
+  re-extract B/dev-portfolio-1/t1 0001-code-attempt-1 …
+  re-extract B/dev-portfolio-1/t1 0002-code-attempt-2 …
+  re-extract B/dev-portfolio-1/t1 0003-code-attempt-3 …
+  re-extract B/dev-portfolio-1/t2 0001-code-attempt-1 …
+  re-extract B/dev-portfolio-1/t2 0002-code-attempt-2 …
+  re-extract B/dev-portfolio-1/t2 0003-code-attempt-3 …
+  re-extract K1/dev-portfolio-1/t2 0001-code-attempt-1 …
+  re-extract K1/dev-portfolio-1/t2 0002-code-attempt-2 …
+  re-extract K1/dev-portfolio-1/t2 0003-code-attempt-3 …
+
+wrote /Users/apple/coding/fyp-research/langchain-baseline/evaluation_agent/reextract-deepseek-v4.1-flash-results.csv (12 answers)
+
+=== per arm: before (as recorded) vs after (tolerant extractor, post-hoc) ===
+| arm | runs | valid before | frac before | valid after | frac after |
+|---|---|---|---|---|---|
+| B | 6 | 4 | 0.6250 | 6 | 0.8750 |
+| A1 | 6 | 4 | 0.6667 | 4 | 0.6667 |
+| A2 | 6 | 6 | 1.0000 | 6 | 1.0000 |
+| K1 | 6 | 5 | 0.8333 | 6 | 0.9583 |
+
+=== runs changed by re-extraction ===
+  B/dev-portfolio-1/t1: valid False → True, frac None → 0.75 (answer 0003-code-attempt-3)
+  B/dev-portfolio-1/t2: valid False → True, frac None → 0.75 (answer 0003-code-attempt-3)
+  K1/dev-portfolio-1/t2: valid False → True, frac None → 0.75 (answer 0003-code-attempt-3)
+
+=== per answer: was the answer complete? ===
+  A1  dev-ecom-V1      t1 0001-code-attempt-1          files=1 valid=False stage=template_default frac=None
+  A1  dev-ecom-V1      t1 0002-code-attempt-2          files=1 valid=False stage=template_default frac=None
+  A1  dev-ecom-V1      t1 0003-code-attempt-3          files=1 valid=False stage=template_default frac=None
+  B   dev-portfolio-1  t1 0001-code-attempt-1          files=11 valid=True stage=ok frac=0.75
+  B   dev-portfolio-1  t1 0002-code-attempt-2          files=1 valid=False stage=build frac=None
+  B   dev-portfolio-1  t1 0003-code-attempt-3          files=8 valid=True stage=ok frac=0.75
+  B   dev-portfolio-1  t2 0001-code-attempt-1          files=11 valid=True stage=ok frac=0.75
+  B   dev-portfolio-1  t2 0002-code-attempt-2          files=11 valid=True stage=ok frac=0.75
+  B   dev-portfolio-1  t2 0003-code-attempt-3          files=11 valid=True stage=ok frac=0.75
+  K1  dev-portfolio-1  t2 0001-code-attempt-1          files=5 valid=True stage=ok frac=0.75
+  K1  dev-portfolio-1  t2 0002-code-attempt-2          files=5 valid=True stage=ok frac=0.75
+  K1  dev-portfolio-1  t2 0003-code-attempt-3          files=5 valid=True stage=ok frac=0.75
+
+=== retries and repairs per arm (all 24 runs) ===
+| arm | runs | first answer failed | needed >1 call | got valid after a retry | planner format retries |
+|---|---|---|---|---|---|
+| B | 6 | 2 | 2 | 0 | 0 |
+| A1 | 6 | 2 | 2 | 0 | 0 |
+| A2 | 6 | 1 | 6 | 1 | 7 |
+| K1 | 6 | 1 | 1 | 0 | 0 |
+EXIT=0

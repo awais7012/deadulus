@@ -611,3 +611,28 @@ playwright runtime findings) plus `trial.json` outcome strings.
 - COST: $16.00 per 1M completion tokens (~28× deepseek-flash); one run costs $0.106-0.144, so the
   full 24-cell matrix would have been ~$2.5-3.0 — inside the harness cap, outside the key's.
 - DATE: 2026-11-11 (Stage 13).
+
+### 2026-11-11 -- Stage 14: offline re-extraction of the hosted answers (no model calls)
+- WHY: all five invalid runs of `hosted-deepseek-v4.1-flash` failed at `extract`, and 49% of that
+  condition's answers carried `// filepath:` labels with **no fenced block**. A tolerant parser can
+  answer offline whether the answers themselves were usable.
+- WHAT: `evaluation_agent/tolerant_extract.py` (new; the frozen extractor is untouched) accepts
+  label-only bodies, unwraps fences, drops **leaked tool markup** (24 lines like
+  `</｜DSML｜ parameter>` across the 12 answers — transport noise, not code) and refuses absolute
+  paths, `..`, and anything outside `src/**` / `index.html`. `evaluation_agent/reextract_hosted.py`
+  rebuilds and smoke-scores every fence-less **coder** answer in a new tree
+  (`runs-hosted/reextract-deepseek-v4.1-flash/`); the originals were only read.
+- SCOPE: of 22 fence-less answers, 10 are **planner** answers (not code) and were excluded; 12 coder
+  answers in 4 runs were re-extracted.
+- RESULT (post-hoc, not a pre-registered metric): the condition would have been **22/24 valid instead
+  of 19/24** — B 4→6 (mean 0.625→0.875), K1 5→6 (0.833→0.958); A1 and A2 unchanged. 8 of the 12
+  individual answers would have produced a valid app; the 4 that would not include A1's three
+  answers, which contain **only `src/data.js`** (no App.jsx) — an incomplete answer, which no
+  extractor can fix (`template_default` gate).
+- RETRY/REPAIR (from the stored traces): A2 needed **1 repair** (a JSX syntax error cleared on
+  attempt 2) and **7 planner format retries** (schema-invalid plans); A1 and B each had 2 failed
+  first answers and **0** recovered; K1 1 and 0.
+- HYGIENE: each re-extraction installs `node_modules` (~50 MB); the runner now copies `final/src` +
+  `final/dist` + `result.json` out and removes the scratch, so the committed tree is 3.8 MB, not
+  645 MB.
+- DATE: 2026-11-11 (Stage 14).

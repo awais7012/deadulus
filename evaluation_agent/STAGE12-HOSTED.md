@@ -170,7 +170,11 @@ different failure mode (format, not code), so the two columns are descriptive on
 ## Still open
 
 * The **extract/format mismatch** is the biggest obstacle for this model: 49% of answers had no
-  fenced block. A future condition could use a fence-tolerant extractor, but that would change the
+  fenced block. **A post-hoc, offline re-reading of those answers exists** —
+  `evaluation_agent/STAGE14-REEXTRACT.md` (tolerant extractor, not a pre-registered metric): with a
+  label-tolerant parser the condition would have been **22/24 valid instead of 19/24** (B 4→6, K1
+  5→6), and the two A1 failures turn out to be incomplete answers (only `src/data.js`), not
+  extractor casualties. The numbers in this document are unchanged. A future condition could use a fence-tolerant extractor, but that would change the
   harness, so it was not done here.
 * A2's plan step is effectively unused by this model (placeholder plans 3/6) — a plan-schema change
   (or a stronger plan prompt) would be the next thing to try, and would be a further tuning
