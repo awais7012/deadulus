@@ -1,0 +1,134 @@
+Stage 11 — knowledge-pack snippet tests (arm K1)
+date:        2026-11-11T12:29:32Z
+scratch app: copied from the starter template runner/.cache/vite-react (untouched);
+             node_modules symlinked from the shared cache agent-system/.cache/vite-nm/node_modules
+node/npm:    v24.14.1 / 11.11.0
+commands:    npm run build   (vite build)      npm run lint   (oxlint)
+
+The snippets below are the EXACT lines copied from config/playbooks_k1/. They were assembled
+into one compiling app: R-safety + R-state + R-imports snippets in src/App.jsx, the R-responsive
+lines in src/index.css, with a data.js export as R-I5 requires.
+
+--- snippets under test ------------------------------------------------------------
+[R-I7] import React, { useState } from 'react';
+[R-S1] const money = (n) => '$' + Number(n ?? 0).toFixed(2);
+[R-S2] const qty = Number(items[0]?.qty) || 1;            (rulebook form: Number(item.qty) || 1)
+[R-S3] {(items ?? []).map((i) => <Card key={i.id} item={i} />)}   + <p>Nothing here yet.</p>
+[R-S4] class ErrorBoundary extends React.Component { state = { failed: false };
+       static getDerivedStateFromError() { return { failed: true }; } render() { ... } }
+[R-S4] export default function App() { return <ErrorBoundary><Main /></ErrorBoundary>; }
+[R-T1] add / update / remove / count = reduce(...) / total = reduce(...)
+[R-T2] <span className="badge">Cart ({count})</span>
+[R-T4] <button type="button" onClick={...}>Add to cart</button>
+[R-R1] *, *::before, *::after { box-sizing: border-box; }
+[R-R1] body { margin: 0; font-family: system-ui, sans-serif; overflow-wrap: anywhere; }
+[R-R1] img, svg, video { max-width: 100%; height: auto; }
+[R-R2] .page { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+[R-R3] display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px;
+[R-R4] .row { display: flex; flex-wrap: wrap; ... }
+[R-R6] button { transition: background 0.15s, transform 0.15s; cursor: pointer; }
+[R-R6] button:hover { transform: translateY(-1px); }
+[R-R6] button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+[R-R7] a real pseudo-element selector: .card::before { content: ""; ... }  and .tablewrap { overflow-x: auto; }
+
+--- src/App.jsx (as tested) ---------------------------------------------------------
+import React, { useState } from 'react';
+import { products } from './data';
+
+const money = (n) => '$' + Number(n ?? 0).toFixed(2);
+
+class ErrorBoundary extends React.Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed
+    ? <p>Something went wrong. We are looking into it, please try again later.</p>
+    : this.props.children; }
+}
+
+function Card({ item }) {
+  return <span className="chip">{item.name}</span>;
+}
+
+function Main() {
+  const [items, setItems] = useState([]);
+  const add = (p) => setItems((l) => l.some((i) => i.id === p.id)
+    ? l.map((i) => (i.id === p.id ? { ...i, qty: i.qty + 1 } : i))
+    : [...l, { ...p, qty: 1 }]);
+  const update = (id, qty) => setItems((l) => l.map((i) => (i.id === id ? { ...i, qty: Math.max(1, qty) } : i)));
+  const remove = (id) => setItems((l) => l.filter((i) => i.id !== id));
+  const count = items.reduce((n, i) => n + i.qty, 0);
+  const total = items.reduce((s, i) => s + Number(i.price ?? 0) * i.qty, 0);
+  const qty = Number(items[0]?.qty) || 1;
+
+  return (
+    <div className="page">
+      <header className="row"><h1>Coffee</h1><span className="badge">Cart ({count})</span></header>
+      <section className="grid">
+        {(products ?? []).map((p) => (
+          <article className="card" key={p.id}>
+            <h2>{p.name}</h2>
+            <p>{money(p.price)}</p>
+            <button type="button" onClick={() => add(p)}>Add to cart</button>
+          </article>
+        ))}
+      </section>
+      <section className="row">
+        {(items ?? []).map((i) => <Card key={i.id} item={i} />)}
+      </section>
+      <section>
+        {items.length === 0
+          ? <p>Nothing here yet.</p>
+          : (
+            <div className="tablewrap">
+              <button type="button" onClick={() => update(items[0].id, qty)}>Increase</button>
+              <button type="button" onClick={() => remove(items[0].id)}>Remove</button>
+            </div>
+          )}
+        <p>Total: {money(total)}</p>
+      </section>
+    </div>
+  );
+}
+
+export default function App() { return <ErrorBoundary><Main /></ErrorBoundary>; }
+
+--- src/index.css (as tested) ------------------------------------------------------
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; overflow-wrap: anywhere; }
+img, svg, video { max-width: 100%; height: auto; }
+.page { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.card::before { content: ""; display: block; height: 48px; background: linear-gradient(135deg, #c9a27a, #6b4f3a); }
+.badge { font-weight: 600; }
+.chip { padding: 2px 8px; border-radius: 999px; }
+button { transition: background 0.15s, transform 0.15s; cursor: pointer; }
+button:hover { transform: translateY(-1px); }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.tablewrap { overflow-x: auto; }
+
+--- npm run build ------------------------------------------------------------------
+
+> vite-react@0.0.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-CYYZ-kga.css    0.72 kB │ gzip:  0.45 kB
+dist/assets/index-BuD_yHZN.js   221.76 kB │ gzip: 69.51 kB
+
+✓ built in 68ms
+exit code: 0
+
+--- npm run lint (oxlint) ----------------------------------------------------------
+
+> vite-react@0.0.0 lint
+> oxlint
+
+Found 0 warnings and 0 errors.
+Finished in 5ms on 4 files with 104 rules using 8 threads.
+exit code: 0

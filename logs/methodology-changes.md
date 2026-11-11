@@ -560,3 +560,42 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
   `daedalus_agent/`, `config/`, `schemas/` or `tasks/` changed, so MANIFEST.json is unchanged.
 - NOT DONE: no tuning iteration, no test task, no paid model, no `FROZEN.json`.
 - DATE: 2026-11-10.
+
+## 2026-11-10 -- Stage 11: Knowledge Pack v1 (tuning iteration 1 of 2), arm K1
+- PRE-REGISTERED FIRST: `evaluation_agent/dev-sweep-plan-addendum-5.md` (+`.sha256`, commit
+  ab01756) was written and committed before any K1 run.
+- WHAT K1 IS: the A1 arm (same router, same playbook selection, same generic system prompt, same
+  baseline single-shot path, measurement-only smoke) **plus** the six rule files in
+  `config/playbooks_k1/`, appended to the system prompt and always on for every site type. A1's
+  config and `config/playbooks/*` are untouched, so A1/B/D/A2 prompts are byte-for-byte unchanged.
+- PROVENANCE: the rule text was **authored by Claude (Sonnet 5.5)** from
+  `evaluation_agent/error-catalog.md` and `a2-diagnosis.md`; the harness model copied it verbatim.
+  The only edits are two placeholders:
+  `[[INSTALLED_PACKAGES]]` -> `react, react-dom` (from `runner/.cache/vite-react/package.json`
+  dependencies, names only) and `[[FILEPATH_LABEL_EXAMPLE]]` -> `// filepath: src/App.jsx`
+  (the convention the task prompt states and the frozen extractor accepts).
+  Concerns about the rule text were logged, not fixed: see `logs/challenges.md` (Stage 11), most
+  importantly R-F3's "6 items" against the tasks' request for 8 products and S2's threshold of 6.
+- RULEBOOK SHA256 (the treatment; also hashed into every run's
+  `run_start.config_hashes.playbooks_k1`):
+  - `config/playbooks_k1/R-assets.md`     e4468b141ab3f963fae6e65bf0fbb822f2392914f7589601177300d6a8955890
+  - `config/playbooks_k1/R-imports.md`    7904d91778b30a6e47373e0e4da7470ce585ea297eba61c5ec66bc375a1e7720
+  - `config/playbooks_k1/R-safety.md`     120b7f7b6ecd9b7d7468e1de40da1ce8c1e9fa11aa56a9e88d9cefb362172d3e
+  - `config/playbooks_k1/R-state.md`      8d34ec670b96a644bd459d855625a93e612a5c9d3c7348a243abc3e7cb59d9cf
+  - `config/playbooks_k1/R-responsive.md` a3ba41dfabc3fc9bff3e212e5fe476630809c5a5e2a22cbb359782b31b18a3c1
+  - `config/playbooks_k1/R-format.md`     e024e8869fe83b9a0c61ccd823706f5b5ba013cba5879ea996ed421393263b66
+  (composed block: 7,563 chars ≈ 1,891 tokens, appended to a ~2,290-token A1 prompt.)
+- CODE: `config.py` gains `PLAYBOOKS_K1_DIR` + `K1_RULE_FILES` and hashes the directory into
+  `manifest_hashes()`; `arms.py` gains `K1` in `ARMS`/`BASELINE_ARMS`, `k1_rulebook_block()`,
+  a `playbook_inject` event naming the six files, and `_run_k1` = A1's system prompt + the pack.
+  Nothing else changed; no existing prompt, playbook, task, schema or smoke check was edited.
+- SNIPPET TESTS: all JS/CSS snippets in the pack were assembled into one scratch Vite app built
+  from the starter; `npm run build` and `npm run lint` pass (exit 0). Proof:
+  `logs/knowledge-pack-snippet-tests.txt`.
+- TESTS: `tests/test_stage11.py` — the six files exist and are ≤ 45 lines, no placeholder remains,
+  the two fills come from the right sources, the block carries all six, K1's prompt is A1's prompt
+  plus exactly the pack, the pack is injected for K1 only (parametrised over A1/B/D/A2), and the
+  rulebook hashes land in `run_start`. Suite: 205 pass.
+- COMPARISON PLAN: K1 vs the existing A1 runs on the same 5 dev tasks × 3 trials (seeds 1,2,3) =
+  15 runs, `--set dev`, pin 0.40.15; A1 is not re-run. Descriptive only; no winner declared.
+- DATE: 2026-11-10.

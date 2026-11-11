@@ -497,3 +497,33 @@ playwright runtime findings) plus `trial.json` outcome strings.
   (plan + one code call, 5/5). A2's failure mode is e-commerce-specific, not general.
 - One run has no built app (`A2/dev-ecom-V2/t1`, the build failure), so the gallery serves 45 of 46.
 - DATE: 2026-11-10 (Stage 10b).
+
+### 2026-11-10 -- Stage 11: Knowledge Pack v1 (arm K1) — copy-through and concerns
+- The six rule files in `config/playbooks_k1/` were copied **verbatim** from the Stage-11 brief
+  (authored by Claude Sonnet 5.5 from `error-catalog.md` + `a2-diagnosis.md`). The only edits are
+  the two placeholders: `[[INSTALLED_PACKAGES]]` -> `react, react-dom` (starter `package.json`
+  dependencies) and `[[FILEPATH_LABEL_EXAMPLE]]` -> `// filepath: src/App.jsx` (the convention the
+  task prompt states and the frozen extractor accepts). Nothing else was rewritten, shortened,
+  reordered or "improved". SHA256 of each file is in `logs/methodology-changes.md`.
+- CONCERNS RAISED, NOT FIXED (per the brief: log and continue). None of these was changed in the
+  rule text; they are recorded so the K1 results can be read with them in mind.
+  1. **R-F3 vs the tasks and vs S2.** R-F3 says "short data arrays (6 items)". All three
+     e-commerce tasks ask for "a grid of **8** products", and `smoke_v2`'s S2 passes e-commerce
+     only when it finds **at least 6** repeated items (`target = 6`). So the rule sets the data at
+     the exact pass threshold and contradicts the task text; any filtering that leaves 5 items
+     fails S2. This is the one rule most likely to cost a check rather than save one.
+  2. **R-R1 vs R-A1 on inline SVG.** R-A1 tells the model to use an inline `<svg>` for icons, while
+     R-R1's reset sets `img, svg, video { max-width: 100%; height: auto; }`. An inline SVG without
+     its own width/height then sizes as a replaced element and can stretch to the container width,
+     i.e. a giant icon — the rule that protects the layout can distort the element it recommends.
+  3. **R-S4's snippet references `<Main />`.** The example defines `ErrorBoundary` and then
+     `export default function App() { return <ErrorBoundary><Main /></ErrorBoundary>; }` without
+     defining `Main`. A model that copies it literally gets "Main is not defined" — a new build
+     failure of the exact kind the pack exists to prevent.
+  4. **R-I1 lists `react-dom`.** The code-stage prompt forbids writing `src/main.jsx`, which is the
+     only place `react-dom` is used, so naming it in the import whitelist can invite imports in
+     components where they do not belong.
+- SNIPPET TESTS: every JS/CSS snippet in the pack was assembled into one scratch Vite app built
+  from the starter; `npm run build` and `npm run lint` (oxlint) both pass, exit 0. Proof:
+  `logs/knowledge-pack-snippet-tests.txt`.
+- DATE: 2026-11-10 (Stage 11).

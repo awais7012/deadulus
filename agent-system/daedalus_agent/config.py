@@ -18,6 +18,11 @@ REPO_ROOT = AGENT_DIR.parent                       # langchain-baseline
 CONFIG_DIR = AGENT_DIR / "config"
 STAGES_DIR = CONFIG_DIR / "stages"
 PLAYBOOKS_DIR = CONFIG_DIR / "playbooks"
+# Stage 11: the arm-K1 knowledge pack (six rule files, always-on). Separate from PLAYBOOKS_DIR so
+# A1's playbook set and the routed selection are untouched.
+PLAYBOOKS_K1_DIR = CONFIG_DIR / "playbooks_k1"
+K1_RULE_FILES = ["R-assets.md", "R-imports.md", "R-safety.md", "R-state.md",
+                 "R-responsive.md", "R-format.md"]
 SCHEMAS_DIR = AGENT_DIR / "schemas"
 TASKS_DIR = AGENT_DIR / "tasks"
 RUNS_DIR = AGENT_DIR / "runs"
@@ -227,6 +232,7 @@ def manifest_hashes() -> dict:
         "config": hash_tree(CONFIG_DIR, "*.json"),
         "stages": hash_tree(STAGES_DIR, "*.md"),
         "playbooks": hash_tree(PLAYBOOKS_DIR, "*.md"),
+        "playbooks_k1": hash_tree(PLAYBOOKS_K1_DIR, "*.md"),
         "schemas": hash_tree(SCHEMAS_DIR, "*.json"),
         "tasks": hash_tree(TASKS_DIR, "*.json"),
         "smoke_v2_sha256": smoke,
