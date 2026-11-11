@@ -1,0 +1,20 @@
+[0001       2ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=B mechanics_only=False
+[0002       2ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003       2ms controller ctx-main   -       ] note
+[0004       8ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005       8ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=1
+[0006   44798ms controller ctx-main   -       ] note
+[0007   44803ms coder      ctx-main   code    ] model_call_end: call=0001 in=201 out=16000 done=length Nonems est_err=-9
+[0008   49858ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=False errors=1 0ms
+[0009   49858ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0010   49858ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=3
+[0011  111918ms controller ctx-main   -       ] note
+[0012  111922ms coder      ctx-main   code    ] model_call_end: call=0002 in=1517 out=16000 done=length Nonems est_err=-356
+[0013  113399ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=False errors=1 0ms
+[0014  113399ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0015  113399ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=5
+[0016  164806ms coder      ctx-main   code    ] model_call_end: call=0003 in=2939 out=16000 done=length Nonems est_err=-739
+[0017  166312ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=False errors=1 0ms
+[0018  166593ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=False errors=1 280ms
+[0019  168881ms controller ctx-main   final   ] smoke_result: score=4/8 nf=2
+[0020  168886ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=gate

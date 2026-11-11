@@ -1,0 +1,161 @@
+{
+  "components": [
+    {
+      "file": "src/",
+      "name": "Hero",
+      "purpose": "Displays Sara's name and tagline at the top of the page"
+    },
+    {
+      "file": "src/",
+      "name": "About",
+      "purpose": "Renders the about text and portrait placeholder"
+    },
+    {
+      "file": "src/",
+      "name": "Gallery",
+      "purpose": "Renders the project grid and category filter buttons"
+    },
+    {
+      "file": "src/",
+      "name": "Services",
+      "purpose": "Renders the list of services with descriptions"
+    },
+    {
+      "file": "src/",
+      "name": "ContactForm",
+      "purpose": "Renders the contact form and handles validation and submit state"
+    }
+  ],
+  "data": [
+    {
+      "example_count": 6,
+      "fields": [
+        "id",
+        "title",
+        "category",
+        "description",
+        "image"
+      ],
+      "name": "projects"
+    },
+    {
+      "example_count": 4,
+      "fields": [
+        "id",
+        "title",
+        "description",
+        "price"
+      ],
+      "name": "services"
+    },
+    {
+      "example_count": 4,
+      "fields": [
+        "id",
+        "label"
+      ],
+      "name": "categories"
+    },
+    {
+      "example_count": 1,
+      "fields": [
+        "name",
+        "tagline",
+        "about",
+        "email",
+        "location"
+      ],
+      "name": "profile"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/",
+      "purpose": "Static data for profile, projects, categories and services"
+    },
+    {
+      "path": "src/",
+      "purpose": "Global styles, palette variables, layout and responsive rules"
+    },
+    {
+      "path": "src/",
+      "purpose": "Hero section with name and tagline"
+    },
+    {
+      "path": "src/",
+      "purpose": "About section with bio text"
+    },
+    {
+      "path": "src/",
+      "purpose": "Gallery grid with category filter buttons"
+    },
+    {
+      "path": "src/",
+      "purpose": "Services list section"
+    },
+    {
+      "path": "src/",
+      "purpose": "Contact form with validation and success state"
+    },
+    {
+      "path": "src/",
+      "purpose": "Root component composing all sections"
+    }
+  ],
+  "interactions": [
+    "Click a category filter button to filter the gallery projects",
+    "Click 'All' to reset the gallery filter",
+    "Type into contact form fields to update form state",
+    "Submit the contact form to trigger validation",
+    "See inline error messages for invalid or empty fields",
+    "See a success message after a valid submission"
+  ],
+  "must_have": [
+    "Hero with name and tagline",
+    "About section",
+    "Gallery of at least 6 projects",
+    "Category filter for gallery",
+    "List of services",
+    "Contact form with validation"
+  ],
+  "palette": "warm-coffee",
+  "playbooks": [
+    "site-portfolio",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms"
+  ],
+  "sections": [
+    {
+      "id": "hero",
+      "purpose": "Introduce Sara Malik with her name and a short tagline"
+    },
+    {
+      "id": "about",
+      "purpose": "Describe Sara's background, style and approach to photography"
+    },
+    {
+      "id": "gallery",
+      "purpose": "Show at least 6 projects with a category filter to narrow the view"
+    },
+    {
+      "id": "services",
+      "purpose": "List the photography services Sara offers with short descriptions"
+    },
+    {
+      "id": "contact",
+      "purpose": "Provide a contact form with validation so visitors can get in touch"
+    }
+  ],
+  "site_type": "portfolio",
+  "state": [
+    "activeCategory for the gallery filter",
+    "form values for name, email, subject and message",
+    "form errors object for validation messages",
+    "submitted flag to show the success message"
+  ],
+  "title": "Sara Malik — Freelance Photographer Portfolio"
+}

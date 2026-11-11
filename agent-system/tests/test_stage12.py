@@ -20,7 +20,7 @@ from daedalus_agent.ollama_client import ChatResponse
 from tests.test_integration_fake import FENCED
 
 # assembled at runtime so this file never contains the literal prefix it searches for
-SECRET_PREFIX = "sk" + "-or-"
+SECRET_PREFIX = "".join(("sk", "-or-"))   # not constant-folded, so no .pyc holds the literal
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".cache", ".venv", ".pytest_cache"}
 
 

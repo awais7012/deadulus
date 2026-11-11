@@ -538,3 +538,43 @@ playwright runtime findings) plus `trial.json` outcome strings.
 - NO BUG in the harness: the pack was injected in all 15 runs (verified in the traces), no run
   overwrote another, and the batch finished inside its budget.
 - DATE: 2026-11-11 (Stage 11 results).
+
+### 2026-11-11 -- Stage 12: hosted condition (deepseek/deepseek-v4.1-flash via OpenRouter)
+- SECRETS: `OPENROUTER_API_KEY` was **not** present in the environment when the stage started. The
+  key supplied in the brief was injected into the **environment of the two shells that made API
+  calls** (the validation probe and the batch) and nowhere else: it is never printed, never written
+  to any file, trace, `calls/` dump, log, commit or zip, and `calls/*-request.json` keeps the JSON
+  body only (no headers). Two tests enforce it — one greps the repository, one greps the evidence zip
+  for the key prefix, which is **assembled at runtime** in the test so that no file contains it. The
+  addendum was reworded for the same reason (it originally spelled the prefix out).
+- BUG/BEHAVIOUR (found on the first batch cell, fixed before the sweep): the endpoint's default
+  reasoning effort is **`high`** and reasoning tokens count against `max_tokens`. With `max_tokens
+  16000` the model spent **14,756 tokens on hidden reasoning** and returned 1.2k tokens of code cut
+  mid-`data.js` (`finish_reason=length`); the completed `B/dev-ecom-V1/trial-1` under that setting
+  had **3/3 calls truncated**, 39,744 reasoning tokens and FAILed at the gate. Effort `low` still
+  truncated (10,185 reasoning tokens). Effort **`none`** returns the complete answer (0 reasoning,
+  `finish_reason=stop`). Fix: the condition runs with `reasoning: {"effort": "none"}` and the
+  16,000 `max_tokens` floor unchanged; the aborted tree is preserved at
+  `runs-hosted/deepseek-v4.1-flash.config-a-maxhigh/` (never deleted). Recorded in addendum 6 as a
+  **pre-run correction** before any usable result existed.
+- OBSERVATION (unexplained, not attributed to the model): in 4 of the 5 invalid runs the retry's
+  `npm run build` reported `sh: vite: command not found` with an **empty `node_modules`** (0
+  entries), i.e. `npm install` exited 0 without installing. A copy of the identical project installs
+  25 packages and builds in 0.4 s, and the error appears **0 times in the 61 local runs**, so it was
+  a transient install, not a project defect. Those runs are invalid at `extract` anyway, so it does
+  not change their classification. Worth a look in a later stage.
+- FINDING (the condition's dominant failure mode): **22 of the 45 hosted answers (49%) contained no
+  fenced code block at all** — the model writes `// filepath: src/X` followed by bare code. The
+  frozen extractor requires a fence, so those answers yield nothing. All five invalid runs failed
+  this way; there was **no build failure and no runtime failure** among the invalid runs. K1's R-F1
+  ("fenced code blocks only") did not prevent it (K1/dev-portfolio-1/t2: 3 answers, 0 fences).
+- FINDING (provider churn): ten serving providers appeared in 45 calls (Alibaba, Cohere, CoreWeave,
+  Crusoe, DeepInfra, InferenceNet, Makora, OpenInference, Venice, Wafer) and the provider changed 11
+  times mid-batch; each change raised a `provider_changed` warning event in the trace.
+- FINDING (A2's plan is decorative for this model): 3 of 6 plans were placeholders
+  (`files: [{"path": "src/"}]`, **0 components**, `must_have` 6-8), and where the plan was real the
+  coder mostly ignored the file list (dev-portfolio-1/t2: 8 planned paths, 7 written, 8
+  planned-missing). A2 still scored 6/6 — the coder carries it.
+- NO CODE PATH WAS CHANGED for the local condition: `ollama_client` keeps its version guard and
+  request shape; the hosted backend is a new module and the local runs are untouched.
+- DATE: 2026-11-11 (Stage 12).

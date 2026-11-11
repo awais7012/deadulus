@@ -1,0 +1,19 @@
+[0001      14ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=B mechanics_only=False
+[0002      15ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      15ms controller ctx-main   -       ] note
+[0004      25ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      25ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=1
+[0006   31321ms controller ctx-main   -       ] note
+[0007   31323ms coder      ctx-main   code    ] model_call_end: call=0001 in=140 out=6388 done=stop Nonems est_err=18
+[0008   31323ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0009   31323ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0010   31324ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=3
+[0011   33799ms controller ctx-main   -       ] note
+[0012   33801ms coder      ctx-main   code    ] model_call_end: call=0002 in=6574 out=133 done=stop Nonems est_err=-486
+[0013   33801ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0014   33801ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0015   33801ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=5
+[0016   51085ms coder      ctx-main   code    ] model_call_end: call=0003 in=6753 out=3379 done=stop Nonems est_err=-475
+[0017   51086ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0018   51224ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 137ms
+[0019   51226ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=extract

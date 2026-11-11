@@ -1,0 +1,19 @@
+[0001      12ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A1 mechanics_only=False
+[0002      13ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      24ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0004      24ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0005   22973ms controller ctx-main   -       ] note
+[0006   22977ms coder      ctx-main   code    ] model_call_end: call=0001 in=1960 out=3824 done=stop Nonems est_err=-267
+[0007   28202ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=False errors=1 0ms
+[0008   28203ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0009   28203ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0010   50022ms controller ctx-main   -       ] note
+[0011   50024ms coder      ctx-main   code    ] model_call_end: call=0002 in=5853 out=3844 done=stop Nonems est_err=-1146
+[0012   50024ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0013   50025ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0014   50025ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0015   70246ms coder      ctx-main   code    ] model_call_end: call=0003 in=9743 out=3844 done=stop Nonems est_err=-532
+[0016   70247ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0017   70568ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=False errors=1 321ms
+[0018   72862ms controller ctx-main   final   ] smoke_result: score=5/5 nf=0
+[0019   72881ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=extract

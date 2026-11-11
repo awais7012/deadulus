@@ -41,14 +41,20 @@ def test_gallery_links_point_at_the_app_ports():
     if not runs or not GALLERY.exists():
         pytest.skip("no gallery or no runs")
     html = GALLERY.read_text()
+    # Stage 12: the gallery may also carry the labelled hosted condition, after the local cards
+    hosted = app_server.completed_runs(app_server.HOSTED_ROOT,
+                                       condition=app_server.HOSTED_CONDITION)
+    expected = len(runs) + len(hosted)
     links = re.findall(r'<a href="(http://127\.0\.0\.1:\d+/)"', html)
-    assert len(links) == len(runs), "one app link per card"
+    assert len(links) == expected, f"{len(links)} app links for {expected} cards"
     for i, link in enumerate(links):
         assert link == app_server.app_url(i)
     # the broken single-root scheme must not come back
     assert "/app/" not in html and 'href="/app' not in html
     # and only the runs that actually built get a link (the rest show no screenshot)
     assert len(built) >= 1
+    if hosted:
+        assert html.count('class="cond"') == len(hosted), "every hosted card is labelled"
 
 
 def test_gallery_shots_exist_for_every_built_app():

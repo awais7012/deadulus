@@ -1,0 +1,119 @@
+{
+  "run_id": "A2-dev-portfolio-1-t2",
+  "arm": "A2",
+  "task_id": "dev-portfolio-1",
+  "trial": 2,
+  "status": "PASS",
+  "failure_stage": "build",
+  "mechanics_only": false,
+  "per_agent": {
+    "controller": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "router": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "planner": {
+      "model_calls": 2,
+      "tokens_in": 4105,
+      "tokens_out": 1974,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 14910
+    },
+    "coder": {
+      "model_calls": 2,
+      "tokens_in": 10528,
+      "tokens_out": 11346,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 66945
+    }
+  },
+  "per_stage": {
+    "-": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "plan": {
+      "model_calls": 2,
+      "tokens_in": 4105,
+      "tokens_out": 1974,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 14910
+    },
+    "code": {
+      "model_calls": 2,
+      "tokens_in": 10528,
+      "tokens_out": 11346,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 66945
+    },
+    "final": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    }
+  },
+  "refusals_by_reason": {},
+  "check_rounds": 3,
+  "smoke_runs": 1,
+  "rollbacks": 0,
+  "snapshots": 0,
+  "n_events": 44,
+  "tokens": {
+    "in": 14633,
+    "out": 13320
+  },
+  "model_calls": 4,
+  "artifacts": {
+    "trace": "trace.jsonl",
+    "run_log": "run.log",
+    "calls": "calls/",
+    "final_src": "final/src",
+    "final_dist": "final/dist"
+  }
+}

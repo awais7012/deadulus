@@ -1,0 +1,527 @@
+// filepath: src/App.jsx
+import { useState } from 'react';
+
+const projects = [
+  {
+    id: 'p1',
+    title: 'Golden Hour Wedding',
+    description: 'A lakeside ceremony captured in warm evening light.',
+    category: 'Weddings',
+    tags: ['Weddings', 'Outdoor'],
+    emoji: '💍',
+    gradient: 'linear-gradient(135deg, #CF3338 0%, #F59E0B 100%)',
+  },
+  {
+    id: 'p2',
+    title: 'Studio Portraits',
+    description: 'Clean, editorial headshots for a creative agency team.',
+    category: 'Portraits',
+    tags: ['Portraits', 'Studio'],
+    emoji: '📸',
+    gradient: 'linear-gradient(135deg, #F59E0B 0%, #CF3338 100%)',
+  },
+  {
+    id: 'p3',
+    title: 'Mountain Trail Series',
+    description: 'A three-day hike documented across alpine ridgelines.',
+    category: 'Travel',
+    tags: ['Travel', 'Outdoor'],
+    emoji: '🏔️',
+    gradient: 'linear-gradient(135deg, #0EA5E9 0%, #CF3338 100%)',
+  },
+  {
+    id: 'p4',
+    title: 'Artisan Bakery Story',
+    description: 'Behind-the-counter moments for a neighbourhood bakery.',
+    category: 'Commercial',
+    tags: ['Commercial', 'Food'],
+    emoji: '🥐',
+    gradient: 'linear-gradient(135deg, #F59E0B 0%, #8B5A2B 100%)',
+  },
+  {
+    id: 'p5',
+    title: 'Family Reunion',
+    description: 'Candid portraits from a three-generation family gathering.',
+    category: 'Portraits',
+    tags: ['Portraits', 'Family'],
+    emoji: '👨‍👩‍👧',
+    gradient: 'linear-gradient(135deg, #CF3338 0%, #F1DDD6 100%)',
+  },
+  {
+    id: 'p6',
+    title: 'Coastal Editorial',
+    description: 'A fashion story shot on the shoreline at sunrise.',
+    category: 'Commercial',
+    tags: ['Commercial', 'Fashion'],
+    emoji: '🌊',
+    gradient: 'linear-gradient(135deg, #0EA5E9 0%, #F59E0B 100%)',
+  },
+];
+
+const services = [
+  {
+    id: 's1',
+    icon: '💍',
+    title: 'Wedding Photography',
+    description: 'Full-day coverage, second shooter, and a curated online gallery.',
+    price: 'From $2,400',
+  },
+  {
+    id: 's2',
+    icon: '📸',
+    title: 'Portrait Sessions',
+    description: 'Studio or on-location sessions for individuals and families.',
+    price: 'From $350',
+  },
+  {
+    id: 's3',
+    icon: '🏢',
+    title: 'Commercial & Brand',
+    description: 'Product, lifestyle, and team photography for growing brands.',
+    price: 'From $900',
+  },
+  {
+    id: 's4',
+    icon: '✈️',
+    title: 'Travel & Editorial',
+    description: 'Destination shoots and editorial features for print and web.',
+    price: 'From $1,200',
+  },
+];
+
+const categories = ['All', 'Weddings', 'Portraits', 'Travel', 'Commercial'];
+
+const navLinks = [
+  { href: '#about', label: 'About' },
+  { href: '#gallery', label: 'Gallery' },
+  { href: '#services', label: 'Services' },
+  { href: '#contact', label: 'Contact' },
+];
+
+const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+
+  const filteredProjects =
+    activeCategory === 'All'
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
+
+  function validate(values) {
+    const next = {};
+    if (!values.name.trim()) {
+      next.name = 'Please enter your name.';
+    }
+    if (!values.email.trim()) {
+      next.email = 'Please enter your email.';
+    } else if (!emailPattern.test(values.email.trim())) {
+      next.email = 'Please enter a valid email address.';
+    }
+    if (!values.message.trim()) {
+      next.message = 'Please tell me a little about your project.';
+    }
+    return next;
+  }
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+  }
+
+  function handleBlur(e) {
+    const { name } = e.target;
+    const fieldErrors = validate(form);
+    if (fieldErrors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: fieldErrors[name] }));
+    }
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const fieldErrors = validate(form);
+    setErrors(fieldErrors);
+    if (Object.keys(fieldErrors).length === 0) {
+      setSubmitted(true);
+      setForm({ name: '', email: '', message: '' });
+    }
+  }
+
+  function handleReset() {
+    setSubmitted(false);
+    setErrors({});
+    setForm({ name: '', email: '', message: '' });
+  }
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="container header-inner">
+          <a href="#top" className="brand" onClick={closeMenu}>
+            Sara Malik
+          </a>
+          <nav className="nav-desktop" aria-label="Primary">
+            <ul>
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <button
+            type="button"
+            className="menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? 'Close' : 'Menu'}
+          </button>
+        </div>
+        {menuOpen && (
+          <nav id="mobile-nav" className="nav-mobile" aria-label="Mobile">
+            <div className="container">
+              <ul>
+                {navLinks.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href} onClick={closeMenu}>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </nav>
+        )}
+      </header>
+
+      <main id="top">
+        <section className="hero">
+          <div className="container hero-grid">
+            <div>
+              <span className="hero-eyebrow">Freelance Photographer</span>
+              <h1>Sara Malik</h1>
+              <p className="hero-pitch">
+                I capture honest, warm photographs of the people and places that
+                matter most — from weddings on the coast to brands finding their
+                voice.
+              </p>
+              <div className="hero-actions">
+                <a href="#gallery" className="btn btn-primary">
+                  View Gallery
+                </a>
+                <a href="#contact" className="btn btn-secondary">
+                  Book a Session
+                </a>
+              </div>
+            </div>
+            <div className="hero-visual" aria-hidden="true">
+              📷
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="section">
+          <div className="container">
+            <h2 className="section-title">About</h2>
+            <p className="section-sub">
+              A little about how I work and what I care about.
+            </p>
+            <div className="about-grid">
+              <div>
+                <p>
+                  I&apos;m Sara, a freelance photographer based in the Pacific
+                  Northwest. For the past eight years I&apos;ve been telling
+                  stories through photographs — quiet moments at weddings,
+                  honest portraits, and brand imagery that feels like the people
+                  behind it.
+                </p>
+                <p>
+                  My approach is simple: I show up early, I pay attention, and I
+                  let the day unfold. No stiff posing, no rushing. Just real
+                  light and real people, photographed with care.
+                </p>
+                <p>
+                  When I&apos;m not behind the camera, I&apos;m hiking with my
+                  dog, developing film in the kitchen, or planning the next
+                  road trip.
+                </p>
+              </div>
+              <ul className="about-facts">
+                <li>
+                  <span className="fact-label">Based in</span>
+                  <span className="fact-value">Portland, Oregon</span>
+                </li>
+                <li>
+                  <span className="fact-label">Experience</span>
+                  <span className="fact-value">8 years freelance</span>
+                </li>
+                <li>
+                  <span className="fact-label">Sessions shot</span>
+                  <span className="fact-value">340+</span>
+                </li>
+                <li>
+                  <span className="fact-label">Travel</span>
+                  <span className="fact-value">Available worldwide</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="gallery" className="section">
+          <div className="container">
+            <h2 className="section-title">Gallery</h2>
+            <p className="section-sub">
+              A selection of recent work. Filter by category to narrow things
+              down.
+            </p>
+            <div className="filter-bar" role="group" aria-label="Filter projects">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  className="filter-btn"
+                  aria-pressed={activeCategory === category}
+                  onClick={() => setActiveCategory(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+            {filteredProjects.length === 0 ? (
+              <p className="empty-state">
+                No projects in this category yet. Try another filter.
+              </p>
+            ) : (
+              <div className="gallery-grid">
+                {filteredProjects.map((project) => (
+                  <article key={project.id} className="card">
+                    <div
+                      className="card-visual"
+                      style={{ background: project.gradient }}
+                      aria-hidden="true"
+                    >
+                      {project.emoji}
+                    </div>
+                    <div className="card-body">
+                      <h3>{project.title}</h3>
+                      <p>{project.description}</p>
+                      <div className="tags">
+                        {project.tags.map((tag) => (
+                          <span key={tag} className="tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <a href="#contact" className="card-link">
+                        Enquire about this →
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section id="services" className="section">
+          <div className="container">
+            <h2 className="section-title">Services</h2>
+            <p className="section-sub">
+              Packages are tailored to each project — these are starting points.
+            </p>
+            <div className="services-grid">
+              {services.map((service) => (
+                <article key={service.id} className="service-card">
+                  <div className="service-icon" aria-hidden="true">
+                    {service.icon}
+                  </div>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                  <span className="service-price">{service.price}</span>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="section">
+          <div className="container">
+            <h2 className="section-title">Contact</h2>
+            <p className="section-sub">
+              Tell me about your project and I&apos;ll get back to you within two
+              business days.
+            </p>
+            <div className="contact-grid">
+              <div>
+                <ul className="contact-details">
+                  <li>
+                    <span className="label">Email</span>
+                    <a href="mailto:hello@saramalik.photo">
+                      hello@saramalik.photo
+                    </a>
+                  </li>
+                  <li>
+                    <span className="label">Phone</span>
+                    <a href="tel:+15035550142">+1 (503) 555-0142</a>
+                  </li>
+                  <li>
+                    <span className="label">Studio</span>
+                    <span>Portland, Oregon</span>
+                  </li>
+                </ul>
+                <p>
+                  Prefer social? You can also find recent work on{' '}
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Instagram
+                  </a>{' '}
+                  and{' '}
+                  <a href="https://vimeo.com" target="_blank" rel="noreferrer">
+                    Vimeo
+                  </a>
+                  .
+                </p>
+              </div>
+
+              {submitted ? (
+                <div className="success-banner" role="status">
+                  <h3>Thanks, your message is on its way.</h3>
+                  <p>
+                    I&apos;ll reply to you within two business days. If it&apos;s
+                    urgent, feel free to call the studio directly.
+                  </p>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={handleReset}
+                  >
+                    Send another message
+                  </button>
+                </div>
+              ) : (
+                <form className="form-card" onSubmit={handleSubmit} noValidate>
+                  <div className={`field${errors.name ? ' has-error' : ''}`}>
+                    <label htmlFor="name">
+                      Name<span className="required">*</span>
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      value={form.name}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      autoComplete="name"
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'name-error' : undefined}
+                    />
+                    {errors.name && (
+                      <span id="name-error" className="error-msg" role="alert">
+                        {errors.name}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className={`field${errors.email ? ' has-error' : ''}`}>
+                    <label htmlFor="email">
+                      Email<span className="required">*</span>
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      autoComplete="email"
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={
+                        errors.email ? 'email-error' : undefined
+                      }
+                    />
+                    {errors.email && (
+                      <span id="email-error" className="error-msg" role="alert">
+                        {errors.email}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className={`field${errors.message ? ' has-error' : ''}`}>
+                    <label htmlFor="message">
+                      Message<span className="required">*</span>
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      value={form.message}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={
+                        errors.message ? 'message-error' : undefined
+                      }
+                    />
+                    {errors.message && (
+                      <span
+                        id="message-error"
+                        className="error-msg"
+                        role="alert"
+                      >
+                        {errors.message}
+                      </span>
+                    )}
+                  </div>
+
+                  <button type="submit" className="btn btn-primary">
+                    Send Message
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-inner">
+          <p>© {new Date().getFullYear()} Sara Malik Photography.</p>
+          <ul className="footer-links">
+            <li>
+              <a href="mailto:hello@saramalik.photo">Email</a>
+            </li>
+            <li>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer">
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a href="https://vimeo.com" target="_blank" rel="noreferrer">
+                Vimeo
+              </a>
+            </li>
+          </ul>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+export default App;
+```

@@ -47,6 +47,9 @@ class ChatResponse:
     done_reason: str | None = None
     raw: dict = field(default_factory=dict)
     wall_seconds: float = 0.0
+    # Stage 12: populated only by the hosted (OpenAI-compatible) backend — provider, returned
+    # model string, reasoning tokens, cost USD and finish reason. None on the local path.
+    hosted: dict | None = None
 
     @property
     def eval_duration_ms(self) -> int | None:

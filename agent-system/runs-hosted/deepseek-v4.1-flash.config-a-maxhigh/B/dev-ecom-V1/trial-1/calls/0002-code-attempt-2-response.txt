@@ -1,0 +1,181 @@
+Here are the complete files for the coffee shop storefront. The previous issue was that `src/App.jsx` was still the Vite starter template, so I've replaced it with the full app and added the supporting data and styles.
+
+```html
+// filepath: index.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ember & Oak — small-batch coffee roasted to order." />
+    <title>Ember &amp; Oak · Small-batch coffee</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+```jsx
+// filepath: src/main.jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+import './index.css';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+```
+
+```css
+/* filepath: src/index.css */
+:root {
+  --bg: #f7f2ec;
+  --surface: #ffffff;
+  --ink: #2a1c14;
+  --muted: #7c6a5c;
+  --line: #e8ded3;
+  --accent: #b4632a;
+  --accent-dark: #8f4a1c;
+  --radius: 16px;
+  --shadow-sm: 0 1px 2px rgba(42, 28, 20, 0.05), 0 4px 14px rgba(42, 28, 20, 0.05);
+  --shadow-md: 0 10px 28px rgba(42, 28, 20, 0.12);
+  --shadow-lg: 0 18px 50px rgba(42, 28, 20, 0.22);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 520px at 10% -12%, rgba(180, 99, 42, 0.1), transparent 62%),
+    radial-gradient(720px 440px at 102% -4%, rgba(120, 80, 40, 0.09), transparent 58%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+```
+
+```js
+// filepath: src/data/products.js
+export const ROASTS = ['Light', 'Medium', 'Dark'];
+
+export const PRODUCTS = [
+  {
+    id: 'yirgacheffe-reserve',
+    name: 'Yirgacheffe Reserve',
+    origin: 'Ethiopia',
+    roast: 'Light',
+    weight: '250 g',
+    price: 18.5,
+    notes: 'Jasmine · Bergamot · Peach',
+    hue: 40,
+    tone: '60%',
+  },
+  {
+    id: 'kenya-nyeri-aa',
+    name: 'Kenya Nyeri AA',
+    origin: 'Kenya',
+    roast: 'Light',
+    weight: '250 g',
+    price: 19.75,
+    notes: 'Blackcurrant · Grapefruit · Cane sugar',
+    hue: 44,
+    tone: '58%',
+  },
+  {
+    id: 'colombia-huila',
+    name: 'Colombia Huila',
+    origin: 'Colombia',
+    roast: 'Medium',
+    weight: '340 g',
+    price: 16.0,
+    notes: 'Caramel · Red apple · Cocoa',
+    hue: 30,
+    tone: '46%',
+  },
+  {
+    id: 'guatemala-antigua',
+    name: 'Guatemala Antigua',
+    origin: 'Guatemala',
+    roast: 'Medium',
+    weight: '340 g',
+    price: 17.25,
+    notes: 'Milk chocolate · Orange · Almond',
+    hue: 26,
+    tone: '44%',
+  },
+  {
+    id: 'brazil-cerrado',
+    name: 'Brazil Cerrado',
+    origin: 'Brazil',
+    roast: 'Medium',
+    weight: '500 g',
+    price: 15.5,
+    notes: 'Hazelnut · Brown sugar · Cream',
+    hue: 33,
+    tone: '48%',
+  },
+  {
+    id: 'sumatra-mandheling',
+    name

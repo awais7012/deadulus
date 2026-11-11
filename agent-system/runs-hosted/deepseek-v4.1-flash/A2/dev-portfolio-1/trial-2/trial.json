@@ -1,0 +1,113 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash",
+  "slug": "deepseek-deepseek-v4.1-flash",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "dev-portfolio-1",
+  "prompt_type": "react",
+  "prompt_sha256": "38138f62db63bf946f33a0f4d5e2eeb970a0c3aea2faa40b802e4f646e89b55b",
+  "trial": 2,
+  "seed": 2,
+  "attempts_used": 2,
+  "passed": true,
+  "outcome": "PASS",
+  "flagged": false,
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "build",
+      "done_reason": "stop",
+      "eval_count": 5629,
+      "prompt_eval_count": 1972,
+      "wall_seconds": 32.1,
+      "extraction_ok": true,
+      "files": [
+        "src/App.jsx"
+      ],
+      "ollama_version": null
+    },
+    {
+      "attempt": 2,
+      "check_ok": true,
+      "stage": "ok",
+      "done_reason": "stop",
+      "eval_count": 5717,
+      "prompt_eval_count": 8556,
+      "wall_seconds": 34.84,
+      "extraction_ok": true,
+      "files": [
+        "src/App.jsx"
+      ],
+      "ollama_version": null
+    }
+  ],
+  "finished_at": "2026-11-11T15:27:12.410+00:00",
+  "experiment": "daedalus-agent",
+  "arm": "A2",
+  "task_id": "dev-portfolio-1",
+  "status": "PASS",
+  "failure_stage": "build",
+  "flags": {
+    "mechanics_only": false
+  },
+  "ollama_version": null,
+  "tokens": {
+    "in": 14633,
+    "out": 13320
+  },
+  "wall_seconds": 96.666,
+  "gate": {
+    "template_default_flagged": null,
+    "stage": "ok"
+  },
+  "site_type": "portfolio",
+  "playbooks": [
+    "site-portfolio",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms"
+  ],
+  "set": "dev",
+  "generation_mode": "oneshot",
+  "repair_mode": "file_rewrite",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "valid": true,
+  "smoke_score": 5,
+  "smoke_applicable": 5,
+  "smoke_fraction": 1.0,
+  "smoke_pass": true,
+  "smoke_not_found": 0,
+  "model_calls": 4,
+  "tool_actions": 0,
+  "repair_rounds": 1,
+  "rollbacks": 0,
+  "finished": true,
+  "ollama_version_pin": "0.40.15",
+  "trace": "trace.jsonl",
+  "summary": "summary.json",
+  "backend": "openrouter",
+  "condition": "hosted-deepseek-v4.1-flash",
+  "hosted": {
+    "providers": [
+      "InferenceNet",
+      "OpenInference",
+      "Wafer"
+    ],
+    "models": [
+      "deepseek/deepseek-v4.1-flash"
+    ],
+    "reasoning_tokens": 0,
+    "cost_usd": 0.010588,
+    "cost_unreported_calls": 0,
+    "truncated_calls": 0,
+    "calls": 4
+  }
+}

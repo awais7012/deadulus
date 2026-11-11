@@ -1,0 +1,1428 @@
+Here are the complete files for the sneaker storefront, built with React and plain CSS. It includes a product grid, size selection, cart drawer, and checkout flow.
+```css
+/* filepath: src/index.css */
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.12);
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+  max-width: 65ch;
+}
+
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+a {
+  color: var(--primary);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.header-spacer {
+  flex: 1;
+}
+
+.search {
+  display: none;
+  flex: 1;
+  max-width: 320px;
+}
+
+.search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.search input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+@media (min-width: 768px) {
+  .search {
+    display: block;
+  }
+}
+
+.cart-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.cart-btn:hover {
+  background: var(--bg);
+  border-color: var(--muted);
+}
+
+.cart-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 40px 0;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.08), rgba(14, 165, 233, 0.08));
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 64px 0;
+  }
+}
+
+.hero h1 {
+  margin-bottom: 12px;
+}
+
+.hero .accent {
+  color: var(--primary);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 24px 0 8px;
+}
+
+.chip {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* ---------- Product grid ---------- */
+.section {
+  padding: 24px 0 64px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  font-size: 3.5rem;
+  max-width: 100%;
+}
+
+.card-brand {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  flex: 1;
+}
+
+.card-name {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.card-detail {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.card-price {
+  font-weight: 700;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sizes-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.size-btn {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: all 0.12s;
+}
+
+.size-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.size-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.size-btn.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.card-actions {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  background: var(--border);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 6px;
+}
+
+/* ---------- Empty state ---------- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-emoji {
+  font-size: 2.5rem;
+}
+
+/* ---------- Cart drawer ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(15, 23, 42, 0.45);
+  animation: fade 0.2s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100vw);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  animation: slide 0.25s ease;
+}
+
+@keyframes slide {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-head h2 {
+  font-size: 1.25rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.1rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.icon-btn:hover {
+  background: var(--bg);
+  border-color: var(--muted);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 20px;
+}
+
+.cart-line {
+  display: flex;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.line-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  font-size: 1.6rem;
+}
+
+.line-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.line-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.line-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.line-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.qty button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: background 0.12s;
+}
+
+.qty button:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+.qty button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.qty button:disabled {
+  color: var(--border);
+  cursor: not-allowed;
+}
+
+.qty span {
+  min-width: 32px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.line-total {
+  margin-left: auto;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.remove-btn {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--danger);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.remove-btn:hover {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: var(--danger);
+}
+
+.remove-btn:focus-visible {
+  outline: 2px solid var(--danger);
+  outline-offset: 2px;
+}
+
+.drawer-foot {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.subtotal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-weight: 700;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.subtotal .label {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Checkout form ---------- */
+.field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.field input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.field input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.field input.invalid {
+  border-color: var(--danger);
+}
+
+.error {
+  display: block;
+  margin-top: 4px;
+  color: var(--danger);
+  font-size: 0.8rem;
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 8px;
+  text-align: center;
+}
+
+.success-emoji {
+  font-size: 2.5rem;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 40px 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .footer-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.footer p {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.875rem;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+```
+```jsx
+// filepath: src/data.js
+export const products = [
+  {
+    id: 'p1',
+    name: 'Aero Runner',
+    brand: 'Stride',
+    category: 'Running',
+    price: 129.0,
+    detail: 'Lightweight mesh upper with responsive foam.',
+    emoji: '👟',
+    gradient: ['#4F46E5', '#0EA5E9'],
+    sizes: [7, 8, 9, 10, 11, 12],
+  },
+  {
+    id: 'p2',
+    name: 'Court Classic',
+    brand: 'Baseline',
+    category: 'Lifestyle',
+    price: 89.5,
+    detail: 'Timeless leather court silhouette.',
+    emoji: '👞',
+    gradient: ['#0F172A', '#64748B'],
+    sizes: [6, 7, 8, 9, 10, 11],
+  },
+  {
+    id: 'p3',
+    name: 'Trail Blazer GTX',
+    brand: 'Summit',
+    category: 'Trail',
+    price: 159.0,
+    detail: 'Waterproof trail shoe with aggressive grip.',
+    emoji: '🥾',
+    gradient: ['#2F7D4F', '#CA8A04'],
+    sizes: [8, 9, 10, 11, 12, 13],
+  },
+  {
+    id: 'p4',
+    name: 'Cloud Cushion',
+    brand: 'Stride',
+    category: 'Running',
+    price: 139.0,
+    detail: 'Max-cushion daily trainer for long miles.',
+    emoji: '☁️',
+    gradient: ['#0EA5E9', '#A5F3FC'],
+    sizes: [7, 8, 9, 10, 11],
+  },
+  {
+    id: 'p5',
+    name: 'Retro High 85',
+    brand: 'Baseline',
+    category: 'Lifestyle',
+    price: 119.0,
+    detail: 'High-top retro with vintage colourway.',
+    emoji: '🏀',
+    gradient: ['#CF3338', '#F59E0B'],
+    sizes: [6, 7, 8, 9, 10, 11, 12],
+  },
+  {
+    id: 'p6',
+    name: 'Speed Spike Pro',
+    brand: 'Velocity',
+    category: 'Racing',
+    price: 189.0,
+    detail: 'Carbon plate racer for race day.',
+    emoji: '⚡',
+    gradient: ['#F59E0B', '#CF3338'],
+    sizes: [7, 8, 9, 10, 11],
+  },
+  {
+    id: 'p7',
+    name: 'Everyday Slip-On',
+    brand: 'Comfort Co',
+    category: 'Lifestyle',
+    price: 69.0,
+    detail: 'Easy slip-on with breathable knit.',
+    emoji: '🧦',
+    gradient: ['#8B5A2B', '#E8DCCB'],
+    sizes: [6, 7, 8, 9, 10],
+  },
+  {
+    id: 'p8',
+    name: 'Gravel Grinder',
+    brand: 'Summit',
+    category: 'Trail',
+    price: 149.0,
+    detail: 'Durable trail shoe for mixed terrain.',
+    emoji: '⛰️',
+    gradient: ['#14231A', '#5F7367'],
+    sizes: [8, 9, 10, 11, 12],
+  },
+];
+
+export const categories = ['All', 'Running', 'Lifestyle', 'Trail', 'Racing'];
+```
+```jsx
+// filepath: src/App.jsx
+import { useEffect, useMemo, useReducer, useState } from 'react';
+import { products, categories } from './data';
+
+const money = (n) => `$${(Number(n) || 0).toFixed(2)}`;
+
+function cartReducer(state, action) {
+  switch (action.type) {
+    case 'add': {
+      const existing = state.find(
+        (i) => i.id === action.id && i.size === action.size
+      );
+      if (existing) {
+        return state.map((i) =>
+          i.id === action.id && i.size === action.size
+            ? { ...i, qty: i.qty + 1 }
+            : i
+        );
+      }
+      return [...state, { id: action.id, size: action.size, qty: 1 }];
+    }
+    case 'inc':
+      return state.map((i) =>
+        i.id === action.id && i.size === action.size
+          ? { ...i, qty: i.qty + 1 }
+          : i
+      );
+    case 'dec':
+      return state.map((i) =>
+        i.id === action.id && i.size === action.size
+          ? { ...i, qty: Math.max(1, i.qty - 1) }
+          : i
+      );
+    case 'remove':
+      return state.filter(
+        (i) => !(i.id === action.id && i.size === action.size)
+      );
+    case 'clear':
+      return [];
+    default:
+      return state;
+  }
+}
+
+function ProductCard({ product, onAdd }) {
+  const [selectedSize, setSelectedSize] = useState(null);
+  const [error, setError] = useState('');
+
+  const handleAdd = () => {
+    if (selectedSize == null) {
+      setError('Please choose a size first.');
+      return;
+    }
+    setError('');
+    onAdd(product.id, selectedSize);
+  };
+
+  return (
+    <article className="card">
+      <div
+        className="card-visual"
+        style={{
+          background: `linear-gradient(135deg, ${product.gradient[0]}, ${product.gradient[1]})`,
+        }}
+        aria-hidden="true"
+      >
+        <span className="card-brand">{product.brand}</span>
+        <span>{product.emoji}</span>
+      </div>
+      <div className="card-body">
+        <h3 className="card-name">{product.name}</h3>
+        <p className="card-detail">{product.detail}</p>
+        <div className="card-price num">{money(product.price)}</div>
+
+        <div>
+          <div className="sizes-label" id={`sizes-${product.id}`}>
+            Select size
+          </div>
+          <div
+            className="sizes"
+            role="group"
+            aria-labelledby={`sizes-${product.id}`}
+          >
+            {product.sizes.map((size) => (
+              <button
+                key={size}
+                type="button"
+                className={`size-btn${selectedSize === size ? ' selected' : ''}`}
+                aria-pressed={selectedSize === size}
+                onClick={() => {
+                  setSelectedSize(size);
+                  setError('');
+                }}
+              >
+                {size}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="card-actions">
+          <button
+            type="button"
+            className="btn btn-primary btn-block"
+            onClick={handleAdd}
+          >
+            Add to cart
+          </button>
+          {error && (
+            <p className="hint" role="alert" style={{ color: 'var(--danger)' }}>
+              {error}
+            </p>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function CartDrawer({ open, onClose, cart, dispatch, onCheckout }) {
+  const [checkoutMode, setCheckoutMode] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [errors, setErrors] = useState({});
+  const [placed, setPlaced] = useState(false);
+
+  useEffect(() => {
+    if (!open) {
+      setCheckoutMode(false);
+      setPlaced(false);
+      setErrors({});
+    }
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  const lines = useMemo(
+    () =>
+      cart
+        .map((item) => {
+          const product = products.find((p) => p.id === item.id);
+          if (!product) return null;
+          return { ...item, product, lineTotal: product.price * item.qty };
+        })
+        .filter(Boolean),
+    [cart]
+  );
+
+  const subtotal = lines.reduce((sum, l) => sum + l.lineTotal, 0);
+  const count = cart.reduce((sum, i) => sum + i.qty, 0);
+
+  const validate = () => {
+    const next = {};
+    if (!name.trim()) next.name = 'Please enter your name.';
+    if (!email.trim()) {
+      next.email = 'Please enter your email.';
+    } else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) {
+      next.email = 'Please enter a valid email address.';
+    }
+    return next;
+  };
+
+  const handlePlaceOrder = (e) => {
+    e.preventDefault();
+    const next = validate();
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
+    setPlaced(true);
+    dispatch({ type: 'clear' });
+    setName('');
+    setEmail('');
+  };
+
+  if (!open) return null;
+
+  return (
+    <>
+      <div className="overlay" onClick={onClose} aria-hidden="true" />
+      <aside
+        className="drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart"
+      >
+        <div className="drawer-head">
+          <h2>Your cart {count > 0 && <span className="num">({count})</span>}</h2>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onClose}
+            aria-label="Close cart"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div className="drawer-body">
+          {placed ? (
+            <div className="success">
+              <span className="success-emoji" aria-hidden="true">🎉</span>
+              <h3>Thank you for your order!</h3>
+              <p style={{ color: 'var(--muted)' }}>
+                Your sneakers are on their way. A confirmation has been sent to
+                your inbox.
+              </p>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={onClose}
+              >
+                Continue shopping
+              </button>
+            </div>
+          ) : lines.length === 0 ? (
+            <div className="empty">
+              <span className="empty-emoji" aria-hidden="true">🛒</span>
+              <p>Your cart is empty. Pick a size and add a pair to get started.</p>
+              <button type="button" className="btn btn-outline" onClick={onClose}>
+                Browse sneakers
+              </button>
+            </div>
+          ) : (
+            lines.map((line) => (
+              <div className="cart-line" key={`${line.id}-${line.size}`}>
+                <div
+                  className="line-visual"
+                  style={{
+                    background: `linear-gradient(135deg, ${line.product.gradient[0]}, ${line.product.gradient[1]})`,
+                  }}
+                  aria-hidden="true"
+                >
+                  {line.product.emoji}
+                </div>
+                <div className="line-main">
+                  <div className="line-name">{line.product.name}</div>
+                  <div className="line-meta">
+                    Size {line.size} · {money(line.product.price)} each
+                  </div>
+                  <div className="line-controls">
+                    <div className="qty">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          dispatch({ type: 'dec', id: line.id, size: line.size })
+                        }
+                        disabled={line.qty <= 1}
+                        aria-label={`Decrease quantity of ${line.product.name} size ${line.size}`}
+                      >
+                        −
+                      </button>
+                      <span className="num" aria-live="polite">
+                        {line.qty}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          dispatch({ type: 'inc', id: line.id, size: line.size })
+                        }
+                        aria-label={`Increase quantity of ${line.product.name} size ${line.size}`}
+                      >
+                        +
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      className="remove-btn"
+                      onClick={() =>
+                        dispatch({ type: 'remove', id: line.id, size: line.size })
+                      }
+                    >
+                      Remove
+                    </button>
+                    <span className="line-total num">{money(line.lineTotal)}</span>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {!placed && lines.length > 0 && (
+          <div className="drawer-foot">
+            {checkoutMode ? (
+              <form onSubmit={handlePlaceOrder} noValidate>
+                <div className="field">
+                  <label htmlFor="checkout-name">Full name</label>
+                  <input
+                    id="checkout-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    onBlur={() => setErrors((prev) => ({ ...prev, ...validate() }))}
+                    className={errors.name ? 'invalid' : ''}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
+                    placeholder="Alex Morgan"
+                  />
+                  {errors.name && (
+                    <span className="error" id="name-error" role="alert">
+                      {errors.name}
+                    </span>
+                  )}
+                </div>
+                <div className="field">
+                  <label htmlFor="checkout-email">Email address</label>
+                  <input
+                    id="checkout-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    onBlur={() => setErrors((prev) => ({ ...prev, ...validate() }))}
+                    className={errors.email ? 'invalid' : ''}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
+                    placeholder="alex@example.com"
+                  />
+                  {errors.email && (
+                    <span className="error" id="email-error" role="alert">
+                      {errors.email}
+                    </span>
+                  )}
+                </div>
+                <div className="subtotal">
+                  <span className="label">Total</span>
+                  <span className="num">{money(subtotal)}</span>
+                </div>
+                <button type="submit" className="btn btn-primary btn-block">
+                  Place order
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-block"
+                  style={{ marginTop: 8 }}
+                  onClick={() => setCheckoutMode(false)}
+                >
+                  Back to cart
+                </button>
+              </form>
+            ) : (
+              <>
+                <div className="subtotal">
+                  <span className="label">Subtotal</span>
+                  <span className="num">{money(subtotal)}</span>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-block"
+                  onClick={() => setCheckoutMode(true)}
+                >
+                  Checkout
+                </button>
+              </>
+            )}
+          </div>
+        )}
+      </aside>
+    </>
+  );
+}
+
+export default function App() {
+  const [cart, dispatch] = useReducer(cartReducer, []);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [category, setCategory] = useState('All');
+  const [query, setQuery] = useState('');
+
+  const cartCount = cart.reduce((sum, i) => sum + i.qty, 0);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return products.filter((p) => {
+      const matchesCategory = category === 'All' || p.category === category;
+      const matchesQuery =
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q);
+      return matchesCategory && matchesQuery;
+    });
+  }, [category, query]);
+
+  const handleAdd = (id, size) => {
+    dispatch({ type: 'add', id, size });
+    setCartOpen(true);
+  };
+
+  return (
+    <>
+      <header className="header">
+        <div className="container header-inner">
+          <div className="brand">
+            <span className="brand-mark" aria-hidden="true">👟</span>
+            <span>Sole Society</span>
+          </div>
+          <div className="header-spacer" />
+          <div className="search">
+            <label htmlFor="search" className="sr-only">
+              Search sneakers
+            </label>
+            <input
+              id="search"
+              type="search"
+              placeholder="Search by name or brand…"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+          <button
+            type="button"
+            className="cart-btn"
+            onClick={() => setCartOpen(true)}
+            aria-label={`Open cart, ${cartCount} items`}
+          >
+            <span aria-hidden="true">🛒</span>
+            <span className="cart-badge num">{cartCount}</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="container">
+            <h1>
+              Find your <span className="accent">perfect pair</span>
+            </h1>
+            <p>
+              Curated sneakers for running, trails and everyday wear. Choose a
+              size and add to cart.
+            </p>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="container">
+            <div className="filters" role="group" aria-label="Filter by category">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`chip${category === cat ? ' active' : ''}`}
+                  aria-pressed={category === cat}
+                  onClick={() => setCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+
+            <div className="search" style={{ display: 'block', maxWidth: '100%', marginTop: 8 }}>
+              <label htmlFor="search-mobile" className="sr-only">
+                Search sneakers
+              </label>
+              <input
+                id="search-mobile"
+                type="search"
+                placeholder="Search by name or brand…"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </div>
+
+            {filtered.length === 0 ? (
+              <div className="empty">
+                <span className="empty-emoji" aria-hidden="true">🔍</span>
+                <p>No sneakers match your search. Try a different term or category.</p>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => {
+                    setQuery('');
+                    setCategory('All');
+                  }}
+                >
+                  Clear filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid">
+                {filtered.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onAdd={handleAdd}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-inner">
+          <div>
+            <div className="brand" style={{ marginBottom: 4 }}>
+              <span className="brand-mark" aria-hidden="true">👟</span>
+              <span>Sole Society</span>
+            </div>
+            <p>Comfort and performance, one step at a time.</p>
+          </div>
+          <nav className="footer-links" aria-label="Footer">
+            <a href="#top">Shipping</a>
+            <a href="#top">Returns</a>
+            <a href="#top">Size guide</a>
+            <a href="#top">Contact</a>
+          </nav>
+        </div>
+      </footer>
+
+      <CartDrawer
+        open={cartOpen}
+        onClose={() => setCartOpen(false)}
+        cart={cart}
+        dispatch={dispatch}
+        onCheckout={() => {}}
+      />
+    </>
+  );
+}
+```
+```jsx
+// filepath: src/main.jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+import './index.css';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+```
+### Core Shopping Flow & Interactions
+
+The page is built around a clear path from browsing to checkout, with every control giving immediate feedback.
+
+- **Product grid & size selection** – Each card shows the brand, name, price, and a gradient visual. You must pick a size before the "Add to cart" button works; otherwise a friendly error appears.
+- **Cart drawer** – Opens from the right with a dim overlay. Each line shows the chosen size, unit price, quantity controls, and line total. The subtotal updates live, and the header badge reflects total items.
+- **Checkout form** – Clicking "Checkout" reveals a name and email form with inline validation. A valid submission clears the cart and shows a thank-you message.
+- **Filtering & search** – Category chips and a search field narrow the product list instantly, with an empty state and a "Clear filters" button when nothing matches.
+---
+
+**Optimization Tip:** You can replace the product data in `src/data.js` with your own inventory, and adjust the color variables in `:root` to match your brand.

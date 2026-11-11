@@ -1,0 +1,1207 @@
+Here is the complete source code for the Kickstand sneaker storefront, a React + Vite single-page app with a product grid, size selection, and a slide-in cart panel.
+```jsx
+// filepath: src/data.js
+export const products = [
+  {
+    id: 'p1',
+    name: 'Aero Glide 2',
+    brand: 'Stride',
+    price: 129.0,
+    sizes: [7, 8, 9, 10, 11, 12],
+    imageLabel: 'AG',
+    accent: 'linear-gradient(135deg, #CF3338 0%, #F59E0B 100%)',
+  },
+  {
+    id: 'p2',
+    name: 'Court Classic',
+    brand: 'Baseline',
+    price: 89.5,
+    sizes: [6, 7, 8, 9, 10, 11],
+    imageLabel: 'CC',
+    accent: 'linear-gradient(135deg, #F59E0B 0%, #CF3338 100%)',
+  },
+  {
+    id: 'p3',
+    name: 'Trail Blazer X',
+    brand: 'Ridgeway',
+    price: 154.0,
+    sizes: [8, 9, 10, 11, 12, 13],
+    imageLabel: 'TB',
+    accent: 'linear-gradient(135deg, #9F1239 0%, #F59E0B 100%)',
+  },
+  {
+    id: 'p4',
+    name: 'Street Runner',
+    brand: 'Kickstand',
+    price: 99.0,
+    sizes: [6, 7, 8, 9, 10],
+    imageLabel: 'SR',
+    accent: 'linear-gradient(135deg, #F59E0B 0%, #9F1239 100%)',
+  },
+  {
+    id: 'p5',
+    name: 'Cloud Step Pro',
+    brand: 'Stride',
+    price: 142.5,
+    sizes: [7, 8, 9, 10, 11, 12, 13],
+    imageLabel: 'CS',
+    accent: 'linear-gradient(135deg, #CF3338 0%, #9F1239 100%)',
+  },
+  {
+    id: 'p6',
+    name: 'Retro High 88',
+    brand: 'Baseline',
+    price: 119.0,
+    sizes: [6, 7, 8, 9, 10, 11],
+    imageLabel: 'RH',
+    accent: 'linear-gradient(135deg, #F59E0B 0%, #CF3338 100%)',
+  },
+  {
+    id: 'p7',
+    name: 'Flex Knit Lite',
+    brand: 'Kickstand',
+    price: 109.0,
+    sizes: [7, 8, 9, 10, 11],
+    imageLabel: 'FK',
+    accent: 'linear-gradient(135deg, #9F1239 0%, #CF3338 100%)',
+  },
+  {
+    id: 'p8',
+    name: 'Summit Hiker',
+    brand: 'Ridgeway',
+    price: 168.0,
+    sizes: [8, 9, 10, 11, 12, 13],
+    imageLabel: 'SH',
+    accent: 'linear-gradient(135deg, #CF3338 0%, #F59E0B 100%)',
+  },
+];
+```
+
+```jsx
+// filepath: src/ProductCard.jsx
+import { useState } from 'react';
+
+export default function ProductCard({ product, selectedSize, onSelectSize, onAdd, hint }) {
+  const [hovered, setHovered] = useState(false);
+
+  const handleAdd = () => {
+    onAdd(product.id);
+  };
+
+  return (
+    <article
+      className="product-card"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <div
+        className="product-visual"
+        style={{ background: product.accent }}
+        aria-hidden="true"
+      >
+        <span className="product-visual-label">{product.imageLabel}</span>
+      </div>
+
+      <div className="product-body">
+        <p className="product-brand">{product.brand}</p>
+        <h3 className="product-name">{product.name}</h3>
+        <p className="product-price">${product.price.toFixed(2)}</p>
+
+        <div className="size-picker">
+          <span className="size-label">Size</span>
+          <div className="size-chips" role="group" aria-label={`Sizes for ${product.name}`}>
+            {product.sizes.map((size) => {
+              const active = selectedSize === size;
+              return (
+                <button
+                  key={size}
+                  type="button"
+                  className={`size-chip${active ? ' size-chip--active' : ''}`}
+                  aria-pressed={active}
+                  onClick={() => onSelectSize(product.id, size)}
+                >
+                  {size}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {hint && (
+          <p className="size-hint" role="alert">
+            Please choose a size first.
+          </p>
+        )}
+
+        <button
+          type="button"
+          className="btn btn-primary add-btn"
+          onClick={handleAdd}
+          disabled={!selectedSize}
+        >
+          {selectedSize ? `Add size ${selectedSize} to cart` : 'Select a size'}
+        </button>
+      </div>
+    </article>
+  );
+}
+```
+
+```jsx
+// filepath: src/CartPanel.jsx
+function CartLine({ line, onIncrease, onDecrease, onRemove }) {
+  const lineTotal = line.price * line.quantity;
+
+  return (
+    <li className="cart-line">
+      <div className="cart-line-visual" style={{ background: line.accent }} aria-hidden="true">
+        <span>{line.imageLabel}</span>
+      </div>
+
+      <div className="cart-line-info">
+        <p className="cart-line-brand">{line.brand}</p>
+        <p className="cart-line-name">{line.name}</p>
+        <p className="cart-line-size">Size {line.size}</p>
+        <p className="cart-line-unit">${line.price.toFixed(2)} each</p>
+
+        <div className="cart-line-controls">
+          <div className="stepper" role="group" aria-label={`Quantity for ${line.name}`}>
+            <button
+              type="button"
+              className="stepper-btn"
+              onClick={() => onDecrease(line.productId, line.size)}
+              aria-label={`Decrease quantity of ${line.name} size ${line.size}`}
+            >
+              −
+            </button>
+            <span className="stepper-value" aria-live="polite">
+              {line.quantity}
+            </span>
+            <button
+              type="button"
+              className="stepper-btn"
+              onClick={() => onIncrease(line.productId, line.size)}
+              aria-label={`Increase quantity of ${line.name} size ${line.size}`}
+            >
+              +
+            </button>
+          </div>
+
+          <button
+            type="button"
+            className="remove-btn"
+            onClick={() => onRemove(line.productId, line.size)}
+            aria-label={`Remove ${line.name} size ${line.size} from cart`}
+          >
+            Remove
+          </button>
+        </div>
+      </div>
+
+      <p className="cart-line-total">${lineTotal.toFixed(2)}</p>
+    </li>
+  );
+}
+
+export default function CartPanel({
+  open,
+  lines,
+  itemCount,
+  subtotal,
+  onClose,
+  onIncrease,
+  onDecrease,
+  onRemove,
+  onCheckout,
+}) {
+  return (
+    <>
+      <div
+        className={`cart-overlay${open ? ' cart-overlay--open' : ''}`}
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <aside
+        className={`cart-panel${open ? ' cart-panel--open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart"
+      >
+        <header className="cart-header">
+          <div>
+            <h2 className="cart-title">Your cart</h2>
+            <p className="cart-subtitle">
+              {itemCount === 0
+                ? 'No items yet'
+                : `${itemCount} item${itemCount === 1 ? '' : 's'}`}
+            </p>
+          </div>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onClose}
+            aria-label="Close cart"
+          >
+            ×
+          </button>
+        </header>
+
+        {lines.length === 0 ? (
+          <div className="cart-empty">
+            <div className="cart-empty-icon" aria-hidden="true">
+              👟
+            </div>
+            <p className="cart-empty-title">Your cart is empty</p>
+            <p className="cart-empty-text">
+              Pick a size on any sneaker and add it to get started.
+            </p>
+            <button type="button" className="btn btn-outline" onClick={onClose}>
+              Browse sneakers
+            </button>
+          </div>
+        ) : (
+          <>
+            <ul className="cart-lines">
+              {lines.map((line) => (
+                <CartLine
+                  key={`${line.productId}-${line.size}`}
+                  line={line}
+                  onIncrease={onIncrease}
+                  onDecrease={onDecrease}
+                  onRemove={onRemove}
+                />
+              ))}
+            </ul>
+
+            <footer className="cart-footer">
+              <div className="cart-total-row">
+                <span>Subtotal</span>
+                <span className="cart-total-value">${subtotal.toFixed(2)}</span>
+              </div>
+              <p className="cart-shipping-note">Shipping calculated at checkout.</p>
+              <button type="button" className="btn btn-primary checkout-btn" onClick={onCheckout}>
+                Checkout
+              </button>
+            </footer>
+          </>
+        )}
+      </aside>
+    </>
+  );
+}
+```
+
+```jsx
+// filepath: src/App.jsx
+import { useEffect, useMemo, useReducer, useState } from 'react';
+import { products } from './data.js';
+import ProductCard from './ProductCard.jsx';
+import CartPanel from './CartPanel.jsx';
+
+function cartReducer(state, action) {
+  switch (action.type) {
+    case 'add': {
+      const existing = state.find(
+        (line) => line.productId === action.productId && line.size === action.size
+      );
+      if (existing) {
+        return state.map((line) =>
+          line.productId === action.productId && line.size === action.size
+            ? { ...line, quantity: line.quantity + 1 }
+            : line
+        );
+      }
+      return [
+        ...state,
+        { productId: action.productId, size: action.size, quantity: 1 },
+      ];
+    }
+    case 'increase':
+      return state.map((line) =>
+        line.productId === action.productId && line.size === action.size
+          ? { ...line, quantity: line.quantity + 1 }
+          : line
+      );
+    case 'decrease':
+      return state
+        .map((line) =>
+          line.productId === action.productId && line.size === action.size
+            ? { ...line, quantity: line.quantity - 1 }
+            : line
+        )
+        .filter((line) => line.quantity > 0);
+    case 'remove':
+      return state.filter(
+        (line) => !(line.productId === action.productId && line.size === action.size)
+      );
+    case 'clear':
+      return [];
+    default:
+      return state;
+  }
+}
+
+export default function App() {
+  const [cart, dispatch] = useReducer(cartReducer, []);
+  const [selectedSizes, setSelectedSizes] = useState({});
+  const [cartOpen, setCartOpen] = useState(false);
+  const [sizeHint, setSizeHint] = useState(null);
+
+  // Close the cart panel with the Escape key.
+  useEffect(() => {
+    if (!cartOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setCartOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [cartOpen]);
+
+  const handleSelectSize = (productId, size) => {
+    setSelectedSizes((prev) => ({ ...prev, [productId]: size }));
+    setSizeHint((prev) => (prev === productId ? null : prev));
+  };
+
+  const handleAdd = (productId) => {
+    const size = selectedSizes[productId];
+    if (!size) {
+      setSizeHint(productId);
+      return;
+    }
+    dispatch({ type: 'add', productId, size });
+    setSizeHint(null);
+    setCartOpen(true);
+  };
+
+  const handleIncrease = (productId, size) =>
+    dispatch({ type: 'increase', productId, size });
+
+  const handleDecrease = (productId, size) =>
+    dispatch({ type: 'decrease', productId, size });
+
+  const handleRemove = (productId, size) =>
+    dispatch({ type: 'remove', productId, size });
+
+  const handleCheckout = () => {
+    // Simple in-memory checkout: clear the cart and close the panel.
+    dispatch({ type: 'clear' });
+    setCartOpen(false);
+  };
+
+  const lines = useMemo(
+    () =>
+      cart
+        .map((line) => {
+          const product = products.find((p) => p.id === line.productId);
+          if (!product) return null;
+          return {
+            productId: line.productId,
+            size: line.size,
+            quantity: line.quantity,
+            name: product.name,
+            brand: product.brand,
+            price: product.price,
+            accent: product.accent,
+            imageLabel: product.imageLabel,
+          };
+        })
+        .filter(Boolean),
+    [cart]
+  );
+
+  const itemCount = lines.reduce((sum, line) => sum + line.quantity, 0);
+  const subtotal = lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
+
+  return (
+    <div className="app">
+      <header className="site-header">
+        <div className="container header-inner">
+          <div className="brand-block">
+            <span className="brand-mark" aria-hidden="true">
+              👟
+            </span>
+            <div>
+              <h1 className="brand-name">Kickstand</h1>
+              <p className="brand-tagline">Sneakers that keep you moving.</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="btn btn-primary cart-btn"
+            onClick={() => setCartOpen(true)}
+            aria-label={`Open cart, ${itemCount} item${itemCount === 1 ? '' : 's'}`}
+          >
+            <span aria-hidden="true">🛒</span>
+            <span className="cart-btn-label">Cart</span>
+            <span className="cart-badge">{itemCount}</span>
+          </button>
+        </div>
+      </header>
+
+      <main className="container main-content">
+        <section className="hero" aria-labelledby="hero-heading">
+          <p className="hero-eyebrow">New season drop</p>
+          <h2 id="hero-heading" className="hero-heading">
+            Find your perfect pair
+          </h2>
+          <p className="hero-text">
+            Eight hand-picked silhouettes, sizes 6–13. Choose a size, add to cart,
+            and check out in seconds.
+          </p>
+        </section>
+
+        <section aria-labelledby="grid-heading">
+          <div className="section-head">
+            <h2 id="grid-heading" className="section-title">
+              Shop all sneakers
+            </h2>
+            <p className="section-count">{products.length} styles</p>
+          </div>
+
+          <div className="product-grid">
+            {products.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                selectedSize={selectedSizes[product.id]}
+                onSelectSize={handleSelectSize}
+                onAdd={handleAdd}
+                hint={sizeHint === product.id}
+              />
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-inner">
+          <p>© {new Date().getFullYear()} Kickstand. All rights reserved.</p>
+          <p className="footer-note">Free returns within 30 days.</p>
+        </div>
+      </footer>
+
+      <CartPanel
+        open={cartOpen}
+        lines={lines}
+        itemCount={itemCount}
+        subtotal={subtotal}
+        onClose={() => setCartOpen(false)}
+        onIncrease={handleIncrease}
+        onDecrease={handleDecrease}
+        onRemove={handleRemove}
+        onCheckout={handleCheckout}
+      />
+    </div>
+  );
+}
+```
+
+```css
+/* filepath: src/index.css */
+:root {
+  --bg: #FFF8F5;
+  --surface: #FFFFFF;
+  --text: #2A1A18;
+  --muted: #8A6E69;
+  --border: #F1DDD6;
+  --primary: #CF3338;
+  --primary-hover: #B82B30;
+  --accent: #F59E0B;
+  --danger: #9F1239;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(42, 26, 24, 0.06), 0 4px 12px rgba(42, 26, 24, 0.06);
+  --shadow-lift: 0 6px 20px rgba(42, 26, 24, 0.12);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+  max-width: 65ch;
+}
+
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.brand-mark {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-tagline {
+  font-size: 0.875rem;
+  color: var(--muted);
+  max-width: none;
+}
+
+.cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  white-space: nowrap;
+}
+
+.cart-btn-label {
+  font-weight: 600;
+}
+
+.cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-primary:disabled {
+  background: var(--border);
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--bg);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ---------- Main / hero ---------- */
+.main-content {
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-8);
+}
+
+.hero {
+  margin-bottom: var(--space-7);
+}
+
+.hero-eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: var(--space-2);
+}
+
+.hero-heading {
+  margin-bottom: var(--space-3);
+}
+
+.hero-text {
+  color: var(--muted);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.section-title {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+}
+
+.section-count {
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Product grid ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-5);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+
+.product-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+}
+
+.product-visual-label {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.04em;
+}
+
+.product-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  flex: 1;
+}
+
+.product-brand {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.product-name {
+  font-size: 1.125rem;
+}
+
+.product-price {
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.size-picker {
+  margin-top: var(--space-2);
+}
+
+.size-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: var(--space-2);
+}
+
+.size-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.size-chip {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.size-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.size-chip--active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.size-chip--active:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #ffffff;
+}
+
+.size-hint {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.add-btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* ---------- Cart overlay + panel ---------- */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 26, 24, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 30;
+}
+
+.cart-overlay--open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(420px, 100vw);
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -8px 0 24px rgba(42, 26, 24, 0.12);
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-panel--open {
+  transform: translateX(0);
+}
+
+.cart-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-title {
+  font-size: 1.25rem;
+}
+
+.cart-subtitle {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.cart-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+}
+
+.cart-empty-icon {
+  font-size: 2.5rem;
+}
+
+.cart-empty-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.cart-empty-text {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.cart-lines {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.cart-line {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-line:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.cart-line-visual {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.cart-line-info {
+  min-width: 0;
+}
+
+.cart-line-brand {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.cart-line-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cart-line-size {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.cart-line-unit {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-line-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.stepper-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.stepper-btn:hover {
+  background: var(--bg);
+  color: var(--primary);
+}
+
+.stepper-value {
+  min-width: 32px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.remove-btn {
+  border: none;
+  background: none;
+  padding: var(--space-1) 0;
+  color: var(--danger);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.remove-btn:hover {
+  color: var(--primary-hover);
+}
+
+.cart-line-total {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.cart-footer {
+  border-top: 1px solid var(--border);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cart-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.cart-total-value {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.cart-shipping-note {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.checkout-btn {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-5);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.footer-note {
+  color: var(--muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 640px) {
+  .container {
+    padding: 0 var(--space-5);
+  }
+
+  .main-content {
+    padding-top: var(--space-8);
+  }
+}
+
+@media (min-width: 768px) {
+  .header-inner {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+
+  .brand-name {
+    font-size: 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-grid {
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 480px) {
+  .cart-btn-label {
+    display: none;
+  }
+
+  .cart-line {
+    grid-template-columns: 48px 1fr;
+  }
+
+  .cart-line-total {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+```
+
+The app includes a sticky header with a live cart badge, a responsive grid of eight sneakers, and a slide-in cart panel. Each product card requires a size selection before adding to cart, and the cart lines show the chosen size with quantity steppers and a running subtotal.

@@ -1,0 +1,18 @@
+[0001      13ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=K1 mechanics_only=False
+[0002      14ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      14ms controller ctx-main   -       ] playbook_inject: names=['K1:R-assets', 'K1:R-imports', 'K1:R-safety', 'K1:R-state', 'K1:R-responsive', 'K1:R-format'] tokens=1891
+[0004      24ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      25ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006   38139ms coder      ctx-main   code    ] model_call_end: call=0001 in=4009 out=6043 done=stop Nonems est_err=-425
+[0007   38140ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0008   38140ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0009   38140ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0010   71021ms coder      ctx-main   code    ] model_call_end: call=0002 in=10098 out=6043 done=stop Nonems est_err=-1040
+[0011   71022ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0012   71022ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0013   71022ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0014  104290ms controller ctx-main   -       ] note
+[0015  104292ms coder      ctx-main   code    ] model_call_end: call=0003 in=16187 out=6043 done=stop Nonems est_err=-1655
+[0016  104292ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0017  104426ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 133ms
+[0018  104429ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=extract

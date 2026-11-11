@@ -110,32 +110,46 @@ def a2_details(root: Path) -> list[dict]:
                 plan_ok = True
             except Exception:
                 plan_ok = False
-        planned = [f.get("path") for f in (plan.get("files") or []) if f.get("path")]
+        def _p(f):
+            return f if isinstance(f, str) else (f or {}).get("path")
+        planned = [x for x in (_p(f) for f in (plan.get("files") or [])) if x]
+        comps = plan.get("components") or []
+        must = plan.get("must_have") or []
+        # a plan that only names a directory (or nothing) is a placeholder, not a design
+        placeholder = all(p.rstrip("/") in ("", "src") for p in planned) and not comps
         src = d / "final" / "src"
-        written = sorted(p.name for p in src.glob("*") if p.is_file()) if src.exists() else []
-        written_rel = {f"src/{n}" for n in written}
-        missing = [p for p in planned if p not in written_rel]
+        written = (sorted(f"src/{p.relative_to(src).as_posix()}"
+                          for p in src.rglob("*") if p.is_file())
+                   if src.exists() else [])
+        missing = [p for p in planned if p not in set(written)]
         attempts, repaired = [], None
         for line in (d / "trace.jsonl").read_text(errors="replace").splitlines():
             try:
                 e = json.loads(line)
             except Exception:
                 continue
-            if e["type"] == "check_result" and e.get("first_errors"):
-                err = re.sub(r"\s+", " ", str(e["first_errors"][0]))[:150]
-                attempts.append({"attempt": e.get("attempt"), "stage": e.get("stage_failed"),
-                                 "error": err})
-        # did a later attempt build after an earlier build/runtime failure?
-        if len(attempts) >= 2 and attempts[-1]["stage"] in ("ok", None):
-            repaired = "recovered"
-        elif any(a["stage"] == "build" for a in attempts):
-            repaired = "build error never cleared"
+            if e["type"] == "check_result":
+                err = e.get("first_errors") or [""]
+                attempts.append({"attempt": e.get("attempt"),
+                                 "stage": e.get("stage_failed") or "ok",
+                                 "ok": bool(e.get("build_ok") and e.get("gate_ok")
+                                            and e.get("runtime_ok", True)),
+                                 "error": re.sub(r"\s+", " ", str(err[0]))[:150]})
+        # did a later attempt succeed after an earlier failure?
+        fails = [a for a in attempts if not a["ok"]]
+        if fails and attempts and attempts[-1]["ok"] and len(attempts) > 1:
+            repaired = f"fixed on attempt {attempts[-1]['attempt']} ({fails[-1]['stage']} cleared)"
+        elif fails:
+            repaired = f"{fails[-1]['stage']} never cleared"
         out.append({
             "task": rec.get("task_id"), "trial": rec.get("trial"),
             "status": rec.get("status"), "valid": rec.get("valid"),
             "plan_ok": plan_ok, "planned": planned, "missing": missing,
+            "components": len(comps), "must_have": len(must),
+            "placeholder_plan": placeholder,
             "written": written, "attempts": attempts, "repair": repaired,
             "smoke": f"{rec.get('smoke_score')}/{rec.get('smoke_applicable')}",
+            "smoke_detail": (rec.get("smoke_detail") or {}),
         })
     return out
 
@@ -224,13 +238,15 @@ def main(argv=None) -> int:
     a2 = a2_details(root)
     if a2:
         print("### A2 specifics — plan, architecture, repair")
-        print("| task | trial | status | plan JSON | planned | missing from build | attempts "
-              "(stage) | repair | smoke |")
-        print("|---|---|---|---|---|---|---|---|---|")
+        print("| task | trial | status | plan JSON | placeholder plan | components | must_have | "
+              "planned files | written | planned-missing | attempts (stage) | repair | smoke |")
+        print("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for d in a2:
             att = "; ".join(f"a{a['attempt']}:{a['stage']}" for a in d["attempts"]) or "-"
             print(f"| {d['task']} | {d['trial']} | {d['status']} | "
-                  f"{'valid' if d['plan_ok'] else 'INVALID'} | {len(d['planned'])} | "
+                  f"{'valid' if d['plan_ok'] else 'INVALID'} | "
+                  f"{'YES' if d['placeholder_plan'] else 'no'} | {d['components']} | "
+                  f"{d['must_have']} | {len(d['planned'])} | {len(d['written'])} | "
                   f"{len(d['missing'])} | {att} | {d['repair'] or '-'} | {d['smoke']} |")
         print()
         for d in a2:
@@ -243,7 +259,7 @@ def main(argv=None) -> int:
     print("### K1 vs A1 (hosted)")
     print("| arm | runs | valid | mean smoke_fraction | USD | tokens in | min |")
     print("|---|---|---|---|---|---|---|")
-    for a in [x for x in ("A1", "K1") if any(r["arm"] == a for r in rows)]:
+    for a in [x for x in ("A1", "K1") if any(r["arm"] == x for r in rows)]:
         s = stats([r for r in rows if r["arm"] == a])
         print(f"| {a} | {s['runs']} | {s['valid']} | {s['mean_fraction']:.4f} | "
               f"${s['usd']:.6f} | {s['tokens_in']} | {s['minutes']:.2f} |")

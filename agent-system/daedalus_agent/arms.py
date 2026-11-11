@@ -83,6 +83,9 @@ class RunOpts:
     npm: str = "npm"
     nm_cache: Path | None = None
     run_set: str | None = None
+    # Stage 12: "ollama" (default, version-pinned) or "openrouter" (hosted condition).
+    backend: str = "ollama"
+    condition: str | None = None
 
 
 @dataclass
@@ -91,7 +94,7 @@ class RunState:
     run_dir: Path
     tracer: Tracer
     route: dict
-    version: str
+    version: str | None
     mechanics_only: bool
     runner: ModelRunner | None = None
     budgets: Budgets | None = None
@@ -117,6 +120,9 @@ def run_arm(opts: RunOpts) -> dict:
             f"run directory already exists and is not empty: {run_dir}")
     run_dir.mkdir(parents=True, exist_ok=True)
     tracer = Tracer(run_dir, run_id, opts.arm, task["id"], trial, echo=opts.echo)
+    # Stage 12: the hosted client emits provider events into this run's trace.
+    if hasattr(opts.client, "tracer"):
+        opts.client.tracer = tracer
 
     route = router_mod.route(task["prompt"])
     has_ph, ph_names = router_mod.selected_has_placeholder(route["playbooks"])
@@ -136,7 +142,12 @@ def run_arm(opts: RunOpts) -> dict:
             f"run refused: selected placeholder playbooks {ph_names} and --allow-placeholders "
             f"was not set")
 
-    version = _version_or_raise(opts.client, opts.config.ollama_version_pin)
+    # Stage 12: the Ollama version pin applies to the local path only. On the hosted path the
+    # provider/model string is logged per call instead (and a change raises a warning event).
+    if getattr(opts, "backend", "ollama") != "ollama":
+        version = None
+    else:
+        version = _version_or_raise(opts.client, opts.config.ollama_version_pin)
     _emit_run_start(tracer, opts, route, version, mechanics_only)
 
     budgets = Budgets(opts.config, tracer=tracer)
@@ -182,14 +193,19 @@ def _version_or_raise(client, pin: str) -> str:
 
 def _emit_run_start(tracer, opts, route, version, mechanics_only):
     from . import config as cfgmod
+    hosted = getattr(opts, "backend", "ollama") != "ollama"
+    extra = ({"backend": opts.backend, "condition": opts.condition,
+              "hosted_model": opts.config.model} if hosted else {})
     tracer.event("run_start", agent="controller", model=opts.config.model,
                  options=opts.config.options, seed=opts.trial,
-                 ollama_version=version, ollama_version_pin=opts.config.ollama_version_pin,
+                 ollama_version=version if not hosted else None,
+                 ollama_version_pin=None if hosted else opts.config.ollama_version_pin,
                  mechanics_only=mechanics_only,
                  config_hashes=cfgmod.manifest_hashes(),
                  task_sha256=cfgmod.sha256_text(opts.task["prompt"]),
                  playbook_hashes={p: cfgmod.sha256_file(cfgmod.playbook_path(p))
-                                  for p in route["playbooks"]})
+                                  for p in route["playbooks"]},
+                 **extra)
     tracer.event("router_decision", agent="router", playbooks=route["playbooks"],
                  site_type=route["site_type"], matched=route["matched_keywords"],
                  scores=route["scores"])
@@ -745,6 +761,25 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
             "ollama_version_pin": opts.config.ollama_version_pin,
             "trace": "trace.jsonl", "summary": "summary.json",
         })
+    if getattr(opts, "backend", "ollama") != "ollama":
+        # Stage 12: hosted accounting, aggregated from the per-call events.
+        hosted_calls = [e for e in read_events(run_dir / "trace.jsonl")
+                        if e.get("type") == "model_call_end" and e.get("hosted")]
+        record["backend"] = opts.backend
+        record["condition"] = opts.condition
+        record["ollama_version"] = None
+        record["hosted"] = {
+            "providers": sorted({(c["hosted"].get("provider") or "?") for c in hosted_calls}),
+            "models": sorted({(c["hosted"].get("model") or "?") for c in hosted_calls}),
+            "reasoning_tokens": sum(int(c["hosted"].get("reasoning_tokens") or 0)
+                                    for c in hosted_calls),
+            "cost_usd": round(sum(float(c["hosted"].get("cost_usd") or 0)
+                                  for c in hosted_calls), 6),
+            "cost_unreported_calls": sum(1 for c in hosted_calls
+                                         if c["hosted"].get("cost_usd") is None),
+            "truncated_calls": sum(1 for c in hosted_calls if c["hosted"].get("truncated")),
+            "calls": len(hosted_calls),
+        }
     results_mod.write_json_once(run_dir / "trial.json", record, tracer=tracer)
 
     if state.mechanics_only:

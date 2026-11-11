@@ -1,0 +1,558 @@
+// filepath: src/data.js
+export const projects = [
+  { id: 'p1', title: 'Harbour Dawn', category: 'Landscape', emoji: '🌅', blurb: 'Blue-hour long exposures along the old pier.', tags: ['Landscape', 'Long exposure'] },
+  { id: 'p2', title: 'Nadia & Tom', category: 'Wedding', emoji: '💍', blurb: 'A quiet courtyard ceremony, 120 guests, one golden hour.', tags: ['Wedding', 'Documentary'] },
+  { id: 'p3', title: 'Studio No. 4', category: 'Portrait', emoji: '📸', blurb: 'Editorial headshots for a design studio rebrand.', tags: ['Portrait', 'Editorial'] },
+  { id: 'p4', title: 'Market Mornings', category: 'Street', emoji: '🧺', blurb: 'Six weeks of Saturday markets, shot on 35mm.', tags: ['Street', 'Film'] },
+  { id: 'p5', title: 'Kite & Co.', category: 'Product', emoji: '🪁', blurb: 'Catalogue stills for a small kite maker.', tags: ['Product', 'Studio'] },
+  { id: 'p6', title: 'Ridge Trail', category: 'Landscape', emoji: '⛰️', blurb: 'Three-day hike documented for a trail guide.', tags: ['Landscape', 'Travel'] },
+  { id: 'p7', title: 'The Bakery Window', category: 'Street', emoji: '🥐', blurb: 'Morning light and steam, one lens, no flash.', tags: ['Street', 'Available light'] },
+  { id: 'p8', title: 'Aisha, Dancer', category: 'Portrait', emoji: '🩰', blurb: 'Movement study in a blacked-out rehearsal room.', tags: ['Portrait', 'Movement'] }
+];
+
+export const services = [
+  { id: 's1', name: 'Portrait session', price: 180, unit: 'per session', detail: '90 minutes, one location, 25 edited images.' },
+  { id: 's2', name: 'Wedding day', price: 1450, unit: 'per day', detail: 'Full day coverage, second shooter, 400+ edited images.' },
+  { id: 's3', name: 'Product & catalogue', price: 320, unit: 'per half day', detail: 'Studio lighting, white or styled background, retouching.' },
+  { id: 's4', name: 'Event coverage', price: 240, unit: 'per hour', detail: 'Conferences, launches and openings. Two-hour minimum.' }
+];
+
+export const skills = [
+  'Natural light', 'Studio strobe', '35mm film', 'Lightroom', 'Capture One',
+  'Colour grading', 'Retouching', 'Drone (A2 CofC)', 'Location scouting', 'Print prep'
+];
+
+export const timeline = [
+  { id: 't1', year: '2016', title: 'First paid commission', text: 'A friend\u2019s bakery opening, shot on a borrowed camera.' },
+  { id: 't2', year: '2019', title: 'Went full time freelance', text: 'Left a studio assistant role to take on my own clients.' },
+  { id: 't3', year: '2022', title: 'First solo exhibition', text: 'Twenty prints from the Market Mornings series.' },
+  { id: 't4', year: '2025', title: 'Teaching workshops', text: 'Small-group natural light workshops, four per year.' }
+];
+</｜DSML｜ parameter>
+// filepath: src/App.jsx
+import React, { useState } from 'react';
+import { projects, services, skills, timeline } from './data';
+
+class ErrorBoundary extends React.Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    return this.state.failed
+      ? <p className="container">Something went wrong. We are looking into it, please try again later.</p>
+      : this.props.children;
+  }
+}
+
+const money = (n) => '$' + Number(n ?? 0).toFixed(2);
+
+const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+function Main() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [filter, setFilter] = useState('All');
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [errors, setErrors] = useState({});
+  const [sent, setSent] = useState(false);
+
+  const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)))];
+  const visible = filter === 'All' ? projects : projects.filter((p) => p.category === filter);
+
+  const validate = (values) => {
+    const next = {};
+    if (!values.name.trim()) next.name = 'Please enter your name.';
+    if (!values.email.trim()) next.email = 'Please enter your email address.';
+    else if (!emailPattern.test(values.email.trim())) next.email = 'Please enter a valid email address.';
+    if (!values.message.trim()) next.message = 'Please tell me a little about the shoot.';
+    else if (values.message.trim().length < 10) next.message = 'Please write at least 10 characters.';
+    return next;
+  };
+
+  const change = (field) => (e) => {
+    const values = { ...form, [field]: e.target.value };
+    setForm(values);
+    if (errors[field]) setErrors(validate(values));
+  };
+
+  const blur = (field) => () => setErrors(validate(form));
+
+  const submit = (e) => {
+    e.preventDefault();
+    const found = validate(form);
+    setErrors(found);
+    if (Object.keys(found).length === 0) {
+      setSent(true);
+      setForm({ name: '', email: '', message: '' });
+    }
+  };
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="container header-inner">
+          <a className="brand" href="#top" onClick={closeMenu}>Sara Malik</a>
+          <button
+            type="button"
+            className="menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls="main-nav"
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            {menuOpen ? 'Close' : 'Menu'}
+          </button>
+          <nav id="main-nav" className={menuOpen ? 'nav open' : 'nav'}>
+            <a href="#about" onClick={closeMenu}>About</a>
+            <a href="#work" onClick={closeMenu}>Work</a>
+            <a href="#services" onClick={closeMenu}>Services</a>
+            <a href="#skills" onClick={closeMenu}>Skills</a>
+            <a href="#journey" onClick={closeMenu}>Journey</a>
+            <a href="#contact" onClick={closeMenu}>Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="top">
+        <section className="hero">
+          <div className="container hero-inner">
+            <p className="eyebrow">Freelance photographer · Available for bookings</p>
+            <h1>Sara Malik</h1>
+            <p className="lead">
+              I photograph people, places and small businesses in honest, unhurried light —
+              and hand you a gallery you actually want to print.
+            </p>
+            <div className="actions">
+              <a className="btn primary" href="#contact">Book a shoot</a>
+              <a className="btn secondary" href="#work">See the work</a>
+            </div>
+            <div className="hero-visual" aria-hidden="true">
+              <span>🌤️</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="section">
+          <div className="container">
+            <h2>About</h2>
+            <p>
+              I have been photographing full time since 2019, working from a small studio and
+              a lot of very early mornings outdoors. Most of my clients come to me for portraits,
+              weddings and product work, and most of them stay for years.
+            </p>
+            <p>
+              My approach is simple: plan properly, then stay out of the way. I shoot digital for
+              speed and 35mm film when the light deserves it, and every gallery is colour graded
+              by hand rather than by preset.
+            </p>
+            <ul className="facts">
+              <li><strong>Based in</strong> Bristol, working across the UK</li>
+              <li><strong>Typical turnaround</strong> 10 working days</li>
+              <li><strong>Deliverables</strong> Online gallery plus print-ready files</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="work" className="section alt">
+          <div className="container">
+            <h2>Selected work</h2>
+            <p className="muted">Filter the gallery by category.</p>
+            <div className="filters" role="group" aria-label="Filter projects by category">
+              {categories.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  className={c === filter ? 'chip active' : 'chip'}
+                  aria-pressed={c === filter}
+                  onClick={() => setFilter(c)}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+            {visible.length === 0 ? (
+              <p>Nothing here yet.</p>
+            ) : (
+              <div className="grid">
+                {visible.map((p) => (
+                  <article className="card" key={p.id}>
+                    <div className="thumb" aria-hidden="true">{p.emoji}</div>
+                    <h3>{p.title}</h3>
+                    <p className="muted small">{p.blurb}</p>
+                    <ul className="tags">
+                      {p.tags.map((t) => <li key={t}>{t}</li>)}
+                    </ul>
+                    <a className="btn secondary small-btn" href="#contact">Enquire about this</a>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section id="services" className="section">
+          <div className="container">
+            <h2>Services</h2>
+            <div className="grid">
+              {services.map((s) => (
+                <article className="card" key={s.id}>
+                  <h3>{s.name}</h3>
+                  <p className="price">{money(s.price)} <span className="muted small">{s.unit}</span></p>
+                  <p className="muted small">{s.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" className="section alt">
+          <div className="container">
+            <h2>Skills &amp; kit</h2>
+            <ul className="chips">
+              {skills.map((s) => <li className="chip static" key={s}>{s}</li>)}
+            </ul>
+          </div>
+        </section>
+
+        <section id="journey" className="section">
+          <div className="container">
+            <h2>Journey</h2>
+            <ol className="timeline">
+              {timeline.map((t) => (
+                <li key={t.id}>
+                  <span className="year">{t.year}</span>
+                  <div>
+                    <h3>{t.title}</h3>
+                    <p className="muted small">{t.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="contact" className="section alt">
+          <div className="container contact-grid">
+            <div>
+              <h2>Contact</h2>
+              <p>Tell me the date, the place and roughly what you have in mind. I reply within two working days.</p>
+              <ul className="contact-list">
+                <li><a href="mailto:hello@saramalik.photo">hello@saramalik.photo</a></li>
+                <li><a href="tel:+441179000000">+44 117 900 0000</a></li>
+                <li><a href="https://instagram.com" rel="noreferrer">Instagram</a></li>
+                <li><a href="https://vimeo.com" rel="noreferrer">Vimeo</a></li>
+              </ul>
+            </div>
+            <div className="card form-card">
+              {sent ? (
+                <div className="success" role="status">
+                  <h3>Thanks — your message is on its way.</h3>
+                  <p className="muted small">I will get back to you at the email address you gave.</p>
+                  <button type="button" className="btn secondary" onClick={() => setSent(false)}>Send another message</button>
+                </div>
+              ) : (
+                <form onSubmit={submit} noValidate>
+                  <div className="field">
+                    <label htmlFor="name">Name <span className="req">*</span></label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      value={form.name}
+                      onChange={change('name')}
+                      onBlur={blur('name')}
+                      aria-invalid={Boolean(errors.name)}
+                    />
+                    {errors.name && <p className="error" role="alert">{errors.name}</p>}
+                  </div>
+                  <div className="field">
+                    <label htmlFor="email">Email <span className="req">*</span></label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={form.email}
+                      onChange={change('email')}
+                      onBlur={blur('email')}
+                      aria-invalid={Boolean(errors.email)}
+                    />
+                    {errors.email && <p className="error" role="alert">{errors.email}</p>}
+                  </div>
+                  <div className="field">
+                    <label htmlFor="message">Message <span className="req">*</span></label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows="5"
+                      value={form.message}
+                      onChange={change('message')}
+                      onBlur={blur('message')}
+                      aria-invalid={Boolean(errors.message)}
+                    />
+                    {errors.message && <p className="error" role="alert">{errors.message}</p>}
+                  </div>
+                  <button type="submit" className="btn primary">Send message</button>
+                </form>
+              )}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-inner">
+          <p className="muted small">© {new Date().getFullYear()} Sara Malik Photography, Bristol.</p>
+          <p className="muted small"><a href="#top">Back to top</a></p>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <Main />
+    </ErrorBoundary>
+  );
+}
+</｜DSML｜ parameter>
+// filepath: src/index.css
+:root {
+  --bg: #FAF6F1;
+  --surface: #FFFFFF;
+  --text: #2B1D14;
+  --muted: #7A6656;
+  --border: #E8DCCB;
+  --primary: #8B5A2B;
+  --primary-hover: #734A22;
+  --accent: #D97706;
+  --danger: #B91C1C;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+img, svg, video { max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
+h3 { font-size: 1.125rem; font-weight: 600; }
+p { margin: 0 0 16px; max-width: 65ch; }
+a { color: var(--primary); }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.price { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.brand { font-weight: 700; text-decoration: none; color: var(--text); font-size: 1.125rem; }
+.menu-btn {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  transition: background 0.15s, transform 0.15s;
+  cursor: pointer;
+}
+.menu-btn:hover { transform: translateY(-1px); background: var(--bg); }
+.menu-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.nav { display: none; width: 100%; flex-direction: column; gap: 4px; padding-bottom: 8px; }
+.nav.open { display: flex; }
+.nav a {
+  display: block;
+  min-height: 40px;
+  padding: 8px 4px;
+  text-decoration: none;
+  color: var(--text);
+  border-radius: 8px;
+}
+.nav a:hover { color: var(--primary); }
+
+.hero { padding: 40px 0; }
+.hero-inner { display: grid; gap: 24px; }
+.eyebrow { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.lead { font-size: 1.125rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-visual {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  font-size: 3rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.15s, border-color 0.15s;
+  cursor: pointer;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.btn.primary { background: var(--primary); color: #FFFFFF; }
+.btn.primary:hover { background: var(--primary-hover); }
+.btn.secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn.secondary:hover { border-color: var(--primary); color: var(--primary); }
+.small-btn { font-size: 14px; padding: 8px 16px; }
+
+.section { padding: 40px 0; }
+.section.alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.facts li { border-left: 3px solid var(--accent); padding-left: 12px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
+.chip {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  transition: background 0.15s, transform 0.15s, border-color 0.15s;
+  cursor: pointer;
+}
+.chip:hover { transform: translateY(-1px); border-color: var(--primary); }
+.chip:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.chip.active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+.chip.static { cursor: default; }
+.chip.static:hover { transform: none; border-color: var(--border); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: transform 0.15s, box-shadow 0.15s;
+  max-width: 100%;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
+.thumb {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, var(--border), var(--accent));
+}
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 16px; }
+.tags li {
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
+
+.timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.timeline li { display: grid; gap: 4px; border-left: 3px solid var(--primary); padding-left: 16px; }
+.year { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--primary); }
+
+.contact-grid { display: grid; gap: 24px; }
+.contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.contact-list a { min-height: 40px; display: inline-flex; align-items: center; }
+
+.form-card { padding: 24px; }
+.field { margin-bottom: 16px; display: grid; gap: 4px; }
+.field label { font-weight: 600; font-size: 14px; }
+.req { color: var(--danger); }
+.field input, .field textarea {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.error { color: var(--danger); font-size: 14px; margin: 0; }
+.success h3 { margin-bottom: 8px; }
+
+.site-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 24px 0; }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.footer-inner p { margin: 0; }
+
+@media (min-width: 640px) {
+  .hero { padding: 64px 0; }
+  .section { padding: 64px 0; }
+  .hero-inner { grid-template-columns: 1.4fr 1fr; align-items: center; }
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 768px) {
+  .menu-btn { display: none; }
+  .nav { display: flex; flex-direction: row; width: auto; gap: 16px; padding-bottom: 0; }
+  .nav a { padding: 8px 8px; }
+  .timeline li { grid-template-columns: 80px 1fr; align-items: start; }
+}
+</｜DSML｜ parameter>
+// filepath: src/main.jsx
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App';
+import './index.css';
+
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+</｜DSML｜ parameter>
+// filepath: index.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sara Malik — Freelance Photographer</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+</｜DSML｜ parameter>

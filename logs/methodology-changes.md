@@ -623,3 +623,50 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
   for 61 runs; EVIDENCE.md, REPRODUCE.md and run-manifest.json updated; evidence zip rebuilt.
   **Tuning iteration 1 of 2 is now used.**
 - DATE: 2026-11-11.
+
+## 2026-11-11 -- Stage 12: hosted condition `hosted-deepseek-v4.1-flash` (a separate condition)
+- PRE-REGISTERED FIRST: `evaluation_agent/dev-sweep-plan-addendum-6.md` (+`.sha256`, commit dd127e0,
+  re-hashed to ce8be3243d4f4546f7e6aad88494e8fe0fd5e249d2b1f722953af3ce56bc80c9 after the pre-run
+  correction below) was committed **before any API call**.
+- CONDITION: `deepseek/deepseek-v4.1-flash` via OpenRouter, POST /api/v1/chat/completions; arms
+  B/A1/A2/K1; tasks dev-ecom-V1, dev-ecom-V2, dev-portfolio-1; trials 1-2 = **24 runs**; everything
+  except the model held at the local settings (same prompts, router, playbooks, K1 pack, `check()`,
+  `smoke_v2`, repair loop, `set=dev`). Hard cap `--max-usd 3`.
+- ISOLATION: results go to `agent-system/runs-hosted/deepseek-v4.1-flash/<arm>/<task>/trial-N`, a
+  **sibling** of `agent-system/runs/`. The local report tools glob `runs/*/*/trial-*` and cannot see
+  it; `stage12_hosted_report.py` reads only `runs-hosted/`. Tests assert both directions. Nothing in
+  this stage is pooled with the local 7B numbers.
+- NEW CODE (the local path is untouched): `daedalus_agent/hosted_client.py` (OpenAI-compatible
+  client: body-only dumps, content-only parsing, provider/cost/reasoning/latency per call, a
+  CostLedger enforcing `--max-usd` before the next call, max two transport retries with backoff, no
+  silent 4xx retry, explicit logged fallbacks for a rejected optional parameter);
+  `ChatResponse.hosted`; `ModelRunner` logs it; `arms.py` skips the Ollama version pin on this path
+  and records `backend`/`condition`; `cli.py` gains `--backend/--model/--max-usd/--runs-root/
+  --condition` and pauses gracefully on the cap; `evaluation_agent/stage12_hosted_report.py`; the
+  gallery gains a labelled hosted section.
+- PRE-RUN CORRECTION (before any usable result): the endpoint's default reasoning effort is `high`
+  and reasoning counts against `max_tokens`. At `max_tokens 16000` the first cell produced 14,756
+  reasoning tokens and 1.2k tokens of code cut mid-file (`length`); a completed B run had 3/3 calls
+  truncated (39,744 reasoning tokens); effort `low` still truncated. The condition therefore runs
+  with `reasoning: {"effort": "none"}` (0 reasoning tokens, `finish_reason=stop`) and the 16,000
+  floor unchanged. **All hosted numbers describe the model with reasoning disabled.**
+- RESULT (descriptive only): 24/24 runs, **19 valid**, **$0.153871** of the $3 cap over 45 calls, 0
+  truncated, 0 calls without a reported cost, 10 serving providers.
+  Mean smoke_fraction (invalid = 0): **A2 6/6 at 1.0000** ($0.0561), **K1 5/6 at 0.8333** ($0.0353),
+  A1 4/6 at 0.6667 ($0.0290), B 4/6 at 0.6250 ($0.0335). By task: V1 0.8750, V2 0.9688,
+  portfolio 0.5000.
+- FAILURES: **all five invalid runs failed at `extract`** — 22 of 45 answers (49%) had no fenced code
+  block, only `// filepath:` labels followed by bare code. No build and no runtime failure caused an
+  invalid run. Four of them additionally showed `sh: vite: command not found` on the retry with an
+  empty `node_modules`; a copy of the same project installs and builds in 0.4 s and the error never
+  appears locally, so it is recorded as a transient install, not a model or project defect.
+- A2 SPECIFICS: the plan is largely decorative for this model — 3 of 6 plans are placeholders
+  (`files: [{"path": "src/"}]`, 0 components). The multi-file failure mode of the local 7B did **not**
+  recur (7-11 files per run, all built). Exactly one repair fixed a build error
+  (`dev-portfolio-1/t2`: `<h3 style={{ margin-top: 0 }}>` → JSX syntax error, cleared on attempt 2).
+- ARTIFACTS: `evaluation_agent/STAGE12-HOSTED.md`, `evaluation_agent/stage12-hosted-results.csv`
+  (24 rows), `evaluation_agent/stage12_hosted_report.py`, the labelled gallery, EVIDENCE.md,
+  REPRODUCE.md and run-manifest.json updated, evidence zip rebuilt.
+- NOT DONE: no tuning (this is not a tuning iteration), no test tasks, no FROZEN.json, no other
+  model.
+- DATE: 2026-11-11.

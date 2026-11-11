@@ -1,0 +1,106 @@
+{
+  "components": [],
+  "data": [
+    {
+      "example_count": 1,
+      "fields": [
+        "name",
+        "tagline",
+        "bio",
+        "location",
+        "email"
+      ],
+      "name": "profile"
+    },
+    {
+      "example_count": 6,
+      "fields": [
+        "id",
+        "title",
+        "category",
+        "year",
+        "image",
+        "description"
+      ],
+      "name": "projects"
+    },
+    {
+      "example_count": 4,
+      "fields": [
+        "id",
+        "name",
+        "description",
+        "price"
+      ],
+      "name": "services"
+    },
+    {
+      "example_count": 4,
+      "fields": [
+        "id",
+        "label"
+      ],
+      "name": "categories"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/",
+      "purpose": "placeholder"
+    }
+  ],
+  "interactions": [
+    "Filter gallery projects by category",
+    "Submit contact form with validation",
+    "Show validation errors on invalid submit",
+    "Show success message after valid submit"
+  ],
+  "must_have": [
+    "Hero with name and tagline",
+    "About section",
+    "Gallery of at least 6 projects",
+    "Category filter for gallery",
+    "List of services",
+    "Contact form with validation"
+  ],
+  "palette": "warm-coffee",
+  "playbooks": [
+    "site-portfolio",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms"
+  ],
+  "sections": [
+    {
+      "id": "hero",
+      "purpose": "Introduce Sara Malik with her name and tagline"
+    },
+    {
+      "id": "about",
+      "purpose": "Describe Sara's background and approach"
+    },
+    {
+      "id": "gallery",
+      "purpose": "Show at least 6 projects with a category filter"
+    },
+    {
+      "id": "services",
+      "purpose": "List photography services offered"
+    },
+    {
+      "id": "contact",
+      "purpose": "Contact form with validation"
+    }
+  ],
+  "site_type": "portfolio",
+  "state": [
+    "activeCategory",
+    "formValues",
+    "formErrors",
+    "submitted"
+  ],
+  "title": "Sara Malik Photography Portfolio"
+}

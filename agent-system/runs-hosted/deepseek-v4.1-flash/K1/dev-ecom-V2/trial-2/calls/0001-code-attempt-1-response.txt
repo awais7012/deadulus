@@ -1,0 +1,1035 @@
+```jsx
+// filepath: src/data.js
+export const products = [
+  {
+    id: 's1',
+    name: 'Air Zoom Pegasus 40',
+    brand: 'Nike',
+    price: 129.99,
+    detail: 'Responsive foam for daily road runs.',
+    sizes: [7, 8, 9, 10, 11],
+    emoji: '👟',
+    gradient: ['#4F46E5', '#0EA5E9'],
+  },
+  {
+    id: 's2',
+    name: 'Ultraboost Light',
+    brand: 'Adidas',
+    price: 189.0,
+    detail: 'Light BOOST cushioning, all-day comfort.',
+    sizes: [7, 8, 9, 10, 12],
+    emoji: '🏃',
+    gradient: ['#0B7C8C', '#22D3EE'],
+  },
+  {
+    id: 's3',
+    name: 'Classic Leather',
+    brand: 'Reebok',
+    price: 84.5,
+    detail: 'Timeless silhouette in soft leather.',
+    sizes: [6, 7, 8, 9, 10, 11],
+    emoji: '👞',
+    gradient: ['#8B5A2B', '#D97706'],
+  },
+  {
+    id: 's4',
+    name: '574 Core',
+    brand: 'New Balance',
+    price: 99.95,
+    detail: 'Everyday trainer with ENCAP support.',
+    sizes: [8, 9, 10, 11, 12],
+    emoji: '🥾',
+    gradient: ['#2F7D4F', '#CA8A04'],
+  },
+  {
+    id: 's5',
+    name: 'Chuck Taylor All Star',
+    brand: 'Converse',
+    price: 64.99,
+    detail: 'Canvas high-top, an icon since 1917.',
+    sizes: [6, 7, 8, 9, 10],
+    emoji: '👟',
+    gradient: ['#292524', '#57534E'],
+  },
+  {
+    id: 's6',
+    name: 'Suede Classic XXI',
+    brand: 'Puma',
+    price: 74.0,
+    detail: 'Soft suede upper with retro styling.',
+    sizes: [7, 8, 9, 10, 11, 12],
+    emoji: '👟',
+    gradient: ['#CF3338', '#F59E0B'],
+  },
+  {
+    id: 's7',
+    name: 'Gel-Kayano 30',
+    brand: 'ASICS',
+    price: 159.99,
+    detail: 'Stability and plush 4D GUIDANCE.',
+    sizes: [8, 9, 10, 11],
+    emoji: '🏃',
+    gradient: ['#0EA5E9', '#4F46E5'],
+  },
+  {
+    id: 's8',
+    name: 'RS-X Efekt',
+    brand: 'Puma',
+    price: 109.0,
+    detail: 'Chunky retro runner with bold layers.',
+    sizes: [7, 8, 9, 10, 11, 12],
+    emoji: '👟',
+    gradient: ['#F97316', '#CF3338'],
+  },
+];
+```
+
+```jsx
+// filepath: src/App.jsx
+import React, { useState, useReducer, useEffect } from 'react';
+import { products } from './data';
+
+const money = (n) => '$' + Number(n ?? 0).toFixed(2);
+
+function cartReducer(state, action) {
+  switch (action.type) {
+    case 'add': {
+      const key = action.id + '-' + action.size;
+      const found = state.find((i) => i.key === key);
+      if (found) {
+        return state.map((i) => (i.key === key ? { ...i, qty: i.qty + 1 } : i));
+      }
+      return [...state, { key, id: action.id, size: action.size, qty: 1 }];
+    }
+    case 'inc':
+      return state.map((i) => (i.key === action.key ? { ...i, qty: i.qty + 1 } : i));
+    case 'dec':
+      return state.map((i) =>
+        i.key === action.key ? { ...i, qty: Math.max(1, i.qty - 1) } : i
+      );
+    case 'remove':
+      return state.filter((i) => i.key !== action.key);
+    case 'clear':
+      return [];
+    default:
+      return state;
+  }
+}
+
+class ErrorBoundary extends React.Component {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? (
+      <p style={{ padding: 24 }}>
+        Something went wrong. We are looking into it, please try again later.
+      </p>
+    ) : (
+      this.props.children
+    );
+  }
+}
+
+function Main() {
+  const [cart, dispatch] = useReducer(cartReducer, []);
+  const [selectedSizes, setSelectedSizes] = useState({});
+  const [sizeError, setSizeError] = useState({});
+  const [cartOpen, setCartOpen] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [orderPlaced, setOrderPlaced] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '' });
+  const [errors, setErrors] = useState({});
+  const [query, setQuery] = useState('');
+  const [brand, setBrand] = useState('All');
+
+  const brands = ['All', ...Array.from(new Set(products.map((p) => p.brand)))];
+
+  const filtered = products.filter((p) => {
+    const matchesBrand = brand === 'All' || p.brand === brand;
+    const q = query.trim().toLowerCase();
+    const matchesQuery =
+      !q ||
+      p.name.toLowerCase().includes(q) ||
+      p.brand.toLowerCase().includes(q);
+    return matchesBrand && matchesQuery;
+  });
+
+  const count = cart.reduce((n, i) => n + i.qty, 0);
+  const subtotal = cart.reduce((s, i) => {
+    const p = products.find((x) => x.id === i.id);
+    return s + Number(p?.price ?? 0) * i.qty;
+  }, 0);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setCartOpen(false);
+        setCheckoutOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const chooseSize = (id, size) => {
+    setSelectedSizes((s) => ({ ...s, [id]: size }));
+    setSizeError((e) => ({ ...e, [id]: '' }));
+  };
+
+  const addToCart = (p) => {
+    const size = selectedSizes[p.id];
+    if (!size) {
+      setSizeError((e) => ({ ...e, [p.id]: 'Please choose a size first.' }));
+      return;
+    }
+    dispatch({ type: 'add', id: p.id, size });
+  };
+
+  const validate = () => {
+    const next = {};
+    if (!form.name.trim()) next.name = 'Please enter your name.';
+    if (!form.email.trim()) next.email = 'Please enter your email.';
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email))
+      next.email = 'Please enter a valid email address.';
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+
+  const placeOrder = (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    setOrderPlaced(true);
+    dispatch({ type: 'clear' });
+    setForm({ name: '', email: '' });
+  };
+
+  const closeCheckout = () => {
+    setCheckoutOpen(false);
+    setOrderPlaced(false);
+    setErrors({});
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <div className="container header-inner">
+          <div className="brand">
+            <span className="brand-mark" aria-hidden="true">👟</span>
+            <span className="brand-name">SoleStride</span>
+          </div>
+          <div className="header-actions">
+            <input
+              className="search"
+              type="search"
+              placeholder="Search sneakers…"
+              aria-label="Search sneakers"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <button
+              type="button"
+              className="btn btn-primary cart-btn"
+              onClick={() => setCartOpen(true)}
+              aria-label={`Open cart, ${count} items`}
+            >
+              Cart
+              <span className="badge">{count}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="container">
+            <h1>Step into your next pair</h1>
+            <p className="hero-sub">
+              Fresh sneakers from the brands you love — pick your size and go.
+            </p>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="container">
+            <div className="filters" role="group" aria-label="Filter by brand">
+              {brands.map((b) => (
+                <button
+                  key={b}
+                  type="button"
+                  className={'chip' + (brand === b ? ' chip-active' : '')}
+                  onClick={() => setBrand(b)}
+                >
+                  {b}
+                </button>
+              ))}
+            </div>
+
+            {filtered.length === 0 ? (
+              <div className="empty">
+                <p>No sneakers match your search.</p>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => {
+                    setQuery('');
+                    setBrand('All');
+                  }}
+                >
+                  Clear filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid">
+                {filtered.map((p) => {
+                  const chosen = selectedSizes[p.id];
+                  return (
+                    <article className="card" key={p.id}>
+                      <div
+                        className="visual"
+                        style={{
+                          background: `linear-gradient(135deg, ${p.gradient[0]}, ${p.gradient[1]})`,
+                        }}
+                        aria-hidden="true"
+                      >
+                        <span className="visual-emoji">{p.emoji}</span>
+                      </div>
+                      <div className="card-body">
+                        <p className="brand-tag">{p.brand}</p>
+                        <h3 className="card-title">{p.name}</h3>
+                        <p className="card-detail">{p.detail}</p>
+                        <p className="price">{money(p.price)}</p>
+
+                        <div className="sizes" role="group" aria-label={`Sizes for ${p.name}`}>
+                          {p.sizes.map((s) => (
+                            <button
+                              key={s}
+                              type="button"
+                              className={'size' + (chosen === s ? ' size-active' : '')}
+                              onClick={() => chooseSize(p.id, s)}
+                              aria-pressed={chosen === s}
+                            >
+                              {s}
+                            </button>
+                          ))}
+                        </div>
+                        {sizeError[p.id] ? (
+                          <p className="field-error" role="alert">
+                            {sizeError[p.id]}
+                          </p>
+                        ) : null}
+
+                        <button
+                          type="button"
+                          className="btn btn-primary add-btn"
+                          onClick={() => addToCart(p)}
+                        >
+                          Add to cart
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-inner">
+          <p>© {new Date().getFullYear()} SoleStride — sneakers for every stride.</p>
+          <p className="muted">Free returns within 30 days.</p>
+        </div>
+      </footer>
+
+      {cartOpen && (
+        <div className="overlay" onClick={() => setCartOpen(false)}>
+          <aside
+            className="drawer"
+            role="dialog"
+            aria-label="Shopping cart"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="drawer-head">
+              <h2>Your cart</h2>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setCartOpen(false)}
+                aria-label="Close cart"
+              >
+                ✕
+              </button>
+            </div>
+
+            {cart.length === 0 ? (
+              <div className="empty drawer-empty">
+                <p>Your cart is empty — add a pair to get started.</p>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => setCartOpen(false)}
+                >
+                  Browse sneakers
+                </button>
+              </div>
+            ) : (
+              <>
+                <ul className="cart-list">
+                  {cart.map((line) => {
+                    const p = products.find((x) => x.id === line.id);
+                    if (!p) return null;
+                    const lineTotal = Number(p.price ?? 0) * line.qty;
+                    return (
+                      <li className="cart-line" key={line.key}>
+                        <div
+                          className="cart-thumb"
+                          style={{
+                            background: `linear-gradient(135deg, ${p.gradient[0]}, ${p.gradient[1]})`,
+                          }}
+                          aria-hidden="true"
+                        >
+                          {p.emoji}
+                        </div>
+                        <div className="cart-info">
+                          <p className="cart-name">{p.name}</p>
+                          <p className="muted small">
+                            {p.brand} · Size {line.size}
+                          </p>
+                          <p className="muted small">{money(p.price)} each</p>
+                          <div className="qty-row">
+                            <button
+                              type="button"
+                              className="qty-btn"
+                              onClick={() => dispatch({ type: 'dec', key: line.key })}
+                              aria-label={`Decrease quantity of ${p.name}`}
+                            >
+                              −
+                            </button>
+                            <span className="qty-value">{line.qty}</span>
+                            <button
+                              type="button"
+                              className="qty-btn"
+                              onClick={() => dispatch({ type: 'inc', key: line.key })}
+                              aria-label={`Increase quantity of ${p.name}`}
+                            >
+                              +
+                            </button>
+                            <button
+                              type="button"
+                              className="remove-btn"
+                              onClick={() => dispatch({ type: 'remove', key: line.key })}
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+                        <p className="line-total">{money(lineTotal)}</p>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <div className="drawer-foot">
+                  <div className="subtotal-row">
+                    <span>Subtotal</span>
+                    <span className="subtotal">{money(subtotal)}</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-primary checkout-btn"
+                    onClick={() => {
+                      setCheckoutOpen(true);
+                      setOrderPlaced(false);
+                    }}
+                  >
+                    Checkout
+                  </button>
+                </div>
+              </>
+            )}
+          </aside>
+        </div>
+      )}
+
+      {checkoutOpen && (
+        <div className="overlay" onClick={closeCheckout}>
+          <div
+            className="dialog"
+            role="dialog"
+            aria-label="Checkout"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="drawer-head">
+              <h2>Checkout</h2>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={closeCheckout}
+                aria-label="Close checkout"
+              >
+                ✕
+              </button>
+            </div>
+
+            {orderPlaced ? (
+              <div className="success">
+                <p className="success-title">Thank you for your order! 🎉</p>
+                <p className="muted">
+                  A confirmation has been sent to your email. Your sneakers are on the way.
+                </p>
+                <button type="button" className="btn btn-primary" onClick={closeCheckout}>
+                  Continue shopping
+                </button>
+              </div>
+            ) : (
+              <form className="form" onSubmit={placeOrder} noValidate>
+                <p className="muted small">
+                  {count} item{count === 1 ? '' : 's'} · Total {money(subtotal)}
+                </p>
+
+                <div className="field">
+                  <label htmlFor="name">Full name</label>
+                  <input
+                    id="name"
+                    type="text"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    onBlur={validate}
+                    aria-invalid={!!errors.name}
+                  />
+                  {errors.name ? (
+                    <p className="field-error" role="alert">
+                      {errors.name}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="email">Email address</label>
+                  <input
+                    id="email"
+                    type="email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    onBlur={validate}
+                    aria-invalid={!!errors.email}
+                  />
+                  {errors.email ? (
+                    <p className="field-error" role="alert">
+                      {errors.email}
+                    </p>
+                  ) : null}
+                </div>
+
+                <button type="submit" className="btn btn-primary checkout-btn">
+                  Place order
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <Main />
+    </ErrorBoundary>
+  );
+}
+```
+
+```css
+/* filepath: src/index.css */
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+img, svg, video { max-width: 100%; height: auto; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 8px; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
+h3 { font-size: 1.125rem; font-weight: 600; }
+p { margin: 0 0 8px; max-width: 65ch; }
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand-mark { font-size: 24px; }
+.brand-name { font-weight: 700; font-size: 1.125rem; }
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+.search {
+  flex: 1 1 160px;
+  min-width: 0;
+  max-width: 280px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.search:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s, border-color 0.15s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.btn-primary { background: var(--primary); color: #FFFFFF; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+.cart-btn { position: relative; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero */
+.hero {
+  padding: 40px 0;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.08), rgba(14, 165, 233, 0.08));
+  border-bottom: 1px solid var(--border);
+}
+.hero-sub { color: var(--muted); font-size: 1.0625rem; }
+
+/* Sections */
+.section { padding: 40px 0; }
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.chip {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.chip:hover { border-color: var(--primary); color: var(--primary); }
+.chip:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.chip-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+.chip-active:hover { background: var(--primary-hover); color: #FFFFFF; }
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+}
+
+/* Card */
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(15, 23, 42, 0.08), 0 12px 32px rgba(15, 23, 42, 0.1);
+}
+.visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  max-width: 100%;
+}
+.visual-emoji { font-size: 56px; }
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  flex: 1 1 auto;
+}
+.brand-tag {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.card-title { margin: 0; }
+.card-detail { margin: 0; font-size: 14px; color: var(--muted); }
+.price {
+  margin: 8px 0 4px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sizes */
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.size {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.size:hover { border-color: var(--primary); color: var(--primary); }
+.size:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.size-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+.size-active:hover { background: var(--primary-hover); color: #FFFFFF; }
+
+.add-btn { margin-top: auto; width: 100%; }
+
+.field-error {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Empty */
+.empty {
+  padding: 40px 16px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+.empty p { margin: 0 auto 16px; color: var(--muted); }
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 24px 0;
+  margin-top: 24px;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer p { margin: 0; font-size: 14px; }
+
+/* Overlay + Drawer */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 50;
+}
+.drawer {
+  width: min(420px, 100vw);
+  height: 100%;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 32px rgba(15, 23, 42, 0.2);
+  animation: slideIn 0.2s ease-out;
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.drawer-head h2 { margin: 0; font-size: 1.25rem; }
+.icon-btn {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+.icon-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.drawer-empty { margin: 16px; }
+
+.cart-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 16px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+.cart-line {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.cart-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+.cart-info { min-width: 0; }
+.cart-name { margin: 0; font-weight: 600; }
+.cart-info p { margin: 0; }
+.qty-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.qty-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.qty-btn:hover { border-color: var(--primary); color: var(--primary); }
+.qty-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.qty-value {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.remove-btn {
+  min-height: 40px;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  color: var(--danger);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+.remove-btn:hover { background: rgba(220, 38, 38, 0.08); }
+.remove-btn:focus-visible { outline: 2px solid var(--danger); outline-offset: 2px; }
+.line-total {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.drawer-foot {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.subtotal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.subtotal {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.checkout-btn { width: 100%; }
+
+/* Dialog */
+.dialog {
+  width: min(420px, 100vw);
+  max-height: 100%;
+  overflow-y: auto;
+  margin: auto;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  animation: popIn 0.2s ease-out;
+}
+@keyframes popIn {
+  from { transform: scale(0.96); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.overlay:has(.dialog) { align-items: center; justify-content: center; padding: 16px; }
+
+.form { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-weight: 600; font-size: 14px; }
+.field input {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.field input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.field input[aria-invalid="true"] { border-color: var(--danger); }
+
+.success {
+  padding: 24px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.success-title { font-size: 1.125rem; font-weight: 700; margin: 0; }
+.success .btn { width: 100%; }
+
+/* Responsive */
+@media (min-width: 640px) {
+  .hero { padding: 56px 0; }
+  .section { padding: 56px 0; }
+}
+@media (min-width: 768px) {
+  .container { padding: 0 24px; }
+  .hero { padding: 64px 0; }
+  .section { padding: 64px 0; }
+}
+@media (min-width: 1024px) {
+  .grid { gap: 24px; }
+}
+```

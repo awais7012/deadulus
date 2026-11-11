@@ -87,6 +87,59 @@
       "results_doc": "agent-system/STAGE11-RESULTS.md",
       "tuning_iterations_used": 1
     },
+    "hosted_condition": {
+      "status": "COMPLETE (Stage 12)",
+      "condition": "hosted-deepseek-v4.1-flash",
+      "backend": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+      "why": "capacity control: does the planner/repair design (A2) work when the model is stronger, and how do B, A1, K1 compare",
+      "addendum": "evaluation_agent/dev-sweep-plan-addendum-6.md",
+      "addendum_sha256": "ce8be3243d4f4546f7e6aad88494e8fe0fd5e249d2b1f722953af3ce56bc80c9",
+      "arms": ["B", "A1", "A2", "K1"],
+      "tasks": ["dev-ecom-V1", "dev-ecom-V2", "dev-portfolio-1"],
+      "trials": [1, 2],
+      "runs": 24, "valid": 19,
+      "spend_usd": 0.153871, "cap_usd": 3.0, "calls": 45, "calls_without_reported_cost": 0,
+      "providers_seen": ["Alibaba", "Cohere", "CoreWeave", "Crusoe", "DeepInfra", "InferenceNet",
+                         "Makora", "OpenInference", "Venice", "Wafer"],
+      "serving_parameters": {
+        "temperature": 0.2,
+        "max_tokens_floor": 16000,
+        "reasoning_effort": "none",
+        "note": "the endpoint default effort is high and reasoning counts against max_tokens: at the default a 16k budget produced 14,756 reasoning tokens and 1.2k tokens of code cut mid-file; effort low still truncated; none returns the complete answer. These numbers therefore describe the model WITH REASONING DISABLED."
+      },
+      "per_arm": {
+        "B": {"runs": 6, "valid": 4, "mean_smoke_fraction": 0.625, "usd": 0.033451},
+        "A1": {"runs": 6, "valid": 4, "mean_smoke_fraction": 0.6667, "usd": 0.029007},
+        "A2": {"runs": 6, "valid": 6, "mean_smoke_fraction": 1.0, "usd": 0.056071},
+        "K1": {"runs": 6, "valid": 5, "mean_smoke_fraction": 0.8333, "usd": 0.035342}
+      },
+      "failure_mode": "all 5 invalid runs failed at extract: 22 of 45 answers (49%) had no fenced code block at all, only '// filepath:' labels followed by bare code",
+      "a2_findings": {
+        "plan_placeholders": "3 of 6 plans were placeholders (files: [{\"path\": \"src/\"}], 0 components); A2's success comes from the coder, not the plan",
+        "multi_file_failure": "did NOT recur: 7-11 files per run all built",
+        "repairs": "1 repair fixed a build error (dev-portfolio-1/t2: '<h3 style={{ margin-top: 0 }}>' JSX syntax, cleared on attempt 2); 5 runs never recovered (all extract)"
+      },
+      "isolation": {
+        "results_root": "agent-system/runs-hosted/deepseek-v4.1-flash/",
+        "sibling_of": "agent-system/runs/",
+        "note": "the local report tools glob runs/*/*/trial-* and cannot see runs-hosted; the hosted report reads only runs-hosted; tests assert both directions",
+        "aborted_attempt_preserved": "agent-system/runs-hosted/deepseek-v4.1-flash.config-a-maxhigh/ (1 completed invalid run + 1 aborted run from the pre-correction settings)"
+      },
+      "secrets": {
+        "key_source": "OPENROUTER_API_KEY (environment only)",
+        "never_written": true,
+        "request_dumps": "JSON body only, no headers",
+        "guards": "tests/test_stage12.py greps the repository and the evidence zip for the key prefix (assembled at runtime)"
+      },
+      "artifacts": {
+        "per_run_csv": "evaluation_agent/stage12-hosted-results.csv",
+        "report_tool": "evaluation_agent/stage12_hosted_report.py",
+        "write_up": "evaluation_agent/STAGE12-HOSTED.md"
+      },
+      "comparable_with_local": false
+    },
     "reads_from_frozen": [
       "runner/check.py (prepare_react_project, _run, template_default_gate, playwright_findings, serve, check_react)",
       "runner/extract.py (extract)",

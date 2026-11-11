@@ -325,6 +325,32 @@ cat ../logs/knowledge-pack-snippet-tests.txt                  # npm run build + 
 K1 is compared with the **existing** A1 runs (same harness, same build — A1 is not re-run). Results
 and the signature-level comparison: `agent-system/STAGE11-RESULTS.md`.
 
+**Stage 12 (hosted condition `hosted-deepseek-v4.1-flash` — a SEPARATE condition, never pooled).**
+24 runs on `deepseek/deepseek-v4.1-flash` through OpenRouter (arms B, A1, A2, K1 × dev-ecom-V1,
+dev-ecom-V2, dev-portfolio-1 × trials 1-2), same prompts/router/playbooks/K1 pack/checks/smoke/repair.
+Results go to `agent-system/runs-hosted/<model>/`, a **sibling** of `runs/`, so nothing pools them.
+The key is read only from the environment:
+
+```bash
+cd agent-system
+# the key must be in the environment of THIS shell — never in a file, never in a command line
+export OPENROUTER_API_KEY=...                 # (read-only use; nothing writes it anywhere)
+../.venv/bin/python -m daedalus_agent batch --backend openrouter \
+    --model deepseek/deepseek-v4.1-flash \
+    --arms B,A1,A2,K1 --tasks dev-ecom-V1,dev-ecom-V2,dev-portfolio-1 --trials 1,2 \
+    --set dev --max-usd 3                    # stops gracefully before exceeding the cap
+../.venv/bin/python ../evaluation_agent/stage12_hosted_report.py    # tables + CSV (hosted only)
+../.venv/bin/python tools_cli/gallery.py --include-hosted           # gallery, hosted section labelled
+```
+
+Notes that matter for reproducing it: the endpoint's default **reasoning effort is `high`** and
+reasoning counts against `max_tokens` — at the default, every answer was truncated, so the condition
+runs with `reasoning: {"effort": "none"}` and the 16,000 `max_tokens` floor (see addendum 6's
+pre-run correction). The Ollama version pin does not apply on this path; the serving provider and
+model string are logged per call and a provider change raises a warning. `calls/*-request.json`
+holds the JSON body only — no headers — and two unit tests fail if the key prefix appears anywhere
+in the repo or the evidence zip. Full write-up: `evaluation_agent/STAGE12-HOSTED.md`.
+
 The pre-sweep trial-1 runs from earlier stages are kept as `trial-1.pre-sweep/` and are never
 overwritten. A4 selects, per arm and task, one of the three existing trials (highest valid, then
 highest `smoke_fraction`, then fewest check errors, then lowest trial); it selects and scores on the

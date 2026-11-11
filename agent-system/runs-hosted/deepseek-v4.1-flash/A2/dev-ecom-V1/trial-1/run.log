@@ -1,0 +1,24 @@
+[0001       7ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A2 mechanics_only=False
+[0002       8ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      67ms planner    ctx-main   plan    ] stage_start: stage=plan agent=planner
+[0004      67ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      67ms planner    ctx-main   plan    ] model_call_start: call=0001 stage=plan num_predict=2048 msgs=2
+[0006    3687ms controller ctx-main   -       ] note
+[0007    3689ms planner    ctx-main   plan    ] model_call_end: call=0001 in=1508 out=417 done=stop Nonems est_err=-10
+[0008    3689ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0009    3703ms planner    ctx-main   plan    ] plan_validation: schema_ok=False errors=1 via=format
+[0010    3704ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0011    3704ms planner    ctx-main   plan    ] model_call_start: call=0002 stage=plan num_predict=2048 msgs=4
+[0012    8166ms controller ctx-main   -       ] note
+[0013    8168ms planner    ctx-main   plan    ] model_call_end: call=0002 in=1966 out=746 done=stop Nonems est_err=-60
+[0014    8184ms planner    ctx-main   plan    ] plan_validation: schema_ok=True errors=0 via=format
+[0015    8184ms planner    ctx-main   plan    ] stage_end: stage=plan status=ok 8117ms
+[0016    8184ms controller ctx-main   -       ] playbook_inject: names=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-states'] tokens=0
+[0017    8193ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0018    8193ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=2
+[0019   63891ms controller ctx-main   -       ] note
+[0020   63893ms coder      ctx-main   code    ] model_call_end: call=0003 in=2948 out=9657 done=stop Nonems est_err=-379
+[0021   73403ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0022   76573ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3168ms
+[0023   82982ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0024   82990ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None

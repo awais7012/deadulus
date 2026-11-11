@@ -46,39 +46,81 @@ def _pause(args, config, reason: str, detail: str) -> int:
     print(f"\nPAUSED ({reason}): {detail}")
     path = _write_paused_event(cfg.RUNS_DIR, reason, detail)
     print(f"  paused event: {path}")
-    if getattr(args, "unload", True):
+    if getattr(args, "unload", True) and _backend(args) != "openrouter":
         ok, msg = unload_model(config.model, config.ollama_base_url)
         print(f"unload {config.model}: {ok} {msg}")
     return 0
 
 
-def _client(config) -> OllamaClient:
+def _backend(args) -> str:
+    return (getattr(args, "backend", None) or "ollama").lower()
+
+
+def _client(config, args=None, ledger=None):
+    """The local Ollama client, or the Stage 12 hosted (OpenRouter) client."""
+    if _backend(args) == "openrouter":
+        from .hosted_client import DEFAULT_CONDITION, DEFAULT_MAX_TOKENS, HostedClient
+        return HostedClient(
+            config.model,
+            timeout=float(config.request.timeout_seconds),
+            transport_retries=int(config.request.transport_retries),
+            max_tokens=DEFAULT_MAX_TOKENS,
+            ledger=ledger,
+            condition=getattr(args, "condition", None) or DEFAULT_CONDITION,
+        )
     return OllamaClient(config.ollama_base_url,
                         timeout=float(config.request.timeout_seconds),
                         transport_retries=int(config.request.transport_retries))
+
+
+def _hosted_runs_root(config, args):
+    """Where the hosted condition writes: a SIBLING of runs/, so nothing pools the two."""
+    explicit = getattr(args, "runs_root", None)
+    if explicit:
+        return Path(explicit).resolve()
+    slug = str(config.model).split("/")[-1].replace(":", "-")
+    return cfg.AGENT_DIR / "runs-hosted" / slug
+
+
+def _condition_name(args, config) -> str | None:
+    if _backend(args) != "openrouter":
+        return None
+    from .hosted_client import DEFAULT_CONDITION
+    return getattr(args, "condition", None) or DEFAULT_CONDITION
 
 
 # --------------------------------------------------------------------------- #
 # run
 # --------------------------------------------------------------------------- #
 def _apply_overrides(args, config):
-    """Stage 9c: a run can override config switches from the command line."""
+    """Stage 9c/12: a run can override config switches from the command line."""
     if getattr(args, "repair_mode", None):
         config["repair_mode"] = args.repair_mode
+    model = getattr(args, "model", None) or (config.model if _backend(args) != "openrouter"
+                                             else None)
+    if model and model != config.model:
+        config["model"] = model
+        config["model_slug"] = str(model).replace("/", "-").replace(":", "-")
     return config
 
 
-def _prepare_opts(args, config, task):
+def _prepare_opts(args, config, task, *, client=None, runs_root=None, ledger=None):
     config = _apply_overrides(args, config)
     nm_cache = None
     if args.arm in ("A3", "A3m"):
         from .sandbox import ensure_node_modules_cache
         nm_cache = ensure_node_modules_cache()
+    if runs_root is None:
+        runs_root = (_hosted_runs_root(config, args) if _backend(args) == "openrouter"
+                     else cfg.RUNS_DIR)
+    if client is None:
+        client = _client(config, args, ledger)
     return arms_mod.RunOpts(
-        arm=args.arm, task=task, trial=args.trial, runs_root=cfg.RUNS_DIR,
-        repo_root=cfg.REPO_ROOT, config=config, client=_client(config),
+        arm=args.arm, task=task, trial=args.trial, runs_root=runs_root,
+        repo_root=cfg.REPO_ROOT, config=config, client=client,
         allow_placeholders=args.allow_placeholders, echo=True, npm=shutil.which("npm") or "npm",
-        nm_cache=nm_cache, run_set=getattr(args, "set", None))
+        nm_cache=nm_cache, run_set=getattr(args, "set", None),
+        backend=_backend(args), condition=_condition_name(args, config))
 
 
 def cmd_run(args) -> int:
@@ -152,20 +194,33 @@ def cmd_batch(args) -> int:
         nm_cache = ensure_node_modules_cache()
 
     cells = list(_plan_cells(arms, tasks, trials))
+    hosted = _backend(args) == "openrouter"
+    runs_root = _hosted_runs_root(config, args) if hosted else cfg.RUNS_DIR
+    condition = _condition_name(args, config)
+    ledger = None
+    if hosted:
+        from .hosted_client import CostLedger, HostedBudgetExhausted
+        ledger = CostLedger(cap_usd=getattr(args, "max_usd", None))
+    client = _client(config, args, ledger)
     print(f"batch: {len(cells)} cells | arms={arms} | cooldown={args.cooldown}s | "
           f"resume={args.resume} | allow_placeholders={args.allow_placeholders} | "
-          f"max_minutes={args.max_minutes}")
+          f"max_minutes={args.max_minutes}"
+          + (f" | backend=openrouter model={config.model} condition={condition} "
+             f"max_usd={ledger.cap_usd} runs_root={runs_root}" if hosted else ""))
     done = 0
     first = True
     started = time.monotonic()
     for arm, task, trial in cells:
-        # Graceful pause: start nothing new while STOP exists or the time budget is spent.
+        # Graceful pause: start nothing new while STOP exists or a budget is spent.
         if STOP_FILE.exists():
             return _pause(args, config, "stop_file", f"{STOP_FILE} present")
         if args.max_minutes is not None and (time.monotonic() - started) / 60.0 >= args.max_minutes:
             return _pause(args, config, "max_minutes",
                           f"elapsed >= {args.max_minutes} min")
-        run_dir = results_mod.trial_dir(cfg.RUNS_DIR, arm, task["id"], trial)
+        if ledger is not None and ledger.exhausted():
+            return _pause(args, config, "max_usd",
+                          f"spent ${ledger.spent_usd:.6f} of ${ledger.cap_usd}")
+        run_dir = results_mod.trial_dir(runs_root, arm, task["id"], trial)
         try:
             if _handle_resume(run_dir, args.resume):
                 print(f"[skip] {arm} {task['id']} trial {trial} (complete)")
@@ -177,11 +232,11 @@ def cmd_batch(args) -> int:
             print(f"  cooldown {args.cooldown}s ...")
             time.sleep(args.cooldown)
         first = False
-        opts = arms_mod.RunOpts(arm=arm, task=task, trial=trial, runs_root=cfg.RUNS_DIR,
-                                repo_root=cfg.REPO_ROOT, config=config, client=_client(config),
+        opts = arms_mod.RunOpts(arm=arm, task=task, trial=trial, runs_root=runs_root,
+                                repo_root=cfg.REPO_ROOT, config=config, client=client,
                                 allow_placeholders=args.allow_placeholders, echo=True,
                                 npm=shutil.which("npm") or "npm", nm_cache=nm_cache,
-                                run_set=args.set)
+                                run_set=args.set, backend=_backend(args), condition=condition)
         print(f"\n=== {arm} | {task['id']} | trial {trial} ===")
         try:
             rec = arms_mod.run_arm(opts)
@@ -195,11 +250,16 @@ def cmd_batch(args) -> int:
             print(f"\n!! {exc}")
             continue
         except Exception as exc:
+            if hosted and type(exc).__name__ == "HostedBudgetExhausted":
+                return _pause(args, config, "max_usd", str(exc))
             print(f"  run crashed: {type(exc).__name__}: {exc}")
             continue
         done += 1
         print(f"  -> {rec['status']} calls={rec['model_calls']} tools={rec['tool_actions']}")
-    if args.unload:
+    if hosted:
+        print(f"\nhosted spend: ${ledger.spent_usd:.6f} of ${ledger.cap_usd} over "
+              f"{ledger.calls} calls ({ledger.calls_without_cost} without a reported cost)")
+    if args.unload and not hosted:
         ok, msg = unload_model(config.model, config.ollama_base_url)
         print(f"unload {config.model}: {ok} {msg}")
     print(f"\nbatch done: {done} runs")
@@ -294,6 +354,20 @@ def cmd_version(args) -> int:
 
 
 # --------------------------------------------------------------------------- #
+def _add_hosted_args(p) -> None:
+    """Stage 12: the hosted-condition switches (no effect on the local path)."""
+    p.add_argument("--backend", choices=["ollama", "openrouter"], default="ollama",
+                   help="model backend; openrouter = the labelled hosted condition")
+    p.add_argument("--model", default=None,
+                   help="override the model id (e.g. deepseek/deepseek-v4.1-flash)")
+    p.add_argument("--max-usd", type=float, default=None,
+                   help="hard cost cap for a hosted batch: stop gracefully before exceeding it")
+    p.add_argument("--runs-root", default=None,
+                   help="where to write results (hosted default: agent-system/runs-hosted/<model>)")
+    p.add_argument("--condition", default=None,
+                   help="condition label recorded in every trace/trial.json (hosted only)")
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="daedalus_agent")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -307,6 +381,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--set", dest="set", help="override the run's set label, e.g. smoke")
     r.add_argument("--repair-mode", choices=["file_rewrite", "line_patch"], default=None,
                    help="override config.repair_mode for this run")
+    _add_hosted_args(r)
     r.set_defaults(fn=cmd_run)
 
     b = sub.add_parser("batch")
@@ -323,6 +398,7 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--set", dest="set", help="override the run's set label, e.g. smoke")
     b.add_argument("--repair-mode", choices=["file_rewrite", "line_patch"], default=None,
                    help="override config.repair_mode for these runs")
+    _add_hosted_args(b)
     b.set_defaults(fn=cmd_batch)
 
     u = sub.add_parser("unload")

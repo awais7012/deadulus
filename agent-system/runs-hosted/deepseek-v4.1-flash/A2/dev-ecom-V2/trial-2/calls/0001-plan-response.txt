@@ -1,0 +1,118 @@
+{
+  "site_type": "ecommerce",
+  "title": "Kickstand — Sneaker Storefront",
+  "must_have": [
+    "Grid of 8 sneaker products",
+    "Product name, brand, price, available sizes, image placeholder",
+    "Add to cart",
+    "Cart panel with quantity increase and decrease",
+    "Remove items from cart",
+    "Running total",
+    "Size must be chosen before adding to cart",
+    "Each cart line shows the chosen size"
+  ],
+  "sections": [
+    {
+      "id": "header",
+      "purpose": "Store name, tagline and cart button showing live item count"
+    },
+    {
+      "id": "product-grid",
+      "purpose": "Responsive grid of 8 sneaker cards with image placeholder, brand, name, price and size picker"
+    },
+    {
+      "id": "cart-panel",
+      "purpose": "Slide-in panel listing cart lines with size, quantity steppers, remove buttons and running total"
+    },
+    {
+      "id": "empty-states",
+      "purpose": "Friendly empty cart message and inline size-required hint on product cards"
+    }
+  ],
+  "components": [
+    {
+      "name": "ProductCard",
+      "file": "src/ProductCard.jsx",
+      "purpose": "Renders one sneaker with image placeholder, brand, name, price, size chips and add-to-cart button"
+    },
+    {
+      "name": "CartPanel",
+      "file": "src/CartPanel.jsx",
+      "purpose": "Slide-in cart with line items, quantity steppers, remove buttons and running total"
+    },
+    {
+      "name": "CartLine",
+      "file": "src/CartPanel.jsx",
+      "purpose": "Single cart row showing product, chosen size, unit price, quantity controls and line subtotal"
+    },
+    {
+      "name": "App",
+      "file": "src/App.jsx",
+      "purpose": "Holds cart state, size selection state, panel open state and wires everything together"
+    }
+  ],
+  "data": [
+    {
+      "name": "products",
+      "fields": [
+        "id",
+        "name",
+        "brand",
+        "price",
+        "sizes",
+        "imageLabel",
+        "accent"
+      ],
+      "example_count": 8
+    }
+  ],
+  "interactions": [
+    "Click a size chip on a product card to select that size",
+    "Add to cart is disabled until a size is selected for that product",
+    "Clicking add to cart pushes a line with the chosen size or increments the matching line",
+    "Increase quantity with the + button on a cart line",
+    "Decrease quantity with the − button; dropping to zero removes the line",
+    "Remove a cart line with the remove button",
+    "Running total updates live from quantity × price",
+    "Toggle the cart panel open and closed from the header button",
+    "Cart button badge shows total item count"
+  ],
+  "state": [
+    "cart: array of { productId, size, quantity }",
+    "selectedSizes: map of productId to chosen size",
+    "cartOpen: boolean for the slide-in panel",
+    "sizeHint: productId flagged when add is attempted without a size"
+  ],
+  "playbooks": [
+    "site-ecommerce",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-states"
+  ],
+  "palette": "sunset-coral",
+  "files": [
+    {
+      "path": "src/data.js",
+      "purpose": "Static list of 8 sneaker products with brand, price, sizes and placeholder accent"
+    },
+    {
+      "path": "src/ProductCard.jsx",
+      "purpose": "Product card with image placeholder, size chips and gated add-to-cart button"
+    },
+    {
+      "path": "src/CartPanel.jsx",
+      "purpose": "Cart panel and cart line rows with quantity steppers, remove and running total"
+    },
+    {
+      "path": "src/App.jsx",
+      "purpose": "Cart and selection state, layout, header and composition of grid and panel"
+    },
+    {
+      "path": "src/index.css",
+      "purpose": "Sunset-coral palette, typography, responsive grid, card and cart panel styling"
+    }
+  ]
+}

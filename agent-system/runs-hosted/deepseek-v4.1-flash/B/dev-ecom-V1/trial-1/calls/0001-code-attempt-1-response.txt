@@ -1,0 +1,870 @@
+Here is the full React code for your coffee shop storefront, including a product grid, roast-level filters, and a working cart panel.
+```jsx
+// filepath: src/App.jsx
+import { useState, useMemo } from 'react';
+import './App.css';
+
+const PRODUCTS = [
+  {
+    id: 1,
+    name: 'Ethiopia Yirgacheffe',
+    roast: 'light',
+    weight: '250g',
+    price: 14.5,
+    image: '☕',
+    notes: 'Floral · Citrus · Honey',
+  },
+  {
+    id: 2,
+    name: 'Colombia Huila',
+    roast: 'medium',
+    weight: '250g',
+    price: 12.0,
+    image: '🫘',
+    notes: 'Caramel · Red Apple · Cocoa',
+  },
+  {
+    id: 3,
+    name: 'Sumatra Mandheling',
+    roast: 'dark',
+    weight: '250g',
+    price: 13.75,
+    image: '🌰',
+    notes: 'Earthy · Cedar · Dark Chocolate',
+  },
+  {
+    id: 4,
+    name: 'Kenya Nyeri AA',
+    roast: 'light',
+    weight: '250g',
+    price: 16.25,
+    image: '🍒',
+    notes: 'Blackcurrant · Grapefruit',
+  },
+  {
+    id: 5,
+    name: 'Brazil Cerrado',
+    roast: 'medium',
+    weight: '500g',
+    price: 18.0,
+    image: '🥜',
+    notes: 'Peanut · Milk Chocolate',
+  },
+  {
+    id: 6,
+    name: 'Guatemala Antigua',
+    roast: 'medium',
+    weight: '250g',
+    price: 13.5,
+    image: '🌋',
+    notes: 'Spice · Cocoa · Orange',
+  },
+  {
+    id: 7,
+    name: 'Italian Espresso Blend',
+    roast: 'dark',
+    weight: '1kg',
+    price: 32.0,
+    image: '🔥',
+    notes: 'Bold · Smoky · Molasses',
+  },
+  {
+    id: 8,
+    name: 'Decaf Swiss Water',
+    roast: 'dark',
+    weight: '250g',
+    price: 12.75,
+    image: '🌙',
+    notes: 'Smooth · Nutty · Cocoa',
+  },
+];
+
+const ROASTS = ['all', 'light', 'medium', 'dark'];
+
+function App() {
+  const [filter, setFilter] = useState('all');
+  const [cart, setCart] = useState({});
+  const [cartOpen, setCartOpen] = useState(false);
+
+  const filtered = useMemo(
+    () => (filter === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.roast === filter)),
+    [filter]
+  );
+
+  const cartItems = useMemo(
+    () =>
+      Object.entries(cart)
+        .map(([id, qty]) => {
+          const product = PRODUCTS.find((p) => p.id === Number(id));
+          return product ? { ...product, qty } : null;
+        })
+        .filter(Boolean),
+    [cart]
+  );
+
+  const totalItems = cartItems.reduce((sum, item) => sum + item.qty, 0);
+  const totalPrice = cartItems.reduce((sum, item) => sum + item.qty * item.price, 0);
+
+  const addToCart = (id) => {
+    setCart((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
+  };
+
+  const increment = (id) => {
+    setCart((prev) => ({ ...prev, [id]: prev[id] + 1 }));
+  };
+
+  const decrement = (id) => {
+    setCart((prev) => {
+      const next = { ...prev };
+      if (next[id] <= 1) {
+        delete next[id];
+      } else {
+        next[id] -= 1;
+      }
+      return next;
+    });
+  };
+
+  const removeItem = (id) => {
+    setCart((prev) => {
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <div className="brand">
+          <span className="brand-mark">☕</span>
+          <div>
+            <h1>Roast &amp; Co.</h1>
+            <p className="tagline">Small-batch coffee, roasted fresh</p>
+          </div>
+        </div>
+        <button
+          className="cart-button"
+          onClick={() => setCartOpen((o) => !o)}
+          aria-label="Toggle cart"
+        >
+          <span className="cart-icon">🛒</span>
+          <span>Cart</span>
+          {totalItems > 0 && <span className="cart-badge">{totalItems}</span>}
+        </button>
+      </header>
+
+      <main className="main">
+        <section className="filters" aria-label="Filter by roast level">
+          {ROASTS.map((roast) => (
+            <button
+              key={roast}
+              className={`chip ${filter === roast ? 'chip-active' : ''}`}
+              onClick={() => setFilter(roast)}
+            >
+              {roast === 'all' ? 'All roasts' : `${roast[0].toUpperCase()}${roast.slice(1)} roast`}
+            </button>
+          ))}
+        </section>
+
+        <section className="grid" aria-label="Products">
+          {filtered.map((product) => (
+            <article key={product.id} className="card">
+              <div className={`card-image roast-${product.roast}`}>
+                <span className="card-emoji">{product.image}</span>
+                <span className={`roast-tag roast-tag-${product.roast}`}>
+                  {product.roast}
+                </span>
+              </div>
+              <div className="card-body">
+                <h3 className="card-title">{product.name}</h3>
+                <p className="card-notes">{product.notes}</p>
+                <div className="card-meta">
+                  <span className="weight">{product.weight}</span>
+                  <span className="price">${product.price.toFixed(2)}</span>
+                </div>
+                <button className="add-button" onClick={() => addToCart(product.id)}>
+                  Add to cart
+                </button>
+              </div>
+            </article>
+          ))}
+        </section>
+      </main>
+
+      <aside className={`cart-panel ${cartOpen ? 'cart-open' : ''}`} aria-label="Shopping cart">
+        <div className="cart-header">
+          <h2>Your cart</h2>
+          <button className="close-button" onClick={() => setCartOpen(false)} aria-label="Close cart">
+            ✕
+          </button>
+        </div>
+
+        {cartItems.length === 0 ? (
+          <div className="cart-empty">
+            <span className="empty-emoji">🫙</span>
+            <p>Your cart is empty.</p>
+            <p className="empty-hint">Add some beans to get started.</p>
+          </div>
+        ) : (
+          <>
+            <ul className="cart-list">
+              {cartItems.map((item) => (
+                <li key={item.id} className="cart-item">
+                  <div className={`cart-thumb roast-${item.roast}`}>{item.image}</div>
+                  <div className="cart-item-info">
+                    <p className="cart-item-name">{item.name}</p>
+                    <p className="cart-item-sub">
+                      {item.weight} · ${item.price.toFixed(2)}
+                    </p>
+                    <div className="qty-controls">
+                      <button
+                        className="qty-btn"
+                        onClick={() => decrement(item.id)}
+                        aria-label={`Decrease quantity of ${item.name}`}
+                      >
+                        −
+                      </button>
+                      <span className="qty-value">{item.qty}</span>
+                      <button
+                        className="qty-btn"
+                        onClick={() => increment(item.id)}
+                        aria-label={`Increase quantity of ${item.name}`}
+                      >
+                        +
+                      </button>
+                      <button
+                        className="remove-btn"
+                        onClick={() => removeItem(item.id)}
+                        aria-label={`Remove ${item.name} from cart`}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                  <div className="cart-item-total">
+                    ${(item.qty * item.price).toFixed(2)}
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="cart-footer">
+              <div className="cart-total-row">
+                <span>Total</span>
+                <span className="cart-total">${totalPrice.toFixed(2)}</span>
+              </div>
+              <button className="checkout-button">Checkout</button>
+            </div>
+          </>
+        )}
+      </aside>
+
+      {cartOpen && <div className="overlay" onClick={() => setCartOpen(false)} />}
+    </div>
+  );
+}
+
+export default App;
+```
+```css
+/* filepath: src/App.css */
+:root {
+  --bg: #f7f3ee;
+  --surface: #ffffff;
+  --ink: #2b1d16;
+  --muted: #8a7a6d;
+  --line: #e8e0d6;
+  --accent: #b45309;
+  --accent-dark: #92400e;
+  --light-roast: #e8c98a;
+  --medium-roast: #b07a45;
+  --dark-roast: #4a2c1a;
+  --shadow: 0 4px 16px rgba(43, 29, 22, 0.08);
+  --shadow-lg: 0 12px 40px rgba(43, 29, 22, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cart-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.cart-button:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+.cart-icon {
+  font-size: 16px;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--surface);
+}
+
+/* ---------- Main ---------- */
+.main {
+  flex: 1;
+  padding: 28px 32px 60px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.chip {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.chip-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.chip-active:hover {
+  color: #fff;
+}
+
+/* ---------- Grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-image {
+  position: relative;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roast-light {
+  background: linear-gradient(135deg, #f5e3c0, #e8c98a);
+}
+
+.roast-medium {
+  background: linear-gradient(135deg, #d9a86c, #b07a45);
+}
+
+.roast-dark {
+  background: linear-gradient(135deg, #6b4226, #3a2113);
+}
+
+.card-emoji {
+  font-size: 52px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+}
+
+.roast-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+}
+
+.roast-tag-light {
+  color: #8a6a1f;
+}
+
+.roast-tag-medium {
+  color: #7a4a1a;
+}
+
+.roast-tag-dark {
+  color: #3a2113;
+}
+
+.card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card-notes {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  margin-bottom: 12px;
+}
+
+.weight {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.price {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.add-button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.add-button:hover {
+  background: var(--accent-dark);
+}
+
+.add-button:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Cart panel ---------- */
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 380px;
+  max-width: 92vw;
+  background: var(--surface);
+  box-shadow: -8px 0 40px rgba(43, 29, 22, 0.15);
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-open {
+  transform: translateX(0);
+}
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.close-button {
+  border: none;
+  background: var(--bg);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.close-button:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.cart-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--muted);
+  padding: 40px;
+  text-align: center;
+}
+
+.empty-emoji {
+  font-size: 44px;
+  margin-bottom: 8px;
+}
+
+.cart-empty p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.empty-hint {
+  font-size: 13px !important;
+  opacity: 0.7;
+}
+
+.cart-list {
+  list-style: none;
+  margin: 0;
+  padding: 12px 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.cart-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-name {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-item-sub {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.qty-btn:hover {
+  background: var(--bg);
+  border-color: var(--accent);
+}
+
+.qty-value {
+  min-width: 22px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.remove-btn {
+  margin-left: 6px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 4px;
+}
+
+.remove-btn:hover {
+  color: #c0392b;
+}
+
+.cart-item-total {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  white-space: nowrap;
+}
+
+.cart-footer {
+  padding: 18px 22px 24px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.cart-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cart-total {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+.checkout-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.checkout-button:hover {
+  background: var(--accent-dark);
+}
+
+.checkout-button:active {
+  transform: scale(0.99);
+}
+
+/* ---------- Overlay ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 29, 22, 0.35);
+  z-index: 30;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .header {
+    padding: 16px 18px;
+  }
+
+  .header h1 {
+    font-size: 18px;
+  }
+
+  .tagline {
+    display: none;
+  }
+
+  .main {
+    padding: 20px 18px 50px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+
+  .card-image {
+    height: 110px;
+  }
+
+  .card-emoji {
+    font-size: 38px;
+  }
+
+  .card-body {
+    padding: 12px;
+  }
+
+  .card-title {
+    font-size: 14px;
+  }
+
+  .card-notes {
+    font-size: 11.5px;
+  }
+
+  .price {
+    font-size: 15px;
+  }
+
+  .cart-panel {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+```
+### Coffee Shop Storefront Features
+
+The page is built around two main interactions: browsing and filtering products, and managing your cart.
+
+- **Product Grid & Filtering:** Eight coffee products are displayed in a responsive grid. Each card shows the name, roast level, weight, price, and a visual placeholder. The filter chips above the grid let you instantly narrow the list by roast level (light, medium, dark, or all).
+- **Add to Cart & Cart Panel:** Clicking "Add to cart" on any product updates the cart badge and opens the cart panel. Inside the panel, you can increase or decrease quantities, remove items, and see the running total update in real time.
+- **Cart Management:** The cart panel slides in from the right and shows each item with its quantity controls and line total. The footer displays the overall total and a checkout button. An overlay closes the panel when clicked outside.
+---
+
+**Optimization Tip:** You can replace the `PRODUCTS` array in `src/App.jsx` with your own coffee data, including real image URLs instead of emoji placeholders.

@@ -1,0 +1,485 @@
+batch: 24 cells | arms=['B', 'A1', 'A2', 'K1'] | cooldown=20s | resume=False | allow_placeholders=False | max_minutes=None | backend=openrouter model=deepseek/deepseek-v4.1-flash condition=hosted-deepseek-v4.1-flash max_usd=3.0 runs_root=/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs-hosted/deepseek-v4.1-flash
+
+=== B | dev-ecom-V1 | trial 1 ===
+[0001       2ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=B mechanics_only=False
+[0002       2ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003       2ms controller ctx-main   -       ] note
+[0004       8ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005       8ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=1
+[0006   18338ms controller ctx-main   -       ] note
+[0007   18340ms coder      ctx-main   code    ] model_call_end: call=0001 in=175 out=5475 done=stop Nonems est_err=17
+[0008   26390ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0009   29541ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3149ms
+[0010   35947ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0011   35954ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== A1 | dev-ecom-V1 | trial 1 ===
+[0001      13ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A1 mechanics_only=False
+[0002      14ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      24ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0004      24ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0005    5850ms controller ctx-main   -       ] note
+[0006    5852ms coder      ctx-main   code    ] model_call_end: call=0001 in=2228 out=716 done=stop Nonems est_err=-267
+[0007    5852ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0008    5853ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0009    5853ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0010    9860ms controller ctx-main   -       ] note
+[0011    9863ms coder      ctx-main   code    ] model_call_end: call=0002 in=2991 out=716 done=stop Nonems est_err=-457
+[0012    9863ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0013    9863ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0014    9863ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0015   15194ms coder      ctx-main   code    ] model_call_end: call=0003 in=3753 out=716 done=stop Nonems est_err=-646
+[0016   15194ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0017   15327ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 133ms
+[0018   15330ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=extract
+  -> FAIL calls=3 tools=0
+  cooldown 20s ...
+
+=== A2 | dev-ecom-V1 | trial 1 ===
+[0001       7ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A2 mechanics_only=False
+[0002       8ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      67ms planner    ctx-main   plan    ] stage_start: stage=plan agent=planner
+[0004      67ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      67ms planner    ctx-main   plan    ] model_call_start: call=0001 stage=plan num_predict=2048 msgs=2
+[0006    3687ms controller ctx-main   -       ] note
+[0007    3689ms planner    ctx-main   plan    ] model_call_end: call=0001 in=1508 out=417 done=stop Nonems est_err=-10
+[0008    3689ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0009    3703ms planner    ctx-main   plan    ] plan_validation: schema_ok=False errors=1 via=format
+[0010    3704ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0011    3704ms planner    ctx-main   plan    ] model_call_start: call=0002 stage=plan num_predict=2048 msgs=4
+[0012    8166ms controller ctx-main   -       ] note
+[0013    8168ms planner    ctx-main   plan    ] model_call_end: call=0002 in=1966 out=746 done=stop Nonems est_err=-60
+[0014    8184ms planner    ctx-main   plan    ] plan_validation: schema_ok=True errors=0 via=format
+[0015    8184ms planner    ctx-main   plan    ] stage_end: stage=plan status=ok 8117ms
+[0016    8184ms controller ctx-main   -       ] playbook_inject: names=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-states'] tokens=0
+[0017    8193ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0018    8193ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=2
+[0019   63891ms controller ctx-main   -       ] note
+[0020   63893ms coder      ctx-main   code    ] model_call_end: call=0003 in=2948 out=9657 done=stop Nonems est_err=-379
+[0021   73403ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0022   76573ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3168ms
+[0023   82982ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0024   82990ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=3 tools=0
+  cooldown 20s ...
+
+=== K1 | dev-ecom-V1 | trial 1 ===
+[0001      13ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=K1 mechanics_only=False
+[0002      13ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      14ms controller ctx-main   -       ] playbook_inject: names=['K1:R-assets', 'K1:R-imports', 'K1:R-safety', 'K1:R-state', 'K1:R-responsive', 'K1:R-format'] tokens=1891
+[0004      25ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      25ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006   21953ms controller ctx-main   -       ] note
+[0007   21958ms coder      ctx-main   code    ] model_call_end: call=0001 in=4277 out=7114 done=stop Nonems est_err=-425
+[0008   28888ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0009   32033ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3143ms
+[0010   38453ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0011   38462ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== B | dev-ecom-V1 | trial 2 ===
+[0001      12ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=B mechanics_only=False
+[0002      12ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      13ms controller ctx-main   -       ] note
+[0004      21ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      21ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=1
+[0006   21243ms controller ctx-main   -       ] note
+[0007   21248ms coder      ctx-main   code    ] model_call_end: call=0001 in=175 out=5291 done=stop Nonems est_err=17
+[0008   29282ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0009   32423ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3139ms
+[0010   38845ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0011   38852ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== A1 | dev-ecom-V1 | trial 2 ===
+[0001      18ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A1 mechanics_only=False
+[0002      18ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      30ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0004      30ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0005   48346ms controller ctx-main   -       ] note
+[0006   48348ms coder      ctx-main   code    ] model_call_end: call=0001 in=2228 out=9514 done=stop Nonems est_err=-267
+[0007   57907ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0008   61065ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3156ms
+[0009   67451ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0010   67460ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== A2 | dev-ecom-V1 | trial 2 ===
+[0001      17ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A2 mechanics_only=False
+[0002      18ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      19ms planner    ctx-main   plan    ] stage_start: stage=plan agent=planner
+[0004      19ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      19ms planner    ctx-main   plan    ] model_call_start: call=0001 stage=plan num_predict=2048 msgs=2
+[0006    5537ms controller ctx-main   -       ] note
+[0007    5541ms planner    ctx-main   plan    ] model_call_end: call=0001 in=1508 out=795 done=stop Nonems est_err=-10
+[0008    5560ms planner    ctx-main   plan    ] plan_validation: schema_ok=True errors=0 via=format
+[0009    5560ms planner    ctx-main   plan    ] stage_end: stage=plan status=ok 5541ms
+[0010    5561ms controller ctx-main   -       ] playbook_inject: names=['site-ecommerce', 'design-layout', 'design-responsive', 'design-colour', 'design-typography', 'behaviour-state'] tokens=0
+[0011    5573ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0012    5574ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=2
+[0013   49592ms controller ctx-main   -       ] note
+[0014   49594ms coder      ctx-main   code    ] model_call_end: call=0002 in=2866 out=8981 done=stop Nonems est_err=-362
+[0015   57577ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0016   60721ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3142ms
+[0017   64119ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0018   64127ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=2 tools=0
+  cooldown 20s ...
+
+=== K1 | dev-ecom-V1 | trial 2 ===
+[0001      15ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=K1 mechanics_only=False
+[0002      15ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      16ms controller ctx-main   -       ] playbook_inject: names=['K1:R-assets', 'K1:R-imports', 'K1:R-safety', 'K1:R-state', 'K1:R-responsive', 'K1:R-format'] tokens=1891
+[0004      26ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      26ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006   23809ms controller ctx-main   -       ] note
+[0007   23812ms coder      ctx-main   code    ] model_call_end: call=0001 in=4277 out=6571 done=stop Nonems est_err=-425
+[0008   31282ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0009   34487ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3203ms
+[0010   40366ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0011   40373ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== B | dev-ecom-V2 | trial 1 ===
+[0001      17ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=B mechanics_only=False
+[0002      17ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      17ms controller ctx-main   -       ] note
+[0004      28ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      28ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=1
+[0006   20467ms controller ctx-main   -       ] note
+[0007   20471ms coder      ctx-main   code    ] model_call_end: call=0001 in=180 out=6220 done=stop Nonems est_err=17
+[0008   27789ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0009   30928ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3136ms
+[0010   37327ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0011   37335ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== A1 | dev-ecom-V2 | trial 1 ===
+[0001      16ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A1 mechanics_only=False
+[0002      16ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      27ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0004      27ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0005   46282ms controller ctx-main   -       ] note
+[0006   46287ms coder      ctx-main   code    ] model_call_end: call=0001 in=2233 out=9163 done=stop Nonems est_err=-267
+[0007   54488ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0008   57633ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3142ms
+[0009   63523ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0010   63530ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== A2 | dev-ecom-V2 | trial 1 ===
+[0001      12ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A2 mechanics_only=False
+[0002      13ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      13ms planner    ctx-main   plan    ] stage_start: stage=plan agent=planner
+[0004      14ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      14ms planner    ctx-main   plan    ] model_call_start: call=0001 stage=plan num_predict=2048 msgs=2
+[0006    2375ms controller ctx-main   -       ] note
+[0007    2379ms planner    ctx-main   plan    ] model_call_end: call=0001 in=1513 out=299 done=stop Nonems est_err=-11
+[0008    2380ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0009    2398ms planner    ctx-main   plan    ] plan_validation: schema_ok=False errors=1 via=format
+[0010    2398ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0011    2399ms planner    ctx-main   plan    ] model_call_start: call=0002 stage=plan num_predict=2048 msgs=4
+[0012    4807ms planner    ctx-main   plan    ] model_call_end: call=0002 in=1853 out=462 done=stop Nonems est_err=-53
+[0013    4808ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0014    4827ms planner    ctx-main   plan    ] plan_validation: schema_ok=False errors=1 via=format
+[0015    4827ms planner    ctx-main   plan    ] stage_end: stage=plan status=invalid 4814ms
+[0016    4827ms controller ctx-main   -       ] playbook_inject: names=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] tokens=0
+[0017    4839ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0018    4839ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=2
+[0019   54898ms controller ctx-main   -       ] note
+[0020   54902ms coder      ctx-main   code    ] model_call_end: call=0003 in=2245 out=9758 done=stop Nonems est_err=-267
+[0021   63723ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0022   66873ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3148ms
+[0023   73293ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0024   73300ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=3 tools=0
+  cooldown 20s ...
+
+=== K1 | dev-ecom-V2 | trial 1 ===
+[0001      14ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=K1 mechanics_only=False
+[0002      14ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      15ms controller ctx-main   -       ] playbook_inject: names=['K1:R-assets', 'K1:R-imports', 'K1:R-safety', 'K1:R-state', 'K1:R-responsive', 'K1:R-format'] tokens=1891
+[0004      24ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      24ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006   35132ms controller ctx-main   -       ] note
+[0007   35134ms coder      ctx-main   code    ] model_call_end: call=0001 in=4282 out=9384 done=stop Nonems est_err=-425
+[0008   42636ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0009   45784ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3146ms
+[0010   49181ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0011   49188ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== B | dev-ecom-V2 | trial 2 ===
+[0001      14ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=B mechanics_only=False
+[0002      15ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      15ms controller ctx-main   -       ] note
+[0004      25ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      25ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=1
+[0006   39854ms controller ctx-main   -       ] note
+[0007   39856ms coder      ctx-main   code    ] model_call_end: call=0001 in=180 out=6731 done=stop Nonems est_err=17
+[0008   48621ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0009   52778ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 4156ms
+[0010   58161ms controller ctx-main   final   ] smoke_result: score=6/8 nf=1
+[0011   58170ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== A1 | dev-ecom-V2 | trial 2 ===
+[0001      13ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A1 mechanics_only=False
+[0002      14ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      25ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0004      25ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0005   27290ms controller ctx-main   -       ] note
+[0006   27293ms coder      ctx-main   code    ] model_call_end: call=0001 in=2233 out=9520 done=stop Nonems est_err=-267
+[0007   35146ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0008   38307ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3159ms
+[0009   44202ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0010   44209ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== A2 | dev-ecom-V2 | trial 2 ===
+[0001      14ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A2 mechanics_only=False
+[0002      14ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      15ms planner    ctx-main   plan    ] stage_start: stage=plan agent=planner
+[0004      15ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      15ms planner    ctx-main   plan    ] model_call_start: call=0001 stage=plan num_predict=2048 msgs=2
+[0006    5816ms controller ctx-main   -       ] note
+[0007    5819ms planner    ctx-main   plan    ] model_call_end: call=0001 in=1513 out=979 done=stop Nonems est_err=-11
+[0008    5835ms planner    ctx-main   plan    ] plan_validation: schema_ok=True errors=0 via=format
+[0009    5835ms planner    ctx-main   plan    ] stage_end: stage=plan status=ok 5820ms
+[0010    5836ms controller ctx-main   -       ] playbook_inject: names=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-states'] tokens=0
+[0011    5847ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0012    5847ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=2
+[0013   28600ms controller ctx-main   -       ] note
+[0014   28603ms coder      ctx-main   code    ] model_call_end: call=0002 in=3195 out=7818 done=stop Nonems est_err=-348
+[0015   37829ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0016   45511ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 7681ms
+[0017   55813ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0018   55836ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=2 tools=0
+  cooldown 20s ...
+
+=== K1 | dev-ecom-V2 | trial 2 ===
+[0001      15ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=K1 mechanics_only=False
+[0002      16ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      16ms controller ctx-main   -       ] playbook_inject: names=['K1:R-assets', 'K1:R-imports', 'K1:R-safety', 'K1:R-state', 'K1:R-responsive', 'K1:R-format'] tokens=1891
+[0004      29ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      29ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006   17610ms controller ctx-main   -       ] note
+[0007   17612ms coder      ctx-main   code    ] model_call_end: call=0001 in=4282 out=7845 done=stop Nonems est_err=-425
+[0008   25785ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0009   28946ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3160ms
+[0010   34879ms controller ctx-main   final   ] smoke_result: score=8/8 nf=0
+[0011   34886ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== B | dev-portfolio-1 | trial 1 ===
+[0001      14ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=B mechanics_only=False
+[0002      15ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      15ms controller ctx-main   -       ] note
+[0004      25ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      25ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=1
+[0006   31321ms controller ctx-main   -       ] note
+[0007   31323ms coder      ctx-main   code    ] model_call_end: call=0001 in=140 out=6388 done=stop Nonems est_err=18
+[0008   31323ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0009   31323ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0010   31324ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=3
+[0011   33799ms controller ctx-main   -       ] note
+[0012   33801ms coder      ctx-main   code    ] model_call_end: call=0002 in=6574 out=133 done=stop Nonems est_err=-486
+[0013   33801ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0014   33801ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0015   33801ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=5
+[0016   51085ms coder      ctx-main   code    ] model_call_end: call=0003 in=6753 out=3379 done=stop Nonems est_err=-475
+[0017   51086ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0018   51224ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 137ms
+[0019   51226ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=extract
+  -> FAIL calls=3 tools=0
+  cooldown 20s ...
+
+=== A1 | dev-portfolio-1 | trial 1 ===
+[0001      12ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A1 mechanics_only=False
+[0002      13ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      23ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0004      23ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0005   25419ms controller ctx-main   -       ] note
+[0006   25420ms coder      ctx-main   code    ] model_call_end: call=0001 in=1960 out=7801 done=stop Nonems est_err=-267
+[0007   33255ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0008   36430ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3173ms
+[0009   38321ms controller ctx-main   final   ] smoke_result: score=5/5 nf=0
+[0010   38326ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== A2 | dev-portfolio-1 | trial 1 ===
+[0001      12ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A2 mechanics_only=False
+[0002      12ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      13ms planner    ctx-main   plan    ] stage_start: stage=plan agent=planner
+[0004      13ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      14ms planner    ctx-main   plan    ] model_call_start: call=0001 stage=plan num_predict=2048 msgs=2
+[0006    3336ms controller ctx-main   -       ] note
+[0007    3338ms planner    ctx-main   plan    ] model_call_end: call=0001 in=1473 out=553 done=stop Nonems est_err=-10
+[0008    3338ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0009    3355ms planner    ctx-main   plan    ] plan_validation: schema_ok=False errors=1 via=format
+[0010    3355ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0011    3355ms planner    ctx-main   plan    ] model_call_start: call=0002 stage=plan num_predict=2048 msgs=4
+[0012    7535ms planner    ctx-main   plan    ] model_call_end: call=0002 in=2067 out=551 done=stop Nonems est_err=-47
+[0013    7535ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0014    7544ms planner    ctx-main   plan    ] plan_validation: schema_ok=False errors=1 via=format
+[0015    7544ms planner    ctx-main   plan    ] stage_end: stage=plan status=invalid 7530ms
+[0016    7544ms controller ctx-main   -       ] playbook_inject: names=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] tokens=0
+[0017    7550ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0018    7551ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=2
+[0019   30210ms controller ctx-main   -       ] note
+[0020   30213ms coder      ctx-main   code    ] model_call_end: call=0003 in=1972 out=9711 done=stop Nonems est_err=-267
+[0021   36907ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0022   40088ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3179ms
+[0023   41986ms controller ctx-main   final   ] smoke_result: score=5/5 nf=0
+[0024   41991ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=3 tools=0
+  cooldown 20s ...
+
+=== K1 | dev-portfolio-1 | trial 1 ===
+[0001      14ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=K1 mechanics_only=False
+[0002      14ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      15ms controller ctx-main   -       ] playbook_inject: names=['K1:R-assets', 'K1:R-imports', 'K1:R-safety', 'K1:R-state', 'K1:R-responsive', 'K1:R-format'] tokens=1891
+[0004      26ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      26ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006   14355ms controller ctx-main   -       ] note
+[0007   14358ms coder      ctx-main   code    ] model_call_end: call=0001 in=4009 out=5530 done=stop Nonems est_err=-425
+[0008   21706ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0009   24824ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3117ms
+[0010   26712ms controller ctx-main   final   ] smoke_result: score=5/5 nf=0
+[0011   26716ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== B | dev-portfolio-1 | trial 2 ===
+[0001      12ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=B mechanics_only=False
+[0002      13ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      13ms controller ctx-main   -       ] note
+[0004      23ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      24ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=1
+[0006   23518ms controller ctx-main   -       ] note
+[0007   23523ms coder      ctx-main   code    ] model_call_end: call=0001 in=140 out=6760 done=stop Nonems est_err=18
+[0008   23523ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0009   23523ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0010   23523ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=3
+[0011   60080ms controller ctx-main   -       ] note
+[0012   60083ms coder      ctx-main   code    ] model_call_end: call=0002 in=6946 out=6752 done=stop Nonems est_err=-573
+[0013   60084ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0014   60084ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0015   60084ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=5
+[0016   97983ms coder      ctx-main   code    ] model_call_end: call=0003 in=13744 out=6752 done=stop Nonems est_err=-1164
+[0017   97984ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0018   98143ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 159ms
+[0019   98146ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=extract
+  -> FAIL calls=3 tools=0
+  cooldown 20s ...
+
+=== A1 | dev-portfolio-1 | trial 2 ===
+[0001      12ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A1 mechanics_only=False
+[0002      13ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      24ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0004      24ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0005   22973ms controller ctx-main   -       ] note
+[0006   22977ms coder      ctx-main   code    ] model_call_end: call=0001 in=1960 out=3824 done=stop Nonems est_err=-267
+[0007   28202ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=False errors=1 0ms
+[0008   28203ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0009   28203ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0010   50022ms controller ctx-main   -       ] note
+[0011   50024ms coder      ctx-main   code    ] model_call_end: call=0002 in=5853 out=3844 done=stop Nonems est_err=-1146
+[0012   50024ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0013   50025ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0014   50025ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0015   70246ms coder      ctx-main   code    ] model_call_end: call=0003 in=9743 out=3844 done=stop Nonems est_err=-532
+[0016   70247ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0017   70568ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=False errors=1 321ms
+[0018   72862ms controller ctx-main   final   ] smoke_result: score=5/5 nf=0
+[0019   72881ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=extract
+  -> FAIL calls=3 tools=0
+  cooldown 20s ...
+
+=== A2 | dev-portfolio-1 | trial 2 ===
+[0001      13ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A2 mechanics_only=False
+[0002      13ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      14ms planner    ctx-main   plan    ] stage_start: stage=plan agent=planner
+[0004      14ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      15ms planner    ctx-main   plan    ] model_call_start: call=0001 stage=plan num_predict=2048 msgs=2
+[0006   11378ms controller ctx-main   -       ] note
+[0007   11381ms planner    ctx-main   plan    ] model_call_end: call=0001 in=1473 out=973 done=stop Nonems est_err=-10
+[0008   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0009   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0010   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0011   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0012   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0013   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0014   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0015   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0016   11399ms planner    ctx-main   plan    ] plan_validation: schema_ok=False errors=1 via=format
+[0017   11399ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0018   11399ms planner    ctx-main   plan    ] model_call_start: call=0002 stage=plan num_predict=2048 msgs=4
+[0019   14944ms controller ctx-main   -       ] note
+[0020   14947ms planner    ctx-main   plan    ] model_call_end: call=0002 in=2632 out=1001 done=stop Nonems est_err=-75
+[0021   14947ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0022   14947ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0023   14947ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0024   14947ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0025   14947ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0026   14947ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0027   14948ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0028   14948ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0029   14964ms planner    ctx-main   plan    ] plan_validation: schema_ok=False errors=1 via=format
+[0030   14964ms planner    ctx-main   plan    ] stage_end: stage=plan status=invalid 14949ms
+[0031   14964ms controller ctx-main   -       ] playbook_inject: names=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] tokens=0
+[0032   14977ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0033   14977ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=2
+[0034   47078ms controller ctx-main   -       ] note
+[0035   47081ms coder      ctx-main   code    ] model_call_end: call=0003 in=1972 out=5629 done=stop Nonems est_err=-267
+[0036   51561ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0037   51561ms controller ctx-main   -       ] budget_update: model_calls 4/14
+[0038   51561ms coder      ctx-main   code    ] model_call_start: call=0004 stage=code num_predict=8192 msgs=4
+[0039   86402ms controller ctx-main   -       ] note
+[0040   86406ms coder      ctx-main   code    ] model_call_end: call=0004 in=8556 out=5717 done=stop Nonems est_err=-1315
+[0041   91638ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0042   94796ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3156ms
+[0043   96660ms controller ctx-main   final   ] smoke_result: score=5/5 nf=0
+[0044   96667ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=build
+  -> PASS calls=4 tools=0
+  cooldown 20s ...
+
+=== K1 | dev-portfolio-1 | trial 2 ===
+[0001      13ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=K1 mechanics_only=False
+[0002      14ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      14ms controller ctx-main   -       ] playbook_inject: names=['K1:R-assets', 'K1:R-imports', 'K1:R-safety', 'K1:R-state', 'K1:R-responsive', 'K1:R-format'] tokens=1891
+[0004      24ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      25ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006   38139ms coder      ctx-main   code    ] model_call_end: call=0001 in=4009 out=6043 done=stop Nonems est_err=-425
+[0007   38140ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0008   38140ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0009   38140ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0010   71021ms coder      ctx-main   code    ] model_call_end: call=0002 in=10098 out=6043 done=stop Nonems est_err=-1040
+[0011   71022ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0012   71022ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0013   71022ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0014  104290ms controller ctx-main   -       ] note
+[0015  104292ms coder      ctx-main   code    ] model_call_end: call=0003 in=16187 out=6043 done=stop Nonems est_err=-1655
+[0016  104292ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0017  104426ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 133ms
+[0018  104429ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=extract
+  -> FAIL calls=3 tools=0
+
+hosted spend: $0.153872 of $3.0 over 45 calls (0 without a reported cost)
+
+batch done: 24 runs
+HOSTED EXIT=0

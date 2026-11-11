@@ -1,0 +1,100 @@
+The issue was that `src/App.jsx` was never replaced — it still contained the Vite starter counter. Here is the complete, working storefront. Every file below is the full contents you need.
+
+```html
+// filepath: index.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ember & Oak — small-batch coffee roasted to order." />
+    <title>Ember &amp; Oak · Small-batch coffee</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+```jsx
+// filepath: src/main.jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+import './index.css';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+```
+
+```js
+// filepath: src/data/products.js
+export const ROASTS = ['Light', 'Medium', 'Dark'];
+
+export const PRODUCTS = [
+  {
+    id: 'yirgacheffe-reserve',
+    name: 'Yirgacheffe Reserve',
+    origin: 'Ethiopia',
+    roast: 'Light',
+    weight: '250 g',
+    price: 18.5,
+    notes: 'Jasmine · Bergamot · Peach',
+    hue: 42,
+    tone: 64,
+  },
+  {
+    id: 'kenya-nyeri-aa',
+    name: 'Kenya Nyeri AA',
+    origin: 'Kenya',
+    roast: 'Light',
+    weight: '250 g',
+    price: 19.75,
+    notes: 'Blackcurrant · Grapefruit · Cane sugar',
+    hue: 38,
+    tone: 62,
+  },
+  {
+    id: 'ethiopia-sidamo',
+    name: 'Ethiopia Sidamo',
+    origin: 'Ethiopia',
+    roast: 'Light',
+    weight: '340 g',
+    price: 17.5,
+    notes: 'Blueberry · Lemon zest · Honey',
+    hue: 45,
+    tone: 63,
+  },
+  {
+    id: 'colombia-huila',
+    name: 'Colombia Huila',
+    origin: 'Colombia',
+    roast: 'Medium',
+    weight: '340 g',
+    price: 16.0,
+    notes: 'Caramel · Red apple · Cocoa',
+    hue: 30,
+    tone: 50,
+  },
+  {
+    id: 'guatemala-antigua',
+    name: 'Guatemala Antigua',
+    origin: 'Guatemala',
+    roast: 'Medium',
+    weight: '340 g',
+    price: 17.25,
+    notes: 'Milk chocolate · Orange · Almond',
+    hue: 26,
+    tone: 47,
+  },
+  {
+    id: 'brazil-cerrado',
+    name: 'Brazil Cerrado',
+    origin: 'Brazil',
+    roast: 'Medium',
+    weight: '500 g',
+    price: 

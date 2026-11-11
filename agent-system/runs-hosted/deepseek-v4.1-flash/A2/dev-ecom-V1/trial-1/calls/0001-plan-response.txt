@@ -1,0 +1,75 @@
+{
+  "components": [],
+  "data": [
+    {
+      "example_count": 8,
+      "fields": [
+        "id",
+        "name",
+        "roast",
+        "weight",
+        "price",
+        "image"
+      ],
+      "name": "products"
+    },
+    {
+      "example_count": 3,
+      "fields": [
+        "id",
+        "label"
+      ],
+      "name": "roastFilters"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/",
+      "purpose": "placeholder"
+    }
+  ],
+  "interactions": [],
+  "must_have": [
+    "grid of 8 products",
+    "product name, roast level, weight, price, image placeholder",
+    "add to cart",
+    "cart panel with quantity increase/decrease",
+    "remove items from cart",
+    "running total",
+    "roast-level filter chips above grid"
+  ],
+  "palette": "warm-coffee",
+  "playbooks": [
+    "site-ecommerce",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-states"
+  ],
+  "sections": [
+    {
+      "id": "header",
+      "purpose": "Brand header with cart toggle"
+    },
+    {
+      "id": "filters",
+      "purpose": "Roast-level filter chips"
+    },
+    {
+      "id": "product-grid",
+      "purpose": "Grid of 8 coffee products"
+    },
+    {
+      "id": "cart-panel",
+      "purpose": "Cart with quantity controls, remove and running total"
+    }
+  ],
+  "site_type": "ecommerce",
+  "state": [
+    "cart items",
+    "selected roast filter"
+  ],
+  "title": "Roast & Co. Coffee Storefront"
+}

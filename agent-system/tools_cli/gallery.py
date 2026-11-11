@@ -168,7 +168,9 @@ def main(argv=None) -> int:
 
     made = skipped = failed = 0
     for i, r in enumerate(runs):
-        slug = f"{r['arm']}-{r['task']}-t{r['trial']}"
+        # the hosted condition must not overwrite a local screenshot: prefix its slug
+        slug = (f"{r['arm']}-{r['task']}-t{r['trial']}" if not r.get("condition")
+                else f"hosted-{r['arm']}-{r['task']}-t{r['trial']}")
         if args.no_shots:
             continue
         if not (r["dist"] / "index.html").exists():

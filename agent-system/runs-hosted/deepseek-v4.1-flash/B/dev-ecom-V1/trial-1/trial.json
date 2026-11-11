@@ -1,0 +1,99 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash",
+  "slug": "deepseek-deepseek-v4.1-flash",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "dev-ecom-V1",
+  "prompt_type": "react",
+  "prompt_sha256": "77ba9e71c4f0265d5859823181c3172c7e1221ef57a6037295da38c5b0f01a3a",
+  "trial": 1,
+  "seed": 1,
+  "attempts_used": 1,
+  "passed": true,
+  "outcome": "PASS",
+  "flagged": false,
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": true,
+      "stage": "ok",
+      "done_reason": "stop",
+      "eval_count": 5475,
+      "prompt_eval_count": 175,
+      "wall_seconds": 18.329,
+      "extraction_ok": true,
+      "files": [
+        "src/App.jsx",
+        "src/App.css"
+      ],
+      "ollama_version": null
+    }
+  ],
+  "finished_at": "2026-11-11T15:00:02.169+00:00",
+  "experiment": "daedalus-agent",
+  "arm": "B",
+  "task_id": "dev-ecom-V1",
+  "status": "PASS",
+  "failure_stage": null,
+  "flags": {
+    "mechanics_only": false
+  },
+  "ollama_version": null,
+  "tokens": {
+    "in": 175,
+    "out": 5475
+  },
+  "wall_seconds": 35.953,
+  "gate": {
+    "template_default_flagged": null,
+    "stage": "ok"
+  },
+  "site_type": "ecommerce",
+  "playbooks": [
+    "site-ecommerce",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms",
+    "behaviour-states"
+  ],
+  "set": "dev",
+  "generation_mode": "oneshot",
+  "repair_mode": "file_rewrite",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "valid": true,
+  "smoke_score": 8,
+  "smoke_applicable": 8,
+  "smoke_fraction": 1.0,
+  "smoke_pass": true,
+  "smoke_not_found": 0,
+  "model_calls": 1,
+  "tool_actions": 0,
+  "repair_rounds": 0,
+  "rollbacks": 0,
+  "finished": true,
+  "ollama_version_pin": "0.40.15",
+  "trace": "trace.jsonl",
+  "summary": "summary.json",
+  "backend": "openrouter",
+  "condition": "hosted-deepseek-v4.1-flash",
+  "hosted": {
+    "providers": [
+      "CoreWeave"
+    ],
+    "models": [
+      "deepseek/deepseek-v4.1-flash"
+    ],
+    "reasoning_tokens": 0,
+    "cost_usd": 0.003582,
+    "cost_unreported_calls": 0,
+    "truncated_calls": 0,
+    "calls": 1
+  }
+}

@@ -1,0 +1,18 @@
+[0001      13ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A1 mechanics_only=False
+[0002      14ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      24ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0004      24ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0005    5850ms controller ctx-main   -       ] note
+[0006    5852ms coder      ctx-main   code    ] model_call_end: call=0001 in=2228 out=716 done=stop Nonems est_err=-267
+[0007    5852ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0008    5853ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0009    5853ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0010    9860ms controller ctx-main   -       ] note
+[0011    9863ms coder      ctx-main   code    ] model_call_end: call=0002 in=2991 out=716 done=stop Nonems est_err=-457
+[0012    9863ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0013    9863ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0014    9863ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0015   15194ms coder      ctx-main   code    ] model_call_end: call=0003 in=3753 out=716 done=stop Nonems est_err=-646
+[0016   15194ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0017   15327ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 133ms
+[0018   15330ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=extract

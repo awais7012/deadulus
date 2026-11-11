@@ -153,7 +153,8 @@ class ModelRunner:
                           eval_duration_ms=resp.eval_duration_ms,
                           load_duration_ms=resp.load_duration_ms,
                           total_ms=resp.total_duration_ms, wall_ms=wall_ms,
-                          done_reason=resp.done_reason, estimate_error=estimate_error)
+                          done_reason=resp.done_reason, estimate_error=estimate_error,
+                          **({"hosted": resp.hosted} if resp.hosted else {}))
         return resp
 
 

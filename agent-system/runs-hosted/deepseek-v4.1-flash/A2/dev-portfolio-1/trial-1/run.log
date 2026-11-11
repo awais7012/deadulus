@@ -1,0 +1,24 @@
+[0001      12ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A2 mechanics_only=False
+[0002      12ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      13ms planner    ctx-main   plan    ] stage_start: stage=plan agent=planner
+[0004      13ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      14ms planner    ctx-main   plan    ] model_call_start: call=0001 stage=plan num_predict=2048 msgs=2
+[0006    3336ms controller ctx-main   -       ] note
+[0007    3338ms planner    ctx-main   plan    ] model_call_end: call=0001 in=1473 out=553 done=stop Nonems est_err=-10
+[0008    3338ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0009    3355ms planner    ctx-main   plan    ] plan_validation: schema_ok=False errors=1 via=format
+[0010    3355ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0011    3355ms planner    ctx-main   plan    ] model_call_start: call=0002 stage=plan num_predict=2048 msgs=4
+[0012    7535ms planner    ctx-main   plan    ] model_call_end: call=0002 in=2067 out=551 done=stop Nonems est_err=-47
+[0013    7535ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0014    7544ms planner    ctx-main   plan    ] plan_validation: schema_ok=False errors=1 via=format
+[0015    7544ms planner    ctx-main   plan    ] stage_end: stage=plan status=invalid 7530ms
+[0016    7544ms controller ctx-main   -       ] playbook_inject: names=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] tokens=0
+[0017    7550ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0018    7551ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=2
+[0019   30210ms controller ctx-main   -       ] note
+[0020   30213ms coder      ctx-main   code    ] model_call_end: call=0003 in=1972 out=9711 done=stop Nonems est_err=-267
+[0021   36907ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0022   40088ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3179ms
+[0023   41986ms controller ctx-main   final   ] smoke_result: score=5/5 nf=0
+[0024   41991ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None

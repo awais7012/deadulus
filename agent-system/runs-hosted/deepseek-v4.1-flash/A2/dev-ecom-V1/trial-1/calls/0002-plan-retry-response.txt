@@ -1,0 +1,119 @@
+{
+  "site_type": "ecommerce",
+  "title": "Roast & Co. Coffee Storefront",
+  "must_have": [
+    "grid of 8 products",
+    "product name, roast level, weight, price, image placeholder",
+    "add to cart",
+    "cart panel with quantity increase/decrease",
+    "remove items from cart",
+    "running total",
+    "roast-level filter chips above grid"
+  ],
+  "sections": [
+    {
+      "id": "header",
+      "purpose": "Brand header with cart toggle"
+    },
+    {
+      "id": "filters",
+      "purpose": "Roast-level filter chips"
+    },
+    {
+      "id": "product-grid",
+      "purpose": "Grid of 8 coffee products"
+    },
+    {
+      "id": "cart-panel",
+      "purpose": "Cart with quantity controls, remove and running total"
+    }
+  ],
+  "components": [
+    {
+      "name": "ProductCard",
+      "file": "src/ProductCard.jsx",
+      "purpose": "Displays a single product with image placeholder, details and add to cart"
+    },
+    {
+      "name": "FilterChips",
+      "file": "src/FilterChips.jsx",
+      "purpose": "Roast-level filter chips above the product grid"
+    },
+    {
+      "name": "CartPanel",
+      "file": "src/CartPanel.jsx",
+      "purpose": "Cart panel with quantity controls, remove and running total"
+    }
+  ],
+  "data": [
+    {
+      "name": "products",
+      "fields": [
+        "id",
+        "name",
+        "roast",
+        "weight",
+        "price",
+        "image"
+      ],
+      "example_count": 8
+    },
+    {
+      "name": "roastFilters",
+      "fields": [
+        "id",
+        "label"
+      ],
+      "example_count": 4
+    }
+  ],
+  "interactions": [
+    "Click add to cart on a product",
+    "Click filter chip to filter products by roast level",
+    "Increase quantity in cart",
+    "Decrease quantity in cart",
+    "Remove item from cart",
+    "Toggle cart panel open and closed"
+  ],
+  "state": [
+    "cart items",
+    "selected roast filter",
+    "cart panel open state"
+  ],
+  "playbooks": [
+    "site-ecommerce",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-states"
+  ],
+  "palette": "warm-coffee",
+  "files": [
+    {
+      "path": "src/data.js",
+      "purpose": "Product and roast filter data"
+    },
+    {
+      "path": "src/FilterChips.jsx",
+      "purpose": "Roast-level filter chips component"
+    },
+    {
+      "path": "src/ProductCard.jsx",
+      "purpose": "Product card component"
+    },
+    {
+      "path": "src/CartPanel.jsx",
+      "purpose": "Cart panel component"
+    },
+    {
+      "path": "src/index.css",
+      "purpose": "Global styles and layout"
+    },
+    {
+      "path": "src/App.jsx",
+      "purpose": "Main app with state and composition"
+    }
+  ]
+}

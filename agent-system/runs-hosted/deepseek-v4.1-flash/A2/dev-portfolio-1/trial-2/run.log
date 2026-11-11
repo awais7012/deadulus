@@ -1,0 +1,44 @@
+[0001      13ms controller ctx-main   -       ] run_start: model=deepseek/deepseek-v4.1-flash arm=A2 mechanics_only=False
+[0002      13ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      14ms planner    ctx-main   plan    ] stage_start: stage=plan agent=planner
+[0004      14ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      15ms planner    ctx-main   plan    ] model_call_start: call=0001 stage=plan num_predict=2048 msgs=2
+[0006   11378ms controller ctx-main   -       ] note
+[0007   11381ms planner    ctx-main   plan    ] model_call_end: call=0001 in=1473 out=973 done=stop Nonems est_err=-10
+[0008   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0009   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0010   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0011   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0012   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0013   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0014   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0015   11382ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0016   11399ms planner    ctx-main   plan    ] plan_validation: schema_ok=False errors=1 via=format
+[0017   11399ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0018   11399ms planner    ctx-main   plan    ] model_call_start: call=0002 stage=plan num_predict=2048 msgs=4
+[0019   14944ms controller ctx-main   -       ] note
+[0020   14947ms planner    ctx-main   plan    ] model_call_end: call=0002 in=2632 out=1001 done=stop Nonems est_err=-75
+[0021   14947ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0022   14947ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0023   14947ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0024   14947ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0025   14947ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0026   14947ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0027   14948ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0028   14948ms planner    ctx-main   plan    ] plan_path_normalised: 'src/' -> 'src'
+[0029   14964ms planner    ctx-main   plan    ] plan_validation: schema_ok=False errors=1 via=format
+[0030   14964ms planner    ctx-main   plan    ] stage_end: stage=plan status=invalid 14949ms
+[0031   14964ms controller ctx-main   -       ] playbook_inject: names=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] tokens=0
+[0032   14977ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0033   14977ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=2
+[0034   47078ms controller ctx-main   -       ] note
+[0035   47081ms coder      ctx-main   code    ] model_call_end: call=0003 in=1972 out=5629 done=stop Nonems est_err=-267
+[0036   51561ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0037   51561ms controller ctx-main   -       ] budget_update: model_calls 4/14
+[0038   51561ms coder      ctx-main   code    ] model_call_start: call=0004 stage=code num_predict=8192 msgs=4
+[0039   86402ms controller ctx-main   -       ] note
+[0040   86406ms coder      ctx-main   code    ] model_call_end: call=0004 in=8556 out=5717 done=stop Nonems est_err=-1315
+[0041   91638ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0042   94796ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3156ms
+[0043   96660ms controller ctx-main   final   ] smoke_result: score=5/5 nf=0
+[0044   96667ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=build

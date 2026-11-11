@@ -1,0 +1,122 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash",
+  "slug": "deepseek-deepseek-v4.1-flash",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "dev-portfolio-1",
+  "prompt_type": "react",
+  "prompt_sha256": "38138f62db63bf946f33a0f4d5e2eeb970a0c3aea2faa40b802e4f646e89b55b",
+  "trial": 2,
+  "seed": 2,
+  "attempts_used": 3,
+  "passed": false,
+  "outcome": "FAIL",
+  "flagged": true,
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "template_default",
+      "done_reason": "stop",
+      "eval_count": 3824,
+      "prompt_eval_count": 1960,
+      "wall_seconds": 22.948,
+      "extraction_ok": true,
+      "files": [
+        "src/index.css"
+      ],
+      "ollama_version": null
+    },
+    {
+      "attempt": 2,
+      "check_ok": false,
+      "stage": "extract",
+      "done_reason": "stop",
+      "eval_count": 3844,
+      "prompt_eval_count": 5853,
+      "wall_seconds": 21.818,
+      "extraction_ok": false,
+      "files": [],
+      "ollama_version": null
+    },
+    {
+      "attempt": 3,
+      "check_ok": false,
+      "stage": "extract",
+      "done_reason": "stop",
+      "eval_count": 3844,
+      "prompt_eval_count": 9743,
+      "wall_seconds": 20.218,
+      "extraction_ok": false,
+      "files": [],
+      "ollama_version": null
+    }
+  ],
+  "finished_at": "2026-11-11T15:25:15.731+00:00",
+  "experiment": "daedalus-agent",
+  "arm": "A1",
+  "task_id": "dev-portfolio-1",
+  "status": "FAIL",
+  "failure_stage": "extract",
+  "flags": {
+    "mechanics_only": false
+  },
+  "ollama_version": null,
+  "tokens": {
+    "in": 17556,
+    "out": 11512
+  },
+  "wall_seconds": 72.878,
+  "gate": {
+    "template_default_flagged": null,
+    "stage": "gate"
+  },
+  "site_type": "portfolio",
+  "playbooks": [
+    "site-portfolio",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms"
+  ],
+  "set": "dev",
+  "generation_mode": "oneshot",
+  "repair_mode": "file_rewrite",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "valid": false,
+  "smoke_score": 5,
+  "smoke_applicable": 5,
+  "smoke_fraction": 1.0,
+  "smoke_pass": true,
+  "smoke_not_found": 0,
+  "model_calls": 3,
+  "tool_actions": 0,
+  "repair_rounds": 2,
+  "rollbacks": 0,
+  "finished": false,
+  "ollama_version_pin": "0.40.15",
+  "trace": "trace.jsonl",
+  "summary": "summary.json",
+  "backend": "openrouter",
+  "condition": "hosted-deepseek-v4.1-flash",
+  "hosted": {
+    "providers": [
+      "DeepInfra",
+      "InferenceNet"
+    ],
+    "models": [
+      "deepseek/deepseek-v4.1-flash"
+    ],
+    "reasoning_tokens": 0,
+    "cost_usd": 0.006605,
+    "cost_unreported_calls": 0,
+    "truncated_calls": 0,
+    "calls": 3
+  }
+}

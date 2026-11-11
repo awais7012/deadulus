@@ -1,0 +1,1506 @@
+// filepath: index.html
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sara Malik — freelance photographer specialising in portrait, editorial and travel photography."
+    />
+    <title>Sara Malik — Freelance Photographer</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+// filepath: src/main.jsx
+```jsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App.jsx';
+import './index.css';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #FAF6F1;
+  --surface: #FFFFFF;
+  --text: #2B1D14;
+  --muted: #7A6656;
+  --border: #E8DCCB;
+  --primary: #8B5A2B;
+  --primary-hover: #734A22;
+  --accent: #D97706;
+  --danger: #B91C1C;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(43, 29, 20, 0.06), 0 6px 18px rgba(43, 29, 20, 0.06);
+  --shadow-lift: 0 2px 4px rgba(43, 29, 20, 0.08), 0 12px 28px rgba(43, 29, 20, 0.12);
+  --container: 1100px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+  max-width: 65ch;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 40px 0;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 64px 0;
+  }
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---------- Header / Nav ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 246, 241, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 16px;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.nav-links a.active {
+  color: var(--primary);
+}
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.menu-btn:hover {
+  border-color: var(--primary);
+}
+
+.mobile-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0 16px;
+  list-style: none;
+  margin: 0;
+}
+
+.mobile-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.mobile-menu a:hover {
+  background: var(--surface);
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+  }
+  .menu-btn {
+    display: none;
+  }
+  .mobile-menu {
+    display: none;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 15px;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 48px 0 40px;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 80px 0 64px;
+  }
+}
+
+.hero-grid {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+  }
+}
+
+.hero h1 {
+  margin-bottom: 16px;
+}
+
+.hero h1 .accent {
+  color: var(--primary);
+}
+
+.hero-tagline {
+  font-size: 1.125rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-visual {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 30% 25%, rgba(217, 119, 6, 0.55), transparent 55%),
+    radial-gradient(circle at 75% 70%, rgba(139, 90, 43, 0.85), transparent 60%),
+    linear-gradient(160deg, #C99A6B 0%, #8B5A2B 55%, #4A2E17 100%);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 14px);
+  pointer-events: none;
+}
+
+.hero-visual-caption {
+  position: relative;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: rgba(43, 29, 20, 0.35);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(4px);
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- About ---------- */
+.about-grid {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+}
+
+.about-body p + p {
+  margin-top: 16px;
+}
+
+.about-facts {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.about-facts li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 15px;
+}
+
+.about-facts .dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.about-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.about-card h3 {
+  margin-bottom: 12px;
+}
+
+.about-card p {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------- Gallery ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.filter-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.gallery-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+
+.project-visual {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  position: relative;
+}
+
+.project-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0 2px,
+    transparent 2px 16px
+  );
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  flex: 1;
+}
+
+.project-body h3 {
+  overflow-wrap: anywhere;
+}
+
+.project-desc {
+  font-size: 14px;
+  color: var(--muted);
+  flex: 1;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.project-link {
+  margin-top: 12px;
+  align-self: flex-start;
+}
+
+.empty-state {
+  padding: 32px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  background: var(--surface);
+}
+
+/* ---------- Services ---------- */
+.services-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.service-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+
+.service-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.service-card p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.service-price {
+  margin-top: auto;
+  padding-top: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+}
+
+/* ---------- Contact ---------- */
+.contact-grid {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 48px;
+    align-items: start;
+  }
+}
+
+.contact-info p {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.contact-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-list .label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.contact-list a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field .req {
+  color: var(--danger);
+}
+
+.field input,
+.field textarea {
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  min-height: 44px;
+  width: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.15);
+}
+
+.field input.invalid,
+.field textarea.invalid {
+  border-color: var(--danger);
+}
+
+.error {
+  font-size: 13px;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.success-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+}
+
+.success-banner h3 {
+  color: var(--primary);
+}
+
+.success-banner p {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0;
+  margin-top: 24px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+  .footer-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.footer-inner p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+```
+
+// filepath: src/App.jsx
+```jsx
+import { useEffect, useMemo, useRef, useState } from 'react';
+
+const NAV_ITEMS = [
+  { id: 'about', label: 'About' },
+  { id: 'gallery', label: 'Gallery' },
+  { id: 'services', label: 'Services' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const PROJECTS = [
+  {
+    id: 'p1',
+    title: 'Golden Hour Portraits',
+    category: 'Portrait',
+    description: 'Natural-light portrait series shot across three evenings in the old town.',
+    tags: ['Portrait', 'Natural light'],
+    emoji: '🌅',
+    gradient: 'linear-gradient(150deg, #E8B27A 0%, #B87333 60%, #6B3E1B 100%)',
+  },
+  {
+    id: 'p2',
+    title: 'Market Mornings',
+    category: 'Editorial',
+    description: 'Documentary set for a food magazine covering a weekend street market.',
+    tags: ['Editorial', 'Documentary'],
+    emoji: '🥕',
+    gradient: 'linear-gradient(150deg, #D9A05B 0%, #A0522D 60%, #5C2E12 100%)',
+  },
+  {
+    id: 'p3',
+    title: 'Coastline Diaries',
+    category: 'Travel',
+    description: 'A slow travel story along the northern coast, from dawn to dusk.',
+    tags: ['Travel', 'Landscape'],
+    emoji: '🌊',
+    gradient: 'linear-gradient(150deg, #7FB6C9 0%, #3E7C8C 60%, #1F3F49 100%)',
+  },
+  {
+    id: 'p4',
+    title: 'Studio Branding Set',
+    category: 'Commercial',
+    description: 'Product and lifestyle imagery for a small-batch ceramics studio.',
+    tags: ['Commercial', 'Product'],
+    emoji: '🏺',
+    gradient: 'linear-gradient(150deg, #D8C3A5 0%, #A67C52 60%, #5E4128 100%)',
+  },
+  {
+    id: 'p5',
+    title: 'Wedding in the Orchard',
+    category: 'Wedding',
+    description: 'An intimate outdoor ceremony documented from prep to last dance.',
+    tags: ['Wedding', 'Event'],
+    emoji: '💍',
+    gradient: 'linear-gradient(150deg, #E9C6B0 0%, #C98B6B 60%, #7A4A34 100%)',
+  },
+  {
+    id: 'p6',
+    title: 'City After Rain',
+    category: 'Travel',
+    description: 'Reflections and neon on a wet evening walk through the old quarter.',
+    tags: ['Travel', 'Street'],
+    emoji: '🌧️',
+    gradient: 'linear-gradient(150deg, #9AA7B8 0%, #55657A 60%, #2A3340 100%)',
+  },
+  {
+    id: 'p7',
+    title: 'Family at Home',
+    category: 'Portrait',
+    description: 'In-home lifestyle session capturing a quiet Sunday morning.',
+    tags: ['Portrait', 'Lifestyle'],
+    emoji: '🏡',
+    gradient: 'linear-gradient(150deg, #E7C9A9 0%, #B98A5E 60%, #6E4A2C 100%)',
+  },
+  {
+    id: 'p8',
+    title: 'Autumn Editorial',
+    category: 'Editorial',
+    description: 'Fashion-forward editorial spread styled around warm autumn tones.',
+    tags: ['Editorial', 'Fashion'],
+    emoji: '🍂',
+    gradient: 'linear-gradient(150deg, #E0A458 0%, #B5651D 60%, #6B3A10 100%)',
+  },
+];
+
+const SERVICES = [
+  {
+    id: 's1',
+    icon: '📸',
+    title: 'Portrait Sessions',
+    description:
+      'Relaxed one-to-one or family sessions, on location or in studio. Includes a curated online gallery.',
+    price: 'From $280',
+  },
+  {
+    id: 's2',
+    icon: '📰',
+    title: 'Editorial & Brand',
+    description:
+      'Story-led imagery for magazines, small brands and product launches, with art direction support.',
+    price: 'From $650 / day',
+  },
+  {
+    id: 's3',
+    icon: '💍',
+    title: 'Weddings & Events',
+    description:
+      'Full-day documentary coverage with a second shooter available. Sneak peek within 48 hours.',
+    price: 'From $1,900',
+  },
+  {
+    id: 's4',
+    icon: '✈️',
+    title: 'Travel Commissions',
+    description:
+      'Destination assignments and tourism features. Travel and accommodation quoted separately.',
+    price: 'On request',
+  },
+];
+
+const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('about');
+  const [activeFilter, setActiveFilter] = useState('All');
+
+  const categories = useMemo(() => {
+    const set = new Set(PROJECTS.map((p) => p.category));
+    return ['All', ...Array.from(set)];
+  }, []);
+
+  const visibleProjects = useMemo(() => {
+    if (activeFilter === 'All') return PROJECTS;
+    return PROJECTS.filter((p) => p.category === activeFilter);
+  }, [activeFilter]);
+
+  const sectionRefs = useRef({});
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
+    );
+
+    Object.values(sectionRefs.current).forEach((el) => {
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const handleNavClick = (event, id) => {
+    event.preventDefault();
+    setMenuOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <>
+      <Header
+        menuOpen={menuOpen}
+        setMenuOpen={setMenuOpen}
+        activeSection={activeSection}
+        onNavClick={handleNavClick}
+      />
+      <main>
+        <Hero onNavClick={handleNavClick} />
+        <About sectionRef={(el) => (sectionRefs.current.about = el)} />
+        <Gallery
+          sectionRef={(el) => (sectionRefs.current.gallery = el)}
+          categories={categories}
+          activeFilter={activeFilter}
+          onFilterChange={setActiveFilter}
+          projects={visibleProjects}
+        />
+        <Services sectionRef={(el) => (sectionRefs.current.services = el)} />
+        <Contact sectionRef={(el) => (sectionRefs.current.contact = el)} />
+      </main>
+      <Footer onNavClick={handleNavClick} />
+    </>
+  );
+}
+
+function Header({ menuOpen, setMenuOpen, activeSection, onNavClick }) {
+  return (
+    <header className="site-header">
+      <div className="container">
+        <nav className="nav" aria-label="Main navigation">
+          <a
+            href="#top"
+            className="brand"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              setMenuOpen(false);
+            }}
+          >
+            Sara <span>Malik</span>
+          </a>
+
+          <ul className="nav-links">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className={activeSection === item.id ? 'active' : ''}
+                  onClick={(e) => onNavClick(e, item.id)}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <button
+            type="button"
+            className="menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? 'Close' : 'Menu'}
+          </button>
+        </nav>
+
+        {menuOpen && (
+          <ul className="mobile-menu" id="mobile-menu">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} onClick={(e) => onNavClick(e, item.id)}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </header>
+  );
+}
+
+function Hero({ onNavClick }) {
+  return (
+    <section className="hero" id="top">
+      <div className="container">
+        <div className="hero-grid">
+          <div>
+            <p className="eyebrow">Freelance Photographer</p>
+            <h1>
+              Hi, I&apos;m Sara Malik — I photograph <span className="accent">honest moments</span> in beautiful light.
+            </h1>
+            <p className="hero-tagline">
+              Portrait, editorial and travel photography for people and brands who want images that feel
+              like a memory, not a pose.
+            </p>
+            <div className="hero-actions">
+              <a
+                href="#gallery"
+                className="btn btn-primary"
+                onClick={(e) => onNavClick(e, 'gallery')}
+              >
+                View the gallery
+              </a>
+              <a
+                href="#contact"
+                className="btn btn-secondary"
+                onClick={(e) => onNavClick(e, 'contact')}
+              >
+                Book a session
+              </a>
+            </div>
+
+            <div className="hero-stats">
+              <div>
+                <div className="stat-value">9</div>
+                <div className="stat-label">Years shooting</div>
+              </div>
+              <div>
+                <div className="stat-value">140+</div>
+                <div className="stat-label">Sessions delivered</div>
+              </div>
+              <div>
+                <div className="stat-value">12</div>
+                <div className="stat-label">Countries visited</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-visual" aria-hidden="true">
+            <span className="hero-visual-caption">Portrait · Editorial · Travel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About({ sectionRef }) {
+  return (
+    <section className="section" id="about" ref={sectionRef}>
+      <div className="container">
+        <div className="section-head">
+          <p className="eyebrow">About</p>
+          <h2>A calm presence behind the camera</h2>
+        </div>
+
+        <div className="about-grid">
+          <div className="about-body">
+            <p>
+              I&apos;m a freelance photographer based between the coast and the city, working with
+              families, small brands and magazines. My approach is quiet and observational — I look for
+              the in-between moments rather than the staged ones.
+            </p>
+            <p>
+              Most of my work is shot in natural light, with a small kit and a lot of patience. I edit
+              everything myself so the final gallery feels consistent, warm and true to the day.
+            </p>
+
+            <ul className="about-facts">
+              <li>
+                <span className="dot" aria-hidden="true" />
+                <span>Available for local sessions and travel commissions.</span>
+              </li>
+              <li>
+                <span className="dot" aria-hidden="true" />
+                <span>Galleries delivered within 10 working days.</span>
+              </li>
+              <li>
+                <span className="dot" aria-hidden="true" />
+                <span>Comfortable directing small teams and styling on set.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="about-card">
+            <h3>How I work</h3>
+            <p>
+              Every project starts with a short call to understand the story you want to tell. From there
+              I share a simple shot list, a mood board and a timeline — no surprises on the day.
+            </p>
+            <p style={{ marginTop: '12px' }}>
+              After the shoot you get a curated online gallery, high-resolution downloads and a set of
+              web-ready files for social and print.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Gallery({ sectionRef, categories, activeFilter, onFilterChange, projects }) {
+  return (
+    <section className="section" id="gallery" ref={sectionRef}>
+      <div className="container">
+        <div className="section-head">
+          <p className="eyebrow">Gallery</p>
+          <h2>Selected projects</h2>
+          <p className="muted">
+            A mix of personal series and client commissions. Filter by category to narrow things down.
+          </p>
+        </div>
+
+        <div className="filters" role="group" aria-label="Filter projects by category">
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              className={`filter-btn${activeFilter === category ? ' active' : ''}`}
+              aria-pressed={activeFilter === category}
+              onClick={() => onFilterChange(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
+        {projects.length === 0 ? (
+          <div className="empty-state">
+            No projects in this category yet — try another filter.
+          </div>
+        ) : (
+          <div className="gallery-grid">
+            {projects.map((project) => (
+              <article className="project-card" key={project.id}>
+                <div
+                  className="project-visual"
+                  style={{ background: project.gradient }}
+                  aria-hidden="true"
+                >
+                  <span>{project.emoji}</span>
+                </div>
+                <div className="project-body">
+                  <h3>{project.title}</h3>
+                  <p className="project-desc">{project.description}</p>
+                  <div className="tags">
+                    {project.tags.map((tag) => (
+                      <span className="tag" key={tag}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    href="#contact"
+                    className="btn btn-secondary btn-sm project-link"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const el = document.getElementById('contact');
+                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
+                  >
+                    Enquire about this
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Services({ sectionRef }) {
+  return (
+    <section className="section" id="services" ref={sectionRef}>
+      <div className="container">
+        <div className="section-head">
+          <p className="eyebrow">Services</p>
+          <h2>What I can shoot for you</h2>
+          <p className="muted">
+            Every package includes a pre-shoot call, edited images and a private online gallery.
+          </p>
+        </div>
+
+        <div className="services-grid">
+          {SERVICES.map((service) => (
+            <article className="service-card" key={service.id}>
+              <span className="service-icon" aria-hidden="true">
+                {service.icon}
+              </span>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <span className="service-price">{service.price}</span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact({ sectionRef }) {
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+
+  const validate = (values) => {
+    const next = {};
+    if (!values.name.trim()) {
+      next.name = 'Please enter your name.';
+    }
+    if (!values.email.trim()) {
+      next.email = 'Please enter your email address.';
+    } else if (!EMAIL_PATTERN.test(values.email.trim())) {
+      next.email = 'Please enter a valid email address.';
+    }
+    if (!values.message.trim()) {
+      next.message = 'Please tell me a little about your project.';
+    } else if (values.message.trim().length < 10) {
+      next.message = 'Please add a few more details (at least 10 characters).';
+    }
+    return next;
+  };
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (touched[name]) {
+      const nextErrors = validate({ ...form, [name]: value });
+      setErrors((prev) => ({ ...prev, [name]: nextErrors[name] }));
+    }
+  };
+
+  const handleBlur = (event) => {
+    const { name } = event.target;
+    setTouched((prev) => ({ ...prev, [name]: true }));
+    const nextErrors = validate(form);
+    setErrors((prev) => ({ ...prev, [name]: nextErrors[name] }));
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const nextErrors = validate(form);
+    setErrors(nextErrors);
+    setTouched({ name: true, email: true, message: true });
+
+    if (Object.keys(nextErrors).length === 0) {
+      setSubmitted(true);
+      setForm({ name: '', email: '', message: '' });
+      setTouched({});
+    }
+  };
+
+  return (
+    <section className="section" id="contact" ref={sectionRef}>
+      <div className="container">
+        <div className="section-head">
+          <p className="eyebrow">Contact</p>
+          <h2>Let&apos;s plan your shoot</h2>
+        </div>
+
+        <div className="contact-grid">
+          <div className="contact-info">
+            <p>
+              Tell me a little about what you have in mind — dates, location and the kind of images you
+              need. I reply to every enquiry within two working days.
+            </p>
+            <ul className="contact-list">
+              <li>
+                <span className="label">Email</span>
+                <a href="mailto:hello@saramalik.photo">hello@saramalik.photo</a>
+              </li>
+              <li>
+                <span className="label">Instagram</span>
+                <a href="https://instagram.com" target="_blank" rel="noreferrer">
+                  @saramalik.photo
+                </a>
+              </li>
+              <li>
+                <span className="label">Based in</span>
+                <span>Coastal studio, available for travel</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="form-card">
+            {submitted ? (
+              <div className="success-banner" role="status">
+                <h3>Thank you — your message is on its way.</h3>
+                <p>
+                  I&apos;ll get back to you at the email you provided within two working days. If it&apos;s
+                  urgent, email hello@saramalik.photo directly.
+                </p>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => setSubmitted(false)}
+                >
+                  Send another message
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate>
+                <div className="field">
+                  <label htmlFor="name">
+                    Name <span className="req" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    value={form.name}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    className={errors.name ? 'invalid' : ''}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
+                    autoComplete="name"
+                  />
+                  {errors.name && (
+                    <span className="error" id="name-error" role="alert">
+                      {errors.name}
+                    </span>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="email">
+                    Email <span className="req" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    className={errors.email ? 'invalid' : ''}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
+                    autoComplete="email"
+                  />
+                  {errors.email && (
+                    <span className="error" id="email-error" role="alert">
+                      {errors.email}
+                    </span>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="message">
+                    Message <span className="req" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    value={form.message}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    className={errors.message ? 'invalid' : ''}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'message-error' : undefined}
+                  />
+                  {errors.message && (
+                    <span className="error" id="message-error" role="alert">
+                      {errors.message}
+                    </span>
+                  )}
+                </div>
+
+                <button type="submit" className="btn btn-primary">
+                  Send message
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer({ onNavClick }) {
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-inner">
+          <p>© {new Date().getFullYear()} Sara Malik Photography. All rights reserved.</p>
+          <ul className="footer-links">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} onClick={(e) => onNavClick(e, item.id)}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="mailto:hello@saramalik.photo">Email</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default App;
+```

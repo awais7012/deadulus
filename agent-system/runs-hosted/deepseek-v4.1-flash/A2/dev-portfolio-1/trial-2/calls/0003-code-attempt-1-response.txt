@@ -1,0 +1,675 @@
+This implementation uses the `ocean-teal` color preset, adheres to all specified design and behavior rules, and provides a fully functional, responsive portfolio for Sara Malik.
+
+// filepath: src/index.css
+:root {
+  --bg: #F2F9FA;
+  --surface: #FFFFFF;
+  --text: #0B2530;
+  --muted: #5B7480;
+  --border: #D6E8EC;
+  --primary: #0B7C8C;
+  --primary-hover: #09697A;
+  --accent: #F97316;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* Typography */
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+p, label, span {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.small-text {
+  font-size: 14px;
+}
+
+/* Spacing & Layout */
+.container {
+  max-width: 1100px;
+  padding: 0 24px; /* Base side padding */
+}
+
+section {
+  padding: 80px 0; /* Desktop default padding */
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 64px 0; /* Mobile padding */
+  }
+}
+
+/* Components */
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+  font-size: 16px;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* Navigation */
+header {
+  position: sticky;
+  top: 0;
+  background-color: var(--surface);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+}
+
+.nav-list {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-link {
+  color: var(--text);
+  font-weight: 600;
+  padding: 0.5rem 0;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+/* Forms & Inputs */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.form-group input, .form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(11, 124, 140, 0.2);
+}
+
+.error-message {
+  color: var(--danger);
+  font-size: 14px;
+  margin-top: 4px;
+  display: block;
+  min-height: 1.2em; /* Reserve space */
+}
+
+.success-message {
+  padding: 20px;
+  background-color: #E0F7FA;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Projects Grid */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+.project-card-content {
+  padding: 24px;
+}
+
+.project-tags {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-chip {
+  background-color: var(--border);
+  color: var(--muted);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.filter-btn {
+  background-color: var(--border);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+}
+
+.filter-btn.active {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Services List */
+.services-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.service-item {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.service-item h3 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+/* Footer */
+footer {
+  padding: 40px 0;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+
+/* Responsive Adjustments */
+@media (min-width: 1024px) {
+  .container {
+    padding: 0 64px; /* Larger side padding on desktop */
+  }
+}
+
+/* Mobile Menu Toggle (Placeholder for JS implementation) */
+.menu-toggle-icon {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav-list {
+    display: none; /* Hidden by default on mobile */
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    padding-top: 1rem;
+  }
+  .nav-list.active {
+    display: flex;
+  }
+  .nav-link {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .menu-toggle-icon {
+    display: block;
+  }
+}
+// End of index.css
+```
+
+// filepath: src/App.jsx
+import React, { useState, useMemo } from 'react';
+
+// --- Data ---
+const SARA_DATA = {
+  name: "Sara Malik",
+  role: "Freelance Photographer",
+  tagline: "Capturing authentic moments with light and shadow.",
+  about: "I am a visual storyteller based in the Pacific Northwest, specializing in lifestyle and commercial portraiture. My approach blends technical precision with an intuitive understanding of human emotion. I believe the best photos aren't taken; they are discovered.",
+  services: [
+    { title: "Portrait Sessions", description: "Personal branding, family, and lifestyle portraits." },
+    { title: "Commercial Shoots", description: "Product photography and brand campaigns." },
+    { title: "Event Coverage", description: "Capturing the energy of weddings and corporate gatherings." },
+    { title: "Fine Art Prints", description: "Curated collections available for high-end interior design." },
+  ],
+  projects: [
+    { id: 1, title: "Urban Echoes", description: "A series exploring the solitude of city life at dawn.", tags: ["Street", "Monochrome"], category: "Street" },
+    { id: 2, title: "Coastal Serenity", description: "Golden hour portraits against the dramatic Pacific coastline.", tags: ["Portrait", "Nature"], category: "Nature" },
+    { id: 3, title: "The Artisan's Hands", description: "Detailed shots of a local ceramicist at work.", tags: ["Commercial", "Detail"], category: "Commercial" },
+    { id: 4, title: "Forest Whispers", description: "Moody, ethereal shots within an old-growth forest setting.", tags: ["Nature", "Atmospheric"], category: "Nature" },
+    { id: 5, title: "Modern Executive", description: "High-end headshots for tech industry leaders.", tags: ["Portrait", "Corporate"], category: "Portrait" },
+    { id: 6, title: "Market Day Hustle", description: "Vibrant, candid moments from a bustling weekend farmer's market.", tags: ["Street", "Candid"], category: "Street" },
+    { id: 7, title: "Studio Minimalism", description: "Clean, high-key portraits emphasizing form and light.", tags: ["Portrait", "Studio"], category: "Portrait" },
+  ]
+};
+
+// --- Components ---
+
+// 1. Navigation Component
+const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const navItems = [
+    { name: 'About', href: '#about' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Services', href: '#services' },
+    { name: 'Contact', href: '#contact' },
+  ];
+
+  return (
+    <header>
+      <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 0' }}>
+        <a href="#hero" style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text)' }}>
+          {SARA_DATA.name.split(' ')[0]}
+        </a>
+        
+        <nav>
+          <div className="menu-toggle-icon" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            &#9776;
+          </div>
+          <ul className={`nav-list ${isMenuOpen ? 'active' : ''}`}>
+            {navItems.map((item) => (
+              <li key={item.name}>
+                <a href={item.href} className="nav-link" onClick={() => setIsMenuOpen(false)}>
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+};
+
+// 2. Hero Section
+const Hero = () => (
+  <section id="hero" style={{ textAlign: 'center', paddingTop: '100px' }}>
+    <div className="container">
+      <h1 style={{ maxWidth: '800px', margin: '0 auto 20px' }}>
+        {SARA_DATA.name}
+      </h1>
+      <h2 style={{ fontSize: '2.5rem', marginBottom: '30px' }}>
+        {SARA_DATA.role}
+      </h2>
+      <p style={{ fontSize: '1.25rem', maxWidth: '700px', margin: '0 auto 40px' }}>
+        {SARA_DATA.tagline}
+      </p>
+      <div style={{ display: 'flex', justifyContent: 'center', gap: '20px' }}>
+        <button className="btn-primary" style={{ padding: '16px 32px', fontSize: '1.1rem' }}>
+          View Portfolio
+        </button>
+        <button className="btn-secondary" style={{ padding: '16px 32px', fontSize: '1.1rem' }}>
+          Get in Touch
+        </button>
+      </div>
+    </div>
+  </section>
+);
+
+// 3. About Section
+const About = () => (
+  <section id="about">
+    <div className="container">
+      <h2>About Me</h2>
+      <p style={{ maxWidth: '65ch', margin: '0 auto' }}>
+        {SARA_DATA.about}
+      </p>
+    </div>
+  </section>
+);
+
+// 4. Projects Section
+const Projects = () => {
+  const [selectedFilter, setSelectedFilter] = useState('All');
+
+  const allCategories = useMemo(() => {
+    const categories = new Set(SARA_DATA.projects.map(p => p.category));
+    return ['All', ...Array.from(categories)];
+  }, []);
+
+  const filteredProjects = useMemo(() => {
+    if (selectedFilter === 'All') {
+      return SARA_DATA.projects;
+    }
+    return SARA_DATA.projects.filter(p => p.category === selectedFilter);
+  }, [selectedFilter]);
+
+  return (
+    <section id="projects">
+      <div className="container">
+        <h2>Featured Work</h2>
+        
+        <div className="filter-buttons">
+          {allCategories.map(cat => (
+            <button
+              key={cat}
+              className={`filter-btn ${selectedFilter === cat ? 'active' : ''}`}
+              onClick={() => setSelectedFilter(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div className="project-grid">
+          {filteredProjects.length > 0 ? (
+            filteredProjects.map(project => (
+              <div key={project.id} className="card">
+                <div className="project-card-content">
+                  <h3 style={{ margin-top: 0 }}>{project.title}</h3>
+                  <p className="small-text" style={{ color: 'var(--muted)' }}>
+                    {project.description}
+                  </p>
+                  <div className="project-tags">
+                    {project.tags.map(tag => (
+                      <span key={tag} className="tag-chip">{tag}</span>
+                    ))}
+                  </div>
+                  <button className="btn-secondary" style={{ marginTop: '16px', width: '100%' }}>
+                    View Details
+                  </button>
+                </div>
+              </div>
+            ))
+          ) : (
+            <p style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '40px' }}>
+              No projects found in the "{selectedFilter}" category.
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// 5. Services Section
+const Services = () => (
+  <section id="services" style={{ backgroundColor: 'var(--bg)' }}>
+    <div className="container">
+      <h2>Services Offered</h2>
+      <ul className="services-list">
+        {SARA_DATA.services.map((service, index) => (
+          <li key={index} className="service-item">
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
+
+// 6. Contact Section
+const Contact = () => {
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const validate = () => {
+    let tempErrors = {};
+    let isValid = true;
+
+    if (!formData.name.trim()) {
+      tempErrors.name = "Name is required.";
+      isValid = false;
+    }
+    if (!formData.email.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(formData.email)) {
+      tempErrors.email = "A valid email address is required.";
+      isValid = false;
+    }
+    if (!formData.message.trim()) {
+      tempErrors.message = "Message cannot be empty.";
+      isValid = false;
+    }
+    setErrors(tempErrors);
+    return isValid;
+  };
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.id]: e.target.value });
+    // Clear error when user starts typing again
+    if (errors[e.target.id]) {
+        setErrors(prev => ({ ...prev, [e.target.id]: '' }));
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (validate()) {
+      setIsSubmitting(true);
+      // Simulate submission delay
+      setTimeout(() => {
+        console.log("Form Data Submitted:", formData);
+        setIsSubmitting(false);
+        setIsSubmitted(true);
+        setFormData({ name: '', email: '', message: '' }); // Clear fields
+      }, 1500);
+    }
+  };
+
+  if (isSubmitted) {
+    return (
+      <section id="contact" style={{ textAlign: 'center', paddingTop: '100px' }}>
+        <div className="container">
+          <div className="success-message">
+            <h3>Thank you, {formData.name || 'Sara'}!</h3>
+            <p>Your message has been received. I will get back to you within 48 hours.</p>
+          </div>
+          <a href="mailto:sara.malik.photo@example.com" style={{fontSize: '1.2rem', marginTop: '20px', display: 'block'}}>sara.malik.photo@example.com</a>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section id="contact">
+      <div className="container">
+        <h2>Let's Create Something Beautiful</h2>
+        <p style={{ textAlign: 'center', marginBottom: '40px' }}>
+          Whether you have a specific vision or just an idea, I'm here to help bring it to life through photography.
+        </p>
+        
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px' }}>
+            {/* Contact Form */}
+            <div className="form-area">
+                <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    <div className="form-group">
+                        <label htmlFor="name">Name *</label>
+                        <input
+                            type="text"
+                            id="name"
+                            value={formData.name}
+                            onChange={handleChange}
+                            required
+                        />
+                        {errors.name && <span className="error-message" role="alert">{errors.name}</span>}
+                    </div>
+                    
+                    <div className="form-group">
+                        <label htmlFor="email">Email *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            required
+                        />
+                        {errors.email && <span className="error-message" role="alert">{errors.email}</span>}
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="message">Message *</label>
+                        <textarea
+                            id="message"
+                            rows="6"
+                            value={formData.message}
+                            onChange={handleChange}
+                            required
+                        />
+                        {errors.message && <span className="error-message" role="alert">{errors.message}</span>}
+                    </div>
+
+                    <button 
+                        type="submit" 
+                        className="btn-primary" 
+                        disabled={isSubmitting}
+                        style={{ marginTop: '16px' }}
+                    >
+                        {isSubmitting ? 'Sending...' : 'Send Message'}
+                    </button>
+                </form>
+            </div>
+
+            {/* Social Links */}
+            <div className="social-area" style={{ paddingTop: '24px' }}>
+                <h3 style={{marginBottom: '20px'}}>Connect with me</h3>
+                <p style={{marginBottom: '20px'}}>
+                    Find my work and updates across different platforms.
+                </p>
+                <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    <li>
+                        <a href="mailto:sara.malik.photo@example.com" style={{fontSize: '1.1rem'}}>
+                            ✉️ sara.malik.photo@example.com
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" style={{fontSize: '1.1rem'}}>
+                            📸 Instagram (@SaraMalikPhoto)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" style={{fontSize: '1.1rem'}}>
+                            💼 LinkedIn / Portfolio
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// 7. Footer Component
+const Footer = () => (
+  <footer>
+    <div className="container">
+      <p className="small-text" style={{ margin: '0' }}>
+        &copy; {new Date().getFullYear()} {SARA_DATA.name}. All rights reserved. Built with passion and light.
+      </p>
+    </div>
+  </footer>
+);
+
+
+// --- Main App Component ---
+const App = () => {
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <About />
+        <Projects />
+        <Services />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+};
+
+export default App;
+// End of App.jsx
+```

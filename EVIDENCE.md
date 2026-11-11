@@ -240,3 +240,38 @@ labels 1 → 0) and two **rose** (missing-resource 404s 2 → 5; the undeclared-
 against A1's 9/15. Concerns raised before the run are discussed against the data in
 `agent-system/STAGE11-RESULTS.md`. Tuning iteration 2 of 2 remains unused.
 
+### Stage 12 — hosted condition `hosted-deepseek-v4.1-flash` (SEPARATE, never pooled)
+
+A capacity-control condition on a hosted, much larger model: `deepseek/deepseek-v4.1-flash` through
+OpenRouter, arms B/A1/A2/K1 × dev-ecom-V1, dev-ecom-V2, dev-portfolio-1 × trials 1-2 = **24 runs**,
+same prompts, router, playbooks, K1 rulebook, checks, smoke and repair loop. Pre-registered in
+`evaluation_agent/dev-sweep-plan-addendum-6.md` (sha256 `ce8be32…`), committed before any API call.
+Results live in `agent-system/runs-hosted/deepseek-v4.1-flash/`, a **sibling of `runs/`**, so no
+report tool can pool them; the report is `evaluation_agent/STAGE12-HOSTED.md`.
+
+**All 24 runs completed for $0.153871 (5.1% of the $3 cap)** — 45 calls, 0 truncated, 10 serving
+providers (Alibaba, Cohere, CoreWeave, Crusoe, DeepInfra, InferenceNet, Makora, OpenInference,
+Venice, Wafer). Valid counts and mean `smoke_fraction` (invalid = 0): **A2 6/6 at 1.0000**, K1 5/6 at
+0.8333, A1 4/6 at 0.6667, B 4/6 at 0.6250. By task: V1 0.8750, V2 0.9688, portfolio 0.5000.
+
+**All five invalid runs failed at `extract`**, not at build or runtime: **22 of 45 answers (49%) had
+no fenced code block at all** — the model writes `// filepath: src/X` followed by bare code, and the
+frozen extractor requires a fence. A2 is the only arm with no invalid run; it also shows the
+condition's limit — **3 of its 6 plans are placeholders** (`files: [{"path": "src/"}]`, 0
+components), so A2's success here comes from the coder, not the plan. The one repair that mattered
+fixed a real JSX syntax error (`<h3 style={{ margin-top: 0 }}>`). The local-7B failure mode
+(mis-pathed `../data`, invented `cartSlice.js`) did **not** recur.
+
+**Parameter correction, measured before the sweep:** the endpoint's default reasoning effort is
+`high` and reasoning counts against `max_tokens` — default effort spent 14,756 of a 16,000-token
+budget on hidden reasoning and returned 1.2k tokens of code cut mid-file; `low` still truncated;
+**`none`** returns the complete answer (0 reasoning tokens, `finish_reason=stop`). The condition
+therefore runs **with reasoning disabled**, so these numbers are not evidence about the model's
+reasoning capability. The tree produced under the first setting is preserved at
+`runs-hosted/deepseek-v4.1-flash.config-a-maxhigh/`.
+
+**Secrets:** the key comes only from `OPENROUTER_API_KEY`, is never printed or written to any file,
+trace, `calls/` dump, log, commit or zip; request dumps are JSON-body-only (no headers). Two tests
+enforce it: one greps the repository, one greps the evidence zip for the key prefix (assembled at
+runtime so no file contains it).
+

@@ -1,0 +1,114 @@
+{
+  "site_type": "ecommerce",
+  "title": "Roast & Co. Coffee Storefront",
+  "must_have": [
+    "Grid of 8 coffee products",
+    "Product name, roast level, weight, price, image placeholder",
+    "Add to cart",
+    "Cart panel with quantity increase and decrease",
+    "Remove items from cart",
+    "Running total",
+    "Roast-level filter chips above the grid",
+    "Filter products by roast level"
+  ],
+  "sections": [
+    {
+      "id": "header",
+      "purpose": "Brand header with store name and cart summary badge"
+    },
+    {
+      "id": "filters",
+      "purpose": "Roast-level filter chips above the product grid"
+    },
+    {
+      "id": "product-grid",
+      "purpose": "Responsive grid of 8 coffee products with add-to-cart buttons"
+    },
+    {
+      "id": "cart-panel",
+      "purpose": "Cart panel listing items with quantity controls, remove buttons and running total"
+    }
+  ],
+  "components": [
+    {
+      "name": "Header",
+      "file": "src/App.jsx",
+      "purpose": "Displays brand name and cart item count"
+    },
+    {
+      "name": "FilterChips",
+      "file": "src/App.jsx",
+      "purpose": "Renders roast-level filter chips and highlights the active filter"
+    },
+    {
+      "name": "ProductCard",
+      "file": "src/App.jsx",
+      "purpose": "Shows product image placeholder, name, roast level, weight, price and add-to-cart button"
+    },
+    {
+      "name": "CartPanel",
+      "file": "src/App.jsx",
+      "purpose": "Lists cart items with quantity controls, remove buttons and running total"
+    }
+  ],
+  "data": [
+    {
+      "name": "products",
+      "fields": [
+        "id",
+        "name",
+        "roast",
+        "weight",
+        "price",
+        "image"
+      ],
+      "example_count": 8
+    },
+    {
+      "name": "roastLevels",
+      "fields": [
+        "id",
+        "label"
+      ],
+      "example_count": 4
+    }
+  ],
+  "interactions": [
+    "Click a roast-level filter chip to filter the product grid",
+    "Click add to cart to add a product or increase its quantity",
+    "Click plus in the cart to increase quantity",
+    "Click minus in the cart to decrease quantity",
+    "Click remove to delete an item from the cart",
+    "Running total updates automatically as quantities change"
+  ],
+  "state": [
+    "activeRoast filter value",
+    "cart items array with product id and quantity",
+    "derived filtered product list",
+    "derived cart total price",
+    "derived cart item count"
+  ],
+  "playbooks": [
+    "site-ecommerce",
+    "design-layout",
+    "design-responsive",
+    "design-colour",
+    "design-typography",
+    "behaviour-state"
+  ],
+  "palette": "warm-coffee",
+  "files": [
+    {
+      "path": "src/data.js",
+      "purpose": "Product catalogue and roast-level filter definitions"
+    },
+    {
+      "path": "src/index.css",
+      "purpose": "Global styles, warm coffee palette, responsive grid and cart layout"
+    },
+    {
+      "path": "src/App.jsx",
+      "purpose": "Storefront layout, filter state, cart state and all UI components"
+    }
+  ]
+}
