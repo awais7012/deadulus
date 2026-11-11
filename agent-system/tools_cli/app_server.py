@@ -24,6 +24,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent          # agent-system/
 RUNS_ROOT = HERE / "runs"
 GALLERY_DIR = HERE / "gallery"
+# Stage 12: the hosted condition, a SIBLING of runs/ so the local tree never includes it.
+HOSTED_ROOT = HERE / "runs-hosted" / "deepseek-v4.1-flash"
+HOSTED_CONDITION = "hosted-deepseek-v4.1-flash"
 GALLERY_PORT = 8099                                    # the gallery itself
 APP_PORT_BASE = 8100                                   # app i is served on APP_PORT_BASE + i
 TRIAL_DIR_RE = re.compile(r"^trial-(\d+)$")
@@ -37,7 +40,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def completed_runs(runs_root: Path = RUNS_ROOT) -> list[dict]:
+def completed_runs(runs_root: Path = RUNS_ROOT, *, condition: str | None = None) -> list[dict]:
     """Every finished sweep run: a plain `trial-<N>` dir with summary.json and a run_end event.
 
     The order is deterministic (task, trial, arm) and is the index used for the port number,
@@ -68,6 +71,7 @@ def completed_runs(runs_root: Path = RUNS_ROOT) -> list[dict]:
             "model_calls": rec.get("model_calls"),
             "minutes": round((rec.get("wall_seconds") or 0) / 60.0, 2),
             "dir": tj.parent, "dist": tj.parent / "final" / "dist",
+            "condition": condition,
         })
     out.sort(key=lambda r: (r["task"], r["trial"],
                             SWEEP_ARMS.index(r["arm"]) if r["arm"] in SWEEP_ARMS else 9))

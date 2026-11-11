@@ -62,7 +62,10 @@ def shoot(url: str, dist: Path, png: Path, port: int) -> str:
 def render(runs: list[dict], shots_dir: Path, *, relative_shots: str, gallery_port: int) -> str:
     cards = []
     for i, r in enumerate(runs):
-        slug = f"{r['arm']}-{r['task']}-t{r['trial']}"
+        cond_name = r.get("condition")
+        slug = (f"{r['arm']}-{r['task']}-t{r['trial']}" if not cond_name
+                else f"hosted-{r['arm']}-{r['task']}-t{r['trial']}")
+        cond = (f'<span class="cond">{html.escape(cond_name)}</span>' if cond_name else "")
         shot = shots_dir / f"{slug}.png"
         frac = r["smoke_fraction"]
         frac_txt = "n/a" if frac is None else f"{frac:.3f} ({r['smoke_score']}/{r['smoke_applicable']})"
@@ -73,7 +76,7 @@ def render(runs: list[dict], shots_dir: Path, *, relative_shots: str, gallery_po
         app = app_url(i)
         extra = "" if r["valid"] else f'<div class="fail">failure_stage: {html.escape(str(r["failure_stage"]))}</div>'
         cards.append(f"""<article class="card">
-  <header><span class="arm">{html.escape(r['arm'])}</span>
+  <header><span class="arm">{html.escape(r['arm'])}</span>{cond}
     <span class="task">{html.escape(str(r['task']))}</span>
     <span class="trial">trial {r['trial']}</span></header>
   {img}
@@ -114,6 +117,8 @@ def render(runs: list[dict], shots_dir: Path, *, relative_shots: str, gallery_po
   .badge.bad {{ background:#3a1518; color:#ff9aa2; border:1px solid #6b2229; }}
   .frac {{ font-variant-numeric:tabular-nums; }}
   .dim {{ color:#8a93a3; font-size:12px; }}
+  .cond {{ background:#2a2140; color:#c9b6ff; border:1px solid #4b3a75; border-radius:999px;
+          padding:1px 7px; font-size:11px; }}
   .fail {{ color:#ff9aa2; font-size:12px; }}
   footer {{ padding:10px 12px; border-top:1px solid #262a33; display:flex; gap:10px;
            align-items:center; flex-wrap:wrap; }}
@@ -142,6 +147,9 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=str(GALLERY_DIR))
     ap.add_argument("--no-shots", action="store_true")
     ap.add_argument("--gallery-port", type=int, default=None)
+    ap.add_argument("--include-hosted", action="store_true",
+                    help="also show the Stage 12 hosted runs, labelled as a separate condition")
+    ap.add_argument("--hosted-root", default=None)
     args = ap.parse_args(argv)
 
     from app_server import GALLERY_PORT as DEFAULT_GALLERY_PORT
@@ -150,6 +158,10 @@ def main(argv=None) -> int:
     out = Path(args.out)
     shots = out / "shots"
     runs = completed_runs(Path(args.runs))
+    if args.include_hosted:
+        from app_server import HOSTED_CONDITION, HOSTED_ROOT  # noqa: F401
+        hroot = Path(args.hosted_root) if args.hosted_root else HOSTED_ROOT
+        runs = runs + completed_runs(hroot, condition=HOSTED_CONDITION)
     if not runs:
         print("no completed set=dev runs found")
         return 1

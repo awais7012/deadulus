@@ -76,3 +76,35 @@ USD spent; and a side-by-side table against the local 7B numbers, explicitly lab
 condition. **Descriptive only — no helpful/harmful labels, no winner declared.**
 
 No tuning, no test tasks, no FROZEN.json, and no model other than `deepseek/deepseek-v4.1-flash`.
+
+## PRE-RUN CORRECTION: hidden reasoning truncated every answer (before any usable result)
+
+The first batch cell produced **no usable output**, so the generation settings were corrected
+before the sweep. Evidence, all recorded in the traces and run logs:
+
+| configuration | reasoning tokens | finish_reason | visible answer | usable? |
+|---|---|---|---|---|
+| endpoint default (`effort: high`), `max_tokens 16000` | **14,756** of 16,000 | `length` | 1,244 tokens, cut mid-`data.js` | **no** |
+| the completed `B/dev-ecom-V1/trial-1` under that setting | 39,744 of 48,000 over 3 calls | `length` ×3 | truncated every time; run FAIL at the gate | **no** |
+| `effort: low`, `max_tokens 16000` (probe) | 10,185 | `length` | 19.7k chars, cut mid-CSS | **no** |
+| **`effort: none`, `max_tokens 16000` (probe)** | **0** | **`stop`** | 20,458 chars, 8 files, complete | **yes** |
+
+**Decision:** the condition runs with **`reasoning: {"effort": "none"}`** and the addendum's
+`max_tokens` floor of **16,000 unchanged**. Rationale: the brief requires that hidden reasoning must
+not truncate the code; on this endpoint that is only achievable at this cap by switching reasoning
+off (the endpoint advertises `supported_efforts: [max, high, low, none]`, default **high**). It also
+makes the condition closer to the local 7B, which has no hidden reasoning at all. `max_tokens` is
+not raised instead, so the per-call cost stays comparable and inside `--max-usd 3`.
+
+**Consequence for reading the results:** every hosted number describes this model **with reasoning
+disabled**. It is not evidence about the model's reasoning capability. The two reasoning-enabled
+configurations were not usable for code generation on this endpoint.
+
+**Provenance of the aborted attempt:** the tree produced under the first setting is preserved (never
+deleted) at `agent-system/runs-hosted/deepseek-v4.1-flash.config-a-maxhigh/` — one completed run
+(`B/dev-ecom-V1/trial-1`, FAIL, 3/3 calls truncated) and one aborted run (A1, mid-attempt). The
+sweep writes to a fresh `runs-hosted/deepseek-v4.1-flash/`.
+
+**One more observed fact:** the serving provider changed on its own — DeepInfra, Cohere, Wafer and
+CoreWeave all appeared across the probes and the aborted cell — which is exactly the
+provider-routing limitation listed above, now measured rather than assumed.
