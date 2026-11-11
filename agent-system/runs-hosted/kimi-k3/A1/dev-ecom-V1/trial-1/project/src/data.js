@@ -1,0 +1,88 @@
+export const PRODUCTS = [
+  {
+    id: 'sunrise-huila',
+    name: 'Sunrise Huila',
+    roast: 'light',
+    weight: '250 g',
+    price: 14.5,
+    detail: 'Colombian single origin · notes of bergamot, peach and honey.',
+    emoji: '🌅',
+    gradient: ['#F6D365', '#FDA085'],
+  },
+  {
+    id: 'yirgacheffe-bloom',
+    name: 'Yirgacheffe Bloom',
+    roast: 'light',
+    weight: '250 g',
+    price: 16.0,
+    detail: 'Ethiopian washed lot · jasmine, lemon zest and black tea.',
+    emoji: '🌼',
+    gradient: ['#FDE68A', '#F59E0B'],
+  },
+  {
+    id: 'kenya-aa-peak',
+    name: 'Kenya AA Peak',
+    roast: 'light',
+    weight: '250 g',
+    price: 17.25,
+    detail: 'Nyeri highlands · blackcurrant, grapefruit and brown sugar.',
+    emoji: '⛰️',
+    gradient: ['#FBC2EB', '#A6C1EE'],
+  },
+  {
+    id: 'house-blend-no4',
+    name: 'House Blend No. 4',
+    roast: 'medium',
+    weight: '500 g',
+    price: 18.0,
+    detail: 'Our everyday blend · milk chocolate, hazelnut and orange peel.',
+    emoji: '🏠',
+    gradient: ['#D9A05B', '#8B5A2B'],
+  },
+  {
+    id: 'guatemala-antigua',
+    name: 'Guatemala Antigua',
+    roast: 'medium',
+    weight: '250 g',
+    price: 15.5,
+    detail: 'Volcanic soil classic · toffee, cocoa nib and a smoky finish.',
+    emoji: '🌋',
+    gradient: ['#C98B4B', '#6B4226'],
+  },
+  {
+    id: 'costa-rica-tarrazu',
+    name: 'Costa Rica Tarrazú',
+    roast: 'medium',
+    weight: '250 g',
+    price: 15.0,
+    detail: 'Honey processed · caramel, red apple and vanilla.',
+    emoji: '🍯',
+    gradient: ['#E0B872', '#A9713B'],
+  },
+  {
+    id: 'midnight-espresso',
+    name: 'Midnight Espresso',
+    roast: 'dark',
+    weight: '500 g',
+    price: 19.0,
+    detail: 'Built for milk drinks · dark chocolate, molasses and clove.',
+    emoji: '🌙',
+    gradient: ['#5B4636', '#241611'],
+  },
+  {
+    id: 'sumatra-bold',
+    name: 'Sumatra Bold',
+    roast: 'dark',
+    weight: '250 g',
+    price: 16.5,
+    detail: 'Wet-hulled Mandheling · cedar, dark cocoa and dried fig.',
+    emoji: '🌲',
+    gradient: ['#4A3B32', '#1C1917'],
+  },
+];
+
+export const ROAST_FILTERS = ['all', 'light', 'medium', 'dark'];
+
+export function formatMoney(value) {
+  return `$${(Number(value) || 0).toFixed(2)}`;
+}

@@ -670,3 +670,34 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
 - NOT DONE: no tuning (this is not a tuning iteration), no test tasks, no FROZEN.json, no other
   model.
 - DATE: 2026-11-11.
+
+## 2026-11-11 -- Stage 13: second hosted condition `hosted-moonshotai-kimi-k3` (PARTIAL, key limit)
+- PRE-REGISTERED FIRST: `evaluation_agent/dev-sweep-plan-addendum-7.md`
+  (sha256 249324b3bda5aa2ed7ce13239f6fda21c292f5d0b40f7bceab034b3d25a18e56), committed as 5a8234b
+  before any call. Same protocol as addendum 6, one model changed.
+- CONDITION: `moonshotai/kimi-k3` via OpenRouter; arms B/A1/A2/K1; dev-ecom-V1, dev-ecom-V2,
+  dev-portfolio-1; trials 1-2 = 24 runs; hard `--max-usd 3`; results in
+  `agent-system/runs-hosted/kimi-k3/` (sibling of `runs/` and of the deepseek tree, so nothing
+  pools). Reasoning `effort: none` and a 16,000-token `max_tokens` floor, decided from the free
+  model catalogue before the run (kimi-k3 supports reasoning with default effort `max`).
+- STOPPED EARLY BY THE KEY, NOT BY THE BUDGET: the key's own OpenRouter account limit is **$1.00 and
+  does not reset**; at **$1.02 used** every call returned **HTTP 403 "Key limit exceeded (total
+  limit)"**. 6 of 24 cells completed, **$0.701267** spent; the harness's $3 cap was never reached.
+- RESULT (the 6 completed cells: dev-ecom-V1 trial 1 for all four arms, trial 2 for B and A1):
+  **6/6 valid, mean smoke_fraction 1.0000 in every arm** (8/8 e-commerce smoke each).
+  B 2/2 ($0.1440), A1 2/2 ($0.2724), A2 1/1 ($0.1643), K1 1/1 ($0.1205). Providers: Relace, KT,
+  Wafer, InferenceNet. Reasoning tokens: 0.
+- FINDINGS: (a) this model's answers use **fenced code blocks** (no format failure in any completed
+  run, versus 49% fence-less answers on deepseek-flash); (b) A2's plan was **real and followed**
+  (5 components, 8 planned files, 13 written, 0 planned-missing) with a clean first build and no
+  repair — the opposite of its behaviour on deepseek-flash.
+- HARNESS (mechanics only, no treatment change): `HostedAccessDenied` for 401/402/403, and
+  `cmd_batch` now pauses gracefully on it (`paused` event, exit 0) instead of failing every
+  remaining cell; the hosted condition label now derives from the model. The 18 unrun cells are
+  preserved as `trial-N.crashed-keylimit/` (not failures) so `--resume` can complete them.
+- ARTIFACTS: `evaluation_agent/STAGE13-HOSTED-KIMI.md`,
+  `evaluation_agent/stage12-hosted-kimi-k3-results.csv` (6 rows — one CSV per hosted condition),
+  `runs-hosted/kimi-k3/CONDITION-LABEL-NOTE.md`, the gallery (91 cards, hosted sections labelled
+  per condition), EVIDENCE.md, REPRODUCE.md and run-manifest.json updated, evidence zip rebuilt.
+- NOT DONE: no tuning iteration, no test tasks, no FROZEN.json, no other model.
+- DATE: 2026-11-11.

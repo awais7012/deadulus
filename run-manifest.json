@@ -140,6 +140,44 @@
       },
       "comparable_with_local": false
     },
+    "hosted_condition_kimi_k3": {
+      "status": "PARTIAL — stopped by the API key's own account limit (6 of 24 runs)",
+      "condition": "hosted-moonshotai-kimi-k3",
+      "backend": "openrouter",
+      "model": "moonshotai/kimi-k3",
+      "addendum": "evaluation_agent/dev-sweep-plan-addendum-7.md",
+      "addendum_sha256": "249324b3bda5aa2ed7ce13239f6fda21c292f5d0b40f7bceab034b3d25a18e56",
+      "arms": ["B", "A1", "A2", "K1"],
+      "tasks": ["dev-ecom-V1", "dev-ecom-V2", "dev-portfolio-1"],
+      "trials": [1, 2],
+      "planned_runs": 24, "runs_done": 6, "valid": 6,
+      "spend_usd": 0.701267, "harness_cap_usd": 3.0, "key_limit_usd": 1.0,
+      "stop_reason": "openrouter HTTP 403 'Key limit exceeded (total limit) ... does not reset' at $1.02 used — the harness's $3 cap was never reached",
+      "not_run": "18 cells: dev-ecom-V1/t2 (A2, K1), all of dev-ecom-V2 and dev-portfolio-1; preserved as trial-N.crashed-keylimit/ so --resume can pick them up",
+      "runs_done_detail": "dev-ecom-V1 trial 1 for all four arms + trial 2 for B and A1",
+      "per_arm": {
+        "B": {"runs": 2, "valid": 2, "mean_smoke_fraction": 1.0, "usd": 0.144025},
+        "A1": {"runs": 2, "valid": 2, "mean_smoke_fraction": 1.0, "usd": 0.272397},
+        "A2": {"runs": 1, "valid": 1, "mean_smoke_fraction": 1.0, "usd": 0.164314},
+        "K1": {"runs": 1, "valid": 1, "mean_smoke_fraction": 1.0, "usd": 0.120531}
+      },
+      "providers_seen": ["InferenceNet", "KT", "Relace", "Wafer"],
+      "pricing": {"prompt_per_million": 0.192, "completion_per_million": 16.0,
+                  "note": "completion ~28x deepseek-flash; a 6-9k-token answer costs $0.10-0.14"},
+      "serving_parameters": {"temperature": 0.2, "max_tokens_floor": 16000, "reasoning_effort": "none"},
+      "a2_findings": {
+        "plan": "real and followed (5 components, 8 planned files, 13 written, 0 planned-missing) — unlike deepseek-flash's 3/6 placeholder plans",
+        "multi_file": "did not fail; clean build on the first attempt",
+        "repairs": "none needed for a build error in the completed run"
+      },
+      "known_label_defect": "the six trial.json files carry condition 'hosted-deepseek-v4.1-flash' because the label defaulted before --condition was passed; the model is recorded correctly everywhere (run_start.model, trial.json.model, hosted.models). Left as recorded (write-once); explained in runs-hosted/kimi-k3/CONDITION-LABEL-NOTE.md",
+      "harness_fix": "a hosted 401/402/403 now stops the batch gracefully (paused event, exit 0) instead of failing every remaining cell; the condition label is now derived from the model",
+      "artifacts": {
+        "per_run_csv": "evaluation_agent/stage12-hosted-kimi-k3-results.csv",
+        "write_up": "evaluation_agent/STAGE13-HOSTED-KIMI.md"
+      },
+      "comparable_with_local": false
+    },
     "reads_from_frozen": [
       "runner/check.py (prepare_react_project, _run, template_default_gate, playwright_findings, serve, check_react)",
       "runner/extract.py (extract)",

@@ -134,7 +134,19 @@ def test_transport_errors_retry_at_most_twice(monkeypatch):
     assert len(calls) == 3                       # initial + 2 retries
 
 
-@pytest.mark.parametrize("status", [401, 402, 422, 500])
+@pytest.mark.parametrize("status", [401, 402, 403])
+def test_access_denied_is_classified_and_not_retried(monkeypatch, status):
+    monkeypatch.setenv(hc.KEY_ENV, SECRET_PREFIX + "test")
+    calls = []
+    monkeypatch.setattr(hc.requests, "post",
+                        lambda *a, **k: (calls.append(1), _Resp(status, text='{"error":"limit"}'))[1])
+    c = hc.HostedClient("m", transport_retries=2)
+    with pytest.raises(hc.HostedAccessDenied):
+        c.chat([{"role": "user", "content": "hi"}])
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("status", [422, 500])
 def test_http_errors_are_not_retried(monkeypatch, status):
     monkeypatch.setenv(hc.KEY_ENV, SECRET_PREFIX + "test")
     calls = []

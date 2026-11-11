@@ -1,0 +1,127 @@
+{
+  "site_type": "ecommerce",
+  "title": "Roast & Co. Coffee Storefront",
+  "must_have": [
+    "Grid of 8 coffee products with name, roast, weight, price, image",
+    "Roast-level filter chips (light, medium, dark) above the grid",
+    "Add to cart button on each product",
+    "Cart panel with quantity increase, decrease and item removal",
+    "Running cart total"
+  ],
+  "sections": [
+    {
+      "id": "header",
+      "purpose": "Brand bar with shop name and a cart button showing item count that opens the cart panel"
+    },
+    {
+      "id": "filters",
+      "purpose": "Row of roast-level filter chips (All, Light, Medium, Dark) above the product grid"
+    },
+    {
+      "id": "product-grid",
+      "purpose": "Responsive grid of 8 product cards showing image placeholder, name, roast level, weight, price and add-to-cart"
+    },
+    {
+      "id": "cart-panel",
+      "purpose": "Slide-in cart panel listing items with quantity controls, remove buttons and a running total"
+    }
+  ],
+  "components": [
+    {
+      "name": "Header",
+      "file": "src/components/Header.jsx",
+      "purpose": "Top bar with brand name and cart toggle button displaying total item count"
+    },
+    {
+      "name": "FilterChips",
+      "file": "src/components/FilterChips.jsx",
+      "purpose": "Roast-level filter chips with active state styling"
+    },
+    {
+      "name": "ProductCard",
+      "file": "src/components/ProductCard.jsx",
+      "purpose": "Single product card with image placeholder, details and add-to-cart button"
+    },
+    {
+      "name": "ProductGrid",
+      "file": "src/components/ProductGrid.jsx",
+      "purpose": "Responsive grid rendering filtered product cards"
+    },
+    {
+      "name": "CartPanel",
+      "file": "src/components/CartPanel.jsx",
+      "purpose": "Slide-in cart panel with quantity steppers, remove buttons, running total and empty state"
+    }
+  ],
+  "data": [
+    {
+      "name": "products",
+      "fields": [
+        "id",
+        "name",
+        "roast",
+        "weight",
+        "price",
+        "origin",
+        "notes"
+      ],
+      "example_count": 8
+    }
+  ],
+  "interactions": [
+    "Clicking a roast-level chip filters the product grid; clicking All shows every product",
+    "Clicking Add to Cart adds the product or increments its quantity",
+    "Clicking the cart button opens/closes the cart panel",
+    "Plus and minus buttons adjust item quantity; quantity never drops below 1 via minus",
+    "Remove button deletes an item from the cart",
+    "Running total updates live as quantities change"
+  ],
+  "state": [
+    "cart: object mapping product id to quantity",
+    "activeFilter: selected roast level or all",
+    "isCartOpen: boolean controlling cart panel visibility"
+  ],
+  "playbooks": [
+    "site-ecommerce",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state"
+  ],
+  "palette": "warm-coffee",
+  "files": [
+    {
+      "path": "src/data.js",
+      "purpose": "Exports the array of 8 coffee products and roast-level filter options"
+    },
+    {
+      "path": "src/index.css",
+      "purpose": "Global styles, warm-coffee palette tokens, layout, grid, chips, cards and cart panel styling"
+    },
+    {
+      "path": "src/components/Header.jsx",
+      "purpose": "Brand header with cart toggle button and item count badge"
+    },
+    {
+      "path": "src/components/FilterChips.jsx",
+      "purpose": "Roast-level filter chip row with active state"
+    },
+    {
+      "path": "src/components/ProductCard.jsx",
+      "purpose": "Product card with image placeholder, roast badge, weight, price and add-to-cart"
+    },
+    {
+      "path": "src/components/ProductGrid.jsx",
+      "purpose": "Responsive grid of filtered ProductCards"
+    },
+    {
+      "path": "src/components/CartPanel.jsx",
+      "purpose": "Slide-in cart with quantity steppers, remove, running total and empty state"
+    },
+    {
+      "path": "src/App.jsx",
+      "purpose": "Root component composing header, filters, grid and cart panel with all state"
+    }
+  ]
+}

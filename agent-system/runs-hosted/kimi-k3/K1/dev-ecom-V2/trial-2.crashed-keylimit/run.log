@@ -1,0 +1,6 @@
+[0001      10ms controller ctx-main   -       ] run_start: model=moonshotai/kimi-k3 arm=K1 mechanics_only=False
+[0002      11ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      11ms controller ctx-main   -       ] playbook_inject: names=['K1:R-assets', 'K1:R-imports', 'K1:R-safety', 'K1:R-state', 'K1:R-responsive', 'K1:R-format'] tokens=1891
+[0004      18ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      18ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006    1511ms coder      ctx-main   code    ] model_error: HostedError: openrouter HTTP 403: {"error":{"message":"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/084fe08c18c8b67ae1ccaf30c73f9d23bbb8ac7cd1930405bd26d6ab3d64dfe1 $1.02 of $1.00 used; does not reset.","code":403,"metadata":{"limit_source":"openrouter_key_limit","remedy_hint":"Raise or remove this API key's usage limit at https://openrouter.ai/settings/keys, or use a key without 

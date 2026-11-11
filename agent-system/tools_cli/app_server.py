@@ -27,6 +27,27 @@ GALLERY_DIR = HERE / "gallery"
 # Stage 12: the hosted condition, a SIBLING of runs/ so the local tree never includes it.
 HOSTED_ROOT = HERE / "runs-hosted" / "deepseek-v4.1-flash"
 HOSTED_CONDITION = "hosted-deepseek-v4.1-flash"
+HOSTED_BASE = HERE / "runs-hosted"
+
+
+def hosted_conditions() -> list[tuple[Path, str]]:
+    """Every hosted condition that has completed runs: (root, label).
+
+    One label per model tree; a tree with no completed run is skipped, and the preserved
+    `.crashed-*` / `.config-*` trees are never treated as conditions.
+    """
+    out = []
+    if not HOSTED_BASE.exists():
+        return out
+    for d in sorted(HOSTED_BASE.iterdir()):
+        # skip dot-dirs and the preserved/aborted variants (.config-a-maxhigh, .crashed-…);
+        # a model name may legitimately contain a dot (deepseek-v4.1-flash)
+        if not d.is_dir() or d.name.startswith(".") or any(
+                tag in d.name for tag in (".crashed-", ".config-", ".interrupted")):
+            continue
+        if any(d.glob("*/*/trial-*/trial.json")):
+            out.append((d, f"hosted-{d.name}"))
+    return out
 GALLERY_PORT = 8099                                    # the gallery itself
 APP_PORT_BASE = 8100                                   # app i is served on APP_PORT_BASE + i
 TRIAL_DIR_RE = re.compile(r"^trial-(\d+)$")

@@ -1,0 +1,1291 @@
+// filepath: src/data.js
+```js
+export const PRODUCTS = [
+  {
+    id: 'sunrise-huila',
+    name: 'Sunrise Huila',
+    roast: 'light',
+    weight: '250 g',
+    price: 14.5,
+    detail: 'Colombian single origin · notes of bergamot, peach and honey.',
+    emoji: '🌅',
+    gradient: ['#F6D365', '#FDA085'],
+  },
+  {
+    id: 'yirgacheffe-bloom',
+    name: 'Yirgacheffe Bloom',
+    roast: 'light',
+    weight: '250 g',
+    price: 16.0,
+    detail: 'Ethiopian washed lot · jasmine, lemon zest and black tea.',
+    emoji: '🌼',
+    gradient: ['#FDE68A', '#F59E0B'],
+  },
+  {
+    id: 'kenya-aa-peak',
+    name: 'Kenya AA Peak',
+    roast: 'light',
+    weight: '250 g',
+    price: 17.25,
+    detail: 'Nyeri highlands · blackcurrant, grapefruit and brown sugar.',
+    emoji: '⛰️',
+    gradient: ['#FBC2EB', '#A6C1EE'],
+  },
+  {
+    id: 'house-blend-no4',
+    name: 'House Blend No. 4',
+    roast: 'medium',
+    weight: '500 g',
+    price: 18.0,
+    detail: 'Our everyday blend · milk chocolate, hazelnut and orange peel.',
+    emoji: '🏠',
+    gradient: ['#D9A05B', '#8B5A2B'],
+  },
+  {
+    id: 'guatemala-antigua',
+    name: 'Guatemala Antigua',
+    roast: 'medium',
+    weight: '250 g',
+    price: 15.5,
+    detail: 'Volcanic soil classic · toffee, cocoa nib and a smoky finish.',
+    emoji: '🌋',
+    gradient: ['#C98B4B', '#6B4226'],
+  },
+  {
+    id: 'costa-rica-tarrazu',
+    name: 'Costa Rica Tarrazú',
+    roast: 'medium',
+    weight: '250 g',
+    price: 15.0,
+    detail: 'Honey processed · caramel, red apple and vanilla.',
+    emoji: '🍯',
+    gradient: ['#E0B872', '#A9713B'],
+  },
+  {
+    id: 'midnight-espresso',
+    name: 'Midnight Espresso',
+    roast: 'dark',
+    weight: '500 g',
+    price: 19.0,
+    detail: 'Built for milk drinks · dark chocolate, molasses and clove.',
+    emoji: '🌙',
+    gradient: ['#5B4636', '#241611'],
+  },
+  {
+    id: 'sumatra-bold',
+    name: 'Sumatra Bold',
+    roast: 'dark',
+    weight: '250 g',
+    price: 16.5,
+    detail: 'Wet-hulled Mandheling · cedar, dark cocoa and dried fig.',
+    emoji: '🌲',
+    gradient: ['#4A3B32', '#1C1917'],
+  },
+];
+
+export const ROAST_FILTERS = ['all', 'light', 'medium', 'dark'];
+
+export function formatMoney(value) {
+  return `$${(Number(value) || 0).toFixed(2)}`;
+}
+```
+
+// filepath: src/App.jsx
+```jsx
+import { useEffect, useMemo, useReducer, useState } from 'react';
+import { PRODUCTS, ROAST_FILTERS, formatMoney } from './data.js';
+
+function cartReducer(state, action) {
+  switch (action.type) {
+    case 'add':
+      return state.some((item) => item.id === action.id)
+        ? state.map((item) =>
+            item.id === action.id ? { ...item, qty: item.qty + 1 } : item
+          )
+        : [...state, { id: action.id, qty: 1 }];
+    case 'increment':
+      return state.map((item) =>
+        item.id === action.id ? { ...item, qty: item.qty + 1 } : item
+      );
+    case 'decrement':
+      return state.map((item) =>
+        item.id === action.id ? { ...item, qty: Math.max(1, item.qty - 1) } : item
+      );
+    case 'remove':
+      return state.filter((item) => item.id !== action.id);
+    case 'clear':
+      return [];
+    default:
+      return state;
+  }
+}
+
+const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+function Header({ cartCount, onOpenCart }) {
+  return (
+    <header className="site-header">
+      <div className="container header-inner">
+        <a className="brand" href="#top">
+          <span className="brand-mark" aria-hidden="true">☕</span>
+          <span>Ember &amp; Oak Coffee</span>
+        </a>
+        <button type="button" className="btn btn-primary cart-button" onClick={onOpenCart}>
+          <span aria-hidden="true">🛒</span>
+          <span>Cart</span>
+          <span className="cart-badge" aria-label={`${cartCount} items in cart`}>
+            {cartCount}
+          </span>
+        </button>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero">
+      <div className="container">
+        <h1>Small-batch coffee, roasted every Tuesday.</h1>
+        <p>
+          Eight single origins and blends, from bright and floral to deep and
+          smoky — weighed, sealed and shipped within 24 hours of the roast.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function RoastFilters({ active, onChange }) {
+  return (
+    <div className="chips" role="group" aria-label="Filter by roast level">
+      {ROAST_FILTERS.map((roast) => (
+        <button
+          key={roast}
+          type="button"
+          className={`chip${active === roast ? ' chip-active' : ''}`}
+          aria-pressed={active === roast}
+          onClick={() => onChange(roast)}
+        >
+          {roast === 'all' ? 'All roasts' : `${roast[0].toUpperCase()}${roast.slice(1)}`}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function ProductCard({ product, onAdd }) {
+  return (
+    <article className="card product-card">
+      <div
+        className="product-visual"
+        style={{
+          background: `linear-gradient(135deg, ${product.gradient[0]}, ${product.gradient[1]})`,
+        }}
+        aria-hidden="true"
+      >
+        <span className="product-emoji">{product.emoji}</span>
+      </div>
+      <div className="product-body">
+        <div className="product-topline">
+          <span className={`roast-tag roast-${product.roast}`}>{product.roast} roast</span>
+          <span className="product-weight">{product.weight}</span>
+        </div>
+        <h3>{product.name}</h3>
+        <p className="product-detail">{product.detail}</p>
+        <div className="product-footer">
+          <span className="price">{formatMoney(product.price)}</span>
+          <button type="button" className="btn btn-primary" onClick={() => onAdd(product.id)}>
+            Add to cart
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function CartLine({ item, product, dispatch }) {
+  const lineTotal = product.price * item.qty;
+  return (
+    <li className="cart-line">
+      <div
+        className="cart-thumb"
+        style={{
+          background: `linear-gradient(135deg, ${product.gradient[0]}, ${product.gradient[1]})`,
+        }}
+        aria-hidden="true"
+      >
+        {product.emoji}
+      </div>
+      <div className="cart-line-info">
+        <p className="cart-line-name">{product.name}</p>
+        <p className="cart-line-meta">
+          {product.weight} · {formatMoney(product.price)} each
+        </p>
+        <div className="qty-row">
+          <div className="qty-controls">
+            <button
+              type="button"
+              className="qty-btn"
+              aria-label={`Decrease quantity of ${product.name}`}
+              onClick={() => dispatch({ type: 'decrement', id: item.id })}
+            >
+              −
+            </button>
+            <span className="qty-value" aria-live="polite">{item.qty}</span>
+            <button
+              type="button"
+              className="qty-btn"
+              aria-label={`Increase quantity of ${product.name}`}
+              onClick={() => dispatch({ type: 'increment', id: item.id })}
+            >
+              +
+            </button>
+          </div>
+          <span className="line-total">{formatMoney(lineTotal)}</span>
+        </div>
+      </div>
+      <button
+        type="button"
+        className="remove-btn"
+        aria-label={`Remove ${product.name} from cart`}
+        onClick={() => dispatch({ type: 'remove', id: item.id })}
+      >
+        ✕
+      </button>
+    </li>
+  );
+}
+
+function CheckoutForm({ subtotal, onPlaceOrder, onBack }) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [errors, setErrors] = useState({});
+
+  function validate() {
+    const next = {};
+    if (!name.trim()) next.name = 'Please enter your name.';
+    if (!email.trim()) next.email = 'Please enter your email.';
+    else if (!EMAIL_PATTERN.test(email.trim())) next.email = 'That email does not look right.';
+    return next;
+  }
+
+  function handleBlur(field) {
+    const next = validate();
+    setErrors((prev) => ({ ...prev, [field]: next[field] }));
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const next = validate();
+    setErrors(next);
+    if (Object.keys(next).length === 0) {
+      onPlaceOrder(name.trim());
+    }
+  }
+
+  return (
+    <form className="checkout-form" onSubmit={handleSubmit} noValidate>
+      <p className="checkout-total">
+        Order total: <strong>{formatMoney(subtotal)}</strong>
+      </p>
+      <div className="field">
+        <label htmlFor="checkout-name">
+          Name <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="checkout-name"
+          type="text"
+          value={name}
+          autoComplete="name"
+          onChange={(e) => setName(e.target.value)}
+          onBlur={() => handleBlur('name')}
+          aria-invalid={Boolean(errors.name)}
+        />
+        {errors.name && (
+          <p className="field-error" role="alert">{errors.name}</p>
+        )}
+      </div>
+      <div className="field">
+        <label htmlFor="checkout-email">
+          Email <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="checkout-email"
+          type="email"
+          value={email}
+          autoComplete="email"
+          onChange={(e) => setEmail(e.target.value)}
+          onBlur={() => handleBlur('email')}
+          aria-invalid={Boolean(errors.email)}
+        />
+        {errors.email && (
+          <p className="field-error" role="alert">{errors.email}</p>
+        )}
+      </div>
+      <div className="checkout-actions">
+        <button type="button" className="btn btn-outline" onClick={onBack}>
+          Back to cart
+        </button>
+        <button type="submit" className="btn btn-primary">
+          Place order
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function CartDrawer({ cart, dispatch, isOpen, onClose }) {
+  const [view, setView] = useState('cart'); // 'cart' | 'checkout' | 'done'
+  const [customerName, setCustomerName] = useState('');
+
+  const lines = cart
+    .map((item) => ({ item, product: PRODUCTS.find((p) => p.id === item.id) }))
+    .filter((line) => line.product);
+
+  const subtotal = lines.reduce(
+    (sum, line) => sum + line.product.price * line.item.qty,
+    0
+  );
+
+  useEffect(() => {
+    if (!isOpen) return;
+    function handleKey(event) {
+      if (event.key === 'Escape') onClose();
+    }
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
+    if (isOpen && view !== 'done') setView('cart');
+  }, [isOpen]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function handlePlaceOrder(name) {
+    setCustomerName(name);
+    dispatch({ type: 'clear' });
+    setView('done');
+  }
+
+  function handleClose() {
+    onClose();
+    setView('cart');
+  }
+
+  return (
+    <div className={`drawer-root${isOpen ? ' drawer-open' : ''}`} aria-hidden={!isOpen}>
+      <div className="drawer-overlay" onClick={handleClose} />
+      <aside
+        className="drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart"
+      >
+        <div className="drawer-header">
+          <h2>
+            {view === 'cart' && 'Your cart'}
+            {view === 'checkout' && 'Checkout'}
+            {view === 'done' && 'Order placed'}
+          </h2>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Close cart"
+            onClick={handleClose}
+          >
+            ✕
+          </button>
+        </div>
+
+        <div className="drawer-body">
+          {view === 'cart' && (
+            <>
+              {lines.length === 0 ? (
+                <div className="empty-state">
+                  <span className="empty-emoji" aria-hidden="true">🫘</span>
+                  <p>Your cart is empty — the kettle is on, though.</p>
+                  <button type="button" className="btn btn-outline" onClick={handleClose}>
+                    Browse coffees
+                  </button>
+                </div>
+              ) : (
+                <ul className="cart-list">
+                  {lines.map(({ item, product }) => (
+                    <CartLine
+                      key={item.id}
+                      item={item}
+                      product={product}
+                      dispatch={dispatch}
+                    />
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
+
+          {view === 'checkout' && (
+            <CheckoutForm
+              subtotal={subtotal}
+              onPlaceOrder={handlePlaceOrder}
+              onBack={() => setView('cart')}
+            />
+          )}
+
+          {view === 'done' && (
+            <div className="empty-state">
+              <span className="empty-emoji" aria-hidden="true">🎉</span>
+              <p>
+                Thanks{customerName ? `, ${customerName}` : ''}! Your order is in
+                the roast queue — a confirmation email is on its way.
+              </p>
+              <button type="button" className="btn btn-primary" onClick={handleClose}>
+                Keep browsing
+              </button>
+            </div>
+          )}
+        </div>
+
+        {view === 'cart' && lines.length > 0 && (
+          <div className="drawer-footer">
+            <div className="subtotal-row">
+              <span>Subtotal</span>
+              <span className="subtotal-value">{formatMoney(subtotal)}</span>
+            </div>
+            <p className="shipping-note">Free shipping on orders over $30.</p>
+            <button
+              type="button"
+              className="btn btn-primary btn-block"
+              onClick={() => setView('checkout')}
+            >
+              Checkout
+            </button>
+          </div>
+        )}
+      </aside>
+    </div>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container footer-inner">
+        <p>
+          <strong>Ember &amp; Oak Coffee</strong> · 14 Roastery Lane, Portland, OR
+        </p>
+        <p className="footer-muted">
+          Roasted Tuesdays · Open Mon–Sat, 7am–4pm · hello@emberandoak.coffee
+        </p>
+      </div>
+    </footer>
+  );
+}
+
+export default function App() {
+  const [cart, dispatch] = useReducer(cartReducer, []);
+  const [filter, setFilter] = useState('all');
+  const [cartOpen, setCartOpen] = useState(false);
+  const [toast, setToast] = useState('');
+
+  const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+
+  const visibleProducts = useMemo(
+    () =>
+      filter === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter((product) => product.roast === filter),
+    [filter]
+  );
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(''), 2200);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  function handleAdd(id) {
+    dispatch({ type: 'add', id });
+    const product = PRODUCTS.find((p) => p.id === id);
+    setToast(`${product ? product.name : 'Coffee'} added to cart`);
+  }
+
+  return (
+    <div id="top">
+      <Header cartCount={cartCount} onOpenCart={() => setCartOpen(true)} />
+      <main>
+        <Hero />
+        <section className="container shop-section" aria-label="Coffee catalogue">
+          <div className="shop-toolbar">
+            <h2>Our coffees</h2>
+            <RoastFilters active={filter} onChange={setFilter} />
+          </div>
+          {visibleProducts.length === 0 ? (
+            <p className="no-results">No coffees match that roast right now.</p>
+          ) : (
+            <div className="product-grid">
+              {visibleProducts.map((product) => (
+                <ProductCard key={product.id} product={product} onAdd={handleAdd} />
+              ))}
+            </div>
+          )}
+        </section>
+      </main>
+      <Footer />
+      <CartDrawer
+        cart={cart}
+        dispatch={dispatch}
+        isOpen={cartOpen}
+        onClose={() => setCartOpen(false)}
+      />
+      <div
+        className={`toast${toast ? ' toast-visible' : ''}`}
+        role="status"
+        aria-live="polite"
+      >
+        {toast}
+      </div>
+    </div>
+  );
+}
+```
+
+// filepath: src/main.jsx
+```jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+import './index.css';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #FAF6F1;
+  --surface: #FFFFFF;
+  --text: #2B1D14;
+  --muted: #7A6656;
+  --border: #E8DCCB;
+  --primary: #8B5A2B;
+  --primary-hover: #734A22;
+  --accent: #D97706;
+  --danger: #B91C1C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 12px;
+  max-width: 65ch;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible,
+.chip:focus-visible,
+.qty-btn:focus-visible,
+.icon-btn:focus-visible,
+.remove-btn:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--surface);
+  border-color: var(--primary-hover);
+  color: var(--primary-hover);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--primary);
+}
+
+.brand-mark {
+  font-size: 1.5rem;
+}
+
+.cart-button {
+  position: relative;
+}
+
+.cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding: 40px 0;
+  background: linear-gradient(180deg, var(--surface), var(--bg));
+  border-bottom: 1px solid var(--border);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 64px 0;
+  }
+}
+
+/* ---------- Shop toolbar & chips ---------- */
+
+.shop-section {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+  .shop-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+.shop-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+  .shop-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .shop-toolbar h2 {
+    margin-bottom: 0;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.chip-active,
+.chip-active:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+/* ---------- Product grid ---------- */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(43, 29, 20, 0.06);
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(43, 29, 20, 0.1);
+}
+
+.product-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  max-width: 100%;
+}
+
+.product-emoji {
+  font-size: 3rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.product-body {
+  padding: 16px;
+}
+
+.product-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.roast-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.roast-light {
+  background: #FDF0D5;
+  color: #92610F;
+}
+
+.roast-medium {
+  background: #F0DEC8;
+  color: #7A4A1E;
+}
+
+.roast-dark {
+  background: #E3D5CC;
+  color: #4A2E1E;
+}
+
+.product-weight {
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.product-detail {
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 3.2em;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.price {
+  font-weight: 700;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.no-results {
+  color: var(--muted);
+}
+
+/* ---------- Cart drawer ---------- */
+
+.drawer-root {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.drawer-open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.drawer-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(43, 29, 20, 0.45);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.drawer-open .drawer-overlay {
+  opacity: 1;
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100vw);
+  height: 100%;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -8px 0 24px rgba(43, 29, 20, 0.15);
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+}
+
+.drawer-open .drawer {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--bg);
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.cart-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cart-line {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-thumb {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+}
+
+.cart-line-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-line-name {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cart-line-meta {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qty-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.qty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.qty-btn:hover {
+  background: var(--bg);
+}
+
+.qty-value {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.line-total {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.remove-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--danger);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  background: var(--bg);
+}
+
+.drawer-footer {
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.subtotal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1.125rem;
+  margin-bottom: 4px;
+}
+
+.subtotal-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.shipping-note {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 48px 16px;
+}
+
+.empty-emoji {
+  font-size: 3rem;
+}
+
+.empty-state p {
+  color: var(--muted);
+}
+
+/* ---------- Checkout form ---------- */
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.checkout-total {
+  font-size: 1.125rem;
+  margin-bottom: 0;
+}
+
+.checkout-total strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.field label span {
+  color: var(--danger);
+}
+
+.field input {
+  min-height: 40px;
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.field-error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--danger);
+}
+
+.checkout-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.checkout-actions .btn {
+  flex: 1;
+  min-width: 140px;
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 50;
+  transform: translate(-50%, 16px);
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+.toast-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 40px 0;
+}
+
+.footer-inner p {
+  margin-bottom: 4px;
+}
+
+.footer-muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+```
+
+// filepath: index.html
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ember &amp; Oak Coffee — Small-batch Roastery</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+The storefront includes all 8 products with roast-level filter chips (All / Light / Medium / Dark), an in-memory cart with a slide-in drawer (quantity +/−, remove, running subtotal), a validated checkout form with a thank-you state, a toast confirmation when items are added, and a fully responsive warm-coffee themed layout.

@@ -275,3 +275,31 @@ trace, `calls/` dump, log, commit or zip; request dumps are JSON-body-only (no h
 enforce it: one greps the repository, one greps the evidence zip for the key prefix (assembled at
 runtime so no file contains it).
 
+### Stage 13 — second hosted condition `hosted-moonshotai-kimi-k3` (PARTIAL: 6 of 24 runs)
+
+Same protocol as Stage 12, one model changed: `moonshotai/kimi-k3`, arms B/A1/A2/K1 × dev-ecom-V1,
+dev-ecom-V2, dev-portfolio-1 × trials 1-2, results in `agent-system/runs-hosted/kimi-k3/`, hard
+`--max-usd 3`. Pre-registered in `evaluation_agent/dev-sweep-plan-addendum-7.md` (sha256 `249324b3…`)
+before any call; reasoning disabled (`effort: none`), 16,000-token `max_tokens` floor.
+
+**The sweep stopped because the API key hit its own $1.00 account limit** (HTTP 403, "Key limit
+exceeded (total limit) … does not reset") at **$1.02 used** — the harness's $3 cap was never
+reached. **6 of 24 runs completed**, all valid, all with a perfect smoke score (`8/8`): B 2/2,
+A1 2/2, A2 1/1, K1 1/1, mean `smoke_fraction` 1.0000 in every arm, **$0.701267** spent. The 18
+unrun cells are **not failures** — they were created and rejected with the same 403 before any model
+output — and are preserved as `…/trial-N.crashed-keylimit/` so `--resume` can pick them up once the
+key has budget. Full write-up: `evaluation_agent/STAGE13-HOSTED-KIMI.md`.
+
+Two findings from the slice that did run: this model's answers use **fenced blocks** (extraction
+succeeded offline before the sweep; no format failure in any completed run), and A2's plan was
+**real and followed** here (5 components, 8 planned files, 13 written, 0 planned-missing) — unlike
+deepseek-flash, where 3 of 6 plans were placeholders. Completion is $16.00/1M tokens (~28×
+deepseek-flash), so the full 24-cell matrix would cost ~$2.5-3.0, inside the harness cap but outside
+the key's.
+
+Also fixed here: a hosted **401/402/403 now stops the batch gracefully** (`paused` event, exit 0)
+instead of letting every remaining cell fail the same way; and the hosted condition label is now
+derived from the model, because these six runs inherited the previous model's label (their
+`trial.json` keeps it — results are write-once — while `run_start.model`/`model`/`hosted.models`
+prove which model ran, and a `CONDITION-LABEL-NOTE.md` in the tree says so).
+

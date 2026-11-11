@@ -26,7 +26,12 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 AGENT = REPO / "agent-system"
 DEFAULT_ROOT = AGENT / "runs-hosted" / "deepseek-v4.1-flash"
-CSV_PATH = REPO / "evaluation_agent" / "stage12-hosted-results.csv"
+
+
+def csv_path_for(root: Path) -> Path:
+    """One CSV per hosted condition, so a second model never overwrites the first."""
+    slug = Path(root).name or "hosted"
+    return REPO / "evaluation_agent" / f"stage12-hosted-{slug}-results.csv"
 TRIAL_DIR_RE = re.compile(r"^trial-(\d+)$")
 ARMS = ["B", "A1", "A2", "K1"]
 
@@ -61,6 +66,7 @@ def load_hosted_runs(root: Path = DEFAULT_ROOT) -> list[dict]:
             "providers": ", ".join(h.get("providers") or []),
             "truncated_calls": h.get("truncated_calls"),
             "condition": rec.get("condition"),
+            "hosted_models": (h.get("models") or []),
             "failure_stage": rec.get("failure_stage"),
             "plan_valid": rec.get("plan_valid"),
             "path": str(tj.parent),
@@ -182,6 +188,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=str(DEFAULT_ROOT))
     ap.add_argument("--no-csv", action="store_true")
+    ap.add_argument("--out-csv", default=None)
     args = ap.parse_args(argv)
     root = Path(args.root)
     rows = load_hosted_runs(root)
@@ -189,17 +196,20 @@ def main(argv=None) -> int:
         print(f"no hosted runs under {root}")
         return 1
 
+    out_csv = Path(args.out_csv) if args.out_csv else csv_path_for(root)
     if not args.no_csv:
-        with CSV_PATH.open("w", newline="") as fh:
+        with out_csv.open("w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=COLUMNS, extrasaction="ignore")
             w.writeheader()
             for r in sorted(rows, key=lambda r: (r["arm"], r["task_id"], r["trial"])):
                 w.writerow(r)
-        print(f"wrote {CSV_PATH} ({len(rows)} runs)\n")
+        print(f"wrote {out_csv} ({len(rows)} runs)\n")
 
     cond = sorted({r["condition"] for r in rows})
+    models = sorted({m for r in rows for m in (r.get("hosted_models") or [])} or {"?"})
     provs = sorted({p.strip() for r in rows for p in (r["providers"] or "").split(",") if p.strip()})
-    print(f"condition: {cond} | runs: {len(rows)} | providers seen: {provs}")
+    print(f"condition: {cond} | model(s) recorded in the runs: {models} | runs: {len(rows)}")
+    print(f"providers seen: {provs}")
     print(f"TOTAL SPEND: ${sum(float(r['cost_usd'] or 0) for r in rows):.6f}\n")
 
     def table(title, groups):

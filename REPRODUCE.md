@@ -351,6 +351,26 @@ model string are logged per call and a provider change raises a warning. `calls/
 holds the JSON body only — no headers — and two unit tests fail if the key prefix appears anywhere
 in the repo or the evidence zip. Full write-up: `evaluation_agent/STAGE12-HOSTED.md`.
 
+**Stage 13 (second hosted model, `hosted-moonshotai-kimi-k3`).** Same protocol, one model changed:
+
+```bash
+cd agent-system
+export OPENROUTER_API_KEY=...
+../.venv/bin/python -m daedalus_agent batch --backend openrouter \
+    --model moonshotai/kimi-k3 --condition hosted-moonshotai-kimi-k3 \
+    --arms B,A1,A2,K1 --tasks dev-ecom-V1,dev-ecom-V2,dev-portfolio-1 --trials 1,2 \
+    --set dev --max-usd 3 --resume
+../.venv/bin/python ../evaluation_agent/stage12_hosted_report.py --root agent-system/runs-hosted/kimi-k3
+```
+
+Only **6 of 24** cells completed there: the **API key's own $1.00 account limit** was hit (HTTP 403,
+non-resetting) long before the harness's `$3` cap, so the remaining 18 are unrun and preserved as
+`trial-N.crashed-keylimit/` — raise the key limit and re-run the command with `--resume`. A hosted
+401/402/403 now stops the batch gracefully instead of failing every remaining cell. The condition
+label is derived from the model, because those six runs inherited the previous model's label
+(write-once: left as recorded, explained in `runs-hosted/kimi-k3/CONDITION-LABEL-NOTE.md`).
+Write-up: `evaluation_agent/STAGE13-HOSTED-KIMI.md`.
+
 The pre-sweep trial-1 runs from earlier stages are kept as `trial-1.pre-sweep/` and are never
 overwritten. A4 selects, per arm and task, one of the three existing trials (highest valid, then
 highest `smoke_fraction`, then fewest check errors, then lowest trial); it selects and scores on the

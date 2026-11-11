@@ -159,9 +159,14 @@ def main(argv=None) -> int:
     shots = out / "shots"
     runs = completed_runs(Path(args.runs))
     if args.include_hosted:
-        from app_server import HOSTED_CONDITION, HOSTED_ROOT  # noqa: F401
-        hroot = Path(args.hosted_root) if args.hosted_root else HOSTED_ROOT
-        runs = runs + completed_runs(hroot, condition=HOSTED_CONDITION)
+        from app_server import HOSTED_BASE, HOSTED_CONDITION, HOSTED_ROOT, hosted_conditions
+        if args.hosted_root:                       # one explicit root
+            hroot = Path(args.hosted_root)
+            runs = runs + completed_runs(hroot, condition=f"hosted-{hroot.name}")
+        else:                                      # every hosted condition, each labelled
+            conds = hosted_conditions() or [(HOSTED_ROOT, HOSTED_CONDITION)]
+            for root, label in conds:
+                runs = runs + completed_runs(root, condition=label)
     if not runs:
         print("no completed set=dev runs found")
         return 1

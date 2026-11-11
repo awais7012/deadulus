@@ -578,3 +578,36 @@ playwright runtime findings) plus `trial.json` outcome strings.
 - NO CODE PATH WAS CHANGED for the local condition: `ollama_client` keeps its version guard and
   request shape; the hosted backend is a new module and the local runs are untouched.
 - DATE: 2026-11-11 (Stage 12).
+
+### 2026-11-11 -- Stage 13: second hosted model (moonshotai/kimi-k3) — stopped by the key's limit
+- BLOCKER (not a harness bug, not a model result): the **API key's own OpenRouter account limit is
+  $1.00 and does not reset**. After the deepseek condition ($0.154), three probes (~$0.17) and
+  $0.70 of this condition, the key was at **$1.02 of $1.00** and every further call returned
+  **HTTP 403 "Key limit exceeded (total limit)"**. The sweep stopped at **6 of the 24 cells**
+  ($0.701267 spent). The harness's `--max-usd 3` was never reached. Nothing can be done from here:
+  the limit is an account setting, and there is no other key.
+- CONSEQUENCE (handled, not hidden): the 18 unrun cells each had a run directory created and were
+  then rejected before any output. They are **not failures**; each is preserved as
+  `runs-hosted/kimi-k3/<arm>/<task>/trial-N.crashed-keylimit/` (never deleted) so that `--resume`
+  can run them once the key has budget. No plain `trial-N` dir is left without a `trial.json`.
+- HARNESS FIX (mechanics, no effect on any treatment): a hosted **401/402/403 now stops the batch
+  gracefully** — `paused` event, model unloaded, exit 0 — instead of continuing through every
+  remaining cell and failing each the same way (which is exactly what happened here: 18 no-op
+  cells). New exception `HostedAccessDenied`, caught in `cmd_batch`, with a test.
+- LABEL DEFECT (found by the report, fixed forward): the six completed runs carry
+  `"condition": "hosted-deepseek-v4.1-flash"` because the condition label defaulted to a fixed
+  string when `--condition` was not passed. The **model is recorded correctly everywhere**
+  (`run_start.model`, `trial.json.model`, `trial.json.hosted.models`, every
+  `model_call_end.hosted.model` = `moonshotai/kimi-k3`). Results are write-once, so the stored label
+  is left as recorded; `runs-hosted/kimi-k3/CONDITION-LABEL-NOTE.md` explains it, the report now
+  prints the stored condition **and** the models found in the runs, and the label is now derived
+  from the model (`"hosted-" + model.replace("/", "-")`) so a later condition cannot inherit
+  another model's name.
+- FINDINGS from the 6 completed runs (all `dev-ecom-V1`, all valid, all `8/8`): this model answers
+  with **fenced code blocks** (extraction verified offline before the sweep; no format failure in
+  any completed run — unlike deepseek, where 49% of answers had no fence), and A2's plan was **real
+  and followed** (5 components, 8 planned files, 13 written, 0 planned-missing; clean first build,
+  no repair needed).
+- COST: $16.00 per 1M completion tokens (~28× deepseek-flash); one run costs $0.106-0.144, so the
+  full 24-cell matrix would have been ~$2.5-3.0 — inside the harness cap, outside the key's.
+- DATE: 2026-11-11 (Stage 13).

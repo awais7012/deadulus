@@ -42,8 +42,8 @@ def test_gallery_links_point_at_the_app_ports():
         pytest.skip("no gallery or no runs")
     html = GALLERY.read_text()
     # Stage 12: the gallery may also carry the labelled hosted condition, after the local cards
-    hosted = app_server.completed_runs(app_server.HOSTED_ROOT,
-                                       condition=app_server.HOSTED_CONDITION)
+    hosted = [r for root, label in app_server.hosted_conditions()
+              for r in app_server.completed_runs(root, condition=label)]
     expected = len(runs) + len(hosted)
     links = re.findall(r'<a href="(http://127\.0\.0\.1:\d+/)"', html)
     assert len(links) == expected, f"{len(links)} app links for {expected} cards"
@@ -55,6 +55,8 @@ def test_gallery_links_point_at_the_app_ports():
     assert len(built) >= 1
     if hosted:
         assert html.count('class="cond"') == len(hosted), "every hosted card is labelled"
+        for _root, label in app_server.hosted_conditions():
+            assert f'<span class="cond">{label}</span>' in html, f"{label} cards are labelled"
 
 
 def test_gallery_shots_exist_for_every_built_app():

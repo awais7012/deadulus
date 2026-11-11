@@ -1,0 +1,1264 @@
+Here's the complete storefront — warm coffee palette, responsive grid, working filters, a slide-in cart with steppers, and a validated checkout flow.
+
+```css
+/* filepath: src/index.css */
+:root {
+  --bg: #FAF6F1;
+  --surface: #FFFFFF;
+  --text: #2B1D14;
+  --muted: #7A6656;
+  --border: #E8DCCB;
+  --primary: #8B5A2B;
+  --primary-hover: #734A22;
+  --accent: #D97706;
+  --danger: #B91C1C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+  max-width: 65ch;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.01em;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--surface);
+  font-size: 1.25rem;
+}
+
+.cart-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.cart-toggle:hover {
+  border-color: var(--primary);
+  background: var(--bg);
+}
+
+.cart-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 40px 0 24px;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 64px 0 32px;
+  }
+}
+
+.hero-eyebrow {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.hero-sub {
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0 24px;
+}
+
+.filters-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--surface);
+}
+
+/* ---------- Product grid ---------- */
+.grid-section {
+  padding-bottom: 64px;
+}
+
+.grid-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.grid-count {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(43, 29, 20, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(43, 29, 20, 0.1);
+}
+
+.card-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  max-width: 100%;
+  font-size: 3.5rem;
+}
+
+.roast-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  box-shadow: 0 1px 3px rgba(43, 29, 20, 0.15);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  flex: 1;
+}
+
+.card-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.card-origin {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.card-notes {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.card-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.card-weight {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.card-price {
+  font-weight: 700;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.add-btn {
+  margin-top: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--surface);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.add-btn:hover {
+  background: var(--primary-hover);
+}
+
+.add-btn.added {
+  background: var(--accent);
+}
+
+.empty-grid {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+/* ---------- Cart drawer ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 29, 20, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 50;
+}
+
+.overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100dvh;
+  width: min(420px, 100vw);
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -8px 0 24px rgba(43, 29, 20, 0.15);
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.125rem;
+  transition: background 0.15s ease;
+}
+
+.drawer-close:hover {
+  background: var(--bg);
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.cart-empty-icon {
+  font-size: 2.5rem;
+}
+
+.cart-line {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-line:last-child {
+  border-bottom: none;
+}
+
+.cart-line-visual {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  font-size: 1.5rem;
+}
+
+.cart-line-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-line-name {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.cart-line-unit {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-line-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background 0.15s ease;
+}
+
+.stepper button:hover {
+  background: var(--bg);
+  color: var(--primary);
+}
+
+.stepper-qty {
+  min-width: 32px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.remove-btn {
+  border: none;
+  background: none;
+  color: var(--danger);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 6px 4px;
+  min-height: 40px;
+}
+
+.remove-btn:hover {
+  text-decoration: underline;
+}
+
+.cart-line-total {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.drawer-footer {
+  border-top: 1px solid var(--border);
+  padding: 16px 20px 20px;
+}
+
+.total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.total-label {
+  font-weight: 600;
+}
+
+.total-value {
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.checkout-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--surface);
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background 0.15s ease;
+}
+
+.checkout-btn:hover {
+  background: var(--primary-hover);
+}
+
+/* ---------- Checkout form ---------- */
+.checkout-summary {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+}
+
+.checkout-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout-summary-row.grand {
+  font-weight: 700;
+  font-size: 1rem;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.field input.invalid {
+  border-color: var(--danger);
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.8125rem;
+}
+
+.checkout-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn-secondary {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.checkout-actions .checkout-btn {
+  flex: 2;
+}
+
+.order-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.order-success-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--surface);
+  font-size: 1.5rem;
+}
+
+.order-success p {
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 32px 0;
+  margin-top: 16px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+```
+
+```jsx
+// filepath: src/data.js
+export const ROAST_FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'light', label: 'Light' },
+  { id: 'medium', label: 'Medium' },
+  { id: 'dark', label: 'Dark' },
+];
+
+export const products = [
+  {
+    id: 'ethiopia-yirgacheffe',
+    name: 'Yirgacheffe Sunrise',
+    roast: 'light',
+    weight: '250 g',
+    price: 18.5,
+    origin: 'Ethiopia · Washed',
+    notes: 'Jasmine, bergamot & apricot',
+    emoji: '🌅',
+    gradient: 'linear-gradient(135deg, #F6D9A8 0%, #E8B06A 100%)',
+  },
+  {
+    id: 'kenya-aa',
+    name: 'Kenya AA Reserve',
+    roast: 'light',
+    weight: '250 g',
+    price: 21.0,
+    origin: 'Kenya · Washed',
+    notes: 'Blackcurrant, grapefruit & brown sugar',
+    emoji: '🫐',
+    gradient: 'linear-gradient(135deg, #EFC9A0 0%, #D99A5B 100%)',
+  },
+  {
+    id: 'colombia-huila',
+    name: 'Huila Golden Hour',
+    roast: 'medium',
+    weight: '340 g',
+    price: 16.75,
+    origin: 'Colombia · Washed',
+    notes: 'Caramel, red apple & cocoa nib',
+    emoji: '🍎',
+    gradient: 'linear-gradient(135deg, #D9A05B 0%, #A96F35 100%)',
+  },
+  {
+    id: 'guatemala-antigua',
+    name: 'Antigua Valley',
+    roast: 'medium',
+    weight: '340 g',
+    price: 17.25,
+    origin: 'Guatemala · Washed',
+    notes: 'Toffee, orange zest & spice',
+    emoji: '🍊',
+    gradient: 'linear-gradient(135deg, #CE9250 0%, #9C5F2A 100%)',
+  },
+  {
+    id: 'brazil-cerrado',
+    name: 'Cerrado Classic',
+    roast: 'medium',
+    weight: '500 g',
+    price: 19.5,
+    origin: 'Brazil · Natural',
+    notes: 'Milk chocolate, hazelnut & plum',
+    emoji: '🍫',
+    gradient: 'linear-gradient(135deg, #C08347 0%, #8B5322 100%)',
+  },
+  {
+    id: 'costa-rica-tarrazu',
+    name: 'Tarrazú Honey',
+    roast: 'medium',
+    weight: '250 g',
+    price: 18.0,
+    origin: 'Costa Rica · Honey',
+    notes: 'Honey, vanilla & roasted almond',
+    emoji: '🍯',
+    gradient: 'linear-gradient(135deg, #D9A45E 0%, #A06A2E 100%)',
+  },
+  {
+    id: 'sumatra-mandheling',
+    name: 'Sumatra Midnight',
+    roast: 'dark',
+    weight: '340 g',
+    price: 17.5,
+    origin: 'Indonesia · Wet-hulled',
+    notes: 'Dark chocolate, cedar & molasses',
+    emoji: '🌑',
+    gradient: 'linear-gradient(135deg, #7A4A22 0%, #4A2A10 100%)',
+  },
+  {
+    id: 'espresso-noir',
+    name: 'Espresso Noir Blend',
+    roast: 'dark',
+    weight: '500 g',
+    price: 22.0,
+    origin: 'House Blend · Brazil & Vietnam',
+    notes: 'Smoky caramel, walnut & cacao',
+    emoji: '☕',
+    gradient: 'linear-gradient(135deg, #6B3E1D 0%, #3A1F0B 100%)',
+  },
+];
+```
+
+```jsx
+// filepath: src/components/Header.jsx
+export default function Header({ cartCount, onCartToggle }) {
+  return (
+    <header className="header">
+      <div className="container header-inner">
+        <div className="brand">
+          <span className="brand-mark" aria-hidden="true">☕</span>
+          <span>Roast &amp; Co.</span>
+        </div>
+        <button
+          type="button"
+          className="cart-toggle"
+          onClick={onCartToggle}
+          aria-label={`Open cart, ${cartCount} item${cartCount === 1 ? '' : 's'}`}
+        >
+          <span aria-hidden="true">🛒</span>
+          Cart
+          <span className="cart-count">{cartCount}</span>
+        </button>
+      </div>
+    </header>
+  );
+}
+```
+
+```jsx
+// filepath: src/components/FilterChips.jsx
+import { ROAST_FILTERS } from '../data';
+
+export default function FilterChips({ activeFilter, onChange }) {
+  return (
+    <div className="filters" role="group" aria-label="Filter by roast level">
+      <span className="filters-label">Roast:</span>
+      {ROAST_FILTERS.map((filter) => (
+        <button
+          key={filter.id}
+          type="button"
+          className={`chip${activeFilter === filter.id ? ' active' : ''}`}
+          aria-pressed={activeFilter === filter.id}
+          onClick={() => onChange(filter.id)}
+        >
+          {filter.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+```
+
+```jsx
+// filepath: src/components/ProductCard.jsx
+import { useEffect, useRef, useState } from 'react';
+
+export default function ProductCard({ product, onAdd }) {
+  const [justAdded, setJustAdded] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  const handleAdd = () => {
+    onAdd(product.id);
+    setJustAdded(true);
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setJustAdded(false), 900);
+  };
+
+  return (
+    <article className="card">
+      <div className="card-visual" style={{ background: product.gradient }} aria-hidden="true">
+        <span>{product.emoji}</span>
+        <span className="roast-badge">{product.roast} roast</span>
+      </div>
+      <div className="card-body">
+        <h3 className="card-name">{product.name}</h3>
+        <p className="card-origin">{product.origin}</p>
+        <p className="card-notes">{product.notes}</p>
+        <div className="card-meta">
+          <span className="card-weight">{product.weight} whole bean</span>
+          <span className="card-price">${product.price.toFixed(2)}</span>
+        </div>
+        <button
+          type="button"
+          className={`add-btn${justAdded ? ' added' : ''}`}
+          onClick={handleAdd}
+        >
+          {justAdded ? 'Added ✓' : 'Add to cart'}
+        </button>
+      </div>
+    </article>
+  );
+}
+```
+
+```jsx
+// filepath: src/components/ProductGrid.jsx
+import ProductCard from './ProductCard';
+
+export default function ProductGrid({ products, activeFilter, onAdd }) {
+  return (
+    <section className="grid-section" aria-labelledby="grid-heading">
+      <div className="grid-heading-row">
+        <h2 id="grid-heading">Our coffees</h2>
+        <span className="grid-count">
+          {products.length} of 8 {activeFilter === 'all' ? 'coffees' : `${activeFilter} roasts`}
+        </span>
+      </div>
+      {products.length === 0 ? (
+        <div className="empty-grid">
+          <p>No coffees match this roast level right now. Try another filter.</p>
+        </div>
+      ) : (
+        <div className="product-grid">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} onAdd={onAdd} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+```
+
+```jsx
+// filepath: src/components/CartPanel.jsx
+import { useState } from 'react';
+
+export default function CartPanel({
+  isOpen,
+  items,
+  total,
+  onClose,
+  onIncrement,
+  onDecrement,
+  onRemove,
+  onPlaceOrder,
+}) {
+  const [view, setView] = useState('cart'); // 'cart' | 'checkout' | 'success'
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [errors, setErrors] = useState({});
+
+  const itemCount = items.reduce((sum, item) => sum + item.qty, 0);
+
+  const handleClose = () => {
+    onClose();
+    setView('cart');
+    setErrors({});
+  };
+
+  const handlePlaceOrder = (event) => {
+    event.preventDefault();
+    const nextErrors = {};
+    if (name.trim().length < 2) nextErrors.name = 'Please enter your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length === 0) {
+      onPlaceOrder();
+      setView('success');
+      setName('');
+      setEmail('');
+    }
+  };
+
+  return (
+    <>
+      <div
+        className={`overlay${isOpen ? ' open' : ''}`}
+        onClick={handleClose}
+        aria-hidden="true"
+      />
+      <aside
+        className={`drawer${isOpen ? ' open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart"
+      >
+        <div className="drawer-header">
+          <h2>
+            {view === 'checkout' ? 'Checkout' : view === 'success' ? 'Order placed' : 'Your cart'}
+          </h2>
+          <button type="button" className="drawer-close" onClick={handleClose} aria-label="Close cart">
+            ✕
+          </button>
+        </div>
+
+        {view === 'success' ? (
+          <div className="drawer-body">
+            <div className="order-success">
+              <span className="order-success-icon" aria-hidden="true">✓</span>
+              <h3>Thank you!</h3>
+              <p>Your order is confirmed. We&apos;ll roast and ship your beans within 24 hours.</p>
+              <button type="button" className="btn-secondary" onClick={handleClose}>
+                Continue shopping
+              </button>
+            </div>
+          </div>
+        ) : items.length === 0 ? (
+          <div className="drawer-body">
+            <div className="cart-empty">
+              <span className="cart-empty-icon" aria-hidden="true">🛒</span>
+              <h3>Your cart is empty</h3>
+              <p>Add a bag of freshly roasted coffee to get started.</p>
+              <button type="button" className="btn-secondary" onClick={handleClose}>
+                Browse coffees
+              </button>
+            </div>
+          </div>
+        ) : view === 'checkout' ? (
+          <>
+            <div className="drawer-body">
+              <div className="checkout-summary">
+                {items.map((item) => (
+                  <div className="checkout-summary-row" key={item.id}>
+                    <span>{item.name} × {item.qty}</span>
+                    <span>${(item.price * item.qty).toFixed(2)}</span>
+                  </div>
+                ))}
+                <div className="checkout-summary-row grand">
+                  <span>Total</span>
+                  <span>${total.toFixed(2)}</span>
+                </div>
+              </div>
+              <form onSubmit={handlePlaceOrder} noValidate>
+                <div className="field">
+                  <label htmlFor="checkout-name">Full name</label>
+                  <input
+                    id="checkout-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className={errors.name ? 'invalid' : ''}
+                    autoComplete="name"
+                  />
+                  {errors.name && <span className="field-error">{errors.name}</span>}
+                </div>
+                <div className="field">
+                  <label htmlFor="checkout-email">Email</label>
+                  <input
+                    id="checkout-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={errors.email ? 'invalid' : ''}
+                    autoComplete="email"
+                  />
+                  {errors.email && <span className="field-error">{errors.email}</span>}
+                </div>
+                <div className="checkout-actions">
+                  <button type="button" className="btn-secondary" onClick={() => setView('cart')}>
+                    Back
+                  </button>
+                  <button type="submit" className="checkout-btn">
+                    Place order
+                  </button>
+                </div>
+              </form>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="drawer-body">
+              {items.map((item) => (
+                <div className="cart-line" key={item.id}>
+                  <div className="cart-line-visual" style={{ background: item.gradient }} aria-hidden="true">
+                    {item.emoji}
+                  </div>
+                  <div className="cart-line-info">
+                    <div className="cart-line-name">{item.name}</div>
+                    <div className="cart-line-unit">
+                      ${item.price.toFixed(2)} · {item.weight}
+                    </div>
+                    <div className="cart-line-controls">
+                      <div className="stepper">
+                        <button
+                          type="button"
+                          onClick={() => onDecrement(item.id)}
+                          aria-label={`Decrease quantity of ${item.name}`}
+                        >
+                          −
+                        </button>
+                        <span className="stepper-qty" aria-live="polite">{item.qty}</span>
+                        <button
+                          type="button"
+                          onClick={() => onIncrement(item.id)}
+                          aria-label={`Increase quantity of ${item.name}`}
+                        >
+                          +
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        className="remove-btn"
+                        onClick={() => onRemove(item.id)}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                  <div className="cart-line-total">${(item.price * item.qty).toFixed(2)}</div>
+                </div>
+              ))}
+            </div>
+            <div className="drawer-footer">
+              <div className="total-row">
+                <span className="total-label">Subtotal ({itemCount} item{itemCount === 1 ? '' : 's'})</span>
+                <span className="total-value" aria-live="polite">${total.toFixed(2)}</span>
+              </div>
+              <button type="button" className="checkout-btn" onClick={() => setView('checkout')}>
+                Checkout
+              </button>
+            </div>
+          </>
+        )}
+      </aside>
+    </>
+  );
+}
+```
+
+```jsx
+// filepath: src/App.jsx
+import { useMemo, useReducer, useState } from 'react';
+import Header from './components/Header';
+import FilterChips from './components/FilterChips';
+import ProductGrid from './components/ProductGrid';
+import CartPanel from './components/CartPanel';
+import { products } from './data';
+
+function cartReducer(state, action) {
+  switch (action.type) {
+    case 'add':
+      return state.some((item) => item.id === action.id)
+        ? state.map((item) =>
+            item.id === action.id ? { ...item, qty: item.qty + 1 } : item
+          )
+        : [...state, { id: action.id, qty: 1 }];
+    case 'increment':
+      return state.map((item) =>
+        item.id === action.id ? { ...item, qty: item.qty + 1 } : item
+      );
+    case 'decrement':
+      return state.map((item) =>
+        item.id === action.id ? { ...item, qty: Math.max(1, item.qty - 1) } : item
+      );
+    case 'remove':
+      return state.filter((item) => item.id !== action.id);
+    case 'clear':
+      return [];
+    default:
+      return state;
+  }
+}
+
+export default function App() {
+  const [cart, dispatch] = useReducer(cartReducer, []);
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
+  const filteredProducts = useMemo(
+    () =>
+      activeFilter === 'all'
+        ? products
+        : products.filter((product) => product.roast === activeFilter),
+    [activeFilter]
+  );
+
+  const cartItems = useMemo(
+    () =>
+      cart
+        .map((line) => {
+          const product = products.find((p) => p.id === line.id);
+          return product ? { ...product, qty: line.qty } : null;
+        })
+        .filter(Boolean),
+    [cart]
+  );
+
+  const cartCount = cart.reduce((sum, line) => sum + line.qty, 0);
+  const cartTotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0) || 0;
+
+  return (
+    <>
+      <Header cartCount={cartCount} onCartToggle={() => setIsCartOpen((open) => !open)} />
+
+      <main>
+        <section className="hero">
+          <div className="container">
+            <p className="hero-eyebrow">Small-batch · Roasted weekly</p>
+            <h1>Fresh coffee, roasted to order.</h1>
+            <p className="hero-sub">
+              Eight single origins and blends from our Portland roastery — every bag
+              shipped within 24 hours of roasting.
+            </p>
+          </div>
+        </section>
+
+        <div className="container">
+          <FilterChips activeFilter={activeFilter} onChange={setActiveFilter} />
+          <ProductGrid
+            products={filteredProducts}
+            activeFilter={activeFilter}
+            onAdd={(id) => dispatch({ type: 'add', id })}
+          />
+        </div>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-inner">
+          <span>☕ Roast &amp; Co. — Portland, OR</span>
+          <span>Free shipping on orders over $40 · Roasted every Tuesday</span>
+        </div>
+      </footer>
+
+      <CartPanel
+        isOpen={isCartOpen}
+        items={cartItems}
+        total={cartTotal}
+        onClose={() => setIsCartOpen(false)}
+        onIncrement={(id) => dispatch({ type: 'increment', id })}
+        onDecrement={(id) => dispatch({ type: 'decrement', id })}
+        onRemove={(id) => dispatch({ type: 'remove', id })}
+        onPlaceOrder={() => dispatch({ type: 'clear' })}
+      />
+    </>
+  );
+}
+```
+
+```jsx
+// filepath: src/main.jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+```
+
+**What's included:**
+
+- **8 products** with realistic origins, tasting notes, weights, and prices — each card uses a gradient + emoji visual (no external images) with a roast badge.
+- **Filter chips** (All / Light / Medium / Dark) with `aria-pressed` active states and a live result count.
+- **Cart drawer** sliding in over a dim overlay: quantity steppers (minus never goes below 1), remove buttons, per-line totals, and a live subtotal with `aria-live` announcements.
+- **Checkout flow**: order summary, validated name/email form, and a thank-you state that empties the cart.
+- **UX details**: "Added ✓" feedback on the add button, sticky header with a count badge, empty states for both grid and cart, tabular numerals for all prices, and full responsiveness from 375 px up.

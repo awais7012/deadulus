@@ -83,10 +83,14 @@ def _hosted_runs_root(config, args):
 
 
 def _condition_name(args, config) -> str | None:
+    """The condition label. Derived from the MODEL unless given, so a second model can never be
+    labelled with the first one's condition (Stage 13: the default used to be a fixed string)."""
     if _backend(args) != "openrouter":
         return None
-    from .hosted_client import DEFAULT_CONDITION
-    return getattr(args, "condition", None) or DEFAULT_CONDITION
+    explicit = getattr(args, "condition", None)
+    if explicit:
+        return explicit
+    return "hosted-" + str(config.model).replace("/", "-")
 
 
 # --------------------------------------------------------------------------- #
@@ -250,8 +254,12 @@ def cmd_batch(args) -> int:
             print(f"\n!! {exc}")
             continue
         except Exception as exc:
-            if hosted and type(exc).__name__ == "HostedBudgetExhausted":
-                return _pause(args, config, "max_usd", str(exc))
+            if hosted and type(exc).__name__ in ("HostedBudgetExhausted", "HostedAccessDenied"):
+                reason = ("max_usd" if type(exc).__name__ == "HostedBudgetExhausted"
+                          else "hosted_access_denied")
+                # A key/credit rejection is not a per-run failure: every further cell would fail
+                # the same way, so stop gracefully instead of burning the schedule.
+                return _pause(args, config, reason, str(exc)[:600])
             print(f"  run crashed: {type(exc).__name__}: {exc}")
             continue
         done += 1

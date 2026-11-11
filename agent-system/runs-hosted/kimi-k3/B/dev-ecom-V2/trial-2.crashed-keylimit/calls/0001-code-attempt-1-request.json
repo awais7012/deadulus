@@ -1,0 +1,18 @@
+{
+  "call_id": "0001",
+  "label": "code-attempt-1",
+  "model": "moonshotai/kimi-k3",
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "seed": 2
+  },
+  "format": null,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Make an e-commerce storefront for a sneaker store in React JS: a grid of 8 products (name, brand, price, available sizes, image placeholder), add to cart, a cart panel where quantity can be increased, decreased and items removed, and a running total. The user must choose a size before a product can be added to the cart, and each cart line shows the chosen size. It should be good in UI and UX and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands."
+    }
+  ]
+}

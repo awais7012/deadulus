@@ -52,6 +52,15 @@ class HostedAuthError(HostedError):
     """No key in the environment. The run must stop before the first call."""
 
 
+class HostedAccessDenied(HostedError):
+    """401/402/403 from the provider: a bad key, no credit, or the KEY's own spend limit.
+
+    Not retryable and not a per-run failure — the batch must stop, because every further cell
+    would fail the same way. (Observed on a key whose account limit was reached: "Key limit
+    exceeded (total limit) ... does not reset".)
+    """
+
+
 class HostedBudgetExhausted(HostedError):
     """The --max-usd cap is spent. The batch stops gracefully (pause, not a crash)."""
 
@@ -239,6 +248,8 @@ class HostedClient:
             wall = time.monotonic() - t0
             if r.status_code >= 400:
                 text = (r.text or "")[:400]
+                if r.status_code in (401, 402, 403):
+                    raise HostedAccessDenied(f"openrouter HTTP {r.status_code}: {text}")
                 # EXPLICIT, logged fallbacks — one optional parameter at a time, only when the
                 # provider says that parameter is the problem. Never silent.
                 dropped = None
