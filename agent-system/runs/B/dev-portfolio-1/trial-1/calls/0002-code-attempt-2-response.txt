@@ -1,0 +1,32 @@
+The error you're encountering is due to the fact that `react-router-dom` is not installed in your project. To fix this, you need to install `react-router-dom` and then update your `vite.config.js` file to include it in the build process.
+
+First, install `react-router-dom`:
+
+```bash
+npm install react-router-dom
+```
+
+Next, update your `vite.config.js` file to include `react-router-dom` in the build process:
+
+```javascript
+// filepath: vite.config.js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  build: {
+    rollupOptions: {
+      external: ['react-router-dom']
+    }
+  }
+});
+```
+
+After making these changes, try building your project again:
+
+```bash
+npm run build
+```
+
+This should resolve the error and allow your project to build successfully.

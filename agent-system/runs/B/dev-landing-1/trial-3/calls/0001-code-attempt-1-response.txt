@@ -1,0 +1,232 @@
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+  const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
+
+  const validateEmail = (email) => {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!validateEmail(email)) {
+      setEmailError('Please enter a valid email address.');
+    } else {
+      setEmailError('');
+      alert('Thank you for signing up!');
+      setEmail('');
+    }
+  };
+
+  return (
+    <div className="App">
+      <header className="hero">
+        <h1>Eat Smart, Eat Easy with PlateWise</h1>
+        <p>Plan your meals, save time, and eat healthier.</p>
+        <button className="cta">Get Started</button>
+      </header>
+      <section className="features">
+        <h2>Why Choose PlateWise?</h2>
+        <ul>
+          <li>Customizable meal plans</li>
+          <li>Weekly grocery lists</li>
+          <li>Healthy recipes</li>
+        </ul>
+      </section>
+      <section className="how-it-works">
+        <h2>How It Works</h2>
+        <ol>
+          <li>Select your dietary preferences</li>
+          <li>Choose your meal plan</li>
+          <li>Receive your grocery list and recipes</li>
+        </ol>
+      </section>
+      <section className="pricing">
+        <h2>Pricing</h2>
+        <div className="plans">
+          <div className="plan">
+            <h3>Basic</h3>
+            <p>$5/month</p>
+            <ul>
+              <li>1 meal plan per week</li>
+              <li>Basic recipes</li>
+            </ul>
+          </div>
+          <div className="plan">
+            <h3>Pro</h3>
+            <p>$10/month</p>
+            <ul>
+              <li>2 meal plans per week</li>
+              <li>Advanced recipes</li>
+              <li>Customizable plans</li>
+            </ul>
+          </div>
+          <div className="plan">
+            <h3>Premium</h3>
+            <p>$15/month</p>
+            <ul>
+              <li>Unlimited meal plans</li>
+              <li>Exclusive recipes</li>
+              <li>Personalized meal plans</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section className="testimonials">
+        <h2>What Our Customers Say</h2>
+        <blockquote>
+          "PlateWise has made meal planning a breeze! I love the variety of recipes and the easy-to-follow grocery lists."
+          <footer>- Jane Doe</footer>
+        </blockquote>
+      </section>
+      <section className="faq">
+        <h2>FAQ</h2>
+        <details>
+          <summary>What is PlateWise?</summary>
+          <p>PlateWise is a meal planning app that helps you plan your meals, save time, and eat healthier.</p>
+        </details>
+        <details>
+          <summary>How does it work?</summary>
+          <p>Select your dietary preferences, choose your meal plan, and receive your grocery list and recipes.</p>
+        </details>
+        <details>
+          <summary>What are the pricing plans?</summary>
+          <p>PlateWise offers three pricing plans: Basic ($5/month), Pro ($10/month), and Premium ($15/month).</p>
+        </details>
+      </section>
+      <section className="signup">
+        <h2>Sign Up for Free</h2>
+        <form onSubmit={handleSubmit}>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email"
+            required
+          />
+          {emailError && <p className="error">{emailError}</p>}
+          <button type="submit">Sign Up</button>
+        </form>
+      </section>
+    </div>
+  );
+}
+
+export default App;
+```
+
+// filepath: src/App.css
+```css
+.App {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.cta {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.features, .how-it-works, .pricing, .testimonials, .faq, .signup {
+  margin-bottom: 40px;
+}
+
+.plans {
+  display: flex;
+  justify-content: space-between;
+}
+
+.plan {
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 5px;
+  width: 30%;
+}
+
+.plan h3 {
+  margin-top: 0;
+}
+
+.plan p {
+  font-size: 1.2em;
+  color: #007bff;
+}
+
+.plan ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.plan li {
+  margin-bottom: 10px;
+}
+
+.testimonials blockquote {
+  font-style: italic;
+  margin: 0;
+}
+
+.testimonials footer {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.faq details {
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.faq summary {
+  font-weight: bold;
+}
+
+.faq summary:hover {
+  cursor: pointer;
+}
+
+.signup h2 {
+  margin-bottom: 20px;
+}
+
+.signup input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.signup button {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.error {
+  color: red;
+  margin-top: 5px;
+}
+```

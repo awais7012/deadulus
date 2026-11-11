@@ -1,0 +1,198 @@
+:root {
+  --bg: #FAFAF9;
+  --surface: #FFFFFF;
+  --text: #1C1917;
+  --muted: #78716C;
+  --border: #E7E5E4;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --danger: #DC2626;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg);
+  font-family: system-ui, sans-serif;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.store-name {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.search input {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.cart {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 100%;
+  background-color: var(--surface);
+  border-left: 1px solid var(--border);
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.cart-drawer.open {
+  transform: translateX(0);
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.item-details {
+  flex: 1;
+}
+
+.item-controls button {
+  margin: 0 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.item-controls button:hover {
+  background-color: var(--primary-hover);
+}
+
+.subtotal {
+  margin-top: 16px;
+  font-weight: bold;
+}
+
+.empty-state {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.footer a {
+  margin: 0 16px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.image {
+  width: 100%;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+}
+
+.details {
+  padding: 16px;
+}
+
+.details h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.details p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.details button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--primary);
+  color: var(--surface);
+  cursor: pointer;
+}
+
+.details button:hover {
+  background-color: var(--primary-hover);
+}
+
+.main {
+  flex: 1;
+  padding: 16px;
+}
+
+.hero {
+  text-align: center;
+  padding: 64px 0;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero h1 {
+  margin: 0 0 16px;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.hero p {
+  margin: 0;
+  font-size: 20px;
+  color: var(--muted);
+}

@@ -533,3 +533,30 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
 - NOT DONE: no tuning iteration, no test task, no paid model. The remaining 31 runs were not started
   in this stage (the brief reserves the resume; run the same command with `--resume`).
 - DATE: 2026-11-09.
+
+## 2026-11-10 -- Stage 10b: addendum 4 (cut 8 A2 cells) and the sweep finished at 46 runs
+- PRE-REGISTERED, committed before anything ran (`evaluation_agent/dev-sweep-plan-addendum-4.md`,
+  sha256 ade85f8334b6aaf2aaf4a3e7e593f2d5256cf813c2cbf777d7338a95d16c85bf): the remaining A2 cells
+  are **cut** to `dev-portfolio-1/t1` and `dev-landing-1/t1`; every other remaining cell (B 9, D 3,
+  A1 9) is unchanged. **8 A2 cells are CUT, not failures**, and this was decided before seeing any
+  result for them. Reason: `evaluation_agent/a2-diagnosis.md` — A2 costs x4.2 input tokens and
+  x2.6 wall time versus A1 and its two failures are plan-induced multi-file contract errors, so
+  more A2 trials on e-commerce tasks add cost, not information. Planned total 54 -> 46 runs.
+- RAN: two `--resume` invocations (batch takes one --arms/--tasks/--trials set, so the reduced
+  matrix needs two calls; no code change) — A2's two cells first, then B,D,A1 over
+  dev-ecom-V3/dev-portfolio-1/dev-landing-1, both `--set dev --cooldown 20 --max-minutes 120`.
+  Neither paused. Version pin 0.40.15 held; 6 intended D refusals; 23 earlier runs skipped;
+  nothing overwritten; 0 mechanics-only runs.
+- RESULT: 46 runs complete, 39 valid, 7 invalid. Mean smoke_fraction (invalid = 0): A1 0.7983
+  (15/15), D 0.7778 (9/9), B 0.4850 (11/15), A2 0.3750 (4/7). A4 upper bound: A1 0.825, D 0.875,
+  B 0.560, A2 0.5625. Per site type: ecommerce 0.6211, landing 0.8857 (7/7 valid), portfolio
+  0.4000 (3/7 valid). A2's A4 covers 4 tasks vs A1's 5, so the A2/A1 A4 gap is not like-for-like.
+- NEW FINDINGS: portfolio is where the sweep breaks (missing-asset 404s; one uninstalled
+  `react-router-dom` caught by the forbidden-import gate); landing passes 7/7 and holds the sweep's
+  only clean 1.000 (A2/dev-landing-1/t1). A2's failure mode is e-commerce-specific.
+- ARTIFACTS: `evaluation_agent/dev-sweep-results.csv` (46 rows), `dev-sweep-a4.csv` (17 cells),
+  `agent-system/STAGE10B-RESULTS.md`, the gallery regenerated for 46 runs, EVIDENCE.md and
+  REPRODUCE.md updated, `run-manifest.json` updated, evidence zip rebuilt. Nothing in
+  `daedalus_agent/`, `config/`, `schemas/` or `tasks/` changed, so MANIFEST.json is unchanged.
+- NOT DONE: no tuning iteration, no test task, no paid model, no `FROZEN.json`.
+- DATE: 2026-11-10.

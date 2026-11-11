@@ -1,0 +1,388 @@
+// filepath: public/index.html
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sara Malik | Freelance Photographer</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
+```
+
+// filepath: src/App.jsx
+```jsx
+import React from 'react';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import Home from './components/Home';
+import About from './components/About';
+import Gallery from './components/Gallery';
+import Services from './components/Services';
+import Contact from './components/Contact';
+
+function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </Router>
+  );
+}
+
+export default App;
+```
+
+// filepath: src/components/Home.jsx
+```jsx
+import React from 'react';
+import './Home.css';
+
+function Home() {
+  return (
+    <div className="hero">
+      <h1>Sara Malik</h1>
+      <p>Photography | Passion | Creativity</p>
+    </div>
+  );
+}
+
+export default Home;
+```
+
+// filepath: src/components/Home.css
+```css
+.hero {
+  text-align: center;
+  padding: 100px 0;
+  background: url('/src/assets/hero-bg.jpg') no-repeat center center/cover;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin: 0;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  margin: 10px 0;
+}
+```
+
+// filepath: src/components/About.jsx
+```jsx
+import React from 'react';
+import './About.css';
+
+function About() {
+  return (
+    <div className="about">
+      <h2>About Me</h2>
+      <p>Hi, I'm Sara Malik. I'm a freelance photographer specializing in capturing life's moments through a lens. With a passion for creativity and a keen eye for detail, I bring a unique perspective to every project I undertake.</p>
+    </div>
+  );
+}
+
+export default About;
+```
+
+// filepath: src/components/About.css
+```css
+.about {
+  padding: 50px;
+  text-align: center;
+}
+
+.about h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.about p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+```
+
+// filepath: src/components/Gallery.jsx
+```jsx
+import React from 'react';
+import { useState } from 'react';
+import './Gallery.css';
+
+const projects = [
+  { id: 1, name: 'Wedding', category: 'Weddings', image: '/src/assets/wedding.jpg' },
+  { id: 2, name: 'Portrait', category: 'Portraits', image: '/src/assets/portrait.jpg' },
+  { id: 3, name: 'Event', category: 'Events', image: '/src/assets/event.jpg' },
+  { id: 4, name: 'Nature', category: 'Nature', image: '/src/assets/nature.jpg' },
+  { id: 5, name: 'Street', category: 'Street', image: '/src/assets/street.jpg' },
+  { id: 6, name: 'Travel', category: 'Travel', image: '/src/assets/travel.jpg' },
+];
+
+function Gallery() {
+  const [filter, setFilter] = useState('All');
+
+  const filteredProjects = projects.filter(project => filter === 'All' || project.category === filter);
+
+  return (
+    <div className="gallery">
+      <h2>Gallery</h2>
+      <div className="filter">
+        <button onClick={() => setFilter('All')}>All</button>
+        <button onClick={() => setFilter('Weddings')}>Weddings</button>
+        <button onClick={() => setFilter('Portraits')}>Portraits</button>
+        <button onClick={() => setFilter('Events')}>Events</button>
+        <button onClick={() => setFilter('Nature')}>Nature</button>
+        <button onClick={() => setFilter('Street')}>Street</button>
+        <button onClick={() => setFilter('Travel')}>Travel</button>
+      </div>
+      <div className="projects">
+        {filteredProjects.map(project => (
+          <div key={project.id} className="project">
+            <img src={project.image} alt={project.name} />
+            <h3>{project.name}</h3>
+            <p>{project.category}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default Gallery;
+```
+
+// filepath: src/components/Gallery.css
+```css
+.gallery {
+  padding: 50px;
+}
+
+.gallery h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.filter {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.filter button {
+  margin: 0 10px;
+  padding: 10px 20px;
+  border: none;
+  background: #f1f1f1;
+  cursor: pointer;
+}
+
+.filter button:hover {
+  background: #ddd;
+}
+
+.projects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.project {
+  margin: 20px;
+  text-align: center;
+}
+
+.project img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+.project h3 {
+  font-size: 1.5rem;
+  margin: 10px 0;
+}
+
+.project p {
+  font-size: 1rem;
+  margin: 5px 0;
+}
+```
+
+// filepath: src/components/Services.jsx
+```jsx
+import React from 'react';
+import './Services.css';
+
+function Services() {
+  return (
+    <div className="services">
+      <h2>Services</h2>
+      <ul>
+        <li>Wedding Photography</li>
+        <li>Portrait Photography</li>
+        <li>Event Photography</li>
+        <li>Nature Photography</li>
+        <li>Street Photography</li>
+        <li>Travel Photography</li>
+      </ul>
+    </div>
+  );
+}
+
+export default Services;
+```
+
+// filepath: src/components/Services.css
+```css
+.services {
+  padding: 50px;
+  text-align: center;
+}
+
+.services h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.services ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.services li {
+  font-size: 1.5rem;
+  margin: 10px 0;
+}
+```
+
+// filepath: src/components/Contact.jsx
+```jsx
+import React, { useState } from 'react';
+import './Contact.css';
+
+function Contact() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!name || !email || !message) {
+      setError('All fields are required');
+      return;
+    }
+    setError('');
+    alert('Message sent!');
+    setName('');
+    setEmail('');
+    setMessage('');
+  };
+
+  return (
+    <div className="contact">
+      <h2>Contact</h2>
+      {error && <p className="error">{error}</p>}
+      <form onSubmit={handleSubmit}>
+        <div>
+          <label htmlFor="name">Name:</label>
+          <input type="text" id="name" value={name} onChange={(e) => setName(e.target.value)} />
+        </div>
+        <div>
+          <label htmlFor="email">Email:</label>
+          <input type="email" id="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        </div>
+        <div>
+          <label htmlFor="message">Message:</label>
+          <textarea id="message" value={message} onChange={(e) => setMessage(e.target.value)}></textarea>
+        </div>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  );
+}
+
+export default Contact;
+```
+
+// filepath: src/components/Contact.css
+```css
+.contact {
+  padding: 50px;
+}
+
+.contact h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.contact .error {
+  color: red;
+  margin-bottom: 10px;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact label {
+  margin-bottom: 5px;
+}
+
+.contact input,
+.contact textarea {
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.contact button {
+  padding: 10px 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.contact button:hover {
+  background: #0056b3;
+}
+```
+
+// filepath: src/styles.css
+```css
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: #007bff;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+```

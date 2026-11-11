@@ -201,14 +201,18 @@ metric**, so it is reported as an **upper bound**, not a capability claim.
 
 <!--SWEEP-->
 
-*Sweep status (Stage 10, running):* **23 of 54 runs done** — the batch paused itself at its
-120-minute budget, 20 valid, 3 invalid (A2 ×2 build failures; B ×1 runtime error). Arms so far:
-B mean `smoke_fraction` 0.542 (5/6 valid), D 0.792 (6/6), A1 0.750 (6/6), A2 0.325 (3/5); A4
-best-of-3 (upper bound: it selects and scores on the same metric) 0.688 / 0.938 / 0.750 / 0.625.
-Per-run data: `evaluation_agent/dev-sweep-results.csv`; tables and the full statement in
-`agent-system/STAGE10-RESULTS.md`. The stored-baseline B/D rescore (0.646 / 0.800) is **reference
-only** — those cells ran on Ollama 0.40.8/0.40.11, this sweep on 0.40.15. The 31 remaining runs
-resume with `--resume`.
+*Sweep status (Stage 10b, COMPLETE):* **46 of 46 runs done** — the 54-run matrix minus **8 A2 cells
+cut by addendum 4** (decided before they ran; A2 keeps only `dev-portfolio-1/t1` and
+`dev-landing-1/t1`). 39 valid, 7 invalid; all on Ollama **0.40.15**, `set=dev`, no mechanics-only
+runs. Mean `smoke_fraction` with an invalid run as 0: **A1 0.798 (15/15 valid), D 0.778 (9/9),
+B 0.485 (11/15), A2 0.375 (4/7)**. A4 best-of-3 (upper bound — it selects and scores on the same
+metric): 0.825 / 0.875 / 0.560 / 0.563. By site type: ecommerce 0.621, landing 0.886, portfolio
+0.400 — portfolio is where the sweep breaks (3/7 valid; missing-asset 404s and an uninstalled
+`react-router-dom`), while landing passes 7/7 and is A2's one clean 5/5. Per-run data:
+`evaluation_agent/dev-sweep-results.csv`; tables, the 7 invalid runs and the A4 selection in
+`agent-system/STAGE10B-RESULTS.md`. The stored-baseline B/D rescore (0.646 / 0.800) is **reference
+only** — those cells ran on Ollama 0.40.8/0.40.11. Gallery of every completed run (screenshots taken
+through the served URLs): `agent-system/gallery/index.html`.
 
 - Build status: code, tests and tooling complete — the full suite passes with no model, no npm and no
   browser (except the smoke fixtures).

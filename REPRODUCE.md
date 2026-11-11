@@ -265,15 +265,24 @@ cd agent-system
 (15 B + 9 D + 15 A1 + 15 A2). **D is e-commerce only**; **B now runs on every site type**. Cells are
 interleaved by task and trial so a pause leaves balanced data. The version pin is **0.40.15**.
 
+**Stage 10b (addendum 4 — the sweep finished at 46 runs).** After the first 23 runs,
+`evaluation_agent/a2-diagnosis.md` showed A2 costs ×4.2 input tokens / ×2.6 wall time and fails from
+plan-induced multi-file contracts, so **8 A2 cells were cut** (decided before they ran) and the
+remaining A2 cells reduced to `dev-portfolio-1/t1` and `dev-landing-1/t1`
+(`evaluation_agent/dev-sweep-plan-addendum-4.md`). 54 − 8 = **46 runs**, all complete. Because
+`batch` takes one `--arms/--tasks/--trials` set, the tail ran as two `--resume` invocations (no code
+change):
+
 ```bash
 cd agent-system
-../.venv/bin/python -m daedalus_agent batch --arms B,D,A1,A2 \
-    --tasks dev-ecom-V1,dev-ecom-V2,dev-ecom-V3,dev-portfolio-1,dev-landing-1 \
-    --trials 1,2,3 --set dev --cooldown 20 --max-minutes 120
-# ... pauses itself after ~2 h (finishes the current run, unloads, writes a `paused` event, exit 0)
-../.venv/bin/python -m daedalus_agent batch --arms B,D,A1,A2 \
-    --tasks dev-ecom-V1,dev-ecom-V2,dev-ecom-V3,dev-portfolio-1,dev-landing-1 \
-    --trials 1,2,3 --set dev --cooldown 20 --max-minutes 120 --resume
+# 21 cells: B, D, A1 over the remaining tasks, interleaved by task and trial
+../.venv/bin/python -m daedalus_agent batch --arms B,D,A1 \
+    --tasks dev-ecom-V3,dev-portfolio-1,dev-landing-1 --trials 1,2,3 \
+    --set dev --cooldown 20 --max-minutes 120 --resume
+# 2 cells: the reduced A2 arm (run FIRST so the arm completes even if the long one pauses)
+../.venv/bin/python -m daedalus_agent batch --arms A2 \
+    --tasks dev-portfolio-1,dev-landing-1 --trials 1 \
+    --set dev --cooldown 20 --max-minutes 120 --resume
 
 # analysis (no model):
 ../.venv/bin/python ../evaluation_agent/dev_sweep_report.py    # per-run CSV + summary tables

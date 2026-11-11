@@ -1,0 +1,18 @@
+[0001      21ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=B mechanics_only=False
+[0002      22ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      22ms controller ctx-main   -       ] note
+[0004      33ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      33ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=1
+[0006   89834ms coder      ctx-main   code    ] model_call_end: call=0001 in=162 out=1079 done=stop 89791ms est_err=-4
+[0007   97168ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0008   97168ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0009   97168ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=3
+[0010  177726ms coder      ctx-main   code    ] model_call_end: call=0002 in=1604 out=836 done=stop 80543ms est_err=-197
+[0011  182743ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0012  182743ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0013  182744ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=5
+[0014  262120ms coder      ctx-main   code    ] model_call_end: call=0003 in=2797 out=815 done=stop 79354ms est_err=-291
+[0015  267158ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0016  270342ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=5 3182ms
+[0017  272265ms controller ctx-main   final   ] smoke_result: score=4/5 nf=0
+[0018  272274ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=runtime

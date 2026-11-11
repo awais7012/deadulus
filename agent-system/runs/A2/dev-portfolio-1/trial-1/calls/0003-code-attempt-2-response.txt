@@ -1,0 +1,115 @@
+The error you're encountering is due to the base64-encoded image data being too long for the URL length limit. To fix this, you should store the image data in a separate file and reference it using a public URL or a file path.
+
+Here's how you can update the `data.js` file to include the image URLs and update the `Gallery.jsx` component to use these URLs:
+
+// filepath: src/data.js
+```javascript
+export const projects = [
+  {
+    id: 1,
+    title: "Wedding Photography",
+    description: "Capturing the essence of love and joy.",
+    category: "Weddings",
+    image: "/path/to/wedding-photography.jpg",
+  },
+  {
+    id: 2,
+    title: "Portrait Photography",
+    description: "Elevating individual beauty and personality.",
+    category: "Portraits",
+    image: "/path/to/portrait-photography.jpg",
+  },
+  {
+    id: 3,
+    title: "Event Photography",
+    description: "Documenting memorable moments with style.",
+    category: "Events",
+    image: "/path/to/event-photography.jpg",
+  },
+  {
+    id: 4,
+    title: "Travel Photography",
+    description: "Exploring the world through the lens.",
+    category: "Travel",
+    image: "/path/to/travel-photography.jpg",
+  },
+  {
+    id: 5,
+    title: "Fashion Photography",
+    description: "Capturing fashion and beauty in a new light.",
+    category: "Fashion",
+    image: "/path/to/fashion-photography.jpg",
+  },
+  {
+    id: 6,
+    title: "Food Photography",
+    description: "Presenting delicious dishes in an appealing way.",
+    category: "Food",
+    image: "/path/to/food-photography.jpg",
+  },
+];
+
+export const services = [
+  {
+    id: 1,
+    title: "Wedding Photography",
+    description: "Professional wedding photography services.",
+  },
+  {
+    id: 2,
+    title: "Portrait Photography",
+    description: "High-quality portrait photography services.",
+  },
+  {
+    id: 3,
+    title: "Event Photography",
+    description: "Capturing events with creativity and professionalism.",
+  },
+];
+```
+
+// filepath: src/components/Gallery.jsx
+```jsx
+import React, { useState } from 'react';
+import { projects } from '../data';
+
+const Gallery = () => {
+  const [filter, setFilter] = useState('all');
+
+  const filteredProjects = projects.filter(
+    project => filter === 'all' || project.category === filter
+  );
+
+  return (
+    <section id="gallery" className="gallery">
+      <div className="container">
+        <h2>Portfolio</h2>
+        <div className="filter-buttons">
+          <button onClick={() => setFilter('all')} className={filter === 'all' ? 'active' : ''}>All</button>
+          <button onClick={() => setFilter('Weddings')} className={filter === 'Weddings' ? 'active' : ''}>Weddings</button>
+          <button onClick={() => setFilter('Portraits')} className={filter === 'Portraits' ? 'active' : ''}>Portraits</button>
+          <button onClick={() => setFilter('Events')} className={filter === 'Events' ? 'active' : ''}>Events</button>
+          <button onClick={() => setFilter('Travel')} className={filter === 'Travel' ? 'active' : ''}>Travel</button>
+          <button onClick={() => setFilter('Fashion')} className={filter === 'Fashion' ? 'active' : ''}>Fashion</button>
+          <button onClick={() => setFilter('Food')} className={filter === 'Food' ? 'active' : ''}>Food</button>
+        </div>
+        <div className="project-grid">
+          {filteredProjects.map(project => (
+            <div key={project.id} className="card">
+              <img src={project.image} alt={project.title} />
+              <div className="card-content">
+                <h3 className="card-title">{project.title}</h3>
+                <p className="card-description">{project.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Gallery;
+```
+
+Make sure to replace `/path/to/...` with the actual paths to your image files. This should resolve the `net::ERR_INVALID_URL` error.

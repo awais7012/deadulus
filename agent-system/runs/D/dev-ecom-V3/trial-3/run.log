@@ -1,0 +1,10 @@
+[0001      14ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D mechanics_only=False
+[0002      16ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price', 'order']
+[0003      16ms controller ctx-main   -       ] note
+[0004      28ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      28ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006  216707ms coder      ctx-main   code    ] model_call_end: call=0001 in=661 out=2277 done=stop 216647ms est_err=12
+[0007  224251ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0008  227362ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3109ms
+[0009  233803ms controller ctx-main   final   ] smoke_result: score=6/8 nf=0
+[0010  233816ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None

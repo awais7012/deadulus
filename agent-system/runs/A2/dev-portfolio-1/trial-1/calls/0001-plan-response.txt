@@ -1,0 +1,134 @@
+{
+  "site_type": "portfolio",
+  "title": "Sara Malik Photography",
+  "must_have": [
+    "Hero with name and tagline",
+    "About section",
+    "Gallery of projects with category filter",
+    "List of services",
+    "Contact form with validation"
+  ],
+  "sections": [
+    {
+      "id": "hero",
+      "purpose": "Display Sara Malik's name and tagline"
+    },
+    {
+      "id": "about",
+      "purpose": "Provide information about Sara Malik's photography services"
+    },
+    {
+      "id": "gallery",
+      "purpose": "Display a gallery of projects with category filter"
+    },
+    {
+      "id": "services",
+      "purpose": "List Sara Malik's photography services"
+    },
+    {
+      "id": "contact",
+      "purpose": "Provide a contact form for inquiries"
+    }
+  ],
+  "components": [
+    {
+      "name": "Hero",
+      "file": "src/components/Hero.jsx",
+      "purpose": "Displays Sara Malik's name and tagline"
+    },
+    {
+      "name": "About",
+      "file": "src/components/About.jsx",
+      "purpose": "Provides information about Sara Malik's photography services"
+    },
+    {
+      "name": "Gallery",
+      "file": "src/components/Gallery.jsx",
+      "purpose": "Displays a gallery of projects with category filter"
+    },
+    {
+      "name": "ServiceList",
+      "file": "src/components/ServiceList.jsx",
+      "purpose": "Lists Sara Malik's photography services"
+    },
+    {
+      "name": "ContactForm",
+      "file": "src/components/ContactForm.jsx",
+      "purpose": "Provides a contact form for inquiries"
+    }
+  ],
+  "data": [
+    {
+      "name": "projects",
+      "fields": [
+        "id",
+        "title",
+        "description",
+        "category",
+        "image"
+      ],
+      "example_count": 6
+    },
+    {
+      "name": "services",
+      "fields": [
+        "id",
+        "title",
+        "description"
+      ],
+      "example_count": 3
+    }
+  ],
+  "interactions": [
+    "Filter gallery by category",
+    "Submit contact form"
+  ],
+  "state": [
+    "Gallery filter state",
+    "Contact form validation state"
+  ],
+  "playbooks": [
+    "site-portfolio",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms"
+  ],
+  "palette": "sunset-coral",
+  "files": [
+    {
+      "path": "src/App.jsx",
+      "purpose": "Main application component"
+    },
+    {
+      "path": "src/index.css",
+      "purpose": "Global styles"
+    },
+    {
+      "path": "src/data.js",
+      "purpose": "Shared data and state"
+    },
+    {
+      "path": "src/components/Hero.jsx",
+      "purpose": "Hero component"
+    },
+    {
+      "path": "src/components/About.jsx",
+      "purpose": "About component"
+    },
+    {
+      "path": "src/components/Gallery.jsx",
+      "purpose": "Gallery component"
+    },
+    {
+      "path": "src/components/ServiceList.jsx",
+      "purpose": "Service list component"
+    },
+    {
+      "path": "src/components/ContactForm.jsx",
+      "purpose": "Contact form component"
+    }
+  ]
+}

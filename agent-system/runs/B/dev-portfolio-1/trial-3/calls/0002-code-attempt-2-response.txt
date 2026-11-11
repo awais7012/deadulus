@@ -1,0 +1,16 @@
+The error is occurring because the images referenced in the project data are not found in the project directory. To fix this, you need to add the images to the project directory and update the project data with the correct file paths.
+
+Assuming you have the images in a folder named `images` in the project root, update the project data as follows:
+
+```jsx
+const projects = [
+  { id: 1, name: 'Project 1', category: 'Nature', image: '/images/project1.jpg' },
+  { id: 2, name: 'Project 2', category: 'Urban', image: '/images/project2.jpg' },
+  { id: 3, name: 'Project 3', category: 'Portrait', image: '/images/project3.jpg' },
+  { id: 4, name: 'Project 4', category: 'Nature', image: '/images/project4.jpg' },
+  { id: 5, name: 'Project 5', category: 'Urban', image: '/images/project5.jpg' },
+  { id: 6, name: 'Project 6', category: 'Portrait', image: '/images/project6.jpg' },
+];
+```
+
+Make sure the images are named `project1.jpg`, `project2.jpg`, etc., and are located in the `images` folder at the root of your project.

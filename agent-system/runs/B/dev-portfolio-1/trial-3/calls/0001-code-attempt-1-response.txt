@@ -1,0 +1,189 @@
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+  const [projects, setProjects] = useState([
+    { id: 1, name: 'Project 1', category: 'Nature', image: 'project1.jpg' },
+    { id: 2, name: 'Project 2', category: 'Urban', image: 'project2.jpg' },
+    { id: 3, name: 'Project 3', category: 'Portrait', image: 'project3.jpg' },
+    { id: 4, name: 'Project 4', category: 'Nature', image: 'project4.jpg' },
+    { id: 5, name: 'Project 5', category: 'Urban', image: 'project5.jpg' },
+    { id: 6, name: 'Project 6', category: 'Portrait', image: 'project6.jpg' },
+  ]);
+  const [filter, setFilter] = useState('All');
+
+  const filteredProjects = projects.filter(project => filter === 'All' || project.category === filter);
+
+  return (
+    <div className="App">
+      <header className="hero">
+        <h1>Sara Malik</h1>
+        <p>Professional Photographer</p>
+      </header>
+      <nav>
+        <button onClick={() => setFilter('All')}>All</button>
+        <button onClick={() => setFilter('Nature')}>Nature</button>
+        <button onClick={() => setFilter('Urban')}>Urban</button>
+        <button onClick={() => setFilter('Portrait')}>Portrait</button>
+      </nav>
+      <section className="gallery">
+        {filteredProjects.map(project => (
+          <div key={project.id} className="project">
+            <img src={project.image} alt={project.name} />
+            <h2>{project.name}</h2>
+            <p>{project.category}</p>
+          </div>
+        ))}
+      </section>
+      <section className="services">
+        <h2>Services</h2>
+        <ul>
+          <li>Wedding Photography</li>
+          <li>Event Photography</li>
+          <li>Portrait Photography</li>
+          <li>Travel Photography</li>
+        </ul>
+      </section>
+      <section className="contact">
+        <h2>Contact</h2>
+        <form>
+          <label>
+            Name:
+            <input type="text" required />
+          </label>
+          <label>
+            Email:
+            <input type="email" required />
+          </label>
+          <label>
+            Message:
+            <textarea required></textarea>
+          </label>
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </div>
+  );
+}
+
+export default App;
+```
+
+// filepath: src/App.css
+```css
+.App {
+  font-family: Arial, sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.hero h1 {
+  font-size: 3em;
+  margin: 0;
+}
+
+.hero p {
+  font-size: 1.5em;
+  color: #666;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+nav button {
+  margin: 0 10px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+nav button:hover {
+  background-color: #0056b3;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.project {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+.project img {
+  max-width: 100%;
+  height: auto;
+}
+
+.services {
+  margin-bottom: 40px;
+}
+
+.services h2 {
+  margin-bottom: 20px;
+}
+
+.services ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.services li {
+  margin-bottom: 10px;
+}
+
+.contact {
+  margin-bottom: 40px;
+}
+
+.contact h2 {
+  margin-bottom: 20px;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact label {
+  margin-bottom: 5px;
+}
+
+.contact input,
+.contact textarea {
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.contact button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.contact button:hover {
+  background-color: #0056b3;
+}
+```

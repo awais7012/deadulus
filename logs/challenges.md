@@ -474,3 +474,26 @@ playwright runtime findings) plus `trial.json` outcome strings.
 - Contract errors (a missing export, a wrong relative path, a component never written) repeat to
   the cap rather than being fixed; shallow single-location errors do get fixed by a later attempt.
 - DATE: 2026-11-10 (error mining).
+
+### 2026-11-10 -- Stage 10b: addendum 4 + the sweep finished at 46 runs
+- ADDENDUM 4 FIRST (`evaluation_agent/dev-sweep-plan-addendum-4.md` + `.sha256`, committed as
+  5f57cb0 before anything ran): the remaining A2 cells are cut to `dev-portfolio-1/t1` and
+  `dev-landing-1/t1`; every other remaining cell (B 9, D 3, A1 9) is unchanged; 8 A2 cells are CUT
+  (not failed), decided before seeing any result for them.
+- NO BUG. The resume ran as two invocations (batch takes one --arms/--tasks/--trials set, so the
+  reduced matrix needs two calls; no code change). Neither invocation paused: the A2 pair took
+  15 min, then 21 B/D/A1 runs finished in ~85 min. Exit 0, model unloaded. Pin 0.40.15 held
+  throughout; 6 intended D refusals on portfolio/landing; 0 mechanics-only runs; the 23 earlier
+  runs were skipped by --resume and nothing was overwritten.
+- COMPLETE MATRIX: 46 runs (54 planned − 8 cut), 39 valid, 7 invalid.
+  Mean smoke_fraction (invalid = 0): A1 0.7983 (15/15 valid), D 0.7778 (9/9), B 0.4850 (11/15),
+  A2 0.3750 (4/7). A4 upper bound: A1 0.825, D 0.875, B 0.560, A2 0.5625.
+  Site types: ecommerce 0.6211 (29/32 valid), landing 0.8857 (7/7), portfolio 0.4000 (3/7).
+- FINDING: dev-portfolio-1 is where the sweep breaks — all four of its failures are runtime, from
+  missing image assets the model references but never creates, plus `B/dev-portfolio-1/t1`
+  importing `react-router-dom`, which is not installed (build fails, then the gate flags it as a
+  forbidden import). B is 0/3 valid on portfolio.
+- FINDING: dev-landing-1 passes 7/7 and holds the sweep's only clean 1.000 — `A2/dev-landing-1/t1`
+  (plan + one code call, 5/5). A2's failure mode is e-commerce-specific, not general.
+- One run has no built app (`A2/dev-ecom-V2/t1`, the build failure), so the gallery serves 45 of 46.
+- DATE: 2026-11-10 (Stage 10b).

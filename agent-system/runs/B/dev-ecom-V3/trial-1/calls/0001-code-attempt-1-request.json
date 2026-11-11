@@ -1,0 +1,18 @@
+{
+  "call_id": "0001",
+  "label": "code-attempt-1",
+  "model": "qwen2.5-coder:7b",
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "seed": 1
+  },
+  "format": null,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Make an e-commerce storefront for a bookstore in React JS: a grid of 8 products (title, author, genre, rating, price, image placeholder), add to cart, a cart panel where quantity can be increased, decreased and items removed, and a running total. A search box filters by title or author, and a sort-by-price toggle reorders the grid. It should be good in UI and UX and interactive.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands."
+    }
+  ]
+}
