@@ -1,0 +1,262 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.menu-button {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.nav-list {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: var(--text);
+}
+
+.hero {
+  padding: 64px 0;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: white;
+}
+
+.hero h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.hero-button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.hero-button:hover {
+  transform: translateY(-1px);
+}
+
+.features {
+  padding: 64px 0;
+  background-color: var(--surface);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+
+.feature-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s;
+}
+
+.feature-card:hover {
+  transform: translateY(-1px);
+}
+
+.feature-icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.how-it-works {
+  padding: 64px 0;
+  background-color: var(--surface);
+}
+
+.how-it-works h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+.how-it-works ol {
+  list-style-type: decimal;
+  padding-left: 24px;
+}
+
+.pricing {
+  padding: 64px 0;
+  background-color: var(--surface);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+
+.pricing-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s;
+}
+
+.pricing-card:hover {
+  transform: translateY(-1px);
+}
+
+.pricing-card h3 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.pricing-card p {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.pricing-card ul {
+  list-style-type: none;
+  padding-left: 24px;
+  margin: 0;
+}
+
+.signup {
+  padding: 64px 0;
+  background-color: var(--surface);
+}
+
+.signup h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+.signup form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.signup label {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.signup input {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.signup button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.signup button:hover {
+  transform: translateY(-1px);
+}
+
+.footer {
+  padding: 24px 0;
+  text-align: center;
+  background-color: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.error {
+  color: var(--danger);
+}
+
+@media (max-width: 768px) {
+  .nav-list {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .nav-list.active {
+    display: flex;
+  }
+
+  .hero h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  }
+
+  .how-it-works h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .pricing-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  }
+
+  .signup h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .footer {
+    font-size: 0.875rem;
+  }
+}

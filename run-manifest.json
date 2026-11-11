@@ -57,6 +57,36 @@
         "warning": "NOT comparable: those cells ran on Ollama 0.40.8 (V1-V3) and 0.40.11 (V4-V5); this sweep runs on 0.40.15"
       }
     },
+    "knowledge_pack_k1": {
+      "status": "COMPLETE (Stage 11, tuning iteration 1 of 2)",
+      "what": "K1 = A1 (same router, playbook selection, generic prompt and single-shot path) + six always-on rule files appended to the system prompt",
+      "rule_files": "agent-system/config/playbooks_k1/{R-assets,R-imports,R-safety,R-state,R-responsive,R-format}.md",
+      "authored_by": "Claude (Sonnet 5.5), from evaluation_agent/error-catalog.md + a2-diagnosis.md; copied verbatim by the harness model, only two placeholders filled",
+      "placeholders_filled": {"[[INSTALLED_PACKAGES]]": "react, react-dom", "[[FILEPATH_LABEL_EXAMPLE]]": "// filepath: src/App.jsx"},
+      "rule_file_sha256": {
+        "R-assets.md": "e4468b141ab3f963fae6e65bf0fbb822f2392914f7589601177300d6a8955890",
+        "R-imports.md": "7904d91778b30a6e47373e0e4da7470ce585ea297eba61c5ec66bc375a1e7720",
+        "R-safety.md": "120b7f7b6ecd9b7d7468e1de40da1ce8c1e9fa11aa56a9e88d9cefb362172d3e",
+        "R-state.md": "8d34ec670b96a644bd459d855625a93e612a5c9d3c7348a243abc3e7cb59d9cf",
+        "R-responsive.md": "a3ba41dfabc3fc9bff3e212e5fe476630809c5a5e2a22cbb359782b31b18a3c1",
+        "R-format.md": "e024e8869fe83b9a0c61ccd823706f5b5ba013cba5879ea996ed421393263b66"
+      },
+      "addendum": "evaluation_agent/dev-sweep-plan-addendum-5.md",
+      "addendum_sha256": "281b00c1abbf285f9a061e47759dd34a585137cbaefd27422f60b37a94ef6124",
+      "runs": 15, "valid": 13,
+      "comparison_arm": "A1 (15 runs, same harness and build; NOT re-run)",
+      "per_arm": {"A1": {"valid": 15, "mean_smoke_fraction": 0.7983, "a4": 0.825, "mean_tokens_in": 3287, "mean_minutes": 4.1},
+                  "K1": {"valid": 13, "mean_smoke_fraction": 0.75, "a4": 0.85, "mean_tokens_in": 6939, "mean_minutes": 6.88}},
+      "per_task_k1_vs_a1": {"dev-ecom-V1": [0.75, 0.75], "dev-ecom-V2": [0.25, 0.75],
+                            "dev-ecom-V3": [0.75, 0.625], "dev-landing-1": [1.0, 0.9333],
+                            "dev-portfolio-1": [1.0, 0.9333]},
+      "signatures_disappeared": ["S3 375px overflow (4 -> 0)", "extract: missing // filepath: label (1 -> 0)"],
+      "signatures_rose": ["missing-resource 404 (2 -> 5, incl. an emoji used as a URL)", "undeclared identifier X is not defined (0 -> 3)", "smoke E-b remove-from-cart count (1 -> 4)"],
+      "invalid_runs": ["K1 dev-ecom-V2 t1 runtime (selectedSize is not defined)", "K1 dev-ecom-V2 t2 runtime (404 for the sneaker emoji used as a URL)"],
+      "snippet_tests": "logs/knowledge-pack-snippet-tests.txt (npm run build + npm run lint, exit 0)",
+      "results_doc": "agent-system/STAGE11-RESULTS.md",
+      "tuning_iterations_used": 1
+    },
     "reads_from_frozen": [
       "runner/check.py (prepare_react_project, _run, template_default_gate, playwright_findings, serve, check_react)",
       "runner/extract.py (extract)",

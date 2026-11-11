@@ -598,4 +598,28 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
   rulebook hashes land in `run_start`. Suite: 205 pass.
 - COMPARISON PLAN: K1 vs the existing A1 runs on the same 5 dev tasks × 3 trials (seeds 1,2,3) =
   15 runs, `--set dev`, pin 0.40.15; A1 is not re-run. Descriptive only; no winner declared.
-- DATE: 2026-11-10.
+- RAN (Stage 11, step 4): `batch --arms K1 --tasks dev-ecom-V1,dev-ecom-V2,dev-ecom-V3,
+  dev-portfolio-1,dev-landing-1 --trials 1,2,3 --set dev --cooldown 20 --max-minutes 120`.
+  **All 15 runs completed; no pause was needed.** Pin 0.40.15 held; no STOP; no write-once conflict;
+  0 mechanics-only; model unloaded. The pack is verifiably applied: every run's `playbook_inject`
+  names the six K1 files and `run_start.config_hashes.playbooks_k1` carries all six hashes.
+- RESULT (descriptive; K1 vs A1, mean smoke_fraction with invalid = 0):
+  overall **K1 13/15 valid, 0.7500** vs **A1 15/15, 0.7983**; A4 (upper bound) 0.8500 vs 0.8250.
+  Per task: V1 0.75 vs 0.75 (equal) · **V2 0.25 vs 0.75 (K1 lower, 1/3 valid)** ·
+  **V3 0.75 vs 0.625 (K1 higher)** · **landing 1.000 vs 0.933 (K1 higher, 3/3 perfect)** ·
+  **portfolio 1.000 vs 0.933 (K1 higher, 3/3 perfect)**.
+  Cost: input tokens ×2.11 (3,287 → 6,939), wall time ×1.68 (4.10 → 6.88 min), output tokens ~flat.
+- SIGNATURES: **disappeared** — S3 375 px overflow 4 → **0** (R-responsive) and extract failures
+  (missing `// filepath:` label) 1 → **0** (R-format/F2). **Rose** — missing-resource 404s 2 → 5
+  (including the 👟 emoji used as a URL, which R-A1's own DON'T line names), the
+  "X is not defined" family 0 → 3 (`selectedSize is not defined`, repeating across all 3 attempts),
+  and smoke E-b 1 → 4. Structural: R-I3 took effect — K1 wrote App.jsx + data.js + index.css in
+  **15/15** runs, A1 in 9/15.
+- CONCERN OUTCOMES: R-F3's "6 items" cost nothing (all nine K1 e-commerce runs still shipped 8
+  products, matching the task prompt); R-A1 was violated exactly where it warned; R-I7's scope was
+  too narrow (declared-vs-used identifiers, not just hooks).
+- ARTIFACTS: `agent-system/STAGE11-RESULTS.md`; `evaluation_agent/dev-sweep-results.csv` (61 rows)
+  and `dev-sweep-a4.csv` (22 cells) — the report and A4 tools now include K1; gallery regenerated
+  for 61 runs; EVIDENCE.md, REPRODUCE.md and run-manifest.json updated; evidence zip rebuilt.
+  **Tuning iteration 1 of 2 is now used.**
+- DATE: 2026-11-11.

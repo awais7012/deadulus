@@ -301,6 +301,30 @@ is blank. `tools_cli/app_server.py` owns the run order and the port mapping, so 
 the server's port always agree — re-run `gallery.py` after a resume, when new runs shift the
 ports. Details: `agent-system/tools_cli/README.md`.
 
+**Stage 11 (Knowledge Pack v1, arm K1 — tuning iteration 1 of 2).** K1 = A1 + six always-on rule
+files in `config/playbooks_k1/` (`R-assets`, `R-imports`, `R-safety`, `R-state`, `R-responsive`,
+`R-format`), appended to the system prompt. The rule text was authored by Claude (Sonnet 5.5) from
+`evaluation_agent/error-catalog.md` + `a2-diagnosis.md`; the harness copies it verbatim and only
+fills two placeholders. A1's config and `config/playbooks/*` are untouched, so A1/B/D/A2 prompts are
+unchanged. Pre-registered in `evaluation_agent/dev-sweep-plan-addendum-5.md` (+`.sha256`).
+
+```bash
+cd agent-system
+# the snippet proof for every rulebook code snippet (build + lint, no model):
+../.venv/bin/python -m pytest tests/test_stage11.py -q        # pack wiring + "K1 only" tests
+cat ../logs/knowledge-pack-snippet-tests.txt                  # npm run build + npm run lint, exit 0
+# the K1 run (15 cells, pauses at its budget; resume with --resume):
+../.venv/bin/python -m daedalus_agent batch --arms K1 \
+    --tasks dev-ecom-V1,dev-ecom-V2,dev-ecom-V3,dev-portfolio-1,dev-landing-1 \
+    --trials 1,2,3 --set dev --cooldown 20 --max-minutes 120
+# analysis (no model) — the report and A4 tables now include K1:
+../.venv/bin/python ../evaluation_agent/dev_sweep_report.py
+../.venv/bin/python ../evaluation_agent/a4_best_of_3.py
+```
+
+K1 is compared with the **existing** A1 runs (same harness, same build — A1 is not re-run). Results
+and the signature-level comparison: `agent-system/STAGE11-RESULTS.md`.
+
 The pre-sweep trial-1 runs from earlier stages are kept as `trial-1.pre-sweep/` and are never
 overwritten. A4 selects, per arm and task, one of the three existing trials (highest valid, then
 highest `smoke_fraction`, then fewest check errors, then lowest trial); it selects and scores on the

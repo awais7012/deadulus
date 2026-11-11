@@ -217,3 +217,26 @@ through the served URLs): `agent-system/gallery/index.html`.
 - Build status: code, tests and tooling complete — the full suite passes with no model, no npm and no
   browser (except the smoke fixtures).
 
+### Stage 11 — Knowledge Pack v1, arm K1 (tuning iteration 1 of 2)
+
+**K1 = A1 + a written rulebook**: the same router, playbook selection, generic prompt and single-shot
+path, plus six always-on rule files in `config/playbooks_k1/` (`R-assets`, `R-imports`, `R-safety`,
+`R-state`, `R-responsive`, `R-format`). The rule text was **authored by Claude (Sonnet 5.5)** from
+`evaluation_agent/error-catalog.md` + `a2-diagnosis.md` and copied verbatim (only two placeholders
+filled: `react, react-dom`; `// filepath: src/App.jsx`); per-file sha256 are in
+`logs/methodology-changes.md` and the directory is hashed into every run. Pre-registered in
+`evaluation_agent/dev-sweep-plan-addendum-5.md` (+`.sha256`), committed before the run. A1's config
+and `config/playbooks/*` are untouched, so A1/B/D/A2 prompts are unchanged.
+
+15 runs, 5 dev tasks × 3 trials, `set=dev`, Ollama 0.40.15, no pause needed. **13/15 valid**, mean
+`smoke_fraction` **0.7500** (invalid = 0) against A1's **0.7983** (15/15); A4 0.8500 vs 0.8250
+(upper bound). Higher than A1 on **dev-ecom-V3 (0.75 vs 0.625)**, **dev-landing-1 (1.000 vs 0.933)**
+and **dev-portfolio-1 (1.000 vs 0.933)** — landing and portfolio are perfect on all three trials —
+equal on V1, and lower on **dev-ecom-V2 (1/3 valid vs 3/3)**, where two runs died at runtime
+(`selectedSize is not defined`; the 👟 emoji used as a URL). Cost: **×2.11 input tokens** and **×1.68
+wall time**. Two catalog signatures **disappeared** (S3 375 px overflow 4 → 0; missing `// filepath:`
+labels 1 → 0) and two **rose** (missing-resource 404s 2 → 5; the undeclared-identifier family
+0 → 3, plus E-b 1 → 4). R-I3 took effect: K1 wrote `App.jsx` + `data.js` + `index.css` in 15/15 runs
+against A1's 9/15. Concerns raised before the run are discussed against the data in
+`agent-system/STAGE11-RESULTS.md`. Tuning iteration 2 of 2 remains unused.
+

@@ -1,0 +1,330 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.header {
+  background: var(--primary);
+  color: var(--surface);
+  padding: 2rem 0;
+}
+
+.header h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  margin: 0;
+}
+
+.header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+}
+
+.header nav ul li a {
+  text-decoration: none;
+  color: var(--surface);
+}
+
+.header .cta-button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.header .cta-button:hover {
+  transform: translateY(-1px);
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--surface) 100%);
+  color: var(--primary);
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0;
+}
+
+.hero p {
+  font-size: 1.125rem;
+  margin: 1rem 0;
+}
+
+.features {
+  background: var(--surface);
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0;
+}
+
+.features .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 1rem;
+}
+
+.features .feature {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s;
+}
+
+.features .feature:hover {
+  transform: translateY(-1px);
+}
+
+.features .icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.features .feature h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.features .feature p {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.how-it-works {
+  background: var(--surface);
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.how-it-works h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0;
+}
+
+.how-it-works ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.how-it-works ol li {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+
+.pricing {
+  background: var(--surface);
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.pricing h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0;
+}
+
+.pricing .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 1rem;
+}
+
+.pricing .plan {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s;
+}
+
+.pricing .plan:hover {
+  transform: translateY(-1px);
+}
+
+.pricing .plan h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.pricing .plan p {
+  font-size: 0.875rem;
+  margin: 0.5rem 0;
+}
+
+.testimonials {
+  background: var(--surface);
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0;
+}
+
+.testimonials .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 1rem;
+}
+
+.testimonials .testimonial {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s;
+}
+
+.testimonials .testimonial:hover {
+  transform: translateY(-1px);
+}
+
+.testimonials .testimonial p {
+  font-size: 0.875rem;
+  margin: 0.5rem 0;
+}
+
+.testimonials .testimonial cite {
+  font-style: italic;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.faq {
+  background: var(--surface);
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.faq h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0;
+}
+
+.faq .accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faq .accordion-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s;
+}
+
+.faq .accordion-item:hover {
+  transform: translateY(-1px);
+}
+
+.faq .accordion-item button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.faq .accordion-item button:hover {
+  transform: translateY(-1px);
+}
+
+.faq .accordion-item p {
+  font-size: 0.875rem;
+  margin: 0.5rem 0;
+}
+
+.signup {
+  background: var(--surface);
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.signup h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0;
+}
+
+.signup form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.signup form label {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.signup form input {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.signup form button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.signup form button:hover {
+  transform: translateY(-1px);
+}
+
+.footer {
+  background: var(--primary);
+  color: var(--surface);
+  padding: 1rem 0;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}

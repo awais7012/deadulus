@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+.app {
+  display: grid;
+  grid-template-areas: "header header header" "main cart-panel";
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 40px;
+}
+
+.header {
+  grid-area: header;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filter-chips button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.filter-chips button.active {
+  background-color: var(--primary);
+  color: white;
+}
+
+.cart-button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.cart-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.main {
+  grid-area: main;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  transition: transform 0.15s;
+}
+
+.product-card:hover {
+  transform: translateY(-1px);
+}
+
+.product-image {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.product-card h2 {
+  margin: 0 0 8px;
+}
+
+.product-card p {
+  margin: 0 0 16px;
+}
+
+.add-to-cart {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.add-to-cart:hover {
+  background-color: var(--primary-hover);
+}
+
+.cart-panel {
+  grid-area: cart-panel;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+}
+
+.cart-panel h2 {
+  margin: 0 0 16px;
+}
+
+.cart-panel ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.cart-panel li {
+  margin: 8px 0;
+}
+
+.cart-panel p {
+  margin: 16px 0 0;
+}
+
+.checkout-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.checkout-button:hover {
+  background-color: var(--primary-hover);
+}

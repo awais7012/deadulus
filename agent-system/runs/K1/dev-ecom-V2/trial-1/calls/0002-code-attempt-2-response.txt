@@ -1,0 +1,296 @@
+I apologize for the oversight. The `selectedSize` state should be initialized to `null` and passed down to the `ProductCard` component. Here is the corrected code:
+
+// filepath: src/App.jsx
+```jsx
+// Import necessary hooks and components
+import React, { useState } from 'react';
+import { products } from './data';
+import './index.css';
+
+// Main App component
+function App() {
+  const [cart, setCart] = useState([]);
+  const [selectedSize, setSelectedSize] = useState(null);
+
+  // Helper function to add a product to the cart
+  const addToCart = (product) => {
+    if (!selectedSize) {
+      alert('Please select a size');
+      return;
+    }
+    setCart((prevCart) =>
+      prevCart.some((item) => item.id === product.id && item.size === selectedSize)
+        ? prevCart.map((item) =>
+            item.id === product.id && item.size === selectedSize
+              ? { ...item, quantity: item.quantity + 1 }
+              : item
+          )
+        : [...prevCart, { ...product, size: selectedSize, quantity: 1 }]
+    );
+    setSelectedSize(null);
+  };
+
+  // Helper function to remove a product from the cart
+  const removeFromCart = (id) => {
+    setCart((prevCart) => prevCart.filter((item) => item.id !== id));
+  };
+
+  // Helper function to update the quantity of a product in the cart
+  const updateQuantity = (id, quantity) => {
+    setCart((prevCart) =>
+      prevCart.map((item) =>
+        item.id === id ? { ...item, quantity: Math.max(1, quantity) } : item
+      )
+    );
+  };
+
+  // Calculate the total price of the cart
+  const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+
+  return (
+    <div className="app">
+      <Header cartCount={cart.length} />
+      <main className="main">
+        <ProductGrid products={products} addToCart={addToCart} setSelectedSize={setSelectedSize} />
+        <Cart cart={cart} removeFromCart={removeFromCart} updateQuantity={updateQuantity} total={total} />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+// Header component
+function Header({ cartCount }) {
+  return (
+    <header className="header">
+      <h1>Sneaker Store</h1>
+      <div className="cart">
+        <button>Cart ({cartCount})</button>
+      </div>
+    </header>
+  );
+}
+
+// ProductGrid component
+function ProductGrid({ products, addToCart, setSelectedSize }) {
+  return (
+    <section className="product-grid">
+      {products.map((product) => (
+        <ProductCard key={product.id} product={product} addToCart={addToCart} setSelectedSize={setSelectedSize} />
+      ))}
+    </section>
+  );
+}
+
+// ProductCard component
+function ProductCard({ product, addToCart, setSelectedSize }) {
+  return (
+    <div className="product-card">
+      <div className="product-image">👟</div>
+      <h2>{product.name}</h2>
+      <p>{product.brand}</p>
+      <p>${product.price.toFixed(2)}</p>
+      <select value={selectedSize} onChange={(e) => setSelectedSize(e.target.value)}>
+        <option value="">Select Size</option>
+        {product.sizes.map((size) => (
+          <option key={size} value={size}>
+            {size}
+          </option>
+        ))}
+      </select>
+      <button type="button" onClick={() => addToCart(product)}>
+        Add to Cart
+      </button>
+    </div>
+  );
+}
+
+// Cart component
+function Cart({ cart, removeFromCart, updateQuantity, total }) {
+  return (
+    <aside className="cart-drawer">
+      <h2>Cart</h2>
+      {cart.length > 0 ? (
+        <ul>
+          {cart.map((item) => (
+            <li key={item.id}>
+              {item.name} - {item.size} - ${item.price.toFixed(2)} x {item.quantity} = ${(
+                item.price * item.quantity
+              ).toFixed(2)}
+              <button type="button" onClick={() => removeFromCart(item.id)}>
+                Remove
+              </button>
+              <button type="button" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
+                -
+              </button>
+              <button type="button" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
+                +
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No items in cart</p>
+      )}
+      <p>Total: ${total.toFixed(2)}</p>
+      <button type="button">Checkout</button>
+    </aside>
+  );
+}
+
+// Footer component
+function Footer() {
+  return (
+    <footer className="footer">
+      <p>&copy; 2023 Sneaker Store</p>
+    </footer>
+  );
+}
+
+export default App;
+```
+
+// filepath: src/data.js
+```javascript
+export const products = [
+  { id: 1, name: 'Air Max 97', brand: 'Nike', price: 199, sizes: ['US 7', 'US 8', 'US 9'] },
+  { id: 2, name: 'Yeezy Boost 350', brand: 'Adidas', price: 249, sizes: ['US 7', 'US 8', 'US 9'] },
+  { id: 3, name: 'Ultra Boost', brand: 'Adidas', price: 199, sizes: ['US 7', 'US 8', 'US 9'] },
+  { id: 4, name: 'Air Force 1', brand: 'Nike', price: 149, sizes: ['US 7', 'US 8', 'US 9'] },
+  { id: 5, name: 'Sneakers', brand: 'Vans', price: 99, sizes: ['US 7', 'US 8', 'US 9'] },
+  { id: 6, name: 'Sneakers', brand: 'Puma', price: 129, sizes: ['US 7', 'US 8', 'US 9'] },
+  { id: 7, name: 'Sneakers', brand: 'New Balance', price: 119, sizes: ['US 7', 'US 8', 'US 9'] },
+  { id: 8, name: 'Sneakers', brand: 'Converse', price: 89, sizes: ['US 7', 'US 8', 'US 9'] },
+];
+```
+
+// filepath: src/index.css
+```css
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--bg);
+  color: var(--text);
+}
+.cart {
+  position: relative;
+}
+.cart button {
+  padding: 0.5rem 1rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.cart button:hover {
+  transform: translateY(-1px);
+}
+.cart button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.main {
+  flex: 1;
+  padding: 1rem;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 1rem;
+}
+.product-card {
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s;
+}
+.product-card:hover {
+  transform: translateY(-1px);
+}
+.product-card button {
+  padding: 0.5rem 1rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.product-card button:hover {
+  transform: translateY(-1px);
+}
+.product-card button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(420px, 100vw);
+  height: 100vh;
+  background: var(--surface);
+  box-shadow: -2px 0 4px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+.cart-drawer h2 {
+  margin-top: 0;
+}
+.cart-drawer ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+.cart-drawer li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.cart-drawer button {
+  padding: 0.5rem 1rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.cart-drawer button:hover {
+  transform: translateY(-1px);
+}
+.cart-drawer button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.footer {
+  padding: 1rem;
+  background: var(--bg);
+  text-align: center;
+}
+```

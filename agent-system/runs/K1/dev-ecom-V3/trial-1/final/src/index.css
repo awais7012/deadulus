@@ -1,0 +1,100 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--bg);
+  color: var(--text);
+}
+.header input {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-right: 1rem;
+}
+.header button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.header button:hover {
+  background-color: var(--primary-hover);
+}
+.header .cart-button {
+  background-color: var(--primary);
+  color: white;
+}
+.header .cart-button:hover {
+  background-color: var(--primary-hover);
+}
+.main {
+  flex: 1;
+  padding: 1rem;
+}
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 1rem;
+}
+.book-card {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s;
+}
+.book-card:hover {
+  transform: translateY(-1px);
+}
+.book-card .book-image {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.book-card h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.book-card p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+.book-card button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.book-card button:hover {
+  background-color: var(--primary-hover);
+}
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--bg);
+  color: var(--text);
+}

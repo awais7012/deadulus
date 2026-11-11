@@ -526,4 +526,15 @@ playwright runtime findings) plus `trial.json` outcome strings.
 - SNIPPET TESTS: every JS/CSS snippet in the pack was assembled into one scratch Vite app built
   from the starter; `npm run build` and `npm run lint` (oxlint) both pass, exit 0. Proof:
   `logs/knowledge-pack-snippet-tests.txt`.
-- DATE: 2026-11-10 (Stage 11).
+- RESULT (all 15 K1 runs completed, no pause): K1 13/15 valid at mean smoke_fraction 0.7500 vs A1
+  15/15 at 0.7983. Higher on V3 (0.75 vs 0.625), landing (1.000 vs 0.933) and portfolio
+  (1.000 vs 0.933); equal on V1; lower on V2 (1/3 valid vs 3/3). The two V2 failures are
+  `selectedSize is not defined` (the same error in all 3 attempts) and the 👟 emoji used as a URL.
+- CONCERN OUTCOMES against the data: R-F3 cost nothing (all nine K1 e-commerce runs shipped 8
+  products, not 6 — the task prompt won); R-A1 was violated in exactly the case its own DON'T line
+  names (the emoji-as-URL 404); R-I7's scope missed the declared-vs-used identifier class; R-R1's
+  svg reset caused no visible damage. S3 (375 px overflow) went 4 → **0** and extract failures
+  1 → **0**, while 404s 2 → 5 and E-b 1 → 4.
+- NO BUG in the harness: the pack was injected in all 15 runs (verified in the traces), no run
+  overwrote another, and the batch finished inside its budget.
+- DATE: 2026-11-11 (Stage 11 results).

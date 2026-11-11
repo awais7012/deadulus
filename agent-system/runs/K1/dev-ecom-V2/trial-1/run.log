@@ -1,0 +1,18 @@
+[0001      23ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=K1 mechanics_only=False
+[0002      23ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      24ms controller ctx-main   -       ] playbook_inject: names=['K1:R-assets', 'K1:R-imports', 'K1:R-safety', 'K1:R-state', 'K1:R-responsive', 'K1:R-format'] tokens=1891
+[0004      35ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      35ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006  230673ms coder      ctx-main   code    ] model_call_end: call=0001 in=4285 out=2227 done=stop 230627ms est_err=-428
+[0007  237955ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0008  237956ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0009  237956ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0010  537966ms coder      ctx-main   code    ] model_call_end: call=0002 in=6555 out=2263 done=stop 299980ms est_err=-777
+[0011  542974ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0012  542975ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0013  542975ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0014  912499ms coder      ctx-main   code    ] model_call_end: call=0003 in=8861 out=2263 done=stop 369499ms est_err=-1120
+[0015  917324ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0016  920477ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=1 3152ms
+[0017  922374ms controller ctx-main   final   ] smoke_result: score=3/8 nf=2
+[0018  922382ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=runtime

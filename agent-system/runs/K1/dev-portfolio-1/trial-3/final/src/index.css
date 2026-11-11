@@ -1,0 +1,170 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(135deg, #4f46e5, #6200ea);
+  color: white;
+  padding: 64px 16px;
+  text-align: center;
+}
+
+.header h1, .header h2 {
+  margin: 0;
+}
+
+.header nav {
+  margin-top: 24px;
+}
+
+.header button {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 0 8px;
+  padding: 8px 16px;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.header button:hover {
+  transform: translateY(-1px);
+}
+
+.header button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.main {
+  flex: 1;
+  padding: 0 16px;
+}
+
+.about, .gallery, .services, .contact {
+  margin-bottom: 64px;
+}
+
+.gallery h2 {
+  margin-bottom: 32px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.15s;
+}
+
+.project-card:hover {
+  transform: translateY(-1px);
+}
+
+.project-card .project-image {
+  background-size: cover;
+  background-position: center;
+  height: 200px;
+}
+
+.project-card h3, .project-card p {
+  margin: 16px;
+}
+
+.project-card a {
+  display: block;
+  padding: 16px;
+  text-align: center;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: background 0.15s;
+}
+
+.project-card a:hover {
+  background: var(--primary-hover);
+}
+
+.services h2 {
+  margin-bottom: 32px;
+}
+
+.services ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.services li {
+  margin-bottom: 16px;
+}
+
+.contact h2 {
+  margin-bottom: 32px;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact label {
+  margin-bottom: 8px;
+}
+
+.contact input, .contact textarea {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.contact button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.contact button:hover {
+  background: var(--primary-hover);
+}
+
+.contact p {
+  margin: 0;
+}
+
+.footer {
+  background: var(--bg);
+  color: var(--text);
+  padding: 16px;
+  text-align: center;
+}

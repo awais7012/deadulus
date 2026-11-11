@@ -1,0 +1,87 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.header {
+  text-align: center;
+  padding: 64px 0;
+}
+.main {
+  padding: 40px 0;
+}
+.about, .gallery, .services, .contact {
+  margin-bottom: 64px;
+}
+.category-filter {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.category-filter button {
+  padding: 8px 16px;
+  margin: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.category-filter button.active {
+  background: var(--primary);
+  color: white;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+.project-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s;
+}
+.project-card:hover {
+  transform: translateY(-1px);
+}
+.button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.button:hover {
+  transform: translateY(-1px);
+}
+.button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.error {
+  color: var(--danger);
+}
+.success {
+  color: var(--primary);
+}
+.footer {
+  text-align: center;
+  padding: 32px 0;
+  background: var(--bg);
+}
