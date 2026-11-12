@@ -1,0 +1,160 @@
+// filepath: src/data.js
+```javascript
+export const initialTasks = [
+  { id: 1, text: 'Complete the project report', done: false },
+  { id: 2, text: 'Schedule the team meeting', done: true },
+  { id: 3, text: 'Fix the bug in the app', done: false },
+  { id: 4, text: 'Update the website content', done: false }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { initialTasks } from './data';
+
+const App = () => {
+  const [tasks, setTasks] = useState(initialTasks);
+  const [text, setText] = useState('');
+  const [filter, setFilter] = useState('all');
+
+  const addItem = () => {
+    if (!text.trim()) return;
+    setTasks([...tasks, { id: Date.now(), text: text.trim(), done: false }]);
+    setText('');
+  };
+
+  const toggle = (id) => {
+    setTasks(tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
+  };
+
+  const rename = (id, t) => {
+    setTasks(tasks.map((t) => (t.id === id ? { ...t, text: t.trim() } : t)));
+  };
+
+  const removeItem = (id) => {
+    setTasks(tasks.filter((t) => t.id !== id));
+  };
+
+  const filteredTasks = tasks.filter((t) => {
+    if (filter === 'all') return true;
+    if (filter === 'active') return !t.done;
+    if (filter === 'done') return t.done;
+    return true;
+  });
+
+  const count = tasks.filter((t) => !t.done).length;
+
+  return (
+    <div className="app">
+      <header>
+        <h1>Task Manager</h1>
+        <span>{count} left</span>
+      </header>
+      <main>
+        <div className="input-container">
+          <input
+            type="text"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="Add a new task"
+          />
+          <button type="button" onClick={addItem}>Add</button>
+        </div>
+        <div className="filter-container">
+          <button type="button" onClick={() => setFilter('all')}>All</button>
+          <button type="button" onClick={() => setFilter('active')}>Active</button>
+          <button type="button" onClick={() => setFilter('done')}>Done</button>
+        </div>
+        <ul>
+          {filteredTasks.length > 0 ? (
+            filteredTasks.map((task) => (
+              <li key={task.id} className={task.done ? 'done' : ''}>
+                <input
+                  type="checkbox"
+                  checked={task.done}
+                  onChange={() => toggle(task.id)}
+                />
+                <span contentEditable onInput={(e) => rename(task.id, e.target.innerText)}>{task.text}</span>
+                <button type="button" onClick={() => removeItem(task.id)}>Delete</button>
+              </li>
+            ))
+          ) : (
+            <p>Nothing here yet.</p>
+          )}
+        </ul>
+      </main>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+.app {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+input[type="text"] {
+  flex: 1;
+  padding: 0.5rem;
+  margin-right: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+button:hover, button:focus-visible {
+  background-color: var(--primary-hover);
+}
+input[type="checkbox"] {
+  margin-right: 0.5rem;
+}
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+li.done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.filter-container button {
+  margin-right: 0.5rem;
+}
+```

@@ -297,6 +297,31 @@ deepseek-flash, where 3 of 6 plans were placeholders. Completion is $16.00/1M to
 deepseek-flash), so the full 24-cell matrix would cost ~$2.5-3.0, inside the harness cap but outside
 the key's.
 
+### Stage 15 — K2 rulebook + harder dev tasks (tuning iteration 2 of 2, the last)
+
+**K2 = A1 + five positively-phrased rule files** (`config/playbooks_k2/`), 5,356 chars vs K1's 7,563
+(29% shorter). Two new dev tasks (`dev-tasks-1`, `dev-lms-1`) exercise the previously untested
+**router fallback** (`site_type=other`, `site-generic`), scored by a new `smoke_crud` template
+(C1-C5) validated on four hand-written fixtures before any run. Pre-registered in
+`evaluation_agent/dev-sweep-plan-addendum-8.md`; **45 of 45 runs** completed on local 0.40.15.
+
+**Decision (rule fixed before the run): A1 is chosen for the test phase.** Condition 1 fails — K2's
+mean `smoke_fraction` on the 15 e-commerce runs is **0.6750 vs A1's 0.6917 (−0.0167**, needed
+**+0.05)**. Condition 2 passes (14 valid vs 15, need ≥ 14). Condition 3 passes by 0.006 (K2 0.8688 vs
+A1 0.9130 on the two new tasks). `FROZEN.json` is **not** written in this stage.
+
+What K2 did change (15 vs 15 e-commerce runs): **missing-resource 404s 3 → 0**, **S3 375 px overflow
+5 → 1**, but **E-b remove-from-cart 3 → 6** and one new **build** failure (a JSX syntax error).
+New tasks: all 18 valid; K2 best on `dev-tasks-1` (0.9333 vs A1 0.9000, B 0.6333) and worst of the
+three on `dev-lms-1` (0.8042 vs A1 0.9259). **Regression check:** K2 0.8000 on landing vs A1's
+0.9333, equal on portfolio (0.9333). Cost: **+1,219 input tokens** per run, **−0.55 min** (fewer
+retries). A4 best-of-n (upper bound): K2 0.8484, A1 0.8607. Full tables:
+`agent-system/STAGE15-RESULTS.md`.
+
+A bug hit and fixed mid-stage: K2 runs first recorded **no smoke** (`import smoke_crud` fails when the
+suite is imported as `evaluation_agent.smoke_v2`); the 15 affected runs are preserved as
+`trial-N.no-smoke/` and excluded, and P1 was re-run.
+
 Also fixed here: a hosted **401/402/403 now stops the batch gracefully** (`paused` event, exit 0)
 instead of letting every remaining cell fail the same way; and the hosted condition label is now
 derived from the model, because these six runs inherited the previous model's label (their

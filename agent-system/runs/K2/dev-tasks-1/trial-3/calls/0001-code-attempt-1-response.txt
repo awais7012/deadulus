@@ -1,0 +1,182 @@
+// filepath: src/data.js
+```javascript
+export const initialTasks = [
+  { id: 1, text: 'Complete project report', done: false },
+  { id: 2, text: 'Schedule team meeting', done: false },
+  { id: 3, text: 'Fix production bug', done: true },
+  { id: 4, text: 'Update website content', done: false }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { initialTasks } from './data';
+
+const App = () => {
+  const [tasks, setTasks] = useState(initialTasks);
+  const [text, setText] = useState('');
+  const [filter, setFilter] = useState('all');
+
+  const addTask = () => {
+    if (!text.trim()) return;
+    setTasks([...tasks, { id: Date.now(), text: text.trim(), done: false }]);
+    setText('');
+  };
+
+  const toggleTask = (id) => {
+    setTasks(tasks.map((task) => (task.id === id ? { ...task, done: !task.done } : task)));
+  };
+
+  const editTask = (id, newText) => {
+    setTasks(tasks.map((task) => (task.id === id ? { ...task, text: newText } : task)));
+  };
+
+  const removeTask = (id) => {
+    setTasks(tasks.filter((task) => task.id !== id));
+  };
+
+  const filteredTasks = tasks.filter((task) => {
+    if (filter === 'all') return true;
+    if (filter === 'active') return !task.done;
+    if (filter === 'done') return task.done;
+    return true;
+  });
+
+  return (
+    <div className="container">
+      <header>
+        <h1>Task Manager</h1>
+        <span>{filteredTasks.filter((task) => !task.done).length} left</span>
+      </header>
+      <main>
+        <div>
+          <input type="text" value={text} onChange={(e) => setText(e.target.value)} />
+          <button type="button" onClick={addTask}>Add</button>
+        </div>
+        <div>
+          <button type="button" onClick={() => setFilter('all')}>All</button>
+          <button type="button" onClick={() => setFilter('active')}>Active</button>
+          <button type="button" onClick={() => setFilter('done')}>Done</button>
+        </div>
+        <ul>
+          {filteredTasks.length > 0 ? (
+            filteredTasks.map((task) => (
+              <li key={task.id}>
+                <input
+                  type="checkbox"
+                  checked={task.done}
+                  onChange={() => toggleTask(task.id)}
+                />
+                <span
+                  contentEditable={task.done}
+                  suppressContentEditableWarning
+                  onBlur={(e) => editTask(task.id, e.target.textContent)}
+                >
+                  {task.text}
+                </span>
+                <button type="button" onClick={() => removeTask(task.id)}>Delete</button>
+              </li>
+            ))
+          ) : (
+            <p>Nothing here yet.</p>
+          )}
+        </ul>
+      </main>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+header h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+header span {
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+main {
+  display: flex;
+  flex-direction: column;
+}
+main div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+main input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-right: 0.5rem;
+}
+main button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  cursor: pointer;
+}
+main button:hover {
+  background: var(--primary-hover);
+}
+main ul {
+  list-style: none;
+  padding: 0;
+}
+main li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+main li input[type="checkbox"] {
+  margin-right: 0.5rem;
+}
+main li span[contentEditable] {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-right: 0.5rem;
+}
+main li button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  cursor: pointer;
+}
+main li button:hover {
+  background: var(--primary-hover);
+}
+```

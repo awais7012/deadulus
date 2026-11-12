@@ -1,0 +1,233 @@
+// filepath: src/data.js
+```javascript
+export const initialTasks = [
+  { id: 1, text: 'Complete the design', done: false },
+  { id: 2, text: 'Write the code', done: false },
+  { id: 3, text: 'Test the app', done: false },
+  { id: 4, text: 'Deploy the app', done: false }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { initialTasks } from './data';
+
+const App = () => {
+  const [tasks, setTasks] = useState(initialTasks);
+  const [newTask, setNewTask] = useState('');
+  const [filter, setFilter] = useState('all');
+
+  const addTask = () => {
+    if (newTask.trim()) {
+      setTasks([...tasks, { id: Date.now(), text: newTask, done: false }]);
+      setNewTask('');
+    }
+  };
+
+  const toggleTask = (id) => {
+    setTasks(tasks.map(task => task.id === id ? { ...task, done: !task.done } : task));
+  };
+
+  const editTask = (id, newText) => {
+    setTasks(tasks.map(task => task.id === id ? { ...task, text: newText } : task));
+  };
+
+  const deleteTask = (id) => {
+    setTasks(tasks.filter(task => task.id !== id));
+  };
+
+  const filteredTasks = tasks.filter(task => {
+    if (filter === 'all') return true;
+    if (filter === 'active') return !task.done;
+    if (filter === 'done') return task.done;
+    return false;
+  });
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Task Manager</h1>
+        <span>{filteredTasks.filter(task => !task.done).length} left</span>
+      </header>
+      <main className="main">
+        <div className="task-input">
+          <input
+            type="text"
+            value={newTask}
+            onChange={(e) => setNewTask(e.target.value)}
+            placeholder="Add a new task"
+          />
+          <button onClick={addTask}>Add</button>
+        </div>
+        <div className="task-list">
+          {filteredTasks.length > 0 ? (
+            filteredTasks.map(task => (
+              <div key={task.id} className={`task ${task.done ? 'done' : ''}`}>
+                <input
+                  type="checkbox"
+                  checked={task.done}
+                  onChange={() => toggleTask(task.id)}
+                />
+                <span contentEditable={task.done} suppressContentEditableWarning>
+                  {task.text}
+                </span>
+                <button onClick={() => editTask(task.id, prompt('Edit task', task.text))}>
+                  Edit
+                </button>
+                <button onClick={() => deleteTask(task.id)}>Delete</button>
+              </div>
+            ))
+          ) : (
+            <p>No tasks to show.</p>
+          )}
+        </div>
+        <div className="filter-buttons">
+          <button onClick={() => setFilter('all')}>All</button>
+          <button onClick={() => setFilter('active')}>Active</button>
+          <button onClick={() => setFilter('done')}>Done</button>
+        </div>
+      </main>
+      <footer className="footer">
+        <p>&copy; 2023 Task Manager</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+.app {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  padding: 24px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.main {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-input {
+  display: flex;
+  margin-bottom: 24px;
+}
+
+.task-input input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-right: 8px;
+}
+
+.task-input button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.task-input button:hover {
+  background-color: var(--primary-hover);
+}
+
+.task-list {
+  flex: 1;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 8px;
+  transition: transform 0.2s;
+}
+
+.task:hover {
+  transform: translateY(-2px);
+}
+
+.task.done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.task span[contenteditable] {
+  flex: 1;
+  margin-left: 16px;
+}
+
+.task button {
+  margin-left: 16px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.task button:hover {
+  background-color: var(--primary-hover);
+}
+
+.filter-buttons {
+  margin-top: 24px;
+}
+
+.filter-buttons button {
+  margin-right: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.filter-buttons button:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+.footer {
+  padding: 24px;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+```

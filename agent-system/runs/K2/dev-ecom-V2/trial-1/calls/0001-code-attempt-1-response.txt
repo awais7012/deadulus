@@ -1,0 +1,200 @@
+// filepath: src/data.js
+```javascript
+export const products = [
+  { id: 1, name: 'Air Max 97', brand: 'Nike', price: 120, sizes: ['S', 'M', 'L'] },
+  { id: 2, name: 'Yeezy Boost 350', brand: 'Adidas', price: 250, sizes: ['S', 'M', 'L'] },
+  { id: 3, name: 'Ultra Boost', brand: 'Adidas', price: 180, sizes: ['S', 'M', 'L'] },
+  { id: 4, name: 'Air Jordan 1', brand: 'Nike', price: 200, sizes: ['S', 'M', 'L'] },
+  { id: 5, name: 'Sneakers', brand: 'Puma', price: 150, sizes: ['S', 'M', 'L'] },
+  { id: 6, name: 'Sneakers', brand: 'Reebok', price: 130, sizes: ['S', 'M', 'L'] },
+  { id: 7, name: 'Sneakers', brand: 'New Balance', price: 140, sizes: ['S', 'M', 'L'] },
+  { id: 8, name: 'Sneakers', brand: 'Vans', price: 125, sizes: ['S', 'M', 'L'] },
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { products } from './data';
+import './index.css';
+
+const money = (n) => '$' + Number(n ?? 0).toFixed(2);
+
+const App = () => {
+  const [cart, setCart] = useState([]);
+  const [selectedSize, setSelectedSize] = useState(null);
+
+  const addToCart = (product) => {
+    if (!selectedSize) return alert('Please select a size');
+    const key = product.id + '-' + selectedSize;
+    setCart((c) =>
+      c.some((i) => i.key === key)
+        ? c.map((i) => (i.key === key ? { ...i, qty: i.qty + 1 } : i))
+        : [...c, { ...product, key, size: selectedSize, qty: 1 }]
+    );
+  };
+
+  const removeFromCart = (key) => setCart((c) => c.filter((i) => i.key !== key));
+
+  const total = cart.reduce((s, i) => s + Number(i.price ?? 0) * i.qty, 0);
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Sneaker Store</h1>
+        <button className="cart-button" onClick={() => console.log('Open cart')}>
+          Cart ({cart.reduce((n, i) => n + i.qty, 0)})
+        </button>
+      </header>
+      <main className="main">
+        <h2>Products</h2>
+        <div className="product-grid">
+          {products.map((product) => (
+            <div key={product.id} className="product-card">
+              <div className="product-image">👟</div>
+              <h3>{product.name}</h3>
+              <p>{product.brand}</p>
+              <p>{money(product.price)}</p>
+              <select
+                value={selectedSize}
+                onChange={(e) => setSelectedSize(e.target.value)}
+                disabled={cart.some((i) => i.id === product.id)}
+              >
+                <option value="">Select size</option>
+                {product.sizes.map((size) => (
+                  <option key={size} value={size}>
+                    {size}
+                  </option>
+                ))}
+              </select>
+              <button onClick={() => addToCart(product)}>Add to cart</button>
+            </div>
+          ))}
+        </div>
+      </main>
+      <aside className="cart-panel">
+        <h2>Cart</h2>
+        {cart.length > 0 ? (
+          <ul>
+            {cart.map((item) => (
+              <li key={item.key}>
+                {item.name} - {item.size} - {money(item.price * item.qty)}
+                <button onClick={() => removeFromCart(item.key)}>Remove</button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>No items in cart.</p>
+        )}
+        <p>Total: {money(total)}</p>
+      </aside>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+.app {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 40px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.cart-button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.cart-button:hover {
+  background: var(--primary-hover);
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+.product-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+.product-card:hover {
+  transform: translateY(-2px);
+}
+.product-image {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+.product-card h3 {
+  margin: 0 0 4px;
+}
+.product-card p {
+  margin: 0 0 8px;
+}
+.cart-panel {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.cart-panel h2 {
+  margin: 0 0 16px;
+}
+.cart-panel ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+.cart-panel li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0;
+}
+.cart-panel button {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.cart-panel button:hover {
+  background: var(--primary-hover);
+}
+```

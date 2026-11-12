@@ -1,0 +1,404 @@
+// filepath: src/data.js
+```javascript
+export const testimonials = [
+  {
+    name: "John Doe",
+    quote: "PlateWise has made meal planning a breeze. Highly recommend!"
+  },
+  {
+    name: "Jane Smith",
+    quote: "The variety of recipes is amazing. Thank you, PlateWise!"
+  }
+];
+
+export const faq = [
+  {
+    question: "How does PlateWise work?",
+    answer: "PlateWise helps you plan meals by suggesting recipes based on your ingredients and preferences."
+  },
+  {
+    question: "What are the pricing plans?",
+    answer: "PlateWise offers three plans: Basic, Premium, and Ultimate. Each plan includes different features."
+  },
+  {
+    question: "Do you offer a free trial?",
+    answer: "Yes, PlateWise offers a 14-day free trial for all plans."
+  }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { testimonials, faq } from './data';
+import './index.css';
+
+const App = () => {
+  const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const handleEmailChange = (e) => {
+    setEmail(e.target.value);
+    setEmailError('');
+  };
+
+  const handleEmailBlur = () => {
+    if (!email) {
+      setEmailError('Email is required');
+    } else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      setEmailError('Invalid email format');
+    }
+  };
+
+  const handleEmailSubmit = (e) => {
+    e.preventDefault();
+    if (email && /[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      alert('Thank you for signing up!');
+      setEmail('');
+    }
+  };
+
+  const handleFaqToggle = (index) => {
+    const newFaq = faq.map((item, i) => (i === index ? { ...item, open: !item.open } : item));
+    setFaq(newFaq);
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <nav className="nav">
+          <button className="menu-button" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            {isMenuOpen ? 'Close' : 'Menu'}
+          </button>
+          <ul className="nav-list" style={{ display: isMenuOpen ? 'block' : 'none' }}>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+        <div className="header-content">
+          <h1>PlateWise</h1>
+          <p>Your personal meal planner</p>
+          <button className="cta-button" onClick={() => alert('Sign up form opens here')}>Sign Up</button>
+        </div>
+      </header>
+      <section id="hero" className="hero">
+        <h2>Effortlessly plan your meals</h2>
+        <p>With PlateWise, you can easily create meal plans based on your ingredients and preferences.</p>
+        <button className="cta-button" onClick={() => alert('Sign up form opens here')}>Get Started</button>
+      </section>
+      <section id="features" className="features">
+        <h2>Key Features</h2>
+        <div className="feature-grid">
+          <div className="feature">
+            <span>🚀</span>
+            <h3>Quick Recipes</h3>
+            <p>Find recipes based on your ingredients.</p>
+          </div>
+          <div className="feature">
+            <span>📅</span>
+            <h3>Weekly Planner</h3>
+            <p>Create a weekly meal plan with ease.</p>
+          </div>
+          <div className="feature">
+            <span>🥗</span>
+            <h3>Customizable</h3>
+            <p>Customize recipes to fit your taste.</p>
+          </div>
+        </div>
+      </section>
+      <section id="how-it-works" className="how-it-works">
+        <h2>How It Works</h2>
+        <ol>
+          <li>Log in to your account.</li>
+          <li>Enter your ingredients and preferences.</li>
+          <li>PlateWise suggests recipes for you.</li>
+        </ol>
+      </section>
+      <section id="pricing" className="pricing">
+        <h2>Pricing</h2>
+        <div className="pricing-grid">
+          <div className="pricing-card">
+            <h3>Basic</h3>
+            <p>Free</p>
+            <ul>
+              <li>10 recipes per week</li>
+              <li>Basic meal planner</li>
+              <li>Access to recipes</li>
+            </ul>
+            <button className="cta-button">Sign Up</button>
+          </div>
+          <div className="pricing-card">
+            <h3>Premium</h3>
+            <p>$10/month</p>
+            <ul>
+              <li>Unlimited recipes</li>
+              <li>Advanced meal planner</li>
+              <li>Customizable recipes</li>
+              <li>Priority support</li>
+            </ul>
+            <button className="cta-button">Sign Up</button>
+          </div>
+          <div className="pricing-card">
+            <h3>Ultimate</h3>
+            <p>$20/month</p>
+            <ul>
+              <li>Unlimited recipes</li>
+              <li>Advanced meal planner</li>
+              <li>Customizable recipes</li>
+              <li>Priority support</li>
+              <li>Exclusive recipes</li>
+            </ul>
+            <button className="cta-button">Sign Up</button>
+          </div>
+        </div>
+      </section>
+      <section id="testimonials" className="testimonials">
+        <h2>Testimonials</h2>
+        <div className="testimonial-grid">
+          {testimonials.map((t, index) => (
+            <div key={index} className="testimonial">
+              <p>{t.quote}</p>
+              <cite>{t.name}</cite>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section id="faq" className="faq">
+        <h2>FAQ</h2>
+        <div className="faq-grid">
+          {faq.map((item, index) => (
+            <div key={index} className="faq-item">
+              <button onClick={() => handleFaqToggle(index)}>
+                {item.open ? '−' : '+'} {item.question}
+              </button>
+              {item.open && <p>{item.answer}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+      <section id="signup" className="signup">
+        <h2>Sign Up</h2>
+        <form onSubmit={handleEmailSubmit}>
+          <label htmlFor="email">Email</label>
+          <input type="email" id="email" value={email} onChange={handleEmailChange} onBlur={handleEmailBlur} required />
+          {emailError && <p role="alert">{emailError}</p>}
+          <button type="submit" className="cta-button">Sign Up</button>
+        </form>
+      </section>
+      <footer className="footer">
+        <p>&copy; 2023 PlateWise. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+.app {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.header {
+  background: var(--primary);
+  color: var(--surface);
+  padding: 64px 0;
+  text-align: center;
+}
+.header-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+.cta-button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.cta-button:hover {
+  background: var(--primary-hover);
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+.nav-list a {
+  color: var(--surface);
+  text-decoration: none;
+}
+.menu-button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.hero {
+  padding: 128px 0;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), var(--surface));
+  color: var(--text);
+}
+.features {
+  padding: 64px 0;
+  text-align: center;
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.feature {
+  text-align: center;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+.feature:hover {
+  transform: translateY(-4px);
+}
+.how-it-works {
+  padding: 64px 0;
+  text-align: center;
+}
+.how-it-works ol {
+  list-style: none;
+  padding: 0;
+}
+.how-it-works ol li {
+  margin-bottom: 16px;
+}
+.pricing {
+  padding: 64px 0;
+  text-align: center;
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.pricing-card {
+  text-align: center;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+.pricing-card:hover {
+  transform: translateY(-4px);
+}
+.testimonials {
+  padding: 64px 0;
+  text-align: center;
+}
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.testimonial {
+  text-align: center;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.faq {
+  padding: 64px 0;
+  text-align: center;
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.faq-item {
+  text-align: center;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.faq-item button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.faq-item button:hover {
+  background: var(--primary);
+  color: white;
+}
+.faq-item p {
+  margin-top: 8px;
+}
+.signup {
+  padding: 64px 0;
+  text-align: center;
+}
+.signup form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.signup input {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.signup button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.signup button:hover {
+  background: var(--primary-hover);
+}
+.footer {
+  padding: 32px 0;
+  text-align: center;
+  background: var(--surface);
+  color: var(--muted);
+}
+```

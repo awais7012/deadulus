@@ -8,16 +8,43 @@
     "ladder_retirement": "A3/A3m were retired by the pre-registered rule in evaluation_agent/dev-sweep-plan-addendum-2.md: the single line_patch verification run neither raised smoke above 3/8 nor removed any of {S3 overflow, S4 toFixed crash, E-c prices}. The line_patch code stays in the harness, unmaintained. A follow-up 'A5 localized patch repair' may be considered post-hoc after the main results; it was not run.",
     "reduced_dev_sweep": {
       "status": "COMPLETE (Stage 10b)",
-      "arms": ["B", "D", "A1", "A2"],
-      "tasks": ["dev-ecom-V1", "dev-ecom-V2", "dev-ecom-V3", "dev-portfolio-1", "dev-landing-1"],
-      "trials": [1, 2, 3],
+      "arms": [
+        "B",
+        "D",
+        "A1",
+        "A2"
+      ],
+      "tasks": [
+        "dev-ecom-V1",
+        "dev-ecom-V2",
+        "dev-ecom-V3",
+        "dev-portfolio-1",
+        "dev-landing-1"
+      ],
+      "trials": [
+        1,
+        2,
+        3
+      ],
       "planned_runs_original": 54,
-      "planned_breakdown_original": {"B": 15, "D": 9, "A1": 15, "A2": 15},
+      "planned_breakdown_original": {
+        "B": 15,
+        "D": 9,
+        "A1": 15,
+        "A2": 15
+      },
       "cut_by_addendum_4": {
         "count": 8,
-        "cells": ["A2 dev-ecom-V2 t3", "A2 dev-ecom-V3 t1", "A2 dev-ecom-V3 t2", "A2 dev-ecom-V3 t3",
-                  "A2 dev-portfolio-1 t2", "A2 dev-portfolio-1 t3", "A2 dev-landing-1 t2",
-                  "A2 dev-landing-1 t3"],
+        "cells": [
+          "A2 dev-ecom-V2 t3",
+          "A2 dev-ecom-V3 t1",
+          "A2 dev-ecom-V3 t2",
+          "A2 dev-ecom-V3 t3",
+          "A2 dev-portfolio-1 t2",
+          "A2 dev-portfolio-1 t3",
+          "A2 dev-landing-1 t2",
+          "A2 dev-landing-1 t3"
+        ],
         "note": "decided before those cells ran (a2-diagnosis.md); CUT, not failures",
         "addendum": "evaluation_agent/dev-sweep-plan-addendum-4.md"
       },
@@ -25,17 +52,42 @@
       "runs_done": 46,
       "valid": 39,
       "invalid": 7,
-      "invalid_runs": ["A2 dev-ecom-V1 t3 build", "A2 dev-ecom-V2 t1 build", "A2 dev-portfolio-1 t1 runtime",
-                       "B dev-ecom-V2 t3 runtime", "B dev-portfolio-1 t1 runtime", "B dev-portfolio-1 t2 runtime",
-                       "B dev-portfolio-1 t3 runtime"],
+      "invalid_runs": [
+        "A2 dev-ecom-V1 t3 build",
+        "A2 dev-ecom-V2 t1 build",
+        "A2 dev-portfolio-1 t1 runtime",
+        "B dev-ecom-V2 t3 runtime",
+        "B dev-portfolio-1 t1 runtime",
+        "B dev-portfolio-1 t2 runtime",
+        "B dev-portfolio-1 t3 runtime"
+      ],
       "set": "dev",
       "ollama_version": "0.40.15",
       "interleaving": "task -> trial -> arm, so a pause leaves whole (task, trial) blocks across arms",
       "pauses": "the first invocation paused itself at its 120-minute budget after 23 of 54 runs; the tail then ran as two --resume invocations and finished without another pause",
-      "runs_per_arm": {"B": 15, "D": 9, "A1": 15, "A2": 7},
-      "per_arm_mean_smoke_fraction": {"B": 0.485, "D": 0.7778, "A1": 0.7983, "A2": 0.375},
-      "a4_upper_bound_per_arm": {"B": 0.56, "D": 0.875, "A1": 0.825, "A2": 0.5625},
-      "per_site_type_mean_smoke_fraction": {"ecommerce": 0.6211, "landing": 0.8857, "portfolio": 0.4},
+      "runs_per_arm": {
+        "B": 15,
+        "D": 9,
+        "A1": 15,
+        "A2": 7
+      },
+      "per_arm_mean_smoke_fraction": {
+        "B": 0.485,
+        "D": 0.7778,
+        "A1": 0.7983,
+        "A2": 0.375
+      },
+      "a4_upper_bound_per_arm": {
+        "B": 0.56,
+        "D": 0.875,
+        "A1": 0.825,
+        "A2": 0.5625
+      },
+      "per_site_type_mean_smoke_fraction": {
+        "ecommerce": 0.6211,
+        "landing": 0.8857,
+        "portfolio": 0.4
+      },
       "a4_note": "A4 selects one of the existing trials per arm and task and scores on the same metric, so it is an UPPER BOUND, not a capability claim. A2's A4 covers 4 tasks (dev-portfolio-1 has a single trial after the addendum-4 cut) against A1's 5, so it is not like-for-like",
       "artifacts": {
         "per_run_csv": "evaluation_agent/dev-sweep-results.csv",
@@ -53,7 +105,10 @@
       },
       "historical_reference_only": {
         "source": "evaluation_agent/rescore/ (stored sys-domain B/D artifacts re-scored with smoke_v2)",
-        "B_mean": 0.646, "B_n": 12, "D_mean": 0.8, "D_n": 15,
+        "B_mean": 0.646,
+        "B_n": 12,
+        "D_mean": 0.8,
+        "D_n": 15,
         "warning": "NOT comparable: those cells ran on Ollama 0.40.8 (V1-V3) and 0.40.11 (V4-V5); this sweep runs on 0.40.15"
       }
     },
@@ -62,7 +117,10 @@
       "what": "K1 = A1 (same router, playbook selection, generic prompt and single-shot path) + six always-on rule files appended to the system prompt",
       "rule_files": "agent-system/config/playbooks_k1/{R-assets,R-imports,R-safety,R-state,R-responsive,R-format}.md",
       "authored_by": "Claude (Sonnet 5.5), from evaluation_agent/error-catalog.md + a2-diagnosis.md; copied verbatim by the harness model, only two placeholders filled",
-      "placeholders_filled": {"[[INSTALLED_PACKAGES]]": "react, react-dom", "[[FILEPATH_LABEL_EXAMPLE]]": "// filepath: src/App.jsx"},
+      "placeholders_filled": {
+        "[[INSTALLED_PACKAGES]]": "react, react-dom",
+        "[[FILEPATH_LABEL_EXAMPLE]]": "// filepath: src/App.jsx"
+      },
       "rule_file_sha256": {
         "R-assets.md": "e4468b141ab3f963fae6e65bf0fbb822f2392914f7589601177300d6a8955890",
         "R-imports.md": "7904d91778b30a6e47373e0e4da7470ce585ea297eba61c5ec66bc375a1e7720",
@@ -73,16 +131,60 @@
       },
       "addendum": "evaluation_agent/dev-sweep-plan-addendum-5.md",
       "addendum_sha256": "281b00c1abbf285f9a061e47759dd34a585137cbaefd27422f60b37a94ef6124",
-      "runs": 15, "valid": 13,
+      "runs": 15,
+      "valid": 13,
       "comparison_arm": "A1 (15 runs, same harness and build; NOT re-run)",
-      "per_arm": {"A1": {"valid": 15, "mean_smoke_fraction": 0.7983, "a4": 0.825, "mean_tokens_in": 3287, "mean_minutes": 4.1},
-                  "K1": {"valid": 13, "mean_smoke_fraction": 0.75, "a4": 0.85, "mean_tokens_in": 6939, "mean_minutes": 6.88}},
-      "per_task_k1_vs_a1": {"dev-ecom-V1": [0.75, 0.75], "dev-ecom-V2": [0.25, 0.75],
-                            "dev-ecom-V3": [0.75, 0.625], "dev-landing-1": [1.0, 0.9333],
-                            "dev-portfolio-1": [1.0, 0.9333]},
-      "signatures_disappeared": ["S3 375px overflow (4 -> 0)", "extract: missing // filepath: label (1 -> 0)"],
-      "signatures_rose": ["missing-resource 404 (2 -> 5, incl. an emoji used as a URL)", "undeclared identifier X is not defined (0 -> 3)", "smoke E-b remove-from-cart count (1 -> 4)"],
-      "invalid_runs": ["K1 dev-ecom-V2 t1 runtime (selectedSize is not defined)", "K1 dev-ecom-V2 t2 runtime (404 for the sneaker emoji used as a URL)"],
+      "per_arm": {
+        "A1": {
+          "valid": 15,
+          "mean_smoke_fraction": 0.7983,
+          "a4": 0.825,
+          "mean_tokens_in": 3287,
+          "mean_minutes": 4.1
+        },
+        "K1": {
+          "valid": 13,
+          "mean_smoke_fraction": 0.75,
+          "a4": 0.85,
+          "mean_tokens_in": 6939,
+          "mean_minutes": 6.88
+        }
+      },
+      "per_task_k1_vs_a1": {
+        "dev-ecom-V1": [
+          0.75,
+          0.75
+        ],
+        "dev-ecom-V2": [
+          0.25,
+          0.75
+        ],
+        "dev-ecom-V3": [
+          0.75,
+          0.625
+        ],
+        "dev-landing-1": [
+          1.0,
+          0.9333
+        ],
+        "dev-portfolio-1": [
+          1.0,
+          0.9333
+        ]
+      },
+      "signatures_disappeared": [
+        "S3 375px overflow (4 -> 0)",
+        "extract: missing // filepath: label (1 -> 0)"
+      ],
+      "signatures_rose": [
+        "missing-resource 404 (2 -> 5, incl. an emoji used as a URL)",
+        "undeclared identifier X is not defined (0 -> 3)",
+        "smoke E-b remove-from-cart count (1 -> 4)"
+      ],
+      "invalid_runs": [
+        "K1 dev-ecom-V2 t1 runtime (selectedSize is not defined)",
+        "K1 dev-ecom-V2 t2 runtime (404 for the sneaker emoji used as a URL)"
+      ],
       "snippet_tests": "logs/knowledge-pack-snippet-tests.txt (npm run build + npm run lint, exit 0)",
       "results_doc": "agent-system/STAGE11-RESULTS.md",
       "tuning_iterations_used": 1
@@ -96,13 +198,39 @@
       "why": "capacity control: does the planner/repair design (A2) work when the model is stronger, and how do B, A1, K1 compare",
       "addendum": "evaluation_agent/dev-sweep-plan-addendum-6.md",
       "addendum_sha256": "ce8be3243d4f4546f7e6aad88494e8fe0fd5e249d2b1f722953af3ce56bc80c9",
-      "arms": ["B", "A1", "A2", "K1"],
-      "tasks": ["dev-ecom-V1", "dev-ecom-V2", "dev-portfolio-1"],
-      "trials": [1, 2],
-      "runs": 24, "valid": 19,
-      "spend_usd": 0.153871, "cap_usd": 3.0, "calls": 45, "calls_without_reported_cost": 0,
-      "providers_seen": ["Alibaba", "Cohere", "CoreWeave", "Crusoe", "DeepInfra", "InferenceNet",
-                         "Makora", "OpenInference", "Venice", "Wafer"],
+      "arms": [
+        "B",
+        "A1",
+        "A2",
+        "K1"
+      ],
+      "tasks": [
+        "dev-ecom-V1",
+        "dev-ecom-V2",
+        "dev-portfolio-1"
+      ],
+      "trials": [
+        1,
+        2
+      ],
+      "runs": 24,
+      "valid": 19,
+      "spend_usd": 0.153871,
+      "cap_usd": 3.0,
+      "calls": 45,
+      "calls_without_reported_cost": 0,
+      "providers_seen": [
+        "Alibaba",
+        "Cohere",
+        "CoreWeave",
+        "Crusoe",
+        "DeepInfra",
+        "InferenceNet",
+        "Makora",
+        "OpenInference",
+        "Venice",
+        "Wafer"
+      ],
       "serving_parameters": {
         "temperature": 0.2,
         "max_tokens_floor": 16000,
@@ -110,10 +238,30 @@
         "note": "the endpoint default effort is high and reasoning counts against max_tokens: at the default a 16k budget produced 14,756 reasoning tokens and 1.2k tokens of code cut mid-file; effort low still truncated; none returns the complete answer. These numbers therefore describe the model WITH REASONING DISABLED."
       },
       "per_arm": {
-        "B": {"runs": 6, "valid": 4, "mean_smoke_fraction": 0.625, "usd": 0.033451},
-        "A1": {"runs": 6, "valid": 4, "mean_smoke_fraction": 0.6667, "usd": 0.029007},
-        "A2": {"runs": 6, "valid": 6, "mean_smoke_fraction": 1.0, "usd": 0.056071},
-        "K1": {"runs": 6, "valid": 5, "mean_smoke_fraction": 0.8333, "usd": 0.035342}
+        "B": {
+          "runs": 6,
+          "valid": 4,
+          "mean_smoke_fraction": 0.625,
+          "usd": 0.033451
+        },
+        "A1": {
+          "runs": 6,
+          "valid": 4,
+          "mean_smoke_fraction": 0.6667,
+          "usd": 0.029007
+        },
+        "A2": {
+          "runs": 6,
+          "valid": 6,
+          "mean_smoke_fraction": 1.0,
+          "usd": 0.056071
+        },
+        "K1": {
+          "runs": 6,
+          "valid": 5,
+          "mean_smoke_fraction": 0.8333,
+          "usd": 0.035342
+        }
       },
       "failure_mode": "all 5 invalid runs failed at extract: 22 of 45 answers (49%) had no fenced code block at all, only '// filepath:' labels followed by bare code",
       "a2_findings": {
@@ -141,32 +289,80 @@
       "comparable_with_local": false
     },
     "hosted_condition_kimi_k3": {
-      "status": "PARTIAL — stopped by the API key's own account limit (6 of 24 runs)",
+      "status": "PARTIAL \u2014 stopped by the API key's own account limit (6 of 24 runs)",
       "condition": "hosted-moonshotai-kimi-k3",
       "backend": "openrouter",
       "model": "moonshotai/kimi-k3",
       "addendum": "evaluation_agent/dev-sweep-plan-addendum-7.md",
       "addendum_sha256": "249324b3bda5aa2ed7ce13239f6fda21c292f5d0b40f7bceab034b3d25a18e56",
-      "arms": ["B", "A1", "A2", "K1"],
-      "tasks": ["dev-ecom-V1", "dev-ecom-V2", "dev-portfolio-1"],
-      "trials": [1, 2],
-      "planned_runs": 24, "runs_done": 6, "valid": 6,
-      "spend_usd": 0.701267, "harness_cap_usd": 3.0, "key_limit_usd": 1.0,
-      "stop_reason": "openrouter HTTP 403 'Key limit exceeded (total limit) ... does not reset' at $1.02 used — the harness's $3 cap was never reached",
+      "arms": [
+        "B",
+        "A1",
+        "A2",
+        "K1"
+      ],
+      "tasks": [
+        "dev-ecom-V1",
+        "dev-ecom-V2",
+        "dev-portfolio-1"
+      ],
+      "trials": [
+        1,
+        2
+      ],
+      "planned_runs": 24,
+      "runs_done": 6,
+      "valid": 6,
+      "spend_usd": 0.701267,
+      "harness_cap_usd": 3.0,
+      "key_limit_usd": 1.0,
+      "stop_reason": "openrouter HTTP 403 'Key limit exceeded (total limit) ... does not reset' at $1.02 used \u2014 the harness's $3 cap was never reached",
       "not_run": "18 cells: dev-ecom-V1/t2 (A2, K1), all of dev-ecom-V2 and dev-portfolio-1; preserved as trial-N.crashed-keylimit/ so --resume can pick them up",
       "runs_done_detail": "dev-ecom-V1 trial 1 for all four arms + trial 2 for B and A1",
       "per_arm": {
-        "B": {"runs": 2, "valid": 2, "mean_smoke_fraction": 1.0, "usd": 0.144025},
-        "A1": {"runs": 2, "valid": 2, "mean_smoke_fraction": 1.0, "usd": 0.272397},
-        "A2": {"runs": 1, "valid": 1, "mean_smoke_fraction": 1.0, "usd": 0.164314},
-        "K1": {"runs": 1, "valid": 1, "mean_smoke_fraction": 1.0, "usd": 0.120531}
+        "B": {
+          "runs": 2,
+          "valid": 2,
+          "mean_smoke_fraction": 1.0,
+          "usd": 0.144025
+        },
+        "A1": {
+          "runs": 2,
+          "valid": 2,
+          "mean_smoke_fraction": 1.0,
+          "usd": 0.272397
+        },
+        "A2": {
+          "runs": 1,
+          "valid": 1,
+          "mean_smoke_fraction": 1.0,
+          "usd": 0.164314
+        },
+        "K1": {
+          "runs": 1,
+          "valid": 1,
+          "mean_smoke_fraction": 1.0,
+          "usd": 0.120531
+        }
       },
-      "providers_seen": ["InferenceNet", "KT", "Relace", "Wafer"],
-      "pricing": {"prompt_per_million": 0.192, "completion_per_million": 16.0,
-                  "note": "completion ~28x deepseek-flash; a 6-9k-token answer costs $0.10-0.14"},
-      "serving_parameters": {"temperature": 0.2, "max_tokens_floor": 16000, "reasoning_effort": "none"},
+      "providers_seen": [
+        "InferenceNet",
+        "KT",
+        "Relace",
+        "Wafer"
+      ],
+      "pricing": {
+        "prompt_per_million": 0.192,
+        "completion_per_million": 16.0,
+        "note": "completion ~28x deepseek-flash; a 6-9k-token answer costs $0.10-0.14"
+      },
+      "serving_parameters": {
+        "temperature": 0.2,
+        "max_tokens_floor": 16000,
+        "reasoning_effort": "none"
+      },
       "a2_findings": {
-        "plan": "real and followed (5 components, 8 planned files, 13 written, 0 planned-missing) — unlike deepseek-flash's 3/6 placeholder plans",
+        "plan": "real and followed (5 components, 8 planned files, 13 written, 0 planned-missing) \u2014 unlike deepseek-flash's 3/6 placeholder plans",
         "multi_file": "did not fail; clean build on the first attempt",
         "repairs": "none needed for a build error in the completed run"
       },
@@ -183,8 +379,119 @@
       "runner/extract.py (extract)",
       "runner/.cache/vite-react (pristine template)"
     ],
-    "new_top_level_folders": ["agent-system/", "evaluation_agent/"],
-    "manifest": "agent-system/MANIFEST.json"
+    "new_top_level_folders": [
+      "agent-system/",
+      "evaluation_agent/"
+    ],
+    "manifest": "agent-system/MANIFEST.json",
+    "knowledge_pack_k2": {
+      "status": "COMPLETE (Stage 15, tuning iteration 2 of 2 \u2014 the last)",
+      "what": "K2 = A1 + five positively-phrased rule files, always on; K1/A1/B/D/A2 untouched",
+      "rule_files": "agent-system/config/playbooks_k2/{R-assets,R-imports,R-state,R-safety,R-layout-format}.md",
+      "authored_by": "Claude (Sonnet 5.5); copied verbatim, two placeholders filled",
+      "pack_chars": 5356,
+      "k1_pack_chars": 7563,
+      "note": "29% shorter than K1",
+      "addendum": "evaluation_agent/dev-sweep-plan-addendum-8.md",
+      "addendum_sha256": "5974ea820eafdfbc486cb7f513f357a82b1620af23bb9c1bd76dd59bbb570f1f",
+      "new_tasks": [
+        "dev-tasks-1",
+        "dev-lms-1"
+      ],
+      "new_tasks_routing": "both match zero keywords and fall back to site_type=other / site-generic (the previously untested path)",
+      "new_smoke_template": "evaluation_agent/smoke_crud.py (C1-C5; NOT_FOUND is not a pass and is excluded from the applicable count)",
+      "checker_validation": "8/8 fixture cases as required before any run (logs/smoke-crud-fixtures.txt)",
+      "runs": {
+        "P1_k2_ecom_trials_1_5": 15,
+        "P1_a1_ecom_trials_4_5": 6,
+        "P2_b_a1_k2_new_tasks_trials_1_3": 18,
+        "P3_k2_landing_portfolio_trials_1_3": 6,
+        "total": 45
+      },
+      "decision_rule": {
+        "cond1_k2_minus_a1_ecom_mean_at_least_0_05": {
+          "k2": 0.675,
+          "a1": 0.6917,
+          "delta": -0.0167,
+          "pass": false
+        },
+        "cond2_k2_valid_at_least_a1_minus_1": {
+          "k2": 14,
+          "a1": 15,
+          "pass": true
+        },
+        "cond3_k2_new_tasks_not_lower_by_more_than_0_05": {
+          "k2": 0.8688,
+          "a1": 0.913,
+          "delta": -0.0442,
+          "pass": true
+        },
+        "chosen_arm_for_test_phase": "A1",
+        "note": "condition 1 failed, so A1 is chosen; FROZEN.json deliberately NOT written in this stage"
+      },
+      "per_arm_this_stage": {
+        "B": {
+          "runs": 21,
+          "valid": 17,
+          "mean": 0.5435
+        },
+        "A1": {
+          "runs": 27,
+          "valid": 27,
+          "mean": 0.7945
+        },
+        "K2": {
+          "runs": 27,
+          "valid": 26,
+          "mean": 0.7607
+        }
+      },
+      "new_tasks_means": {
+        "dev-tasks-1": {
+          "B": 0.6333,
+          "A1": 0.9,
+          "K2": 0.9333
+        },
+        "dev-lms-1": {
+          "B": 0.746,
+          "A1": 0.9259,
+          "K2": 0.8042
+        }
+      },
+      "regression_check": {
+        "dev-landing-1": {
+          "k2": 0.8,
+          "a1": 0.9333
+        },
+        "dev-portfolio-1": {
+          "k2": 0.9333,
+          "a1": 0.9333
+        }
+      },
+      "signatures": {
+        "gone": [
+          "missing-resource 404 (3 -> 0)",
+          "S3 375px overflow (5 -> 1)"
+        ],
+        "worse": [
+          "smoke E-b remove-from-cart (3 -> 6)",
+          "one build failure (JSX syntax)"
+        ]
+      },
+      "cost": {
+        "k2_tokens_in": 4369,
+        "a1_tokens_in": 3150,
+        "k2_minutes": 3.71,
+        "a1_minutes": 4.26
+      },
+      "artifacts": {
+        "results": "agent-system/STAGE15-RESULTS.md",
+        "csv": "evaluation_agent/dev-sweep-results.csv",
+        "fixtures": "logs/smoke-crud-fixtures.txt",
+        "snippets": "logs/knowledge-pack-snippet-tests-k2.txt"
+      },
+      "tuning_iterations_used": 2
+    }
   },
   "environment": {
     "ollama_server_version": "{\"version\":\"0.40.15\"}",

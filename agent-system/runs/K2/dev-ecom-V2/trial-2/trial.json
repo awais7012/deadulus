@@ -1,0 +1,85 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "dev-ecom-V2",
+  "prompt_type": "react",
+  "prompt_sha256": "4daca4d58bde6d83f3fe5b798733a462ff19d36046fa959d8b4e9b8cef0bb27c",
+  "trial": 2,
+  "seed": 2,
+  "attempts_used": 1,
+  "passed": true,
+  "outcome": "PASS",
+  "flagged": false,
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": true,
+      "stage": "ok",
+      "done_reason": "stop",
+      "eval_count": 1525,
+      "prompt_eval_count": 3752,
+      "wall_seconds": 191.303,
+      "extraction_ok": true,
+      "files": [
+        "src/data.js",
+        "src/App.jsx",
+        "src/index.css"
+      ],
+      "ollama_version": "0.40.15"
+    }
+  ],
+  "finished_at": "2026-11-12T10:25:33.257+00:00",
+  "experiment": "daedalus-agent",
+  "arm": "K2",
+  "task_id": "dev-ecom-V2",
+  "status": "PASS",
+  "failure_stage": null,
+  "flags": {
+    "mechanics_only": false
+  },
+  "ollama_version": "0.40.15",
+  "tokens": {
+    "in": 3752,
+    "out": 1525
+  },
+  "wall_seconds": 204.853,
+  "gate": {
+    "template_default_flagged": null,
+    "stage": "ok"
+  },
+  "site_type": "ecommerce",
+  "playbooks": [
+    "site-ecommerce",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms",
+    "behaviour-states"
+  ],
+  "set": "dev",
+  "generation_mode": "oneshot",
+  "repair_mode": "file_rewrite",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "valid": true,
+  "smoke_score": 6,
+  "smoke_applicable": 8,
+  "smoke_fraction": 0.75,
+  "smoke_pass": false,
+  "smoke_not_found": 2,
+  "model_calls": 1,
+  "tool_actions": 0,
+  "repair_rounds": 0,
+  "rollbacks": 0,
+  "finished": true,
+  "ollama_version_pin": "0.40.15",
+  "trace": "trace.jsonl",
+  "summary": "summary.json"
+}

@@ -1,0 +1,17 @@
+[0001      32ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=K2 mechanics_only=False
+[0002      33ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      33ms controller ctx-main   -       ] playbook_inject: names=['K2:R-assets', 'K2:R-imports', 'K2:R-state', 'K2:R-safety', 'K2:R-layout-format'] tokens=1339
+[0004      44ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      44ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006  252122ms coder      ctx-main   code    ] model_call_end: call=0001 in=3752 out=2045 done=stop 252069ms est_err=-447
+[0007  255153ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0008  255153ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0009  255154ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0010  414599ms coder      ctx-main   code    ] model_call_end: call=0002 in=8482 out=900 done=stop 159421ms est_err=-2351
+[0011  416000ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0012  416000ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0013  416000ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0014  588540ms coder      ctx-main   code    ] model_call_end: call=0003 in=12067 out=900 done=stop 172521ms est_err=-3898
+[0015  589672ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0016  589916ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 243ms
+[0017  589920ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=build

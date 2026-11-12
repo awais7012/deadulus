@@ -1,0 +1,606 @@
+// filepath: src/data.js
+```javascript
+export const testimonials = [
+  {
+    name: "Emily R.",
+    quote: "PlateWise has made meal planning a breeze. It's so easy to follow and customize my meals."
+  },
+  {
+    name: "Michael J.",
+    quote: "I love the variety of recipes PlateWise offers. It's a huge time-saver!"
+  },
+  {
+    name: "Laura S.",
+    quote: "The customer service is top-notch. They always respond quickly and help with any issues."
+  }
+];
+
+export const faq = [
+  {
+    question: "How does PlateWise work?",
+    answer: "PlateWise allows you to create personalized meal plans based on your preferences and dietary restrictions. You can choose recipes, customize portions, and even share your plans with family and friends."
+  },
+  {
+    question: "What are the different pricing plans?",
+    answer: "PlateWise offers three plans: Basic, Premium, and Ultimate. The Basic plan includes access to 50 recipes and 5 meal plans per month. The Premium plan includes 200 recipes and 20 meal plans per month. The Ultimate plan includes 500 recipes and 50 meal plans per month, as well as advanced customization options."
+  },
+  {
+    question: "Is there a free trial?",
+    answer: "Yes, PlateWise offers a 14-day free trial for all plans. During this time, you can explore all the features and decide if it's right for you."
+  }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { testimonials, faq } from './data';
+import './index.css';
+
+const App = () => {
+  const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const handleEmailChange = (e) => {
+    setEmail(e.target.value);
+    setEmailError('');
+  };
+
+  const handleEmailBlur = () => {
+    if (!email.trim()) {
+      setEmailError('Email is required');
+    } else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      setEmailError('Invalid email address');
+    }
+  };
+
+  const handleEmailSubmit = (e) => {
+    e.preventDefault();
+    if (!emailError) {
+      setEmail('');
+      alert('Thank you for signing up!');
+    }
+  };
+
+  const handleFaqToggle = (index) => {
+    const newFaq = faq.map((item, i) => (i === index ? { ...item, open: !item.open } : item));
+    setFaq(newFaq);
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <nav className="nav">
+          <button className="menu-button" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            {isMenuOpen ? 'Close' : 'Menu'}
+          </button>
+          {isMenuOpen && (
+            <ul className="menu">
+              <li><a href="#features">Features</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+              <li><a href="#testimonials">Testimonials</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          )}
+        </nav>
+        <h1>PlateWise</h1>
+        <p>Your personalized meal planning solution</p>
+        <button className="cta-button" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          Sign Up
+        </button>
+      </header>
+      <section className="hero" id="features">
+        <h2>Why PlateWise?</h2>
+        <p>Effortlessly plan your meals with our user-friendly interface and diverse recipe library.</p>
+        <button className="cta-button" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          Get Started
+        </button>
+      </section>
+      <section className="features">
+        <h2>Features</h2>
+        <div className="feature-grid">
+          <div className="feature">
+            <span>🚀</span>
+            <h3>Customizable Recipes</h3>
+            <p>Choose from thousands of recipes and customize them to your liking.</p>
+          </div>
+          <div className="feature">
+            <span>📅</span>
+            <h3>Meal Planning</h3>
+            <p>Create personalized meal plans for the week with just a few clicks.</p>
+          </div>
+          <div className="feature">
+            <span>👥</span>
+            <h3>Share with Family</h3>
+            <p>Share your meal plans with family and friends for easy meal prep.</p>
+          </div>
+          <div className="feature">
+            <span>📈</span>
+            <h3>Analytics</h3>
+            <p>Track your progress and see insights to help you make healthier choices.</p>
+          </div>
+          <div className="feature">
+            <span>📱</span>
+            <h3>Mobile Access</h3>
+            <p>Access your meal plans on the go with our mobile app.</p>
+          </div>
+          <div className="feature">
+            <span>💰</span>
+            <h3>Flexible Pricing</h3>
+            <p>Choose from three plans to fit your budget and needs.</p>
+          </div>
+        </div>
+      </section>
+      <section className="how-it-works" id="how-it-works">
+        <h2>How It Works</h2>
+        <ol>
+          <li>Sign up for a PlateWise account.</li>
+          <li>Create a meal plan with your favorite recipes.</li>
+          <li>Customize your meal plan to fit your schedule and dietary needs.</li>
+          <li>Enjoy your delicious, healthy meals!</li>
+        </ol>
+      </section>
+      <section className="pricing" id="pricing">
+        <h2>Pricing</h2>
+        <div className="pricing-grid">
+          <div className="pricing-card">
+            <h3>Basic</h3>
+            <p>50 recipes, 5 meal plans per month</p>
+            <p className="price">$9.99</p>
+            <button className="cta-button" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              Sign Up
+            </button>
+          </div>
+          <div className="pricing-card">
+            <h3>Premium</h3>
+            <p>200 recipes, 20 meal plans per month</p>
+            <p className="price">$19.99</p>
+            <button className="cta-button" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              Sign Up
+            </button>
+          </div>
+          <div className="pricing-card">
+            <h3>Ultimate</h3>
+            <p>500 recipes, 50 meal plans per month</p>
+            <p className="price">$29.99</p>
+            <button className="cta-button" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              Sign Up
+            </button>
+          </div>
+        </div>
+      </section>
+      <section className="testimonials" id="testimonials">
+        <h2>Testimonials</h2>
+        <div className="testimonial-grid">
+          {testimonials.map((t, index) => (
+            <div className="testimonial" key={index}>
+              <p>"{t.quote}"</p>
+              <p>- {t.name}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="faq" id="faq">
+        <h2>FAQ</h2>
+        <div className="faq-grid">
+          {faq.map((item, index) => (
+            <div className="faq-item" key={index}>
+              <button className="faq-question" onClick={() => handleFaqToggle(index)}>
+                {item.question}
+              </button>
+              {item.open && <p className="faq-answer">{item.answer}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="signup" id="signup">
+        <h2>Sign Up</h2>
+        <form onSubmit={handleEmailSubmit}>
+          <label htmlFor="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            value={email}
+            onChange={handleEmailChange}
+            onBlur={handleEmailBlur}
+            required
+          />
+          {emailError && <p role="alert" className="error">{emailError}</p>}
+          <button type="submit" className="cta-button">
+            Sign Up
+          </button>
+        </form>
+      </section>
+      <footer className="footer">
+        <p>&copy; 2023 PlateWise. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+.app {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 0;
+  background: linear-gradient(135deg, #f8fafc, #ffffff);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.menu-button {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu li {
+  margin-left: 20px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 0;
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+}
+
+.hero h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.cta-button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.cta-button:hover {
+  background: var(--primary-hover);
+}
+
+.features {
+  padding: 64px 0;
+  background: var(--surface);
+}
+
+.features h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  margin-bottom: 32px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.feature:hover {
+  transform: translateY(-2px);
+}
+
+.feature span {
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.feature h3 {
+  font-size: 1rem;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.feature p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.how-it-works {
+  padding: 64px 0;
+  background: var(--surface);
+}
+
+.how-it-works h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  margin-bottom: 32px;
+}
+
+.how-it-works ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.how-it-works li {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.pricing {
+  padding: 64px 0;
+  background: var(--surface);
+}
+
+.pricing h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  margin-bottom: 32px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.pricing-card:hover {
+  transform: translateY(-2px);
+}
+
+.pricing-card h3 {
+  font-size: 1rem;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.pricing-card p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.pricing-card .price {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+.testimonials {
+  padding: 64px 0;
+  background: var(--surface);
+}
+
+.testimonials h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  margin-bottom: 32px;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.testimonial:hover {
+  transform: translateY(-2px);
+}
+
+.testimonial p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.testimonial span {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.faq {
+  padding: 64px 0;
+  background: var(--surface);
+}
+
+.faq h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  margin-bottom: 32px;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+
+.faq-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.faq-item:hover {
+  transform: translateY(-2px);
+}
+
+.faq-question {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.faq-question:hover {
+  color: var(--primary);
+}
+
+.faq-answer {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-top: 16px;
+}
+
+.signup {
+  padding: 64px 0;
+  background: var(--surface);
+}
+
+.signup h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  margin-bottom: 32px;
+}
+
+.signup form {
+  display: flex;
+  flex-direction: column;
+}
+
+.signup label {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.signup input {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.signup .error {
+  color: var(--danger);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+.signup .cta-button {
+  margin-top: 24px;
+}
+
+.footer {
+  padding: 32px 0;
+  background: var(--surface);
+  text-align: center;
+}
+
+.footer p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+```

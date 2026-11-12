@@ -1,0 +1,211 @@
+// filepath: src/data.js
+```javascript
+export const projects = [
+  { id: 1, title: 'Wedding Photography', description: 'Capturing the essence of love and joy.', tags: ['Wedding', 'Photography'], category: 'Photography' },
+  { id: 2, title: 'Travel Photography', description: 'Exploring the world through my lens.', tags: ['Travel', 'Photography'], category: 'Photography' },
+  { id: 3, title: 'Portrait Photography', description: 'Capturing the beauty of individuals.', tags: ['Portrait', 'Photography'], category: 'Photography' },
+  { id: 4, title: 'Event Photography', description: 'Documenting memorable moments.', tags: ['Event', 'Photography'], category: 'Photography' },
+  { id: 5, title: 'Brand Photography', description: 'Branding and advertising through photography.', tags: ['Brand', 'Photography'], category: 'Photography' },
+  { id: 6, title: 'Food Photography', description: 'Creative food photography for restaurants and blogs.', tags: ['Food', 'Photography'], category: 'Photography' }
+];
+
+export const services = [
+  { id: 1, title: 'Wedding Photography', description: 'Professional wedding photography services.' },
+  { id: 2, title: 'Travel Photography', description: 'Travel photography and photo tours.' },
+  { id: 3, title: 'Portrait Photography', description: 'High-quality portrait photography.' },
+  { id: 4, title: 'Event Photography', description: 'Event photography and videography.' },
+  { id: 5, title: 'Brand Photography', description: 'Photography for branding and advertising.' },
+  { id: 6, title: 'Food Photography', description: 'Creative food photography for restaurants and blogs.' }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { projects, services } from './data';
+import './index.css';
+
+const App = () => {
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const filteredProjects = projects.filter(project => activeCategory === 'All' || project.category === activeCategory);
+
+  return (
+    <div className="App">
+      <header className="header">
+        <h1>Sara Malik</h1>
+        <p>Freelance Photographer</p>
+        <nav>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+      <section id="about" className="section">
+        <h2>About</h2>
+        <p>Welcome to my portfolio! I'm Sara Malik, a freelance photographer specializing in capturing life's moments through my lens.</p>
+      </section>
+      <section id="gallery" className="section">
+        <h2>Gallery</h2>
+        <div className="filter">
+          {['All', ...new Set(projects.map(project => project.category))].map(category => (
+            <button key={category} onClick={() => setActiveCategory(category)} className={category === activeCategory ? 'active' : ''}>
+              {category}
+            </button>
+          ))}
+        </div>
+        <div className="gallery">
+          {filteredProjects.map(project => (
+            <div key={project.id} className="project">
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <p>{project.tags.join(', ')}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section id="services" className="section">
+        <h2>Services</h2>
+        <ul>
+          {services.map(service => (
+            <li key={service.id}>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section id="contact" className="section">
+        <h2>Contact</h2>
+        <form>
+          <label htmlFor="name">Name:</label>
+          <input type="text" id="name" name="name" required />
+          <label htmlFor="email">Email:</label>
+          <input type="email" id="email" name="email" required />
+          <label htmlFor="message">Message:</label>
+          <textarea id="message" name="message" required></textarea>
+          <button type="submit">Send</button>
+        </form>
+      </section>
+      <footer className="footer">
+        <p>&copy; 2023 Sara Malik. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.header {
+  background: linear-gradient(135deg, #4F46E5, #4338CA);
+  color: white;
+  padding: 64px 0;
+  text-align: center;
+}
+
+.header h1, .header p {
+  margin: 0;
+}
+
+.header nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.header nav ul li {
+  margin: 0 16px;
+}
+
+.header nav ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.header nav ul li a:hover {
+  text-decoration: underline;
+}
+
+.section {
+  padding: 64px 0;
+}
+
+.section h2 {
+  margin-bottom: 16px;
+}
+
+.filter button {
+  margin: 0 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.filter button.active {
+  background: var(--primary);
+  color: white;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+
+.project {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.project:hover {
+  transform: translateY(-4px);
+}
+
+.footer {
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+  padding: 32px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.footer p {
+  margin: 0;
+}
+```

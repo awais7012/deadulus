@@ -1,0 +1,39 @@
+.App {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.course-list, .my-courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.course-card {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+.course-card button {
+  margin-top: 10px;
+}
+
+.teacher-mode {
+  margin-top: 20px;
+}
+
+@media (max-width: 375px) {
+  .course-list, .my-courses {
+    grid-template-columns: 1fr;
+  }
+}

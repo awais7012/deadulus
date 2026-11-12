@@ -655,3 +655,24 @@ playwright runtime findings) plus `trial.json` outcome strings.
   the report has a real smoke measurement. The `.no-smoke` trees are excluded from analysis (no
   plain `trial-N` directory was overwritten).
 - DATE: 2026-11-12 (Stage 15).
+
+### 2026-11-12 -- Stage 15 RESULT: K2 trades 404s and overflow for a cart regression and one build failure
+- All 45 runs completed (P1 15 K2 + 6 A1 e-commerce, P2 18 on the two new tasks, P3 6 regression).
+  Pin 0.40.15 held, no pause, no STOP, write-once respected (the only re-run was the smoke fix in the
+  entry above, with the 15 affected runs preserved as `.no-smoke`).
+- DECISION (rule fixed before the run): **A1 is chosen** — condition 1 fails (K2 0.6750 vs A1 0.6917
+  on the 15 e-commerce runs, −0.0167 where +0.05 was required); condition 2 passes (14 valid vs 15,
+  need ≥ 14); condition 3 passes by 0.006 (0.8688 vs 0.9130 on the new tasks). FROZEN.json NOT written.
+- WHAT K2 FIXED: missing-resource 404s **3 → 0** (the positive "emoji or initials as TEXT" rule) and
+  S3 375 px overflow **5 → 1** (the merged layout rule). Both were the exact targets of the rewrite.
+- WHAT K2 BROKE: smoke **E-b (remove-from-cart) 3 → 6**, and one new **build** failure
+  (`K2/dev-ecom-V2/t3`, a JSX syntax error `Expected } but found )` at src/App.jsx:72, repeated across
+  the run's attempts). `dev-lms-1` is K2's weakest new-task cell (0.8042 vs A1 0.9259) and
+  `dev-landing-1` regresses (0.8000 vs A1 0.9333).
+- NEW-TASK PATH: both tasks matched ZERO keywords and took the fallback (`site_type=other`,
+  `site-generic`) — the previously untested router path, now 18 runs. All 18 valid.
+- CHECKER: `smoke_crud` was validated on 4 hand-written fixtures before any run (8/8 cases as
+  required) and was **not changed afterwards**. No run's final measurement had a NOT_FOUND.
+- The two weak spots (cart E-b, the JSX build failure) would need a **third** tuning iteration, which
+  the plan forbids. They are recorded, not acted on.
+- DATE: 2026-11-12 (Stage 15).

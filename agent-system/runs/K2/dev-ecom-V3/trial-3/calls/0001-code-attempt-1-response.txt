@@ -1,0 +1,274 @@
+// filepath: src/data.js
+```javascript
+export const books = [
+  { id: 1, title: "To Kill a Mockingbird", author: "Harper Lee", genre: "Fiction", rating: 4.5, price: 12.99 },
+  { id: 2, title: "1984", author: "George Orwell", genre: "Dystopian", rating: 4.3, price: 10.99 },
+  { id: 3, title: "The Great Gatsby", author: "F. Scott Fitzgerald", genre: "Classic", rating: 4.2, price: 11.99 },
+  { id: 4, title: "Pride and Prejudice", author: "Jane Austen", genre: "Romance", rating: 4.4, price: 13.99 },
+  { id: 5, title: "The Catcher in the Rye", author: "J.D. Salinger", genre: "Classic", rating: 4.1, price: 10.99 },
+  { id: 6, title: "The Hobbit", author: "J.R.R. Tolkien", genre: "Fantasy", rating: 4.6, price: 15.99 },
+  { id: 7, title: "The Lord of the Rings", author: "J.R.R. Tolkien", genre: "Fantasy", rating: 4.7, price: 20.99 },
+  { id: 8, title: "The Shining", author: "Stephen King", genre: "Horror", rating: 4.0, price: 12.99 }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { books } from './data';
+import './index.css';
+
+const App = () => {
+  const [cart, setCart] = useState([]);
+  const [search, setSearch] = useState('');
+  const [sort, setSort] = useState('title');
+
+  const addToCart = (book) => {
+    setCart((prevCart) => {
+      const existingItem = prevCart.find((item) => item.id === book.id);
+      if (existingItem) {
+        return prevCart.map((item) => (item.id === book.id ? { ...item, qty: item.qty + 1 } : item));
+      } else {
+        return [...prevCart, { ...book, qty: 1 }];
+      }
+    });
+  };
+
+  const removeFromCart = (id) => {
+    setCart((prevCart) => prevCart.filter((item) => item.id !== id));
+  };
+
+  const handleSearchChange = (event) => {
+    setSearch(event.target.value);
+  };
+
+  const handleSortChange = () => {
+    setSort(sort === 'title' ? 'price' : 'title');
+  };
+
+  const filteredBooks = books.filter((book) => 
+    book.title.toLowerCase().includes(search.toLowerCase()) || 
+    book.author.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const sortedBooks = filteredBooks.sort((a, b) => {
+    if (sort === 'title') {
+      return a.title.localeCompare(b.title);
+    } else {
+      return a.price - b.price;
+    }
+  });
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Bookstore</h1>
+        <input type="text" placeholder="Search..." value={search} onChange={handleSearchChange} />
+        <button onClick={handleSortChange}>
+          {sort === 'title' ? 'Sort by Price' : 'Sort by Title'}
+        </button>
+        <div className="cart">
+          Cart ({cart.reduce((total, item) => total + item.qty, 0)})
+        </div>
+      </header>
+      <main className="main">
+        <div className="product-grid">
+          {sortedBooks.map((book) => (
+            <div key={book.id} className="product-card">
+              <img src={`data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><text x="50%" y="50%" font-size="16" fill="black" text-anchor="middle" alignment-baseline="middle">${book.title}</text></svg>`} alt={book.title} />
+              <h3>{book.title}</h3>
+              <p>{book.author}</p>
+              <p>{book.genre}</p>
+              <p>{book.rating}★</p>
+              <p>${book.price.toFixed(2)}</p>
+              <button onClick={() => addToCart(book)}>Add to Cart</button>
+            </div>
+          ))}
+        </div>
+      </main>
+      <aside className="cart-panel">
+        <h2>Cart</h2>
+        {cart.length > 0 ? (
+          <ul>
+            {cart.map((item) => (
+              <li key={item.id}>
+                {item.title} x {item.qty} = ${item.qty * item.price.toFixed(2)}
+                <button onClick={() => removeFromCart(item.id)}>Remove</button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>No items in cart.</p>
+        )}
+        <p>Total: ${cart.reduce((total, item) => total + item.qty * item.price, 0).toFixed(2)}</p>
+      </aside>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  margin: 0;
+}
+
+.header input {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-right: 16px;
+}
+
+.header button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.header button:hover {
+  background-color: var(--primary-hover);
+}
+
+.cart {
+  background-color: var(--surface);
+  padding: 8px;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.main {
+  padding: 16px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  background-color: var(--surface);
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.product-card h3 {
+  margin: 8px 0;
+  font-size: 1.125rem;
+}
+
+.product-card p {
+  margin: 4px 0;
+}
+
+.product-card button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.product-card button:hover {
+  background-color: var(--primary-hover);
+}
+
+.cart-panel {
+  background-color: var(--surface);
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(420px, 100vw);
+  overflow-y: auto;
+}
+
+.cart-panel h2 {
+  margin-top: 0;
+}
+
+.cart-panel ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.cart-panel li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.cart-panel button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--danger);
+  color: white;
+  cursor: pointer;
+}
+
+.cart-panel button:hover {
+  background-color: var(--danger-hover);
+}
+
+.cart-panel p {
+  margin: 0;
+  font-size: 1.125rem;
+}
+```

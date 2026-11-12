@@ -371,6 +371,28 @@ label is derived from the model, because those six runs inherited the previous m
 (write-once: left as recorded, explained in `runs-hosted/kimi-k3/CONDITION-LABEL-NOTE.md`).
 Write-up: `evaluation_agent/STAGE13-HOSTED-KIMI.md`.
 
+**Stage 15 (K2 pack + two harder dev tasks — tuning iteration 2 of 2, the last).** K2 = A1 + five
+rule files in `config/playbooks_k2/`; `dev-tasks-1` and `dev-lms-1` are new dev tasks that fall back
+to `site-generic`, scored by the new `smoke_crud` template (C1-C5, validated on fixtures first).
+
+```bash
+cd agent-system
+../.venv/bin/python -m pytest tests/test_stage15.py -q       # pack, tasks, checker wiring
+../.venv/bin/python ../evaluation_agent/validate_crud_fixtures.py   # 8/8 cases (pre-run proof)
+# P1 (K2 e-commerce 1-5, then A1 4-5), P2 (B, A1, K2 on the new tasks), P3 (K2 regression)
+../.venv/bin/python -m daedalus_agent batch --arms K2 --tasks dev-ecom-V1,dev-ecom-V2,dev-ecom-V3 \
+    --trials 1,2,3,4,5 --set dev --cooldown 20 --max-minutes 120
+../.venv/bin/python -m daedalus_agent batch --arms A1 --tasks dev-ecom-V1,dev-ecom-V2,dev-ecom-V3 \
+    --trials 4,5 --set dev --cooldown 20 --max-minutes 120 --resume
+../.venv/bin/python -m daedalus_agent batch --arms B,A1,K2 --tasks dev-tasks-1,dev-lms-1 \
+    --trials 1,2,3 --set dev --cooldown 20 --max-minutes 120 --resume
+../.venv/bin/python -m daedalus_agent batch --arms K2 --tasks dev-landing-1,dev-portfolio-1 \
+    --trials 1,2,3 --set dev --cooldown 20 --max-minutes 120 --resume
+```
+
+Result and the pre-registered decision rule (A1 was chosen):
+`agent-system/STAGE15-RESULTS.md`.
+
 The pre-sweep trial-1 runs from earlier stages are kept as `trial-1.pre-sweep/` and are never
 overwritten. A4 selects, per arm and task, one of the three existing trials (highest valid, then
 highest `smoke_fraction`, then fewest check errors, then lowest trial); it selects and scores on the

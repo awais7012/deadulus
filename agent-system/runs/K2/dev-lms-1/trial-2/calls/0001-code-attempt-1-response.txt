@@ -1,0 +1,226 @@
+// filepath: src/data.js
+```javascript
+export const courses = [
+  { id: 1, title: 'Introduction to React', teacher: 'John Doe', hours: 10, seats: 5 },
+  { id: 2, title: 'Advanced JavaScript', teacher: 'Jane Smith', hours: 15, seats: 3 },
+  { id: 3, title: 'Web Development Basics', teacher: 'Alice Johnson', hours: 8, seats: 7 },
+  { id: 4, title: 'Frontend Development', teacher: 'Bob Brown', hours: 12, seats: 4 },
+  { id: 5, title: 'CSS for Designers', teacher: 'Charlie Davis', hours: 10, seats: 6 },
+  { id: 6, title: 'Responsive Web Design', teacher: 'David Evans', hours: 14, seats: 2 },
+  { id: 7, title: 'React Router', teacher: 'Eve Foster', hours: 8, seats: 5 },
+  { id: 8, title: 'State Management', teacher: 'Frank Green', hours: 10, seats: 3 }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { courses } from './data';
+
+const App = () => {
+  const [search, setSearch] = useState('');
+  const [teacherMode, setTeacherMode] = useState(false);
+  const [newCourse, setNewCourse] = useState({ title: '', teacher: '', hours: '', seats: '' });
+  const [enrolled, setEnrolled] = useState([]);
+  const [courseList, setCourseList] = useState(courses);
+
+  const enroll = (course) => {
+    if (course.seats > 0) {
+      setEnrolled([...enrolled, course]);
+      setCourseList(courseList.map(c => c.id === course.id ? { ...c, seats: c.seats - 1 } : c));
+      document.getElementById(`enroll-${course.id}`).textContent = 'Unenroll';
+      document.getElementById(`enroll-${course.id}`).disabled = false;
+    }
+  };
+
+  const unenroll = (course) => {
+    setEnrolled(enrolled.filter(c => c.id !== course.id));
+    setCourseList(courseList.map(c => c.id === course.id ? { ...c, seats: c.seats + 1 } : c));
+    document.getElementById(`enroll-${course.id}`).textContent = 'Enroll';
+    document.getElementById(`enroll-${course.id}`).disabled = false;
+  };
+
+  const addCourse = () => {
+    if (newCourse.title && newCourse.teacher && newCourse.hours && newCourse.seats) {
+      setCourseList([...courseList, { id: Date.now(), ...newCourse }]);
+      setNewCourse({ title: '', teacher: '', hours: '', seats: '' });
+      setTeacherMode(false);
+    }
+  };
+
+  const handleSearch = (e) => {
+    setSearch(e.target.value);
+    setCourseList(courses.filter(c => c.title.toLowerCase().includes(e.target.value.toLowerCase())));
+  };
+
+  return (
+    <div className="app">
+      <header>
+        <h1>Course Portal</h1>
+        <span>Enrolled: {enrolled.length}</span>
+      </header>
+      <main>
+        <div className="search">
+          <input type="text" placeholder="Search courses" value={search} onChange={handleSearch} />
+        </div>
+        <div className="course-list">
+          {courseList.length > 0 ? (
+            courseList.map(course => (
+              <div key={course.id} className="course-card">
+                <h2>{course.title}</h2>
+                <p>Teacher: {course.teacher}</p>
+                <p>Hours: {course.hours}</p>
+                <p>Seats Left: {course.seats}</p>
+                <button
+                  id={`enroll-${course.id}`}
+                  onClick={() => course.seats > 0 ? enroll(course) : unenroll(course)}
+                >
+                  {enrolled.some(e => e.id === course.id) ? 'Unenroll' : 'Enroll'}
+                </button>
+              </div>
+            ))
+          ) : (
+            <p>Nothing here yet.</p>
+          )}
+        </div>
+        <div className="my-courses">
+          <h2>My Courses</h2>
+          {enrolled.length > 0 ? (
+            enrolled.map(course => (
+              <div key={course.id} className="course-card">
+                <h2>{course.title}</h2>
+                <p>Teacher: {course.teacher}</p>
+                <p>Hours: {course.hours}</p>
+                <p>Seats Left: {course.seats}</p>
+              </div>
+            ))
+          ) : (
+            <p>No courses enrolled.</p>
+          )}
+        </div>
+        <div className="teacher-mode">
+          <button onClick={() => setTeacherMode(!teacherMode)}>
+            {teacherMode ? 'Exit Teacher Mode' : 'Teacher Mode'}
+          </button>
+          {teacherMode && (
+            <form onSubmit={(e) => { e.preventDefault(); addCourse(); }}>
+              <input
+                type="text"
+                placeholder="Title"
+                value={newCourse.title}
+                onChange={(e) => setNewCourse({ ...newCourse, title: e.target.value })}
+              />
+              <input
+                type="text"
+                placeholder="Teacher"
+                value={newCourse.teacher}
+                onChange={(e) => setNewCourse({ ...newCourse, teacher: e.target.value })}
+              />
+              <input
+                type="number"
+                placeholder="Hours"
+                value={newCourse.hours}
+                onChange={(e) => setNewCourse({ ...newCourse, hours: e.target.value })}
+              />
+              <input
+                type="number"
+                placeholder="Seats"
+                value={newCourse.seats}
+                onChange={(e) => setNewCourse({ ...newCourse, seats: e.target.value })}
+              />
+              <button type="submit">Add Course</button>
+            </form>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+.app {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+.search {
+  margin-bottom: 24px;
+}
+.search input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.course-list, .my-courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.course-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+.course-card:hover {
+  transform: translateY(-2px);
+}
+.course-card button {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+.course-card button:hover {
+  background: var(--primary-hover);
+}
+.teacher-mode {
+  margin-top: 24px;
+}
+.teacher-mode input {
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.teacher-mode button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+.teacher-mode button:hover {
+  background: var(--primary-hover);
+}
+```

@@ -1,0 +1,18 @@
+{
+  "call_id": "0001",
+  "label": "code-attempt-1",
+  "model": "qwen2.5-coder:7b",
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "seed": 3
+  },
+  "format": null,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Build a simple task manager for a small team. The page has a header with the app name and a counter showing how many tasks are not done (for example \"3 left\"). A text box and an Add button create a new task. Each task shows its text, a checkbox or button to mark it done (done tasks look different), an Edit control to change its text, and a Delete button. Three filter buttons: All, Active, Done. Show a friendly message when the list is empty. Start with 4 sample tasks. Must work on a phone (375 px wide) and on a desktop. No backend: keep everything in the page.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands."
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+.app {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  background-color: var(--primary);
+  color: white;
+  padding: 24px;
+  text-align: center;
+}
+
+.main {
+  padding: 24px;
+}
+
+.search {
+  margin-bottom: 24px;
+}
+
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.course-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  transition: transform 0.2s;
+}
+
+.course-card:hover {
+  transform: translateY(-2px);
+}
+
+.my-courses {
+  margin-top: 24px;
+}
+
+.my-courses h2 {
+  margin-bottom: 16px;
+}
+
+.my-courses ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.my-courses li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.teacher-mode {
+  margin-top: 24px;
+}
+
+.teacher-mode button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.teacher-mode button:hover {
+  background-color: var(--primary-hover);
+}
+
+.new-course-form {
+  margin-top: 16px;
+}
+
+.new-course-form input {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.new-course-form button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.new-course-form button:hover {
+  background-color: var(--primary-hover);
+}
+
+.footer {
+  background-color: var(--surface);
+  color: var(--muted);
+  padding: 16px;
+  text-align: center;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}

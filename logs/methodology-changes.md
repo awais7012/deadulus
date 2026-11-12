@@ -722,3 +722,40 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
   2) + 7 planner format retries; A1 2 failed first answers / 0 recovered; B 2 / 0; K1 1 / 0.
 - The official Stage 12 tables are unchanged; `STAGE12-HOSTED.md` now points at this reading.
 - DATE: 2026-11-11.
+
+## 2026-11-12 -- Stage 15: K2 pack + two harder dev tasks (tuning iteration 2 of 2, the LAST)
+- PRE-REGISTERED FIRST: `evaluation_agent/dev-sweep-plan-addendum-8.md`
+  (sha256 5974ea820eafdfbc486cb7f513f357a82b1620af23bb9c1bd76dd59bbb570f1f), committed as 0e75a05
+  before any run, with the hashes of the five rule files, the two task files, the checker and the
+  four fixtures.
+- K2 = A1 + five positively-phrased rule files (config/playbooks_k2/), always on; K1/A1/B/D/A2
+  configs untouched. Pack 5,356 chars vs K1's 7,563 (29% shorter). Copied verbatim; two placeholders
+  filled (`react, react-dom`; `// filepath: src/App.jsx`).
+- TWO NEW DEV TASKS (dev-tasks-1, dev-lms-1), set=dev, NOT final; both match zero router keywords and
+  take the fallback (site_type=other, site-generic) — the path no task had exercised. Each prompt is
+  the brief's text verbatim as one paragraph plus the standard output-format paragraph every dev task
+  carries (byte-identical, required by the frozen extractor); no word of the task text changed.
+- NEW SMOKE TEMPLATE `smoke_crud` (C1 add, C2 remove/undo, C3 visible state change, C4 filter/search,
+  C5 no NaN/undefined/error text), applicable in addition to S1-S5; NOT_FOUND is not a pass and is
+  excluded from the applicable count. Validated on four hand-written fixtures BEFORE any run: 8/8
+  cases as required (the good app passes every check; the broken one fails only C2). Never changed
+  after the first model run.
+- HARNESS: run_smoke now honours a task's declared `checks` and runs the CRUD block (task id passed
+  through). For every existing task the declared list equals the site-type default, so no existing
+  smoke number changed. A bug from the first P1 invocation (bare `import smoke_crud` failing on the
+  package import path → 15 K2 runs with null smoke) was fixed with a fallback import + regression
+  test; those runs are preserved as `trial-N.no-smoke/` and P1 was re-run (logged in challenges.md).
+- RAN: 45 runs in three phases — P1 (K2 e-commerce trials 1-5 = 15; A1 e-commerce trials 4-5 = 6),
+  P2 (B, A1, K2 × dev-tasks-1/dev-lms-1 × trials 1-3 = 18), P3 (K2 × landing/portfolio × trials 1-3 =
+  6). All `--set dev --cooldown 20 --max-minutes 120`, pin 0.40.15, no pause needed.
+- DECISION (computed, not tuned): **A1 chosen for the test phase** — cond1 K2 0.6750 vs A1 0.6917
+  (−0.0167, needed ≥ +0.05) FAILS; cond2 14 ≥ 14 PASSES; cond3 0.8688 vs 0.9130 (−0.0442) PASSES.
+  **FROZEN.json is not written in this stage.**
+- RESULT HIGHLIGHTS: this stage's only invalid run is K2/dev-ecom-V2/t3 (build). K2 killed 404s
+  (3→0) and nearly killed S3 (5→1) but worsened E-b (3→6) and regressed on landing (0.8000 vs
+  0.9333); on the new tasks K2 is best on tasks-1 (0.9333) and worst on lms-1 (0.8042 vs A1 0.9259).
+  Cost: +1,219 input tokens and −0.55 min per run. A4 best-of-n (upper bound): K2 0.8484, A1 0.8607.
+- ARTIFACTS: `agent-system/STAGE15-RESULTS.md`, `evaluation_agent/dev-sweep-results.csv` (106 rows),
+  `dev-sweep-a4.csv`, the gallery, EVIDENCE.md, REPRODUCE.md, run-manifest.json, evidence zip.
+- NOT DONE: no test task, no FROZEN.json, no paid model, no third tuning iteration.
+- DATE: 2026-11-12.

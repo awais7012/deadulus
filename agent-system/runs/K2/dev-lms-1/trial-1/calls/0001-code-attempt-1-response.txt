@@ -1,0 +1,167 @@
+// filepath: src/data.js
+```javascript
+const courses = [
+  { id: 1, title: 'Introduction to React', teacher: 'John Doe', hours: 10, seats: 5 },
+  { id: 2, title: 'Advanced JavaScript', teacher: 'Jane Smith', hours: 15, seats: 3 },
+  { id: 3, title: 'Web Design Basics', teacher: 'Alice Johnson', hours: 8, seats: 7 },
+  { id: 4, title: 'Data Structures', teacher: 'Bob Brown', hours: 12, seats: 4 },
+  { id: 5, title: 'Machine Learning', teacher: 'Charlie Davis', hours: 20, seats: 2 },
+  { id: 6, title: 'Full Stack Development', teacher: 'Diana Evans', hours: 18, seats: 6 },
+  { id: 7, title: 'Cybersecurity Fundamentals', teacher: 'Evan Foster', hours: 14, seats: 5 },
+  { id: 8, title: 'Artificial Intelligence', teacher: 'Fiona Green', hours: 16, seats: 3 }
+];
+
+export default courses;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import coursesData from './data';
+
+const App = () => {
+  const [courses, setCourses] = useState(coursesData);
+  const [enrolled, setEnrolled] = useState([]);
+  const [search, setSearch] = useState('');
+  const [teacherMode, setTeacherMode] = useState(false);
+  const [newCourse, setNewCourse] = useState({ title: '', teacher: '', hours: '', seats: '' });
+
+  const enroll = (course) => {
+    if (course.seats > 0) {
+      setCourses(courses.map(c => c.id === course.id ? { ...c, seats: c.seats - 1 } : c));
+      setEnrolled([...enrolled, course]);
+      setEnrolledCount(enrolledCount + 1);
+    }
+  };
+
+  const unenroll = (course) => {
+    setCourses(courses.map(c => c.id === course.id ? { ...c, seats: c.seats + 1 } : c));
+    setEnrolled(enrolled.filter(c => c.id !== course.id));
+    setEnrolledCount(enrolledCount - 1);
+  };
+
+  const handleSearchChange = (e) => setSearch(e.target.value);
+
+  const handleNewCourseChange = (e) => setNewCourse({ ...newCourse, [e.target.name]: e.target.value });
+
+  const addCourse = () => {
+    if (newCourse.title && newCourse.teacher && newCourse.hours && newCourse.seats) {
+      setCourses([...courses, { ...newCourse, id: Date.now() }]);
+      setNewCourse({ title: '', teacher: '', hours: '', seats: '' });
+      setTeacherMode(false);
+    }
+  };
+
+  const enrolledCount = enrolled.length;
+
+  return (
+    <div className="app">
+      <header>
+        <h1>Course Portal</h1>
+        <p>Enrolled: {enrolledCount}</p>
+      </header>
+      <div className="search">
+        <input type="text" value={search} onChange={handleSearchChange} placeholder="Search courses..." />
+      </div>
+      <div className="courses">
+        {courses
+          .filter(course => course.title.toLowerCase().includes(search.toLowerCase()))
+          .map(course => (
+            <div key={course.id} className="course-card">
+              <h2>{course.title}</h2>
+              <p>Teacher: {course.teacher}</p>
+              <p>Hours: {course.hours}</p>
+              <p>Seats Left: {course.seats}</p>
+              {course.seats > 0 ? (
+                <button onClick={() => enroll(course)}>Enroll</button>
+              ) : (
+                <span>Full</span>
+              )}
+            </div>
+          ))}
+      </div>
+      <div className="my-courses">
+        <h2>My Courses</h2>
+        {enrolled.length > 0 ? (
+          <ul>
+            {enrolled.map(course => (
+              <li key={course.id}>
+                {course.title} - {course.teacher} - {course.hours} hours
+                <button onClick={() => unenroll(course)}>Unenroll</button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>No courses enrolled yet.</p>
+        )}
+      </div>
+      <div className="teacher-mode">
+        <button onClick={() => setTeacherMode(!teacherMode)}>
+          {teacherMode ? 'Exit Teacher Mode' : 'Enter Teacher Mode'}
+        </button>
+        {teacherMode && (
+          <form onSubmit={(e) => { e.preventDefault(); addCourse(); }}>
+            <input type="text" name="title" value={newCourse.title} onChange={handleNewCourseChange} placeholder="Title" />
+            <input type="text" name="teacher" value={newCourse.teacher} onChange={handleNewCourseChange} placeholder="Teacher" />
+            <input type="number" name="hours" value={newCourse.hours} onChange={handleNewCourseChange} placeholder="Hours" />
+            <input type="number" name="seats" value={newCourse.seats} onChange={handleNewCourseChange} placeholder="Seats" />
+            <button type="submit">Add Course</button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+.app {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+header {
+  padding: 64px 0;
+  text-align: center;
+}
+.search {
+  margin: 24px 0;
+}
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+.course-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+.course-card:hover {
+  transform: translateY(-2px);
+}
+.my-courses {
+  margin-top: 40px;
+}
+.teacher-mode {
+  margin-top: 40px;
+}
+```
