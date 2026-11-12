@@ -1,0 +1,246 @@
+// filepath: src/data.js
+```javascript
+export const products = [
+  { id: 1, name: 'Espresso', roast: 'dark', weight: '100g', price: 12 },
+  { id: 2, name: 'Cappuccino', roast: 'medium', weight: '200g', price: 15 },
+  { id: 3, name: 'Latte', roast: 'light', weight: '300g', price: 18 },
+  { id: 4, name: 'Americano', roast: 'dark', weight: '150g', price: 10 },
+  { id: 5, name: 'Mocha', roast: 'medium', weight: '250g', price: 17 },
+  { id: 6, name: 'Flat White', roast: 'light', weight: '120g', price: 16 },
+  { id: 7, name: 'Cafe au Lait', roast: 'dark', weight: '220g', price: 14 },
+  { id: 8, name: 'Affogato', roast: 'medium', weight: '180g', price: 20 }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { products } from './data';
+import './index.css';
+
+const App = () => {
+  const [cart, setCart] = useState([]);
+  const [roastFilter, setRoastFilter] = useState('all');
+
+  const add = (product) => {
+    setCart((currentCart) =>
+      currentCart.some((item) => item.id === product.id)
+        ? currentCart.map((item) =>
+            item.id === product.id ? { ...item, qty: item.qty + 1 } : item
+          )
+        : [...currentCart, { ...product, qty: 1 }]
+    );
+  };
+
+  const remove = (productId) => {
+    setCart((currentCart) =>
+      currentCart.filter((item) => item.id !== productId)
+    );
+  };
+
+  const total = cart.reduce((acc, item) => acc + item.qty * item.price, 0);
+
+  const filteredProducts = roastFilter === 'all'
+    ? products
+    : products.filter((product) => product.roast === roastFilter);
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Coffee Corner</h1>
+        <div className="roast-filter">
+          <button
+            onClick={() => setRoastFilter('all')}
+            className={roastFilter === 'all' ? 'active' : ''}
+          >
+            All
+          </button>
+          <button
+            onClick={() => setRoastFilter('light')}
+            className={roastFilter === 'light' ? 'active' : ''}
+          >
+            Light
+          </button>
+          <button
+            onClick={() => setRoastFilter('medium')}
+            className={roastFilter === 'medium' ? 'active' : ''}
+          >
+            Medium
+          </button>
+          <button
+            onClick={() => setRoastFilter('dark')}
+            className={roastFilter === 'dark' ? 'active' : ''}
+          >
+            Dark
+          </button>
+        </div>
+        <button className="cart-button" onClick={() => console.log(cart)}>
+          Cart ({cart.length})
+        </button>
+      </header>
+      <main className="main">
+        <div className="product-grid">
+          {filteredProducts.map((product) => (
+            <div key={product.id} className="product-card">
+              <div className="product-image">
+                {product.roast === 'light' ? '☕️' : product.roast === 'medium' ? '☕️☕️' : '☕️☕️☕️'}
+              </div>
+              <div className="product-details">
+                <h2>{product.name}</h2>
+                <p>{product.roast} roast</p>
+                <p>{product.weight}</p>
+                <p>{product.price.toFixed(2)}</p>
+                <button onClick={() => add(product)}>Add to Cart</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </main>
+      <aside className="cart-panel">
+        <h2>Cart</h2>
+        <ul>
+          {cart.map((item) => (
+            <li key={item.id}>
+              {item.name} x {item.qty} - {item.qty * item.price.toFixed(2)}
+              <button onClick={() => remove(item.id)}>Remove</button>
+            </li>
+          ))}
+        </ul>
+        <p>Total: {total.toFixed(2)}</p>
+      </aside>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.roast-filter button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.roast-filter button.active {
+  background-color: var(--primary);
+  color: white;
+}
+
+.cart-button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.cart-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.main {
+  padding: 1rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+}
+
+.product-image {
+  font-size: 2rem;
+  text-align: center;
+}
+
+.product-details {
+  padding: 0.5rem;
+}
+
+.product-details h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.product-details p {
+  margin: 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+.cart-panel {
+  padding: 1rem;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.cart-panel h2 {
+  margin-top: 0;
+}
+
+.cart-panel ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.cart-panel li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.cart-panel p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+```

@@ -1,0 +1,163 @@
+// filepath: src/data.js
+```javascript
+export const books = [
+  { id: 1, title: 'To Kill a Mockingbird', author: 'Harper Lee', genre: 'Fiction', rating: 4.5, price: 10.99 },
+  { id: 2, title: '1984', author: 'George Orwell', genre: 'Dystopian', rating: 4.2, price: 8.99 },
+  { id: 3, title: 'The Great Gatsby', author: 'F. Scott Fitzgerald', genre: 'Classic', rating: 4.3, price: 12.99 },
+  { id: 4, title: 'Pride and Prejudice', author: 'Jane Austen', genre: 'Romance', rating: 4.4, price: 9.99 },
+  { id: 5, title: 'The Catcher in the Rye', author: 'J.D. Salinger', genre: 'Classic', rating: 4.1, price: 7.99 },
+  { id: 6, title: 'The Hobbit', author: 'J.R.R. Tolkien', genre: 'Fantasy', rating: 4.6, price: 15.99 },
+  { id: 7, title: 'The Lord of the Rings', author: 'J.R.R. Tolkien', genre: 'Fantasy', rating: 4.7, price: 20.99 },
+  { id: 8, title: 'The Shining', author: 'Stephen King', genre: 'Horror', rating: 4.0, price: 11.99 }
+];
+```
+
+// filepath: src/App.jsx
+```javascript
+import React, { useState } from 'react';
+import { books } from './data';
+import './index.css';
+
+const App = () => {
+  const [search, setSearch] = useState('');
+  const [sort, setSort] = useState('title');
+  const [cart, setCart] = useState([]);
+
+  const filteredBooks = books.filter(book => 
+    book.title.toLowerCase().includes(search.toLowerCase()) || 
+    book.author.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const sortedBooks = filteredBooks.sort((a, b) => 
+    a[sort].localeCompare(b[sort])
+  );
+
+  const addToCart = (book) => {
+    setCart(prevCart => 
+      prevCart.some(item => item.id === book.id) 
+        ? prevCart.map(item => 
+            item.id === book.id ? { ...item, quantity: item.quantity + 1 } : item
+          ) 
+        : [...prevCart, { ...book, quantity: 1 }]
+    );
+  };
+
+  const removeFromCart = (id) => {
+    setCart(prevCart => prevCart.filter(item => item.id !== id));
+  };
+
+  const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Bookstore</h1>
+        <input 
+          type="text" 
+          placeholder="Search by title or author" 
+          value={search} 
+          onChange={(e) => setSearch(e.target.value)} 
+        />
+        <button onClick={() => setSort(prevSort => prevSort === 'title' ? 'price' : 'title')}>
+          Sort by {sort === 'title' ? 'Price' : 'Title'}
+        </button>
+      </header>
+      <main className="main">
+        <div className="book-grid">
+          {sortedBooks.map(book => (
+            <div key={book.id} className="book-card">
+              <h2>{book.title}</h2>
+              <p>{book.author}</p>
+              <p>{book.genre}</p>
+              <p>{book.rating}</p>
+              <p>${book.price}</p>
+              <button onClick={() => addToCart(book)}>Add to Cart</button>
+            </div>
+          ))}
+        </div>
+      </main>
+      <aside className="cart">
+        <h2>Cart</h2>
+        {cart.length > 0 ? (
+          <ul>
+            {cart.map(item => (
+              <li key={item.id}>
+                {item.title} x {item.quantity} = ${item.price * item.quantity}
+                <button onClick={() => removeFromCart(item.id)}>Remove</button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>No items in cart</p>
+        )}
+        <p>Total: ${total.toFixed(2)}</p>
+      </aside>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+.app {
+  display: grid;
+  grid-template-areas: "header header" "main cart";
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  padding: 20px;
+}
+
+.header {
+  grid-area: header;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.main {
+  grid-area: main;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.book-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.book-card:hover {
+  transform: translateY(-2px);
+}
+
+.cart {
+  grid-area: cart;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+```

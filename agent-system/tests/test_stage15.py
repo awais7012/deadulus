@@ -160,3 +160,13 @@ def test_crud_not_found_is_excluded_from_the_applicable_count():
     """A CRUD check that cannot find its element is neither a pass nor part of the denominator."""
     src = (cfg.EVALUATION_AGENT_DIR / "smoke_v2.py").read_text()
     assert "c in smoke_crud.CHECKS and results.get(c) == NF" in src
+
+
+def test_smoke_v2_imports_the_crud_template_on_the_harness_path():
+    """Regression: the harness imports `evaluation_agent.smoke_v2`, where a bare `import
+    smoke_crud` fails. That silently disabled the measurement smoke for every K2 run."""
+    import importlib
+    import evaluation_agent  # noqa: F401  (the package the harness uses)
+    mod = importlib.import_module("evaluation_agent.smoke_v2")
+    assert hasattr(mod, "smoke_crud"), "smoke_v2 lost its CRUD template on the package import path"
+    assert mod.smoke_crud.CHECKS == ["C1", "C2", "C3", "C4", "C5"]

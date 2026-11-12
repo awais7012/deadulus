@@ -19,7 +19,10 @@ import threading
 from contextlib import contextmanager
 from pathlib import Path
 
-import smoke_crud  # Stage 15: the add/edit/remove template (same directory)
+try:                      # imported as a top-level module (tests, tools in this directory)
+    import smoke_crud     # Stage 15: the add/edit/remove template
+except ImportError:       # imported as `evaluation_agent.smoke_v2` — the harness's path
+    from . import smoke_crud
 
 PASS, FAIL, NF = "PASS", "FAIL", "NOT_FOUND"
 

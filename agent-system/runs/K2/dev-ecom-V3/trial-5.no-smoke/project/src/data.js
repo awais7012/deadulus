@@ -1,0 +1,10 @@
+export const books = [
+  { id: 1, title: "To Kill a Mockingbird", author: "Harper Lee", genre: "Fiction", rating: 4.5, price: 12.99 },
+  { id: 2, title: "1984", author: "George Orwell", genre: "Dystopian", rating: 4.2, price: 9.99 },
+  { id: 3, title: "The Great Gatsby", author: "F. Scott Fitzgerald", genre: "Classic", rating: 4.8, price: 15.99 },
+  { id: 4, title: "Pride and Prejudice", author: "Jane Austen", genre: "Romance", rating: 4.3, price: 10.99 },
+  { id: 5, title: "The Catcher in the Rye", author: "J.D. Salinger", genre: "Classic", rating: 4.1, price: 11.99 },
+  { id: 6, title: "The Hobbit", author: "J.R.R. Tolkien", genre: "Fantasy", rating: 4.6, price: 14.99 },
+  { id: 7, title: "The Lord of the Rings", author: "J.R.R. Tolkien", genre: "Fantasy", rating: 4.7, price: 29.99 },
+  { id: 8, title: "The Chronicles of Narnia", author: "C.S. Lewis", genre: "Fantasy", rating: 4.4, price: 19.99 }
+];

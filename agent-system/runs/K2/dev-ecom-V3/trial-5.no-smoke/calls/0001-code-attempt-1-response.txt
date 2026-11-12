@@ -1,0 +1,215 @@
+// filepath: src/data.js
+```javascript
+export const books = [
+  { id: 1, title: "To Kill a Mockingbird", author: "Harper Lee", genre: "Fiction", rating: 4.5, price: 12.99 },
+  { id: 2, title: "1984", author: "George Orwell", genre: "Dystopian", rating: 4.2, price: 9.99 },
+  { id: 3, title: "The Great Gatsby", author: "F. Scott Fitzgerald", genre: "Classic", rating: 4.8, price: 15.99 },
+  { id: 4, title: "Pride and Prejudice", author: "Jane Austen", genre: "Romance", rating: 4.3, price: 10.99 },
+  { id: 5, title: "The Catcher in the Rye", author: "J.D. Salinger", genre: "Classic", rating: 4.1, price: 11.99 },
+  { id: 6, title: "The Hobbit", author: "J.R.R. Tolkien", genre: "Fantasy", rating: 4.6, price: 14.99 },
+  { id: 7, title: "The Lord of the Rings", author: "J.R.R. Tolkien", genre: "Fantasy", rating: 4.7, price: 29.99 },
+  { id: 8, title: "The Chronicles of Narnia", author: "C.S. Lewis", genre: "Fantasy", rating: 4.4, price: 19.99 }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { books } from './data';
+import './index.css';
+
+const App = () => {
+  const [cart, setCart] = useState([]);
+  const [search, setSearch] = useState('');
+  const [sortByPrice, setSortByPrice] = useState(false);
+
+  const addToCart = (book) => {
+    setCart((prevCart) => {
+      const existingItem = prevCart.find((item) => item.id === book.id);
+      if (existingItem) {
+        return prevCart.map((item) => (item.id === book.id ? { ...item, quantity: item.quantity + 1 } : item));
+      } else {
+        return [...prevCart, { ...book, quantity: 1 }];
+      }
+    });
+  };
+
+  const removeFromCart = (bookId) => {
+    setCart((prevCart) => prevCart.filter((item) => item.id !== bookId));
+  };
+
+  const toggleSortByPrice = () => {
+    setSortByPrice((prev) => !prev);
+  };
+
+  const filteredBooks = books.filter((book) => 
+    book.title.toLowerCase().includes(search.toLowerCase()) || 
+    book.author.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const sortedBooks = sortByPrice ? [...filteredBooks].sort((a, b) => a.price - b.price) : filteredBooks;
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Bookstore</h1>
+        <input
+          type="text"
+          placeholder="Search by title or author"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        <button onClick={toggleSortByPrice}>
+          {sortByPrice ? 'Sort by price (low to high)' : 'Sort by price (high to low)'}
+        </button>
+      </header>
+      <main className="main">
+        <div className="product-grid">
+          {sortedBooks.map((book) => (
+            <div key={book.id} className="product-card">
+              <img src={`data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2z"/></svg>`} alt={book.title} />
+              <h2>{book.title}</h2>
+              <p>{book.author}</p>
+              <p>{book.genre}</p>
+              <p>{book.rating} stars</p>
+              <p>${book.price.toFixed(2)}</p>
+              <button onClick={() => addToCart(book)}>Add to Cart</button>
+            </div>
+          ))}
+        </div>
+      </main>
+      <aside className="cart">
+        <h2>Cart</h2>
+        {cart.length > 0 ? (
+          <ul>
+            {cart.map((item) => (
+              <li key={item.id}>
+                {item.title} x {item.quantity} - ${item.price * item.quantity.toFixed(2)}
+                <button onClick={() => removeFromCart(item.id)}>Remove</button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>No items in cart</p>
+        )}
+        <p>Total: ${cart.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2)}</p>
+      </aside>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  background-color: var(--primary);
+  color: white;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header input {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.header button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--primary-hover);
+  color: white;
+  cursor: pointer;
+}
+
+.header button:hover {
+  background-color: var(--primary);
+}
+
+.main {
+  flex: 1;
+  padding: 1rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  transition: transform 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+}
+
+.cart {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 300px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.cart ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.cart button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--danger);
+  color: white;
+  cursor: pointer;
+}
+
+.cart button:hover {
+  background-color: var(--danger-hover);
+}
+```

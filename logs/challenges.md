@@ -636,3 +636,22 @@ playwright runtime findings) plus `trial.json` outcome strings.
   `final/dist` + `result.json` out and removes the scratch, so the committed tree is 3.8 MB, not
   645 MB.
 - DATE: 2026-11-11 (Stage 14).
+
+### 2026-11-12 -- Stage 15 BUG: K2 runs recorded NO smoke (and the fix)
+- SYMPTOM: the first P1 invocation completed 15 K2 runs whose `smoke_fraction` was **null**. The
+  runs themselves were fine (13 valid, 1 build failure); only the measurement was missing.
+- CAUSE (mine, introduced this stage): `evaluation_agent/smoke_v2.py` had a bare
+  `import smoke_crud` at module level. The harness imports it as `evaluation_agent.smoke_v2`
+  (`checks.run_smoke`), where a top-level `smoke_crud` is not importable → `ModuleNotFoundError` at
+  import → `_finalize`'s smoke `try/except` logged `smoke_measurement_failed` and left the numbers
+  null. The unit tests missed it because they put `evaluation_agent/` on `sys.path`, where the bare
+  import works.
+- FIX: `try: import smoke_crud / except ImportError: from . import smoke_crud`, plus a regression
+  test that imports `evaluation_agent.smoke_v2` the way the harness does and asserts the template is
+  attached. Verified offline: `checks.run_smoke(dist, check_ids=task["checks"], task_id=...)` on an
+  affected run's `final/dist` returns 6/8 as expected.
+- DATA HANDLING: the 15 smoke-less K2 runs are **preserved, never deleted**, renamed
+  `runs/K2/<task>/trial-N.no-smoke/`, and the phase was re-run from scratch so every K2 number in
+  the report has a real smoke measurement. The `.no-smoke` trees are excluded from analysis (no
+  plain `trial-N` directory was overwritten).
+- DATE: 2026-11-12 (Stage 15).
