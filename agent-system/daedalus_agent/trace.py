@@ -26,6 +26,8 @@ TRACE_EVENT_TYPES = [
     "repair_round_start", "repair_round_end", "problem_report", "apply_result",
     "plan_path_normalised", "paused", "repair_files_selected", "repair_no_change",
     "patch_request", "patch_result",
+    # Stage 16 (arms T/T0): the kit overlay, a write to a kit-owned file, and a non-kit extra file
+    "kit_overlay", "kit_tamper", "kit_extra_file",
 ]
 
 # Closed failure taxonomy (used by summary.json and trial.json).

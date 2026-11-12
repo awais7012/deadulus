@@ -45,6 +45,11 @@ Validated against `schemas/trace_event.schema.json` by `tests/test_trace_complet
 `plan_path_normalised`, `paused`, `repair_files_selected`, `repair_no_change`,
 `patch_request`, `patch_result`.
 
+Stage 16 (arms T/T0): `kit_overlay` (once per run, with the kit file list, the chosen
+example and the allowed writes), `kit_tamper` (the answer wrote a kit-owned file — `file`, `attempt`;
+the file is restored byte-for-byte) and `kit_extra_file` (a written path outside the allowed three —
+`file`, `restored`, `attempt`).
+
 Key fields worth knowing:
 * `repair_round_start` — `round`, `problems` (the bullet lines sent), `files` (paths sent).
 * `repair_files_selected` — `round`, `files`: one entry per file with `path`, `reason` (why the

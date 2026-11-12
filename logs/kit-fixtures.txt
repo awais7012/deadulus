@@ -1,0 +1,77 @@
+kit: /Users/apple/coding/fyp-research/langchain-baseline/agent-system/templates/daedalus-kit
+kit exports: 33 names
+
+=== examples/ecommerce  (as dev-ecom-V1, site_type=ecommerce)
+  build+gate+runtime: ok=True stage=ok
+  gate: flagged=False template_app=False unreachable=False
+  forbidden imports: True
+  smoke: 8/8 (nf=0)  {'S1': 'PASS', 'S2': 'PASS', 'S3': 'PASS', 'S4': 'PASS', 'S5': 'PASS', 'E-a': 'PASS', 'E-b': 'PASS', 'E-c': 'PASS'}
+  RESULT: OK
+
+=== examples/portfolio  (as dev-portfolio-1, site_type=portfolio)
+  build+gate+runtime: ok=True stage=ok
+  gate: flagged=False template_app=False unreachable=False
+  forbidden imports: True
+  smoke: 5/5 (nf=0)  {'S1': 'PASS', 'S2': 'PASS', 'S3': 'PASS', 'S4': 'PASS', 'S5': 'PASS'}
+  RESULT: OK
+
+=== examples/landing  (as dev-landing-1, site_type=landing)
+  build+gate+runtime: ok=True stage=ok
+  gate: flagged=False template_app=False unreachable=False
+  forbidden imports: True
+  smoke: 5/5 (nf=0)  {'S1': 'PASS', 'S2': 'PASS', 'S3': 'PASS', 'S4': 'PASS', 'S5': 'PASS'}
+  RESULT: OK
+
+=== examples/tasks  (as dev-tasks-1, site_type=other)
+  build+gate+runtime: ok=True stage=ok
+  gate: flagged=False template_app=False unreachable=False
+  forbidden imports: True
+  smoke: 8/10 (nf=0)  {'S1': 'PASS', 'S2': 'PASS', 'S3': 'PASS', 'S4': 'PASS', 'S5': 'PASS', 'C1': 'PASS', 'C2': 'PASS', 'C3': 'FAIL', 'C4': 'FAIL', 'C5': 'PASS'}
+    !! C3: {'left_before': {'n': 1, 'snippet': '1 left'}, 'left_after': {'n': 0, 'snippet': '0 left'}, 'item_changed': False}
+    !! C4: {'base': 1, 'done_filter': 1, 'back_to_all': 1}
+  RESULT: FAILED
+
+=== examples/lms  (as dev-lms-1, site_type=other)
+  build+gate+runtime: ok=True stage=ok
+  gate: flagged=False template_app=False unreachable=False
+  forbidden imports: True
+  smoke: 6/6 (nf=0)  {'S1': 'PASS', 'S2': 'PASS', 'S3': 'PASS', 'S4': 'PASS', 'S5': 'PASS', 'C5': 'PASS'}
+  RESULT: OK
+
+4/5 examples pass the real pipeline
+EXIT=1
+
+================================================================================
+ADDENDUM to this proof (Stage 16, pre-run gate) — the result is 4/5, and the cause
+is the CHECKER, not the examples. Evidence gathered after the run above:
+
+1. examples/tasks fails C3. The check is "click the first done control; the item's own text or
+   class changes AND the 'N left' counter changes". The counter DOES change (4 left -> 3 left),
+   so the example behaves correctly, but `smoke_crud._ROW_SIG_JS` looks for the row among
+   `li,tr,article` — and the kit renders every row as `div`/`section`. Measured on the built
+   fixture: `document.querySelectorAll('li,tr,article')` matching elements = **0**; the only tags
+   used are DIV and SECTION. So `item_changed` can never be true for ANY kit-based app.
+   (CRUD-only re-run: C1 PASS, C2 PASS, C3 FAIL, C4 PASS, C5 PASS.)
+
+2. examples/tasks C4 fails only in the FULL suite, and not because of the example: S4 runs first
+   and clicks every button (including Delete and the filters), leaving ~1 task. With one task,
+   the Done-filtered length equals the All length, so "list length changes then returns" cannot
+   hold. CRUD-only (no S4 pre-mutation): C4 PASS with base=5, done_filter=2.
+
+3. examples/lms loses C3 and C4 as NOT_FOUND:
+   - C3 "no 'N seats left' text found": the example (correctly) renders "Seats left: 3" — label
+     first. `smoke_crud._SEAT_NUMS_JS` only matches "3 seats left" — number first.
+   - C4 "no course title text found": `smoke_crud._CARD_TITLE_JS` looks for a heading inside
+     `article,li,tr`; the kit's course cards are `div`s.
+   NOT_FOUND is excluded from the applicable count, so a kit app is scored on a DIFFERENT
+   denominator from a plain-HTML app (lms: 3 counted instead of 5) — the comparison between arms
+   is not like-for-like in those cells.
+
+4. Consequence: on dev-tasks-1 the CRUD score is structurally depressed for any kit app (C3 can
+   never pass) and on dev-lms-1 the applicable set shrinks. A1/B/K2/T apps are affected
+   differently depending on whether the model happened to use semantic HTML elements, so the
+   deviation is NOT arm-neutral.
+
+Per the Stage 16 brief ("a correct example failing a smoke check means the checker or the
+integration is wrong: report which check and why, and STOP; do not change any checker"), the
+stage is BLOCKED here, before any model run. No checker was changed.

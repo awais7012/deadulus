@@ -676,3 +676,31 @@ playwright runtime findings) plus `trial.json` outcome strings.
 - The two weak spots (cart E-b, the JSX build failure) would need a **third** tuning iteration, which
   the plan forbids. They are recorded, not acted on.
 - DATE: 2026-11-12 (Stage 15).
+
+### 2026-11-12 -- Stage 16 BLOCKED at the pre-run fixture gate: smoke_crud cannot score a kit-built app
+- WHAT HAPPENED: the five hand-written kit examples were put through the real build, gate and smoke
+  suites BEFORE any model run (the brief's step 3). Four pass everything; `examples/tasks` fails C3
+  and `examples/lms` loses C3+C4 as NOT_FOUND. No model run was started.
+- C3 (tasks): the example toggles correctly (the "N left" counter moves 4 -> 3, visible in the
+  check's own details), but `smoke_crud._ROW_SIG_JS` looks for the row among `li,tr,article` and the
+  kit renders EVERY row as `div`/`section` — measured on the built fixture:
+  `document.querySelectorAll('li,tr,article')` matching elements = 0. `item_changed` can therefore
+  never be true for a kit-based app, so C3 fails by construction for every T run on dev-tasks-1.
+- C4 (tasks): passes CRUD-only (5 -> 2 -> 5). It fails only in the full suite because S4 clicks every
+  button first, deleting the sample rows; with one row left the Done-filtered length equals the All
+  length. State, not the app.
+- C3/C4 (lms): the example renders "Seats left: 3" (label first) while `_SEAT_NUMS_JS` matches only
+  "3 seats left" (number first); and `_CARD_TITLE_JS` looks for a heading inside `article,li,tr`
+  while the kit's cards are `div`s. Both NOT_FOUND, and NOT_FOUND is excluded from the applicable
+  count — so a kit app is scored on a DIFFERENT denominator from a plain-HTML app.
+- WHY THIS STOPS THE STAGE: the affected cells are inside the 21 runs the addendum-9 decision rule
+  averages over, and the deviation is NOT arm-neutral (it depends on whether the model emitted
+  semantic elements). Scoring T against A1 there compares two different instruments. The brief says
+  report and STOP, and forbids changing any checker — so no checker was changed.
+- NOTHING WAS LOST: the kit is unzipped byte-for-byte and hashed (15 files, in MANIFEST and
+  addendum 9), arms T/T0 exist in `daedalus_agent/arm_kit.py` with 28 tests, the fixture validator
+  and its proof are committed (logs/kit-fixtures.txt), and the suite is green at 298 tests.
+- OPTIONS for the user are in STAGE16-RESULTS.md §5; my recommendation is a separately-versioned
+  CRUD checker (smoke_crud v2) validated on its own fixtures, with Stage 15's numbers labelled
+  "smoke_crud v1".
+- DATE: 2026-11-12 (Stage 16).

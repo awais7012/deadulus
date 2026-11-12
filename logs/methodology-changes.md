@@ -759,3 +759,31 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
   `dev-sweep-a4.csv`, the gallery, EVIDENCE.md, REPRODUCE.md, run-manifest.json, evidence zip.
 - NOT DONE: no test task, no FROZEN.json, no paid model, no third tuning iteration.
 - DATE: 2026-11-12.
+
+## 2026-11-12 -- Stage 16: arm T (fixed template / kit) — pre-registered, BLOCKED before any run
+- PRE-REGISTERED FIRST (before any run): `evaluation_agent/dev-sweep-plan-addendum-9.md`
+  (sha256 recorded in the .sha256 file), with T/T0 definitions, the examples disclosure, the 33 runs
+  (P1 21 + P2 12), the metrics (incl. kit-tamper and example-similarity) and the decision rule.
+- THE KIT: `daedalus-kit.zip` (15 files) unzipped byte-for-byte to
+  `agent-system/templates/daedalus-kit/`; verified identical with `diff -r` against a fresh
+  extraction; every sha256 recorded in addendum 9, MANIFEST.json and logs. No kit file was edited.
+- NEW MODULE `daedalus_agent/arm_kit.py` (arms T and T0). A1's router, playbooks, prompt, extractor,
+  repair loop, caps, smoke_v2 and smoke_crud are used exactly as A1 uses them. `arms.py` gained the
+  registry entries, the dispatch, and `state.template_dir` threading in `_finalize` (default = the
+  pristine starter, so every existing arm is unchanged). Trace gained `kit_overlay`, `kit_tamper`,
+  `kit_extra_file` (LOGGING.md updated).
+- THE GATE: the frozen `template_default_gate` is already parameterised by `template_dir`, so the
+  module composes `starter + kit` as a template dir and passes it in — the kit's unchanged
+  placeholder App.jsx now fails the gate like the starter page did. NO runner/ file was edited.
+- TAMPER RULE: only src/App.jsx, src/data.js, src/index.css may be written; src/kit.jsx, src/kit.css
+  and src/main.jsx are restored byte-for-byte after every answer and each write attempt logs a
+  `kit_tamper` event with the file name.
+- FIXTURES (pre-run gate): `evaluation_agent/validate_kit_fixtures.py` pushed the five examples
+  through the REAL build+gate+smoke. 4/5 pass. `examples/tasks` fails C3 (the kit renders rows as
+  divs, so the C3 row-signature heuristic can never fire) and `examples/lms` loses C3+C4 as
+  NOT_FOUND (seats word order; cards are divs). Per the brief this means report-and-STOP, and no
+  checker was changed. Full evidence in logs/kit-fixtures.txt and STAGE16-RESULTS.md.
+- NO RUNS: 0 of 33 pre-registered runs executed; no runs/T or runs/T0 directory exists; no
+  FROZEN.json; no test task; no paid model; no arm re-tuned.
+- TESTS: 28 new for this stage; suite 298 pass.
+- DATE: 2026-11-12.

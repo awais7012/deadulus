@@ -322,6 +322,37 @@ A bug hit and fixed mid-stage: K2 runs first recorded **no smoke** (`import smok
 suite is imported as `evaluation_agent.smoke_v2`); the 15 affected runs are preserved as
 `trial-N.no-smoke/` and excluded, and P1 was re-run.
 
+### Stage 16 — arm T (fixed template / kit): PRE-REGISTERED, BLOCKED before any model run
+
+Arm T = A1 + a ready-made project kit + a usage sheet + one worked example chosen by the routed site
+type; T0 = the same without the example. The kit (`daedalus-kit.zip`, 15 files) was unzipped
+**byte-for-byte** to `agent-system/templates/daedalus-kit/` (verified with `diff -r`, every sha256 in
+MANIFEST and addendum 9) and is never edited. T/T0 live in a new module
+(`daedalus_agent/arm_kit.py`): A1's router, playbooks, prompt, extractor, repair loop, caps,
+`smoke_v2` and `smoke_crud` are used exactly as A1 uses them; the frozen `template_default_gate` is
+already parameterised by `template_dir`, so a `starter + kit` template is passed in and **no
+`runner/` file was edited**. Writes to `src/kit.jsx`, `src/kit.css`, `src/main.tsx` are restored
+byte-for-byte and logged as `kit_tamper`.
+
+**The stage stopped at its own pre-run fixture gate.** `evaluation_agent/validate_kit_fixtures.py`
+pushed the five hand-written examples through the real build, gate and smoke suites
+(`logs/kit-fixtures.txt`): e-commerce **8/8**, portfolio **5/5**, landing **5/5**, but
+**`examples/tasks` fails C3** and **`examples/lms` loses C3+C4 as NOT_FOUND**. The examples behave
+correctly (the `tasks` counter moves 4 left → 3 left); the cause is `smoke_crud`'s heuristics: rows
+are looked up among `li,tr,article` while the kit renders everything as `div`/`section`
+(`querySelectorAll('li,tr,article')` matching elements = **0**), the seats pattern expects "3 seats
+left" where the kit writes "Seats left: 3", and the card-title lookup needs a heading inside
+`article,li,tr`. NOT_FOUND is excluded from the applicable count, so a kit app would be scored on a
+**different denominator** than a plain-HTML app — a difference that is **not arm-neutral**, and it
+falls inside the 21 cells the decision rule averages over.
+
+Per the brief ("report which check and why, and STOP; do not change any checker") **no run was
+started** (0 of the 33 pre-registered runs), no checker was changed, and **`FROZEN.json` was not
+written**. All the work stands and is committed: the kit, the arms, 28 new tests (suite **298
+pass**), the fixture validator and its proof. Diagnosis, options and my recommendation are in
+`agent-system/STAGE16-RESULTS.md`; the pre-registration is
+`evaluation_agent/dev-sweep-plan-addendum-9.md`.
+
 Also fixed here: a hosted **401/402/403 now stops the batch gracefully** (`paused` event, exit 0)
 instead of letting every remaining cell fail the same way; and the hosted condition label is now
 derived from the model, because these six runs inherited the previous model's label (their

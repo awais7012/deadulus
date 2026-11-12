@@ -371,6 +371,20 @@ label is derived from the model, because those six runs inherited the previous m
 (write-once: left as recorded, explained in `runs-hosted/kimi-k3/CONDITION-LABEL-NOTE.md`).
 Write-up: `evaluation_agent/STAGE13-HOSTED-KIMI.md`.
 
+**Stage 16 (arm T, fixed template / kit) — pre-registered, blocked before any run.**
+
+```bash
+cd agent-system
+../.venv/bin/python -m pytest tests/test_stage16.py -q                     # kit overlay, tamper, prompts
+../.venv/bin/python ../evaluation_agent/validate_kit_fixtures.py           # the pre-run fixture gate
+```
+
+The gate reports **4/5** — `examples/tasks` fails C3 and `examples/lms` loses C3+C4 as NOT_FOUND,
+both because `smoke_crud` assumes a plain-HTML DOM (`li`/`article` rows, "3 seats left" word order)
+while the kit renders `div`s. Per the stage's own rule the sweep therefore stops before any model
+run; see `agent-system/STAGE16-RESULTS.md`. The pre-registered sweep (33 runs) is in
+`evaluation_agent/dev-sweep-plan-addendum-9.md` and was **not** executed.
+
 **Stage 15 (K2 pack + two harder dev tasks — tuning iteration 2 of 2, the last).** K2 = A1 + five
 rule files in `config/playbooks_k2/`; `dev-tasks-1` and `dev-lms-1` are new dev tasks that fall back
 to `site-generic`, scored by the new `smoke_crud` template (C1-C5, validated on fixtures first).

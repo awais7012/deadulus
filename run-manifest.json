@@ -491,6 +491,56 @@
         "snippets": "logs/knowledge-pack-snippet-tests-k2.txt"
       },
       "tuning_iterations_used": 2
+    },
+    "fixed_template_kit": {
+      "status": "PRE-REGISTERED, BLOCKED before any model run (Stage 16)",
+      "arms": {
+        "T": "A1 + kit + KIT-USAGE.md + one worked example chosen by the routed site type",
+        "T0": "A1 + kit + KIT-USAGE.md, no example (ablation; never chosen)"
+      },
+      "kit": {
+        "archive": "daedalus-kit.zip",
+        "installed_at": "agent-system/templates/daedalus-kit/",
+        "files": 15,
+        "verified": "byte-for-byte (diff -r vs a fresh extraction)",
+        "authored_by": "Claude (Sonnet 5.5)",
+        "edited": false,
+        "hashed_in": [
+          "MANIFEST.json",
+          "run_start.config_hashes.kit"
+        ]
+      },
+      "new_module": "agent-system/daedalus_agent/arm_kit.py",
+      "example_selection": {
+        "ecommerce": "ecommerce",
+        "portfolio": "portfolio",
+        "landing": "landing",
+        "other": "tasks",
+        "lms": "NEVER INJECTED (held out for dev-lms-1)"
+      },
+      "frozen_edits": "none \u2014 template_default_gate was already parameterised by template_dir",
+      "addendum": "evaluation_agent/dev-sweep-plan-addendum-9.md",
+      "addendum_sha256": "41ed32c29daabb226282f61a865767c05e5ce40cc9fb673510f3e74c2b19056c",
+      "runs_planned": {
+        "P1_T": 21,
+        "P2_T0": 12,
+        "total": 33
+      },
+      "runs_executed": 0,
+      "blocker": {
+        "where": "the pre-run fixture gate (logs/kit-fixtures.txt)",
+        "result": "4 of 5 kit examples pass the real build+gate+smoke",
+        "failures": {
+          "examples/tasks": "C3 FAIL \u2014 smoke_crud._ROW_SIG_JS looks for the row among li,tr,article; the kit renders every row as div/section (matching elements = 0), so item_changed can never be true for a kit app",
+          "examples/tasks(C4)": "state, not the app \u2014 S4 clicks every button first, leaving one row, so the Done-filtered length equals the All length",
+          "examples/lms(C3)": "the kit renders 'Seats left: 3'; _SEAT_NUMS_JS matches only '3 seats left'",
+          "examples/lms(C4)": "_CARD_TITLE_JS needs a heading inside article,li,tr; the kit's cards are divs"
+        },
+        "why_it_blocks": "the affected cells are inside the 21 runs the decision rule averages over and the deviation is not arm-neutral (a kit app is scored on a different denominator and can never pass C3); changing the checker or the kit is forbidden by the stage",
+        "options": "(a) waive the kit-incompatible CRUD checks for all arms in a pre-registered amendment, (b) a new versioned CRUD checker validated on its own fixtures [recommended], (c) compute the decision on the 15 valid cells only, (d) run as-is and publish mis-scoring numbers"
+      },
+      "frozen_json": "NOT written",
+      "tests": "28 new this stage; suite 298 pass"
     }
   },
   "environment": {

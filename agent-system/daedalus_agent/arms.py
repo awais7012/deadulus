@@ -29,9 +29,9 @@ from .stages import Budgets, ModelRunner
 from .tools import Toolbox
 from .trace import Tracer, read_events
 
-ARMS = ["A1", "A2", "A3", "A3m", "B", "D", "K1", "K2"]
+ARMS = ["A1", "A2", "A3", "A3m", "B", "D", "K1", "K2", "T", "T0"]
 # K1 uses the same single-shot baseline path as A1 (measurement-only smoke).
-BASELINE_ARMS = ["A1", "A2", "B", "D", "K1", "K2"]
+BASELINE_ARMS = ["A1", "A2", "B", "D", "K1", "K2", "T", "T0"]
 ECOMMERCE_ONLY_ARMS = ["D"]               # D carries the e-commerce sys-domain prompt; B is generic
 # Stage 10: B is the plain no-system-prompt baseline and runs on every site type (that is what
 # makes the pre-registered 15 B runs); only D is e-commerce only.
@@ -164,6 +164,10 @@ def run_arm(opts: RunOpts) -> dict:
             result = _run_k1(state)
         elif opts.arm == "K2":
             result = _run_k2(state)
+        elif opts.arm in ("T", "T0"):
+            # Stage 16: the fixed-template rung (kit + usage sheet; T also gets one example).
+            from . import arm_kit
+            result = arm_kit.run_kit_arm(state, with_example=(opts.arm == "T"))
         elif opts.arm == "A2":
             result = _run_a2(state)
         elif opts.arm == "B":
@@ -670,8 +674,10 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
                              snapshot_id=snap["id"])
 
     # definitive final check to produce dist/ and validity
-    final_oc = checks_mod.check_project(project, template_dir=checks_mod.DEFAULT_TEMPLATE,
-                                        npm=opts.npm, with_runtime=True)
+    final_oc = checks_mod.check_project(
+        project,
+        template_dir=getattr(state, "template_dir", None) or checks_mod.DEFAULT_TEMPLATE,
+        npm=opts.npm, with_runtime=True)
     tracer.event("check_result", agent="controller", context_id="ctx-main", stage="final",
                  build_ok=final_oc.build_ok, gate_ok=final_oc.gate_ok,
                  forbidden_ok=final_oc.forbidden_ok, runtime_ok=final_oc.runtime_ok,

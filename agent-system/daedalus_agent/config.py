@@ -32,6 +32,10 @@ TASKS_DIR = AGENT_DIR / "tasks"
 RUNS_DIR = AGENT_DIR / "runs"
 EVALUATION_AGENT_DIR = REPO_ROOT / "evaluation_agent"
 SMOKE_V2_PATH = EVALUATION_AGENT_DIR / "smoke_v2.py"
+SMOKE_CRUD_PATH = EVALUATION_AGENT_DIR / "smoke_crud.py"
+# Stage 16: the ready-made project kit for arms T/T0 (unzipped byte-for-byte from daedalus-kit.zip;
+# never edited by the harness or by a model).
+KIT_DIR = AGENT_DIR / "templates" / "daedalus-kit"
 # Stage 9a: the baseline sys-domain text (arm D) and the freeze marker.
 SYSTEM_PROMPTS_PATH = REPO_ROOT / "config" / "system_prompts.json"
 FROZEN_PATH = AGENT_DIR / "FROZEN.json"
@@ -238,9 +242,12 @@ def manifest_hashes() -> dict:
         "playbooks": hash_tree(PLAYBOOKS_DIR, "*.md"),
         "playbooks_k1": hash_tree(PLAYBOOKS_K1_DIR, "*.md"),
         "playbooks_k2": hash_tree(PLAYBOOKS_K2_DIR, "*.md"),
+        # Stage 16: the fixed-template kit (arms T/T0) — every file, examples included
+        "kit": hash_tree(KIT_DIR, "**/*"),
         "schemas": hash_tree(SCHEMAS_DIR, "*.json"),
         "tasks": hash_tree(TASKS_DIR, "*.json"),
         "smoke_v2_sha256": smoke,
+        "smoke_crud_sha256": (sha256_file(SMOKE_CRUD_PATH) if SMOKE_CRUD_PATH.exists() else None),
     }
 
 
