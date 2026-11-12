@@ -23,6 +23,10 @@ PLAYBOOKS_DIR = CONFIG_DIR / "playbooks"
 PLAYBOOKS_K1_DIR = CONFIG_DIR / "playbooks_k1"
 K1_RULE_FILES = ["R-assets.md", "R-imports.md", "R-safety.md", "R-state.md",
                  "R-responsive.md", "R-format.md"]
+# Stage 15: the K2 pack — five files, positive phrasing, one worked cart example.
+PLAYBOOKS_K2_DIR = CONFIG_DIR / "playbooks_k2"
+K2_RULE_FILES = ["R-assets.md", "R-imports.md", "R-state.md", "R-safety.md",
+                 "R-layout-format.md"]
 SCHEMAS_DIR = AGENT_DIR / "schemas"
 TASKS_DIR = AGENT_DIR / "tasks"
 RUNS_DIR = AGENT_DIR / "runs"
@@ -233,6 +237,7 @@ def manifest_hashes() -> dict:
         "stages": hash_tree(STAGES_DIR, "*.md"),
         "playbooks": hash_tree(PLAYBOOKS_DIR, "*.md"),
         "playbooks_k1": hash_tree(PLAYBOOKS_K1_DIR, "*.md"),
+        "playbooks_k2": hash_tree(PLAYBOOKS_K2_DIR, "*.md"),
         "schemas": hash_tree(SCHEMAS_DIR, "*.json"),
         "tasks": hash_tree(TASKS_DIR, "*.json"),
         "smoke_v2_sha256": smoke,

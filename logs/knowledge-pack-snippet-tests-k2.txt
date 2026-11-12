@@ -1,0 +1,124 @@
+Stage 15 — K2 knowledge-pack snippet tests (arm K2)
+date: 2026-11-12T09:02:45Z
+scratch app: copied from the starter template runner/.cache/vite-react (untouched);
+             node_modules symlinked from the shared cache
+node/npm: v24.14.1 / 11.11.0
+commands: npm run build (vite build)   npm run lint (oxlint)
+
+Every code line below is copied from config/playbooks_k2/ and assembled into one app:
+  R-imports  -> the hook import
+  R-safety   -> money(), the Boundary class, guarded list with key, empty message
+  R-state    -> the size/cart example (add, remove, count, total) AND the CRUD example
+                (addItem, toggle, rename, removeItem) with a 'N left' counter
+  R-layout-format -> the index.css block (reset, container, auto-fit grid, hover/focus)
+
+--- src/App.jsx (as tested) ---------------------------------------------------------
+import React, { useState } from 'react';
+import { products } from './data';
+
+const money = (n) => '$' + Number(n ?? 0).toFixed(2);
+
+class Boundary extends React.Component {
+  state = { bad: false };
+  static getDerivedStateFromError() { return { bad: true }; }
+  render() { return this.state.bad ? <p>Something went wrong. Please try again later.</p> : this.props.children; }
+}
+
+function Main() {
+  const [size, setSize] = useState('M');
+  const [cart, setCart] = useState([]);
+  const [items, setItems] = useState([]);
+  const [text, setText] = useState('');
+
+  const add = (p) => setCart((c) => {
+    const key = p.id + '-' + size;
+    return c.some((i) => i.key === key)
+      ? c.map((i) => (i.key === key ? { ...i, qty: i.qty + 1 } : i))
+      : [...c, { ...p, key, size, qty: 1 }];
+  });
+  const remove = (key) => setCart((c) => c.filter((i) => i.key !== key));
+  const count = cart.reduce((n, i) => n + i.qty, 0);
+  const total = cart.reduce((s, i) => s + Number(i.price ?? 0) * i.qty, 0);
+
+  const addItem = () => { if (!text.trim()) return; setItems((l) => [...l, { id: Date.now(), text: text.trim(), done: false }]); setText(''); };
+  const toggle = (id) => setItems((l) => l.map((i) => (i.id === id ? { ...i, done: !i.done } : i)));
+  const rename = (id, t) => setItems((l) => l.map((i) => (i.id === id ? { ...i, text: t } : i)));
+  const removeItem = (id) => setItems((l) => l.filter((i) => i.id !== id));
+  const left = items.filter((i) => !i.done).length;
+
+  return (
+    <div className="page">
+      <header className="row"><h1>Coffee</h1><span>Cart ({count})</span><span>{left} left</span></header>
+      <section className="grid">
+        {(products ?? []).map((p) => (
+          <article className="card" key={p.id}>
+            <h2>{p.name}</h2><p>{money(p.price)}</p>
+            <button type="button" onClick={() => add(p)}>Add to cart</button>
+          </article>
+        ))}
+      </section>
+      <section>
+        <div className="row">
+          <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="New item" />
+          <button type="button" onClick={addItem}>Add</button>
+        </div>
+        {(items ?? []).map((i) => (
+          <div key={i.id} className="row">
+            <button type="button" onClick={() => toggle(i.id)}>{i.done ? 'Done' : 'Mark done'}</button>
+            <span>{i.text}</span>
+            <button type="button" onClick={() => rename(i.id, i.text + '!')}>Edit</button>
+            <button type="button" onClick={() => removeItem(i.id)}>Delete</button>
+          </div>
+        ))}
+        {items.length === 0 ? <p>Nothing here yet.</p> : null}
+        <p>Total: {money(total)} {size}</p>
+        <button type="button" onClick={() => setSize('L')}>Size L</button>
+        {cart.map((i) => <button type="button" key={i.key} onClick={() => remove(i.key)}>Remove {i.key}</button>)}
+      </section>
+    </div>
+  );
+}
+
+export default function App() { return <Boundary><Main /></Boundary>; }
+
+--- src/index.css (as tested) ------------------------------------------------------
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; overflow-wrap: anywhere; }
+img, svg, video { max-width: 100%; height: auto; }
+.page { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { transition: background 0.15s, transform 0.15s; cursor: pointer; }
+button:hover { transform: translateY(-1px); }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.card::before { content: ""; display: block; height: 40px; background: linear-gradient(135deg, #c9a27a, #6b4f3a); }
+
+--- npm run build ------------------------------------------------------------------
+
+> vite-react@0.0.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-DAZWRBBF.css    0.63 kB │ gzip:  0.41 kB
+dist/assets/index-p8S9_Bl9.js   222.38 kB │ gzip: 69.72 kB
+
+✓ built in 75ms
+exit code: 0
+
+--- npm run lint (oxlint) ----------------------------------------------------------
+
+> vite-react@0.0.0 lint
+> oxlint
+
+Found 0 warnings and 0 errors.
+Finished in 5ms on 4 files with 104 rules using 8 threads.
+exit code: 0
+
+note: the R-safety snippet names <Main /> without defining it (the rule says 'Main is the
+component that holds your app'). Copied literally it would fail; the assembled app defines
+Main. Logged as a concern in logs/challenges.md rather than editing the rule.

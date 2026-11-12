@@ -1,0 +1,37 @@
+Stage 15 — smoke_crud fixture validation (BEFORE any model run)
+date: 2026-11-12T09:01:54Z
+
+Checker: evaluation_agent/smoke_crud.py (C1..C5). Fixtures are hand-written static apps in
+evaluation_agent/smoke_fixtures/<site>/<good|bad-remove>/index.html.
+
+Expectation: the good app passes EVERY check; the broken one fails ONLY the matching check
+(C2, the remove/undo step) and passes the rest. Each fixture is run twice: CRUD checks only,
+and the full S1-S5 + C1-C5 set (which is what a real run executes — note that S4 clicks every
+button first, so this also proves the CRUD block survives a mutated page).
+
+[OK ] tasks/good (CRUD only) score=5/5 fail=- not_found=-
+      checks: {'C1': 'PASS', 'C2': 'PASS', 'C3': 'PASS', 'C4': 'PASS', 'C5': 'PASS'}
+      details: {'C1': "{'appeared': True, 'items_before': 4, 'items_after': 5}", 'C2': "{'items_before': 5, 'items_after': 4}", 'C3': "{'left_before': {'n': 5, 'snippet': '5 left'}, 'left_after': {'n': 4, 'snippet': '4 left'}", 'C4': "{'base': 5, 'done_filter': 1, 'back_to_all': 5}", 'C5': "{'bad_tokens': [], 'chars': 181}"}
+[OK ] tasks/good (full S1-S5 + C1-C5) score=10/10 fail=- not_found=-
+      checks: {'S1': 'PASS', 'S2': 'PASS', 'S3': 'PASS', 'S4': 'PASS', 'S5': 'PASS', 'C1': 'PASS', 'C2': 'PASS', 'C3': 'PASS', 'C4': 'PASS', 'C5': 'PASS'}
+      details: {'C1': "{'appeared': True, 'items_before': 4, 'items_after': 5}", 'C2': "{'items_before': 5, 'items_after': 4}", 'C3': "{'left_before': {'n': 5, 'snippet': '5 left'}, 'left_after': {'n': 4, 'snippet': '4 left'}", 'C4': "{'base': 5, 'done_filter': 1, 'back_to_all': 5}", 'C5': "{'bad_tokens': [], 'chars': 181}"}
+[OK ] tasks/bad-remove (CRUD only) score=4/5 fail=['C2'] not_found=-
+      checks: {'C1': 'PASS', 'C2': 'FAIL', 'C3': 'PASS', 'C4': 'PASS', 'C5': 'PASS'}
+      details: {'C1': "{'appeared': True, 'items_before': 4, 'items_after': 5}", 'C2': "{'items_before': 5, 'items_after': 5}", 'C3': "{'left_before': {'n': 5, 'snippet': '5 left'}, 'left_after': {'n': 4, 'snippet': '4 left'}", 'C4': "{'base': 5, 'done_filter': 1, 'back_to_all': 5}", 'C5': "{'bad_tokens': [], 'chars': 209}"}
+[OK ] tasks/bad-remove (full S1-S5 + C1-C5) score=9/10 fail=['C2'] not_found=-
+      checks: {'S1': 'PASS', 'S2': 'PASS', 'S3': 'PASS', 'S4': 'PASS', 'S5': 'PASS', 'C1': 'PASS', 'C2': 'FAIL', 'C3': 'PASS', 'C4': 'PASS', 'C5': 'PASS'}
+      details: {'C1': "{'appeared': True, 'items_before': 4, 'items_after': 5}", 'C2': "{'items_before': 5, 'items_after': 5}", 'C3': "{'left_before': {'n': 5, 'snippet': '5 left'}, 'left_after': {'n': 4, 'snippet': '4 left'}", 'C4': "{'base': 5, 'done_filter': 1, 'back_to_all': 5}", 'C5': "{'bad_tokens': [], 'chars': 209}"}
+[OK ] lms/good (CRUD only) score=5/5 fail=- not_found=-
+      checks: {'C1': 'PASS', 'C2': 'PASS', 'C3': 'PASS', 'C4': 'PASS', 'C5': 'PASS'}
+      details: {'C1': "{'before': {'n': 0, 'snippet': 'Enrolled: 0'}, 'after': {'n': 1, 'snippet': 'Enrolled: 1'}", 'C2': "{'baseline': 0, 'after_unenroll': {'n': 0, 'snippet': 'Enrolled: 0'}}", 'C3': "{'seats_before': [2, 2, 5, 4, 3, 1, 6, 2], 'seats_after': [3, 2, 5, 4, 3, 1, 6, 2]}", 'C4': "{'query': 'cof', 'cards_before': 8, 'cards_after': 1}", 'C5': "{'bad_tokens': [], 'chars': 118}"}
+[OK ] lms/good (full S1-S5 + C1-C5) score=10/10 fail=- not_found=-
+      checks: {'S1': 'PASS', 'S2': 'PASS', 'S3': 'PASS', 'S4': 'PASS', 'S5': 'PASS', 'C1': 'PASS', 'C2': 'PASS', 'C3': 'PASS', 'C4': 'PASS', 'C5': 'PASS'}
+      details: {'C1': "{'before': {'n': 1, 'snippet': 'Enrolled: 1'}, 'after': {'n': 2, 'snippet': 'Enrolled: 2'}", 'C2': "{'baseline': 1, 'after_unenroll': {'n': 1, 'snippet': 'Enrolled: 1'}}", 'C3': "{'seats_before': [2, 1, 5, 4, 3, 1, 6, 2], 'seats_after': [3, 1, 5, 4, 3, 1, 6, 2]}", 'C4': "{'query': 'cof', 'cards_before': 8, 'cards_after': 1}", 'C5': "{'bad_tokens': [], 'chars': 118}"}
+[OK ] lms/bad-remove (CRUD only) score=4/5 fail=['C2'] not_found=-
+      checks: {'C1': 'PASS', 'C2': 'FAIL', 'C3': 'PASS', 'C4': 'PASS', 'C5': 'PASS'}
+      details: {'C1': "{'before': {'n': 0, 'snippet': 'Enrolled: 0'}, 'after': {'n': 1, 'snippet': 'Enrolled: 1'}", 'C2': "{'baseline': 0, 'after_unenroll': {'n': 1, 'snippet': 'Enrolled: 1'}}", 'C3': "{'seats_before': [2, 2, 5, 4, 3, 1, 6, 2], 'seats_after': [3, 2, 5, 4, 3, 1, 6, 2]}", 'C4': "{'query': 'cof', 'cards_before': 8, 'cards_after': 1}", 'C5': "{'bad_tokens': [], 'chars': 118}"}
+[OK ] lms/bad-remove (full S1-S5 + C1-C5) score=9/10 fail=['C2'] not_found=-
+      checks: {'S1': 'PASS', 'S2': 'PASS', 'S3': 'PASS', 'S4': 'PASS', 'S5': 'PASS', 'C1': 'PASS', 'C2': 'FAIL', 'C3': 'PASS', 'C4': 'PASS', 'C5': 'PASS'}
+      details: {'C1': "{'before': {'n': 1, 'snippet': 'Enrolled: 1'}, 'after': {'n': 2, 'snippet': 'Enrolled: 2'}", 'C2': "{'baseline': 1, 'after_unenroll': {'n': 2, 'snippet': 'Enrolled: 2'}}", 'C3': "{'seats_before': [2, 1, 5, 4, 3, 1, 6, 2], 'seats_after': [3, 1, 5, 4, 3, 1, 6, 2]}", 'C4': "{'query': 'cof', 'cards_before': 8, 'cards_after': 1}", 'C5': "{'bad_tokens': [], 'chars': 118}"}
+
+exit code of the validator: 0

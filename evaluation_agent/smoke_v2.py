@@ -19,6 +19,8 @@ import threading
 from contextlib import contextmanager
 from pathlib import Path
 
+import smoke_crud  # Stage 15: the add/edit/remove template (same directory)
+
 PASS, FAIL, NF = "PASS", "FAIL", "NOT_FOUND"
 
 ALL_CHECKS = ["S1", "S2", "S3", "S4", "S5", "E-a", "E-b", "E-c"]
@@ -191,7 +193,8 @@ def _clean(s: str) -> str:
 # the runner
 # --------------------------------------------------------------------------- #
 def run_smoke(dist_dir: Path, *, site_type: str = "other",
-              check_ids: list[str] | None = None, timeout_ms: int = 9000) -> dict:
+              check_ids: list[str] | None = None, timeout_ms: int = 9000,
+              task_id: str | None = None) -> dict:
     from playwright.sync_api import sync_playwright
 
     dist_dir = Path(dist_dir)
@@ -272,10 +275,19 @@ def run_smoke(dist_dir: Path, *, site_type: str = "other",
                 if site_type == "ecommerce" and any(c.startswith("E-") for c in applicable):
                     _ecommerce_checks(page, applicable, results, details)
 
+                # Stage 15: the add/edit/remove template (dev-tasks-1, dev-lms-1)
+                if any(c in smoke_crud.CHECKS for c in applicable):
+                    smoke_crud.run(page, applicable, results, details,
+                                   task_id=task_id, site_type=site_type)
+
                 ctx.close()
         finally:
             browser.close()
 
+    # Stage 15: a CRUD check whose element could not be found is NOT_FOUND — neither a pass nor
+    # part of the denominator (the template's rule; the generic S*/E-* checks are unchanged).
+    applicable = [c for c in applicable
+                  if not (c in smoke_crud.CHECKS and results.get(c) == NF)]
     score = sum(1 for c in applicable if results.get(c) == PASS)
     nf = sum(1 for c in applicable if results.get(c) == NF)
     return {

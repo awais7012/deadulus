@@ -100,7 +100,8 @@ def fake_env(tmp_path, monkeypatch):
 
     monkeypatch.setattr(checks, "check_project", fake_check_project)
 
-    def fake_run_smoke(dist_dir, *, site_type="other", check_ids=None, timeout_ms=9000):
+    def fake_run_smoke(dist_dir, *, site_type="other", check_ids=None, timeout_ms=9000,
+                       task_id=None):
         if state["smoke"] is not None:
             return state["smoke"]
         if state["smoke_results"]:

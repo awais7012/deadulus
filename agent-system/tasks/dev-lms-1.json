@@ -1,0 +1,21 @@
+{
+  "id": "dev-lms-1",
+  "set": "dev",
+  "site_type": "lms",
+  "variant_slug": "course-portal",
+  "output_format_ref": "react",
+  "prompt": "Build a small course portal. A header shows the portal name and \"Enrolled: N\". The page lists 8 courses as cards (title, teacher, number of hours, and seats left). A student can press Enroll on a course; the card then shows Enrolled and an Unenroll button, the seats left go down by one and the header count goes up. A course with 0 seats left cannot be enrolled in. A search box filters courses by title. A section \"My courses\" lists the enrolled courses. A toggle Teacher mode lets the user add a new course with a form (title, teacher, hours, seats); the new course appears in the list. Must work on a phone (375 px wide) and on a desktop. No backend: keep everything in the page.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands.",
+  "prompt_sha256": "c2af1aa8cc617ba4ab24bd2d873a6a9db625bb316227cb30e8c3426a3a227173",
+  "checks": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5"
+  ]
+}

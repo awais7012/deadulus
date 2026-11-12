@@ -29,9 +29,9 @@ from .stages import Budgets, ModelRunner
 from .tools import Toolbox
 from .trace import Tracer, read_events
 
-ARMS = ["A1", "A2", "A3", "A3m", "B", "D", "K1"]
+ARMS = ["A1", "A2", "A3", "A3m", "B", "D", "K1", "K2"]
 # K1 uses the same single-shot baseline path as A1 (measurement-only smoke).
-BASELINE_ARMS = ["A1", "A2", "B", "D", "K1"]
+BASELINE_ARMS = ["A1", "A2", "B", "D", "K1", "K2"]
 ECOMMERCE_ONLY_ARMS = ["D"]               # D carries the e-commerce sys-domain prompt; B is generic
 # Stage 10: B is the plain no-system-prompt baseline and runs on every site type (that is what
 # makes the pre-registered 15 B runs); only D is e-commerce only.
@@ -162,6 +162,8 @@ def run_arm(opts: RunOpts) -> dict:
             result = _run_a1(state)
         elif opts.arm == "K1":
             result = _run_k1(state)
+        elif opts.arm == "K2":
+            result = _run_k2(state)
         elif opts.arm == "A2":
             result = _run_a2(state)
         elif opts.arm == "B":
@@ -335,6 +337,16 @@ def _run_a1(state: RunState) -> stages_mod.LoopResult:
 # --------------------------------------------------------------------------- #
 # K1 -- A1 + the Stage 11 knowledge pack (Stage 11, tuning iteration 1)
 # --------------------------------------------------------------------------- #
+def _rulebook_block(base: Path, files) -> str:
+    chunks = ["KNOWLEDGE PACK — follow every rule below"]
+    for name in files:
+        p = base / name
+        body = p.read_text().strip() if p.exists() else ""
+        if body:
+            chunks.append(f"### {name[:-3]}\n{body}")
+    return "\n\n".join(chunks)
+
+
 def k1_rulebook_block() -> str:
     """The knowledge pack: the six rule files in config/playbooks_k1/, one block.
 
@@ -342,13 +354,7 @@ def k1_rulebook_block() -> str:
     Claude (Sonnet 5.5) from evaluation_agent/error-catalog.md + a2-diagnosis.md and is used
     verbatim (see addendum 5).
     """
-    chunks = ["KNOWLEDGE PACK — follow every rule below"]
-    for name in cfg.K1_RULE_FILES:
-        p = cfg.PLAYBOOKS_K1_DIR / name
-        body = p.read_text().strip() if p.exists() else ""
-        if body:
-            chunks.append(f"### {name[:-3]}\n{body}")
-    return "\n\n".join(chunks)
+    return _rulebook_block(cfg.PLAYBOOKS_K1_DIR, cfg.K1_RULE_FILES)
 
 
 def _run_k1(state: RunState) -> stages_mod.LoopResult:
@@ -356,6 +362,23 @@ def _run_k1(state: RunState) -> stages_mod.LoopResult:
     pack = k1_rulebook_block()
     state.tracer.event("playbook_inject", agent="controller", context_id="ctx-main",
                        names=[f"K1:{n[:-3]}" for n in cfg.K1_RULE_FILES],
+                       token_estimate=context_mod.estimate_tokens(pack))
+    system = "\n\n".join([generic_system_prompt(),
+                          playbooks_block(state.route["playbooks"]),
+                          pack])
+    return _single_shot(state, system_prompt=system)
+
+
+def k2_rulebook_block() -> str:
+    """The Stage 15 knowledge pack (K2): five rule files, read only by arm K2."""
+    return _rulebook_block(cfg.PLAYBOOKS_K2_DIR, cfg.K2_RULE_FILES)
+
+
+def _run_k2(state: RunState) -> stages_mod.LoopResult:
+    """K2 = A1 (same router, playbooks and generic prompt) + the always-on K2 pack."""
+    pack = k2_rulebook_block()
+    state.tracer.event("playbook_inject", agent="controller", context_id="ctx-main",
+                       names=[f"K2:{n[:-3]}" for n in cfg.K2_RULE_FILES],
                        token_estimate=context_mod.estimate_tokens(pack))
     system = "\n\n".join([generic_system_prompt(),
                           playbooks_block(state.route["playbooks"]),
@@ -661,7 +684,8 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
     if opts.arm in BASELINE_ARMS and (project / "dist" / "index.html").exists():
         try:
             measure = checks_mod.run_smoke(project / "dist", site_type=state.route["site_type"],
-                                           check_ids=None,
+                                           check_ids=state.opts.task.get("checks"),
+                                           task_id=state.opts.task["id"],
                                            timeout_ms=int(opts.config.smoke.timeout_ms))
             tracer.event("smoke_result", agent="controller", context_id="ctx-main", stage="final",
                          score=measure["score"], applicable=measure["applicable"],
