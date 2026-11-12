@@ -6,6 +6,8 @@ No model calls: the fake runner from conftest drives the T/T0 arms.
 import hashlib
 import json
 import shutil
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -15,6 +17,9 @@ from daedalus_agent import checks as checks_mod
 from daedalus_agent import config as cfg
 from daedalus_agent.trace import read_events
 from tests.test_integration_fake import FENCED
+
+# the smoke suites live in evaluation_agent/ and are imported by bare name
+sys.path.insert(0, str(cfg.EVALUATION_AGENT_DIR))
 
 # the archive's hashes, recorded in logs/methodology-changes.md and MANIFEST
 KIT_SHA256 = {
@@ -231,3 +236,76 @@ def test_the_arm_registry_lists_the_new_arms():
     assert "T" in arms_mod.ARMS and "T0" in arms_mod.ARMS
     assert "T" in arms_mod.BASELINE_ARMS and "T0" in arms_mod.BASELINE_ARMS
     assert "T" not in arms_mod.ECOMMERCE_ONLY_ARMS
+
+
+# --------------------------------------------------------------------------- #
+# smoke_crud v2 (Stage 16b): same assertions, DOM-generic location
+# --------------------------------------------------------------------------- #
+sys_path_note = "v2 lives next to v1 in evaluation_agent/"
+
+
+def test_v2_exists_and_v1_is_untouched():
+    import hashlib
+    ev = cfg.EVALUATION_AGENT_DIR
+    v1 = hashlib.sha256((ev / "smoke_crud.py").read_bytes()).hexdigest()
+    assert v1 == "92fa4cf1b171c97ff6eb820b89153d94a6a9fe504728fd4b5507953b7e310d2d", \
+        "smoke_crud.py (v1) must stay byte-identical: it is what Stages 15 and earlier recorded"
+    import smoke_crud_v2
+    assert smoke_crud_v2.VERSION == "v2"
+    assert smoke_crud_v2.CHECKS == ["C1", "C2", "C3", "C4", "C5"]
+    assert smoke_crud_v2.kind_for("dev-tasks-1") == "tasks"
+    assert smoke_crud_v2.kind_for("dev-lms-1") == "lms"
+    assert smoke_crud_v2.kind_for("dev-ecom-V1") is None
+
+
+def test_crud_version_is_selected_by_config():
+    import smoke_crud as v1
+    import smoke_crud_v2 as v2
+    import smoke_v2
+    assert smoke_v2.crud_module("v1") is v1
+    assert smoke_v2.crud_module("v2") is v2
+    with pytest.raises(ValueError):
+        smoke_v2.crud_module("v3")
+    assert (cfg.load_config().get("smoke") or {}).get("crud_version") == "v2"
+
+
+@pytest.mark.parametrize("site_type,task_id,broken", [
+    ("tasks", "dev-tasks-1", "bad-remove"),
+    ("lms", "dev-lms-1", "bad-remove"),
+])
+def test_v2_gives_the_same_verdicts_as_v1_on_the_stage15_fixtures(site_type, task_id, broken):
+    """v2 must be a strict generalisation of v1 here: good passes everything, broken fails only C2."""
+    smoke_v2 = pytest.importorskip("smoke_v2")
+    import smoke_crud
+    fixtures = cfg.EVALUATION_AGENT_DIR / "smoke_fixtures"
+    ids = list(smoke_crud.CHECKS)
+
+    good = smoke_v2.run_smoke(fixtures / site_type / "good", site_type=site_type, check_ids=ids,
+                              timeout_ms=5000, task_id=task_id, crud_version="v2")
+    assert good["checks"] == {c: "PASS" for c in ids}, good["checks"]
+
+    bad = smoke_v2.run_smoke(fixtures / site_type / broken, site_type=site_type, check_ids=ids,
+                             timeout_ms=5000, task_id=task_id, crud_version="v2")
+    assert bad["checks"].get("C2") == "FAIL", bad["checks"]
+    assert [c for c, v in bad["checks"].items() if v != "PASS"] == ["C2"], bad["checks"]
+
+
+def test_v2_scores_a_kit_built_app(tmp_path):
+    """The regression this whole stage exists for: a kit app must pass every CRUD check."""
+    smoke_v2 = pytest.importorskip("smoke_v2")
+    example = "tasks"
+    task = cfg.load_task("dev-tasks-1")
+    template = arm_kit.build_template(tmp_path)
+    project = tmp_path / "project"
+    checks_mod.prepare_react_project(project, checks_mod.DEFAULT_TEMPLATE)
+    arm_kit.overlay_kit(project)
+    for rel in arm_kit.example_files(example):
+        shutil.copyfile(arm_kit.kit_file(rel), project / "src" / Path(rel).name)
+    (project / "node_modules").symlink_to(
+        __import__("daedalus_agent.sandbox", fromlist=["x"]).ensure_node_modules_cache())
+
+    chk = checks_mod.check_project(project, template_dir=template, with_runtime=True)
+    assert chk.ok, chk.errors
+    res = smoke_v2.run_smoke(project / "dist", site_type="other", check_ids=list(task["checks"]),
+                             timeout_ms=9000, task_id="dev-tasks-1", crud_version="v2")
+    assert res["checks"] == {c: "PASS" for c in task["checks"]}, res["checks"]

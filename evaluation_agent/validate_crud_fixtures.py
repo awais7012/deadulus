@@ -26,21 +26,29 @@ CASES = [
     ("lms", "dev-lms-1", "bad-remove", "C2"),
 ]
 CRUD_ONLY = list(smoke_crud.CHECKS)
+VERSION = "v1"      # set on the command line below
 
 
-def run_case(site_type: str, task_id: str, name: str, check_ids):
+def run_case(site_type: str, task_id: str, name: str, check_ids, version: str = "v1"):
     app = FIXTURES / site_type / name
     return smoke_v2.run_smoke(app, site_type=site_type, check_ids=list(check_ids),
-                              timeout_ms=5000, task_id=task_id)
+                              timeout_ms=5000, task_id=task_id, crud_version=version)
 
 
 def main() -> int:
+    global VERSION
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--version", default="v1", choices=["v1", "v2"])
+    args = ap.parse_args()
+    VERSION = args.version
     lines = []
+    print(f"crud checker version: {VERSION}")
     failures = 0
     for site_type, task_id, name, must_fail in CASES:
         for mode, ids in (("CRUD only", CRUD_ONLY),
                           ("full S1-S5 + C1-C5", ["S1", "S2", "S3", "S4", "S5"] + CRUD_ONLY)):
-            res = run_case(site_type, task_id, name, ids)
+            res = run_case(site_type, task_id, name, ids, VERSION)
             checks = res["checks"]
             bad = [c for c, v in checks.items() if v == "FAIL"]
             nf = [c for c, v in checks.items() if v == "NOT_FOUND"]

@@ -75,3 +75,36 @@ is the CHECKER, not the examples. Evidence gathered after the run above:
 Per the Stage 16 brief ("a correct example failing a smoke check means the checker or the
 integration is wrong: report which check and why, and STOP; do not change any checker"), the
 stage is BLOCKED here, before any model run. No checker was changed.
+
+
+================================================================================
+RESOLUTION (Stage 16, after the blocker): smoke_crud v2 removes the incompatibility
+
+New file evaluation_agent/smoke_crud_v2.py: the SAME C1-C5 assertions with DOM-generic element
+location. It prefers real checkboxes for the done control (and never mistakes a "Done" FILTER tab
+for a toggle), finds a row by walking up from the control (no li/tr/article assumptions), clicks a
+tagged delete control instead of "the first button in the row", accepts both seat word orders
+("3 seats left" and "Seats left: 3"), finds the search box by placeholder/label rather than by
+position, counts every course card whatever its state, and ESTABLISHES the state it needs (two rows
+with a mixed done state; an enrollable card when S4 has enrolled them all) instead of failing on
+state it did not create.
+
+Validated BEFORE any model run (config smoke.crud_version is now v2):
+  * the four Stage-15 fixtures with v2: 8/8 cases, exactly as v1 -- good apps pass every check and
+    the broken ones fail ONLY C2, so v2 is a strict generalisation of v1 on that fixture set;
+  * the five kit examples with v2: 5/5, and every check now runs (tasks 10/10, lms 10/10) where v1
+    gave tasks 8/10 and lms 6/6 with C3+C4 NOT_FOUND.
+
+v1 stays in the tree unmodified and remains the checker recorded for Stage 15 and earlier.
+
+================================================================================
+OFFLINE RE-SCORE of the stored Stage-15 runs with v2 (no model calls; run trees untouched)
+
+  dev-tasks-1   A1 0.9000 -> 1.0000 | B 0.6333 -> 0.7333 | K2 0.9333 -> 0.9333
+  dev-lms-1     A1 0.9259 -> 0.9667 | B 0.7460 -> 0.8333 | K2 0.8042 -> 0.8857
+
+So part of what Stage 15 measured on the two new tasks was a checker artefact, and the Stage-15
+decision is UNCHANGED by the better instrument: K2 is still below A1 on dev-lms-1 (0.8857 vs
+0.9667, -0.081, beyond the 0.05 threshold of condition 3).
+
+Full per-run table: evaluation_agent/smoke-crud-v2-rescore.csv

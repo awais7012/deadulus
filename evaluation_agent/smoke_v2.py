@@ -20,9 +20,20 @@ from contextlib import contextmanager
 from pathlib import Path
 
 try:                      # imported as a top-level module (tests, tools in this directory)
-    import smoke_crud     # Stage 15: the add/edit/remove template
+    import smoke_crud     # Stage 15: the add/edit/remove template (v1)
+    import smoke_crud_v2  # Stage 16: the same checks, DOM-generic (v2)
 except ImportError:       # imported as `evaluation_agent.smoke_v2` — the harness's path
     from . import smoke_crud
+    from . import smoke_crud_v2
+
+CRUD_VERSIONS = {"v1": smoke_crud, "v2": smoke_crud_v2}
+
+
+def crud_module(version: str):
+    """The add/edit/remove template to use. v1 is what Stages 15 and earlier recorded."""
+    if version not in CRUD_VERSIONS:
+        raise ValueError(f"unknown smoke_crud version {version!r}; have {sorted(CRUD_VERSIONS)}")
+    return CRUD_VERSIONS[version]
 
 PASS, FAIL, NF = "PASS", "FAIL", "NOT_FOUND"
 
@@ -197,7 +208,7 @@ def _clean(s: str) -> str:
 # --------------------------------------------------------------------------- #
 def run_smoke(dist_dir: Path, *, site_type: str = "other",
               check_ids: list[str] | None = None, timeout_ms: int = 9000,
-              task_id: str | None = None) -> dict:
+              task_id: str | None = None, crud_version: str = "v1") -> dict:
     from playwright.sync_api import sync_playwright
 
     dist_dir = Path(dist_dir)
@@ -278,10 +289,11 @@ def run_smoke(dist_dir: Path, *, site_type: str = "other",
                 if site_type == "ecommerce" and any(c.startswith("E-") for c in applicable):
                     _ecommerce_checks(page, applicable, results, details)
 
-                # Stage 15: the add/edit/remove template (dev-tasks-1, dev-lms-1)
-                if any(c in smoke_crud.CHECKS for c in applicable):
-                    smoke_crud.run(page, applicable, results, details,
-                                   task_id=task_id, site_type=site_type)
+                # Stage 15/16: the add/edit/remove template (dev-tasks-1, dev-lms-1)
+                crud = crud_module(crud_version)
+                if any(c in crud.CHECKS for c in applicable):
+                    crud.run(page, applicable, results, details,
+                             task_id=task_id, site_type=site_type)
 
                 ctx.close()
         finally:
@@ -289,8 +301,9 @@ def run_smoke(dist_dir: Path, *, site_type: str = "other",
 
     # Stage 15: a CRUD check whose element could not be found is NOT_FOUND — neither a pass nor
     # part of the denominator (the template's rule; the generic S*/E-* checks are unchanged).
+    crud_checks = crud_module(crud_version).CHECKS
     applicable = [c for c in applicable
-                  if not (c in smoke_crud.CHECKS and results.get(c) == NF)]
+                  if not (c in crud_checks and results.get(c) == NF)]
     score = sum(1 for c in applicable if results.get(c) == PASS)
     nf = sum(1 for c in applicable if results.get(c) == NF)
     return {

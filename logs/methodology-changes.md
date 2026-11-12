@@ -787,3 +787,35 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
   FROZEN.json; no test task; no paid model; no arm re-tuned.
 - TESTS: 28 new for this stage; suite 298 pass.
 - DATE: 2026-11-12.
+
+## 2026-11-12 -- Stage 16b: smoke_crud v2 (unblocks arm T), pre-registered in addendum 10
+- PRE-REGISTERED FIRST (before any T/T0 run): `evaluation_agent/dev-sweep-plan-addendum-10.md`,
+  sha256 0c49bb19b8d18bdb77885c47f851bede466a246fbd0717b8d2a1586db12d504e.
+- WHY: addendum 9 stopped the stage because smoke_crud v1 cannot score a kit-built app (rows looked
+  up among li,tr,article; "3 seats left" word order; li/article card headings; a filter test that a
+  one-row page cannot satisfy). The user authorised a versioned checker.
+- NEW `evaluation_agent/smoke_crud_v2.py`: the SAME C1-C5 assertions, DOM-generic location — a row is
+  the nearest ancestor containing exactly one control of that kind; checkboxes win as the done
+  control and a button labelled exactly "Done"/"Completed" is treated as a FILTER tab; the delete
+  control is tagged and clicked directly; both seat word orders; the search box is found by
+  placeholder/label; every course card is counted whatever its state; and the checks ESTABLISH the
+  state they need (two rows with a mixed done/not-done list; an enrollable card when S4 enrolled them
+  all) instead of failing on state they did not create. NOT_FOUND still means "not a pass and not in
+  the denominator".
+- SELECTION: config `smoke.crud_version` = "v2" (agent_config.json). `smoke_v2.run_smoke` takes
+  `crud_version`; `checks.run_smoke` defaults it from the config. **v1 (`smoke_crud.py`) is
+  byte-identical to Stage 15** (sha256 92fa4cf1...) and stays the checker recorded for Stages <= 15.
+- VALIDATED BEFORE ANY MODEL RUN (logs/kit-fixtures.txt): the four Stage-15 fixtures with v2 give
+  8/8, exactly as v1 (good apps pass every check; broken apps fail only C2); the five kit examples
+  with v2 give 5/5 with every check running (tasks 10/10, lms 10/10) where v1 gave tasks 8/10 and
+  lms 6/6 with C3+C4 NOT_FOUND.
+- OFFLINE RE-SCORE of the stored Stage-15 runs (no model calls, run trees untouched,
+  `evaluation_agent/rescore_crud_v2.py` -> smoke-crud-v2-rescore.csv): dev-tasks-1 A1 0.9000->1.0000,
+  B 0.6333->0.7333, K2 0.9333->0.9333; dev-lms-1 A1 0.9259->0.9667, B 0.7460->0.8333,
+  K2 0.8042->0.8857. Part of Stage 15's two new-task reading was a checker artefact; the Stage-15
+  decision is unchanged (K2 still below A1 on dev-lms-1 by 0.081).
+- SCORING BASIS for the T-vs-A1 comparison: T live with v2; A1 re-measured with v2 on the two CRUD
+  cells and unchanged on the rest (no C* checks there). Every comparison is v2-for-v2.
+- TESTS: 5 more for this stage (v1 byte-identical, version selection, v2 == v1 verdicts on the
+  fixtures, and a kit-built app passing every CRUD check end to end). Suite green.
+- DATE: 2026-11-12.

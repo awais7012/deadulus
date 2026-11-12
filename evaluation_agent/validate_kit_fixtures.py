@@ -64,7 +64,10 @@ def ensure_nm_cache() -> Path:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workdir", default=None)
+    ap.add_argument("--crud-version", default="v2", choices=["v1", "v2"])
     args = ap.parse_args()
+    global CRUD_VERSION
+    CRUD_VERSION = args.crud_version
     workdir = Path(args.workdir) if args.workdir else (HERE.parent / "logs" / ".kit-fixtures")
     workdir.mkdir(parents=True, exist_ok=True)
 
@@ -78,7 +81,7 @@ def main() -> int:
         gate = checks_mod.template_default_gate(project, template)
         smoke = smoke_v2.run_smoke(project / "dist", site_type=site_type,
                                    check_ids=list(task["checks"]), timeout_ms=9000,
-                                   task_id=task_id)
+                                   task_id=task_id, crud_version=CRUD_VERSION)
         failed = [c for c, v in smoke["checks"].items() if v != "PASS"]
         ok = chk.ok and not gate["flagged"] and not failed
         failures += 0 if ok else 1

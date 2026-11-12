@@ -18,7 +18,10 @@
     "single_shot": 8192,
     "default": 3072
   },
-  "brief_stop_sequences": ["```", "\n\n"],
+  "brief_stop_sequences": [
+    "```",
+    "\n\n"
+  ],
   "note_brief": "Stage 6: the brief num_predict was 768 and the model used it to emit a whole App.jsx (never a brief). Lowered to 300 and given stop sequences that cut as soon as the model leaves the brief block (a code fence or a blank line). The brief parser is tolerant of trailing text.",
   "use_brief": false,
   "note_use_brief": "Stage 7: the Brief stage is OFF by default (the 7B model ignored the brief instruction and wrote App.jsx). Kept behind this flag so it can be ablated. The planner receives the RAW user request.",
@@ -27,7 +30,15 @@
   "note_generation_mode": "Stage 8: A3/A3m generate in ONE shot (the exact A2 path) and the CONTROLLER drives feedback repair (check + smoke_v2, problem reports, guarded file application, snapshots/rollback). The old model-driven ACTION tool loop is kept as generation_mode=tool_loop but is unmaintained: it failed mechanics in 5 of 5 runs (A3 x3, A3m x2).",
   "repair_mode": "file_rewrite",
   "note_repair_mode": "Stage 9c: 'file_rewrite' (default) asks the model to return whole files; 'line_patch' localizes the exact lines in code and asks the model for ONLY that span, then substitutes it through the same guards. Default stays file_rewrite so nothing else changes; the Stage 9c verification run uses line_patch explicitly.",
-  "tools_enabled": ["write_file", "read_file", "list_files", "check", "run_smoke", "get_playbook", "finish"],
+  "tools_enabled": [
+    "write_file",
+    "read_file",
+    "list_files",
+    "check",
+    "run_smoke",
+    "get_playbook",
+    "finish"
+  ],
   "note_tools_enabled": "Stage 7: edit_file is implemented and tested but OFF by default (the 7B model cannot reproduce exact OLD text). A disabled tool returns REFUSED reason tool_disabled. The protocol block in the code/debug prompts is generated from this list.",
   "request": {
     "stream": false,
@@ -52,9 +63,23 @@
     "max_file_bytes": 61440,
     "max_files": 40,
     "read_max_lines": 120,
-    "write_extensions": [".jsx", ".js", ".css", ".json"],
-    "protected_files": ["src/main.jsx", "index.html", "package.json"],
-    "protected_globs": ["vite.config.js", "vite.config.ts", "vite.config.mjs", "*.lock.json"],
+    "write_extensions": [
+      ".jsx",
+      ".js",
+      ".css",
+      ".json"
+    ],
+    "protected_files": [
+      "src/main.jsx",
+      "index.html",
+      "package.json"
+    ],
+    "protected_globs": [
+      "vite.config.js",
+      "vite.config.ts",
+      "vite.config.mjs",
+      "*.lock.json"
+    ],
     "src_root": "src"
   },
   "context": {
@@ -68,7 +93,12 @@
   },
   "smoke": {
     "timeout_ms": 9000,
-    "viewport_widths": [375, 1280]
+    "viewport_widths": [
+      375,
+      1280
+    ],
+    "crud_version": "v2",
+    "crud_version_note": "v2 = smoke_crud_v2 (DOM-generic). v1 = smoke_crud, what Stages 15 and earlier recorded; addendum 10 pre-registers the switch."
   },
   "batch": {
     "cooldown_seconds": 20

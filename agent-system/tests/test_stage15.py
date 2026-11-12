@@ -157,9 +157,14 @@ def test_fixtures_good_passes_and_broken_fails_the_matching_check(site_type, tas
 
 
 def test_crud_not_found_is_excluded_from_the_applicable_count():
-    """A CRUD check that cannot find its element is neither a pass nor part of the denominator."""
+    """A CRUD check that cannot find its element is neither a pass nor part of the denominator.
+
+    Stage 16 threaded a version through this rule; the rule itself is unchanged, and it now uses
+    whichever checker (v1 or v2) the run selected.
+    """
     src = (cfg.EVALUATION_AGENT_DIR / "smoke_v2.py").read_text()
-    assert "c in smoke_crud.CHECKS and results.get(c) == NF" in src
+    assert "crud_checks = crud_module(crud_version).CHECKS" in src
+    assert "not (c in crud_checks and results.get(c) == NF)" in src
 
 
 def test_smoke_v2_imports_the_crud_template_on_the_harness_path():

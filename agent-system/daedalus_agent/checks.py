@@ -311,11 +311,14 @@ def smoke_problem_report(smoke: dict) -> str:
 # smoke
 # --------------------------------------------------------------------------- #
 def run_smoke(dist_dir: Path, *, site_type: str, check_ids: list[str] | None = None,
-              timeout_ms: int = 9000, task_id: str | None = None) -> dict:
+              timeout_ms: int = 9000, task_id: str | None = None,
+              crud_version: str | None = None) -> dict:
     """Generic smoke checks from evaluation_agent/smoke_v2.py."""
     if str(cfg.REPO_ROOT) not in sys.path:
         sys.path.insert(0, str(cfg.REPO_ROOT))
     from evaluation_agent import smoke_v2
 
-    return smoke_v2.run_smoke(Path(dist_dir), site_type=site_type,
-                              check_ids=check_ids, timeout_ms=timeout_ms, task_id=task_id)
+    if crud_version is None:
+        crud_version = str((cfg.load_config().get("smoke") or {}).get("crud_version", "v1"))
+    return smoke_v2.run_smoke(Path(dist_dir), site_type=site_type, check_ids=check_ids,
+                              timeout_ms=timeout_ms, task_id=task_id, crud_version=crud_version)
