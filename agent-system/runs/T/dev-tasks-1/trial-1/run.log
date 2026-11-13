@@ -1,0 +1,11 @@
+[0001      25ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=T mechanics_only=False
+[0002      25ms router     ctx-main   -       ] router_decision: site_type=other playbooks=['site-generic', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state'] matched=[]
+[0003      45ms controller ctx-main   -       ] playbook_inject: names=['T:KIT-USAGE.md', 'T:examples/tasks'] tokens=777
+[0004      45ms controller ctx-main   -       ] kit_overlay
+[0005      45ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0006      45ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0007  128579ms coder      ctx-main   code    ] model_call_end: call=0001 in=3390 out=1047 done=stop 128526ms est_err=-373
+[0008  132505ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0009  135668ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3156ms
+[0010  141088ms controller ctx-main   final   ] smoke_result: score=10/10 nf=0
+[0011  141095ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None

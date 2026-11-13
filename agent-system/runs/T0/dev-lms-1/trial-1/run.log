@@ -1,0 +1,19 @@
+[0001      26ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=T0 mechanics_only=False
+[0002      27ms router     ctx-main   -       ] router_decision: site_type=other playbooks=['site-generic', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state'] matched=[]
+[0003      46ms controller ctx-main   -       ] playbook_inject: names=['T0:KIT-USAGE.md'] tokens=777
+[0004      46ms controller ctx-main   -       ] kit_overlay
+[0005      46ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0006      46ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0007  180302ms coder      ctx-main   code    ] model_call_end: call=0001 in=2740 out=1836 done=stop 180244ms est_err=-383
+[0008  184026ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0009  184026ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0010  184026ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0011  397759ms coder      ctx-main   code    ] model_call_end: call=0002 in=4619 out=1936 done=stop 213713ms est_err=-707
+[0012  401681ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0013  401682ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0014  401682ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0015  628422ms coder      ctx-main   code    ] model_call_end: call=0003 in=6598 out=1940 done=stop 226711ms est_err=-1020
+[0016  632315ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0017  635549ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=1 3230ms
+[0018  637458ms controller ctx-main   final   ] smoke_result: score=4/6 nf=1
+[0019  637465ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=runtime

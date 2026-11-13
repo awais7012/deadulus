@@ -1,0 +1,21 @@
+[0001      28ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=T0 mechanics_only=False
+[0002      29ms router     ctx-main   -       ] router_decision: site_type=other playbooks=['site-generic', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state'] matched=[]
+[0003      49ms controller ctx-main   -       ] playbook_inject: names=['T0:KIT-USAGE.md'] tokens=777
+[0004      49ms controller ctx-main   -       ] kit_overlay
+[0005      49ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0006      49ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0007  152540ms coder      ctx-main   code    ] model_call_end: call=0001 in=2709 out=1242 done=stop 152480ms est_err=-382
+[0008  156265ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0009  156265ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0010  156265ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0011  242699ms coder      ctx-main   code    ] model_call_end: call=0002 in=4001 out=837 done=stop 86424ms est_err=-590
+[0012  242702ms controller ctx-main   code    ] kit_tamper
+[0013  246379ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0014  246380ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0015  246380ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0016  330187ms coder      ctx-main   code    ] model_call_end: call=0003 in=4888 out=814 done=stop 83796ms est_err=-562
+[0017  330191ms controller ctx-main   code    ] kit_tamper
+[0018  333899ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0019  337072ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=1 3170ms
+[0020  339013ms controller ctx-main   final   ] smoke_result: score=4/6 nf=1
+[0021  339021ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=runtime

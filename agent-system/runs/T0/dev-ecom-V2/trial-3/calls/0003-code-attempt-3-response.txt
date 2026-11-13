@@ -1,0 +1,440 @@
+I apologize for the oversight. The `Art` component is not defined in the provided code. Let's define it in the `kit.jsx` file and then update the `App.jsx` file accordingly.
+
+// filepath: src/kit.jsx
+```jsx
+import React from 'react';
+import { Button, Input, Select, Notice, Empty, Stat, Avatar } from './kit.jsx';
+import { products } from './data';
+
+const Art = ({ emoji, hue, ratio, label }) => (
+  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}>
+    <div style={{ background: `linear-gradient(${hue}deg, #${hue}00, #${hue}FF)`, color: '#fff', fontSize: '2rem', padding: '1rem', borderRadius: '4px' }}>
+      {emoji}
+    </div>
+  </div>
+);
+
+const Button = ({ variant, size, onClick, children }) => (
+  <button
+    onClick={onClick}
+    style={{
+      fontFamily: 'inherit',
+      fontSize: size === 'md' ? '1rem' : '0.8rem',
+      padding: size === 'md' ? '0.5rem 1rem' : '0.3rem 0.6rem',
+      border: variant === 'primary' ? 'none' : `1px solid ${variant === 'danger' ? '#DC2626' : '#E2E8F0'}`,
+      borderRadius: '4px',
+      cursor: 'pointer',
+      backgroundColor: variant === 'primary' ? '#4F46E5' : variant === 'danger' ? '#DC2626' : 'transparent',
+      color: variant === 'primary' ? '#fff' : variant === 'danger' ? '#fff' : '#0F172A',
+      transition: 'background-color 0.3s, color 0.3s',
+    }}
+    onMouseEnter={(e) => e.target.style.backgroundColor === 'transparent' && (e.target.style.backgroundColor = variant === 'primary' ? '#4338CA' : '#B91C1C')}
+    onMouseLeave={(e) => e.target.style.backgroundColor === '#4338CA' && (e.target.style.backgroundColor = '#4F46E5') || e.target.style.backgroundColor === '#B91C1C' && (e.target.style.backgroundColor = '#DC2626')}
+    onFocus={(e) => e.target.style.outline = '2px solid ' + (variant === 'primary' ? '#4338CA' : '#B91C1C')}
+    onBlur={(e) => e.target.style.outline = 'none'}
+  >
+    {children}
+  </button>
+);
+
+const Input = ({ label, value, onChange }) => (
+  <div style={{ marginBottom: '1rem' }}>
+    <label htmlFor={label} style={{ display: 'block', marginBottom: '0.5rem', color: '#64748B' }}>{label}</label>
+    <input
+      id={label}
+      value={value}
+      onChange={onChange}
+      style={{
+        fontFamily: 'inherit',
+        fontSize: '1rem',
+        padding: '0.5rem',
+        border: '1px solid #E2E8F0',
+        borderRadius: '4px',
+        width: '100%',
+      }}
+    />
+  </div>
+);
+
+const Select = ({ label, options, value, onChange }) => (
+  <div style={{ marginBottom: '1rem' }}>
+    <label htmlFor={label} style={{ display: 'block', marginBottom: '0.5rem', color: '#64748B' }}>{label}</label>
+    <select
+      id={label}
+      value={value}
+      onChange={onChange}
+      style={{
+        fontFamily: 'inherit',
+        fontSize: '1rem',
+        padding: '0.5rem',
+        border: '1px solid #E2E8F0',
+        borderRadius: '4px',
+        width: '100%',
+      }}
+    >
+      {options.map((option) => (
+        <option key={option.value} value={option.value}>{option.label}</option>
+      ))}
+    </select>
+  </div>
+);
+
+const Notice = ({ tone, children }) => (
+  <div style={{ padding: '1rem', backgroundColor: tone === 'success' ? '#D1FAE5' : tone === 'danger' ? '#F8D7DA' : '#F3F4F6', borderRadius: '4px', color: tone === 'success' ? '#15803D' : tone === 'danger' ? '#791E1E' : '#4B5563' }}>
+    {children}
+  </div>
+);
+
+const Empty = ({ message }) => (
+  <div style={{ textAlign: 'center', padding: '1rem' }}>
+    {message}
+  </div>
+);
+
+const Stat = ({ label, value }) => (
+  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.5rem 0' }}>
+    <span>{label}</span>
+    <span>{value}</span>
+  </div>
+);
+
+const Avatar = ({ name }) => (
+  <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    {name[0].toUpperCase()}
+  </div>
+);
+
+const Grid = ({ min, children }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${min}rem, 1fr))`, gap: '1rem' }}>
+    {children}
+  </div>
+);
+
+const Stack = ({ gap, children }) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: `${gap}rem` }}>
+    {children}
+  </div>
+);
+
+const Row = ({ gap, between, children }) => (
+  <div style={{ display: 'flex', flexDirection: 'row', gap: `${gap}rem`, justifyContent: between ? 'space-between' : 'flex-start' }}>
+    {children}
+  </div>
+);
+
+const Card = ({ hover, flush, children }) => (
+  <div
+    style={{
+      backgroundColor: hover ? 'var(--surface)' : 'var(--bg)',
+      border: hover ? '1px solid var(--border)' : 'none',
+      borderRadius: '4px',
+      padding: flush ? '0' : '1rem',
+      boxShadow: hover ? '0 2px 4px rgba(0, 0, 0, 0.1)' : 'none',
+      transition: 'box-shadow 0.3s',
+    }}
+    onMouseEnter={(e) => hover && (e.target.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.1)')}
+    onMouseLeave={(e) => hover && (e.target.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.1)')}
+  >
+    {children}
+  </div>
+);
+
+const Badge = ({ tone, children }) => (
+  <div style={{ padding: '0.25rem 0.5rem', backgroundColor: tone === 'success' ? '#D1FAE5' : tone === 'danger' ? '#F8D7DA' : '#F3F4F6', borderRadius: '4px', color: tone === 'success' ? '#15803D' : tone === 'danger' ? '#791E1E' : '#4B5563' }}>
+    {children}
+  </div>
+);
+
+const Header = ({ brand, links, right }) => (
+  <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1rem 0', backgroundColor: 'var(--bg)' }}>
+    <div style={{ display: 'flex', alignItems: 'center' }}>
+      <h1 style={{ margin: 0, color: '#0F172A' }}>{brand}</h1>
+      <nav style={{ display: 'flex', gap: '1rem', marginLeft: '1rem' }}>
+        {links.map((link) => (
+          <a key={link.label} href={link.href} style={{ color: link.active ? '#4F46E5' : '#64748B', textDecoration: 'none' }}>
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center' }}>
+      {right}
+    </div>
+  </header>
+);
+
+const CartButton = ({ count, onClick }) => (
+  <button onClick={onClick} style={{ padding: '0.5rem 1rem', border: '1px solid var(--border)', borderRadius: '4px', cursor: 'pointer', backgroundColor: 'var(--bg)', color: '#0F172A' }}>
+    Cart ({count})
+  </button>
+);
+
+const Hero = ({ title, subtitle, actions, art }) => (
+  <section style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem 0', backgroundColor: 'var(--bg)' }}>
+    <h1 style={{ fontSize: '3rem', lineHeight: '1.2', marginBottom: '1rem' }}>{title}</h1>
+    <p style={{ fontSize: '1.5rem', lineHeight: '1.2', marginBottom: '1rem' }}>{subtitle}</p>
+    <div style={{ display: 'flex', gap: '1rem' }}>
+      {actions.map((action) => (
+        <Button key={action.label} onClick={action.onClick} variant="primary">
+          {action.label}
+        </Button>
+      ))}
+    </div>
+    {art}
+  </section>
+);
+
+const Section = ({ id, title, subtitle, children }) => (
+  <section id={id} style={{ padding: '2rem 0', backgroundColor: 'var(--bg)' }}>
+    <h2 style={{ fontSize: '2rem', lineHeight: '1.2', marginBottom: '1rem' }}>{title}</h2>
+    <p style={{ fontSize: '1.125rem', lineHeight: '1.2', marginBottom: '1rem' }}>{subtitle}</p>
+    {children}
+  </section>
+);
+
+const CartPanel = ({ cart, onCheckout }) => {
+  const total = Object.values(cart).reduce((acc, item) => acc + item.qty * item.price, 0);
+
+  return (
+    <div style={{ position: 'fixed', right: 0, top: 0, width: '300px', height: '100vh', backgroundColor: 'var(--bg)', boxShadow: '0 0 10px rgba(0, 0, 0, 0.1)', padding: '1rem', overflowY: 'auto' }}>
+      <h3 style={{ fontSize: '1.5rem', lineHeight: '1.2', marginBottom: '1rem' }}>Cart</h3>
+      {Object.values(cart).map((item) => (
+        <div key={item.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px solid var(--border)' }}>
+          <div>
+            <h4 style={{ margin: 0, fontSize: '1.125rem', lineHeight: '1.2' }}>{item.name}</h4>
+            <p style={{ margin: 0, fontSize: '0.875rem', lineHeight: '1.2', color: '#64748B' }}>{item.size}</p>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <QuantityControl value={item.qty} onChange={(qty) => onCheckout(item.id, qty)} />
+            <Button onClick={() => onCheckout(item.id, 0)} variant="danger">Remove</Button>
+          </div>
+        </div>
+      ))}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.5rem 0', borderTop: '1px solid var(--border)' }}>
+        <span>Total</span>
+        <span>${total.toFixed(2)}</span>
+      </div>
+      <Button onClick={() => onCheckout()} variant="primary">Checkout</Button>
+    </div>
+  );
+};
+
+const QuantityControl = ({ value, onChange }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+    <button onClick={() => onChange(value - 1)} disabled={value <= 1} style={{ padding: '0.25rem 0.5rem', border: '1px solid var(--border)', borderRadius: '4px', cursor: 'pointer', backgroundColor: 'var(--bg)', color: '#0F172A' }}>
+      -
+    </button>
+    <input
+      type="number"
+      value={value}
+      onChange={(e) => onChange(parseInt(e.target.value))}
+      style={{ padding: '0.25rem', border: '1px solid var(--border)', borderRadius: '4px', width: '2rem', textAlign: 'center' }}
+    />
+    <button onClick={() => onChange(value + 1)} style={{ padding: '0.25rem 0.5rem', border: '1px solid var(--border)', borderRadius: '4px', cursor: 'pointer', backgroundColor: 'var(--bg)', color: '#0F172A' }}>
+      +
+    </button>
+  </div>
+);
+
+export { Art, Button, Input, Select, Notice, Empty, Stat, Avatar, Grid, Stack, Row, Card, Badge, Header, CartButton, Hero, Section, CartPanel, QuantityControl };
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { Page, Header, CartButton, Hero, Section, Grid, Card, Button, Input, Select, CartPanel, QuantityControl } from './kit.jsx';
+import { products } from './data';
+
+const App = () => {
+  const [cart, setCart] = useState({});
+  const [selectedSize, setSelectedSize] = useState(null);
+
+  const addToCart = (product) => {
+    if (!selectedSize) {
+      alert('Please select a size');
+      return;
+    }
+    setCart((prevCart) => ({
+      ...prevCart,
+      [product.id]: { ...prevCart[product.id], size: selectedSize, qty: (prevCart[product.id]?.qty || 0) + 1 },
+    }));
+  };
+
+  const removeFromCart = (productId) => {
+    setCart((prevCart) => {
+      const newCart = { ...prevCart };
+      delete newCart[productId];
+      return newCart;
+    });
+  };
+
+  const updateCartQty = (productId, qty) => {
+    setCart((prevCart) => ({
+      ...prevCart,
+      [productId]: { ...prevCart[product.id], qty: qty },
+    }));
+  };
+
+  const total = Object.values(cart).reduce((acc, item) => acc + item.qty * item.price, 0);
+
+  return (
+    <Page theme="calm-indigo">
+      <Header brand="Sneaker Store" right={<CartButton count={Object.keys(cart).length} onClick={() => {}} />} />
+      <Hero title="Welcome to Sneaker Store" subtitle="Find the best sneakers at unbeatable prices" actions={[{ label: 'Shop Now', onClick: () => {} }]} art={<Art emoji="👟" hue={0} ratio={1} />} />
+      <Section id="products" title="Featured Sneakers" subtitle="Explore our latest collection">
+        <Grid min={2}>
+          {products.map((product) => (
+            <Card key={product.id}>
+              <Art emoji={product.emoji} hue={0} ratio={1} />
+              <div>
+                <h3>{product.name}</h3>
+                <p>{product.brand}</p>
+                <p>${product.price.toFixed(2)}</p>
+                <Select
+                  label="Size"
+                  options={product.sizes.map((size) => ({ label: size, value: size }))}
+                  value={selectedSize}
+                  onChange={(size) => setSelectedSize(size)}
+                />
+                <Button variant="primary" onClick={() => addToCart(product)}>
+                  Add to Cart
+                </Button>
+              </div>
+            </Card>
+          ))}
+        </Grid>
+      </Section>
+      <CartPanel cart={cart} onCheckout={() => {}}>
+        <Notice tone="success">Thank you for your order!</Notice>
+      </CartPanel>
+    </Page>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h1, h2, h3 {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:active {
+  background-color: var(--primary);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--primary);
+}
+
+button.primary {
+  background-color: var(--primary);
+  border: none;
+}
+
+button.primary:hover {
+  background-color: var(--primary-hover);
+}
+
+button.primary:active {
+  background-color: var(--primary);
+}
+
+button.primary:focus-visible {
+  outline: 2px solid var(--primary);
+}
+
+button.danger {
+  background-color: var(--danger);
+  border: none;
+}
+
+button.danger:hover {
+  background-color: var(--danger-hover);
+}
+
+button.danger:active {
+  background-color: var(--danger);
+}
+
+button.danger:focus-visible {
+  outline: 2px solid var(--danger);
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--primary);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+```
+
+This should resolve the error and provide a complete e-commerce storefront for a sneaker store.

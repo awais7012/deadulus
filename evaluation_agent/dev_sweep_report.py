@@ -23,7 +23,7 @@ REPO = HERE.parent
 RUNS_ROOT = REPO / "agent-system" / "runs"
 CSV_PATH = HERE / "dev-sweep-results.csv"
 TRIAL_DIR_RE = re.compile(r"^trial-(\d+)$")
-SWEEP_ARMS = ["B", "D", "A1", "A2", "K1", "K2"]   # K1/K2 = the knowledge-pack arms
+SWEEP_ARMS = ["B", "D", "A1", "A2", "K1", "K2", "T", "T0"]  # K1/K2 packs, T/T0 kit arms
 
 COLUMNS = ["arm", "task_id", "site_type", "trial", "set", "status", "valid",
            "smoke_fraction", "smoke_score", "smoke_applicable", "smoke_not_found",

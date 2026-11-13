@@ -1,0 +1,114 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "dev-tasks-1",
+  "prompt_type": "react",
+  "prompt_sha256": "aaa1e0111fe44ba51f4e27244330b3098ac4a37631f73ef1917f2650752ac3d0",
+  "trial": 3,
+  "seed": 3,
+  "attempts_used": 3,
+  "passed": false,
+  "outcome": "FAIL",
+  "flagged": true,
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "runtime",
+      "done_reason": "stop",
+      "eval_count": 1304,
+      "prompt_eval_count": 2709,
+      "wall_seconds": 121.581,
+      "extraction_ok": true,
+      "files": [
+        "src/data.js",
+        "src/App.jsx",
+        "src/index.css"
+      ],
+      "kit_tamper": [],
+      "ollama_version": "0.40.15"
+    },
+    {
+      "attempt": 2,
+      "check_ok": false,
+      "stage": "runtime",
+      "done_reason": "stop",
+      "eval_count": 699,
+      "prompt_eval_count": 4055,
+      "wall_seconds": 70.904,
+      "extraction_ok": true,
+      "files": [
+        "src/App.jsx"
+      ],
+      "kit_tamper": [],
+      "ollama_version": "0.40.15"
+    },
+    {
+      "attempt": 3,
+      "check_ok": false,
+      "stage": "runtime",
+      "done_reason": "stop",
+      "eval_count": 704,
+      "prompt_eval_count": 4796,
+      "wall_seconds": 72.375,
+      "extraction_ok": true,
+      "files": [
+        "src/App.jsx"
+      ],
+      "kit_tamper": [],
+      "ollama_version": "0.40.15"
+    }
+  ],
+  "finished_at": "2026-11-13T09:33:39.387+00:00",
+  "experiment": "daedalus-agent",
+  "arm": "T0",
+  "task_id": "dev-tasks-1",
+  "status": "FAIL",
+  "failure_stage": "runtime",
+  "flags": {
+    "mechanics_only": false
+  },
+  "ollama_version": "0.40.15",
+  "tokens": {
+    "in": 11560,
+    "out": 2707
+  },
+  "wall_seconds": 280.987,
+  "gate": {
+    "template_default_flagged": null,
+    "stage": "runtime"
+  },
+  "site_type": "other",
+  "playbooks": [
+    "site-generic",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state"
+  ],
+  "set": "dev",
+  "generation_mode": "oneshot",
+  "repair_mode": "file_rewrite",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "valid": false,
+  "smoke_score": 4,
+  "smoke_applicable": 6,
+  "smoke_fraction": 0.6667,
+  "smoke_pass": false,
+  "smoke_not_found": 1,
+  "model_calls": 3,
+  "tool_actions": 0,
+  "repair_rounds": 2,
+  "rollbacks": 0,
+  "finished": false,
+  "ollama_version_pin": "0.40.15",
+  "trace": "trace.jsonl",
+  "summary": "summary.json"
+}

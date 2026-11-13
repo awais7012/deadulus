@@ -1,0 +1,277 @@
+// filepath: src/data.js
+```js
+export const books = [
+  { id: 1, title: 'To Kill a Mockingbird', author: 'Harper Lee', genre: 'Classic', rating: 4.5, price: 12.99, image: '📚' },
+  { id: 2, title: '1984', author: 'George Orwell', genre: 'Dystopian', rating: 4.2, price: 9.99, image: '📚' },
+  { id: 3, title: 'The Great Gatsby', author: 'F. Scott Fitzgerald', genre: 'Classic', rating: 4.3, price: 14.99, image: '📚' },
+  { id: 4, title: 'Pride and Prejudice', author: 'Jane Austen', genre: 'Romance', rating: 4.4, price: 11.99, image: '📚' },
+  { id: 5, title: 'The Catcher in the Rye', author: 'J.D. Salinger', genre: 'Classic', rating: 4.1, price: 10.99, image: '📚' },
+  { id: 6, title: 'The Hobbit', author: 'J.R.R. Tolkien', genre: 'Fantasy', rating: 4.6, price: 15.99, image: '📚' },
+  { id: 7, title: 'The Lord of the Rings', author: 'J.R.R. Tolkien', genre: 'Fantasy', rating: 4.7, price: 20.99, image: '📚' },
+  { id: 8, title: 'The Shining', author: 'Stephen King', genre: 'Horror', rating: 4.0, price: 13.99, image: '📚' },
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { Page, Header, CartButton, Hero, Section, Grid, ProductCard, Tabs, Input, Button, CartPanel, Modal, Footer, Art, useCart, useFilter } from './kit.jsx';
+import { books } from './data';
+
+export default function App() {
+  const cart = useCart();
+  const [query, setQuery] = useState('');
+  const [sortByPrice, setSortByPrice] = useState(false);
+  const [showCart, setShowCart] = useState(false);
+
+  const visibleBooks = useFilter(books, query, ['title', 'author']);
+  const sortedBooks = sortByPrice ? [...visibleBooks].sort((a, b) => a.price - b.price) : visibleBooks;
+
+  return (
+    <Page theme="calm-indigo">
+      <Header
+        brand="Bookstore"
+        links={[{ label: 'Shop', href: '#shop' }, { label: 'About', href: '#about' }]}
+        right={<CartButton count={cart.count} onClick={() => setShowCart(true)} />}
+      />
+      <Hero
+        title="Welcome to Our Bookstore"
+        subtitle="Find your next great read."
+        actions={<Button onClick={() => document.getElementById('shop').scrollIntoView()}>Shop now</Button>}
+        art={<Art emoji="📚" hue={210} ratio="16 / 9" label="Books" />}
+      />
+      <Section id="shop" title="Shop" subtitle="Explore our wide selection of books.">
+        <div className="stack">
+          <Input label="Search" placeholder="Search books" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <Button variant="primary" onClick={() => setSortByPrice(!sortByPrice)}>
+            {sortByPrice ? 'Sort by Price (Low to High)' : 'Sort by Price (High to Low)'}
+          </Button>
+          <Grid min={200}>
+            {sortedBooks.length === 0 ? (
+              <Empty message="No books match your search." />
+            ) : (
+              <Grid min={220}>
+                {sortedBooks.map((book) => (
+                  <ProductCard key={book.id} product={book} onAdd={(prod) => cart.add(prod)} />
+                ))}
+              </Grid>
+            )}
+          </Grid>
+        </div>
+      </Section>
+      <Section id="about" title="About">
+        <p className="muted">Welcome to our bookstore. We offer a wide selection of books for all tastes.</p>
+      </Section>
+      <Footer>© Bookstore. Free returns within 30 days.</Footer>
+      <Modal open={showCart} title="Your Cart" onClose={() => setShowCart(false)}>
+        <CartPanel cart={cart} title="Items" onCheckout={() => { cart.clear(); setShowCart(false) }} />
+      </Modal>
+    </Page>
+  );
+}
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.stack {
+  gap: 1rem;
+}
+
+.stack > * {
+  margin-top: 0;
+}
+
+.stack > *:first-child {
+  margin-top: 1rem;
+}
+
+.stack > *:last-child {
+  margin-bottom: 1rem;
+}
+
+.stack > *:not(:first-child):not(:last-child) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)):not(:nth-child(26)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)):not(:nth-child(26)):not(:nth-child(27)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)):not(:nth-child(26)):not(:nth-child(27)):not(:nth-child(28)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)):not(:nth-child(26)):not(:nth-child(27)):not(:nth-child(28)):not(:nth-child(29)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)):not(:nth-child(26)):not(:nth-child(27)):not(:nth-child(28)):not(:nth-child(29)):not(:nth-child(30)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)):not(:nth-child(26)):not(:nth-child(27)):not(:nth-child(28)):not(:nth-child(29)):not(:nth-child(30)):not(:nth-child(31)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)):not(:nth-child(26)):not(:nth-child(27)):not(:nth-child(28)):not(:nth-child(29)):not(:nth-child(30)):not(:nth-child(31)):not(:nth-child(32)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)):not(:nth-child(26)):not(:nth-child(27)):not(:nth-child(28)):not(:nth-child(29)):not(:nth-child(30)):not(:nth-child(31)):not(:nth-child(32)):not(:nth-child(33)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)):not(:nth-child(26)):not(:nth-child(27)):not(:nth-child(28)):not(:nth-child(29)):not(:nth-child(30)):not(:nth-child(31)):not(:nth-child(32)):not(:nth-child(33)):not(:nth-child(34)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)):not(:nth-child(26)):not(:nth-child(27)):not(:nth-child(28)):not(:nth-child(29)):not(:nth-child(30)):not(:nth-child(31)):not(:nth-child(32)):not(:nth-child(33)):not(:nth-child(34)):not(:nth-child(35)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)):not(:nth-child(26)):not(:nth-child(27)):not(:nth-child(28)):not(:nth-child(29)):not(:nth-child(30)):not(:nth-child(31)):not(:nth-child(32)):not(:nth-child(33)):not(:nth-child(34)):not(:nth-child(35)):not(:nth-child(36)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)):not(:nth-child(26)):not(:nth-child(27)):not(:nth-child(28)):not(:nth-child(29)):not(:nth-child(30)):not(:nth-child(31)):not(:nth-child(32)):not(:nth-child(33)):not(:nth-child(34)):not(:nth-child(35)):not(:nth-child(36)):not(:nth-child(37)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)):not(:nth-child(26)):not(:nth-child(27)):not(:nth-child(28)):not(:nth-child(29)):not(:nth-child(30)):not(:nth-child(31)):not(:nth-child(32)):not(:nth-child(33)):not(:nth-child(34)):not(:nth-child(35)):not(:nth-child(36)):not(:nth-child(37)):not(:nth-child(38)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)):not(:nth-child(24)):not(:nth-child(25)):not(:nth-child(26)):not(:nth-child(27)):not(:nth-child(28)):not(:nth-child(29)):not(:nth-child(30)):not(:nth-child(31)):not(:nth-child(32)):not(:nth-child(33)):not(:nth-child(34)):not(:nth-child(35)):not(:nth-child(36)):not(:nth-child(37)):not(:nth-child(38)):not(:nth-child(39)) {
+  margin: 0;
+}
+
+.stack > *:not(:first-child):not(:last-child):not(:only-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(2

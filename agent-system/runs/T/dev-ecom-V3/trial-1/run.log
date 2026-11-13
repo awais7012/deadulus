@@ -1,0 +1,20 @@
+[0001      27ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=T mechanics_only=False
+[0002      27ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price', 'order']
+[0003      47ms controller ctx-main   -       ] playbook_inject: names=['T:KIT-USAGE.md', 'T:examples/ecommerce'] tokens=777
+[0004      47ms controller ctx-main   -       ] kit_overlay
+[0005      47ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0006      47ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0007  143889ms coder      ctx-main   code    ] model_call_end: call=0001 in=4169 out=1491 done=stop 143833ms est_err=-455
+[0008  144467ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0009  144467ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0010  144467ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0011  436663ms coder      ctx-main   code    ] model_call_end: call=0002 in=5827 out=2692 done=stop 292184ms est_err=-835
+[0012  436667ms controller ctx-main   code    ] kit_tamper
+[0013  437127ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0014  437127ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0015  437127ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0016  738646ms coder      ctx-main   code    ] model_call_end: call=0003 in=8686 out=2692 done=stop 301507ms est_err=-986
+[0017  738650ms controller ctx-main   code    ] kit_tamper
+[0018  739122ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0019  739436ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 312ms
+[0020  739442ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=build

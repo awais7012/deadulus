@@ -1,0 +1,104 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "dev-tasks-1",
+  "prompt_type": "react",
+  "prompt_sha256": "aaa1e0111fe44ba51f4e27244330b3098ac4a37631f73ef1917f2650752ac3d0",
+  "trial": 2,
+  "seed": 2,
+  "attempts_used": 2,
+  "passed": true,
+  "outcome": "PASS",
+  "flagged": false,
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "runtime",
+      "done_reason": "stop",
+      "eval_count": 1695,
+      "prompt_eval_count": 2709,
+      "wall_seconds": 158.849,
+      "extraction_ok": true,
+      "files": [
+        "src/data.js",
+        "src/App.jsx",
+        "src/index.css"
+      ],
+      "kit_tamper": [],
+      "ollama_version": "0.40.15"
+    },
+    {
+      "attempt": 2,
+      "check_ok": true,
+      "stage": "ok",
+      "done_reason": "stop",
+      "eval_count": 3640,
+      "prompt_eval_count": 4447,
+      "wall_seconds": 380.682,
+      "extraction_ok": true,
+      "files": [
+        "src/App.jsx",
+        "src/data.js",
+        "src/index.css",
+        "src/kit.jsx"
+      ],
+      "kit_tamper": [
+        "src/kit.jsx"
+      ],
+      "ollama_version": "0.40.15"
+    }
+  ],
+  "finished_at": "2026-11-13T09:28:38.390+00:00",
+  "experiment": "daedalus-agent",
+  "arm": "T0",
+  "task_id": "dev-tasks-1",
+  "status": "PASS",
+  "failure_stage": "runtime",
+  "flags": {
+    "mechanics_only": false
+  },
+  "ollama_version": "0.40.15",
+  "tokens": {
+    "in": 7156,
+    "out": 5335
+  },
+  "wall_seconds": 554.906,
+  "gate": {
+    "template_default_flagged": null,
+    "stage": "ok"
+  },
+  "site_type": "other",
+  "playbooks": [
+    "site-generic",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state"
+  ],
+  "set": "dev",
+  "generation_mode": "oneshot",
+  "repair_mode": "file_rewrite",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "valid": true,
+  "smoke_score": 6,
+  "smoke_applicable": 7,
+  "smoke_fraction": 0.8571,
+  "smoke_pass": false,
+  "smoke_not_found": 0,
+  "model_calls": 2,
+  "tool_actions": 0,
+  "repair_rounds": 1,
+  "rollbacks": 0,
+  "finished": true,
+  "ollama_version_pin": "0.40.15",
+  "trace": "trace.jsonl",
+  "summary": "summary.json"
+}

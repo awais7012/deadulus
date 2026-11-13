@@ -1,0 +1,13 @@
+[0001      40ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=T mechanics_only=False
+[0002      40ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      55ms controller ctx-main   -       ] playbook_inject: names=['T:KIT-USAGE.md', 'T:examples/ecommerce'] tokens=777
+[0004      55ms controller ctx-main   -       ] kit_overlay
+[0005      55ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0006      55ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0007  328162ms coder      ctx-main   code    ] model_call_end: call=0001 in=4175 out=3277 done=stop 328085ms est_err=-453
+[0008  328168ms controller ctx-main   code    ] kit_tamper
+[0009  328168ms controller ctx-main   code    ] kit_tamper
+[0010  332048ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0011  335213ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3162ms
+[0012  341670ms controller ctx-main   final   ] smoke_result: score=6/8 nf=1
+[0013  341680ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None

@@ -1,0 +1,1306 @@
+```jsx
+// filepath: src/App.jsx
+import { useState } from 'react'
+import { Page, Header, Section, Card, Row, Input, Button, Tabs, InlineEdit, Empty, Badge, Footer, useCollection } from './kit.jsx'
+import { starterTasks, filters } from './data'
+
+export default function App() {
+  const tasks = useCollection(starterTasks)
+  const [text, setText] = useState('')
+  const [filter, setFilter] = useState('All')
+
+  const left = tasks.items.filter((t) => !t.done).length
+  const visible = tasks.items.filter((t) => (filter === 'All' ? true : filter === 'Active' ? !t.done : t.done))
+
+  const addTask = (e) => {
+    e.preventDefault()
+    if (!text.trim()) return
+    tasks.add({ text: text.trim(), done: false })
+    setText('')
+  }
+
+  return (
+    <Page theme="forest-green">
+      <Header brand="TeamTasks" right={<Badge>{left} left</Badge>} />
+      <Section title="Today" subtitle="Add, finish, edit and remove tasks.">
+        <div className="stack">
+          <Card>
+            <form className="row" onSubmit={addTask}>
+              <div style={{ flex: '1 1 12rem' }}>
+                <Input label="New task" placeholder="What needs doing?" value={text} onChange={(e) => setText(e.target.value)} />
+              </div>
+              <Button type="submit">Add</Button>
+            </form>
+          </Card>
+          <Tabs items={filters} value={filter} onChange={setFilter} />
+          <Card>
+            {visible.length === 0 ? (
+              <Empty message="No tasks here. Add one above." />
+            ) : (
+              visible.map((t) => (
+                <div className={'line' + (t.done ? ' done' : '')} key={t.id}>
+                  <div className="line-main">
+                    <input
+                      type="checkbox"
+                      aria-label={'Mark done: ' + t.text}
+                      checked={t.done}
+                      onChange={() => tasks.toggle(t.id)}
+                    />
+                    <InlineEdit value={t.text} onSave={(v) => tasks.update(t.id, { text: v })} />
+                  </div>
+                  <Button variant="danger" size="sm" onClick={() => tasks.remove(t.id)}>Delete</Button>
+                </div>
+              ))
+            )}
+          </Card>
+        </div>
+      </Section>
+      <Footer>{left} of {tasks.items.length} tasks left</Footer>
+    </Page>
+  )
+}
+```
+
+```js
+// filepath: src/data.js
+export const starterTasks = [
+  { id: 1, text: 'Plan the sprint', done: false },
+  { id: 2, text: 'Review pull requests', done: true },
+  { id: 3, text: 'Write release notes', done: false },
+  { id: 4, text: 'Book team lunch', done: false },
+]
+
+export const filters = ['All', 'Active', 'Done']
+```
+
+```css
+/* filepath: src/index.css */
+:root {
+  --bg: #F6F8F5;
+  --surface: #FFFFFF;
+  --text: #14231A;
+  --muted: #5F7367;
+  --border: #DCE5DD;
+  --primary: #2F7D4F;
+  --primary-hover: #25663F;
+  --accent: #CA8A04;
+  --danger: #B91C1C;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.line-main {
+  display: flex;
+  align-items: center;
+}
+
+.line-main input[type="checkbox"] {
+  margin-right: 0.5rem;
+}
+
+.line-main input[type="checkbox"]:checked + div {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.line button {
+  margin-left: 0.5rem;
+}
+
+.line.done button {
+  display: none;
+}
+
+.line.done input[type="checkbox"] {
+  pointer-events: none;
+}
+
+.line.done input[type="checkbox"]:checked + div {
+  color: var(--muted);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.line.done input[type="checkbox"]:checked + div::after {
+  content: 'Done';
+  margin-left

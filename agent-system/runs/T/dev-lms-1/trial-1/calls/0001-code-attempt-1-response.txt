@@ -1,0 +1,190 @@
+// filepath: src/data.js
+```js
+export const courses = [
+  { id: 1, title: 'Introduction to React', teacher: 'Jane Doe', hours: 10, seats: 20 },
+  { id: 2, title: 'Advanced JavaScript', teacher: 'John Smith', hours: 15, seats: 15 },
+  { id: 3, title: 'Web Development Fundamentals', teacher: 'Emily White', hours: 8, seats: 30 },
+  { id: 4, title: 'Responsive Web Design', teacher: 'Michael Brown', hours: 12, seats: 10 },
+  { id: 5, title: 'Frontend Development with Vue', teacher: 'Sarah Lee', hours: 14, seats: 25 },
+  { id: 6, title: 'Backend Development with Node.js', teacher: 'David Kim', hours: 16, seats: 5 },
+  { id: 7, title: 'Full Stack Development', teacher: 'Laura Chen', hours: 20, seats: 18 },
+  { id: 8, title: 'DevOps and CI/CD', teacher: 'James Park', hours: 18, seats: 22 },
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { Page, Header, Section, Card, Row, Input, Button, Tabs, InlineEdit, Empty, Badge, Footer, useCollection } from './kit.jsx';
+import { courses } from './data';
+
+export default function App() {
+  const [search, setSearch] = useState('');
+  const [teacherMode, setTeacherMode] = useState(false);
+  const [newCourse, setNewCourse] = useState({ title: '', teacher: '', hours: '', seats: '' });
+  const [enrolled, setEnrolled] = useState([]);
+
+  const filteredCourses = courses.filter(course => course.title.toLowerCase().includes(search.toLowerCase()));
+
+  const enroll = (course) => {
+    if (course.seats > 0) {
+      setEnrolled([...enrolled, course]);
+      setCourses(courses.map(c => c.id === course.id ? { ...c, seats: c.seats - 1 } : c));
+    }
+  };
+
+  const unenroll = (course) => {
+    setEnrolled(enrolled.filter(c => c.id !== course.id));
+    setCourses(courses.map(c => c.id === course.id ? { ...c, seats: c.seats + 1 } : c));
+  };
+
+  const addCourse = () => {
+    if (newCourse.title && newCourse.teacher && newCourse.hours && newCourse.seats) {
+      setCourses([...courses, { ...newCourse, id: courses.length + 1 }]);
+      setNewCourse({ title: '', teacher: '', hours: '', seats: '' });
+      setTeacherMode(false);
+    }
+  };
+
+  return (
+    <Page theme="forest-green">
+      <Header brand="Course Portal" right={<Badge>Enrolled: {enrolled.length}</Badge>} />
+      <Section title="Courses" subtitle="Search and enroll in courses.">
+        <Row>
+          <Input label="Search" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <Button variant="primary" onClick={() => setTeacherMode(!teacherMode)}>
+            {teacherMode ? 'Cancel' : 'Add Course'}
+          </Button>
+        </Row>
+        {teacherMode && (
+          <Row>
+            <Input label="Title" value={newCourse.title} onChange={(e) => setNewCourse({ ...newCourse, title: e.target.value })} />
+            <Input label="Teacher" value={newCourse.teacher} onChange={(e) => setNewCourse({ ...newCourse, teacher: e.target.value })} />
+            <Input label="Hours" value={newCourse.hours} onChange={(e) => setNewCourse({ ...newCourse, hours: e.target.value })} />
+            <Input label="Seats" value={newCourse.seats} onChange={(e) => setNewCourse({ ...newCourse, seats: e.target.value })} />
+            <Button variant="primary" onClick={addCourse}>Add</Button>
+          </Row>
+        )}
+        <Row>
+          {filteredCourses.map(course => (
+            <Card key={course.id}>
+              <div className="row">
+                <div>
+                  <h3>{course.title}</h3>
+                  <p>{course.teacher}</p>
+                  <p>{course.hours} hours</p>
+                  <p>{course.seats} seats left</p>
+                </div>
+                <div>
+                  {course.seats > 0 && (
+                    <Button variant="primary" onClick={() => enroll(course)}>Enroll</Button>
+                  )}
+                  {enrolled.some(e => e.id === course.id) && (
+                    <Button variant="danger" onClick={() => unenroll(course)}>Unenroll</Button>
+                  )}
+                </div>
+              </div>
+            </Card>
+          ))}
+        </Row>
+      </Section>
+      <Section title="My Courses" subtitle="Courses you are enrolled in.">
+        <Row>
+          {enrolled.map(course => (
+            <Card key={course.id}>
+              <div className="row">
+                <div>
+                  <h3>{course.title}</h3>
+                  <p>{course.teacher}</p>
+                  <p>{course.hours} hours</p>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </Row>
+      </Section>
+      <Footer>{enrolled.length} of {courses.length} courses enrolled</Footer>
+    </Page>
+  );
+}
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F6F8F5;
+  --surface: #FFFFFF;
+  --text: #14231A;
+  --muted: #5F7367;
+  --border: #DCE5DD;
+  --primary: #2F7D4F;
+  --primary-hover: #25663F;
+  --accent: #CA8A04;
+  --danger: #B91C1C;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.line-main {
+  display: flex;
+  gap: 1rem;
+}
+
+.line-main input[type="checkbox"] {
+  margin-top: 0.25rem;
+}
+
+.line.done {
+  text-decoration: line-through;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.badge {
+  background-color: var(--primary);
+  color: white;
+  border-radius: 12px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+.footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+```

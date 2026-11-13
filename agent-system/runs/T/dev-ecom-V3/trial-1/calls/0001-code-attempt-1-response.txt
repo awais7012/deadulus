@@ -1,0 +1,150 @@
+```jsx
+// filepath: src/App.jsx
+import { useState } from 'react'
+import {
+  Page, Header, CartButton, Hero, Section, Grid, ProductCard, Tabs, Input, Button,
+  CartPanel, Modal, Footer, Art, useCart, useFilter, useSort,
+} from './kit.jsx'
+import { books } from './data'
+
+export default function App() {
+  const cart = useCart()
+  const [query, setQuery] = useState('')
+  const [sortByPrice, setSortByPrice] = useState(false)
+  const [showCart, setShowCart] = useState(false)
+
+  const visible = useFilter(books, query, ['title', 'author'])
+  const sorted = useSort(visible, sortByPrice ? 'price' : null)
+
+  return (
+    <Page theme="calm-indigo">
+      <Header
+        brand="Bookstore"
+        links={[{ label: 'Shop', href: '#shop' }, { label: 'About', href: '#about' }]}
+        right={<CartButton count={cart.count} onClick={() => setShowCart(true)} />}
+      />
+      <Hero
+        title="Find your next great read"
+        subtitle="A world of stories waiting for you."
+        actions={<Button onClick={() => document.getElementById('shop').scrollIntoView()}>Shop now</Button>}
+        art={<Art emoji="📚" hue={210} ratio="16 / 9" label="Books" />}
+      />
+      <Section id="shop" title="Shop" subtitle="Browse our wide selection of books.">
+        <div className="stack">
+          <Input label="Search" placeholder="Search books" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <Button variant="primary" onClick={() => setSortByPrice(!sortByPrice)}>
+            {sortByPrice ? 'Sort by price (high to low)' : 'Sort by price (low to high)'}
+          </Button>
+          <Grid min={200}>
+            {sorted.length === 0 ? (
+              <Empty message="No books match your search." />
+            ) : (
+              <Grid min={220}>
+                {sorted.map((book) => (
+                  <ProductCard key={book.id} product={book} onAdd={(prod) => cart.add(prod)} />
+                ))}
+              </Grid>
+            )}
+          </Grid>
+        </div>
+      </Section>
+      <Section id="about" title="About">
+        <p className="muted">Welcome to our bookstore. Find your next great adventure in words.</p>
+      </Section>
+      <Footer>© Bookstore. Free returns within 30 days.</Footer>
+      <Modal open={showCart} title="Your cart" onClose={() => setShowCart(false)}>
+        <CartPanel cart={cart} title="Items" onCheckout={() => { cart.clear(); setShowCart(false) }} />
+      </Modal>
+    </Page>
+  )
+}
+```
+
+```js
+// filepath: src/data.js
+export const books = [
+  { id: 1, title: 'To Kill a Mockingbird', author: 'Harper Lee', genre: 'Fiction', rating: 4.5, price: 12.99, emoji: '📚' },
+  { id: 2, title: '1984', author: 'George Orwell', genre: 'Dystopian', rating: 4.2, price: 10.99, emoji: '📚' },
+  { id: 3, title: 'The Great Gatsby', author: 'F. Scott Fitzgerald', genre: 'Classic', rating: 4.3, price: 11.99, emoji: '📚' },
+  { id: 4, title: 'Pride and Prejudice', author: 'Jane Austen', genre: 'Romance', rating: 4.4, price: 10.99, emoji: '📚' },
+  { id: 5, title: 'The Catcher in the Rye', author: 'J.D. Salinger', genre: 'Classic', rating: 4.1, price: 12.99, emoji: '📚' },
+  { id: 6, title: 'The Hobbit', author: 'J.R.R. Tolkien', genre: 'Fantasy', rating: 4.6, price: 14.99, emoji: '📚' },
+  { id: 7, title: 'The Lord of the Rings', author: 'J.R.R. Tolkien', genre: 'Fantasy', rating: 4.7, price: 19.99, emoji: '📚' },
+  { id: 8, title: 'Harry Potter and the Sorcerer\'s Stone', author: 'J.K. Rowling', genre: 'Fantasy', rating: 4.8, price: 15.99, emoji: '📚' },
+]
+```
+
+```css
+/* filepath: src/index.css */
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.cart-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cart-panel .total {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.cart-panel .checkout-button {
+  margin-top: auto;
+}
+
+footer {
+  text-align: center;
+  padding: 32px 0;
+  background-color: var(--bg);
+  color: var(--muted);
+}
+```

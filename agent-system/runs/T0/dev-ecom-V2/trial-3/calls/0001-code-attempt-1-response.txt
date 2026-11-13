@@ -1,0 +1,211 @@
+// filepath: src/data.js
+```javascript
+export const products = [
+  { id: '1', name: 'Nike Air Max 97', brand: 'Nike', price: 199.99, sizes: ['7', '8', '9'], emoji: '👟' },
+  { id: '2', name: 'Adidas Ultra Boost', brand: 'Adidas', price: 149.99, sizes: ['6', '7', '8'], emoji: '👟' },
+  { id: '3', name: 'Puma Suede', brand: 'Puma', price: 99.99, sizes: ['7', '8', '9'], emoji: '👟' },
+  { id: '4', name: 'Reebok Classic', brand: 'Reebok', price: 89.99, sizes: ['6', '7', '8'], emoji: '👟' },
+  { id: '5', name: 'New Balance 574', brand: 'New Balance', price: 129.99, sizes: ['7', '8', '9'], emoji: '👟' },
+  { id: '6', name: 'Under Armour HOVR', brand: 'Under Armour', price: 119.99, sizes: ['7', '8', '9'], emoji: '👟' },
+  { id: '7', name: 'Vans Old Skool', brand: 'Vans', price: 79.99, sizes: ['7', '8', '9'], emoji: '👟' },
+  { id: '8', name: 'Converse Chuck Taylor', brand: 'Converse', price: 69.99, sizes: ['7', '8', '9'], emoji: '👟' },
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { Page, Header, CartButton, Hero, Section, Grid, Card, Button, Input, Select, CartPanel, QuantityControl } from './kit.jsx';
+import { products } from './data';
+
+const App = () => {
+  const [cart, setCart] = useState({});
+  const [selectedSize, setSelectedSize] = useState(null);
+
+  const addToCart = (product) => {
+    if (!selectedSize) {
+      alert('Please select a size');
+      return;
+    }
+    setCart((prevCart) => ({
+      ...prevCart,
+      [product.id]: { ...prevCart[product.id], size: selectedSize, qty: (prevCart[product.id]?.qty || 0) + 1 },
+    }));
+  };
+
+  const removeFromCart = (productId) => {
+    setCart((prevCart) => {
+      const newCart = { ...prevCart };
+      delete newCart[productId];
+      return newCart;
+    });
+  };
+
+  const updateCartQty = (productId, qty) => {
+    setCart((prevCart) => ({
+      ...prevCart,
+      [productId]: { ...prevCart[productId], qty: qty },
+    }));
+  };
+
+  const total = Object.values(cart).reduce((acc, item) => acc + item.qty * item.price, 0);
+
+  return (
+    <Page theme="calm-indigo">
+      <Header brand="Sneaker Store" right={<CartButton count={Object.keys(cart).length} onClick={() => {}} />} />
+      <Hero title="Welcome to Sneaker Store" subtitle="Find the best sneakers at unbeatable prices" actions={[{ label: 'Shop Now', onClick: () => {} }]} art={<Art emoji="👟" hue={0} ratio={1} />} />
+      <Section id="products" title="Featured Sneakers" subtitle="Explore our latest collection">
+        <Grid min={2}>
+          {products.map((product) => (
+            <Card key={product.id}>
+              <Art emoji={product.emoji} hue={0} ratio={1} />
+              <div>
+                <h3>{product.name}</h3>
+                <p>{product.brand}</p>
+                <p>${product.price.toFixed(2)}</p>
+                <Select
+                  label="Size"
+                  options={product.sizes.map((size) => ({ label: size, value: size }))}
+                  value={selectedSize}
+                  onChange={(size) => setSelectedSize(size)}
+                />
+                <Button variant="primary" onClick={() => addToCart(product)}>
+                  Add to Cart
+                </Button>
+              </div>
+            </Card>
+          ))}
+        </Grid>
+      </Section>
+      <CartPanel cart={cart} onCheckout={() => {}}>
+        <Notice tone="success">Thank you for your order!</Notice>
+      </CartPanel>
+    </Page>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h1, h2, h3 {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:active {
+  background-color: var(--primary);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--primary);
+}
+
+button.primary {
+  background-color: var(--primary);
+  border: none;
+}
+
+button.primary:hover {
+  background-color: var(--primary-hover);
+}
+
+button.primary:active {
+  background-color: var(--primary);
+}
+
+button.primary:focus-visible {
+  outline: 2px solid var(--primary);
+}
+
+button.danger {
+  background-color: var(--danger);
+  border: none;
+}
+
+button.danger:hover {
+  background-color: var(--danger-hover);
+}
+
+button.danger:active {
+  background-color: var(--danger);
+}
+
+button.danger:focus-visible {
+  outline: 2px solid var(--danger);
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--primary);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+```

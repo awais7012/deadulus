@@ -1,0 +1,121 @@
+It looks like the error is related to the `useFilter` hook. The `useFilter` hook is supposed to filter the items based on the query and the fields to search. However, it seems that the `useFilter` hook is not correctly implemented or is not being used correctly.
+
+Let's fix the `useFilter` hook and use it correctly in the `TaskManager` component.
+
+First, let's update the `useFilter` hook to correctly filter the items based on the query and the fields to search.
+
+// filepath: src/kit.jsx
+```jsx
+import { useState, useEffect } from 'react';
+
+export const useFilter = (items, query, fields) => {
+  const [filteredItems, setFilteredItems] = useState(items);
+
+  useEffect(() => {
+    const filtered = items.filter(item =>
+      fields.some(field => item[field].toLowerCase().includes(query.toLowerCase()))
+    );
+    setFilteredItems(filtered);
+  }, [items, query, fields]);
+
+  return filteredItems;
+};
+```
+
+Now, let's update the `TaskManager` component to use the `useFilter` hook correctly.
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { useCollection } from './kit.jsx';
+import { tasks as initialTasks } from './data.js';
+import { Page, Header, Section, Grid, Card, Button, Input, Tabs, InlineEdit, Notice } from './kit.jsx';
+
+const TaskCard = ({ task, onToggle, onEdit, onDelete }) => (
+  <Card hover flush>
+    <div>
+      <input
+        type="checkbox"
+        checked={task.done}
+        onChange={() => onToggle(task.id)}
+      />
+      <InlineEdit
+        value={task.text}
+        onSave={(newText) => onEdit(task.id, { text: newText })}
+      />
+      <Button variant="danger" onClick={() => onDelete(task.id)}>
+        Delete
+      </Button>
+    </div>
+  </Card>
+);
+
+const TaskManager = () => {
+  const [tasks, { add, update, remove }] = useCollection(initialTasks);
+  const [query, setQuery] = useState('');
+
+  const filteredTasks = useFilter(tasks, query, ['text']);
+
+  const handleAdd = (text) => {
+    add({ text, done: false });
+  };
+
+  const handleToggle = (id) => {
+    update(id, { done: !tasks.find(t => t.id === id).done });
+  };
+
+  const handleEdit = (id, updates) => {
+    update(id, updates);
+  };
+
+  const handleDelete = (id) => {
+    remove(id);
+  };
+
+  return (
+    <Page theme="calm-indigo">
+      <Header
+        brand="Task Manager"
+        right={
+          <CartButton count={tasks.filter(t => !t.done).length} onClick={() => {}} />
+        }
+      />
+      <Section title="Tasks" subtitle="Manage your tasks">
+        <Grid min={2}>
+          {filteredTasks.map(task => (
+            <TaskCard
+              key={task.id}
+              task={task}
+              onToggle={handleToggle}
+              onEdit={handleEdit}
+              onDelete={handleDelete}
+            />
+          ))}
+        </Grid>
+      </Section>
+      <Section title="Add Task">
+        <Input
+          label="Task"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        <Button variant="primary" onClick={() => handleAdd(query)}>
+          Add
+        </Button>
+      </Section>
+      <Section title="Filters">
+        <Tabs
+          items={['All', 'Active', 'Done']}
+          value={query}
+          onChange={(value) => setQuery(value)}
+        />
+      </Section>
+      {tasks.length === 0 && <Notice tone="info">No tasks to show.</Notice>}
+    </Page>
+  );
+};
+
+export default TaskManager;
+```
+
+This should fix the error and correctly filter the tasks based on the query and the fields to search.

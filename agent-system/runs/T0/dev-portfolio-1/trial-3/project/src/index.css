@@ -1,0 +1,283 @@
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover, button:focus-visible {
+  opacity: 0.8;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form input, form textarea {
+  margin-bottom: 16px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+form button {
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--primary);
+  color: white;
+}
+
+form button:hover {
+  background-color: var(--primary-hover);
+}
+
+form .notice {
+  margin-top: 16px;
+  padding: 8px;
+  border-radius: 4px;
+  background-color: var(--success);
+  color: white;
+}
+
+.page {
+  padding: 64px 0;
+}
+
+.page.dark {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+.header {
+  background-color: var(--surface);
+  padding: 24px 0;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-content h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.header-content nav ul {
+  list-style: none;
+  display: flex;
+  gap: 16px;
+}
+
+.header-content nav ul li a {
+  text-decoration: none;
+  color: var(--text);
+}
+
+.header-content nav ul li a:hover {
+  opacity: 0.8;
+}
+
+.header-content nav ul li button {
+  background-color: transparent;
+  border: none;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.header-content nav ul li button.active {
+  color: var(--primary);
+}
+
+.header-content .right {
+  display: flex;
+  gap: 16px;
+}
+
+.section {
+  margin-bottom: 64px;
+}
+
+.section h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.section p {
+  margin-bottom: 32px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.card.hover {
+  transform: translateY(-2px);
+}
+
+.card.flush {
+  border: none;
+  box-shadow: none;
+}
+
+.button {
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.button.primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.button.primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.button.secondary {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.button.secondary:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+.button.danger {
+  background-color: var(--danger);
+  color: white;
+}
+
+.button.danger:hover {
+  background-color: var(--danger-hover);
+}
+
+.input-group {
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.input-group input, .input-group textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.tabs {
+  display: flex;
+  gap: 16px;
+}
+
+.tabs button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background-color: var(--primary);
+  color: white;
+}
+
+.footer {
+  background-color: var(--surface);
+  padding: 24px 0;
+  text-align: center;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 0;
+  background-color: var(--surface);
+  text-align: center;
+}
+
+.hero-content {
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.hero p {
+  margin-bottom: 32px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.hero-art {
+  margin-top: 32px;
+}
+
+.art {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+}

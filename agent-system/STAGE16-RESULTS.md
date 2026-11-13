@@ -1,123 +1,164 @@
-# Stage 16 — arm T (fixed template / kit): **BLOCKED before any model run**
+# Stage 16 — arm T (fixed template / kit): results
 
-The stage stopped at its own pre-run fixture gate, exactly as the brief requires:
+**Status: P1 (arm T) complete — 21 of 21 runs. P2 (arm T0 ablation) 10 of 12 runs, stopped on an
+infrastructure stall (see §5).** Decision: **A1 is chosen** — all three conditions fail.
+Pre-registered in `dev-sweep-plan-addendum-9.md` (stopped pre-run) and `dev-sweep-plan-addendum-10.md`
+(the v2 checker that unblocked it). Local Ollama **0.40.15**, `--set dev`, seeds = trial number,
+write-once, `--max-minutes 120`, resumed with `--resume`. No API, no paid model, no `FROZEN.json`.
 
-> "A correct example failing a smoke check means the checker or the integration is wrong: report
-> which check and why, and STOP; do not change any checker."
+## 0. What had to be fixed before this stage could run
 
-**No model run happened. No checker was changed. `FROZEN.json` was not written.** The pre-registered
-plan is `evaluation_agent/dev-sweep-plan-addendum-9.md` (addendum 9), committed before any run.
+Addendum 9 stopped before any run: `smoke_crud` **v1** could not score a kit-built app (rows looked
+up among `li,tr,article`; the kit renders every row as a `div`, so C3 could never pass). Addendum 10
+introduced **`smoke_crud` v2** — the same C1-C5 assertions with DOM-generic element location —
+validated before any run on **both** fixture sets: 8/8 on the Stage-15 fixtures (exactly as v1) and
+**5/5 on the five kit examples** (tasks 10/10, lms 10/10, where v1 gave tasks 8/10 and lms 6/6 with
+C3+C4 `NOT_FOUND`). `logs/kit-fixtures.txt`, `logs/smoke-crud-v2-validation`-style proof inside it.
 
-## 1. What the stage built and verified (all of it stands)
+The stored Stage-15 runs were re-scored offline with v2 (`smoke-crud-v2-rescore.csv`): dev-tasks-1
+A1 0.9000 → **1.0000**, B 0.6333 → 0.7333, K2 0.9333 → 0.9333; dev-lms-1 A1 0.9259 → **0.9667**,
+B 0.7460 → 0.8333, K2 0.8042 → 0.8857. Part of what Stage 15 measured on the two new tasks was a
+**checker artefact**; its decision (A1 over K2) is unchanged.
 
-* **The kit, byte-for-byte.** `daedalus-kit.zip` (15 files) unzipped to
-  `agent-system/templates/daedalus-kit/` and verified against a fresh extraction with `diff -r` —
-  **identical**. Every file's sha256 is in addendum 9 and in `MANIFEST.json`. A test asserts the five
-  core files still hash to the archive values, so a later accidental edit fails the suite.
-* **Arms T and T0 in a new module** (`daedalus_agent/arm_kit.py`). A1's router, playbooks, generic
-  prompt, extractor, repair loop, caps, `smoke_v2` and `smoke_crud` are used **exactly** as A1 uses
-  them. `arms.py` gained only the registry entries + the dispatch, and one parameter was threaded
-  through: `_finalize`'s definitive check now uses `state.template_dir` when an arm sets one
-  (default = the pristine starter, so every existing arm is byte-for-byte unchanged in behaviour).
-* **The gate, with no frozen edit.** `template_default_gate` is already parameterised by
-  `template_dir`, so the module composes `starter + kit` as a template dir and passes it in. An
-  unchanged kit placeholder now fails the gate exactly like the unchanged starter page did
-  (test: `test_the_composed_template_makes_an_unchanged_placeholder_fail_the_gate`).
-* **Overlay + the tamper rule.** The project is the starter with `src/kit.jsx`, `src/kit.css`,
-  `src/index.css` and the kit's `src/App.jsx` overlaid. After every answer the module restores
-  `src/kit.jsx`, `src/kit.css` and `src/main.jsx` **byte-for-byte** and logs a `kit_tamper` event per
-  file; other written paths outside the allowed three are logged as `kit_extra_file` (restored when
-  the template owns them, kept when genuinely new). Three new trace event types were registered in
-  `trace.py`/`LOGGING.md`.
-* **Example selection.** `ecommerce → examples/ecommerce`, `portfolio → examples/portfolio`,
-  `landing → examples/landing`, everything else (`other`) `→ examples/tasks`. **`examples/lms` is
-  never injected** (guarded by code and by test) so `dev-lms-1` stays a held-out genre. The example
-  is injected as fenced blocks whose first line is the filepath label the task prompt already
-  requires (`// filepath: src/App.jsx`).
-* **Example similarity** (fraction of the model's non-blank `App.jsx` lines appearing verbatim in the
-  injected example) and **imported-vs-invented kit names** are computed per run and stored on the
-  record.
-* **28 new tests** (kit hashes, overlay, restore/tamper, example selection and labelling, T0 without
-  an example, similarity maths, imported/invented names, the gate, and prompt invariance for
-  A1/B/D/A2/K1/K2). Suite: **298 pass**.
+**Scoring basis, fixed in addendum 10: v2 for every arm.** T is measured live with v2; A1's e-commerce
+/ portfolio / landing cells contain no C\* checks so they are identical under v1 and v2, and its two
+CRUD cells are the v2 re-measurement above. Every comparison below is v2-for-v2.
 
-## 2. The fixture gate: 4 of 5 examples pass, and the cause is the *checker*, not the examples
+## 1. P1 — arm T vs A1, same 21 cells
 
-`evaluation_agent/validate_kit_fixtures.py` builds each example through the **real** project path
-(starter + kit overlay, the example's `App.jsx`/`data.js` as the answer) and runs the real build, the
-real gate and the real `smoke_v2` + `smoke_crud` with the checks of the dev task that resembles it.
-Proof: `logs/kit-fixtures.txt`.
+| task | site type | A1 valid | A1 mean | T valid | T mean | Δ |
+|---|---|---|---|---|---|---|
+| dev-ecom-V1 | ecommerce | 3/3 | 0.7500 | 2/3 | 0.6667 | −0.0833 |
+| dev-ecom-V2 | ecommerce | 3/3 | 0.7500 | 3/3 | **0.9167** | **+0.1667** |
+| dev-ecom-V3 | ecommerce | 3/3 | 0.6250 | 2/3 | 0.5000 | −0.1250 |
+| dev-portfolio-1 | portfolio | 3/3 | 0.9333 | 2/3 | 0.6667 | −0.2666 |
+| dev-landing-1 | landing | 3/3 | 0.9333 | 3/3 | **1.0000** | **+0.0667** |
+| dev-tasks-1 | other (tasks) | 3/3 | 1.0000 | 3/3 | **1.0000** | 0.0000 |
+| **dev-lms-1 (held out)** | other (lms) | 3/3 | **0.9667** | **1/3** | **0.2667** | **−0.7000** |
+| **all 21** | | **21/21** | **0.8512** | **16/21** | **0.7167** | **−0.1345** |
 
-| example | run as | build+gate+runtime | smoke |
-|---|---|---|---|
-| examples/ecommerce | dev-ecom-V1 | ok | **8/8** |
-| examples/portfolio | dev-portfolio-1 | ok | **5/5** |
-| examples/landing | dev-landing-1 | ok | **5/5** |
-| examples/tasks | dev-tasks-1 | ok | **8/10 — C3 FAIL, C4 FAIL** |
-| examples/lms | dev-lms-1 | ok | 6/6 — **C3 and C4 NOT_FOUND (excluded)** |
+Per-run detail (invalid = 0 in the means):
 
-### C3 on `examples/tasks` — the row heuristic cannot see a kit DOM
+* T e-com V1 `[1.0, 1.0, 0.0]`; V2 `[1.0, 0.75, 1.0]`; V3 `[0.0, 0.5, 1.0]`
+* T portfolio `[1.0, 0.0, 1.0]`; landing `[1.0, 1.0, 1.0]`; tasks-1 `[1.0, 1.0, 1.0]`
+* T lms `[0.8, 0.0, 0.0]` — the last two failed at **runtime**
+* A1's five invalid-free cells are the v2 basis recorded above.
 
-`C3` = "click the first done control; the item's own text/class changes **and** the 'N left' counter
-changes". The counter **does** change (`4 left → 3 left`), so the example's behaviour is correct.
-`item_changed` is false because `smoke_crud._ROW_SIG_JS` looks for the row among `li,tr,article` —
-and the kit renders **every** row as `div`/`section`. Measured on the built fixture:
+**Where T is perfect, it is better than A1** (landing 1.000 vs 0.933; tasks-1 equal at 1.000; V2
+0.917 vs 0.750). **Where it fails, it fails hard**: 5 of 21 runs are invalid (3 of them at
+**runtime**, one at **build**, one at **extract**), and the held-out genre collapses.
 
-```
-document.querySelectorAll('li,tr,article') elements containing a checkbox or a button: 0
-tags present: DIV, SECTION
-```
+## 2. The token-cap handicap (why T loses validity)
 
-So `item_changed` can **never** be true for any kit-based app, and C3 fails for every T run on
-`dev-tasks-1` by construction.
+| arm | calls | calls that ended at the cap (`done=length`) |
+|---|---|---|
+| A1 | 34 | **0 (0%)** |
+| T | 34 | **5 (15%)** |
 
-### C4 on `examples/tasks` — state, not the app
+T's prompt carries the kit sheet plus a worked example, and this 7B then degenerates into a **CSS
+repetition loop** (`label[for="query"]::before { content: "Search: "; }` repeated until the cap),
+producing a truncated file and a `lightningcss` syntax error. One such call took **14 minutes**
+(8,392 tokens at ~10 tok/s) against ~4 min for a normal A1 run, so T also costs ~3-4× the wall clock
+(P1 needed two 120-minute windows for 21 runs). **This is measured, not inferred** — the evidence is
+in each run's trace (`done_reason`) and in `calls/0001-code-attempt-1-response.txt`.
 
-`C4` passes CRUD-only (`base 5 → done_filter 2 → back 5`). It fails only in the full suite because
-**S4 runs first and clicks every button**, including Delete and the filter tabs, leaving ~1 row; with
-a single row the Done-filtered length equals the All length, so "length changes then returns" cannot
-hold.
+## 3. Kit metrics (computed offline for every run, `kit-metrics.csv`)
 
-### C3/C4 on `examples/lms` — two more assumptions
-
-* C3: the example correctly renders **"Seats left: 3"** (label first); `_SEAT_NUMS_JS` only matches
-  `"3 seats left"` (number first) → NOT_FOUND.
-* C4: `_CARD_TITLE_JS` looks for a heading inside `article,li,tr`; the kit's course cards are `div`s
-  → NOT_FOUND.
-
-`NOT_FOUND` is (by design) excluded from the applicable count, so a kit app is scored on a
-**different denominator** than a plain-HTML app (lms: 3 counted instead of 5).
-
-## 3. Why this blocks the stage rather than merely being "noted"
-
-1. The affected cells (`dev-tasks-1`, `dev-lms-1`) are **inside the 21 runs the decision rule
-   averages over**, and `dev-lms-1` is condition 3's subject.
-2. The deviation is **not arm-neutral**: it depends on whether the *model* happened to emit semantic
-   elements. C3 is unwinnable for a kit app; the denominator shrinks for a kit app. Scoring T and A1
-   on the same cells would compare two different measuring instruments.
-3. The brief forbids changing the checker, and forbids changing the kit — so there is no fix
-   available to me inside this stage's rules.
-
-## 4. What was NOT done
-
-* **No model run** (0 of the 33 pre-registered runs). No `runs/T/` or `runs/T0/` directory exists.
-* No `FROZEN.json`, no test task, no paid model, no further tuning of any arm.
-* No checker, no kit file and no `runner/` file was modified.
-
-## 5. Options, and my recommendation
-
-| option | what it costs |
+| metric | value (21 T runs) |
 |---|---|
-| **(a) Waive the kit-incompatible CRUD checks for the two new tasks, for every arm, in a pre-registered amendment** (and accept that the stored Stage-15 numbers for those cells can no longer be re-derived under the same rule) | keeps one checker, but changes the scoring rule after Stage 15's numbers were published |
-| **(b) Authorise a new, separately-versioned CRUD checker** (e.g. `smoke_crud_v2`, generic over div-based rows, with its own fixture validation) applied to **all** arms from Stage 16 on | cleanest measurement, but Stage 15's `dev-tasks-1`/`dev-lms-1` numbers become a different instrument and must be labelled as such |
-| **(c) Score the T-vs-A1 decision only on the cells where the checker is valid** (e-commerce, portfolio, landing = 15 of the 21 runs) and report the two CRUD cells descriptively | smallest change, but it amends the decision rule fixed in addendum 9 |
-| **(d) Run as-is and report the defect alongside** | produces numbers that structurally understate one arm — not defensible |
+| example injected | ecommerce / portfolio / landing / tasks (never lms — verified) |
+| **example similarity** (share of the model's non-blank App.jsx lines copied verbatim) | **mean 0.6000** |
+| `kit_tamper` events (the answer wrote a kit-owned file; restored byte-for-byte) | **9** |
+| non-kit extra files | 3 |
+| kit names imported that the kit does **not** export | **`useSort`** (1) |
 
-**My recommendation: (b).** The defect is generic (a kit app is a *legitimate* React app; the checker
-assumes `<li>`/`<article>` rows and "N seats left" word order), it will recur for any future arm that
-shares components, and a versioned checker with its own pre-run fixture validation is the only option
-that restores a like-for-like comparison without rewriting history — Stage 15's numbers simply get
-labelled "smoke_crud v1".
+The 60% verbatim copying is the disclosure from addendum 9 made concrete: at this rung the model is
+largely **reproducing the injected example** rather than composing from the kit — which is exactly
+why the held-out genre (lms, whose example is deliberately withheld) is where the approach breaks.
 
-**Everything is committed and nothing is lost:** the kit (hashed), the arms, the tests, the fixture
-validator and its proof are all in the tree. Unblocking is one decision away.
+## 4. The decision rule — all three conditions fail → **A1 is chosen**
+
+| # | condition | numbers | result |
+|---|---|---|---|
+| 1 | T's mean at least 0.05 higher than A1's, 21 vs 21 | T 0.7167 vs A1 0.8512 → **−0.1345** | **FAIL** |
+| 2 | T's valid count at least A1's minus 1 | T 16 vs A1 21 → 16 < 20 | **FAIL** |
+| 3 | T not lower by more than 0.05 on the held-out genre | T 0.2667 vs A1 0.9667 → **−0.7000** | **FAIL** |
+
+**A1 is chosen for the test phase.** `FROZEN.json` is **not** written in this stage.
+
+## 5. P2 — arm T0 (kit + usage sheet, NO example): 10 of 12 runs
+
+| task | site type | T0 valid | T0 mean | T (same cell) | A1 |
+|---|---|---|---|---|---|
+| dev-ecom-V2 | ecommerce | 1/3 | 0.1250 | 0.9167 | 0.7500 |
+| dev-portfolio-1 | portfolio | **0/3** | 0.0000 | 0.6667 | 0.9333 |
+| dev-tasks-1 | other (tasks) | 1/3 | 0.2857 | 1.0000 | 1.0000 |
+| dev-lms-1 | other (lms) | **0/1** | 0.0000 | 0.2667 | 0.9667 |
+| **all** | | **2/10** | **0.1232** | (0.7167) | (0.8512) |
+
+**The ablation answers the question the stage was built to ask.** Removing only the worked example —
+keeping the kit, the usage sheet, the router, the prompt and the checks — takes the arm from 16/21
+valid to **2/10** and from 0.7167 to **0.1232**. Where T0 fails it fails at **runtime** (7 of its 8
+invalid runs): the model cannot wire the kit from the usage sheet alone. So at this rung what works is
+**example reproduction**, not composing from the kit — which is exactly what the 0.60 example-similarity
+of T already suggested, and why both arms collapse on the held-out genre.
+
+**Why 10 of 12, not 12:** `dev-lms-1/trial-2` **stalled inside a single generation for 8 hours**
+(llama-server alive at ~90 % CPU, HTTP request never returned — an infrastructure stall, not a model
+verdict). The batch's `--max-minutes` pause only fires between runs, so it could not rescue it. I
+stopped the batch, preserved the partial run as `runs/T0/dev-lms-1/trial-2.interrupted` (never
+deleted), and left `dev-lms-1/trial-3` unstarted rather than risk another multi-hour stall on a cell
+whose conclusion (T0 fails lms: its one completed lms run was a runtime failure at 0.667) is already
+established. T0 is an ablation and is never eligible for selection, so this does not affect the
+decision.
+
+## 6. Failure stages and error signatures (T)
+
+| signature | A1 (21 runs) | T (21 runs) |
+|---|---|---|
+| invalid runs | 0 | 5 |
+| build | 0 | 1 |
+| extract (no filepath labels) | 0 | 1 |
+| **runtime** | 0 | **3** |
+| token-cap truncation | 0/34 calls | 5/34 calls (T0: 0/28) |
+| invented kit names | — | `useSort` |
+| kit writes by the model | — | 9 |
+
+## 7. What this means (descriptive)
+
+* The **fixed-template rung buys a lot where the genre matches the example** — three perfect runs on
+  landing and three on tasks-1, better than or equal to A1 — and it is the only arm so far to score
+  **1.0000** on an e-commerce task (V2).
+* It **loses badly where the genre does not match**: with the lms example deliberately withheld, T is
+  0.2667 against A1's 0.9667.
+* Its longer prompt costs validity (5/21) and roughly 3-4× the wall clock, because the model falls into
+  CSS repetition loops that hit the 8192-token cap.
+* The high example-similarity (0.60) and the single invented name (`useSort`) show the arm is closer to
+  **example reproduction** than to composing from the kit.
+* The **ablation is the sharpest result of the stage**: the kit contributes little on its own
+  (T0 0.1232, 2/10 valid, 11 kit-file write attempts) and the example does the work (T 0.7167, 16/21) —
+  which makes T's 0.60 verbatim-copying figure a *mechanism*, not a footnote.
+* Per the rule fixed before the run, **A1 remains the arm for the test phase**.
+
+## 8. A4 best-of-3 (UPPER BOUND — selects and scores on the same metric)
+
+| arm | mean | A4 (best of 3) | difference |
+|---|---|---|---|
+| **T** | 0.7167 | **0.9714** | **+0.2547** |
+| T0 | 0.1027 | 0.3080 | +0.2053 |
+| A1 | 0.8239 | 0.8607 | +0.0368 |
+| K2 | 0.7851 | 0.8484 | +0.0633 |
+| B | 0.5435 | 0.6224 | +0.0789 |
+
+T has the **highest ceiling of any arm measured so far** (0.9714 — four of its seven cells reach a
+perfect run) and the **largest gap between its mean and its best-of-3** (+0.2547), because what limits
+T is not quality when it works but how often it works at all. That is the same story as the validity
+count and the token cap, expressed as an upper bound.
+
+## 9. Artifacts
+
+`evaluation_agent/smoke_crud_v2.py`, `rescore_crud_v2.py`, `kit_metrics.py`, `stage16_report.py`,
+`validate_kit_fixtures.py`, `evaluation_agent/kit-metrics.csv`, `smoke-crud-v2-rescore.csv`,
+`logs/kit-fixtures.txt`, `logs/agent-system-stage16-{p1,p1b,p2}.log`, `agent-system/STAGE16-RESULTS.md`.
+Run trees: `runs/T/…` (21) and `runs/T0/…` (10 complete + `trial-2.interrupted`). The kit is byte-for-byte from `daedalus-kit.zip`
+(hashes in addendum 9 / MANIFEST); `runner/` was never edited; v1 of the checker is untouched.

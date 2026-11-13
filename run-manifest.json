@@ -493,7 +493,7 @@
       "tuning_iterations_used": 2
     },
     "fixed_template_kit": {
-      "status": "PRE-REGISTERED, BLOCKED before any model run (Stage 16)",
+      "status": "COMPLETE (Stage 16 runs done) \u2014 decision: A1 chosen; T0 ablation partial (10/12)",
       "arms": {
         "T": "A1 + kit + KIT-USAGE.md + one worked example chosen by the routed site type",
         "T0": "A1 + kit + KIT-USAGE.md, no example (ablation; never chosen)"
@@ -526,21 +526,99 @@
         "P2_T0": 12,
         "total": 33
       },
-      "runs_executed": 0,
+      "runs_executed": {
+        "P1_T": 21,
+        "P2_T0": 10,
+        "P2_T0_missing": [
+          "dev-lms-1/t2 (stalled 8h in one generation; preserved as trial-2.interrupted)",
+          "dev-lms-1/t3 (not started)"
+        ],
+        "note": "no cell overwritten; the stalled run was renamed, never deleted"
+      },
       "blocker": {
-        "where": "the pre-run fixture gate (logs/kit-fixtures.txt)",
-        "result": "4 of 5 kit examples pass the real build+gate+smoke",
-        "failures": {
-          "examples/tasks": "C3 FAIL \u2014 smoke_crud._ROW_SIG_JS looks for the row among li,tr,article; the kit renders every row as div/section (matching elements = 0), so item_changed can never be true for a kit app",
-          "examples/tasks(C4)": "state, not the app \u2014 S4 clicks every button first, leaving one row, so the Done-filtered length equals the All length",
-          "examples/lms(C3)": "the kit renders 'Seats left: 3'; _SEAT_NUMS_JS matches only '3 seats left'",
-          "examples/lms(C4)": "_CARD_TITLE_JS needs a heading inside article,li,tr; the kit's cards are divs"
-        },
-        "why_it_blocks": "the affected cells are inside the 21 runs the decision rule averages over and the deviation is not arm-neutral (a kit app is scored on a different denominator and can never pass C3); changing the checker or the kit is forbidden by the stage",
-        "options": "(a) waive the kit-incompatible CRUD checks for all arms in a pre-registered amendment, (b) a new versioned CRUD checker validated on its own fixtures [recommended], (c) compute the decision on the 15 valid cells only, (d) run as-is and publish mis-scoring numbers"
+        "status": "resolved by smoke_crud v2 (addendum 10) \u2014 kept for the record",
+        "what": "4 of 5 kit examples pass the real build+gate+smoke"
       },
       "frozen_json": "NOT written",
-      "tests": "28 new this stage; suite 298 pass"
+      "tests": "28 new this stage; suite 298 pass",
+      "results": {
+        "T": {
+          "runs": 21,
+          "valid": 16,
+          "mean": 0.7167,
+          "per_task": {
+            "dev-ecom-V1": 0.6667,
+            "dev-ecom-V2": 0.9167,
+            "dev-ecom-V3": 0.5,
+            "dev-portfolio-1": 0.6667,
+            "dev-landing-1": 1.0,
+            "dev-tasks-1": 1.0,
+            "dev-lms-1": 0.2667
+          },
+          "failure_stages": {
+            "runtime": 3,
+            "build": 1,
+            "extract": 1
+          },
+          "a4_best_of_3": 0.9714,
+          "example_similarity_mean": 0.6,
+          "kit_tamper_events": 9,
+          "extra_files": 3,
+          "invented_kit_names": [
+            "useSort"
+          ],
+          "calls_capped": "5/34"
+        },
+        "T0": {
+          "runs": 10,
+          "valid": 2,
+          "mean": 0.1232,
+          "a4_best_of_3": 0.308,
+          "example_similarity_mean": null,
+          "kit_tamper_events": 11,
+          "note": "ablation: kit + usage sheet, no example; 7 of 8 invalid runs failed at runtime"
+        },
+        "A1_v2_basis": {
+          "runs": 21,
+          "valid": 21,
+          "mean": 0.8512
+        }
+      },
+      "decision_rule": {
+        "cond1_T_minus_A1_mean_at_least_0_05": {
+          "t": 0.7167,
+          "a1": 0.8512,
+          "delta": -0.1345,
+          "pass": false
+        },
+        "cond2_T_valid_at_least_A1_minus_1": {
+          "t": 16,
+          "a1": 21,
+          "pass": false
+        },
+        "cond3_held_out_genre_lms_not_lower_by_more_than_0_05": {
+          "t": 0.2667,
+          "a1": 0.9667,
+          "delta": -0.7,
+          "pass": false
+        },
+        "chosen_arm_for_test_phase": "A1",
+        "note": "all three conditions failed; FROZEN.json deliberately NOT written"
+      },
+      "checker": {
+        "v2": "evaluation_agent/smoke_crud_v2.py (DOM-generic; used for every Stage-16 run)",
+        "v1": "evaluation_agent/smoke_crud.py (byte-identical to Stage 15; what Stages <= 15 recorded)",
+        "selection": "config smoke.crud_version",
+        "validation": {
+          "stage15_fixtures": "8/8 exactly as v1",
+          "kit_examples": "5/5 (tasks 10/10, lms 10/10)"
+        },
+        "rescore_of_stage15_runs": "evaluation_agent/smoke-crud-v2-rescore.csv (A1 dev-tasks-1 0.9000->1.0000, dev-lms-1 0.9259->0.9667; K2 0.9333->0.9333, 0.8042->0.8857)"
+      },
+      "handicap": {
+        "token_cap": "T 5/34 calls ended at the cap (CSS repetition loop, ~14 min each) vs A1 0/34, T0 0/28",
+        "wall_clock": "T needed two 120-minute windows for 21 runs (~3-4x A1's per-run cost)"
+      }
     }
   },
   "environment": {

@@ -1,0 +1,190 @@
+// filepath: src/data.js
+```javascript
+export const courses = [
+  { id: 1, title: 'React Fundamentals', teacher: 'John Doe', hours: 16, seats: 10 },
+  { id: 2, title: 'JavaScript Deep Dive', teacher: 'Jane Smith', hours: 20, seats: 5 },
+  { id: 3, title: 'Web Development Basics', teacher: 'Alice Johnson', hours: 12, seats: 8 },
+  { id: 4, title: 'Advanced React', teacher: 'Bob Brown', hours: 18, seats: 3 },
+  { id: 5, title: 'Frontend Optimization', teacher: 'Charlie Davis', hours: 14, seats: 7 },
+  { id: 6, title: 'CSS for Designers', teacher: 'Diana Evans', hours: 10, seats: 12 },
+  { id: 7, title: 'Introduction to Node.js', teacher: 'Eve Foster', hours: 16, seats: 4 },
+  { id: 8, title: 'React Native for Mobile', teacher: 'Frank Green', hours: 18, seats: 6 }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { Page, Header, Section, Grid, Card, Button, Input, Tabs, Notice } from './kit.jsx';
+import { courses } from './data.js';
+
+const useCourseList = () => {
+  const [items, setItems] = useState(courses);
+  const [enrolled, setEnrolled] = useState([]);
+
+  const enroll = (id) => {
+    if (items[id].seats > 0) {
+      setItems(items.map((course, i) => i === id ? { ...course, seats: course.seats - 1 } : course));
+      setEnrolled([...enrolled, id]);
+    }
+  };
+
+  const unenroll = (id) => {
+    setItems(items.map((course, i) => i === id ? { ...course, seats: course.seats + 1 } : course));
+    setEnrolled(enrolled.filter(eid => eid !== id));
+  };
+
+  return { items, enrolled, enroll, unenroll };
+};
+
+const useTeacherMode = () => {
+  const [mode, setMode] = useState(false);
+  const [newCourse, setNewCourse] = useState({ title: '', teacher: '', hours: '', seats: '' });
+
+  const toggleMode = () => setMode(!mode);
+
+  const addCourse = () => {
+    if (newCourse.title && newCourse.teacher && newCourse.hours && newCourse.seats) {
+      const id = Math.max(...courses.map(c => c.id)) + 1;
+      setItems([...courses, { ...newCourse, id, seats: parseInt(newCourse.seats) }]);
+      setNewCourse({ title: '', teacher: '', hours: '', seats: '' });
+      toggleMode();
+    }
+  };
+
+  return { mode, newCourse, setNewCourse, toggleMode, addCourse };
+};
+
+const CourseCard = ({ course, enrolled, onEnroll, onUnenroll }) => (
+  <Card hover flush>
+    <h3>{course.title}</h3>
+    <p>Teacher: {course.teacher}</p>
+    <p>Hours: {course.hours}</p>
+    <p>Seats Left: {course.seats}</p>
+    {enrolled.includes(course.id) ? (
+      <Button variant="danger" onClick={() => onUnenroll(course.id)}>Unenroll</Button>
+    ) : (
+      <Button onClick={() => onEnroll(course.id)}>Enroll</Button>
+    )}
+  </Card>
+);
+
+const App = () => {
+  const { items, enrolled, enroll, unenroll } = useCourseList();
+  const { mode, newCourse, setNewCourse, toggleMode, addCourse } = useTeacherMode();
+  const [query, setQuery] = useState('');
+
+  const filteredItems = useFilter(items, query, ['title']);
+
+  return (
+    <Page theme="forest-green">
+      <Header brand="Daedalus Kit" links={[{ label: 'Enrolled: ' + enrolled.length }]} right={<Button onClick={toggleMode}>Teacher Mode</Button>} />
+      <Section id="courses" title="Courses">
+        <Input label="Search" value={query} onChange={setQuery} />
+        <Grid min={2}>
+          {filteredItems.map(course => (
+            <CourseCard key={course.id} course={course} enrolled={enrolled} onEnroll={enroll} onUnenroll={unenroll} />
+          ))}
+        </Grid>
+      </Section>
+      {mode && (
+        <Modal open={mode} title="Add Course" onClose={toggleMode}>
+          <Input label="Title" value={newCourse.title} onChange={e => setNewCourse({ ...newCourse, title: e.target.value })} />
+          <Input label="Teacher" value={newCourse.teacher} onChange={e => setNewCourse({ ...newCourse, teacher: e.target.value })} />
+          <Input label="Hours" value={newCourse.hours} onChange={e => setNewCourse({ ...newCourse, hours: e.target.value })} />
+          <Input label="Seats" value={newCourse.seats} onChange={e => setNewCourse({ ...newCourse, seats: e.target.value })} />
+          <Button onClick={addCourse}>Add Course</Button>
+        </Modal>
+      )}
+      <Section id="my-courses" title="My Courses">
+        <Grid min={2}>
+          {enrolled.map(id => (
+            <CourseCard key={id} course={items.find(c => c.id === id)} enrolled={enrolled} onEnroll={enroll} onUnenroll={unenroll} />
+          ))}
+        </Grid>
+      </Section>
+    </Page>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F6F8F5;
+  --surface: #FFFFFF;
+  --text: #14231A;
+  --muted: #5F7367;
+  --border: #DCE5DD;
+  --primary: #2F7D4F;
+  --primary-hover: #25663F;
+  --accent: #CA8A04;
+  --danger: #B91C1C;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h1, h2, h3 {
+  margin: 0 0 16px;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:active {
+  background-color: var(--primary);
+}
+
+input, textarea, select {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--surface);
+  padding: 24px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.modal button {
+  margin-top: 16px;
+}
+```

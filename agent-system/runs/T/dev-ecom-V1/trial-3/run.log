@@ -1,0 +1,18 @@
+[0001      32ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=T mechanics_only=False
+[0002      32ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'store', 'storefront', 'cart', 'product', 'products', 'e-commerce', 'price']
+[0003      51ms controller ctx-main   -       ] playbook_inject: names=['T:KIT-USAGE.md', 'T:examples/ecommerce'] tokens=777
+[0004      51ms controller ctx-main   -       ] kit_overlay
+[0005      51ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0006      51ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0007  839238ms coder      ctx-main   code    ] model_call_end: call=0001 in=4170 out=8192 done=length 839173ms est_err=-453
+[0008  839656ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0009  839656ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0010  839656ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0011 1722568ms coder      ctx-main   code    ] model_call_end: call=0002 in=4110 out=8192 done=length 882895ms est_err=5508
+[0012 1722570ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0013 1722570ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0014 1722570ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0015 1928217ms coder      ctx-main   code    ] model_call_end: call=0003 in=12262 out=499 done=stop 205637ms est_err=7936
+[0016 1928218ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0017 1928663ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 441ms
+[0018 1928667ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=extract

@@ -1,0 +1,288 @@
+```jsx
+// filepath: src/App.jsx
+import { useState } from 'react'
+import {
+  Page, Header, CartButton, Hero, Section, Grid, ProductCard, CartPanel, Modal, Footer, Art, Button, Empty, useCart,
+} from './kit.jsx'
+import { products } from './data'
+
+export default function App() {
+  const cart = useCart()
+  const [showCart, setShowCart] = useState(false)
+
+  return (
+    <Page theme="calm-indigo">
+      <Header
+        brand="Sneaker Haven"
+        links={[{ label: 'Shop', href: '#shop' }, { label: 'About', href: '#about' }]}
+        right={<CartButton count={cart.count} onClick={() => setShowCart(true)} />}
+      />
+      <Hero
+        title="Step into Comfort"
+        subtitle="Elevate your style with our premium sneakers."
+        actions={<Button onClick={() => document.getElementById('shop').scrollIntoView()}>Shop now</Button>}
+        art={<Art emoji="👟" hue={210} ratio="16 / 9" label="Sneakers" />}
+      />
+      <Section id="shop" title="Shop" subtitle="Choose your perfect pair.">
+        <Grid min={200}>
+          {products.map((p) => (
+            <ProductCard key={p.id} product={p} onAdd={(prod, size) => cart.add(prod, size)} />
+          ))}
+        </Grid>
+      </Section>
+      <Section id="about" title="About">
+        <p className="muted">Sneaker Haven is your one-stop shop for the latest and greatest sneakers.</p>
+      </Section>
+      <Footer>© Sneaker Haven. Free shipping on orders over $100.</Footer>
+      <Modal open={showCart} title="Your cart" onClose={() => setShowCart(false)}>
+        <CartPanel cart={cart} title="Items" onCheckout={() => { cart.clear(); setShowCart(false) }} />
+      </Modal>
+    </Page>
+  )
+}
+```
+
+```js
+// filepath: src/data.js
+export const products = [
+  { id: 1, name: 'Nike Air Max 97', price: 120, emoji: '👟', category: 'Sneakers', sizes: ['S', 'M', 'L'] },
+  { id: 2, name: 'Adidas Ultra Boost', price: 150, emoji: '👟', category: 'Sneakers', sizes: ['S', 'M', 'L'] },
+  { id: 3, name: 'New Balance 574', price: 100, emoji: '👟', category: 'Sneakers', sizes: ['S', 'M', 'L'] },
+  { id: 4, name: 'Yeezy Boost 350', price: 250, emoji: '👟', category: 'Sneakers', sizes: ['S', 'M', 'L'] },
+  { id: 5, name: 'Vans Old Skool', price: 80, emoji: '👟', category: 'Sneakers', sizes: ['S', 'M', 'L'] },
+  { id: 6, name: 'Converse Chuck Taylor', price: 70, emoji: '👟', category: 'Sneakers', sizes: ['S', 'M', 'L'] },
+  { id: 7, name: 'Puma Suede', price: 60, emoji: '👟', category: 'Sneakers', sizes: ['S', 'M', 'L'] },
+  { id: 8, name: 'Reebok Classic', price: 55, emoji: '👟', category: 'Sneakers', sizes: ['S', 'M', 'L'] },
+]
+```
+
+```css
+/* filepath: src/index.css */
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.stack {
+  gap: 1rem;
+}
+
+.stack > * {
+  margin-bottom: 1rem;
+}
+
+.stack > *:last-child {
+  margin-bottom: 0;
+}
+
+h1, h2, h3 {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+  color: white;
+}
+
+button:active {
+  background-color: var(--primary);
+  color: white;
+}
+
+button[disabled] {
+  background-color: var(--muted);
+  color: white;
+  cursor: not-allowed;
+}
+
+input, textarea, select {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--surface);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  max-width: 420px;
+  width: 100%;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.cart-item:last-child {
+  margin-bottom: 0;
+}
+
+.cart-item .quantity-control {
+  display: flex;
+  align-items: center;
+}
+
+.cart-item .quantity-control button {
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cart-item .quantity-control button:hover {
+  background-color: var(--primary-hover);
+  color: white;
+}
+
+.cart-item .quantity-control button:active {
+  background-color: var(--primary);
+  color: white;
+}
+
+.cart-item .quantity-control input {
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.6;
+  width: 2rem;
+  text-align: center;
+}
+
+.cart-item .remove-button {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cart-item .remove-button:hover {
+  background-color: var(--danger);
+  color: white;
+}
+
+.cart-item .remove-button:active {
+  background-color: var(--danger-hover);
+  color: white;
+}
+
+.cart-total {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.cart-checkout {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cart-checkout:hover {
+  background-color: var(--primary-hover);
+  color: white;
+}
+
+.cart-checkout:active {
+  background-color: var(--primary);
+  color: white;
+}
+```

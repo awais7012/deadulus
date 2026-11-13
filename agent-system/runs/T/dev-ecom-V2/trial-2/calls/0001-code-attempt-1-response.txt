@@ -1,0 +1,493 @@
+// filepath: src/data.js
+```js
+export const products = [
+  { id: 1, name: 'Nike Air Max', brand: 'Nike', price: 120, sizes: ['S', 'M', 'L'], emoji: '👟' },
+  { id: 2, name: 'Adidas Ultra Boost', brand: 'Adidas', price: 110, sizes: ['S', 'M', 'L'], emoji: '👟' },
+  { id: 3, name: 'Puma RS-X', brand: 'Puma', price: 90, sizes: ['S', 'M', 'L'], emoji: '👟' },
+  { id: 4, name: 'New Balance 990', brand: 'New Balance', price: 100, sizes: ['S', 'M', 'L'], emoji: '👟' },
+  { id: 5, name: 'Converse Chuck Taylor', brand: 'Converse', price: 80, sizes: ['S', 'M', 'L'], emoji: '👟' },
+  { id: 6, name: 'Under Armour HOVR', brand: 'Under Armour', price: 130, sizes: ['S', 'M', 'L'], emoji: '👟' },
+  { id: 7, name: 'Reebok Classic', brand: 'Reebok', price: 70, sizes: ['S', 'M', 'L'], emoji: '👟' },
+  { id: 8, name: 'Vans Old Skool', brand: 'Vans', price: 60, sizes: ['S', 'M', 'L'], emoji: '👟' },
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import { useState } from 'react';
+import { Page, Header, CartButton, Hero, Section, Grid, ProductCard, CartPanel, Modal, Footer, Art, Button } from './kit.jsx';
+import { products } from './data';
+
+const useCart = () => {
+  const [cart, setCart] = useState([]);
+
+  const add = (product, size) => {
+    setCart(prevCart =>
+      prevCart.some(item => item.id === product.id && item.size === size)
+        ? prevCart.map(item =>
+            item.id === product.id && item.size === size
+              ? { ...item, quantity: item.quantity + 1 }
+              : item
+          )
+        : [...prevCart, { ...product, size, quantity: 1 }]
+    );
+  };
+
+  const remove = (id, size) => {
+    setCart(prevCart =>
+      prevCart.filter(item => item.id !== id || item.size !== size)
+    );
+  };
+
+  const setQty = (id, size, qty) => {
+    setCart(prevCart =>
+      prevCart.map(item =>
+        item.id === id && item.size === size ? { ...item, quantity: qty } : item
+      )
+    );
+  };
+
+  const clear = () => {
+    setCart([]);
+  };
+
+  const lines = cart.map(item => ({
+    id: item.id,
+    name: item.name,
+    brand: item.brand,
+    size: item.size,
+    price: item.price,
+    quantity: item.quantity,
+    total: item.price * item.quantity,
+  }));
+
+  const count = cart.reduce((total, item) => total + item.quantity, 0);
+  const total = lines.reduce((total, line) => total + line.total, 0);
+
+  return { cart, lines, count, total, add, remove, setQty, clear };
+};
+
+export default function App() {
+  const cart = useCart();
+  const [showCart, setShowCart] = useState(false);
+
+  return (
+    <Page theme="calm-indigo">
+      <Header
+        brand="Sneaker Store"
+        links={[{ label: 'Shop', href: '#shop' }, { label: 'About', href: '#about' }]}
+        right={<CartButton count={cart.count} onClick={() => setShowCart(true)} />}
+      />
+      <Hero
+        title="Find your perfect pair"
+        subtitle="Shop the latest in sneaker fashion."
+        actions={<Button onClick={() => document.getElementById('shop').scrollIntoView()}>Shop now</Button>}
+        art={<Art emoji="👟" hue={210} ratio="16 / 9" label="Sneakers" />}
+      />
+      <Section id="shop" title="Shop" subtitle="Choose a size, then add to cart.">
+        <Grid min={200}>
+          {products.map(product => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              onAdd={(size) => cart.add(product, size)}
+            />
+          ))}
+        </Grid>
+      </Section>
+      <Section id="about" title="About">
+        <p className="muted">Welcome to Sneaker Store, where we bring you the latest in sneaker fashion.</p>
+      </Section>
+      <Footer>© Sneaker Store. Free returns within 30 days.</Footer>
+      <Modal open={showCart} title="Your cart" onClose={() => setShowCart(false)}>
+        <CartPanel cart={cart} onCheckout={() => cart.clear()} />
+      </Modal>
+    </Page>
+  );
+}
+```
+
+// filepath: src/kit.jsx
+```jsx
+import React, { useState, useEffect } from 'react';
+import { useMediaQuery } from 'react-responsive';
+import { Art, Button, CartPanel, Empty, Footer, Header, Hero, Input, Modal, Section, Grid, ProductCard } from './components';
+
+const useCart = () => {
+  const [cart, setCart] = useState([]);
+
+  const add = (product, size) => {
+    setCart(prevCart =>
+      prevCart.some(item => item.id === product.id && item.size === size)
+        ? prevCart.map(item =>
+            item.id === product.id && item.size === size
+              ? { ...item, quantity: item.quantity + 1 }
+              : item
+          )
+        : [...prevCart, { ...product, size, quantity: 1 }]
+    );
+  };
+
+  const remove = (id, size) => {
+    setCart(prevCart =>
+      prevCart.filter(item => item.id !== id || item.size !== size)
+    );
+  };
+
+  const setQty = (id, size, qty) => {
+    setCart(prevCart =>
+      prevCart.map(item =>
+        item.id === id && item.size === size ? { ...item, quantity: qty } : item
+      )
+    );
+  };
+
+  const clear = () => {
+    setCart([]);
+  };
+
+  const lines = cart.map(item => ({
+    id: item.id,
+    name: item.name,
+    brand: item.brand,
+    size: item.size,
+    price: item.price,
+    quantity: item.quantity,
+    total: item.price * item.quantity,
+  }));
+
+  const count = cart.reduce((total, item) => total + item.quantity, 0);
+  const total = lines.reduce((total, line) => total + line.total, 0);
+
+  return { cart, lines, count, total, add, remove, setQty, clear };
+};
+
+const useMediaQuery = (query) => {
+  const [matches, setMatches] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    setMatches(media.matches);
+    const listener = (event) => setMatches(event.matches);
+    media.addEventListener('change', listener);
+    return () => media.removeEventListener('change', listener);
+  }, [query]);
+
+  return matches;
+};
+
+export { useCart, useMediaQuery };
+```
+
+// filepath: src/kit.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.cart-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-line button {
+  margin-left: 1rem;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.cart-checkout {
+  margin-top: 1rem;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: var(--surface);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  cursor: pointer;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--primary);
+  color: white;
+}
+
+.header-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.header-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.header-link {
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.header-link:hover {
+  text-decoration: underline;
+}
+
+.header-right {
+  display: flex;
+  gap: 1rem;
+}
+
+.header-cart {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.header-cart-count {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background-color: var(--surface);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.section {
+  padding: 2rem;
+  background-color: var(--surface);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--primary);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.cart-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-line button {
+  margin-left: 1rem;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.cart-checkout {
+  margin-top: 1rem;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: var(--surface);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  cursor: pointer;
+}
+
+.cart-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-line button {
+  margin-left: 1rem;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.cart-checkout {
+  margin-top: 1rem;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: var(--surface);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  cursor: pointer;
+}
+```

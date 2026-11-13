@@ -1,0 +1,19 @@
+[0001      29ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=T mechanics_only=False
+[0002      29ms router     ctx-main   -       ] router_decision: site_type=other playbooks=['site-generic', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state'] matched=[]
+[0003      49ms controller ctx-main   -       ] playbook_inject: names=['T:KIT-USAGE.md', 'T:examples/tasks'] tokens=777
+[0004      49ms controller ctx-main   -       ] kit_overlay
+[0005      49ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0006      50ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0007  110217ms coder      ctx-main   code    ] model_call_end: call=0001 in=3421 out=1274 done=stop 110162ms est_err=-374
+[0008  113999ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0009  114000ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0010  114000ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0011  231234ms coder      ctx-main   code    ] model_call_end: call=0002 in=4737 out=1274 done=stop 117223ms est_err=-440
+[0012  234978ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0013  234979ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0014  234979ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0015  367285ms coder      ctx-main   code    ] model_call_end: call=0003 in=6053 out=1274 done=stop 132287ms est_err=-506
+[0016  371201ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0017  374422ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=1 3215ms
+[0018  376302ms controller ctx-main   final   ] smoke_result: score=4/6 nf=1
+[0019  376310ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=runtime

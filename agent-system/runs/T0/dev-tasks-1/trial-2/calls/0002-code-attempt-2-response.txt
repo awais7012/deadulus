@@ -1,0 +1,514 @@
+I apologize for the oversight. The `CartButton` component is not defined in the provided code. Let's define it and update the `Header` component to use it. Here's the updated code:
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { useCollection, useFilter, useToggle } from './kit.jsx';
+import { tasks } from './data.js';
+import { Page, Header, Section, Grid, Card, Button, Input, Tabs, InlineEdit, Notice, CartButton } from './kit.jsx';
+
+const TaskCard = ({ task, onToggle, onEdit, onDelete }) => (
+  <Card hover flush>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div>
+        <input
+          type="checkbox"
+          checked={task.done}
+          onChange={() => onToggle(task.id)}
+          style={{ marginRight: '8px' }}
+        />
+        <InlineEdit
+          value={task.text}
+          onSave={(newText) => onEdit(task.id, { text: newText })}
+          style={{ flex: 1 }}
+        />
+      </div>
+      <Button variant="danger" onClick={() => onDelete(task.id)} size="sm">
+        Delete
+      </Button>
+    </div>
+  </Card>
+);
+
+const TaskManager = () => {
+  const [newTask, setNewTask] = useState('');
+  const [filter, setFilter] = useToggle('All');
+  const shownTasks = useFilter(tasks, newTask.toLowerCase(), ['text']);
+
+  const filteredTasks = shownTasks.filter((task) => {
+    if (filter === 'All') return true;
+    if (filter === 'Active') return !task.done;
+    if (filter === 'Done') return task.done;
+    return false;
+  });
+
+  const addTask = () => {
+    if (newTask.trim()) {
+      tasks.push({ id: Date.now().toString(), text: newTask, done: false });
+      setNewTask('');
+    }
+  };
+
+  const toggleTask = (id) => {
+    tasks.forEach((task) => {
+      if (task.id === id) task.done = !task.done;
+    });
+  };
+
+  const editTask = (id, updates) => {
+    tasks.forEach((task) => {
+      if (task.id === id) Object.assign(task, updates);
+    });
+  };
+
+  const deleteTask = (id) => {
+    const index = tasks.findIndex((task) => task.id === id);
+    if (index !== -1) tasks.splice(index, 1);
+  };
+
+  return (
+    <Page theme="calm-indigo">
+      <Header brand="Task Manager" right={<CartButton count={filteredTasks.filter((t) => !t.done).length} onClick={() => {}} />} />
+      <Section id="tasks" title="Tasks" subtitle="Manage your team's tasks">
+        <Grid min={2}>
+          {filteredTasks.map((task) => (
+            <TaskCard
+              key={task.id}
+              task={task}
+              onToggle={toggleTask}
+              onEdit={editTask}
+              onDelete={deleteTask}
+            />
+          ))}
+        </Grid>
+        {filteredTasks.length === 0 && <Notice tone="muted">No tasks found.</Notice>}
+      </Section>
+      <Section id="add-task" title="Add Task">
+        <Input
+          label="New Task"
+          value={newTask}
+          onChange={(e) => setNewTask(e.target.value)}
+        />
+        <Button variant="primary" onClick={addTask}>
+          Add
+        </Button>
+      </Section>
+      <Section id="filters" title="Filters">
+        <Tabs
+          items={['All', 'Active', 'Done']}
+          value={filter}
+          onChange={setFilter}
+        />
+      </Section>
+    </Page>
+  );
+};
+
+export default TaskManager;
+```
+
+// filepath: src/data.js
+```javascript
+export const tasks = [
+  { id: '1', text: 'Complete the project report', done: false },
+  { id: '2', text: 'Schedule a meeting with the team', done: false },
+  { id: '3', text: 'Fix the bug in the app', done: true },
+  { id: '4', text: 'Update the website content', done: false }
+];
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:active {
+  background-color: var(--primary);
+}
+
+button.primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+button.primary:hover {
+  background-color: var(--primary-hover);
+}
+
+button.primary:active {
+  background-color: var(--primary);
+}
+
+button.danger {
+  background-color: var(--danger);
+  color: white;
+}
+
+button.danger:hover {
+  background-color: var(--danger-hover);
+}
+
+button.danger:active {
+  background-color: var(--danger);
+}
+
+input, textarea, select {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+input::placeholder, textarea::placeholder, select::placeholder {
+  color: var(--muted);
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.badge.primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.badge.secondary {
+  background-color: var(--muted);
+  color: white;
+}
+
+.badge.danger {
+  background-color: var(--danger);
+  color: white;
+}
+
+.notice {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--muted);
+  color: white;
+}
+
+.notice.muted {
+  background-color: var(--muted);
+}
+
+.notice.primary {
+  background-color: var(--primary);
+}
+
+.notice.secondary {
+  background-color: var(--muted);
+}
+
+.notice.danger {
+  background-color: var(--danger);
+}
+```
+
+// filepath: src/kit.jsx
+```jsx
+import React, { useState, useEffect } from 'react';
+
+export const useCollection = (list) => {
+  const [items, setItems] = useState(list);
+
+  const add = (item) => {
+    setItems([...items, item]);
+  };
+
+  const update = (id, updates) => {
+    setItems(items.map((item) => (item.id === id ? { ...item, ...updates } : item)));
+  };
+
+  const remove = (id) => {
+    setItems(items.filter((item) => item.id !== id));
+  };
+
+  const toggle = (id, key) => {
+    setItems(items.map((item) => (item.id === id ? { ...item, [key]: !item[key] } : item)));
+  };
+
+  return { items, add, update, remove, toggle };
+};
+
+export const useFilter = (items, query, keys) => {
+  return items.filter((item) =>
+    keys.some((key) => item[key].toLowerCase().includes(query.toLowerCase()))
+  );
+};
+
+export const useToggle = (initialValue) => {
+  const [value, setValue] = useState(initialValue);
+  const toggle = () => setValue(!value);
+  return [value, toggle, setValue];
+};
+
+export const money = (n) => `$${n.toFixed(2)}`;
+
+export const CartButton = ({ count, onClick }) => (
+  <Button variant="primary" onClick={onClick}>
+    Cart ({count})
+  </Button>
+);
+
+export const Header = ({ brand, links, right }) => (
+  <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 0' }}>
+    <h1>{brand}</h1>
+    <nav style={{ display: 'flex', gap: '16px' }}>
+      {links.map((link) => (
+        <a key={link.label} href={link.href} style={{ color: link.active ? 'var(--primary)' : 'var(--text)' }}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    {right}
+  </header>
+);
+
+export const Section = ({ id, title, subtitle, children }) => (
+  <section id={id} style={{ margin: '32px 0' }}>
+    <h2>{title}</h2>
+    {subtitle && <p>{subtitle}</p>}
+    {children}
+  </section>
+);
+
+export const Grid = ({ min, children }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${min}px, 1fr))`, gap: '16px' }}>
+    {children}
+  </div>
+);
+
+export const Card = ({ hover, flush, children }) => (
+  <div
+    style={{
+      padding: flush ? '0' : '16px',
+      border: '1px solid var(--border)',
+      borderRadius: '12px',
+      boxShadow: hover ? '0 2px 4px rgba(0, 0, 0, 0.1)' : 'none',
+      transition: 'transform 0.2s',
+    }}
+    onMouseEnter={() => hover && (document.querySelector('.cart-button').style.transform = 'translateY(-2px)')}
+    onMouseLeave={() => hover && (document.querySelector('.cart-button').style.transform = 'none')}
+  >
+    {children}
+  </div>
+);
+
+export const Button = ({ variant, size, onClick, children }) => (
+  <button
+    variant={variant}
+    size={size}
+    onClick={onClick}
+    style={{
+      padding: size === 'sm' ? '4px 8px' : '8px 16px',
+      borderRadius: '8px',
+      border: '1px solid var(--border)',
+      cursor: 'pointer',
+      backgroundColor: variant === 'primary' ? 'var(--primary)' : 'var(--surface)',
+      color: variant === 'primary' ? 'white' : 'var(--text)',
+      transition: 'background-color 0.2s',
+    }}
+    onClick={onClick}
+  >
+    {children}
+  </button>
+);
+
+export const Input = ({ label, value, onChange }) => (
+  <div style={{ marginBottom: '16px' }}>
+    <label>{label}</label>
+    <input
+      type="text"
+      value={value}
+      onChange={onChange}
+      style={{
+        padding: '8px',
+        border: '1px solid var(--border)',
+        borderRadius: '8px',
+        fontSize: '16px',
+      }}
+    />
+  </div>
+);
+
+export const Textarea = ({ label }) => (
+  <div style={{ marginBottom: '16px' }}>
+    <label>{label}</label>
+    <textarea
+      style={{
+        padding: '8px',
+        border: '1px solid var(--border)',
+        borderRadius: '8px',
+        fontSize: '16px',
+      }}
+    />
+  </div>
+);
+
+export const Select = ({ label, options, value, onChange }) => (
+  <div style={{ marginBottom: '16px' }}>
+    <label>{label}</label>
+    <select value={value} onChange={onChange} style={{ padding: '8px', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '16px' }}>
+      {options.map((option) => (
+        <option key={option.value} value={option.value}>
+          {option.label}
+        </option>
+      ))}
+    </select>
+  </div>
+);
+
+export const Tabs = ({ items, value, onChange }) => (
+  <div style={{ display: 'flex', gap: '16px', marginBottom: '16px' }}>
+    {items.map((item) => (
+      <button
+        key={item}
+        onClick={() => onChange(item)}
+        style={{
+          padding: '8px 16px',
+          borderRadius: '8px',
+          border: '1px solid var(--border)',
+          cursor: 'pointer',
+          backgroundColor: value === item ? 'var(--primary)' : 'var(--surface)',
+          color: value === item ? 'white' : 'var(--text)',
+          transition: 'background-color 0.2s',
+        }}
+      >
+        {item}
+      </button>
+    ))}
+  </div>
+);
+
+export const InlineEdit = ({ value, onSave }) => {
+  const [editing, setEditing] = useState(false);
+  const [inputValue, setInputValue] = useState(value);
+
+  const handleSave = () => {
+    onSave(inputValue);
+    setEditing(false);
+  };
+
+  const handleCancel = () => {
+    setInputValue(value);
+    setEditing(false);
+  };
+
+  return editing ? (
+    <input
+      type="text"
+      value={inputValue}
+      onChange={(e) => setInputValue(e.target.value)}
+      onBlur={handleSave}
+      style={{ padding: '8px', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '16px' }}
+    />
+  ) : (
+    <div style={{ display: 'flex', alignItems: 'center' }}>
+      <span>{value}</span>
+      <button onClick={() => setEditing(true)} style={{ marginLeft: '8px' }}>Edit</button>
+    </div>
+  );
+};
+
+export const Notice = ({ tone, children }) => (
+  <div style={{ padding: '16px', borderRadius: '8px', backgroundColor: tone === 'muted' ? 'var(--muted)' : tone === 'primary' ? 'var(--primary)' : tone === 'secondary' ? 'var(--surface)' : tone === 'danger' ? 'var(--danger)' : 'var(--surface)', color: tone === 'muted' ? 'white' : tone === 'primary' ? 'white' : tone === 'secondary' ? 'var(--text)' : tone === 'danger' ? 'white' : 'var(--text)' }}>
+    {children}
+  </div>
+);
+
+export const Art = ({ emoji, hue, ratio = 1, label }) => (
+  <div
+    style={{
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: '100%',
+      height: '100%',
+      background: `linear-gradient(${hue}deg, var(--surface) 50%, rgba(255, 255, 255, 0.5) 50%)`,
+      borderRadius: '12px',
+      overflow: 'hidden',
+    }}
+  >
+    <span style={{ fontSize: '2rem', fontWeight: 'bold' }}>{emoji}</span>
+    {label && <span style={{ marginLeft: '8px' }}>{label}</span>}
+  </div>
+);
+```
+
+This should resolve the `CartButton is not defined` error and provide a functional task manager with a header, task list, and filters.

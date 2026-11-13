@@ -1,0 +1,440 @@
+The error indicates that the `useSort` hook is not exported from `src/kit.jsx`. To fix this, we need to define and export the `useSort` hook in `src/kit.jsx`. Here is the updated `src/kit.jsx` file:
+
+```jsx
+// filepath: src/kit.jsx
+import { useState, useEffect } from 'react'
+
+export function Page({ theme, dark, children }) {
+  return (
+    <div className={`page ${theme} ${dark ? 'dark' : ''}`}>
+      {children}
+    </div>
+  )
+}
+
+export function Header({ brand, links, right }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  return (
+    <header className="header">
+      <div className="container">
+        <div className="header-content">
+          <h1>{brand}</h1>
+          <nav>
+            <ul className={`nav ${menuOpen ? 'open' : ''}`}>
+              {links.map((link, index) => (
+                <li key={index}>
+                  {link.href ? (
+                    <a href={link.href}>{link.label}</a>
+                  ) : (
+                    <button onClick={link.onClick} className={link.active ? 'active' : ''}>
+                      {link.label}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="right">{right}</div>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+export function CartButton({ count, onClick }) {
+  return (
+    <button className="cart-button" onClick={onClick}>
+      Cart ({count})
+    </button>
+  )
+}
+
+export function Hero({ title, subtitle, actions, art }) {
+  return (
+    <section className="hero">
+      <div className="container">
+        <div className="hero-content">
+          <h1>{title}</h1>
+          <p>{subtitle}</p>
+          {actions}
+          {art}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Section({ id, title, subtitle, children }) {
+  return (
+    <section id={id} className="section">
+      <div className="container">
+        <div className="section-content">
+          <h2>{title}</h2>
+          <p>{subtitle}</p>
+          {children}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Grid({ min, children }) {
+  return (
+    <div className="grid">
+      {children}
+    </div>
+  )
+}
+
+export function Card({ hover, flush, children }) {
+  return (
+    <div className={`card ${hover ? 'hover' : ''} ${flush ? 'flush' : ''}`}>
+      {children}
+    </div>
+  )
+}
+
+export function Badge({ tone, children }) {
+  return (
+    <span className={`badge ${tone}`}>
+      {children}
+    </span>
+  )
+}
+
+export function Notice({ tone, children }) {
+  return (
+    <p className={`notice ${tone}`}>
+      {children}
+    </p>
+  )
+}
+
+export function Empty({ message }) {
+  return (
+    <p className="empty">
+      {message}
+    </p>
+  )
+}
+
+export function Stat({ label, value }) {
+  return (
+    <div className="stat">
+      <span className="label">{label}</span>
+      <span className="value">{value}</span>
+    </div>
+  )
+}
+
+export function Avatar({ name }) {
+  return (
+    <div className="avatar">
+      {name.charAt(0).toUpperCase()}
+    </div>
+  )
+}
+
+export function Art({ emoji, hue, ratio, label }) {
+  return (
+    <div className="art" style={{ backgroundImage: `linear-gradient(${hue}deg, ${hue + 180}deg, ${hue}deg)` }}>
+      <span className="emoji">{emoji}</span>
+      <span className="label">{label}</span>
+    </div>
+  )
+}
+
+export function Button({ variant, size, onClick, children }) {
+  const className = `button ${variant} ${size}`
+  return (
+    <button className={className} onClick={onClick}>
+      {children}
+    </button>
+  )
+}
+
+export function Input({ label, value, onChange }) {
+  return (
+    <div className="input">
+      <label htmlFor="input">{label}</label>
+      <input id="input" type="text" value={value} onChange={onChange} />
+    </div>
+  )
+}
+
+export function Textarea({ label }) {
+  return (
+    <div className="textarea">
+      <label htmlFor="textarea">{label}</label>
+      <textarea id="textarea" />
+    </div>
+  )
+}
+
+export function Select({ label, options, value, onChange }) {
+  return (
+    <div className="select">
+      <label htmlFor="select">{label}</label>
+      <select id="select" value={value} onChange={onChange}>
+        {options.map((option, index) => (
+          <option key={index} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  )
+}
+
+export function Tabs({ items, value, onChange }) {
+  return (
+    <div className="tabs">
+      {items.map((item, index) => (
+        <button key={index} className={`tab ${item === value ? 'active' : ''}`} onClick={() => onChange(item)}>
+          {item}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export function InlineEdit({ value, onSave }) {
+  const [editing, setEditing] = useState(false)
+  const [inputValue, setInputValue] = useState(value)
+
+  const handleEdit = () => {
+    setEditing(true)
+    setInputValue(value)
+  }
+
+  const handleSave = () => {
+    onSave(inputValue)
+    setEditing(false)
+  }
+
+  const handleCancel = () => {
+    setEditing(false)
+  }
+
+  return (
+    <div className="inline-edit">
+      {editing ? (
+        <input
+          type="text"
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          onBlur={handleSave}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              handleSave()
+            } else if (e.key === 'Escape') {
+              handleCancel()
+            }
+          }}
+        />
+      ) : (
+        <span onClick={handleEdit}>
+          {value}
+        </span>
+      )}
+    </div>
+  )
+}
+
+export function Modal({ open, title, onClose, children }) {
+  return (
+    <div className={`modal ${open ? 'open' : ''}`}>
+      <div className="modal-content">
+        <button className="close-button" onClick={onClose}>
+          &times;
+        </button>
+        <h2>{title}</h2>
+        {children}
+      </div>
+    </div>
+  )
+}
+
+export function Table({ head, rows }) {
+  return (
+    <table className="table">
+      <thead>
+        <tr>
+          {head.map((header, index) => (
+            <th key={index}>{header}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, index) => (
+          <tr key={index}>
+            {row.map((cell, cellIndex) => (
+              <td key={cellIndex}>{cell}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+export function ProductCard({ product, onAdd }) {
+  return (
+    <div className="product-card">
+      <Art emoji={product.emoji} hue={0} ratio="1:1" label={product.title} />
+      <h3>{product.title}</h3>
+      <p>{product.author}</p>
+      <p>{product.genre}</p>
+      <p>{product.rating} stars</p>
+      <p>${product.price.toFixed(2)}</p>
+      <button className="button primary" onClick={() => onAdd(product)}>
+        Add to cart
+      </button>
+    </div>
+  )
+}
+
+export function CartPanel({ cart, title, onCheckout }) {
+  return (
+    <div className="cart-panel">
+      <h2>{title}</h2>
+      <ul>
+        {cart.lines.map((line, index) => (
+          <li key={index}>
+            <span>{line.name}</span>
+            <span>${line.unitPrice.toFixed(2)}</span>
+            <QuantityControl value={line.qty} onChange={(qty) => cart.setQty(line.id, qty)} />
+            <span>${(line.unitPrice * line.qty).toFixed(2)}</span>
+            <button className="button danger" onClick={() => cart.remove(line.id)}>
+              Remove
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="total">
+        Subtotal: ${cart.total.toFixed(2)}
+      </div>
+      <button className="button primary" onClick={onCheckout}>
+        Checkout
+      </button>
+    </div>
+  )
+}
+
+export function QuantityControl({ value, onChange }) {
+  return (
+    <div className="quantity-control">
+      <button className="button ghost" onClick={() => onChange(value - 1)} disabled={value <= 1}>
+        -
+      </button>
+      <span>{value}</span>
+      <button className="button ghost" onClick={() => onChange(value + 1)}>
+        +
+      </button>
+    </div>
+  )
+}
+
+export function useCart() {
+  const [cart, setCart] = useState([])
+
+  const add = (product, variant = 'default') => {
+    setCart((prevCart) =>
+      prevCart.some((item) => item.id === product.id)
+        ? prevCart.map((item) => (item.id === product.id ? { ...item, qty: item.qty + 1 } : item))
+        : [...prevCart, { id: product.id, qty: 1 }]
+    )
+  }
+
+  const setQty = (id, qty) => {
+    setCart((prevCart) =>
+      prevCart.map((item) => (item.id === id ? { ...item, qty } : item))
+    )
+  }
+
+  const remove = (id) => {
+    setCart((prevCart) => prevCart.filter((item) => item.id !== id))
+  }
+
+  const clear = () => {
+    setCart([])
+  }
+
+  const lines = cart.map((item) => ({
+    id: item.id,
+    name: item.name,
+    unitPrice: item.price,
+    qty: item.qty,
+  }))
+
+  const count = cart.reduce((total, item) => total + item.qty, 0)
+
+  const total = lines.reduce((total, line) => total + line.unitPrice * line.qty, 0)
+
+  return { add, setQty, remove, clear, lines, count, total }
+}
+
+export function useCollection(list) {
+  const [items, setItems] = useState(list)
+
+  const add = (item) => {
+    setItems([...items, item])
+  }
+
+  const update = (id, updates) => {
+    setItems(items.map((item) => (item.id === id ? { ...item, ...updates } : item)))
+  }
+
+  const remove = (id) => {
+    setItems(items.filter((item) => item.id !== id))
+  }
+
+  const toggle = (id, key) => {
+    setItems(items.map((item) => (item.id === id ? { ...item, [key]: !item[key] } : item)))
+  }
+
+  return { items, add, update, remove, toggle }
+}
+
+export function useFilter(items, query, keys) {
+  return items.filter((item) =>
+    keys.some((key) =>
+      item[key]
+        .toString()
+        .toLowerCase()
+        .includes(query.toLowerCase())
+    )
+  )
+}
+
+export function useSort(items, key) {
+  if (!key) {
+    return items
+  }
+
+  return [...items].sort((a, b) => {
+    if (a[key] < b[key]) {
+      return -1
+    }
+    if (a[key] > b[key]) {
+      return 1
+    }
+    return 0
+  })
+}
+
+export function useToggle(initialValue) {
+  const [value, setValue] = useState(initialValue)
+
+  const toggle = () => setValue(!value)
+
+  return [value, toggle, setValue]
+}
+
+export function money(n) {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n)
+}
+```
+
+Now, the `useSort` hook is exported, and the error should be resolved. You can run the build again to see if the issue is fixed.

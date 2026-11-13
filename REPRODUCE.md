@@ -385,6 +385,27 @@ while the kit renders `div`s. Per the stage's own rule the sweep therefore stops
 run; see `agent-system/STAGE16-RESULTS.md`. The pre-registered sweep (33 runs) is in
 `evaluation_agent/dev-sweep-plan-addendum-9.md` and was **not** executed.
 
+**Stage 16 (arm T, fixed template/kit) — completed; A1 chosen.**
+
+```bash
+cd agent-system
+../.venv/bin/python -m pytest tests/test_stage16.py -q              # overlay, tamper, prompts, v2
+../.venv/bin/python ../evaluation_agent/validate_crud_fixtures.py --version v2   # 8/8
+../.venv/bin/python ../evaluation_agent/validate_kit_fixtures.py --crud-version v2  # 5/5 (pre-run gate)
+../.venv/bin/python ../evaluation_agent/rescore_crud_v2.py          # Stage-15 cells under v2
+../.venv/bin/python -m daedalus_agent batch --arms T --set dev \
+    --tasks dev-ecom-V1,dev-ecom-V2,dev-ecom-V3,dev-portfolio-1,dev-landing-1,dev-tasks-1,dev-lms-1 \
+    --trials 1,2,3 --cooldown 20 --max-minutes 120
+../.venv/bin/python -m daedalus_agent batch --arms T0 --set dev \
+    --tasks dev-ecom-V2,dev-portfolio-1,dev-tasks-1,dev-lms-1 \
+    --trials 1,2,3 --cooldown 20 --max-minutes 120 --resume
+../.venv/bin/python ../evaluation_agent/kit_metrics.py --arms T,T0  # similarity, tamper, imports
+../.venv/bin/python ../evaluation_agent/stage16_report.py            # every table in the report
+```
+
+Result: T 21/21 (16 valid, mean 0.7167), T0 10/12 (2 valid, mean 0.1232); all three decision
+conditions fail, so **A1 remains the arm for the test phase**. See `agent-system/STAGE16-RESULTS.md`.
+
 **Stage 15 (K2 pack + two harder dev tasks — tuning iteration 2 of 2, the last).** K2 = A1 + five
 rule files in `config/playbooks_k2/`; `dev-tasks-1` and `dev-lms-1` are new dev tasks that fall back
 to `site-generic`, scored by the new `smoke_crud` template (C1-C5, validated on fixtures first).

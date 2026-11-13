@@ -704,3 +704,33 @@ playwright runtime findings) plus `trial.json` outcome strings.
   CRUD checker (smoke_crud v2) validated on its own fixtures, with Stage 15's numbers labelled
   "smoke_crud v1".
 - DATE: 2026-11-12 (Stage 16).
+
+### 2026-11-13 -- Stage 16 RUNS: T completes (21/21), T0 stops at 10/12 on an 8-hour stall
+- ARM T (21/21 runs, smoke_crud v2): 16/21 valid, mean smoke_fraction 0.7167. Perfect 1.0000 on
+  dev-landing-1 (3/3) and dev-tasks-1 (3/3), 0.9167 on dev-ecom-V2; weak on the HELD-OUT genre
+  (dev-lms-1 0.2667, 1/3 valid) and 5 runs invalid (3 runtime, 1 build, 1 extract).
+- DECISION (rule fixed in addendum 10 before the runs): all three conditions FAIL -> **A1 chosen**.
+  cond1 T 0.7167 vs A1 0.8512 (-0.1345, needed >= +0.05); cond2 16 valid vs 21 (needed >= 20);
+  cond3 held-out lms 0.2667 vs 0.9667 (-0.70, limit -0.05). FROZEN.json NOT written.
+- THE TOKEN-CAP HANDICAP (measured, not inferred): T's prompt (kit sheet + a worked example) drives
+  this 7B into a CSS repetition loop -- `label[for="query"]::before { content: "Search: "; }` repeated
+  until the cap -- so 5 of T's 34 calls ended at `done=length` (15%) against 0 of A1's 34. One capped
+  call took 8,392 tokens in 14 minutes (~10 tok/s). T therefore also costs ~3-4x the wall clock: P1
+  needed two 120-minute windows for 21 runs. Evidence: each run's trace (`done_reason`) and
+  `calls/0001-code-attempt-1-response.txt`.
+- EXAMPLE SIMILARITY (offline, all 21 runs): mean 0.6000 -- 60% of the model's non-blank App.jsx
+  lines appear verbatim in the injected example. 9 `kit_tamper` events (the answer wrote a kit-owned
+  file; each restored byte-for-byte), 3 non-kit extra files, and ONE invented kit name: `useSort`.
+- ARM T0 (ablation: kit + usage sheet, NO example): 10 of 12 runs, **2 valid**, mean 0.1232.
+  portfolio 0/3, lms 0/1, ecom-V2 1/3, tasks-1 1/3 -- and 7 of its 8 invalid runs fail at RUNTIME.
+  Removing only the example takes the arm from 16/21 valid to 2/10: at this rung the working
+  ingredient is example reproduction, not the kit.
+- INFRASTRUCTURE STALL (not model-attributed): `T0/dev-lms-1/trial-2` sat inside ONE generation for
+  8 hours (llama-server alive at ~90% CPU, the HTTP request never returned), and because the
+  `--max-minutes` pause only fires BETWEEN runs the batch could not rescue it. I stopped the batch,
+  preserved the run as `runs/T0/dev-lms-1/trial-2.interrupted` (never deleted) and left
+  `dev-lms-1/trial-3` unstarted rather than risk another multi-hour stall on an ablation cell whose
+  conclusion (T0 fails lms) was already established by its completed lms run (runtime failure, 0.667).
+- CHECKER: smoke_crud v2 was frozen before these runs (validated 8/8 on the Stage-15 fixtures and 5/5
+  on the kit examples); it was NOT changed after the first model run. v1 is byte-identical to Stage 15.
+- DATE: 2026-11-13 (Stage 16 runs).

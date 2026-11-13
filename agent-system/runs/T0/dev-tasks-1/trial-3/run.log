@@ -1,0 +1,19 @@
+[0001      30ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=T0 mechanics_only=False
+[0002      31ms router     ctx-main   -       ] router_decision: site_type=other playbooks=['site-generic', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state'] matched=[]
+[0003      51ms controller ctx-main   -       ] playbook_inject: names=['T0:KIT-USAGE.md'] tokens=777
+[0004      51ms controller ctx-main   -       ] kit_overlay
+[0005      51ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0006      51ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0007  121636ms coder      ctx-main   code    ] model_call_end: call=0001 in=2709 out=1304 done=stop 121573ms est_err=-382
+[0008  125311ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0009  125311ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0010  125311ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0011  196217ms coder      ctx-main   code    ] model_call_end: call=0002 in=4055 out=699 done=stop 70898ms est_err=-569
+[0012  199881ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0013  199882ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0014  199882ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0015  272259ms coder      ctx-main   code    ] model_call_end: call=0003 in=4796 out=704 done=stop 72370ms est_err=-582
+[0016  275909ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0017  279076ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=1 3164ms
+[0018  280981ms controller ctx-main   final   ] smoke_result: score=4/6 nf=1
+[0019  280987ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=runtime

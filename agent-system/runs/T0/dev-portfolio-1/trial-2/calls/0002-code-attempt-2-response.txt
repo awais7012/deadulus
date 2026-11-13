@@ -1,0 +1,409 @@
+I apologize for the oversight. The `Hero` component is not defined in the provided code. I'll include the `Hero` component in the `kit.jsx` file and update the `App.jsx` file accordingly.
+
+// filepath: src/kit.jsx
+```jsx
+import React from 'react';
+import { Art } from './Art.jsx';
+
+export const Page = ({ theme, dark, children }) => (
+  <div className={`page ${theme} ${dark ? 'dark' : ''}`}>
+    {children}
+  </div>
+);
+
+export const Header = ({ brand, links, right }) => (
+  <header className="header">
+    <div className="container">
+      <h1>{brand}</h1>
+      <nav>
+        <ul>
+          {links.map((link, index) => (
+            <li key={index}>
+              {link.href ? <a href={link.href}>{link.label}</a> : <button onClick={link.onClick} className={link.active ? 'active' : ''}>{link.label}</button>}
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {right && <div className="right">{right}</div>}
+    </div>
+  </header>
+);
+
+export const CartButton = ({ count, onClick }) => (
+  <button onClick={onClick}>
+    Cart ({count})
+  </button>
+);
+
+export const Hero = ({ title, subtitle, actions, art }) => (
+  <section className="hero">
+    <div className="container">
+      <h1>{title}</h1>
+      <h2>{subtitle}</h2>
+      <div className="actions">
+        {actions.map((action, index) => (
+          <a key={index} href={action.href} className="action">{action.label}</a>
+        ))}
+      </div>
+      {art && <Art {...art} />}
+    </div>
+  </section>
+);
+
+export const Section = ({ id, title, subtitle, children }) => (
+  <section id={id} className="section">
+    <div className="container">
+      <h2>{title}</h2>
+      {subtitle && <p>{subtitle}</p>}
+      {children}
+    </div>
+  </section>
+);
+
+export const Footer = ({ children }) => (
+  <footer className="footer">
+    <div className="container">
+      {children}
+    </div>
+  </footer>
+);
+
+export const Grid = ({ min, children }) => (
+  <div className={`grid min-${min}`}>
+    {children}
+  </div>
+);
+
+export const Card = ({ hover, flush, children }) => (
+  <div className={`card ${hover ? 'hover' : ''} ${flush ? 'flush' : ''}`}>
+    {children}
+  </div>
+);
+
+export const Badge = ({ tone, children }) => (
+  <span className={`badge ${tone}`}>
+    {children}
+  </span>
+);
+
+export const Notice = ({ tone, children, hidden }) => (
+  <div className={`notice ${tone} ${hidden ? 'hidden' : ''}`}>
+    {children}
+  </div>
+);
+
+export const Button = ({ variant, size, onClick, children }) => (
+  <button className={`button ${variant} ${size}`} onClick={onClick}>
+    {children}
+  </button>
+);
+
+export const Input = ({ label, value, onChange, required }) => (
+  <div className="form-group">
+    <label htmlFor={label}>{label}</label>
+    <input id={label} value={value} onChange={onChange} required={required} />
+  </div>
+);
+
+export const Textarea = ({ label, value, onChange, required }) => (
+  <div className="form-group">
+    <label htmlFor={label}>{label}</label>
+    <textarea id={label} value={value} onChange={onChange} required={required} />
+  </div>
+);
+
+export const Select = ({ label, options, value, onChange }) => (
+  <div className="form-group">
+    <label htmlFor={label}>{label}</label>
+    <select id={label} value={value} onChange={onChange}>
+      {options.map((option, index) => (
+        <option key={index} value={option.value}>
+          {option.label}
+        </option>
+      ))}
+    </select>
+  </div>
+);
+
+export const Tabs = ({ items, value, onChange }) => (
+  <div className="tabs">
+    {items.map((item, index) => (
+      <button key={index} onClick={() => onChange(item)} className={item === value ? 'active' : ''}>
+        {item}
+      </button>
+    ))}
+  </div>
+);
+
+export const InlineEdit = ({ value, onSave }) => {
+  const [editing, setEditing] = React.useState(false);
+  const [inputValue, setInputValue] = React.useState(value);
+
+  const handleEdit = () => {
+    setEditing(true);
+  };
+
+  const handleSave = () => {
+    onSave(inputValue);
+    setEditing(false);
+  };
+
+  const handleCancel = () => {
+    setInputValue(value);
+    setEditing(false);
+  };
+
+  return (
+    <div className="inline-edit">
+      {editing ? (
+        <input
+          type="text"
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          onBlur={handleSave}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              handleSave();
+            } else if (e.key === 'Escape') {
+              handleCancel();
+            }
+          }}
+        />
+      ) : (
+        <span onClick={handleEdit}>
+          {value}
+        </span>
+      )}
+    </div>
+  );
+};
+
+export const Modal = ({ open, title, onClose, children }) => {
+  if (!open) {
+    return null;
+  }
+
+  return (
+    <div className="modal-overlay">
+      <div className="modal">
+        <h2>{title}</h2>
+        {children}
+        <button onClick={onClose}>Close</button>
+      </div>
+    </div>
+  );
+};
+
+export const Table = ({ head, rows }) => (
+  <table>
+    <thead>
+      <tr>
+        {head.map((header, index) => (
+          <th key={index}>{header}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row, rowIndex) => (
+        <tr key={rowIndex}>
+          {row.map((cell, cellIndex) => (
+            <td key={cellIndex}>{cell}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+);
+
+export const ProductCard = ({ product, onAdd }) => (
+  <div className="product-card">
+    <h3>{product.name}</h3>
+    <p>{product.description}</p>
+    <Button variant="primary" onClick={() => onAdd(product)}>Add to Cart</Button>
+  </div>
+);
+
+export const CartPanel = ({ cart, onCheckout }) => {
+  const lines = cart.lines.map((line) => (
+    <div key={line.id}>
+      <h3>{line.product.name}</h3>
+      <p>{line.product.description}</p>
+      <QuantityControl value={line.qty} onChange={(qty) => cart.setQty(line.id, qty)} />
+      <Button variant="danger" onClick={() => cart.remove(line.id)}>Remove</Button>
+    </div>
+  ));
+
+  return (
+    <div className="cart-panel">
+      {lines}
+      <div className="total">
+        <h3>Total</h3>
+        <p>${cart.total.toFixed(2)}</p>
+      </div>
+      <Button variant="primary" onClick={onCheckout}>Checkout</Button>
+    </div>
+  );
+};
+
+export const QuantityControl = ({ value, onChange }) => (
+  <div className="quantity-control">
+    <button onClick={() => onChange(value - 1)}>-</button>
+    <input type="number" value={value} onChange={(e) => onChange(parseInt(e.target.value, 10))} />
+    <button onClick={() => onChange(value + 1)}>+</button>
+  </div>
+);
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { Page, Header, Section, Grid, Card, Badge, Notice, Button, Input, Textarea, Tabs } from './kit.jsx';
+import { projects, services } from './data';
+
+const App = () => {
+  const [activeTag, setActiveTag] = useState('All');
+
+  const filteredProjects = projects.filter(project => activeTag === 'All' || project.tags.includes(activeTag));
+
+  return (
+    <Page theme="calm-indigo">
+      <Header brand="Sara Malik" links={[{ label: 'About', href: '#about' }, { label: 'Gallery', href: '#gallery' }, { label: 'Services', href: '#services' }, { label: 'Contact', href: '#contact' }]} />
+      <Hero title="Sara Malik" subtitle="Freelance Photographer" actions={[{ label: 'View Portfolio', href: '#gallery' }, { label: 'Contact Me', href: '#contact' }]} art={<Art emoji="📸" hue={0} ratio={1} />} />
+      <Section id="about" title="About" subtitle="Hello! I'm Sara Malik, a freelance photographer specializing in capturing life's moments.">
+        <p>Welcome to my portfolio. I'm passionate about creating beautiful and meaningful images that tell stories and evoke emotions. Let's work together to bring your vision to life.</p>
+      </Section>
+      <Section id="gallery" title="Gallery" subtitle="Explore my latest projects">
+        <Tabs items={['All', ...new Set(projects.flatMap(project => project.tags))]} value={activeTag} onChange={setActiveTag} />
+        <Grid min={3}>
+          {filteredProjects.map(project => (
+            <Card key={project.id} hover flush>
+              <Art emoji={project.emoji} hue={0} ratio={1} />
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <Badge tone="primary">{project.tags.join(', ')}</Badge>
+            </Card>
+          ))}
+        </Grid>
+      </Section>
+      <Section id="services" title="Services" subtitle="What I Offer">
+        <Grid min={3}>
+          {services.map(service => (
+            <Card key={service} hover flush>
+              <h3>{service}</h3>
+              <p>From weddings to landscapes, I capture the essence of your moments.</p>
+            </Card>
+          ))}
+        </Grid>
+      </Section>
+      <Section id="contact" title="Contact" subtitle="Get in Touch">
+        <form>
+          <Input label="Name" required />
+          <Input label="Email" required />
+          <Textarea label="Message" required />
+          <Button variant="primary" type="submit">Send Message</Button>
+        </form>
+        <Notice tone="success" hidden>Thank you for your message! We will get back to you soon.</Notice>
+      </Section>
+      <Footer>
+        <p>&copy; 2023 Sara Malik. All rights reserved.</p>
+      </Footer>
+    </Page>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 0 16px;
+}
+
+h1, h2, h3 {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:active {
+  background-color: var(--primary);
+}
+
+input, textarea {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form button {
+  margin-top: 16px;
+}
+
+footer {
+  text-align: center;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+```

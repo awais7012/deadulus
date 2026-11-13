@@ -1,0 +1,21 @@
+[0001      26ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=T0 mechanics_only=False
+[0002      26ms router     ctx-main   -       ] router_decision: site_type=portfolio playbooks=['site-portfolio', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['portfolio', 'personal', 'projects', 'freelance']
+[0003      45ms controller ctx-main   -       ] playbook_inject: names=['T0:KIT-USAGE.md'] tokens=777
+[0004      46ms controller ctx-main   -       ] kit_overlay
+[0005      46ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0006      46ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0007  150628ms coder      ctx-main   code    ] model_call_end: call=0001 in=2821 out=1542 done=stop 150574ms est_err=-350
+[0008  154384ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0009  154384ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0010  154384ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0011  453137ms coder      ctx-main   code    ] model_call_end: call=0002 in=4405 out=2870 done=stop 298737ms est_err=-529
+[0012  453142ms controller ctx-main   code    ] kit_tamper
+[0013  456816ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0014  456816ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0015  456816ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0016  772019ms coder      ctx-main   code    ] model_call_end: call=0003 in=7317 out=2870 done=stop 315188ms est_err=-740
+[0017  772024ms controller ctx-main   code    ] kit_tamper
+[0018  775699ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0019  778903ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=1 3201ms
+[0020  780817ms controller ctx-main   final   ] smoke_result: score=3/5 nf=1
+[0021  780824ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=runtime

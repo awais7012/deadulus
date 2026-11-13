@@ -1,0 +1,1417 @@
+// filepath: src/data.js
+```js
+export const products = [
+  { id: 1, name: 'Espresso Roast', roast: 'Dark', weight: '100g', price: 12, emoji: '☕️' },
+  { id: 2, name: 'French Roast', roast: 'Medium', weight: '150g', price: 15, emoji: '☕️' },
+  { id: 3, name: 'American Roast', roast: 'Light', weight: '200g', price: 10, emoji: '☕️' },
+  { id: 4, name: 'Sumatra Roast', roast: 'Dark', weight: '120g', price: 14, emoji: '☕️' },
+  { id: 5, name: 'Ethiopian Roast', roast: 'Medium', weight: '180g', price: 16, emoji: '☕️' },
+  { id: 6, name: 'Colombian Roast', roast: 'Light', weight: '250g', price: 11, emoji: '☕️' },
+  { id: 7, name: 'Guatemalan Roast', roast: 'Dark', weight: '130g', price: 13, emoji: '☕️' },
+  { id: 8, name: 'Peruvian Roast', roast: 'Medium', weight: '170g', price: 17, emoji: '☕️' },
+];
+
+export const roastLevels = ['All', 'Light', 'Medium', 'Dark'];
+```
+
+// filepath: src/App.jsx
+```jsx
+import { useState } from 'react';
+import { Page, Header, CartButton, Hero, Section, Grid, ProductCard, Tabs, Button, CartPanel, Modal, Footer, Art, useCart, useFilter } from './kit.jsx';
+import { products, roastLevels } from './data';
+
+export default function App() {
+  const cart = useCart();
+  const [roast, setRoast] = useState('All');
+  const [query, setQuery] = useState('');
+  const [showCart, setShowCart] = useState(false);
+
+  const byRoast = roast === 'All' ? products : products.filter((p) => p.roast === roast);
+  const visible = useFilter(byRoast, query, ['name', 'description']);
+
+  return (
+    <Page theme="warm-coffee">
+      <Header
+        brand="Java Bean Co."
+        links={[{ label: 'Shop', href: '#shop' }, { label: 'About', href: '#about' }]}
+        right={<CartButton count={cart.count} onClick={() => setShowCart(true)} />}
+      />
+      <Hero
+        title="Fresh Roast Coffee"
+        subtitle="Savor the aroma of freshly roasted coffee."
+        actions={<Button onClick={() => document.getElementById('shop').scrollIntoView()}>Shop now</Button>}
+        art={<Art emoji="☕️" hue={210} ratio="16 / 9" label="Coffee" />}
+      />
+      <Section id="shop" title="Shop" subtitle="Pick your perfect roast and weight.">
+        <div className="stack">
+          <Tabs items={roastLevels} value={roast} onChange={setRoast} />
+          <Grid min={200}>
+            <Input label="Search" placeholder="Search products" value={query} onChange={(e) => setQuery(e.target.value)} />
+          </Grid>
+          {visible.length === 0 ? (
+            <Empty message="No products match your search." />
+          ) : (
+            <Grid min={220}>
+              {visible.map((p) => (
+                <ProductCard key={p.id} product={p} onAdd={(prod) => cart.add(prod)} />
+              ))}
+            </Grid>
+          )}
+        </div>
+      </Section>
+      <Section id="about" title="About">
+        <p className="muted">Java Bean Co. is dedicated to bringing you the finest coffee from around the world.</p>
+      </Section>
+      <Footer>© Java Bean Co. Free returns within 30 days.</Footer>
+      <Modal open={showCart} title="Your cart" onClose={() => setShowCart(false)}>
+        <CartPanel cart={cart} title="Items" onCheckout={() => { cart.clear(); setShowCart(false) }} />
+      </Modal>
+    </Page>
+  );
+}
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #FAF6F1;
+  --surface: #FFFFFF;
+  --text: #2B1D14;
+  --muted: #7A6656;
+  --border: #E8DCCB;
+  --primary: #8B5A2B;
+  --primary-hover: #734A22;
+  --accent: #D97706;
+  --danger: #B91C1C;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.stack > * {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.stack > *:first-child {
+  padding-top: 2rem;
+}
+
+.stack > *:last-child {
+  padding-bottom: 2rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0;
+}
+
+h3 {
+  font-size: 1.125rem;
+  line-height: 1.2;
+  font-weight: 400;
+  margin: 0;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+  color: white;
+}
+
+button:active {
+  background-color: var(--primary);
+  color: white;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+input, textarea, select {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+}
+
+label {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+label[for="name"]::before {
+  content: "Name: ";
+  font-weight: 600;
+}
+
+label[for="email"]::before {
+  content: "Email: ";
+  font-weight: 600;
+}
+
+label[for="message"]::before {
+  content: "Message: ";
+  font-weight: 600;
+}
+
+label[for="quantity"]::before {
+  content: "Quantity: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="weight"]::before {
+  content: "Weight: ";
+  font-weight: 600;
+}
+
+label[for="price"]::before {
+  content: "Price: ";
+  font-weight: 600;
+}
+
+label[for="emoji"]::before {
+  content: "Emoji: ";
+  font-weight: 600;
+}
+
+label[for="description"]::before {
+  content: "Description: ";
+  font-weight: 600;
+}
+
+label[for="tag"]::before {
+  content: "Tag: ";
+  font-weight: 600;
+}
+
+label[for="category"]::before {
+  content: "Category: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 600;
+}
+
+label[for="size"]::before {
+  content: "Size: ";
+  font-weight: 600;
+}
+
+label[for="query"]::before {
+  content: "Search: ";
+  font-weight: 600;
+}
+
+label[for="roast"]::before {
+  content: "Roast: ";
+  font-weight: 60

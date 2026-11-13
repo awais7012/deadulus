@@ -1,0 +1,279 @@
+// filepath: src/data.js
+```javascript
+export const tasks = [
+  { id: '1', text: 'Complete the project report', done: false },
+  { id: '2', text: 'Schedule a meeting with the team', done: false },
+  { id: '3', text: 'Fix the bug in the app', done: true },
+  { id: '4', text: 'Update the website content', done: false }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { useCollection, useFilter, useToggle } from './kit.jsx';
+import { tasks } from './data.js';
+import { Page, Header, Section, Grid, Card, Button, Input, Tabs, InlineEdit, Notice } from './kit.jsx';
+
+const TaskCard = ({ task, onToggle, onEdit, onDelete }) => (
+  <Card hover flush>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div>
+        <input
+          type="checkbox"
+          checked={task.done}
+          onChange={() => onToggle(task.id)}
+          style={{ marginRight: '8px' }}
+        />
+        <InlineEdit
+          value={task.text}
+          onSave={(newText) => onEdit(task.id, { text: newText })}
+          style={{ flex: 1 }}
+        />
+      </div>
+      <Button variant="danger" onClick={() => onDelete(task.id)} size="sm">
+        Delete
+      </Button>
+    </div>
+  </Card>
+);
+
+const TaskManager = () => {
+  const [newTask, setNewTask] = useState('');
+  const [filter, setFilter] = useToggle('All');
+  const shownTasks = useFilter(tasks, newTask.toLowerCase(), ['text']);
+
+  const filteredTasks = shownTasks.filter((task) => {
+    if (filter === 'All') return true;
+    if (filter === 'Active') return !task.done;
+    if (filter === 'Done') return task.done;
+    return false;
+  });
+
+  const addTask = () => {
+    if (newTask.trim()) {
+      tasks.push({ id: Date.now().toString(), text: newTask, done: false });
+      setNewTask('');
+    }
+  };
+
+  const toggleTask = (id) => {
+    tasks.forEach((task) => {
+      if (task.id === id) task.done = !task.done;
+    });
+  };
+
+  const editTask = (id, updates) => {
+    tasks.forEach((task) => {
+      if (task.id === id) Object.assign(task, updates);
+    });
+  };
+
+  const deleteTask = (id) => {
+    const index = tasks.findIndex((task) => task.id === id);
+    if (index !== -1) tasks.splice(index, 1);
+  };
+
+  return (
+    <Page theme="calm-indigo">
+      <Header brand="Task Manager" right={<CartButton count={filteredTasks.filter((t) => !t.done).length} onClick={() => {}} />} />
+      <Section id="tasks" title="Tasks" subtitle="Manage your team's tasks">
+        <Grid min={2}>
+          {filteredTasks.map((task) => (
+            <TaskCard
+              key={task.id}
+              task={task}
+              onToggle={toggleTask}
+              onEdit={editTask}
+              onDelete={deleteTask}
+            />
+          ))}
+        </Grid>
+        {filteredTasks.length === 0 && <Notice tone="muted">No tasks found.</Notice>}
+      </Section>
+      <Section id="add-task" title="Add Task">
+        <Input
+          label="New Task"
+          value={newTask}
+          onChange={(e) => setNewTask(e.target.value)}
+        />
+        <Button variant="primary" onClick={addTask}>
+          Add
+        </Button>
+      </Section>
+      <Section id="filters" title="Filters">
+        <Tabs
+          items={['All', 'Active', 'Done']}
+          value={filter}
+          onChange={setFilter}
+        />
+      </Section>
+    </Page>
+  );
+};
+
+export default TaskManager;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:active {
+  background-color: var(--primary);
+}
+
+button.primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+button.primary:hover {
+  background-color: var(--primary-hover);
+}
+
+button.primary:active {
+  background-color: var(--primary);
+}
+
+button.danger {
+  background-color: var(--danger);
+  color: white;
+}
+
+button.danger:hover {
+  background-color: var(--danger-hover);
+}
+
+button.danger:active {
+  background-color: var(--danger);
+}
+
+input, textarea, select {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+input::placeholder, textarea::placeholder, select::placeholder {
+  color: var(--muted);
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.badge.primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.badge.secondary {
+  background-color: var(--muted);
+  color: white;
+}
+
+.badge.danger {
+  background-color: var(--danger);
+  color: white;
+}
+
+.notice {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--muted);
+  color: white;
+}
+
+.notice.muted {
+  background-color: var(--muted);
+}
+
+.notice.primary {
+  background-color: var(--primary);
+}
+
+.notice.secondary {
+  background-color: var(--muted);
+}
+
+.notice.danger {
+  background-color: var(--danger);
+}
+```

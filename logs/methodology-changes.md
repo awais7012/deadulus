@@ -819,3 +819,22 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
 - TESTS: 5 more for this stage (v1 byte-identical, version selection, v2 == v1 verdicts on the
   fixtures, and a kit-built app passing every CRUD check end to end). Suite green.
 - DATE: 2026-11-12.
+
+## 2026-11-13 -- Stage 16 runs: arm T 21/21 (A1 chosen), T0 10/12 (stalled)
+- RAN with the v2 checker and the scoring basis fixed in addendum 10 (T live with v2; A1 stored, with
+  its two CRUD cells re-measured under v2 and its other cells unchanged because they carry no C*
+  checks). Local 0.40.15, --set dev, seeds = trial number, write-once, --cooldown 20 --max-minutes 120,
+  resumed with --resume. A1/K1/K2/B/D/A2 were not re-run.
+- P1 arm T: 21/21 runs, 16 valid, mean 0.7167 (landing 1.0000 3/3 and tasks-1 1.0000 3/3 perfect;
+  ecom-V2 0.9167; held-out lms 0.2667 1/3; 5 invalid -- 3 runtime, 1 build, 1 extract).
+- P2 arm T0: 10/12 runs, 2 valid, mean 0.1232; the two missing cells are dev-lms-1 t2 (stopped while
+  stalled for 8 h in one generation; preserved as trial-2.interrupted) and t3 (not started).
+- DECISION: all three conditions of the addendum-10 rule FAIL -> A1 is chosen; FROZEN.json not written.
+- KIT METRICS (offline, uniform, evaluation_agent/kit_metrics.py -> kit-metrics.csv): T example
+  similarity mean 0.6000, 9 kit_tamper events, 3 extra files, 1 invented kit name (`useSort`);
+  T0: no example, 11 kit_tamper events, 0 invented.
+- TRUNCATION: T 5 of 34 calls hit the token cap (CSS repetition loop), A1 0/34, T0 0/28.
+- ARTIFACTS: STAGE16-RESULTS.md, evaluation_agent/{smoke_crud_v2.py,rescore_crud_v2.py,kit_metrics.py,
+  stage16_report.py,kit-metrics.csv,smoke-crud-v2-rescore.csv}, logs/kit-fixtures.txt,
+  logs/agent-system-stage16-{p1,p1b,p2}.log; gallery/run-manifest/EVIDENCE/REPRODUCE/zip updated.
+- NOT DONE: no FROZEN.json, no test task, no paid model, no further tuning of any arm.

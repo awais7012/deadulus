@@ -353,6 +353,35 @@ pass**), the fixture validator and its proof. Diagnosis, options and my recommen
 `agent-system/STAGE16-RESULTS.md`; the pre-registration is
 `evaluation_agent/dev-sweep-plan-addendum-9.md`.
 
+### Stage 16 (completed) — arm T (fixed template / kit): **A1 is chosen**
+
+The stage that addendum 9 had to stop was unblocked by **`smoke_crud` v2** (addendum 10): the same
+C1-C5 assertions, DOM-generic element location, validated before any run (8/8 on the Stage-15 fixtures,
+identical to v1, and **5/5 on the five kit examples** — tasks 10/10, lms 10/10 where v1 gave tasks 8/10
+and lms 6/6 with C3+C4 NOT_FOUND). The stored Stage-15 two-task cells were re-scored offline under v2
+(A1 dev-tasks-1 0.9000 → **1.0000**, dev-lms-1 0.9259 → **0.9667**; K2 0.9333 / 0.8042 → 0.8857), which
+shows part of Stage 15's reading was a checker artefact while its decision stands.
+
+**Runs:** T **21/21** (local 0.40.15, `--set dev`, seeds = trial, write-once, two 120-minute windows);
+T0 10 of 12 (stopped on an 8-hour stall in one generation — preserved as `trial-2.interrupted`).
+
+**Result — all three pre-registered conditions fail, so A1 is chosen:**
+
+| condition | numbers | |
+|---|---|---|
+| T's mean ≥ A1's + 0.05 (21 vs 21) | T **0.7167** vs A1 **0.8512** (−0.1345) | FAIL |
+| T's valid ≥ A1's − 1 | 16 vs 21 | FAIL |
+| held-out genre (dev-lms-1) not lower by > 0.05 | T **0.2667** vs A1 **0.9667** (−0.70) | FAIL |
+
+**Where T wins:** perfect 1.0000 on dev-landing-1 (3/3) and dev-tasks-1 (3/3), 0.9167 on
+dev-ecom-V2, and the **highest A4 best-of-3 ceiling of any arm (0.9714)**. **Where it loses:** the
+held-out genre, 5 invalid runs, and the token cap — T's long prompt drives the model into a CSS
+repetition loop, so **5 of 34 calls ended at the cap (15%) vs A1's 0/34**, at ~14 minutes each.
+**The ablation is the sharpest finding:** T0 (kit + usage sheet, no example) scores **0.1232 with 2 of
+10 valid**, 7 of its 8 failures at runtime — the kit alone does not work at this rung; the *example*
+does. T copied **60% of the example's lines verbatim**, tried to write kit files 9 times (each
+restored byte-for-byte) and invented one kit name (`useSort`). Report: `agent-system/STAGE16-RESULTS.md`.
+
 Also fixed here: a hosted **401/402/403 now stops the batch gracefully** (`paused` event, exit 0)
 instead of letting every remaining cell fail the same way; and the hosted condition label is now
 derived from the model, because these six runs inherited the previous model's label (their
