@@ -1,0 +1,14 @@
+[0001      26ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=A5 mechanics_only=False
+[0002      27ms router     ctx-main   -       ] router_decision: site_type=landing playbooks=['site-landing', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms'] matched=['landing', 'landing page', 'signup', 'hero']
+[0003      38ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0004      38ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0005  236264ms coder      ctx-main   code    ] model_call_end: call=0001 in=2007 out=2247 done=stop 236210ms est_err=-345
+[0006  236277ms controller ctx-main   code    ] fixer
+[0007  236277ms controller ctx-main   code    ] fixer
+[0008  236277ms controller ctx-main   code    ] fixer
+[0009  236277ms controller ctx-main   code    ] fixer
+[0010  244296ms controller ctx-main   code    ] fixer_harm_watch
+[0011  250978ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0012  254134ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3153ms
+[0013  256559ms controller ctx-main   final   ] smoke_result: score=4/5 nf=0
+[0014  256567ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None

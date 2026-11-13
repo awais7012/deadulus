@@ -1,0 +1,38 @@
+OFFLINE REPLAY — post hoc and descriptive only; never a decision input.
+24 stored INVALID run(s) with files on disk, rebuilt with the fixer pipeline.
+
+  A2/dev-ecom-V1/t3  stored=build     fixers=F2_images,F4_imports,F5_box_guard                after_ok=False smoke=0.625
+  A2/dev-ecom-V2/t1  stored=build     fixers=F2_images,F4_imports,F5_box_guard                after_ok=False smoke=0.375
+  A2/dev-portfolio-1/t1  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=0.8
+  B/dev-ecom-V2/t3  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=True smoke=0.875
+  B/dev-portfolio-1/t1  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=0.6
+  B/dev-portfolio-1/t2  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=0.8
+  B/dev-portfolio-1/t3  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=0.6
+  K1/dev-ecom-V2/t1  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=0.375
+  K1/dev-ecom-V2/t2  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=True smoke=0.75
+  K2/dev-ecom-V2/t3  stored=build     fixers=F2_images,F5_box_guard                           after_ok=False smoke=None
+  K2/dev-ecom-V2/t3  stored=build     fixers=F2_images,F5_box_guard                           after_ok=False smoke=None
+  T/dev-ecom-V1/t3  stored=extract   fixers=-                                                after_ok=False smoke=None
+  T/dev-ecom-V3/t1  stored=build     fixers=F2_images,F5_box_guard                           after_ok=False smoke=None
+  T/dev-lms-1/t2  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=None
+  T/dev-lms-1/t3  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=None
+  T/dev-portfolio-1/t2  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=None
+  T0/dev-ecom-V2/t1  stored=build     fixers=F2_images,F5_box_guard                           after_ok=False smoke=None
+  T0/dev-ecom-V2/t3  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=None
+  T0/dev-lms-1/t1  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=None
+  T0/dev-portfolio-1/t1  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=None
+  T0/dev-portfolio-1/t2  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=None
+  T0/dev-portfolio-1/t3  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=None
+  T0/dev-tasks-1/t1  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=None
+  T0/dev-tasks-1/t3  stored=runtime   fixers=F2_images,F5_box_guard                           after_ok=False smoke=None
+
+per arm:
+  A2           3 invalid runs drawn from -> 0 would become valid
+  B            4 invalid runs drawn from -> 1 would become valid (mean smoke_fraction 0.8750)
+  K1           2 invalid runs drawn from -> 1 would become valid (mean smoke_fraction 0.7500)
+  K2           2 invalid runs drawn from -> 0 would become valid
+  T            5 invalid runs drawn from -> 0 would become valid
+  T0           8 invalid runs drawn from -> 0 would become valid
+
+wrote logs/fixer-replay.json
+EXIT=0

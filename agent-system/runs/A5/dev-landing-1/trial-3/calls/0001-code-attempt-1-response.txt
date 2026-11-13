@@ -1,0 +1,455 @@
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  background-color: var(--surface);
+  padding: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.sticky-nav button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.sticky-nav button:hover {
+  background-color: var(--primary-hover);
+}
+
+.hero {
+  padding: 64px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin: 24px 0;
+}
+
+.hero button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.hero button:hover {
+  background-color: var(--primary-hover);
+}
+
+.features {
+  padding: 64px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.features p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.how-it-works {
+  padding: 64px 0;
+  text-align: center;
+}
+
+.how-it-works h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.how-it-works ol {
+  list-style-type: none;
+  padding: 0;
+}
+
+.how-it-works ol li {
+  margin: 16px 0;
+}
+
+.how-it-works ol li h3 {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.how-it-works ol li p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.pricing {
+  padding: 64px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  text-align: center;
+}
+
+.pricing h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.pricing .plan {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.pricing .plan:hover {
+  transform: translateY(-4px);
+}
+
+.pricing .plan h3 {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.pricing .plan p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.pricing .plan button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.pricing .plan button:hover {
+  background-color: var(--primary-hover);
+}
+
+.testimonials {
+  padding: 64px 0;
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.testimonials .testimonial {
+  margin: 24px 0;
+}
+
+.testimonials .testimonial p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.testimonials .testimonial cite {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.faq {
+  padding: 64px 0;
+  text-align: center;
+}
+
+.faq h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.faq .faq-item {
+  margin: 24px 0;
+}
+
+.faq .faq-item h3 {
+  font-size: 1rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.faq .faq-item p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 8px 0;
+  display: none;
+}
+
+.faq .faq-item.open p {
+  display: block;
+}
+
+.footer {
+  padding: 64px 0;
+  text-align: center;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.footer p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.footer a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .sticky-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    flex-direction: column;
+  }
+
+  .features, .how-it-works, .pricing, .testimonials, .faq {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing .plan {
+    max-width: 100%;
+  }
+
+  .footer {
+    padding: 32px 0;
+  }
+}
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+
+const App = () => {
+  const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
+
+  const handleEmailChange = (e) => {
+    setEmail(e.target.value);
+    setEmailError('');
+  };
+
+  const handleEmailBlur = () => {
+    if (!email) {
+      setEmailError('Email is required');
+    } else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      setEmailError('Invalid email address');
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!emailError) {
+      setSuccessMessage('Thank you for signing up!');
+      setEmail('');
+    }
+  };
+
+  return (
+    <div className="container">
+      <header className="sticky-nav">
+        <h1>PlateWise</h1>
+        <button>Sign Up</button>
+      </header>
+      <main>
+        <section className="hero">
+          <h1>Plan Your Meals with Ease</h1>
+          <p>Eat healthy, save time, and never worry about what to cook again.</p>
+          <button onClick={() => {}} className="signup-btn">Sign Up Now</button>
+        </section>
+        <section className="features">
+          <h2>Why PlateWise?</h2>
+          <div>
+            <h3>Easy Meal Planning</h3>
+            <p>Create meal plans with just a few clicks.</p>
+          </div>
+          <div>
+            <h3>Customizable Recipes</h3>
+            <p>Choose from a variety of customizable recipes.</p>
+          </div>
+          <div>
+            <h3>Weekly Grocery List</h3>
+            <p>Generate a weekly grocery list for you.</p>
+          </div>
+          <div>
+            <h3>Healthy Eating</h3>
+            <p>Eat healthy, delicious meals every day.</p>
+          </div>
+          <div>
+            <h3>Save Time</h3>
+            <p>Save time by planning and preparing meals in advance.</p>
+          </div>
+          <div>
+            <h3>Community Support</h3>
+            <p>Join a community of like-minded individuals.</p>
+          </div>
+        </section>
+        <section className="how-it-works">
+          <h2>How It Works</h2>
+          <ol>
+            <li>
+              <h3>Sign Up</h3>
+              <p>Create an account and start planning your meals.</p>
+            </li>
+            <li>
+              <h3>Create Meal Plans</h3>
+              <p>Choose recipes and create meal plans for the week.</p>
+            </li>
+            <li>
+              <h3>Generate Grocery List</h3>
+              <p>Generate a weekly grocery list for you.</p>
+            </li>
+          </ol>
+        </section>
+        <section className="pricing">
+          <h2>Pricing</h2>
+          <div className="plan">
+            <h3>Basic</h3>
+            <p>Free</p>
+            <p>Unlimited meal plans</p>
+            <p>Access to all recipes</p>
+            <p>Weekly grocery list</p>
+            <button>Sign Up</button>
+          </div>
+          <div className="plan">
+            <h3>Pro</h3>
+            <p>$9.99/month</p>
+            <p>Unlimited meal plans</p>
+            <p>Access to all recipes</p>
+            <p>Weekly grocery list</p>
+            <p>Community support</p>
+            <button>Sign Up</button>
+          </div>
+          <div className="plan">
+            <h3>Premium</h3>
+            <p>$19.99/month</p>
+            <p>Unlimited meal plans</p>
+            <p>Access to all recipes</p>
+            <p>Weekly grocery list</p>
+            <p>Community support</p>
+            <p>Priority support</p>
+            <button>Sign Up</button>
+          </div>
+        </section>
+        <section className="testimonials">
+          <h2>Testimonials</h2>
+          <div className="testimonial">
+            <p>"PlateWise has made meal planning a breeze. I love the community support."</p>
+            <cite>- Jane Doe</cite>
+          </div>
+          <div className="testimonial">
+            <p>"I've been using PlateWise for a few months now and it's been a game changer. I save so much time and eat healthier meals."</p>
+            <cite>- John Smith</cite>
+          </div>
+        </section>
+        <section className="faq">
+          <h2>FAQ</h2>
+          <div className="faq-item">
+            <h3>What is PlateWise?</h3>
+            <p>PlateWise is a meal planning app that helps you plan and prepare healthy meals in advance.</p>
+          </div>
+          <div className="faq-item">
+            <h3>Is PlateWise free?</h3>
+            <p>Yes, PlateWise is free for the basic plan. The Pro and Premium plans require a subscription fee.</p>
+          </div>
+          <div className="faq-item">
+            <h3>What if I have a question?</h3>
+            <p>Feel free to contact our support team for any questions or concerns.</p>
+          </div>
+        </section>
+        <section className="signup">
+          <h2>Sign Up for Free</h2>
+          <form onSubmit={handleSubmit}>
+            <label htmlFor="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value={email}
+              onChange={handleEmailChange}
+              onBlur={handleEmailBlur}
+              required
+            />
+            {emailError && <p role="alert" style={{ color: 'var(--danger)' }}>{emailError}</p>}
+            {successMessage && <p role="alert" style={{ color: 'var(--primary)' }}>{successMessage}</p>}
+            <button type="submit">Sign Up</button>
+          </form>
+        </section>
+      </main>
+      <footer className="footer">
+        <p>&copy; 2023 PlateWise. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```

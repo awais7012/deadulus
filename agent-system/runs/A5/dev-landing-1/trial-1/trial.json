@@ -1,0 +1,163 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "dev-landing-1",
+  "prompt_type": "react",
+  "prompt_sha256": "2a9716eccf481a298303782b0ffd3c5f24939c6737e162e1bd1e8241d06e8055",
+  "trial": 1,
+  "seed": 1,
+  "attempts_used": 2,
+  "passed": true,
+  "outcome": "PASS",
+  "flagged": false,
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "runtime",
+      "done_reason": "stop",
+      "eval_count": 1823,
+      "prompt_eval_count": 2007,
+      "wall_seconds": 217.451,
+      "extraction_ok": true,
+      "files": [
+        "src/index.css",
+        "src/App.jsx"
+      ],
+      "ollama_version": "0.40.15",
+      "fixers": {
+        "version": "stage17-v1",
+        "attempt": 1,
+        "events": [
+          {
+            "fixer": "F2_images",
+            "file": "src/App.css",
+            "count": 2,
+            "summary": "replaced 2 unloadable image reference(s)",
+            "attempt": 1
+          },
+          {
+            "fixer": "F5_box_guard",
+            "file": "src/index.css",
+            "summary": "appended the fixed box-sizing / max-width block",
+            "kind": "append",
+            "attempt": 1
+          },
+          {
+            "fixer": "F2_images",
+            "file": "src/App.css",
+            "attempt": 1,
+            "before_sha256": "6e25a776d3e8102da5bacb3cb99f4a5fc662a2e01e6143140671a556d28c3d5c",
+            "after_sha256": "3f5f24d29809cd7bb4897cec284d47af8c55c9290b4d27c6eec7e96d872c6e09",
+            "summary": "replaced 2 unloadable image reference(s)"
+          },
+          {
+            "fixer": "F5_box_guard",
+            "file": "src/index.css",
+            "attempt": 1,
+            "before_sha256": "84c4bc7a696cecb5c6ee6622dd4c9799692150184ea679ade7a7d19b1e3258d7",
+            "after_sha256": "9a079c3ab4d3f8e16e15339c1500cfd25b9cb7083aedbb69e4b8b13cd7ec1fcd",
+            "summary": "appended the fixed box-sizing / max-width block"
+          }
+        ],
+        "fired": {
+          "F2_images": 1,
+          "F5_box_guard": 1
+        },
+        "changed_files": [
+          "src/App.css",
+          "src/index.css"
+        ],
+        "changed": true,
+        "detections": [],
+        "pre_check": {
+          "ok": false,
+          "stage": "runtime"
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "check_ok": true,
+      "stage": "ok",
+      "done_reason": "stop",
+      "eval_count": 1312,
+      "prompt_eval_count": 3873,
+      "wall_seconds": 149.59,
+      "extraction_ok": true,
+      "files": [
+        "src/App.jsx"
+      ],
+      "ollama_version": "0.40.15",
+      "fixers": {
+        "version": "stage17-v1",
+        "attempt": 2,
+        "events": [
+          {
+            "fixer": "pipeline",
+            "file": null,
+            "attempt": 2,
+            "summary": "no change"
+          }
+        ],
+        "fired": {},
+        "changed_files": [],
+        "changed": false,
+        "detections": []
+      }
+    }
+  ],
+  "finished_at": "2026-11-13T22:13:19.397+00:00",
+  "experiment": "daedalus-agent",
+  "arm": "A5",
+  "task_id": "dev-landing-1",
+  "status": "PASS",
+  "failure_stage": "runtime",
+  "flags": {
+    "mechanics_only": false
+  },
+  "ollama_version": "0.40.15",
+  "tokens": {
+    "in": 5880,
+    "out": 3135
+  },
+  "wall_seconds": 390.996,
+  "gate": {
+    "template_default_flagged": null,
+    "stage": "ok"
+  },
+  "site_type": "landing",
+  "playbooks": [
+    "site-landing",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms"
+  ],
+  "set": "dev",
+  "generation_mode": "oneshot",
+  "repair_mode": "file_rewrite",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "valid": true,
+  "smoke_score": 5,
+  "smoke_applicable": 5,
+  "smoke_fraction": 1.0,
+  "smoke_pass": true,
+  "smoke_not_found": 0,
+  "model_calls": 2,
+  "tool_actions": 0,
+  "repair_rounds": 1,
+  "rollbacks": 0,
+  "finished": true,
+  "ollama_version_pin": "0.40.15",
+  "trace": "trace.jsonl",
+  "summary": "summary.json"
+}

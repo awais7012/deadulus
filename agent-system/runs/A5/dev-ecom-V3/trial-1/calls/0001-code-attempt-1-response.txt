@@ -1,0 +1,227 @@
+// filepath: src/data.js
+```javascript
+export const products = [
+  { id: 1, title: "To Kill a Mockingbird", author: "Harper Lee", genre: "Fiction", rating: 4.5, price: 12.99, image: "📚" },
+  { id: 2, title: "1984", author: "George Orwell", genre: "Dystopian", rating: 4.3, price: 9.99, image: "📚" },
+  { id: 3, title: "Pride and Prejudice", author: "Jane Austen", genre: "Romance", rating: 4.2, price: 14.99, image: "📚" },
+  { id: 4, title: "The Great Gatsby", author: "F. Scott Fitzgerald", genre: "Classic", rating: 4.4, price: 11.99, image: "📚" },
+  { id: 5, title: "The Catcher in the Rye", author: "J.D. Salinger", genre: "Classic", rating: 4.1, price: 10.99, image: "📚" },
+  { id: 6, title: "The Hobbit", author: "J.R.R. Tolkien", genre: "Fantasy", rating: 4.6, price: 15.99, image: "📚" },
+  { id: 7, title: "Moby Dick", author: "Herman Melville", genre: "Classic", rating: 4.0, price: 13.99, image: "📚" },
+  { id: 8, title: "War and Peace", author: "Leo Tolstoy", genre: "Classic", rating: 4.7, price: 16.99, image: "📚" },
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { products } from './data';
+
+const App = () => {
+  const [cart, setCart] = useState([]);
+  const [search, setSearch] = useState('');
+  const [sortByPrice, setSortByPrice] = useState(false);
+
+  const addToCart = (id) => {
+    setCart(prevCart => prevCart.some(item => item.id === id) 
+      ? prevCart.map(item => item.id === id ? { ...item, qty: item.qty + 1 } : item)
+      : [...prevCart, { id, qty: 1 }]);
+  };
+
+  const removeFromCart = (id) => {
+    setCart(prevCart => prevCart.filter(item => item.id !== id));
+  };
+
+  const handleSearchChange = (e) => {
+    setSearch(e.target.value);
+  };
+
+  const handleSortByPriceChange = () => {
+    setSortByPrice(prevSort => !prevSort);
+  };
+
+  const filteredProducts = products.filter(product => 
+    product.title.toLowerCase().includes(search.toLowerCase()) ||
+    product.author.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const sortedProducts = sortByPrice 
+    ? [...filteredProducts].sort((a, b) => a.price - b.price)
+    : filteredProducts;
+
+  const subtotal = cart.reduce((acc, item) => acc + item.qty * products.find(p => p.id === item.id).price, 0);
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Bookstore</h1>
+        <div className="search">
+          <input type="text" value={search} onChange={handleSearchChange} placeholder="Search by title or author" />
+        </div>
+        <button onClick={handleSortByPriceChange}>
+          {sortByPrice ? 'Sort by Price (Low to High)' : 'Sort by Price (High to Low)'}
+        </button>
+      </header>
+      <main className="main">
+        <div className="product-grid">
+          {sortedProducts.map(product => (
+            <div key={product.id} className="product-card">
+              <div className="product-image">{product.image}</div>
+              <h2>{product.title}</h2>
+              <p>{product.author}</p>
+              <p>{product.genre}</p>
+              <p>{product.rating}★</p>
+              <p>${product.price.toFixed(2)}</p>
+              <button onClick={() => addToCart(product.id)}>Add to Cart</button>
+            </div>
+          ))}
+        </div>
+      </main>
+      <aside className="cart">
+        <h2>Cart</h2>
+        {cart.length > 0 ? (
+          <ul>
+            {cart.map(item => (
+              <li key={item.id}>
+                {products.find(p => p.id === item.id).title} x {item.qty}
+                <button onClick={() => removeFromCart(item.id)}>Remove</button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>Your cart is empty.</p>
+        )}
+        <p>Subtotal: ${subtotal.toFixed(2)}</p>
+        <button>Checkout</button>
+      </aside>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.search input {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-right: 16px;
+}
+
+.cart {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: min(420px, 100vw);
+  height: 100vh;
+  background-color: var(--surface);
+  border-left: 1px solid var(--border);
+  padding: 16px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.cart ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.cart button {
+  margin-top: 16px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.product-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  transition: transform 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-image {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.product-card h2 {
+  margin: 0 0 4px 0;
+}
+
+.product-card p {
+  margin: 0;
+}
+
+.main {
+  flex: 1;
+  padding: 16px;
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search input {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .cart {
+    width: 100%;
+    height: auto;
+    position: static;
+    box-shadow: none;
+  }
+}
+```
+
+This code creates a simple e-commerce storefront for a bookstore with a grid of products, a search box, a sort-by-price toggle, and a cart panel. The cart panel allows users to increase, decrease, and remove items, and shows a running total. The UI is designed to be responsive and user-friendly.

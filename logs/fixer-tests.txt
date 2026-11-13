@@ -1,0 +1,263 @@
+############ STAGE 17 — FIXER VALIDATION (steps 4a-4d, all BEFORE any A5 run)
+### fixer pipeline version: stage17-v1 (daedalus_agent/fixers)
+
+######## 4a unit tests
+.............................                                            [100%]
+29 passed in 8.56s
+
+######## 4b real-artifact fixtures (>=3 per class, cited by run path)
+
+[F1] runs/T/dev-ecom-V1/trial-3
+   why: stored failure_stage=extract (FAIL) — labels present, strict extractor found no files
+   fixers: {'F2_images': 3, 'F3_css_truncation_and_loops': 1, 'F5_box_guard': 1} changed=4
+     - replaced 2 unloadable image reference(s)
+     - replaced 22 unloadable image reference(s)
+     - replaced 1 unloadable image reference(s)
+     - collapsed 0 repeated line(s), dropped_dangling=True, closed 1 brace(s)
+   before: {"extract_ok": true, "error": null, "check_ok": false, "stage": "build"}
+   after : {"extract_ok": true, "check_ok": false, "stage": "build"}
+
+[F1] runs/T/dev-ecom-V3/trial-2
+   why: stored failure_stage=extract
+   fixers: {'F2_images': 2, 'F5_box_guard': 1} changed=3
+     - replaced 22 unloadable image reference(s)
+     - replaced 1 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+     - appended the fixed box-sizing / max-width block
+   before: {"extract_ok": true, "error": null, "check_ok": true, "stage": "ok", "smoke_score": 4, "smoke_applicable": 8, "smoke_fraction": 0.5, "checks": {"S1": "PASS", "S2": "FAIL", "S3": "P
+   after : {"extract_ok": true, "check_ok": true, "stage": "ok", "smoke_score": 4, "smoke_applicable": 8, "smoke_fraction": 0.5}
+
+[F1] runs/A1/dev-ecom-V3/trial-3
+   why: stored failure_stage=extract
+   fixers: {'F2_images': 1, 'F5_box_guard': 1} changed=2
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+   before: {"extract_ok": true, "error": null, "check_ok": true, "stage": "ok", "smoke_score": 5, "smoke_applicable": 8, "smoke_fraction": 0.625, "checks": {"S1": "PASS", "S2": "PASS", "S3": 
+   after : {"extract_ok": true, "check_ok": true, "stage": "ok", "smoke_score": 5, "smoke_applicable": 8, "smoke_fraction": 0.625}
+
+[F2] runs/B/dev-landing-1/trial-1
+   why: 8 unloadable image refs (via.placeholder.com + missing local paths)
+   fixers: {'F2_images': 3, 'F5_box_guard': 1} changed=3
+     - replaced 2 unloadable image reference(s)
+     - replaced 8 unloadable image reference(s)
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+   before: {"check_ok": true, "stage": "ok", "smoke_score": 4, "smoke_applicable": 5, "smoke_fraction": 0.8, "checks": {"S1": "PASS", "S2": "FAIL", "S3": "PASS", "S4": "PASS", "S5": "PASS"}}
+   after : {"check_ok": true, "stage": "ok", "smoke_score": 4, "smoke_applicable": 5, "smoke_fraction": 0.8}
+
+[F2] runs/B/dev-portfolio-1/trial-1
+   why: background-image url('/src/assets/hero-bg.jpg') — file does not exist
+   fixers: {'F2_images': 3, 'F5_box_guard': 1} changed=3
+     - replaced 2 unloadable image reference(s)
+     - replaced 1 unloadable image reference(s)
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+   before: {"check_ok": false, "stage": "runtime", "smoke_score": 3, "smoke_applicable": 5, "smoke_fraction": 0.6, "checks": {"S1": "FAIL", "S2": "FAIL", "S3": "PASS", "S4": "PASS", "S5": "PA
+   after : {"check_ok": false, "stage": "runtime", "smoke_score": 3, "smoke_applicable": 5, "smoke_fraction": 0.6}
+
+[F2] runs/B/dev-ecom-V2/trial-3
+   why: img src='/assets/placeholder.jpg' — no such file in the project
+   fixers: {'F2_images': 2, 'F5_box_guard': 1} changed=2
+     - replaced 1 unloadable image reference(s)
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+     - replaced 1 unloadable image reference(s)
+   before: {"check_ok": false, "stage": "runtime", "smoke_score": 6, "smoke_applicable": 8, "smoke_fraction": 0.75, "checks": {"S1": "FAIL", "S2": "PASS", "S3": "FAIL", "S4": "PASS", "S5": "P
+   after : {"check_ok": true, "stage": "ok", "smoke_score": 7, "smoke_applicable": 8, "smoke_fraction": 0.875}
+
+[F3] runs/T/dev-ecom-V1/trial-3
+   why: 19,919-char index.css, brace_depth 1: the CSS repetition loop truncated at the cap (build failed: lightningcss Unexpected token CurlyBracketBlock)
+   fixers: {'F2_images': 3, 'F3_css_truncation_and_loops': 1, 'F5_box_guard': 1} changed=4
+     - replaced 2 unloadable image reference(s)
+     - replaced 22 unloadable image reference(s)
+     - replaced 1 unloadable image reference(s)
+     - collapsed 0 repeated line(s), dropped_dangling=True, closed 1 brace(s)
+   before: {"check_ok": false, "stage": "build"}
+   after : {"check_ok": false, "stage": "build"}
+
+[F3] runs/T/dev-ecom-V3/trial-1
+   why: truncated index.css from a capped answer (build failed at the CSS minifier)
+   fixers: {'F2_images': 3, 'F5_box_guard': 1} changed=4
+     - replaced 2 unloadable image reference(s)
+     - replaced 22 unloadable image reference(s)
+     - replaced 1 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+   before: {"check_ok": false, "stage": "build"}
+   after : {"check_ok": false, "stage": "build"}
+
+[F3] runs/T/dev-lms-1/trial-2
+   why: index.css that ends inside a declaration
+   fixers: {'F2_images': 3, 'F5_box_guard': 1} changed=4
+     - replaced 2 unloadable image reference(s)
+     - replaced 22 unloadable image reference(s)
+     - replaced 1 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+   before: {"check_ok": false, "stage": "runtime", "smoke_score": 4, "smoke_applicable": 6, "smoke_fraction": 0.6667, "checks": {"S1": "FAIL", "S2": "NOT_FOUND", "S3": "PASS", "S4": "PASS", "
+   after : {"check_ok": false, "stage": "build", "smoke_score": 4, "smoke_applicable": 6, "smoke_fraction": 0.6667}
+
+[F4] runs/A2/dev-ecom-V1/trial-3
+   why: build failed: "Could not resolve '../data' in src/ProductGrid.jsx" — unique basename match src/data.js
+   fixers: {'F2_images': 1, 'F4_imports': 1, 'F5_box_guard': 1} changed=3
+     - replaced 2 unloadable image reference(s)
+     - rewrote unresolvable path '../data' -> './data' (unique basename match src/data.js)
+     - appended the fixed box-sizing / max-width block
+     - replaced 2 unloadable image reference(s)
+   before: {"check_ok": false, "stage": "build"}
+   after : {"check_ok": false, "stage": "runtime", "smoke_score": 5, "smoke_applicable": 8, "smoke_fraction": 0.625}
+
+[F4] runs/A2/dev-ecom-V1/trial-1
+   why: build failed: Could not resolve '../data.js'
+   fixers: {'F2_images': 1, 'F5_box_guard': 1} changed=2
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+   before: {"check_ok": true, "stage": "ok", "smoke_score": 3, "smoke_applicable": 8, "smoke_fraction": 0.375, "checks": {"S1": "PASS", "S2": "PASS", "S3": "FAIL", "S4": "FAIL", "S5": "PASS",
+   after : {"check_ok": true, "stage": "ok", "smoke_score": 3, "smoke_applicable": 8, "smoke_fraction": 0.375}
+
+[F4] runs/A2/dev-ecom-V2/trial-1
+   why: build failed: [MISSING_EXPORT] — './cartSlice' imported as named, module has a default export only
+   fixers: {'F2_images': 1, 'F4_imports': 1, 'F5_box_guard': 1} changed=3
+     - replaced 2 unloadable image reference(s)
+     - src/cartSlice.js has only a default export: rewrote named import to `import cartSlice from './cartSlice'`
+     - appended the fixed box-sizing / max-width block
+     - replaced 2 unloadable image reference(s)
+   before: {"check_ok": false, "stage": "build"}
+   after : {"check_ok": false, "stage": "build", "smoke_score": 3, "smoke_applicable": 8, "smoke_fraction": 0.375}
+
+[F3] runs/T/dev-ecom-V1/trial-3
+   why: the real 19,919-char truncated index.css (braces unbalanced by 1, ends mid-declaration) from the capped answer of T/dev-ecom-V1/trial-3, placed in the stored VALID project of A1/dev-ecom-V1/trial-1 — the build fails on it and must pass after F3
+   fixers: {'F2_images': 1, 'F3_css_truncation_and_loops': 1, 'F5_box_guard': 1} changed=2
+     - replaced 2 unloadable image reference(s)
+     - collapsed 0 repeated line(s), dropped_dangling=True, closed 1 brace(s)
+     - appended the fixed box-sizing / max-width block
+     - replaced 2 unloadable image reference(s)
+   before: {"check_ok": true, "stage": "ok", "smoke_score": 6, "smoke_applicable": 8, "smoke_fraction": 0.75, "checks": {"S1": "PASS", "S2": "PASS", "S3": "PASS", "S4": "PASS", "S5": "PASS", 
+   after : {"check_ok": true, "stage": "ok", "smoke_score": 6, "smoke_applicable": 8, "smoke_fraction": 0.75}
+
+[F3] runs/T/dev-ecom-V3/trial-1
+   why: the real truncated index.css from T/dev-ecom-V3/trial-1's capped answer, into A1/dev-ecom-V2/trial-1
+   fixers: {'F2_images': 1, 'F5_box_guard': 1} changed=2
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+   before: {"check_ok": true, "stage": "ok", "smoke_score": 6, "smoke_applicable": 8, "smoke_fraction": 0.75, "checks": {"S1": "PASS", "S2": "PASS", "S3": "PASS", "S4": "PASS", "S5": "PASS", 
+   after : {"check_ok": true, "stage": "ok", "smoke_score": 6, "smoke_applicable": 8, "smoke_fraction": 0.75}
+
+[F3] runs/T/dev-lms-1/trial-2
+   why: the real truncated index.css from T/dev-lms-1/trial-2's capped answer, into A1/dev-lms-1/trial-1
+   fixers: {'F2_images': 1, 'F5_box_guard': 1} changed=2
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+   before: {"check_ok": true, "stage": "ok", "smoke_score": 10, "smoke_applicable": 10, "smoke_fraction": 1.0, "checks": {"S1": "PASS", "S2": "PASS", "S3": "PASS", "S4": "PASS", "S5": "PASS",
+   after : {"check_ok": true, "stage": "ok", "smoke_score": 10, "smoke_applicable": 10, "smoke_fraction": 1.0}
+
+[F3] runs/T/dev-ecom-V1/trial-3
+   why: the real 19,919-char truncated index.css from T/dev-ecom-V1/trial-3, transplanted into the stored VALID project of A1/dev-ecom-V1/trial-1 so the CSS repair is isolated
+   fixers: {'F2_images': 1, 'F3_css_truncation_and_loops': 1, 'F5_box_guard': 1} changed=2
+     - replaced 2 unloadable image reference(s)
+     - collapsed 0 repeated line(s), dropped_dangling=True, closed 1 brace(s)
+     - appended the fixed box-sizing / max-width block
+     - replaced 2 unloadable image reference(s)
+   before: {"check_ok": true, "stage": "ok", "smoke_score": 6, "smoke_applicable": 8, "smoke_fraction": 0.75, "checks": {"S1": "PASS", "S2": "PASS", "S3": "PASS", "S4": "PASS", "S5": "PASS", 
+   after : {"check_ok": true, "stage": "ok", "smoke_score": 6, "smoke_applicable": 8, "smoke_fraction": 0.75}
+
+[F3] runs/T/dev-ecom-V3/trial-1
+   why: real truncated index.css from T/dev-ecom-V3/trial-1, transplanted into A1/dev-ecom-V2/trial-1
+   fixers: {'F2_images': 1, 'F5_box_guard': 1} changed=2
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+   before: {"check_ok": true, "stage": "ok", "smoke_score": 6, "smoke_applicable": 8, "smoke_fraction": 0.75, "checks": {"S1": "PASS", "S2": "PASS", "S3": "PASS", "S4": "PASS", "S5": "PASS", 
+   after : {"check_ok": true, "stage": "ok", "smoke_score": 6, "smoke_applicable": 8, "smoke_fraction": 0.75}
+
+[F3] runs/T/dev-lms-1/trial-2
+   why: real truncated index.css from T/dev-lms-1/trial-2, transplanted into A1/dev-lms-1/trial-1
+   fixers: {'F2_images': 1, 'F5_box_guard': 1} changed=2
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+   before: {"check_ok": true, "stage": "ok", "smoke_score": 10, "smoke_applicable": 10, "smoke_fraction": 1.0, "checks": {"S1": "PASS", "S2": "PASS", "S3": "PASS", "S4": "PASS", "S5": "PASS",
+   after : {"check_ok": true, "stage": "ok", "smoke_score": 10, "smoke_applicable": 10, "smoke_fraction": 1.0}
+
+[F5] runs/A1/dev-tasks-1/trial-1
+   why: a stored VALID A1 run
+   fixers: {'F2_images': 1, 'F5_box_guard': 1} changed=2
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+   before: {"check_ok": true, "stage": "ok", "smoke_score": 10, "smoke_applicable": 10, "smoke_fraction": 1.0, "checks": {"S1": "PASS", "S2": "PASS", "S3": "PASS", "S4": "PASS", "S5": "PASS",
+   after : {"check_ok": true, "stage": "ok", "smoke_score": 10, "smoke_applicable": 10, "smoke_fraction": 1.0}
+
+[F5] runs/A1/dev-ecom-V1/trial-1
+   why: a stored VALID A1 run
+   fixers: {'F2_images': 1, 'F5_box_guard': 1} changed=2
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+   before: {"check_ok": true, "stage": "ok", "smoke_score": 6, "smoke_applicable": 8, "smoke_fraction": 0.75, "checks": {"S1": "PASS", "S2": "PASS", "S3": "PASS", "S4": "PASS", "S5": "PASS", 
+   after : {"check_ok": true, "stage": "ok", "smoke_score": 6, "smoke_applicable": 8, "smoke_fraction": 0.75}
+
+[F5] runs/A1/dev-lms-1/trial-1
+   why: a stored VALID A1 run
+   fixers: {'F2_images': 1, 'F5_box_guard': 1} changed=2
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+     - replaced 2 unloadable image reference(s)
+     - appended the fixed box-sizing / max-width block
+   before: {"check_ok": true, "stage": "ok", "smoke_score": 10, "smoke_applicable": 10, "smoke_fraction": 1.0, "checks": {"S1": "PASS", "S2": "PASS", "S3": "PASS", "S4": "PASS", "S5": "PASS",
+   after : {"check_ok": true, "stage": "ok", "smoke_score": 10, "smoke_applicable": 10, "smoke_fraction": 1.0}
+
+wrote logs/fixer-fixture-results.json
+
+######## 4c NON-HARM sweep over every stored VALID A1 run
+NON-HARM SWEEP — 27 stored VALID run(s) of A1
+Every run is rebuilt twice (as stored, and with the fixer pipeline applied).
+A single pass->fail is a fixer bug and stops the stage.
+
+  A1/dev-ecom-V1/t1  changed    changed=['src/App.css', 'src/index.css'] before=True/0.75 after=True/0.75
+  A1/dev-ecom-V1/t2  changed    changed=['src/index.css'] before=True/0.75 after=True/0.75
+  A1/dev-ecom-V1/t3  changed    changed=['src/App.css', 'src/index.css'] before=True/0.75 after=True/0.75
+  A1/dev-ecom-V1/t4  changed    changed=['src/App.css', 'src/App.jsx', 'src/index.css'] before=True/0.75 after=True/0.75
+  A1/dev-ecom-V1/t5  changed    changed=['src/App.css', 'src/index.css'] before=True/0.75 after=True/0.75
+  A1/dev-ecom-V2/t1  changed    changed=['src/App.css', 'src/index.css'] before=True/0.75 after=True/0.75
+  A1/dev-ecom-V2/t2  changed    changed=['src/App.css', 'src/index.css'] before=True/0.75 after=True/0.75
+  A1/dev-ecom-V2/t3  changed    changed=['src/App.css', 'src/index.css'] before=True/0.75 after=True/0.75
+  A1/dev-ecom-V2/t4  changed    changed=['src/App.css', 'src/index.css'] before=True/0.625 after=True/0.625
+  A1/dev-ecom-V2/t5  changed    changed=['src/App.css', 'src/index.css'] before=True/0.75 after=True/0.75
+  A1/dev-ecom-V3/t1  changed    changed=['src/App.css', 'src/index.css'] before=True/0.625 after=True/0.75
+  A1/dev-ecom-V3/t2  changed    changed=['src/App.css', 'src/index.css'] before=True/0.625 after=True/0.625
+  A1/dev-ecom-V3/t3  changed    changed=['src/App.css', 'src/index.css'] before=True/0.625 after=True/0.625
+  A1/dev-ecom-V3/t4  changed    changed=['src/index.css'] before=True/0.625 after=True/0.625
+  A1/dev-ecom-V3/t5  changed    changed=['src/App.css', 'src/index.css'] before=True/0.5 after=True/0.5
+  A1/dev-landing-1/t1  changed    changed=['src/App.css', 'src/index.css'] before=True/1.0 after=True/1.0
+  A1/dev-landing-1/t2  changed    changed=['src/App.css', 'src/index.css'] before=True/0.8 after=True/0.8
+  A1/dev-landing-1/t3  changed    changed=['src/App.css', 'src/index.css'] before=True/1.0 after=True/1.0
+  A1/dev-lms-1/t1  changed    changed=['src/App.css', 'src/index.css'] before=True/1.0 after=True/1.0
+  A1/dev-lms-1/t2  changed    changed=['src/App.css', 'src/index.css'] before=True/0.9 after=True/0.9
+  A1/dev-lms-1/t3  changed    changed=['src/App.css', 'src/index.css'] before=True/1.0 after=True/1.0
+  A1/dev-portfolio-1/t1  changed    changed=['src/App.css', 'src/index.css'] before=True/1.0 after=True/1.0
+  A1/dev-portfolio-1/t2  changed    changed=['src/App.css', 'src/index.css'] before=True/1.0 after=True/1.0
+  A1/dev-portfolio-1/t3  changed    changed=['src/App.css', 'src/index.css'] before=True/0.8 after=True/1.0
+  A1/dev-tasks-1/t1  changed    changed=['src/App.css', 'src/index.css'] before=True/1.0 after=True/1.0
+  A1/dev-tasks-1/t2  changed    changed=['src/index.css'] before=True/1.0 after=True/1.0
+  A1/dev-tasks-1/t3  changed    changed=['src/App.css', 'src/index.css'] before=True/1.0 after=True/1.0
+
+summary: 27 runs | 27 changed at all | 0 pass->fail | 0 smoke-worse | 2 smoke-better
+fixer fires: {'F2_images': 28, 'F5_box_guard': 27}
+wrote logs/fixer-nonharm.json
+
+no pass -> fail. The pipeline is non-harmful on every stored valid A1 run.
+
+######## 4d key grep
+clean: no file carries a provider key (only the test and the addendum quote the pattern)
+EXIT=0

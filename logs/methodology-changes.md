@@ -838,3 +838,39 @@ ZERO fence markers. So all six are REAL FORMAT FAILURES, not truncation. Outcome
   stage16_report.py,kit-metrics.csv,smoke-crud-v2-rescore.csv}, logs/kit-fixtures.txt,
   logs/agent-system-stage16-{p1,p1b,p2}.log; gallery/run-manifest/EVIDENCE/REPRODUCE/zip updated.
 - NOT DONE: no FROZEN.json, no test task, no paid model, no further tuning of any arm.
+
+## 2026-11-13 -- Stage 17: arm A5 (A1 + deterministic fixers); A1 kept
+- PRE-REGISTERED FIRST (before any run): `evaluation_agent/dev-sweep-plan-addendum-11.md`,
+  sha256 d067fa5091ee073dc3d470c81f08f05a994153f9e404b7f38fe5126ab32573ed.
+- NEW `agent-system/daedalus_agent/fixers/` (7 modules) + `arm_fixers.py`: F1 tolerant_extract (only
+  when the strict extractor returns no files), F2 images (missing local / emoji / external URL -> a
+  deterministic inline-SVG data-URI gradient), F3 css_truncation_and_loops, F4 imports (path with a
+  unique basename; style only when nothing would be dropped), F5 box_guard. A1's loop gained one
+  defaulted `fixers=None` hook, so A1/A2/B/D/K1/K2/T/T0 behaviour is untouched (tests assert it).
+- VALIDATION BEFORE ANY RUN (logs/fixer-tests.txt): 29 unit tests; real-artifact fixtures >=3 per fixer
+  class, each cited by run path and rebuilt through the real check/gates/smoke; a NON-HARM sweep over
+  every stored VALID A1 run (27 runs, 27 changed, 0 pass->fail, 0 smoke-worse, 2 smoke-better); the key
+  grep. Three real bugs were found by this gate and fixed before any model run: F2 cascaded over its own
+  output, F2's data-URI was not context-safe, and F4 silently dropped extra names when rewriting a
+  named->default import.
+- RUNS: A5 21/21 (local 0.40.15, --set dev, seeds = trial, write-once, --max-minutes 120, one window).
+  A1 was not re-run; its stored runs (v2 basis) are the baseline.
+- RESULT: A5 21/21 valid, mean smoke_fraction 0.8667 vs A1 0.8512 (+0.0155). Per cell: portfolio-1
+  0.9333 -> 1.0000, e-com V3 0.6250 -> 0.6667, all other cells unchanged, none worse. A4 best-of-3
+  0.8929 vs A1 0.8750. Fixers fired in 21/21 runs (F2 23x, F5 21x; F1/F3/F4 never -- A1's answers had
+  no extraction, CSS or import faults). No logged-only detections.
+- DECISION (rule fixed in addendum 11 before the runs): condition 1 FAILS (+0.0155 < +0.03); conditions
+  2-5 pass, including **fixer_harm = 0**. **A1 remains the arm for the test phase.** FROZEN.json NOT
+  written. This matches the addendum's own disclosure: A1 is at or near ceiling on four of seven cells,
+  so +0.03 was unreachable on dev even for a useful fixer.
+- OFFLINE REPLAY (post hoc, descriptive only, never a decision input): 24 stored invalid runs with files
+  on disk were rebuilt with the pipeline; **2 become valid**, both stored `runtime` 404 failures fixed by
+  F2 (B/dev-ecom-V2/t3 -> 0.875, K1/dev-ecom-V2/t2 -> 0.75). A2/K2/T/T0 gained nothing.
+- ARTIFACTS: STAGE17-RESULTS.md, the fixer package, tests/test_stage17.py, evaluation_agent/
+  {fixer_fixtures,check_fixer_harm,replay_fixers,stage17_report}.py, logs/{fixer-tests.txt,
+  fixer-fixture-results.json,fixer-nonharm.json,replay-fixers.txt,fixer-replay.json,
+  agent-system-stage17-a5.log}; dev-sweep-results.csv, EVIDENCE, REPRODUCE, run-manifest, MANIFEST,
+  gallery (188 cards), evidence zip. Two existing tests were updated for the new arm and for the
+  addendum that quotes the key prefix (documented in place).
+- NOT DONE: no FROZEN.json, no test task, no paid model, no tuning of any arm or fixer after the first
+  A5 run.

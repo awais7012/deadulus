@@ -28,6 +28,9 @@ TRACE_EVENT_TYPES = [
     "patch_request", "patch_result",
     # Stage 16 (arms T/T0): the kit overlay, a write to a kit-owned file, and a non-kit extra file
     "kit_overlay", "kit_tamper", "kit_extra_file",
+    # Stage 17 (arm A5): one deterministic fixer event, a logged-only detection, and the
+    # pre-fixer build that watches for fixer harm.
+    "fixer", "fixer_detect", "fixer_harm_watch",
 ]
 
 # Closed failure taxonomy (used by summary.json and trial.json).

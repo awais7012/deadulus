@@ -1,0 +1,651 @@
+[
+  {
+    "arm": "A2",
+    "task": "dev-ecom-V1",
+    "trial": 3,
+    "stored_stage": "build",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.625,
+    "fixers": {
+      "fired": {
+        "F2_images": 1,
+        "F4_imports": 1,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/ProductGrid.jsx",
+        "src/index.css"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "runtime",
+      "smoke_score": 5,
+      "smoke_applicable": 8,
+      "smoke_fraction": 0.625
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "A2",
+    "task": "dev-ecom-V2",
+    "trial": 1,
+    "stored_stage": "build",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": null,
+    "fixers": {
+      "fired": {
+        "F2_images": 1,
+        "F4_imports": 1,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/App.jsx",
+        "src/index.css"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build",
+      "smoke_score": 3,
+      "smoke_applicable": 8,
+      "smoke_fraction": 0.375
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "A2",
+    "task": "dev-portfolio-1",
+    "trial": 1,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.8,
+    "fixers": {
+      "fired": {
+        "F2_images": 1,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "runtime",
+      "smoke_score": 4,
+      "smoke_applicable": 5,
+      "smoke_fraction": 0.8
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "B",
+    "task": "dev-ecom-V2",
+    "trial": 3,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.75,
+    "fixers": {
+      "fired": {
+        "F2_images": 2,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.jsx",
+        "src/index.css"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": true,
+      "stage": "ok",
+      "smoke_score": 7,
+      "smoke_applicable": 8,
+      "smoke_fraction": 0.875
+    },
+    "would_be_valid": true
+  },
+  {
+    "arm": "B",
+    "task": "dev-portfolio-1",
+    "trial": 1,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.6,
+    "fixers": {
+      "fired": {
+        "F2_images": 3,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/components/Home.css",
+        "src/index.css"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "runtime",
+      "smoke_score": 3,
+      "smoke_applicable": 5,
+      "smoke_fraction": 0.6
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "B",
+    "task": "dev-portfolio-1",
+    "trial": 2,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.8,
+    "fixers": {
+      "fired": {
+        "F2_images": 1,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/index.css"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "runtime",
+      "smoke_score": 4,
+      "smoke_applicable": 5,
+      "smoke_fraction": 0.8
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "B",
+    "task": "dev-portfolio-1",
+    "trial": 3,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.6,
+    "fixers": {
+      "fired": {
+        "F2_images": 1,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/index.css"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "runtime",
+      "smoke_score": 3,
+      "smoke_applicable": 5,
+      "smoke_fraction": 0.6
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "K1",
+    "task": "dev-ecom-V2",
+    "trial": 1,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.375,
+    "fixers": {
+      "fired": {
+        "F2_images": 2,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "runtime",
+      "smoke_score": 3,
+      "smoke_applicable": 8,
+      "smoke_fraction": 0.375
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "K1",
+    "task": "dev-ecom-V2",
+    "trial": 2,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.625,
+    "fixers": {
+      "fired": {
+        "F2_images": 3,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/App.jsx",
+        "src/index.css"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": true,
+      "stage": "ok",
+      "smoke_score": 6,
+      "smoke_applicable": 8,
+      "smoke_fraction": 0.75
+    },
+    "would_be_valid": true
+  },
+  {
+    "arm": "K2",
+    "task": "dev-ecom-V2",
+    "trial": 3,
+    "stored_stage": "build",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": null,
+    "fixers": {
+      "fired": {
+        "F2_images": 2,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "K2",
+    "task": "dev-ecom-V2",
+    "trial": 3,
+    "stored_stage": "build",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": null,
+    "fixers": {
+      "fired": {
+        "F2_images": 2,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "T",
+    "task": "dev-ecom-V1",
+    "trial": 3,
+    "stored_stage": "extract",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": null,
+    "fixers": {
+      "fired": {},
+      "changed": []
+    },
+    "after": {
+      "extract_ok": false,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "T",
+    "task": "dev-ecom-V3",
+    "trial": 1,
+    "stored_stage": "build",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": null,
+    "fixers": {
+      "fired": {
+        "F2_images": 3,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css",
+        "src/kit.css",
+        "src/kit.jsx"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "T",
+    "task": "dev-lms-1",
+    "trial": 2,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.6667,
+    "fixers": {
+      "fired": {
+        "F2_images": 3,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css",
+        "src/kit.css",
+        "src/kit.jsx"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "T",
+    "task": "dev-lms-1",
+    "trial": 3,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.6667,
+    "fixers": {
+      "fired": {
+        "F2_images": 3,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css",
+        "src/kit.css",
+        "src/kit.jsx"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "T",
+    "task": "dev-portfolio-1",
+    "trial": 2,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.6,
+    "fixers": {
+      "fired": {
+        "F2_images": 3,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css",
+        "src/kit.css",
+        "src/kit.jsx"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "T0",
+    "task": "dev-ecom-V2",
+    "trial": 1,
+    "stored_stage": "build",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": null,
+    "fixers": {
+      "fired": {
+        "F2_images": 3,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css",
+        "src/kit.css",
+        "src/kit.jsx"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "T0",
+    "task": "dev-ecom-V2",
+    "trial": 3,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.375,
+    "fixers": {
+      "fired": {
+        "F2_images": 3,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css",
+        "src/kit.css",
+        "src/kit.jsx"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "T0",
+    "task": "dev-lms-1",
+    "trial": 1,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.6667,
+    "fixers": {
+      "fired": {
+        "F2_images": 3,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css",
+        "src/kit.css",
+        "src/kit.jsx"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "T0",
+    "task": "dev-portfolio-1",
+    "trial": 1,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.6,
+    "fixers": {
+      "fired": {
+        "F2_images": 3,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css",
+        "src/kit.css",
+        "src/kit.jsx"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "T0",
+    "task": "dev-portfolio-1",
+    "trial": 2,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.6,
+    "fixers": {
+      "fired": {
+        "F2_images": 3,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css",
+        "src/kit.css",
+        "src/kit.jsx"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "T0",
+    "task": "dev-portfolio-1",
+    "trial": 3,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.6,
+    "fixers": {
+      "fired": {
+        "F2_images": 4,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css",
+        "src/kit.css",
+        "src/kit.jsx"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "T0",
+    "task": "dev-tasks-1",
+    "trial": 1,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.6667,
+    "fixers": {
+      "fired": {
+        "F2_images": 3,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css",
+        "src/kit.css",
+        "src/kit.jsx"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  },
+  {
+    "arm": "T0",
+    "task": "dev-tasks-1",
+    "trial": 3,
+    "stored_stage": "runtime",
+    "stored_valid": false,
+    "backend": "ollama",
+    "stored_smoke_fraction": 0.6667,
+    "fixers": {
+      "fired": {
+        "F2_images": 3,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css",
+        "src/kit.css",
+        "src/kit.jsx"
+      ]
+    },
+    "after": {
+      "extract_ok": true,
+      "check_ok": false,
+      "stage": "build"
+    },
+    "would_be_valid": false
+  }
+]

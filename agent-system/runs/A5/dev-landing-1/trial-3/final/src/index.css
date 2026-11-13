@@ -1,0 +1,285 @@
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  background-color: var(--surface);
+  padding: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.sticky-nav button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.sticky-nav button:hover {
+  background-color: var(--primary-hover);
+}
+
+.hero {
+  padding: 64px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin: 24px 0;
+}
+
+.hero button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.hero button:hover {
+  background-color: var(--primary-hover);
+}
+
+.features {
+  padding: 64px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.features p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.how-it-works {
+  padding: 64px 0;
+  text-align: center;
+}
+
+.how-it-works h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.how-it-works ol {
+  list-style-type: none;
+  padding: 0;
+}
+
+.how-it-works ol li {
+  margin: 16px 0;
+}
+
+.how-it-works ol li h3 {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.how-it-works ol li p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.pricing {
+  padding: 64px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  text-align: center;
+}
+
+.pricing h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.pricing .plan {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.pricing .plan:hover {
+  transform: translateY(-4px);
+}
+
+.pricing .plan h3 {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.pricing .plan p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.pricing .plan button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.pricing .plan button:hover {
+  background-color: var(--primary-hover);
+}
+
+.testimonials {
+  padding: 64px 0;
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.testimonials .testimonial {
+  margin: 24px 0;
+}
+
+.testimonials .testimonial p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.testimonials .testimonial cite {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.faq {
+  padding: 64px 0;
+  text-align: center;
+}
+
+.faq h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.faq .faq-item {
+  margin: 24px 0;
+}
+
+.faq .faq-item h3 {
+  font-size: 1rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.faq .faq-item p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 8px 0;
+  display: none;
+}
+
+.faq .faq-item.open p {
+  display: block;
+}
+
+.footer {
+  padding: 64px 0;
+  text-align: center;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.footer p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.footer a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .sticky-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    flex-direction: column;
+  }
+
+  .features, .how-it-works, .pricing, .testimonials, .faq {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing .plan {
+    max-width: 100%;
+  }
+
+  .footer {
+    padding: 32px 0;
+  }
+}
+
+/* daedalus box guard */
+*, *::before, *::after { box-sizing: border-box; }
+img, svg, video { max-width: 100%; height: auto; }

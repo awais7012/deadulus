@@ -385,6 +385,23 @@ while the kit renders `div`s. Per the stage's own rule the sweep therefore stops
 run; see `agent-system/STAGE16-RESULTS.md`. The pre-registered sweep (33 runs) is in
 `evaluation_agent/dev-sweep-plan-addendum-9.md` and was **not** executed.
 
+**Stage 17 (arm A5, deterministic fixers) — completed; A1 kept.**
+
+```bash
+cd agent-system
+../.venv/bin/python -m pytest tests/test_stage17.py -q               # fixers, prompt invariance, key grep
+../.venv/bin/python ../evaluation_agent/fixer_fixtures.py --run-fixtures   # real artifacts, before/after
+../.venv/bin/python ../evaluation_agent/check_fixer_harm.py --arms A1      # non-harm gate (must be 0)
+../.venv/bin/python -m daedalus_agent batch --arms A5 --set dev \
+    --tasks dev-ecom-V1,dev-ecom-V2,dev-ecom-V3,dev-portfolio-1,dev-landing-1,dev-tasks-1,dev-lms-1 \
+    --trials 1,2,3 --cooldown 20 --max-minutes 120
+../.venv/bin/python ../evaluation_agent/replay_fixers.py             # offline replay (descriptive)
+../.venv/bin/python ../evaluation_agent/stage17_report.py            # every table in the report
+```
+
+Result: A5 21/21 valid, mean 0.8667 vs A1 0.8512 (+0.0155 — short of the pre-registered +0.03), 0
+fixer harm, so **A1 remains the arm for the test phase**. See `agent-system/STAGE17-RESULTS.md`.
+
 **Stage 16 (arm T, fixed template/kit) — completed; A1 chosen.**
 
 ```bash

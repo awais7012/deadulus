@@ -29,9 +29,9 @@ from .stages import Budgets, ModelRunner
 from .tools import Toolbox
 from .trace import Tracer, read_events
 
-ARMS = ["A1", "A2", "A3", "A3m", "B", "D", "K1", "K2", "T", "T0"]
+ARMS = ["A1", "A2", "A3", "A3m", "B", "D", "K1", "K2", "T", "T0", "A5"]
 # K1 uses the same single-shot baseline path as A1 (measurement-only smoke).
-BASELINE_ARMS = ["A1", "A2", "B", "D", "K1", "K2", "T", "T0"]
+BASELINE_ARMS = ["A1", "A2", "B", "D", "K1", "K2", "T", "T0", "A5"]
 ECOMMERCE_ONLY_ARMS = ["D"]               # D carries the e-commerce sys-domain prompt; B is generic
 # Stage 10: B is the plain no-system-prompt baseline and runs on every site type (that is what
 # makes the pre-registered 15 B runs); only D is e-commerce only.
@@ -164,6 +164,10 @@ def run_arm(opts: RunOpts) -> dict:
             result = _run_k1(state)
         elif opts.arm == "K2":
             result = _run_k2(state)
+        elif opts.arm == "A5":
+            # Stage 17: A1 + the deterministic fixer pipeline (no extra model call).
+            from . import arm_fixers
+            result = arm_fixers.run_a5(state)
         elif opts.arm in ("T", "T0"):
             # Stage 16: the fixed-template rung (kit + usage sheet; T also gets one example).
             from . import arm_kit
@@ -239,12 +243,16 @@ def baseline_messages(task_prompt: str, system_prompt: str | None) -> list[dict]
     return msgs
 
 
-def _single_shot(state: RunState, *, system_prompt: str | None) -> stages_mod.LoopResult:
+def _single_shot(state: RunState, *, system_prompt: str | None, fixers=None) -> stages_mod.LoopResult:
     """The baseline harness path: one HumanMessage (+ optional SystemMessage first),
     the frozen extractor, and the verbatim-error repair loop (max 3 attempts).
 
     `system_prompt=None` means NO system message at all (arm B, and the baseline's
     `baseline-extra` condition).
+
+    `fixers` (Stage 17, arm A5 only) is an optional hook called with
+    `(project, content, extraction, attempt, done_reason)` between the frozen extractor and the
+    build. It returns `(extraction, info)`. Default None: A1/A2/B/D/K1/K2/T/T0 are untouched.
     """
     opts, tracer, runner = state.opts, state.tracer, state.runner
     task = opts.task
@@ -274,6 +282,9 @@ def _single_shot(state: RunState, *, system_prompt: str | None) -> stages_mod.Lo
         messages.append({"role": "assistant", "content": content})
 
         extraction = extract_text(content, project, "react")
+        fixer_info = None
+        if fixers is not None:
+            extraction, fixer_info = fixers(project, content, extraction, k, resp.done_reason)
         if not extraction.ok:
             chk = checks_mod.CheckResult(ok=False, stage="extract",
                                          log_text=extraction.log_text(),
@@ -293,6 +304,8 @@ def _single_shot(state: RunState, *, system_prompt: str | None) -> stages_mod.Lo
             "extraction_ok": extraction.ok, "files": extraction.files_written,
             "ollama_version": state.version,
         })
+        if fixer_info is not None:
+            attempts[-1]["fixers"] = fixer_info
         if chk.ok:
             passed = True
             status = "PASS"

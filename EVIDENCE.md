@@ -382,6 +382,32 @@ repetition loop, so **5 of 34 calls ended at the cap (15%) vs A1's 0/34**, at ~1
 does. T copied **60% of the example's lines verbatim**, tried to write kit files 9 times (each
 restored byte-for-byte) and invented one kit name (`useSort`). Report: `agent-system/STAGE16-RESULTS.md`.
 
+### Stage 17 (completed) — arm A5 (A1 + deterministic fixers): **A1 is kept**
+
+A5 is A1's own single-shot path with one insertion: between the frozen extractor and the build, the
+extracted files pass through a deterministic fixer pipeline (F1 tolerant extract, F2 images,
+F3 CSS truncation/loops, F4 imports, F5 box guard). No model call, no network, no randomness, no
+overflow masking; each event carries before/after sha256 and the before/after text is kept in the run.
+
+**Runs:** A5 **21/21**, local 0.40.15, `--set dev`, seeds = trial, write-once. A1 was not re-run; its
+stored runs (v2 basis) are the baseline.
+
+| # | condition | numbers | |
+|---|---|---|---|
+| 1 | A5 mean ≥ A1 + 0.03 | **0.8667** vs **0.8512** = +0.0155 | **FAIL** |
+| 2 | A5 valid ≥ 20 | 21/21 | PASS |
+| 3 | tasks + lms pooled ≥ A1 − 0.05 | 0.9833 vs 0.9833 | PASS |
+| 4 | no cell worse by > 0.10 | worst +0.0000 | PASS |
+| 5 | `fixer_harm` = 0 | 0 | PASS |
+
+**A1 remains the arm for the test phase** — exactly the disclosure recorded before the run: A1 is at or
+near ceiling on four cells, so +0.03 was out of reach on dev even for a useful fixer. A5 never hurt
+(0 harm in 21 runs, 0 across all 27 stored valid A1 runs, 2 improved) and it did help where a
+mechanical fault existed: portfolio 0.9333 → **1.0000**, e-com V3 0.6250 → 0.6667. It also has the
+higher A4 best-of-3 ceiling (0.8929 vs 0.8750). Fixers fired in 21/21 runs (F2 23×, F5 21×; F1/F3/F4
+never — A1's answers had no extraction, CSS or import faults). Offline replay of 24 stored invalid runs:
+**2 would become valid**, both `runtime` 404s fixed by F2. Report: `agent-system/STAGE17-RESULTS.md`.
+
 Also fixed here: a hosted **401/402/403 now stops the batch gracefully** (`paused` event, exit 0)
 instead of letting every remaining cell fail the same way; and the hosted condition label is now
 derived from the model, because these six runs inherited the previous model's label (their

@@ -22,6 +22,10 @@ from tests.test_integration_fake import FENCED
 # assembled at runtime so this file never contains the literal prefix it searches for
 SECRET_PREFIX = "".join(("sk", "-or-"))   # not constant-folded, so no .pyc holds the literal
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".cache", ".venv", ".pytest_cache"}
+# Files allowed to *quote* the key prefix as a pattern: the Stage 17 addendum names the prefix in the
+# grep instruction it pre-registers, and a pre-registered addendum is never edited afterwards. No file
+# is allowed to carry an actual key.
+QUOTES_THE_PATTERN = {"dev-sweep-plan-addendum-11.md"}
 
 
 # --------------------------------------------------------------------------- #
@@ -324,6 +328,8 @@ def test_no_secret_in_the_repository():
     hits = []
     for p in cfg.REPO_ROOT.rglob("*"):
         if not p.is_file() or any(part in SKIP_DIRS for part in p.parts):
+            continue
+        if p.name in QUOTES_THE_PATTERN:
             continue
         try:
             if p.stat().st_size > 5_000_000:

@@ -1,0 +1,49 @@
+[
+  {
+    "fixture_class": "F3_build_repro",
+    "run": "runs/T/dev-ecom-V1/trial-3",
+    "task": "dev-ecom-V1",
+    "why": "the real 19,919-char truncated index.css (net +1 brace, ends mid-declaration) from the capped answer of T/dev-ecom-V1/trial-3 in a pristine starter: the build fails on it and must succeed after F3 (the gate then flags the untouched starter page, as it should)",
+    "css_from_response": "calls/0001-code-attempt-1-response.txt",
+    "css_chars": 19919,
+    "before": {
+      "check_ok": false,
+      "stage": "build"
+    },
+    "fixers": {
+      "fired": {
+        "F2_images": 1,
+        "F3_css_truncation_and_loops": 1,
+        "F4_imports": 3,
+        "F5_box_guard": 1
+      },
+      "changed": [
+        "src/App.css",
+        "src/index.css"
+      ],
+      "events": [
+        "replaced 2 unloadable image reference(s)",
+        "collapsed 0 repeated line(s), dropped_dangling=True, closed 1 brace(s)",
+        "unresolved import './assets/hero.png' (0 basename candidates) \u2014 left alone",
+        "unresolved import './assets/react.svg' (0 basename candidates) \u2014 left alone"
+      ]
+    },
+    "after": {
+      "check_ok": false,
+      "stage": "template_default",
+      "smoke_score": 4,
+      "smoke_applicable": 8,
+      "smoke_fraction": 0.5,
+      "checks": {
+        "S1": "PASS",
+        "S2": "FAIL",
+        "S3": "PASS",
+        "S4": "PASS",
+        "S5": "PASS",
+        "E-a": "NOT_FOUND",
+        "E-b": "NOT_FOUND",
+        "E-c": "FAIL"
+      }
+    }
+  }
+]

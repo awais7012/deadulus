@@ -1,0 +1,193 @@
+// filepath: src/data.js
+```javascript
+export const products = [
+  { id: 1, name: "Espresso Roast", roast: "dark", weight: "100g", price: 12.99, detail: "Rich and bold" },
+  { id: 2, name: "French Roast", roast: "dark", weight: "200g", price: 19.99, detail: "Full-bodied and complex" },
+  { id: 3, name: "Vienna Roast", roast: "medium", weight: "150g", price: 14.99, detail: "Sweet and nutty" },
+  { id: 4, name: "Sumatra Roast", roast: "medium", weight: "250g", price: 24.99, detail: "Rich and aromatic" },
+  { id: 5, name: "Light Roast", roast: "light", weight: "100g", price: 10.99, detail: "Fresh and bright" },
+  { id: 6, name: "Cinnamon Roast", roast: "light", weight: "200g", price: 17.99, detail: "Sweet and comforting" },
+  { id: 7, name: "Ethiopian Roast", roast: "dark", weight: "150g", price: 15.99, detail: "Bold and intense" },
+  { id: 8, name: "Colombian Roast", roast: "medium", weight: "250g", price: 23.99, detail: "Balanced and smooth" }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { products } from './data';
+
+const App = () => {
+  const [cart, setCart] = useState([]);
+  const [filter, setFilter] = useState('all');
+
+  const addToCart = (id) => {
+    setCart(prevCart => {
+      const item = prevCart.find(item => item.id === id);
+      if (item) {
+        return prevCart.map(item => item.id === id ? { ...item, qty: item.qty + 1 } : item);
+      } else {
+        return [...prevCart, { id, qty: 1 }];
+      }
+    });
+  };
+
+  const removeFromCart = (id) => {
+    setCart(prevCart => prevCart.filter(item => item.id !== id));
+  };
+
+  const handleFilterChange = (event) => {
+    setFilter(event.target.value);
+  };
+
+  const filteredProducts = products.filter(product => filter === 'all' || product.roast === filter);
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Coffee Corner</h1>
+        <div className="filter">
+          <button onClick={() => setFilter('all')}>All</button>
+          <button onClick={() => setFilter('light')}>Light</button>
+          <button onClick={() => setFilter('medium')}>Medium</button>
+          <button onClick={() => setFilter('dark')}>Dark</button>
+        </div>
+        <button className="cart-button" onClick={() => console.log('Open cart')}>Cart (0)</button>
+      </header>
+      <main className="main">
+        <section className="product-grid">
+          {filteredProducts.map(product => (
+            <div key={product.id} className="product-card">
+              <div className="product-image">{product.roast[0]}</div>
+              <h2>{product.name}</h2>
+              <p>{product.detail}</p>
+              <p>${product.price.toFixed(2)}</p>
+              <button onClick={() => addToCart(product.id)}>Add to Cart</button>
+            </div>
+          ))}
+        </section>
+      </main>
+      <footer className="footer">
+        <p>&copy; 2023 Coffee Corner</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+.app {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.filter button {
+  margin-left: 8px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.filter button:hover {
+  background-color: var(--primary-hover);
+}
+
+.cart-button {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.cart-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.main {
+  padding: 24px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.2s ease-in-out;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+}
+
+.product-image {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.product-card h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.product-card p {
+  margin: 4px 0;
+  font-size: 0.875rem;
+}
+
+.product-card button {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.product-card button:hover {
+  background-color: var(--primary-hover);
+}
+
+.footer {
+  text-align: center;
+  padding: 24px;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+```

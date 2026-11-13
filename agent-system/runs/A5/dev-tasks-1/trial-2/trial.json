@@ -1,0 +1,124 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "dev-tasks-1",
+  "prompt_type": "react",
+  "prompt_sha256": "aaa1e0111fe44ba51f4e27244330b3098ac4a37631f73ef1917f2650752ac3d0",
+  "trial": 2,
+  "seed": 2,
+  "attempts_used": 1,
+  "passed": true,
+  "outcome": "PASS",
+  "flagged": false,
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": true,
+      "stage": "ok",
+      "done_reason": "stop",
+      "eval_count": 1557,
+      "prompt_eval_count": 1919,
+      "wall_seconds": 179.933,
+      "extraction_ok": true,
+      "files": [
+        "src/data.js",
+        "src/App.jsx",
+        "src/App.css"
+      ],
+      "ollama_version": "0.40.15",
+      "fixers": {
+        "version": "stage17-v1",
+        "attempt": 1,
+        "events": [
+          {
+            "fixer": "F2_images",
+            "file": "src/index.css",
+            "count": 2,
+            "summary": "replaced 2 unloadable image reference(s)",
+            "attempt": 1
+          },
+          {
+            "fixer": "F5_box_guard",
+            "file": "src/index.css",
+            "summary": "appended the fixed box-sizing / max-width block",
+            "kind": "append",
+            "attempt": 1
+          },
+          {
+            "fixer": "F5_box_guard",
+            "file": "src/index.css",
+            "attempt": 1,
+            "before_sha256": "fda85fffe7f006d822fb9ab4e774b9e2b8fadffa73a3806b038dc0b8456cbbeb",
+            "after_sha256": "2c8c02c8138c02838640cdd5e786b77810d3ecaa2a6bb5198d6ab54d3f18f5fc",
+            "summary": "appended the fixed box-sizing / max-width block"
+          }
+        ],
+        "fired": {
+          "F2_images": 1,
+          "F5_box_guard": 1
+        },
+        "changed_files": [
+          "src/index.css"
+        ],
+        "changed": true,
+        "detections": [],
+        "pre_check": {
+          "ok": true,
+          "stage": "ok"
+        }
+      }
+    }
+  ],
+  "finished_at": "2026-11-13T22:30:42.523+00:00",
+  "experiment": "daedalus-agent",
+  "arm": "A5",
+  "task_id": "dev-tasks-1",
+  "status": "PASS",
+  "failure_stage": null,
+  "flags": {
+    "mechanics_only": false
+  },
+  "ollama_version": "0.40.15",
+  "tokens": {
+    "in": 1919,
+    "out": 1557
+  },
+  "wall_seconds": 202.704,
+  "gate": {
+    "template_default_flagged": null,
+    "stage": "ok"
+  },
+  "site_type": "other",
+  "playbooks": [
+    "site-generic",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state"
+  ],
+  "set": "dev",
+  "generation_mode": "oneshot",
+  "repair_mode": "file_rewrite",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "valid": true,
+  "smoke_score": 10,
+  "smoke_applicable": 10,
+  "smoke_fraction": 1.0,
+  "smoke_pass": true,
+  "smoke_not_found": 0,
+  "model_calls": 1,
+  "tool_actions": 0,
+  "repair_rounds": 0,
+  "rollbacks": 0,
+  "finished": true,
+  "ollama_version_pin": "0.40.15",
+  "trace": "trace.jsonl",
+  "summary": "summary.json"
+}

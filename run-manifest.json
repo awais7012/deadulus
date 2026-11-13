@@ -619,6 +619,103 @@
         "token_cap": "T 5/34 calls ended at the cap (CSS repetition loop, ~14 min each) vs A1 0/34, T0 0/28",
         "wall_clock": "T needed two 120-minute windows for 21 runs (~3-4x A1's per-run cost)"
       }
+    },
+    "deterministic_fixers": {
+      "status": "COMPLETE (Stage 17, 21/21 runs) \u2014 decision: A1 kept; fixer_harm = 0",
+      "arm": "A5 = A1 exactly (same router/playbooks/prompt/extractor/repair loop/caps/check/smoke) plus the fixer pipeline inserted between extraction and the build, on every attempt",
+      "fixers_version": "stage17-v1",
+      "runs_executed": {
+        "A5": 21,
+        "note": "A1 not re-run; its stored runs are the baseline (v2 basis)"
+      },
+      "results": {
+        "A5": {
+          "runs": 21,
+          "valid": 21,
+          "mean": 0.8667,
+          "a4_best_of_3": 0.8929,
+          "per_task": {
+            "dev-ecom-V1": 0.75,
+            "dev-ecom-V2": 0.75,
+            "dev-ecom-V3": 0.6667,
+            "dev-portfolio-1": 1.0,
+            "dev-landing-1": 0.9333,
+            "dev-tasks-1": 1.0,
+            "dev-lms-1": 0.9667
+          },
+          "fixer_fires": {
+            "F2_images": 23,
+            "F5_box_guard": 21,
+            "F1_tolerant_extract": 0,
+            "F3_css_truncation_and_loops": 0,
+            "F4_imports": 0
+          },
+          "detections": {},
+          "fixer_harm": 0,
+          "calls": 22,
+          "tokens_in": 48228,
+          "tokens_out": 43009,
+          "minutes": 81.0,
+          "calls_at_token_cap": 0
+        },
+        "A1_v2_basis": {
+          "runs": 21,
+          "valid": 21,
+          "mean": 0.8512,
+          "a4_best_of_3": 0.875
+        }
+      },
+      "decision_rule": {
+        "cond1_mean_at_least_A1_plus_0_03": {
+          "a5": 0.8667,
+          "a1": 0.8512,
+          "delta": 0.0155,
+          "pass": false
+        },
+        "cond2_valid_at_least_20": {
+          "a5": 21,
+          "pass": true
+        },
+        "cond3_tasks_and_lms_pooled_within_0_05": {
+          "a5": 0.9833,
+          "a1": 0.9833,
+          "pass": true
+        },
+        "cond4_no_cell_worse_by_more_than_0_10": {
+          "worst_delta": 0.0,
+          "pass": true
+        },
+        "cond5_fixer_harm_zero": {
+          "harm": 0,
+          "pass": true
+        },
+        "chosen_arm_for_test_phase": "A1",
+        "note": "condition 1 failed; FROZEN.json deliberately NOT written"
+      },
+      "validation_before_runs": {
+        "unit_tests": 29,
+        "fixtures": "real stored artifacts, >=3 per fixer class, cited by run path, rebuilt through the real check/gates/smoke",
+        "non_harm_sweep": {
+          "runs": 27,
+          "changed": 27,
+          "pass_to_fail": 0,
+          "smoke_worse": 0,
+          "smoke_better": 2
+        },
+        "key_grep": "clean",
+        "bugs_found_and_fixed_before_any_run": [
+          "F2 cascaded over its own output (an injected SVG's url(%23g) was rewritten again)",
+          "F2's data-URI was not context-safe (raw angle brackets/quotes)",
+          "F4 silently dropped extra names when rewriting a named->default import"
+        ]
+      },
+      "offline_replay": {
+        "drawn_from": 24,
+        "would_become_valid": 2,
+        "which": "B/dev-ecom-V2/t3 (0.875) and K1/dev-ecom-V2/t2 (0.75), both stored runtime 404 failures fixed by F2; descriptive only, not a decision input"
+      },
+      "honest_measurement": "no overflow-masking rule exists anywhere in the package (test-enforced); forbidden imports, fetch('/api and token-cap truncation are logged and never fixed",
+      "new_files_only": true
     }
   },
   "environment": {
