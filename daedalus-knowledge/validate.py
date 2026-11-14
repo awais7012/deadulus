@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 ENTRIES = ROOT / "entries"
-ID_RE = re.compile(r"^PB-[A-Z]{2,4}-[0-9]{3}$")
+ID_RE = re.compile(r"^PB-[A-Z0-9]{2,8}-[0-9]{3}$")
 URL_RE = re.compile(r"^https://[a-z0-9.-]+(\.[a-z]{2,})+(/[^\s]*)?$")
 
 REQUIRED = ["id", "title", "category", "subcategory", "principle", "rationale", "when_to_apply",

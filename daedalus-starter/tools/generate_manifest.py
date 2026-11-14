@@ -39,8 +39,9 @@ CATEGORY = {
 # `export function Name(` / `export class Name` / `export const Name = (`
 EXPORT_RE = re.compile(
     r"^export\s+(?:async\s+)?(?:function|class|const|let)\s+([A-Z][A-Za-z0-9_]*)", re.M)
-DOC_RE = re.compile(r"/\*\*(?P<body>.*?)\*/\s*$", re.S)
-PARAM_RE = re.compile(r"@param\s*\{(?P<type>[^}]*)\}\s*(?:\[(?P<opt>[^\]]*)\])?\s*(?P<rest>[^\n]*)")
+
+PARAM_RE = re.compile(
+    r"@param\s*\{(?P<type>(?:[^{}]|\{[^{}]*\})*)\}\s*(?:\[(?P<opt>[^\]]*)\])?\s*(?P<rest>[^\n]*)")
 DEFAULT_RE = re.compile(r"^(?P<name>[\w.[\]]+?)\s*=\s*(?P<default>.+)$")
 ARRAY_RE = re.compile(r"^const\s+(?P<name>[A-Z_]+)\s*=\s*\[(?P<body>[^\]]*)\]", re.M)
 
@@ -54,14 +55,21 @@ def _clean(text: str) -> str:
 
 
 def parse_doc(text: str, export_index: int) -> dict:
-    """The doc block immediately before an export (if any)."""
-    head = text[:export_index]
-    m = None
-    for candidate in DOC_RE.finditer(head):
-        m = candidate
-    if not m:
+    """The doc block IMMEDIATELY before an export, and nothing else.
+
+    Anchoring on the end of the preceding text and walking back to the nearest `/**` is the only version
+    that cannot span across intervening code — a lazy `.*?` between the first `/**` and the last `*/`
+    silently absorbs whole functions and attributes them to the following export (measured: Container
+    was documented with the `space()` helper's comment).
+    """
+    head = text[:export_index].rstrip()
+    if not head.endswith("*/"):
         return {}
-    body = m.group("body")
+    end = len(head) - 2
+    start = head.rfind("/**", 0, end)
+    if start == -1:
+        return {}
+    body = head[start + 3:end]
     lines = [ln.strip().lstrip("*").strip() for ln in body.splitlines()]
     lines = [ln for ln in lines if ln]
     description = ""
@@ -79,10 +87,12 @@ def parse_doc(text: str, export_index: int) -> dict:
             name = dm.group("name") if dm else opt
             default = dm.group("default").strip().strip("'\"") if dm else None
             name = name.replace("props.", "")
+            if name == "props":
+                continue
             props[name] = {"type": pm.group("type").strip(), "default": default, "required": False}
         else:
             name = rest.split()[0].replace("props.", "") if rest else "?"
-            if name.endswith("}"):
+            if name.endswith("}") or name == "props":
                 continue
             props[name] = {"type": pm.group("type").strip(), "required": True}
     vline = re.search(r"@param\s*\{[^}]*\}\s*\[?props\.variant[^\n]*", body)

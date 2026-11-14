@@ -1,6 +1,6 @@
 # Knowledge base specification
 
-**Status: infrastructure complete, content in progress — 18 of the ~50 target entries.**
+**Status: complete for this stage — 59 entries (the researcher's ~60 cap). `performance` and `website_patterns` are deliberately empty; see §7.**
 Location: `daedalus-knowledge/`. Storage: SQLite + FTS5 (stdlib only, no dependency, offline).
 
 ## 1. What this is (and what it is not)
@@ -24,15 +24,15 @@ Two further constraints come from the project's own measurements:
 
 | key | title | entries so far | subcategories |
 |---|---|---|---|
-| `ui_ux_visual_design` | UI/UX and visual design | 0 | hierarchy, typography, colour, spacing, layout_composition, navigation, components, states, theming, genre_identity |
-| `responsive_design` | Responsive design | 0 | mobile_first, layout_mechanics, units, breakpoints, responsive_components, overflow, touch |
-| `react_architecture` | React architecture | 0 | composition, state_ownership, data_flow, hooks, effects, lists, file_organisation, errors_in_render |
-| `application_logic` | Application logic and CRUD | 0 | create_read_update_delete, forms_validation, search_filter_sort, derived_state, persistence, commerce_flows, multi_step |
+| `ui_ux_visual_design` | UI/UX and visual design | **5** | hierarchy, typography, colour, spacing, layout_composition, navigation, components, states, theming, genre_identity |
+| `responsive_design` | Responsive design | **7** | mobile_first, layout_mechanics, units, breakpoints, responsive_components, overflow, touch |
+| `react_architecture` | React architecture | **8** | composition, state_ownership, data_flow, hooks, effects, lists, file_organisation, errors_in_render |
+| `application_logic` | Application logic and CRUD | **6** | create_read_update_delete, forms_validation, search_filter_sort, derived_state, persistence, commerce_flows, multi_step |
 | `error_handling` | Error handling and reliability | **5** | boundaries, async_failures, user_messaging, fallbacks_retry, logging, degradation |
 | `debugging` | Debugging and troubleshooting | **13** | imports_exports, jsx_syntax, runtime_errors, hooks_errors, build_vite, css_build, assets_network, state_bugs |
-| `accessibility` | Accessibility | 0 | semantics, aria, keyboard_focus, forms, contrast, dialogs, tables_navigation |
+| `accessibility` | Accessibility | **5** | semantics, aria, keyboard_focus, forms, contrast, dialogs, tables_navigation |
 | `performance` | Performance | 0 | assets, dependencies, rendering, large_lists |
-| `security` | Security | 0 | xss, input_validation, secrets, client_side_limits |
+| `security` | Security | **4** | xss, input_validation, secrets, client_side_limits |
 | `website_patterns` | Website-specific patterns | 0 | ecommerce, saas, dashboard, task_management, lms, booking, portfolio, content |
 
 Priority order is explicit and recorded in `taxonomy.json`: `error_handling` and `debugging` first
@@ -78,10 +78,14 @@ Integrity: no duplicate ids, no duplicate error signatures across entries, no du
 Provenance: `verified` requires `source_urls`; `measured` requires an `evidence` string.
 
 ```
-entries: 18 | by status: {measured: 13, verified: 4, convention: 1}
-error signatures: 47 | examples: 18 | subcategory coverage: 11/69
+entries: 59 | by status: {verified: 29, measured: 25, convention: 5}
+error signatures: 49 | examples: 59 | subcategory coverage: 48/76
 all entries valid
 ```
+
+The `component_usage` category was added when the researcher made component usage a priority: it holds
+the rules that arm `D2_TEMPLATE_LITE` depends on (import and compose, use documented props, own your
+components, style with tokens, use a handful not all of them, reuse the shared hooks).
 
 ## 5. Storage (`build_db.py`)
 
@@ -122,7 +126,11 @@ exact signature lookup 'could not resolve' -> PB-DBG-002, PB-DBG-004, PB-DBG-011
 
 ## 7. Remaining work
 
-1. **Content**: ~32 more entries, in priority order — `react_architecture` (8), `responsive_design` (7),
+0. **Stopped at ~60 by instruction**, with `performance` (3) and `website_patterns` (5) left empty on
+   purpose: the researcher asked for quality and a cap rather than full category coverage, and the two
+   remaining categories are the least likely to change a generation outcome. They are the first thing to
+   add if a retrieval test shows a gap.
+1. **Content**: the remaining entries, in priority order — `react_architecture` (8), `responsive_design` (7),
    `ui_ux_visual_design` (8), `application_logic` (6), `accessibility` (5), `security` (4),
    `performance` (3), `website_patterns` (5). Same contract: real sources or measured evidence.
 2. **Retrieval tests** (Phase 3): labelled queries with expected ids, precision/recall, irrelevant-result

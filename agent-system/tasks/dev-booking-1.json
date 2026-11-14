@@ -1,0 +1,16 @@
+{
+  "id": "dev-booking-1",
+  "set": "dev",
+  "site_type": "other",
+  "variant_slug": "booking-flow",
+  "output_format_ref": "react",
+  "prompt": "Build a small booking page for a barber shop. A header shows the shop name and \"Bookings: N\". Below it a form books an appointment: a name field, a date field (type=date), a time slot select with the options 09:00, 10:00, 11:00 and 13:00, and a service select with Haircut, Shave and Colour. Pressing Book adds the booking to a list below the form, where each row shows the name, the date, the time slot and the service, plus a Cancel button that removes that row and lowers the header count. A booking with an empty name cannot be added: show a message next to the name field and keep what the user typed. A search box filters the list by name. The list shows \"No bookings yet\" when there are none. Must work on a phone (375 px wide) and on a desktop. No backend: keep everything in the page.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands.",
+  "prompt_sha256": "894447bfe7c57f301de9a83b8b450d4f6a47725c12cf8dd588742fdf3d46bc64",
+  "checks": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ]
+}

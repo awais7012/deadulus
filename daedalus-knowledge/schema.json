@@ -12,7 +12,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^PB-[A-Z]{2,4}-[0-9]{3}$",
+      "pattern": "^PB-[A-Z0-9]{2,8}-[0-9]{3}$",
       "description": "Stable id: PB-<AREA>-<n>. Never reused, never renumbered."
     },
     "title": { "type": "string", "minLength": 8, "maxLength": 90 },
@@ -85,7 +85,7 @@
       "items": { "type": "string", "format": "uri" },
       "description": "Canonical documentation only. Empty for entries grounded in this project's own measurements."
     },
-    "related": { "type": "array", "items": { "type": "string", "pattern": "^PB-[A-Z]{2,4}-[0-9]{3}$" } },
+    "related": { "type": "array", "items": { "type": "string", "pattern": "^PB-[A-Z0-9]{2,8}-[0-9]{3}$" } },
     "version": { "type": "integer", "minimum": 1 }
   }
 }

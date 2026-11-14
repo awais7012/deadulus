@@ -126,3 +126,62 @@ signatures the repair loop will match on.
 ui_ux 8, application_logic 6, accessibility 5, security 4, performance 3, website_patterns 5); no
 retrieval *tests* yet (Phase 3); the `retrieval_logs` and `repair_history` tables exist but are empty
 until Phases 3 and 5; `knowledge.db` is generated and gitignored.
+
+---
+
+## Phase 2 — knowledge base (complete for this stage: 59 entries)
+
+Final state: **59 entries** — 29 `verified` (canonical docs), 25 `measured` (this project's error
+catalog, counts and stage results), 5 `convention`. 49 error signatures, 59 wrong/right examples, 48 of
+76 subcategories covered. Categories: debugging 13, react_architecture 8, responsive_design 7,
+application_logic 6, component_usage 6, accessibility 5, error_handling 5, ui_ux 5, security 4.
+`performance` and `website_patterns` are intentionally empty (the ~60 cap and the priority order the
+researcher set).
+
+**Defects found by my own gates during this phase** (all fixed): the id pattern could not accept
+`PB-REACT-`/`PB-A11Y-` ids; one entry's subcategory did not exist; one invented source URL
+(`daedalus.internal`) had to be removed — evidence for that entry is the generated manifest, so it is
+`measured`, not `verified`.
+
+## Phase 3 — retrieval engine (complete; measured)
+
+`daedalus-knowledge/retrieve.py` (BM25 over FTS5, metadata predicates, concept expansion, signature
+lookup) plus `tests/retrieval_queries.jsonl` (20 labelled queries) and `tests/evaluate_retrieval.py`.
+Results at four limits are in `docs/RETRIEVAL_ENGINE.md`; the headline is **top-1 0.90 on exact errors,
+P@5 0.548, R@5 0.470, 978 tokens at k=5, zero irrelevant inclusions, both negative controls return
+nothing, 1.4 ms per query**.
+
+**Three engine defects the evaluation exposed, fixed in order** (each after a measurement, never by
+changing the labels): duplicated ids; accessibility entries monopolising every result set (a single
+shared word made them "relevant"); and a generic-word signature collision where "Unexpected token" in a
+CSS error matched the JSON-parse signature. Then two ranking refinements: signature matches now require a
+discriminative term, and a weak-only result set returns **nothing** instead of filler.
+
+**Decision recorded:** embeddings are **not** added. Recall is vocabulary-bound (0.47 at k=5) and the
+revisit trigger is written down: recall@5 < 0.60 after keyword enrichment.
+
+## Component exposure — `D2_TEMPLATE_LITE` mechanism (complete, tested)
+
+`agent-system/daedalus_agent/d2_components.py`: selects **≤15 components** by site type from the
+generated manifest, renders **one sheet of ≤3 KB** with no code and **no worked example**, and records
+the count. Measured: 11–15 components and 1,358–1,786 bytes per site type, 34 tests passing.
+
+**A real manifest bug this exposed:** the JSDoc parser spanned across intervening code, so descriptions
+and props were mismatched (Container carried Stack's props). Anchoring the parser on the nearest `/**`
+fixed it; `@param` types with nested braces (`{{id: string}} props.product`) needed a separate fix. Both
+are now covered by the manifest verifier.
+
+## Four new dev tasks (complete)
+
+`dev-booking-1` (form-led flow), `dev-dashboard-1` (cards, chart, sortable table), `dev-blog-1`
+(index → detail, filters) and `dev-quiz-1` (a small state machine). All `set=dev`, `S1–S5` checks,
+prompt hashes computed with the same convention as the existing tasks (verified against `dev-lms-1`).
+No held-out test task was created.
+
+## Addendum 12 (proposed, NOT run)
+
+`evaluation_agent/dev-sweep-plan-addendum-12.md` + `.sha256`: three arms (`D2_KB`,
+`D2_TEMPLATE_LITE`, `D2_KB_TEMPLATE_LITE`), a 48-run panel (4 arms × 4 new tasks × 3 trials,
+**including A1 re-run on the new cells**), the two caps fixed now (5 entries ≤1600 tokens; ≤15
+components ≤3 KB), the conditions held identical (no fixers anywhere, A1's repair loop only) and the
+five-condition decision rule against A1. Awaiting approval; no arm has been run.

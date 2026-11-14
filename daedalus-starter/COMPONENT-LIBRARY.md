@@ -26,7 +26,7 @@ Generated from `COMPONENT-MANIFEST.json`, which is generated from the source. Do
 
 ### `ActionMenu`
 
-Button — the library's single action primitive.
+ActionMenu — the icon-only variant of DropdownMenu (a "…" trigger).
 
 `@/components/ui/actions.jsx`
 
@@ -35,17 +35,8 @@ Button — the library's single action primitive.
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'primary'|'secondary'|'outline'|'ghost'|'destructive'` | `secondary` | no |
-| `loading` | `boolean` | — | no |
-| `disabled` | `boolean` | — | no |
-| `icon` | `string` | — | no |
-| `iconAfter` | `string` | — | no |
-| `as` | `React.ElementType` | — | no |
-| `label` | `string` | `Actions` | no |
-| `size` | `'sm'|'md'|'lg'` | `md` | no |
-| `href` | `string` | — | yes |
-| `external` | `boolean` | — | no |
 | `items` | `Array` | — | yes |
+| `label` | `string` | `Actions` | no |
 
 ### `Button`
 
@@ -74,7 +65,7 @@ Button — the library's single action primitive.
 
 ### `DropdownMenu`
 
-Button — the library's single action primitive.
+DropdownMenu — a labelled trigger plus a panel of items.
 
 `@/components/ui/actions.jsx`
 
@@ -83,20 +74,13 @@ Button — the library's single action primitive.
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'primary'|'secondary'|'outline'|'ghost'|'destructive'` | `secondary` | no |
-| `loading` | `boolean` | — | no |
-| `disabled` | `boolean` | — | no |
-| `icon` | `string` | — | no |
-| `iconAfter` | `string` | — | no |
-| `as` | `React.ElementType` | — | no |
 | `label` | `string` | — | yes |
-| `size` | `'sm'|'md'|'lg'` | `md` | no |
-| `href` | `string` | — | yes |
-| `external` | `boolean` | — | no |
+| `icon` | `string` | — | no |
+| `variant` | `'primary'|'secondary'|'outline'|'ghost'|'destructive'` | `secondary` | no |
 
 ### `IconButton`
 
-Button — the library's single action primitive.
+IconButton — square, icon-only button. `label` is required because an icon alone is not a name.
 
 `@/components/ui/actions.jsx`
 
@@ -105,18 +89,13 @@ Button — the library's single action primitive.
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'primary'|'secondary'|'outline'|'ghost'|'destructive'` | `primary` | no |
-| `loading` | `boolean` | — | no |
-| `disabled` | `boolean` | — | no |
-| `icon` | `string` | — | yes |
-| `iconAfter` | `string` | — | no |
-| `as` | `React.ElementType` | — | no |
 | `label` | `string` | — | yes |
+| `icon` | `string` | — | yes |
 | `size` | `'sm'|'md'|'lg'` | `md` | no |
 
 ### `LinkButton`
 
-Button — the library's single action primitive.
+LinkButton — a text link styled as a button (keeps link semantics: it navigates, it is not an action).
 
 `@/components/ui/actions.jsx`
 
@@ -125,14 +104,6 @@ Button — the library's single action primitive.
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'primary'|'secondary'|'outline'|'ghost'|'destructive'` | `primary` | no |
-| `loading` | `boolean` | — | no |
-| `disabled` | `boolean` | — | no |
-| `icon` | `string` | — | yes |
-| `iconAfter` | `string` | — | no |
-| `as` | `React.ElementType` | — | no |
-| `label` | `string` | — | yes |
-| `size` | `'sm'|'md'|'lg'` | `md` | no |
 | `href` | `string` | — | yes |
 | `external` | `boolean` | — | no |
 
@@ -140,23 +111,19 @@ Button — the library's single action primitive.
 
 ### `BarChart`
 
-Normalise a series into 0..1 vertical positions inside a padded viewport. */ function scale(values, width, height, pad = 8) { const max = Math.max(...values, 1) const min = Math.min(...values, 0) const span = max - min || 1 const innerH = height - pad * 2 return values.map((v, i) => { const x = values.length === 1 ? width / 2 : (i / (values.length - 1)) * width const y = pad + innerH - ((v - min) / span) * innerH return { x, y, v } }) } /** ChartLegend — the colour key under a chart.
+BarChart — one bar per value.
 
 `@/components/ui/charts.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `title` | `string` | — | yes |
-| `description` | `string` | — | no |
-| `legend` | `React.ReactNode` | — | no |
 | `values` | `number[]` | — | yes |
 | `labels` | `string[]` | — | no |
-| `dots` | `boolean` | `false` | no |
 
 ### `ChartContainer`
 
-Normalise a series into 0..1 vertical positions inside a padded viewport. */ function scale(values, width, height, pad = 8) { const max = Math.max(...values, 1) const min = Math.min(...values, 0) const span = max - min || 1 const innerH = height - pad * 2 return values.map((v, i) => { const x = values.length === 1 ? width / 2 : (i / (values.length - 1)) * width const y = pad + innerH - ((v - min) / span) * innerH return { x, y, v } }) } /** ChartLegend — the colour key under a chart.
+ChartContainer — frame, title, description and the plot area.
 
 `@/components/ui/charts.jsx`
 
@@ -173,74 +140,63 @@ Normalise a series into 0..1 vertical positions inside a padded viewport. */ fun
 
 ### `ChartLegend`
 
-Normalise a series into 0..1 vertical positions inside a padded viewport. */ function scale(values, width, height, pad = 8) { const max = Math.max(...values, 1) const min = Math.min(...values, 0) const span = max - min || 1 const innerH = height - pad * 2 return values.map((v, i) => { const x = values.length === 1 ? width / 2 : (i / (values.length - 1)) * width const y = pad + innerH - ((v - min) / span) * innerH return { x, y, v } }) } /** ChartLegend — the colour key under a chart.
-
-`@/components/ui/charts.jsx`
-
-
-### `ChartTooltip`
-
-Normalise a series into 0..1 vertical positions inside a padded viewport. */ function scale(values, width, height, pad = 8) { const max = Math.max(...values, 1) const min = Math.min(...values, 0) const span = max - min || 1 const innerH = height - pad * 2 return values.map((v, i) => { const x = values.length === 1 ? width / 2 : (i / (values.length - 1)) * width const y = pad + innerH - ((v - min) / span) * innerH return { x, y, v } }) } /** ChartLegend — the colour key under a chart.
-
-`@/components/ui/charts.jsx`
-
-
-### `LineChart`
-
-Normalise a series into 0..1 vertical positions inside a padded viewport. */ function scale(values, width, height, pad = 8) { const max = Math.max(...values, 1) const min = Math.min(...values, 0) const span = max - min || 1 const innerH = height - pad * 2 return values.map((v, i) => { const x = values.length === 1 ? width / 2 : (i / (values.length - 1)) * width const y = pad + innerH - ((v - min) / span) * innerH return { x, y, v } }) } /** ChartLegend — the colour key under a chart.
+ChartLegend — the colour key under a chart.
 
 `@/components/ui/charts.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `title` | `string` | — | yes |
-| `description` | `string` | — | no |
-| `legend` | `React.ReactNode` | — | no |
+| `items` | `Array<{label: string, color?: string}>` | — | yes |
+
+### `ChartTooltip`
+
+ChartTooltip — absolutely positioned readout; the chart controls when it is shown.
+
+`@/components/ui/charts.jsx`
+
+
+| prop | type | default | required |
+|---|---|---|---|
+| `point` | `{x: number, y: number, label: string, value: string}` | — | yes |
+
+### `LineChart`
+
+LineChart — a single series as a polyline with optional dots.
+
+`@/components/ui/charts.jsx`
+
+
+| prop | type | default | required |
+|---|---|---|---|
 | `values` | `number[]` | — | yes |
 | `labels` | `string[]` | — | no |
 | `dots` | `boolean` | `false` | no |
 
 ### `Sparkline`
 
-Normalise a series into 0..1 vertical positions inside a padded viewport. */ function scale(values, width, height, pad = 8) { const max = Math.max(...values, 1) const min = Math.min(...values, 0) const span = max - min || 1 const innerH = height - pad * 2 return values.map((v, i) => { const x = values.length === 1 ? width / 2 : (i / (values.length - 1)) * width const y = pad + innerH - ((v - min) / span) * innerH return { x, y, v } }) } /** ChartLegend — the colour key under a chart.
+Sparkline — a bare line, no axes; for use inside a StatCard or table cell.
 
 `@/components/ui/charts.jsx`
 
-
-| prop | type | default | required |
-|---|---|---|---|
-| `title` | `string` | — | yes |
-| `description` | `string` | — | no |
-| `legend` | `React.ReactNode` | — | no |
-| `values` | `number[]` | — | yes |
-| `labels` | `string[]` | — | no |
-| `dots` | `boolean` | `false` | no |
 
 ## Commerce
 
 ### `CartItem`
 
-Format a price for display.
+CartItem — one line of a cart.
 
 `@/components/ui/commerce.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `value` | `number` | — | yes |
-| `currency` | `string` | `$` | no |
-| `compareAt` | `number` | — | no |
-| `onAdd` | `Function` | — | no |
-| `action` | `React.ReactNode` | — | no |
-| `products` | `Array<object>` | — | yes |
-| `min` | `number` | `1` | no |
-| `onChange` | `Function` | — | yes |
+| `item` | `{id: string|number, name: string, price: number, emoji?: string, hue?: number, quantity: number}` | — | yes |
 | `onQuantity` | `Function` | — | no |
 
 ### `PriceDisplay`
 
-Format a price for display.
+PriceDisplay — money with an optional original (struck-through) price and label.
 
 `@/components/ui/commerce.jsx`
 
@@ -248,57 +204,41 @@ Format a price for display.
 | prop | type | default | required |
 |---|---|---|---|
 | `value` | `number` | — | yes |
-| `currency` | `string` | `$` | no |
 | `compareAt` | `number` | — | no |
 
 ### `ProductCard`
 
-Format a price for display.
+ProductCard — the catalogue unit.
 
 `@/components/ui/commerce.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `value` | `number` | — | yes |
-| `currency` | `string` | `$` | no |
-| `compareAt` | `number` | — | no |
+| `product` | `{id: string|number, name: string, price: number, compareAt?: number, category?: string, emoji?: string, hue?: number, stock?: number}` | — | yes |
 | `onAdd` | `Function` | — | no |
 | `action` | `React.ReactNode` | — | no |
 
 ### `ProductGallery`
 
-Format a price for display.
+ProductGallery — emoji/gradient thumbs with a keyboard-operable selected state.
 
 `@/components/ui/commerce.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `value` | `number` | — | yes |
-| `currency` | `string` | `$` | no |
-| `compareAt` | `number` | — | no |
-| `onAdd` | `Function` | — | no |
-| `action` | `React.ReactNode` | — | no |
-| `products` | `Array<object>` | — | yes |
-| `min` | `number` | `1` | no |
-| `onChange` | `Function` | — | yes |
-| `onQuantity` | `Function` | — | no |
+| `items` | `Array<{emoji?: string, hue?: number, label?: string}>` | — | yes |
 
 ### `ProductGrid`
 
-Format a price for display.
+ProductGrid — responsive catalogue grid with an empty state.
 
 `@/components/ui/commerce.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `value` | `number` | — | yes |
-| `currency` | `string` | `$` | no |
-| `compareAt` | `number` | — | no |
-| `onAdd` | `Function` | — | no |
-| `action` | `React.ReactNode` | — | no |
 | `products` | `Array<object>` | — | yes |
 
 ```jsx
@@ -307,7 +247,7 @@ Format a price for display.
 
 ### `QuantitySelector`
 
-Format a price for display.
+QuantitySelector — clamped stepper.
 
 `@/components/ui/commerce.jsx`
 
@@ -315,11 +255,6 @@ Format a price for display.
 | prop | type | default | required |
 |---|---|---|---|
 | `value` | `number` | — | yes |
-| `currency` | `string` | `$` | no |
-| `compareAt` | `number` | — | no |
-| `onAdd` | `Function` | — | no |
-| `action` | `React.ReactNode` | — | no |
-| `products` | `Array<object>` | — | yes |
 | `min` | `number` | `1` | no |
 | `onChange` | `Function` | — | yes |
 
@@ -327,48 +262,31 @@ Format a price for display.
 
 ### `Accordion`
 
-Card — the surface primitive.
+Accordion — disclosure list; one panel open at a time when `single`.
 
 `@/components/ui/data.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'neutral'|'accent'|'success'|'warning'|'destructive'|'outline'` | `neutral` | no |
-| `actions` | `React.ReactNode` | — | no |
-| `footer` | `React.ReactNode` | — | no |
-| `name` | `string` | — | no |
-| `src` | `string` | — | no |
-| `size` | `'sm'|'md'|'lg'` | `md` | no |
-| `columns` | `string[]` | — | yes |
-| `rows` | `Array<Array<React.ReactNode>>` | — | no |
-| `data` | `Array<object>` | — | yes |
-| `sortKey` | `string` | — | no |
-| `onSort` | `Function` | — | no |
-| `pageSize` | `number` | — | no |
-| `value` | `number` | — | no |
-| `label` | `string` | — | yes |
-| `delta` | `number` | — | no |
+| `items` | `Array<{id: string, title: string, content: React.ReactNode}>` | — | yes |
 
 ### `Avatar`
 
-Card — the surface primitive.
+Avatar — initials fallback when there is no usable image.
 
 `@/components/ui/data.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'neutral'|'accent'|'success'|'warning'|'destructive'|'outline'` | `neutral` | no |
-| `actions` | `React.ReactNode` | — | no |
-| `footer` | `React.ReactNode` | — | no |
 | `name` | `string` | — | no |
 | `src` | `string` | — | no |
 | `size` | `'sm'|'md'|'lg'` | `md` | no |
 
 ### `Badge`
 
-Card — the surface primitive.
+Badge — a short status label.
 
 `@/components/ui/data.jsx`
 
@@ -376,8 +294,6 @@ Card — the surface primitive.
 | prop | type | default | required |
 |---|---|---|---|
 | `variant` | `'neutral'|'accent'|'success'|'warning'|'destructive'|'outline'` | `neutral` | no |
-| `actions` | `React.ReactNode` | — | no |
-| `footer` | `React.ReactNode` | — | no |
 
 ### `Card`
 
@@ -399,21 +315,14 @@ Card — the surface primitive.
 
 ### `DataTable`
 
-Card — the surface primitive.
+DataTable — Table with sorting, optional row selection and page controls.
 
 `@/components/ui/data.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'neutral'|'accent'|'success'|'warning'|'destructive'|'outline'` | `neutral` | no |
-| `actions` | `React.ReactNode` | — | no |
-| `footer` | `React.ReactNode` | — | no |
-| `name` | `string` | — | no |
-| `src` | `string` | — | no |
-| `size` | `'sm'|'md'|'lg'` | `md` | no |
-| `columns` | `string[]` | — | yes |
-| `rows` | `Array<Array<React.ReactNode>>` | — | no |
+| `columns` | `Array<{key: string, label: string, sortable?: boolean, render?: Function, align?: string}>` | — | yes |
 | `data` | `Array<object>` | — | yes |
 | `sortKey` | `string` | — | no |
 | `onSort` | `Function` | — | no |
@@ -425,28 +334,14 @@ Card — the surface primitive.
 
 ### `Progress`
 
-Card — the surface primitive.
+Progress — determinate when `value` is given, otherwise an indeterminate bar.
 
 `@/components/ui/data.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'neutral'|'accent'|'success'|'warning'|'destructive'|'outline'` | `neutral` | no |
-| `actions` | `React.ReactNode` | — | no |
-| `footer` | `React.ReactNode` | — | no |
-| `name` | `string` | — | no |
-| `src` | `string` | — | no |
-| `size` | `'sm'|'md'|'lg'` | `md` | no |
-| `columns` | `string[]` | — | yes |
-| `rows` | `Array<Array<React.ReactNode>>` | — | no |
-| `data` | `Array<object>` | — | yes |
-| `sortKey` | `string` | — | no |
-| `onSort` | `Function` | — | no |
-| `pageSize` | `number` | — | no |
 | `value` | `number` | — | no |
-| `label` | `string` | — | yes |
-| `delta` | `number` | — | no |
 
 ```jsx
 <Progress label="Complete" value={60} />
@@ -454,25 +349,13 @@ Card — the surface primitive.
 
 ### `StatCard`
 
-Card — the surface primitive.
+StatCard — one headline number with a label and an optional delta.
 
 `@/components/ui/data.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'neutral'|'accent'|'success'|'warning'|'destructive'|'outline'` | `neutral` | no |
-| `actions` | `React.ReactNode` | — | no |
-| `footer` | `React.ReactNode` | — | no |
-| `name` | `string` | — | no |
-| `src` | `string` | — | no |
-| `size` | `'sm'|'md'|'lg'` | `md` | no |
-| `columns` | `string[]` | — | yes |
-| `rows` | `Array<Array<React.ReactNode>>` | — | no |
-| `data` | `Array<object>` | — | yes |
-| `sortKey` | `string` | — | no |
-| `onSort` | `Function` | — | no |
-| `pageSize` | `number` | — | no |
 | `value` | `string|number` | — | yes |
 | `label` | `string` | — | yes |
 | `delta` | `number` | — | no |
@@ -483,19 +366,13 @@ Card — the surface primitive.
 
 ### `Table`
 
-Card — the surface primitive.
+Table — a plain semantic table (no interactivity, always renders).
 
 `@/components/ui/data.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'neutral'|'accent'|'success'|'warning'|'destructive'|'outline'` | `neutral` | no |
-| `actions` | `React.ReactNode` | — | no |
-| `footer` | `React.ReactNode` | — | no |
-| `name` | `string` | — | no |
-| `src` | `string` | — | no |
-| `size` | `'sm'|'md'|'lg'` | `md` | no |
 | `columns` | `string[]` | — | yes |
 | `rows` | `Array<Array<React.ReactNode>>` | — | no |
 
@@ -520,43 +397,25 @@ Alert — inline status message.
 
 ### `Dialog`
 
-Alert — inline status message.
+Dialog — a Modal that returns a value through two explicit actions.
 
 `@/components/ui/feedback.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'info'|'success'|'warning'|'destructive'` | `info` | no |
-| `children` | `React.ReactNode` | — | no |
-| `actions` | `React.ReactNode` | — | no |
-| `lines` | `number` | `1` | no |
-| `title` | `string` | — | yes |
-| `action` | `React.ReactNode` | — | no |
-| `message` | `string` | — | no |
-| `error` | `string` | — | no |
-| `code` | `string` | — | no |
-| `onRetry` | `Function` | — | no |
-| `label` | `string` | — | yes |
-| `open` | `boolean` | — | yes |
-| `onClose` | `Function` | — | yes |
-| `footer` | `React.ReactNode` | — | no |
 | `confirmLabel` | `string` | `Confirm` | no |
 | `onConfirm` | `Function` | — | yes |
 
 ### `EmptyState`
 
-Alert — inline status message.
+EmptyState — "there is nothing here yet", always with a way forward.
 
 `@/components/ui/feedback.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'info'|'success'|'warning'|'destructive'` | `info` | no |
-| `children` | `React.ReactNode` | — | no |
-| `actions` | `React.ReactNode` | — | no |
-| `lines` | `number` | `1` | no |
 | `title` | `string` | — | no |
 | `action` | `React.ReactNode` | — | no |
 
@@ -566,39 +425,21 @@ Alert — inline status message.
 
 ### `ErrorBoundary`
 
-Alert — inline status message.
+A minimal error boundary for generated pages: catches render errors, shows ErrorState.
 
 `@/components/ui/feedback.jsx`
 
-
-| prop | type | default | required |
-|---|---|---|---|
-| `variant` | `'info'|'success'|'warning'|'destructive'` | `info` | no |
-| `children` | `React.ReactNode` | — | no |
-| `actions` | `React.ReactNode` | — | no |
-| `lines` | `number` | `1` | no |
-| `title` | `string` | — | no |
-| `action` | `React.ReactNode` | — | no |
-| `message` | `string` | — | no |
-| `error` | `string` | — | no |
-| `code` | `string` | — | no |
-| `onRetry` | `Function` | — | no |
 
 ### `ErrorState`
 
-Alert — inline status message.
+ErrorState — the user-facing half of error handling.
 
 `@/components/ui/feedback.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'info'|'success'|'warning'|'destructive'` | `info` | no |
-| `children` | `React.ReactNode` | — | no |
-| `actions` | `React.ReactNode` | — | no |
-| `lines` | `number` | `1` | no |
 | `title` | `string` | — | no |
-| `action` | `React.ReactNode` | — | no |
 | `message` | `string` | — | no |
 | `error` | `string` | — | no |
 | `code` | `string` | — | no |
@@ -606,39 +447,23 @@ Alert — inline status message.
 
 ### `LoadingSpinner`
 
-Alert — inline status message.
+LoadingSpinner — with a visible or sr-only label.
 
 `@/components/ui/feedback.jsx`
 
-
-| prop | type | default | required |
-|---|---|---|---|
-| `variant` | `'info'|'success'|'warning'|'destructive'` | `info` | no |
-| `children` | `React.ReactNode` | — | no |
-| `actions` | `React.ReactNode` | — | no |
 
 ### `Modal`
 
-Alert — inline status message.
+Modal — centred dialog with a backdrop, focus trap and Escape-to-close.
 
 `@/components/ui/feedback.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'info'|'success'|'warning'|'destructive'` | `info` | no |
-| `children` | `React.ReactNode` | — | no |
-| `actions` | `React.ReactNode` | — | no |
-| `lines` | `number` | `1` | no |
-| `title` | `string` | — | yes |
-| `action` | `React.ReactNode` | — | no |
-| `message` | `string` | — | no |
-| `error` | `string` | — | no |
-| `code` | `string` | — | no |
-| `onRetry` | `Function` | — | no |
-| `label` | `string` | — | yes |
 | `open` | `boolean` | — | yes |
 | `onClose` | `Function` | — | yes |
+| `title` | `string` | — | yes |
 | `footer` | `React.ReactNode` | — | no |
 
 ```jsx
@@ -647,16 +472,13 @@ Alert — inline status message.
 
 ### `Skeleton`
 
-Alert — inline status message.
+Skeleton — loading placeholder. `width`/`height` accept any CSS length.
 
 `@/components/ui/feedback.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'info'|'success'|'warning'|'destructive'` | `info` | no |
-| `children` | `React.ReactNode` | — | no |
-| `actions` | `React.ReactNode` | — | no |
 | `lines` | `number` | `1` | no |
 
 ### `Toast`
@@ -666,56 +488,27 @@ Alert — inline status message.
 
 ### `ToastRegion`
 
-Alert — inline status message.
+ToastRegion + Toast — transient notifications. Toasts are an enhancement, never the only channel: anything important must also be visible in the page. `role="status"` for the polite case, `role="alert"` for failures.
 
 `@/components/ui/feedback.jsx`
 
-
-| prop | type | default | required |
-|---|---|---|---|
-| `variant` | `'info'|'success'|'warning'|'destructive'` | `info` | no |
-| `children` | `React.ReactNode` | — | no |
-| `actions` | `React.ReactNode` | — | no |
-| `lines` | `number` | `1` | no |
-| `title` | `string` | — | yes |
-| `action` | `React.ReactNode` | — | no |
-| `message` | `string` | — | no |
-| `error` | `string` | — | no |
-| `code` | `string` | — | no |
-| `onRetry` | `Function` | — | no |
-| `label` | `string` | — | yes |
-| `open` | `boolean` | — | yes |
-| `onClose` | `Function` | — | yes |
-| `footer` | `React.ReactNode` | — | no |
-| `confirmLabel` | `string` | `Confirm` | no |
-| `onConfirm` | `Function` | — | yes |
 
 ### `Tooltip`
 
-Alert — inline status message.
+Tooltip — a hover/focus bubble around any inline content.
 
 `@/components/ui/feedback.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `variant` | `'info'|'success'|'warning'|'destructive'` | `info` | no |
-| `children` | `React.ReactNode` | — | no |
-| `actions` | `React.ReactNode` | — | no |
-| `lines` | `number` | `1` | no |
-| `title` | `string` | — | no |
-| `action` | `React.ReactNode` | — | no |
-| `message` | `string` | — | no |
-| `error` | `string` | — | no |
-| `code` | `string` | — | no |
-| `onRetry` | `Function` | — | no |
 | `label` | `string` | — | yes |
 
 ## Forms
 
 ### `Checkbox`
 
-Input — single-line text control.
+Checkbox — with an optional inline label.
 
 `@/components/ui/forms.jsx`
 
@@ -723,14 +516,10 @@ Input — single-line text control.
 | prop | type | default | required |
 |---|---|---|---|
 | `label` | `string` | — | no |
-| `hint` | `string` | — | no |
-| `error` | `string` | — | no |
-| `type` | `'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'` | `text` | no |
-| `placeholder` | `string` | — | no |
 
 ### `FormField`
 
-Input — single-line text control.
+FormField — layout wrapper when a control is not one of the components above.
 
 `@/components/ui/forms.jsx`
 
@@ -738,13 +527,6 @@ Input — single-line text control.
 | prop | type | default | required |
 |---|---|---|---|
 | `label` | `string` | — | yes |
-| `hint` | `string` | — | no |
-| `error` | `string` | — | no |
-| `type` | `'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'` | `text` | no |
-| `placeholder` | `string` | — | no |
-| `name` | `string` | — | yes |
-| `value` | `string` | — | no |
-| `checked` | `boolean` | — | no |
 | `children` | `React.ReactNode` | — | yes |
 
 ### `Input`
@@ -767,85 +549,53 @@ Input — single-line text control.
 
 ### `RadioGroup`
 
-Input — single-line text control.
+RadioGroup — fieldset + radios sharing one name.
 
 `@/components/ui/forms.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `label` | `string` | — | no |
-| `hint` | `string` | — | no |
-| `error` | `string` | — | no |
-| `type` | `'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'` | `text` | no |
-| `placeholder` | `string` | — | no |
+| `options` | `Array<{value: string, label: string, hint?: string}>` | — | yes |
 | `name` | `string` | — | yes |
 | `value` | `string` | — | no |
 
 ### `SearchInput`
 
-Input — single-line text control.
+SearchInput — an Input with a leading search icon and a clear button when it has a value.
 
 `@/components/ui/forms.jsx`
 
-
-| prop | type | default | required |
-|---|---|---|---|
-| `label` | `string` | — | no |
-| `hint` | `string` | — | no |
-| `error` | `string` | — | no |
-| `type` | `'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'` | `text` | no |
-| `placeholder` | `string` | — | no |
-| `name` | `string` | — | yes |
-| `value` | `string` | — | no |
-| `checked` | `boolean` | — | no |
 
 ### `Select`
 
-Input — single-line text control.
+Select — native <select>, so keyboard and mobile behaviour come free.
 
 `@/components/ui/forms.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `label` | `string` | — | no |
-| `hint` | `string` | — | no |
-| `error` | `string` | — | no |
-| `type` | `'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'` | `text` | no |
+| `options` | `Array<{value: string, label: string}>` | — | yes |
 | `placeholder` | `string` | — | no |
 
 ### `Switch`
 
-Input — single-line text control.
+Switch — a checkbox styled as a track. Real <input type="checkbox">, so it stays keyboard-operable.
 
 `@/components/ui/forms.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `label` | `string` | — | no |
-| `hint` | `string` | — | no |
-| `error` | `string` | — | no |
-| `type` | `'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'` | `text` | no |
-| `placeholder` | `string` | — | no |
-| `name` | `string` | — | yes |
-| `value` | `string` | — | no |
 | `checked` | `boolean` | — | no |
 
 ### `Textarea`
 
-Input — single-line text control.
+Textarea — multi-line control. Same label/hint/error contract as Input.
 
 `@/components/ui/forms.jsx`
 
-
-| prop | type | default | required |
-|---|---|---|---|
-| `label` | `string` | — | no |
-| `hint` | `string` | — | no |
-| `error` | `string` | — | no |
-| `type` | `'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'` | `text` | no |
 
 ## Icons
 
@@ -863,7 +613,6 @@ Icon — a stroke SVG that inherits `currentColor`.
 
 | prop | type | default | required |
 |---|---|---|---|
-| `props` | `object` | — | yes |
 | `name` | `string` | — | yes |
 | `size` | `number` | `20` | no |
 | `strokeWidth` | `number` | `1.75` | no |
@@ -877,24 +626,13 @@ Icon — a stroke SVG that inherits `currentColor`.
 
 ### `Art`
 
-Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container — a centred, padded content column.
+Art — a deterministic gradient tile standing in for a picture. Static, no-network applications cannot ship real photography, and a broken <img> is the single largest failure signature in this project's error catalog. Art renders a CSS gradient plus an emoji or icon, so it can never 404 and never overflows its box.
 
 `@/components/ui/layout.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `width` | `'sm'|'md'|'lg'|'xl'` | `lg` | no |
-| `size` | `'tight'|'normal'|'roomy'` | `normal` | no |
-| `subtitle` | `string` | — | no |
-| `id` | `string` | — | no |
-| `gap` | `number|string` | `6` | no |
-| `divide` | `boolean` | — | no |
-| `nowrap` | `boolean` | — | no |
-| `min` | `number` | `16` | no |
-| `title` | `string` | — | yes |
-| `description` | `string` | — | no |
-| `breadcrumb` | `React.ReactNode` | — | no |
 | `hue` | `number` | `220` | no |
 | `emoji` | `string` | — | no |
 | `label` | `string` | — | no |
@@ -902,7 +640,7 @@ Resolve a spacing step (or free-form CSS length) to a CSS value. */ export funct
 
 ### `Container`
 
-Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container — a centred, padded content column.
+Container — a centred, padded content column.
 
 `@/components/ui/layout.jsx`
 
@@ -913,56 +651,29 @@ Resolve a spacing step (or free-form CSS length) to a CSS value. */ export funct
 
 ### `Divider`
 
-Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container — a centred, padded content column.
+Divider — a horizontal rule (or vertical when `vertical`).
 
 `@/components/ui/layout.jsx`
 
-
-| prop | type | default | required |
-|---|---|---|---|
-| `width` | `'sm'|'md'|'lg'|'xl'` | `lg` | no |
-| `size` | `'tight'|'normal'|'roomy'` | `normal` | no |
-| `subtitle` | `string` | — | no |
-| `id` | `string` | — | no |
-| `gap` | `number|string` | `6` | no |
-| `divide` | `boolean` | — | no |
-| `nowrap` | `boolean` | — | no |
-| `min` | `number` | `16` | no |
 
 ### `Flex`
 
-Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container — a centred, padded content column.
+Flex — the raw escape hatch, same API as Row but no wrapping opinions.
 
 `@/components/ui/layout.jsx`
 
-
-| prop | type | default | required |
-|---|---|---|---|
-| `width` | `'sm'|'md'|'lg'|'xl'` | `lg` | no |
-| `size` | `'tight'|'normal'|'roomy'` | `normal` | no |
-| `subtitle` | `string` | — | no |
-| `id` | `string` | — | no |
-| `gap` | `number|string` | `3` | no |
-| `divide` | `boolean` | — | no |
-| `nowrap` | `boolean` | — | no |
 
 ### `Grid`
 
-Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container — a centred, padded content column.
+Grid — responsive grid.
 
 `@/components/ui/layout.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `width` | `'sm'|'md'|'lg'|'xl'` | `lg` | no |
-| `size` | `'tight'|'normal'|'roomy'` | `normal` | no |
-| `subtitle` | `string` | — | no |
-| `id` | `string` | — | no |
-| `gap` | `number|string` | `6` | no |
-| `divide` | `boolean` | — | no |
-| `nowrap` | `boolean` | — | no |
 | `min` | `number` | `16` | no |
+| `gap` | `number|string` | `6` | no |
 
 ```jsx
 <Grid min={16} gap={6}>{items.map(i => <Card key={i.id} title={i.name} />)}</Grid>
@@ -970,87 +681,58 @@ Resolve a spacing step (or free-form CSS length) to a CSS value. */ export funct
 
 ### `PageHeader`
 
-Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container — a centred, padded content column.
+PageHeader — title + description + actions, wrapping on narrow screens.
 
 `@/components/ui/layout.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `width` | `'sm'|'md'|'lg'|'xl'` | `lg` | no |
-| `size` | `'tight'|'normal'|'roomy'` | `normal` | no |
-| `subtitle` | `string` | — | no |
-| `id` | `string` | — | no |
-| `gap` | `number|string` | `6` | no |
-| `divide` | `boolean` | — | no |
-| `nowrap` | `boolean` | — | no |
-| `min` | `number` | `16` | no |
 | `title` | `string` | — | yes |
 | `description` | `string` | — | no |
 | `breadcrumb` | `React.ReactNode` | — | no |
 
 ### `Row`
 
-Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container — a centred, padded content column.
+Row — horizontal flex that wraps by default.
 
 `@/components/ui/layout.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `width` | `'sm'|'md'|'lg'|'xl'` | `lg` | no |
-| `size` | `'tight'|'normal'|'roomy'` | `normal` | no |
-| `subtitle` | `string` | — | no |
-| `id` | `string` | — | no |
 | `gap` | `number|string` | `3` | no |
-| `divide` | `boolean` | — | no |
 | `nowrap` | `boolean` | — | no |
 
 ### `Section`
 
-Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container — a centred, padded content column.
+Section — vertical rhythm block with an optional heading block.
 
 `@/components/ui/layout.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `width` | `'sm'|'md'|'lg'|'xl'` | `lg` | no |
 | `size` | `'tight'|'normal'|'roomy'` | `normal` | no |
 | `subtitle` | `string` | — | no |
 | `id` | `string` | — | no |
 
 ### `Spacer`
 
-Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container — a centred, padded content column.
+Spacer — token-sized empty space (a real element so it works inside flex/grid begins/ends).
 
 `@/components/ui/layout.jsx`
 
-
-| prop | type | default | required |
-|---|---|---|---|
-| `width` | `'sm'|'md'|'lg'|'xl'` | `lg` | no |
-| `size` | `'tight'|'normal'|'roomy'` | `normal` | no |
-| `subtitle` | `string` | — | no |
-| `id` | `string` | — | no |
-| `gap` | `number|string` | `6` | no |
-| `divide` | `boolean` | — | no |
-| `nowrap` | `boolean` | — | no |
-| `min` | `number` | `16` | no |
 
 ### `Stack`
 
-Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container — a centred, padded content column.
+Stack — vertical flex with a token gap.
 
 `@/components/ui/layout.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `width` | `'sm'|'md'|'lg'|'xl'` | `lg` | no |
-| `size` | `'tight'|'normal'|'roomy'` | `normal` | no |
-| `subtitle` | `string` | — | no |
-| `id` | `string` | — | no |
 | `gap` | `number|string` | `4` | no |
 | `divide` | `boolean` | — | no |
 
@@ -1062,30 +744,21 @@ Resolve a spacing step (or free-form CSS length) to a CSS value. */ export funct
 
 ### `Breadcrumb`
 
-Navbar — top application bar.
+Breadcrumb — path to the current page.
 
 `@/components/ui/navigation.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `brand` | `string` | — | yes |
-| `actions` | `React.ReactNode` | — | no |
-| `brandHref` | `React.ReactNode` | — | no |
-| `title` | `string` | — | no |
+| `items` | `Array<{label: string, href?: string}>` | — | yes |
 
 ### `MobileNavigation`
 
-Navbar — top application bar.
+MobileNavigation — the drawer on its own, if a page wants it without the bar.
 
 `@/components/ui/navigation.jsx`
 
-
-| prop | type | default | required |
-|---|---|---|---|
-| `brand` | `string` | — | yes |
-| `actions` | `React.ReactNode` | — | no |
-| `brandHref` | `React.ReactNode` | — | no |
 
 ### `Navbar`
 
@@ -1097,7 +770,7 @@ Navbar — top application bar.
 | prop | type | default | required |
 |---|---|---|---|
 | `brand` | `string` | — | yes |
-| `actions` | `React.ReactNode` | — | no |
+| `links` | `Array<{label: string, href?: string, onClick?: Function, active?: boolean}>` | — | no |
 | `brandHref` | `React.ReactNode` | — | no |
 
 ```jsx
@@ -1106,63 +779,49 @@ Navbar — top application bar.
 
 ### `Pagination`
 
-Navbar — top application bar.
+Pagination — page buttons with ellipsis for long ranges.
 
 `@/components/ui/navigation.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `brand` | `string` | — | yes |
-| `actions` | `React.ReactNode` | — | no |
-| `brandHref` | `React.ReactNode` | — | no |
-| `title` | `string` | — | no |
-| `value` | `string` | — | no |
-| `onChange` | `Function` | — | yes |
 | `page` | `number` | — | yes |
 | `pages` | `number` | — | yes |
+| `onChange` | `Function` | — | yes |
 
 ### `Sidebar`
 
-Navbar — top application bar.
+Sidebar — the fixed column of the dashboard shell (hidden below 900px, where the navbar menu covers it).
 
 `@/components/ui/navigation.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `brand` | `string` | — | yes |
-| `actions` | `React.ReactNode` | — | no |
-| `brandHref` | `React.ReactNode` | — | no |
 | `title` | `string` | — | no |
 
 ### `SidebarNavigation`
 
-Navbar — top application bar.
+SidebarNavigation — a vertical list of destinations.
 
 `@/components/ui/navigation.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `brand` | `string` | — | yes |
-| `actions` | `React.ReactNode` | — | no |
-| `brandHref` | `React.ReactNode` | — | no |
-| `title` | `string` | — | no |
+| `items` | `Array<{label: string, href?: string, icon?: string, active?: boolean, onClick?: Function, badge?: string|number}>` | — | yes |
 
 ### `Tabs`
 
-Navbar — top application bar.
+Tabs — ARIA tab pattern: roving tabindex, arrow keys, Home/End.
 
 `@/components/ui/navigation.jsx`
 
 
 | prop | type | default | required |
 |---|---|---|---|
-| `brand` | `string` | — | yes |
-| `actions` | `React.ReactNode` | — | no |
-| `brandHref` | `React.ReactNode` | — | no |
-| `title` | `string` | — | no |
+| `tabs` | `Array<{id: string, label: string, content?: React.ReactNode}>` | — | yes |
 | `value` | `string` | — | no |
 | `onChange` | `Function` | — | no |
 
