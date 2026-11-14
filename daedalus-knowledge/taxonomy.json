@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "note": "The Daedalus 2.0 knowledge taxonomy. Ten categories; every entry belongs to exactly one, with a subcategory from its list. Categories 6 and 3 are prioritised because the project's own measured evidence says the failures are mechanical and architectural, not aesthetic.",
+  "categories": [
+    {
+      "key": "ui_ux_visual_design",
+      "title": "UI/UX and visual design",
+      "priority": 3,
+      "subcategories": ["hierarchy", "typography", "colour", "spacing", "layout_composition", "navigation", "components", "states", "theming", "genre_identity"]
+    },
+    {
+      "key": "responsive_design",
+      "title": "Responsive design",
+      "priority": 2,
+      "subcategories": ["mobile_first", "layout_mechanics", "units", "breakpoints", "responsive_components", "overflow", "touch"]
+    },
+    {
+      "key": "react_architecture",
+      "title": "React architecture",
+      "priority": 1,
+      "subcategories": ["composition", "state_ownership", "data_flow", "hooks", "effects", "lists", "file_organisation", "errors_in_render"]
+    },
+    {
+      "key": "application_logic",
+      "title": "Application logic and CRUD",
+      "priority": 2,
+      "subcategories": ["create_read_update_delete", "forms_validation", "search_filter_sort", "derived_state", "persistence", "commerce_flows", "multi_step"]
+    },
+    {
+      "key": "error_handling",
+      "title": "Error handling and reliability",
+      "priority": 0,
+      "subcategories": ["boundaries", "async_failures", "user_messaging", "fallbacks_retry", "logging", "degradation"]
+    },
+    {
+      "key": "debugging",
+      "title": "Debugging and troubleshooting",
+      "priority": 0,
+      "subcategories": ["imports_exports", "jsx_syntax", "runtime_errors", "hooks_errors", "build_vite", "css_build", "assets_network", "state_bugs"]
+    },
+    {
+      "key": "accessibility",
+      "title": "Accessibility",
+      "priority": 3,
+      "subcategories": ["semantics", "aria", "keyboard_focus", "forms", "contrast", "dialogs", "tables_navigation"]
+    },
+    {
+      "key": "performance",
+      "title": "Performance",
+      "priority": 4,
+      "subcategories": ["assets", "dependencies", "rendering", "large_lists"]
+    },
+    {
+      "key": "security",
+      "title": "Security",
+      "priority": 4,
+      "subcategories": ["xss", "input_validation", "secrets", "client_side_limits"]
+    },
+    {
+      "key": "website_patterns",
+      "title": "Website-specific engineering patterns",
+      "priority": 3,
+      "subcategories": ["ecommerce", "saas", "dashboard", "task_management", "lms", "booking", "portfolio", "content"]
+    }
+  ],
+  "evidence_status": {
+    "measured": "Supported by this project's own recorded measurements (run paths, counts from the error catalog, stage results).",
+    "verified": "Taken from the canonical public documentation cited in source_urls.",
+    "convention": "Widely accepted practice, recorded as such, with no stronger claim than that."
+  },
+  "website_types": ["all", "ecommerce", "saas", "dashboard", "tasks", "lms", "booking", "portfolio", "content", "social", "analytics"],
+  "frameworks": ["react", "vite", "css", "html", "javascript", "playwright"]
+}

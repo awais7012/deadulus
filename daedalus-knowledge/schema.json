@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Daedalus knowledge entry",
+  "description": "One actionable engineering rule. Structural fields (category, framework, website_types, trigger_keywords, error_signatures, severity, evidence_status, version) exist so retrieval can filter deterministically; the prose fields exist for the model to read.",
+  "type": "object",
+  "required": [
+    "id", "title", "category", "subcategory", "principle", "rationale", "when_to_apply",
+    "implementation", "anti_patterns", "verification", "framework", "website_types",
+    "trigger_keywords", "evidence_status", "version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PB-[A-Z]{2,4}-[0-9]{3}$",
+      "description": "Stable id: PB-<AREA>-<n>. Never reused, never renumbered."
+    },
+    "title": { "type": "string", "minLength": 8, "maxLength": 90 },
+    "category": {
+      "type": "string",
+      "enum": ["ui_ux_visual_design", "responsive_design", "react_architecture", "application_logic",
+               "error_handling", "debugging", "accessibility", "performance", "security",
+               "website_patterns"]
+    },
+    "subcategory": { "type": "string", "minLength": 3 },
+    "principle": {
+      "type": "string",
+      "minLength": 20,
+      "description": "One imperative sentence the model can act on."
+    },
+    "rationale": { "type": "string", "minLength": 40 },
+    "when_to_apply": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 3 } },
+    "implementation": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 10 } },
+    "anti_patterns": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 3 } },
+    "examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["caption", "language", "wrong", "right"],
+        "additionalProperties": false,
+        "properties": {
+          "caption": { "type": "string", "minLength": 5 },
+          "language": { "type": "string", "enum": ["jsx", "javascript", "css", "html", "bash", "json"] },
+          "wrong": { "type": "string", "minLength": 5 },
+          "right": { "type": "string", "minLength": 5 },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "verification": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 10 },
+      "description": "How to prove the rule was followed. Runnable checks where possible."
+    },
+    "framework": { "type": "string", "enum": ["react", "vite", "css", "html", "javascript", "playwright"] },
+    "website_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["all", "ecommerce", "saas", "dashboard", "tasks", "lms", "booking", "portfolio",
+                 "content", "social", "analytics"]
+      }
+    },
+    "trigger_keywords": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "type": "string", "minLength": 3 },
+      "description": "Lexical retrieval terms, lower-case."
+    },
+    "error_signatures": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 8 },
+      "description": "Literal or lightly templated error text this entry repairs. Used by keyword retrieval for the repair loop."
+    },
+    "severity": { "type": "string", "enum": ["blocking", "high", "medium", "low"] },
+    "evidence_status": { "type": "string", "enum": ["measured", "verified", "convention"] },
+    "evidence": {
+      "type": "string",
+      "description": "What supports this entry: run paths and counts (measured), or the specific source (verified)."
+    },
+    "source_urls": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" },
+      "description": "Canonical documentation only. Empty for entries grounded in this project's own measurements."
+    },
+    "related": { "type": "array", "items": { "type": "string", "pattern": "^PB-[A-Z]{2,4}-[0-9]{3}$" } },
+    "version": { "type": "integer", "minimum": 1 }
+  }
+}

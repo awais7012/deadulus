@@ -93,3 +93,36 @@ kit's held-out collapse: the new library is bigger, but it is not genre-bound).
 
 **Next:** Phase 2 — the knowledge base (taxonomy → structured SQLite entries, sourced and versioned,
 seeded from `error-catalog.md`, `routing-audit.md`, `a2-diagnosis.md` and the K1/K2 rule packs).
+
+---
+
+## Phase 2 — knowledge base (infrastructure complete; content in progress, 18/~50 entries)
+
+**Agreed with the researcher before starting:** depth-first (~50 entries that are verified, then
+expand) and **lexical + metadata retrieval only, documented** — no embedding model on this machine, so
+SQLite FTS5 (BM25) is the retrieval engine, with a semantic path left available behind the interface.
+
+**Added:** `daedalus-knowledge/` — `taxonomy.json` (10 categories, priorities recorded, 69
+subcategories), `schema.json` (the entry contract), `validate.py` (structural + integrity + provenance
+gates, stdlib only), `build_db.py` (SQLite + FTS5 builder), `entries/debugging.jsonl` (13),
+`entries/error_handling.jsonl` (5), plus `docs/KNOWLEDGE_BASE_SPECIFICATION.md` and
+`docs/KNOWLEDGE_BASE_SOURCES.md`.
+
+**Verified:**
+`python3 validate.py --coverage` → **18 entries valid**, 13 measured / 4 verified / 1 convention,
+47 error signatures, 18 examples, 11/69 subcategories covered.
+`python3 build_db.py` → 18 entries, 18 examples, 47 error signatures, **63 components read from the
+starter's manifest**, 3 templates. A real BM25 query for `"could not resolve" OR import OR export`
+returns PB-DBG-002/003/011 in the right order, and an exact signature lookup for `could not resolve`
+resolves to three entries — so the retrieval path this project needs for repair is demonstrated, not
+assumed.
+
+**Why the content starts where it does:** the measured error catalog says the failures are mechanical
+(asset 404 ×127, CJK-free CSS minifier errors ×32, capped answers ×52, wrong relative paths, missing
+exports). Those are the entries an agent can act on immediately, and each carries the literal error
+signatures the repair loop will match on.
+
+**Limitations:** 32 entries still to write in priority order (react_architecture 8, responsive 7,
+ui_ux 8, application_logic 6, accessibility 5, security 4, performance 3, website_patterns 5); no
+retrieval *tests* yet (Phase 3); the `retrieval_logs` and `repair_history` tables exist but are empty
+until Phases 3 and 5; `knowledge.db` is generated and gitignored.
