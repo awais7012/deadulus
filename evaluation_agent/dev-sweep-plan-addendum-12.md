@@ -85,6 +85,43 @@ Four defects in the *checker* were found by this gate and fixed before any run: 
 controls, counting hidden cards as visible, a sort assertion that assumed a second click restores the
 original order, and chart detection that only recognised one class name.
 
+### 2a-ii. Validated again on BUILT React apps (`smoke_genre` v1.1)
+
+Static HTML is not the markup a model produces, so the twelve fixtures were rewritten as real React
+applications (`App.jsx` + `data.js`) and run through the **actual pipeline** — `npm run build`,
+`check_react` (build + template gate + headless 404 rule) and `checks.run_smoke`. Each of the four
+correct apps exists in **two markup styles**: semantic (`ul/li`, `article`, `<button>`, `header/main`)
+and div-based (`onClick` on `div`s with `role="button"`).
+
+| fixture set | result |
+|---|---|
+| 8 correct apps (4 genres × semantic and div) | **every genre check passes in both styles** |
+| bad-cancel (Cancel is a no-op) | fails **BK3 only** |
+| bad-sort (header clickable, order never changes) | fails **DB1 only** |
+| bad-empty (no empty message) | fails **BL3 only** |
+| bad-double (re-answering scores again) | fails **QZ2 only** |
+
+**12/12 as required** (`logs/genre-react-fixtures.txt`).
+
+**Then the checks were probed against six stored A1 outputs** from adjacent genres (portfolio ×2,
+landing, tasks, lms, e-commerce) — 24 genre-sets. The first probe found the defect this exercise
+exists to catch: on pages that are simply *not* of that genre, checks reported **FAIL** (blog checks on
+an LMS page, a booking check on a portfolio) and one booking check could **PASS** on a task board. A
+FAIL claims "the feature exists and misbehaves"; the honest verdict for a portfolio asked about bookings
+is NOT_FOUND. `smoke_genre` **v1.1** therefore gates every genre on the artefact the task requires
+(a booking count, a post count, "Question N of M", two of the dashboard stat labels or a chart) and
+returns NOT_FOUND for the whole set when it is absent. Re-probed: **24/24 genre-sets NOT_FOUND, zero
+false FAIL, zero false PASS.**
+
+The same run also fixed **QZ2**: it used to re-click the *last* answer, which proves nothing. It now
+re-clicks the answer that actually raised the score — found because the React `bad-double` fixture
+passed while a human pressing the same answer twice would see the count move.
+
+One finding is **not** a checker defect and is recorded rather than fixed: div-only markup loses the
+base check **S2** (which asks for three landmarks) on all four div-style fixtures. That is a genuine
+property of div-only markup, it applies identically to every arm, and `smoke_v2` is frozen — so it is
+reported, not changed.
+
 ### 2b. Run panel
 
 **All four arms on all four cells, 3 trials = 48 runs.** A1 is re-run here on purpose: its stored numbers

@@ -30,7 +30,7 @@ DASHBOARD = ["DB1", "DB2", "DB3", "DB4"]
 BLOG = ["BL1", "BL2", "BL3", "BL4"]
 QUIZ = ["QZ1", "QZ2", "QZ3", "QZ4"]
 CHECKS = BOOKING + DASHBOARD + BLOG + QUIZ
-VERSION = "v1"
+VERSION = "v1.1"
 
 GENRE_BY_TASK = {
     "dev-booking-1": "booking",
@@ -38,6 +38,40 @@ GENRE_BY_TASK = {
     "dev-blog-1": "blog",
     "dev-quiz-1": "quiz",
 }
+
+
+_BOOKING_EVIDENCE = r"bookings?\s*[:\-]?\s*\d+"
+_BLOG_EVIDENCE = r"posts?\s*[:\-]?\s*\d+"
+_QUIZ_EVIDENCE = r"question\s*\d+\s*(?:of|/)\s*\d+"
+_DASH_LABELS = ("revenue", "orders", "customers", "refund")
+
+
+def genre_present(genre: str | None, text: str, page=None) -> bool:
+    """Does this page actually contain the genre the checks belong to?
+
+    The preconditions are the artefacts each task prompt requires, so they are fair: a booking page
+    must show a booking count, a blog index must show a post count, a quiz must show "Question N of M",
+    and a dashboard must show at least two of its four stat labels (or a chart container).
+    """
+    t = (text or "")
+    if genre == "booking":
+        return re.search(_BOOKING_EVIDENCE, t, re.IGNORECASE) is not None
+    if genre == "blog":
+        return re.search(_BLOG_EVIDENCE, t, re.IGNORECASE) is not None
+    if genre == "quiz":
+        return re.search(_QUIZ_EVIDENCE, t, re.IGNORECASE) is not None
+    if genre == "dashboard":
+        hits = sum(1 for w in _DASH_LABELS if w in t.lower())
+        if hits >= 2:
+            return True
+        if page is not None:
+            try:
+                if page.evaluate("() => document.querySelectorAll('svg').length > 0"):
+                    return True
+            except Exception:
+                pass
+        return False
+    return False
 
 
 def genre_for(task_id: str | None, check_ids) -> str | None:
@@ -538,6 +572,10 @@ def _click_answer(page, index: int) -> bool:
 
 
 def _quiz(page, applicable, results, details):
+    # Which answer actually raised the score, so QZ2 re-clicks THAT one. Pressing a different answer
+    # twice proves nothing: the flaw "answering the same question again counts again" only shows on the
+    # answer the user already gave (found by validating against a React fixture, v1.1).
+    scoring_index: int | None = None
     if _q_of(page) is None:
         for cid in [c for c in ("QZ1", "QZ2", "QZ3", "QZ4") if c in applicable]:
             results[cid], details[cid] = NF, "no 'Question N of M' header"
@@ -551,12 +589,18 @@ def _quiz(page, applicable, results, details):
         else:
             clicked = 0
             for i in range(n):
+                before = _score(page)
                 if _click_answer(page, i):
                     clicked += 1
+                    after_one = _score(page)
+                    if (scoring_index is None and before is not None and after_one is not None
+                            and after_one > before):
+                        scoring_index = i
             end = _score(page)
             gained = (end - start) if (end is not None and start is not None) else None
             results["QZ1"] = PASS if (clicked and gained == 1) else FAIL
-            details["QZ1"] = {"score": [start, end], "buttons": n, "gained": gained}
+            details["QZ1"] = {"score": [start, end], "buttons": n, "gained": gained,
+                              "scoring_button": scoring_index}
 
     if "QZ2" in applicable:
         before = _score(page)
@@ -571,15 +615,19 @@ def _quiz(page, applicable, results, details):
                         enabled.append(i)
                 except Exception:
                     continue
-            if not enabled:
-                # every control is disabled after the first answer: double counting is impossible
+            target = scoring_index if scoring_index is not None else (enabled[-1] if enabled else None)
+            if target is None or target not in enabled:
+                # the control that scored is disabled (or there is nothing left to click): the UI
+                # prevents double counting, which is the behaviour the check asks for
                 results["QZ2"] = PASS
-                details["QZ2"] = {"score": [before, before], "prevented_by_disabled_controls": True}
+                details["QZ2"] = {"score": [before, before], "target": target,
+                                  "prevented_by_disabled_controls": True}
             else:
-                again = _click_answer(page, enabled[-1])
+                again = _click_answer(page, target)
                 after = _score(page)
                 results["QZ2"] = PASS if (again and after == before) else FAIL
-                details["QZ2"] = {"score": [before, after], "clicked": enabled[-1]}
+                details["QZ2"] = {"score": [before, after], "target": target,
+                                  "scoring_button": scoring_index}
 
     if "QZ3" in applicable:
         q = _q_of(page)
@@ -643,6 +691,18 @@ def run_smoke(dist_dir, *, check_ids=None, timeout_ms: int = 9000, task_id: str 
                 page.set_default_timeout(timeout_ms)
                 page.goto(url, wait_until="load")
                 page.wait_for_timeout(600)
+                if not genre_present(genre, _text(page), page):
+                    for cid in applicable:
+                        results[cid] = NF
+                        details[cid] = {"reason": f"no {genre} content on this page"}
+                    applicable = []
+                    ctx.close()
+                    browser.close()
+                    return {"site_type": site_type, "genre": genre,
+                            "checks": {}, "applicable": 0, "score": 0, "not_found": len(ids),
+                            "raw": {c: NF for c in ids if c in CHECKS},
+                            "details": {c: {"reason": f"no {genre} content on this page"}
+                                        for c in ids if c in CHECKS}}
                 if genre == "booking":
                     _booking(page, applicable, results, details)
                 elif genre == "dashboard":
@@ -655,6 +715,7 @@ def run_smoke(dist_dir, *, check_ids=None, timeout_ms: int = 9000, task_id: str 
         finally:
             browser.close()
 
+    raw = {c: results.get(c, NF) for c in ids if c in CHECKS}
     applicable = [c for c in applicable if results.get(c) != NF]
     score = sum(1 for c in applicable if results.get(c) == PASS)
     return {
@@ -663,6 +724,7 @@ def run_smoke(dist_dir, *, check_ids=None, timeout_ms: int = 9000, task_id: str 
         "checks": {c: results.get(c, NF) for c in applicable},
         "applicable": len(applicable),
         "score": score,
-        "not_found": sum(1 for c in applicable if results.get(c) == NF),
+        "not_found": len(raw) - len(applicable),
+        "raw": raw,          # every requested id, before NOT_FOUND is removed from the denominator
         "details": details,
     }

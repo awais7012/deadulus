@@ -31,13 +31,13 @@ Genre checker fixtures (smoke_genre v1) — validated before any model run
       BL3=FAIL  {'empty_message': False}
       BL4=PASS  {'cards': 6, 'asserted': 6}
 [OK ] quiz/good: score=4/4 fail=- nf=-
-      QZ1=PASS  {'score': [0, 1], 'buttons': 4, 'gained': 1}
-      QZ2=PASS  {'score': [1, 1], 'prevented_by_disabled_controls': True}
+      QZ1=PASS  {'score': [0, 1], 'buttons': 4, 'gained': 1, 'scoring_button': 0}
+      QZ2=PASS  {'score': [1, 1], 'target': 0, 'prevented_by_disabled_controls': True}
       QZ3=PASS  {'question': [(1, 8), (2, 8)]}
       QZ4=PASS  {'question': (1, 8), 'score': 0, 'steps': 12}
 [OK ] quiz/bad-double: score=2/4 fail=['QZ1', 'QZ2'] nf=-
-      QZ1=FAIL  {'score': [0, 4], 'buttons': 4, 'gained': 4}
-      QZ2=FAIL  {'score': [4, 5], 'clicked': 3}
+      QZ1=FAIL  {'score': [0, 4], 'buttons': 4, 'gained': 4, 'scoring_button': 0}
+      QZ2=FAIL  {'score': [4, 5], 'target': 0, 'scoring_button': 0}
       QZ3=PASS  {'question': [(1, 8), (2, 8)]}
       QZ4=PASS  {'question': (1, 8), 'score': 0, 'steps': 12}
 

@@ -1,0 +1,8 @@
+export const posts = [
+  { id: 'p1', title: 'Designing for keyboard users', category: 'Engineering', date: '2026-02-11', author: 'Ayesha', excerpt: 'Focus order is a feature. Here is how we test it without a mouse.', body: 'Focus order is a feature. We test it by tabbing through every control before we ship.' },
+  { id: 'p2', title: 'A token pipeline that survives theming', category: 'Design', date: '2026-02-04', author: 'Hamza', excerpt: 'One set of variables, three themes, zero duplicated colours.', body: 'One set of variables, three themes, zero duplicated colours, and a build that fails when a literal slips in.' },
+  { id: 'p3', title: 'What we measured about small models', category: 'Research', date: '2026-01-28', author: 'Ayesha', excerpt: 'Five configurations, one clear winner.', body: 'Five configurations, one clear winner, and a lot of failed runs that told us more than the winner.' },
+  { id: 'p4', title: 'Empty states are not filler', category: 'Design', date: '2026-01-22', author: 'Sara', excerpt: 'The first screen a new user sees is the empty one.', body: 'The first screen a new user sees is the empty one, so it deserves the same care as the populated one.' },
+  { id: 'p5', title: 'Repair loops need evidence', category: 'Research', date: '2026-01-15', author: 'Hamza', excerpt: 'Re-sending the same error produces the same structure.', body: 'Re-sending the same error produces the same broken structure, so the diagnosis has to change.' },
+  { id: 'p6', title: 'Import paths, again', category: 'Engineering', date: '2026-01-08', author: 'Bilal', excerpt: 'Six unresolved imports, one cause.', body: 'Six unresolved imports, one cause: a file plan that was never delivered with the answer.' },
+]

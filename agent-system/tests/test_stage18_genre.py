@@ -35,7 +35,7 @@ def genre():
 
 
 def test_genre_check_ids_are_versioned_and_stable(genre):
-    assert genre.VERSION == "v1"
+    assert genre.VERSION == "v1.1"
     assert genre.CHECKS == genre.BOOKING + genre.DASHBOARD + genre.BLOG + genre.QUIZ
     assert len(genre.CHECKS) == 16
     assert len(set(genre.CHECKS)) == 16
@@ -47,6 +47,26 @@ def test_each_new_task_carries_nine_checks(task_id, expected):
     assert task["set"] == "dev", "these are tuning cells, never test cells"
     assert task["checks"] == ["S1", "S2", "S3", "S4", "S5"] + expected
     assert len(task["checks"]) == 9
+
+
+@pytest.mark.parametrize("genre_name,text,expected", [
+    ("booking", "Fade & Co  Bookings: 2  Cancel", True),
+    ("booking", "A portfolio. No such counter here.", False),
+    ("blog", "Field Notes  Posts: 6", True),
+    ("blog", "Course portal  Enrolled: 2", False),
+    ("quiz", "Quick quiz  Question 1 of 8  Score: 0", True),
+    ("quiz", "Question 1 of 8", True),
+    ("dashboard", "Revenue 61,400 · Orders 1,208", True),
+    ("dashboard", "Revenue only", False),
+    ("dashboard", "Only a heading", False),
+])
+def test_genre_precondition_refuses_a_page_of_another_genre(genre_name, text, expected):
+    """A check must say NOT_FOUND when the page is not even of its genre (measured on stored runs:
+    blog checks used to FAIL on an LMS page, and a booking check could pass on a task board)."""
+    import sys
+    sys.path.insert(0, str(REPO / "evaluation_agent"))
+    import smoke_genre
+    assert smoke_genre.genre_present(genre_name, text) is expected
 
 
 def test_genre_is_resolved_from_the_task_not_guessed(genre):
