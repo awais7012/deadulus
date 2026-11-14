@@ -299,7 +299,7 @@ Commits (all on `feature/daedalus-2-architecture`, no remote push):
 | commit | contents |
 |---|---|
 | `644361b` | starting point: the work-and-findings document |
-| *(this commit)* | genre enrichment: 4 entries, taxonomy v2, retrieval dataset + evaluator + shadow ranking diagnostic, payload verifier, amendment 13, this report |
+| `edb0eee` | genre enrichment: 4 entries, taxonomy v2, retrieval dataset + evaluator + shadow-ranking diagnostic, payload verifier, amendment 13, this report |
 
 | artefact | sha256 |
 |---|---|
