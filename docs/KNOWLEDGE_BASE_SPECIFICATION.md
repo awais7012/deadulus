@@ -1,6 +1,10 @@
 # Knowledge base specification
 
-**Status: complete for this stage — 58 entries (59 before PB-REACT-008 was merged into PB-REACT-001). `performance` and `website_patterns` are deliberately empty; see §7.**
+**Status: complete for this stage — 58 entries, plus 4 genre entries added by the genre-knowledge
+enrichment task (2026-11-14) for a total of 62. `PB-REACT-008` was merged into `PB-REACT-001`, which is
+why the commit at `d1811f0` recorded 59. `performance` remains deliberately empty; `website_patterns` is
+now populated with 4 entries; the taxonomy is v2 (one subcategory added, `website_patterns` → `quiz`).
+See `docs/GENRE_KNOWLEDGE_ENRICHMENT_REPORT.md`.**
 Location: `daedalus-knowledge/`. Storage: SQLite + FTS5 (stdlib only, no dependency, offline).
 
 ## 1. What this is (and what it is not)
@@ -79,7 +83,7 @@ Provenance: `verified` requires `source_urls`; `measured` requires an `evidence`
 
 ```
 entries: 58 | by status: {verified: 27, measured: 26, convention: 5}
-error signatures: 49 | examples: 58 | subcategory coverage: 47/76
+error signatures: 49 | examples: 62 | subcategory coverage: 51/77   (62 entries)
 all entries valid
 ```
 

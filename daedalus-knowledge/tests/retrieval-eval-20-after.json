@@ -1,0 +1,2458 @@
+{
+  "label": "20 original \u2014 shipped",
+  "queries": "tests/retrieval_queries.jsonl",
+  "db": "/Users/apple/coding/fyp-research/langchain-baseline/daedalus-knowledge/knowledge.db",
+  "impl": "retrieve",
+  "patch": null,
+  "query_count": 20,
+  "results": [
+    {
+      "limit": 3,
+      "top1_accuracy": 0.9,
+      "exact_error_n": 10,
+      "precision_at_k": 0.6203703703703703,
+      "recall_at_k": 0.4277777777777778,
+      "scored_queries": 18,
+      "exclusion_ok": true,
+      "exclusion_violations": [],
+      "negative_returned": {
+        "Q19": [],
+        "Q20": []
+      },
+      "negative_empty": true,
+      "genre_in_context_rate": null,
+      "genre_in_context_n": 0,
+      "mean_context_tokens": 687.3,
+      "max_context_tokens": 1024,
+      "mean_latency_ms": 1.447968845604919,
+      "rows": [
+        {
+          "id": "Q01",
+          "kind": "error",
+          "limit": 3,
+          "returned": [
+            "PB-DBG-002",
+            "PB-DBG-004",
+            "PB-DBG-008"
+          ],
+          "relevant": [
+            "PB-DBG-002",
+            "PB-DBG-003",
+            "PB-DBG-011"
+          ],
+          "hits": [
+            "PB-DBG-002"
+          ],
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 896,
+          "latency_ms": 1.5811249904800206,
+          "method": "signature+keyword",
+          "why": "A wrong relative import path: the import-resolution entry is the direct answer, the export entry and the file-plan entry are adjacent."
+        },
+        {
+          "id": "Q02",
+          "kind": "error",
+          "limit": 3,
+          "returned": [
+            "PB-DBG-003"
+          ],
+          "relevant": [
+            "PB-DBG-002",
+            "PB-DBG-003",
+            "PB-DBG-012"
+          ],
+          "hits": [
+            "PB-DBG-003"
+          ],
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 314,
+          "latency_ms": 0.9860419959295541,
+          "method": "signature+keyword",
+          "why": "A contract error between two files - and the measured corpus shows it repeats, so the change-the-approach entry belongs too."
+        },
+        {
+          "id": "Q03",
+          "kind": "error",
+          "limit": 3,
+          "returned": [
+            "PB-DBG-001",
+            "PB-DBG-002",
+            "PB-DBG-005"
+          ],
+          "relevant": [
+            "PB-CMP-004",
+            "PB-DBG-001",
+            "PB-DBG-005"
+          ],
+          "hits": [
+            "PB-DBG-001",
+            "PB-DBG-005"
+          ],
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 886,
+          "latency_ms": 1.6511249996256083,
+          "method": "signature+keyword",
+          "why": "An asset 404 is the most frequent measured failure; the static-app network rule is the neighbouring cause."
+        },
+        {
+          "id": "Q04",
+          "kind": "error",
+          "limit": 3,
+          "returned": [
+            "PB-DBG-007",
+            "PB-A11Y-001",
+            "PB-CMP-004"
+          ],
+          "relevant": [
+            "PB-DBG-007",
+            "PB-DBG-010"
+          ],
+          "hits": [
+            "PB-DBG-007"
+          ],
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 874,
+          "latency_ms": 1.367791002849117,
+          "method": "signature+keyword",
+          "why": "A CSS minifier syntax error, plus possible truncation."
+        },
+        {
+          "id": "Q05",
+          "kind": "error",
+          "limit": 3,
+          "returned": [
+            "PB-DBG-008",
+            "PB-ERR-005",
+            "PB-APP-006"
+          ],
+          "relevant": [
+            "PB-APP-005",
+            "PB-DBG-008",
+            "PB-DBG-013"
+          ],
+          "hits": [
+            "PB-DBG-008"
+          ],
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 902,
+          "latency_ms": 1.6432910051662475,
+          "method": "signature+keyword",
+          "why": "An unguarded property access on money data; the formatter and the cart-total entries follow."
+        },
+        {
+          "id": "Q06",
+          "kind": "error",
+          "limit": 3,
+          "returned": [
+            "PB-DBG-006"
+          ],
+          "relevant": [
+            "PB-DBG-003",
+            "PB-DBG-006"
+          ],
+          "hits": [
+            "PB-DBG-006"
+          ],
+          "precision": 1.0,
+          "recall": 0.5,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 279,
+          "latency_ms": 1.068124984158203,
+          "method": "signature+keyword",
+          "why": "A hook used without an import."
+        },
+        {
+          "id": "Q07",
+          "kind": "error",
+          "limit": 3,
+          "returned": [
+            "PB-DBG-009",
+            "PB-APP-005",
+            "PB-REACT-003"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-005",
+            "PB-DBG-009"
+          ],
+          "hits": [
+            "PB-APP-005",
+            "PB-DBG-009"
+          ],
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "top1_ok": false,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 927,
+          "latency_ms": 1.523499988252297,
+          "method": "signature+keyword",
+          "why": "A behavioural cart failure: the cart state model, the single-source-of-truth rule and the visible-change rule."
+        },
+        {
+          "id": "Q08",
+          "kind": "error",
+          "limit": 3,
+          "returned": [
+            "PB-RESP-002",
+            "PB-RESP-005"
+          ],
+          "relevant": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-004"
+          ],
+          "hits": [
+            "PB-RESP-002"
+          ],
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 611,
+          "latency_ms": 0.9268749854527414,
+          "method": "keyword+concept",
+          "why": "Measured 375 px overflow; the mobile-first and wrapping entries are the adjacent fixes."
+        },
+        {
+          "id": "Q09",
+          "kind": "error",
+          "limit": 3,
+          "returned": [
+            "PB-DBG-010",
+            "PB-DBG-011"
+          ],
+          "relevant": [
+            "PB-DBG-010",
+            "PB-DBG-011"
+          ],
+          "hits": [
+            "PB-DBG-010",
+            "PB-DBG-011"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 575,
+          "latency_ms": 0.945417006732896,
+          "method": "signature+keyword",
+          "why": "A truncated answer; the file-plan entry is the related cause."
+        },
+        {
+          "id": "Q10",
+          "kind": "error",
+          "limit": 3,
+          "returned": [
+            "PB-DBG-005"
+          ],
+          "relevant": [
+            "PB-DBG-005",
+            "PB-ERR-001"
+          ],
+          "hits": [
+            "PB-DBG-005"
+          ],
+          "precision": 1.0,
+          "recall": 0.5,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 271,
+          "latency_ms": 0.9527920046821237,
+          "method": "signature+keyword",
+          "why": "A fetch in a static app; the error-presentation entry is adjacent."
+        },
+        {
+          "id": "Q11",
+          "kind": "task",
+          "limit": 3,
+          "returned": [
+            "PB-APP-004",
+            "PB-APP-005",
+            "PB-DBG-002"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-004",
+            "PB-APP-005",
+            "PB-CMP-005",
+            "PB-DBG-009",
+            "PB-DBG-013"
+          ],
+          "hits": [
+            "PB-APP-004",
+            "PB-APP-005"
+          ],
+          "precision": 0.6666666666666666,
+          "recall": 0.3333333333333333,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 913,
+          "latency_ms": 2.1633339929394424,
+          "method": "keyword+concept",
+          "why": "Cart and catalogue work: cart model, single source of truth, derived filtering, the visible-count rule, money formatting and selective component use."
+        },
+        {
+          "id": "Q12",
+          "kind": "task",
+          "limit": 3,
+          "returned": [
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-CMP-006"
+          ],
+          "relevant": [
+            "PB-A11Y-005",
+            "PB-APP-004",
+            "PB-RESP-005",
+            "PB-UI-001",
+            "PB-UI-005"
+          ],
+          "hits": [
+            "PB-APP-004"
+          ],
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 854,
+          "latency_ms": 2.152833010768518,
+          "method": "keyword+concept",
+          "why": "Table, sorting, layout rhythm and landmarks; the commerce-only entries must not appear for a dashboard."
+        },
+        {
+          "id": "Q13",
+          "kind": "task",
+          "limit": 3,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-APP-002",
+            "PB-APP-003"
+          ],
+          "relevant": [
+            "PB-A11Y-002",
+            "PB-APP-003",
+            "PB-ERR-005",
+            "PB-SEC-002",
+            "PB-UI-004"
+          ],
+          "hits": [
+            "PB-A11Y-002",
+            "PB-APP-003"
+          ],
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 858,
+          "latency_ms": 1.9907499954570085,
+          "method": "keyword+concept",
+          "why": "Form-centric: validation, boundary checks, labelled controls, empty/loading states, bounded input. No cart or table entries."
+        },
+        {
+          "id": "Q14",
+          "kind": "task",
+          "limit": 3,
+          "returned": [
+            "PB-A11Y-003",
+            "PB-APP-001",
+            "PB-APP-002"
+          ],
+          "relevant": [
+            "PB-A11Y-005",
+            "PB-APP-004",
+            "PB-REACT-006",
+            "PB-UI-002",
+            "PB-UI-005"
+          ],
+          "hits": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 865,
+          "latency_ms": 2.030709001701325,
+          "method": "keyword+concept",
+          "why": "Lists and derived filtering for a content site; keys and layout rhythm matter, cart entries do not."
+        },
+        {
+          "id": "Q15",
+          "kind": "task",
+          "limit": 3,
+          "returned": [
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-CMP-003"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-CMP-003",
+            "PB-REACT-003",
+            "PB-UI-004"
+          ],
+          "hits": [
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-CMP-003"
+          ],
+          "precision": 1.0,
+          "recall": 0.6,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 951,
+          "latency_ms": 2.2383749892469496,
+          "method": "keyword+concept",
+          "why": "State machine behaviour: one source of truth, immutable updates, derived score, designed states, app-owned components."
+        },
+        {
+          "id": "Q16",
+          "kind": "task",
+          "limit": 3,
+          "returned": [
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-REACT-004"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-004",
+            "PB-CMP-005",
+            "PB-DBG-009",
+            "PB-DBG-013"
+          ],
+          "hits": [
+            "PB-APP-004"
+          ],
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 863,
+          "latency_ms": 1.5187089738901705,
+          "method": "keyword",
+          "why": "A catalogue with derived search and a visible state change on enrol. Seats and courses are not a cart, so the commerce entries must not be pulled in."
+        },
+        {
+          "id": "Q17",
+          "kind": "task",
+          "limit": 3,
+          "returned": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-003"
+          ],
+          "relevant": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-003",
+            "PB-RESP-004",
+            "PB-RESP-006"
+          ],
+          "hits": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-003"
+          ],
+          "precision": 1.0,
+          "recall": 0.6,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 883,
+          "latency_ms": 1.5508749929722399,
+          "method": "keyword+concept",
+          "why": "The responsive cluster, ordered by how directly each fixes the symptom."
+        },
+        {
+          "id": "Q18",
+          "kind": "stage",
+          "limit": 3,
+          "returned": [
+            "PB-CMP-001",
+            "PB-CMP-002",
+            "PB-CMP-003"
+          ],
+          "relevant": [
+            "PB-CMP-003",
+            "PB-CMP-005",
+            "PB-DBG-011",
+            "PB-REACT-001",
+            "PB-REACT-002"
+          ],
+          "hits": [
+            "PB-CMP-003"
+          ],
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1024,
+          "latency_ms": 1.3927499821875244,
+          "method": "keyword+concept",
+          "why": "Architecture stage: shallow files, ship what you import, small components, selective library use, app-owned components."
+        },
+        {
+          "id": "Q19",
+          "kind": "negative",
+          "limit": 3,
+          "returned": [],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 0,
+          "latency_ms": 0.7295000250451267,
+          "method": "none",
+          "why": "Negative control: front-end engineering entries are not relevant. Precision here means the engine returns nothing rather than confabulating."
+        },
+        {
+          "id": "Q20",
+          "kind": "negative",
+          "limit": 3,
+          "returned": [],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 0,
+          "latency_ms": 0.5454589845612645,
+          "method": "none",
+          "why": "Negative control: nonsense tokens must not match by accident."
+        }
+      ]
+    },
+    {
+      "limit": 5,
+      "top1_accuracy": 0.9,
+      "exact_error_n": 10,
+      "precision_at_k": 0.5425925925925926,
+      "recall_at_k": 0.4703703703703704,
+      "scored_queries": 18,
+      "exclusion_ok": true,
+      "exclusion_violations": [],
+      "negative_returned": {
+        "Q19": [],
+        "Q20": []
+      },
+      "negative_empty": true,
+      "genre_in_context_rate": null,
+      "genre_in_context_n": 0,
+      "mean_context_tokens": 1027.75,
+      "max_context_tokens": 1639,
+      "mean_latency_ms": 1.4342688984470442,
+      "rows": [
+        {
+          "id": "Q01",
+          "kind": "error",
+          "limit": 5,
+          "returned": [
+            "PB-DBG-002",
+            "PB-DBG-004",
+            "PB-DBG-008",
+            "PB-REACT-001",
+            "PB-REACT-005"
+          ],
+          "relevant": [
+            "PB-DBG-002",
+            "PB-DBG-003",
+            "PB-DBG-011"
+          ],
+          "hits": [
+            "PB-DBG-002"
+          ],
+          "precision": 0.2,
+          "recall": 0.3333333333333333,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1590,
+          "latency_ms": 1.270917011424899,
+          "method": "signature+keyword",
+          "why": "A wrong relative import path: the import-resolution entry is the direct answer, the export entry and the file-plan entry are adjacent."
+        },
+        {
+          "id": "Q02",
+          "kind": "error",
+          "limit": 5,
+          "returned": [
+            "PB-DBG-003"
+          ],
+          "relevant": [
+            "PB-DBG-002",
+            "PB-DBG-003",
+            "PB-DBG-012"
+          ],
+          "hits": [
+            "PB-DBG-003"
+          ],
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 314,
+          "latency_ms": 1.0622499976307154,
+          "method": "signature+keyword",
+          "why": "A contract error between two files - and the measured corpus shows it repeats, so the change-the-approach entry belongs too."
+        },
+        {
+          "id": "Q03",
+          "kind": "error",
+          "limit": 5,
+          "returned": [
+            "PB-DBG-001",
+            "PB-DBG-002",
+            "PB-DBG-005",
+            "PB-ERR-004",
+            "PB-UI-004"
+          ],
+          "relevant": [
+            "PB-CMP-004",
+            "PB-DBG-001",
+            "PB-DBG-005"
+          ],
+          "hits": [
+            "PB-DBG-001",
+            "PB-DBG-005"
+          ],
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1480,
+          "latency_ms": 1.6123339883051813,
+          "method": "signature+keyword",
+          "why": "An asset 404 is the most frequent measured failure; the static-app network rule is the neighbouring cause."
+        },
+        {
+          "id": "Q04",
+          "kind": "error",
+          "limit": 5,
+          "returned": [
+            "PB-DBG-007",
+            "PB-A11Y-001",
+            "PB-CMP-004",
+            "PB-DBG-005"
+          ],
+          "relevant": [
+            "PB-DBG-007",
+            "PB-DBG-010"
+          ],
+          "hits": [
+            "PB-DBG-007"
+          ],
+          "precision": 0.25,
+          "recall": 0.5,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1145,
+          "latency_ms": 1.318166992859915,
+          "method": "signature+keyword",
+          "why": "A CSS minifier syntax error, plus possible truncation."
+        },
+        {
+          "id": "Q05",
+          "kind": "error",
+          "limit": 5,
+          "returned": [
+            "PB-DBG-008",
+            "PB-ERR-005",
+            "PB-APP-006",
+            "PB-DBG-006",
+            "PB-ERR-001"
+          ],
+          "relevant": [
+            "PB-APP-005",
+            "PB-DBG-008",
+            "PB-DBG-013"
+          ],
+          "hits": [
+            "PB-DBG-008"
+          ],
+          "precision": 0.2,
+          "recall": 0.3333333333333333,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1526,
+          "latency_ms": 1.5934169932734221,
+          "method": "signature+keyword",
+          "why": "An unguarded property access on money data; the formatter and the cart-total entries follow."
+        },
+        {
+          "id": "Q06",
+          "kind": "error",
+          "limit": 5,
+          "returned": [
+            "PB-DBG-006"
+          ],
+          "relevant": [
+            "PB-DBG-003",
+            "PB-DBG-006"
+          ],
+          "hits": [
+            "PB-DBG-006"
+          ],
+          "precision": 1.0,
+          "recall": 0.5,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 279,
+          "latency_ms": 1.0012089915107936,
+          "method": "signature+keyword",
+          "why": "A hook used without an import."
+        },
+        {
+          "id": "Q07",
+          "kind": "error",
+          "limit": 5,
+          "returned": [
+            "PB-DBG-009",
+            "PB-APP-005",
+            "PB-REACT-003"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-005",
+            "PB-DBG-009"
+          ],
+          "hits": [
+            "PB-APP-005",
+            "PB-DBG-009"
+          ],
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "top1_ok": false,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 927,
+          "latency_ms": 1.5710000006947666,
+          "method": "signature+keyword",
+          "why": "A behavioural cart failure: the cart state model, the single-source-of-truth rule and the visible-change rule."
+        },
+        {
+          "id": "Q08",
+          "kind": "error",
+          "limit": 5,
+          "returned": [
+            "PB-RESP-002",
+            "PB-RESP-005"
+          ],
+          "relevant": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-004"
+          ],
+          "hits": [
+            "PB-RESP-002"
+          ],
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 611,
+          "latency_ms": 0.8716250013094395,
+          "method": "keyword+concept",
+          "why": "Measured 375 px overflow; the mobile-first and wrapping entries are the adjacent fixes."
+        },
+        {
+          "id": "Q09",
+          "kind": "error",
+          "limit": 5,
+          "returned": [
+            "PB-DBG-010",
+            "PB-DBG-011"
+          ],
+          "relevant": [
+            "PB-DBG-010",
+            "PB-DBG-011"
+          ],
+          "hits": [
+            "PB-DBG-010",
+            "PB-DBG-011"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 575,
+          "latency_ms": 0.9325420251116157,
+          "method": "signature+keyword",
+          "why": "A truncated answer; the file-plan entry is the related cause."
+        },
+        {
+          "id": "Q10",
+          "kind": "error",
+          "limit": 5,
+          "returned": [
+            "PB-DBG-005"
+          ],
+          "relevant": [
+            "PB-DBG-005",
+            "PB-ERR-001"
+          ],
+          "hits": [
+            "PB-DBG-005"
+          ],
+          "precision": 1.0,
+          "recall": 0.5,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 271,
+          "latency_ms": 0.95554199651815,
+          "method": "signature+keyword",
+          "why": "A fetch in a static app; the error-presentation entry is adjacent."
+        },
+        {
+          "id": "Q11",
+          "kind": "task",
+          "limit": 5,
+          "returned": [
+            "PB-APP-004",
+            "PB-APP-005",
+            "PB-DBG-002",
+            "PB-DBG-009",
+            "PB-DBG-011"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-004",
+            "PB-APP-005",
+            "PB-CMP-005",
+            "PB-DBG-009",
+            "PB-DBG-013"
+          ],
+          "hits": [
+            "PB-APP-004",
+            "PB-APP-005",
+            "PB-DBG-009"
+          ],
+          "precision": 0.6,
+          "recall": 0.5,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1482,
+          "latency_ms": 2.184709010180086,
+          "method": "keyword+concept",
+          "why": "Cart and catalogue work: cart model, single source of truth, derived filtering, the visible-count rule, money formatting and selective component use."
+        },
+        {
+          "id": "Q12",
+          "kind": "task",
+          "limit": 5,
+          "returned": [
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-CMP-006",
+            "PB-DBG-002",
+            "PB-DBG-005"
+          ],
+          "relevant": [
+            "PB-A11Y-005",
+            "PB-APP-004",
+            "PB-RESP-005",
+            "PB-UI-001",
+            "PB-UI-005"
+          ],
+          "hits": [
+            "PB-APP-004"
+          ],
+          "precision": 0.2,
+          "recall": 0.2,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1427,
+          "latency_ms": 2.188791986554861,
+          "method": "keyword+concept",
+          "why": "Table, sorting, layout rhythm and landmarks; the commerce-only entries must not appear for a dashboard."
+        },
+        {
+          "id": "Q13",
+          "kind": "task",
+          "limit": 5,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-APP-002",
+            "PB-APP-003",
+            "PB-DBG-013",
+            "PB-ERR-005"
+          ],
+          "relevant": [
+            "PB-A11Y-002",
+            "PB-APP-003",
+            "PB-ERR-005",
+            "PB-SEC-002",
+            "PB-UI-004"
+          ],
+          "hits": [
+            "PB-A11Y-002",
+            "PB-APP-003",
+            "PB-ERR-005"
+          ],
+          "precision": 0.6,
+          "recall": 0.6,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1464,
+          "latency_ms": 2.0892079919576645,
+          "method": "keyword+concept",
+          "why": "Form-centric: validation, boundary checks, labelled controls, empty/loading states, bounded input. No cart or table entries."
+        },
+        {
+          "id": "Q14",
+          "kind": "task",
+          "limit": 5,
+          "returned": [
+            "PB-A11Y-003",
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-REACT-006"
+          ],
+          "relevant": [
+            "PB-A11Y-005",
+            "PB-APP-004",
+            "PB-REACT-006",
+            "PB-UI-002",
+            "PB-UI-005"
+          ],
+          "hits": [
+            "PB-APP-004",
+            "PB-REACT-006"
+          ],
+          "precision": 0.4,
+          "recall": 0.4,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1438,
+          "latency_ms": 1.9843749760184437,
+          "method": "keyword+concept",
+          "why": "Lists and derived filtering for a content site; keys and layout rhythm matter, cart entries do not."
+        },
+        {
+          "id": "Q15",
+          "kind": "task",
+          "limit": 5,
+          "returned": [
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-CMP-003",
+            "PB-CMP-005",
+            "PB-DBG-006"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-CMP-003",
+            "PB-REACT-003",
+            "PB-UI-004"
+          ],
+          "hits": [
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-CMP-003"
+          ],
+          "precision": 0.6,
+          "recall": 0.6,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1577,
+          "latency_ms": 2.254582999739796,
+          "method": "keyword+concept",
+          "why": "State machine behaviour: one source of truth, immutable updates, derived score, designed states, app-owned components."
+        },
+        {
+          "id": "Q16",
+          "kind": "task",
+          "limit": 5,
+          "returned": [
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-REACT-004",
+            "PB-UI-001",
+            "PB-WEB-001"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-004",
+            "PB-CMP-005",
+            "PB-DBG-009",
+            "PB-DBG-013"
+          ],
+          "hits": [
+            "PB-APP-004"
+          ],
+          "precision": 0.2,
+          "recall": 0.2,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1635,
+          "latency_ms": 1.4792080037295818,
+          "method": "keyword",
+          "why": "A catalogue with derived search and a visible state change on enrol. Seats and courses are not a cart, so the commerce entries must not be pulled in."
+        },
+        {
+          "id": "Q17",
+          "kind": "task",
+          "limit": 5,
+          "returned": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-003",
+            "PB-UI-005"
+          ],
+          "relevant": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-003",
+            "PB-RESP-004",
+            "PB-RESP-006"
+          ],
+          "hits": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-003"
+          ],
+          "precision": 0.75,
+          "recall": 0.6,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1175,
+          "latency_ms": 1.5409170009661466,
+          "method": "keyword+concept",
+          "why": "The responsive cluster, ordered by how directly each fixes the symptom."
+        },
+        {
+          "id": "Q18",
+          "kind": "stage",
+          "limit": 5,
+          "returned": [
+            "PB-CMP-001",
+            "PB-CMP-002",
+            "PB-CMP-003",
+            "PB-DBG-001",
+            "PB-DBG-002"
+          ],
+          "relevant": [
+            "PB-CMP-003",
+            "PB-CMP-005",
+            "PB-DBG-011",
+            "PB-REACT-001",
+            "PB-REACT-002"
+          ],
+          "hits": [
+            "PB-CMP-003"
+          ],
+          "precision": 0.2,
+          "recall": 0.2,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1639,
+          "latency_ms": 1.4537910174112767,
+          "method": "keyword+concept",
+          "why": "Architecture stage: shallow files, ship what you import, small components, selective library use, app-owned components."
+        },
+        {
+          "id": "Q19",
+          "kind": "negative",
+          "limit": 5,
+          "returned": [],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 0,
+          "latency_ms": 0.8271249826066196,
+          "method": "none",
+          "why": "Negative control: front-end engineering entries are not relevant. Precision here means the engine returns nothing rather than confabulating."
+        },
+        {
+          "id": "Q20",
+          "kind": "negative",
+          "limit": 5,
+          "returned": [],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 0,
+          "latency_ms": 0.49366700113750994,
+          "method": "none",
+          "why": "Negative control: nonsense tokens must not match by accident."
+        }
+      ]
+    },
+    {
+      "limit": 8,
+      "top1_accuracy": 0.9,
+      "exact_error_n": 10,
+      "precision_at_k": 0.49351851851851847,
+      "recall_at_k": 0.5111111111111111,
+      "scored_queries": 18,
+      "exclusion_ok": true,
+      "exclusion_violations": [],
+      "negative_returned": {
+        "Q19": [],
+        "Q20": []
+      },
+      "negative_empty": true,
+      "genre_in_context_rate": null,
+      "genre_in_context_n": 0,
+      "mean_context_tokens": 1431.45,
+      "max_context_tokens": 2843,
+      "mean_latency_ms": 1.509079203242436,
+      "rows": [
+        {
+          "id": "Q01",
+          "kind": "error",
+          "limit": 8,
+          "returned": [
+            "PB-DBG-002",
+            "PB-DBG-004",
+            "PB-DBG-008",
+            "PB-DBG-011",
+            "PB-REACT-001",
+            "PB-REACT-005"
+          ],
+          "relevant": [
+            "PB-DBG-002",
+            "PB-DBG-003",
+            "PB-DBG-011"
+          ],
+          "hits": [
+            "PB-DBG-002",
+            "PB-DBG-011"
+          ],
+          "precision": 0.3333333333333333,
+          "recall": 0.6666666666666666,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1865,
+          "latency_ms": 1.2123750057071447,
+          "method": "signature+keyword",
+          "why": "A wrong relative import path: the import-resolution entry is the direct answer, the export entry and the file-plan entry are adjacent."
+        },
+        {
+          "id": "Q02",
+          "kind": "error",
+          "limit": 8,
+          "returned": [
+            "PB-DBG-003"
+          ],
+          "relevant": [
+            "PB-DBG-002",
+            "PB-DBG-003",
+            "PB-DBG-012"
+          ],
+          "hits": [
+            "PB-DBG-003"
+          ],
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 314,
+          "latency_ms": 0.9080000163521618,
+          "method": "signature+keyword",
+          "why": "A contract error between two files - and the measured corpus shows it repeats, so the change-the-approach entry belongs too."
+        },
+        {
+          "id": "Q03",
+          "kind": "error",
+          "limit": 8,
+          "returned": [
+            "PB-DBG-001",
+            "PB-DBG-002",
+            "PB-DBG-005",
+            "PB-DBG-008",
+            "PB-ERR-004",
+            "PB-UI-004"
+          ],
+          "relevant": [
+            "PB-CMP-004",
+            "PB-DBG-001",
+            "PB-DBG-005"
+          ],
+          "hits": [
+            "PB-DBG-001",
+            "PB-DBG-005"
+          ],
+          "precision": 0.3333333333333333,
+          "recall": 0.6666666666666666,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1783,
+          "latency_ms": 1.5298750076908618,
+          "method": "signature+keyword",
+          "why": "An asset 404 is the most frequent measured failure; the static-app network rule is the neighbouring cause."
+        },
+        {
+          "id": "Q04",
+          "kind": "error",
+          "limit": 8,
+          "returned": [
+            "PB-DBG-007",
+            "PB-A11Y-001",
+            "PB-CMP-004",
+            "PB-DBG-005"
+          ],
+          "relevant": [
+            "PB-DBG-007",
+            "PB-DBG-010"
+          ],
+          "hits": [
+            "PB-DBG-007"
+          ],
+          "precision": 0.25,
+          "recall": 0.5,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1145,
+          "latency_ms": 1.3395409914664924,
+          "method": "signature+keyword",
+          "why": "A CSS minifier syntax error, plus possible truncation."
+        },
+        {
+          "id": "Q05",
+          "kind": "error",
+          "limit": 8,
+          "returned": [
+            "PB-DBG-008",
+            "PB-ERR-005",
+            "PB-APP-006",
+            "PB-DBG-006",
+            "PB-ERR-001",
+            "PB-REACT-003",
+            "PB-WEB-002",
+            "PB-WEB-003"
+          ],
+          "relevant": [
+            "PB-APP-005",
+            "PB-DBG-008",
+            "PB-DBG-013"
+          ],
+          "hits": [
+            "PB-DBG-008"
+          ],
+          "precision": 0.125,
+          "recall": 0.3333333333333333,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 2771,
+          "latency_ms": 1.611417013918981,
+          "method": "signature+keyword",
+          "why": "An unguarded property access on money data; the formatter and the cart-total entries follow."
+        },
+        {
+          "id": "Q06",
+          "kind": "error",
+          "limit": 8,
+          "returned": [
+            "PB-DBG-006"
+          ],
+          "relevant": [
+            "PB-DBG-003",
+            "PB-DBG-006"
+          ],
+          "hits": [
+            "PB-DBG-006"
+          ],
+          "precision": 1.0,
+          "recall": 0.5,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 279,
+          "latency_ms": 0.9645830141380429,
+          "method": "signature+keyword",
+          "why": "A hook used without an import."
+        },
+        {
+          "id": "Q07",
+          "kind": "error",
+          "limit": 8,
+          "returned": [
+            "PB-DBG-009",
+            "PB-APP-005",
+            "PB-REACT-003"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-005",
+            "PB-DBG-009"
+          ],
+          "hits": [
+            "PB-APP-005",
+            "PB-DBG-009"
+          ],
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "top1_ok": false,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 927,
+          "latency_ms": 1.5407089958898723,
+          "method": "signature+keyword",
+          "why": "A behavioural cart failure: the cart state model, the single-source-of-truth rule and the visible-change rule."
+        },
+        {
+          "id": "Q08",
+          "kind": "error",
+          "limit": 8,
+          "returned": [
+            "PB-RESP-002",
+            "PB-RESP-005"
+          ],
+          "relevant": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-004"
+          ],
+          "hits": [
+            "PB-RESP-002"
+          ],
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 611,
+          "latency_ms": 0.9232500160578638,
+          "method": "keyword+concept",
+          "why": "Measured 375 px overflow; the mobile-first and wrapping entries are the adjacent fixes."
+        },
+        {
+          "id": "Q09",
+          "kind": "error",
+          "limit": 8,
+          "returned": [
+            "PB-DBG-010",
+            "PB-DBG-011"
+          ],
+          "relevant": [
+            "PB-DBG-010",
+            "PB-DBG-011"
+          ],
+          "hits": [
+            "PB-DBG-010",
+            "PB-DBG-011"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 575,
+          "latency_ms": 1.0376250138506293,
+          "method": "signature+keyword",
+          "why": "A truncated answer; the file-plan entry is the related cause."
+        },
+        {
+          "id": "Q10",
+          "kind": "error",
+          "limit": 8,
+          "returned": [
+            "PB-DBG-005"
+          ],
+          "relevant": [
+            "PB-DBG-005",
+            "PB-ERR-001"
+          ],
+          "hits": [
+            "PB-DBG-005"
+          ],
+          "precision": 1.0,
+          "recall": 0.5,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 271,
+          "latency_ms": 0.9604170045349747,
+          "method": "signature+keyword",
+          "why": "A fetch in a static app; the error-presentation entry is adjacent."
+        },
+        {
+          "id": "Q11",
+          "kind": "task",
+          "limit": 8,
+          "returned": [
+            "PB-APP-004",
+            "PB-APP-005",
+            "PB-DBG-002",
+            "PB-DBG-009",
+            "PB-DBG-011",
+            "PB-REACT-003",
+            "PB-RESP-001",
+            "PB-RESP-003"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-004",
+            "PB-APP-005",
+            "PB-CMP-005",
+            "PB-DBG-009",
+            "PB-DBG-013"
+          ],
+          "hits": [
+            "PB-APP-004",
+            "PB-APP-005",
+            "PB-DBG-009"
+          ],
+          "precision": 0.375,
+          "recall": 0.5,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 2352,
+          "latency_ms": 2.2990420111455023,
+          "method": "keyword+concept",
+          "why": "Cart and catalogue work: cart model, single source of truth, derived filtering, the visible-count rule, money formatting and selective component use."
+        },
+        {
+          "id": "Q12",
+          "kind": "task",
+          "limit": 8,
+          "returned": [
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-CMP-006",
+            "PB-DBG-002",
+            "PB-DBG-005",
+            "PB-DBG-008",
+            "PB-ERR-004",
+            "PB-REACT-001"
+          ],
+          "relevant": [
+            "PB-A11Y-005",
+            "PB-APP-004",
+            "PB-RESP-005",
+            "PB-UI-001",
+            "PB-UI-005"
+          ],
+          "hits": [
+            "PB-APP-004"
+          ],
+          "precision": 0.125,
+          "recall": 0.2,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 2422,
+          "latency_ms": 2.2359169961418957,
+          "method": "keyword+concept",
+          "why": "Table, sorting, layout rhythm and landmarks; the commerce-only entries must not appear for a dashboard."
+        },
+        {
+          "id": "Q13",
+          "kind": "task",
+          "limit": 8,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-APP-002",
+            "PB-APP-003",
+            "PB-DBG-013",
+            "PB-ERR-005",
+            "PB-REACT-004",
+            "PB-SEC-002",
+            "PB-UI-003"
+          ],
+          "relevant": [
+            "PB-A11Y-002",
+            "PB-APP-003",
+            "PB-ERR-005",
+            "PB-SEC-002",
+            "PB-UI-004"
+          ],
+          "hits": [
+            "PB-A11Y-002",
+            "PB-APP-003",
+            "PB-ERR-005",
+            "PB-SEC-002"
+          ],
+          "precision": 0.5,
+          "recall": 0.8,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 2359,
+          "latency_ms": 1.9984999962616712,
+          "method": "keyword+concept",
+          "why": "Form-centric: validation, boundary checks, labelled controls, empty/loading states, bounded input. No cart or table entries."
+        },
+        {
+          "id": "Q14",
+          "kind": "task",
+          "limit": 8,
+          "returned": [
+            "PB-A11Y-003",
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-REACT-006",
+            "PB-WEB-001",
+            "PB-WEB-002",
+            "PB-WEB-003"
+          ],
+          "relevant": [
+            "PB-A11Y-005",
+            "PB-APP-004",
+            "PB-REACT-006",
+            "PB-UI-002",
+            "PB-UI-005"
+          ],
+          "hits": [
+            "PB-APP-004",
+            "PB-REACT-006"
+          ],
+          "precision": 0.25,
+          "recall": 0.4,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 2843,
+          "latency_ms": 1.9858749874401838,
+          "method": "keyword+concept",
+          "why": "Lists and derived filtering for a content site; keys and layout rhythm matter, cart entries do not."
+        },
+        {
+          "id": "Q15",
+          "kind": "task",
+          "limit": 8,
+          "returned": [
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-CMP-003",
+            "PB-CMP-005",
+            "PB-DBG-006",
+            "PB-DBG-010",
+            "PB-DBG-011",
+            "PB-DBG-013"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-CMP-003",
+            "PB-REACT-003",
+            "PB-UI-004"
+          ],
+          "hits": [
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-CMP-003"
+          ],
+          "precision": 0.375,
+          "recall": 0.6,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 2444,
+          "latency_ms": 3.1321659917011857,
+          "method": "keyword+concept",
+          "why": "State machine behaviour: one source of truth, immutable updates, derived score, designed states, app-owned components."
+        },
+        {
+          "id": "Q16",
+          "kind": "task",
+          "limit": 8,
+          "returned": [
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-REACT-004",
+            "PB-UI-001",
+            "PB-WEB-001"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-004",
+            "PB-CMP-005",
+            "PB-DBG-009",
+            "PB-DBG-013"
+          ],
+          "hits": [
+            "PB-APP-004"
+          ],
+          "precision": 0.2,
+          "recall": 0.2,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1635,
+          "latency_ms": 1.9484160002321005,
+          "method": "keyword",
+          "why": "A catalogue with derived search and a visible state change on enrol. Seats and courses are not a cart, so the commerce entries must not be pulled in."
+        },
+        {
+          "id": "Q17",
+          "kind": "task",
+          "limit": 8,
+          "returned": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-003",
+            "PB-RESP-005",
+            "PB-UI-005"
+          ],
+          "relevant": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-003",
+            "PB-RESP-004",
+            "PB-RESP-006"
+          ],
+          "hits": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-003"
+          ],
+          "precision": 0.6,
+          "recall": 0.6,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1468,
+          "latency_ms": 1.6696249949745834,
+          "method": "keyword+concept",
+          "why": "The responsive cluster, ordered by how directly each fixes the symptom."
+        },
+        {
+          "id": "Q18",
+          "kind": "stage",
+          "limit": 8,
+          "returned": [
+            "PB-CMP-001",
+            "PB-CMP-002",
+            "PB-CMP-003",
+            "PB-CMP-005",
+            "PB-DBG-001",
+            "PB-DBG-002",
+            "PB-DBG-006",
+            "PB-DBG-010"
+          ],
+          "relevant": [
+            "PB-CMP-003",
+            "PB-CMP-005",
+            "PB-DBG-011",
+            "PB-REACT-001",
+            "PB-REACT-002"
+          ],
+          "hits": [
+            "PB-CMP-003",
+            "PB-CMP-005"
+          ],
+          "precision": 0.25,
+          "recall": 0.4,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 2565,
+          "latency_ms": 1.49891700129956,
+          "method": "keyword+concept",
+          "why": "Architecture stage: shallow files, ship what you import, small components, selective library use, app-owned components."
+        },
+        {
+          "id": "Q19",
+          "kind": "negative",
+          "limit": 8,
+          "returned": [],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 0,
+          "latency_ms": 0.8652500109747052,
+          "method": "none",
+          "why": "Negative control: front-end engineering entries are not relevant. Precision here means the engine returns nothing rather than confabulating."
+        },
+        {
+          "id": "Q20",
+          "kind": "negative",
+          "limit": 8,
+          "returned": [],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 0,
+          "latency_ms": 0.5200839950703084,
+          "method": "none",
+          "why": "Negative control: nonsense tokens must not match by accident."
+        }
+      ]
+    },
+    {
+      "limit": 12,
+      "top1_accuracy": 0.9,
+      "exact_error_n": 10,
+      "precision_at_k": 0.47826879910213244,
+      "recall_at_k": 0.5333333333333333,
+      "scored_queries": 18,
+      "exclusion_ok": true,
+      "exclusion_violations": [],
+      "negative_returned": {
+        "Q19": [],
+        "Q20": []
+      },
+      "negative_empty": true,
+      "genre_in_context_rate": null,
+      "genre_in_context_n": 0,
+      "mean_context_tokens": 1697.65,
+      "max_context_tokens": 3757,
+      "mean_latency_ms": 1.4413729993975721,
+      "rows": [
+        {
+          "id": "Q01",
+          "kind": "error",
+          "limit": 12,
+          "returned": [
+            "PB-DBG-002",
+            "PB-DBG-004",
+            "PB-DBG-008",
+            "PB-DBG-011",
+            "PB-REACT-001",
+            "PB-REACT-005"
+          ],
+          "relevant": [
+            "PB-DBG-002",
+            "PB-DBG-003",
+            "PB-DBG-011"
+          ],
+          "hits": [
+            "PB-DBG-002",
+            "PB-DBG-011"
+          ],
+          "precision": 0.3333333333333333,
+          "recall": 0.6666666666666666,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1865,
+          "latency_ms": 1.2907089840155095,
+          "method": "signature+keyword",
+          "why": "A wrong relative import path: the import-resolution entry is the direct answer, the export entry and the file-plan entry are adjacent."
+        },
+        {
+          "id": "Q02",
+          "kind": "error",
+          "limit": 12,
+          "returned": [
+            "PB-DBG-003"
+          ],
+          "relevant": [
+            "PB-DBG-002",
+            "PB-DBG-003",
+            "PB-DBG-012"
+          ],
+          "hits": [
+            "PB-DBG-003"
+          ],
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 314,
+          "latency_ms": 0.9733339829836041,
+          "method": "signature+keyword",
+          "why": "A contract error between two files - and the measured corpus shows it repeats, so the change-the-approach entry belongs too."
+        },
+        {
+          "id": "Q03",
+          "kind": "error",
+          "limit": 12,
+          "returned": [
+            "PB-DBG-001",
+            "PB-DBG-002",
+            "PB-DBG-005",
+            "PB-DBG-008",
+            "PB-ERR-004",
+            "PB-UI-004"
+          ],
+          "relevant": [
+            "PB-CMP-004",
+            "PB-DBG-001",
+            "PB-DBG-005"
+          ],
+          "hits": [
+            "PB-DBG-001",
+            "PB-DBG-005"
+          ],
+          "precision": 0.3333333333333333,
+          "recall": 0.6666666666666666,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1783,
+          "latency_ms": 1.6580830269958824,
+          "method": "signature+keyword",
+          "why": "An asset 404 is the most frequent measured failure; the static-app network rule is the neighbouring cause."
+        },
+        {
+          "id": "Q04",
+          "kind": "error",
+          "limit": 12,
+          "returned": [
+            "PB-DBG-007",
+            "PB-A11Y-001",
+            "PB-CMP-004",
+            "PB-DBG-005"
+          ],
+          "relevant": [
+            "PB-DBG-007",
+            "PB-DBG-010"
+          ],
+          "hits": [
+            "PB-DBG-007"
+          ],
+          "precision": 0.25,
+          "recall": 0.5,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1145,
+          "latency_ms": 1.3741660222876817,
+          "method": "signature+keyword",
+          "why": "A CSS minifier syntax error, plus possible truncation."
+        },
+        {
+          "id": "Q05",
+          "kind": "error",
+          "limit": 12,
+          "returned": [
+            "PB-DBG-008",
+            "PB-ERR-005",
+            "PB-APP-006",
+            "PB-DBG-006",
+            "PB-ERR-001",
+            "PB-REACT-003",
+            "PB-WEB-002",
+            "PB-WEB-003"
+          ],
+          "relevant": [
+            "PB-APP-005",
+            "PB-DBG-008",
+            "PB-DBG-013"
+          ],
+          "hits": [
+            "PB-DBG-008"
+          ],
+          "precision": 0.125,
+          "recall": 0.3333333333333333,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 2771,
+          "latency_ms": 1.722625020192936,
+          "method": "signature+keyword",
+          "why": "An unguarded property access on money data; the formatter and the cart-total entries follow."
+        },
+        {
+          "id": "Q06",
+          "kind": "error",
+          "limit": 12,
+          "returned": [
+            "PB-DBG-006"
+          ],
+          "relevant": [
+            "PB-DBG-003",
+            "PB-DBG-006"
+          ],
+          "hits": [
+            "PB-DBG-006"
+          ],
+          "precision": 1.0,
+          "recall": 0.5,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 279,
+          "latency_ms": 0.9539579914417118,
+          "method": "signature+keyword",
+          "why": "A hook used without an import."
+        },
+        {
+          "id": "Q07",
+          "kind": "error",
+          "limit": 12,
+          "returned": [
+            "PB-DBG-009",
+            "PB-APP-005",
+            "PB-REACT-003"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-005",
+            "PB-DBG-009"
+          ],
+          "hits": [
+            "PB-APP-005",
+            "PB-DBG-009"
+          ],
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "top1_ok": false,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 927,
+          "latency_ms": 1.522749982541427,
+          "method": "signature+keyword",
+          "why": "A behavioural cart failure: the cart state model, the single-source-of-truth rule and the visible-change rule."
+        },
+        {
+          "id": "Q08",
+          "kind": "error",
+          "limit": 12,
+          "returned": [
+            "PB-RESP-002",
+            "PB-RESP-005"
+          ],
+          "relevant": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-004"
+          ],
+          "hits": [
+            "PB-RESP-002"
+          ],
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 611,
+          "latency_ms": 0.907791982172057,
+          "method": "keyword+concept",
+          "why": "Measured 375 px overflow; the mobile-first and wrapping entries are the adjacent fixes."
+        },
+        {
+          "id": "Q09",
+          "kind": "error",
+          "limit": 12,
+          "returned": [
+            "PB-DBG-010",
+            "PB-DBG-011"
+          ],
+          "relevant": [
+            "PB-DBG-010",
+            "PB-DBG-011"
+          ],
+          "hits": [
+            "PB-DBG-010",
+            "PB-DBG-011"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 575,
+          "latency_ms": 0.9446250041946769,
+          "method": "signature+keyword",
+          "why": "A truncated answer; the file-plan entry is the related cause."
+        },
+        {
+          "id": "Q10",
+          "kind": "error",
+          "limit": 12,
+          "returned": [
+            "PB-DBG-005"
+          ],
+          "relevant": [
+            "PB-DBG-005",
+            "PB-ERR-001"
+          ],
+          "hits": [
+            "PB-DBG-005"
+          ],
+          "precision": 1.0,
+          "recall": 0.5,
+          "top1_ok": true,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 271,
+          "latency_ms": 0.9452910162508488,
+          "method": "signature+keyword",
+          "why": "A fetch in a static app; the error-presentation entry is adjacent."
+        },
+        {
+          "id": "Q11",
+          "kind": "task",
+          "limit": 12,
+          "returned": [
+            "PB-APP-004",
+            "PB-APP-005",
+            "PB-DBG-002",
+            "PB-DBG-009",
+            "PB-DBG-011",
+            "PB-REACT-003",
+            "PB-RESP-001",
+            "PB-RESP-003",
+            "PB-WEB-001",
+            "PB-WEB-002",
+            "PB-WEB-003"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-004",
+            "PB-APP-005",
+            "PB-CMP-005",
+            "PB-DBG-009",
+            "PB-DBG-013"
+          ],
+          "hits": [
+            "PB-APP-004",
+            "PB-APP-005",
+            "PB-DBG-009"
+          ],
+          "precision": 0.2727272727272727,
+          "recall": 0.5,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 3757,
+          "latency_ms": 2.244917006464675,
+          "method": "keyword+concept",
+          "why": "Cart and catalogue work: cart model, single source of truth, derived filtering, the visible-count rule, money formatting and selective component use."
+        },
+        {
+          "id": "Q12",
+          "kind": "task",
+          "limit": 12,
+          "returned": [
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-CMP-006",
+            "PB-DBG-002",
+            "PB-DBG-005",
+            "PB-DBG-008",
+            "PB-ERR-004",
+            "PB-REACT-001",
+            "PB-REACT-002",
+            "PB-REACT-005",
+            "PB-REACT-006",
+            "PB-REACT-007"
+          ],
+          "relevant": [
+            "PB-A11Y-005",
+            "PB-APP-004",
+            "PB-RESP-005",
+            "PB-UI-001",
+            "PB-UI-005"
+          ],
+          "hits": [
+            "PB-APP-004"
+          ],
+          "precision": 0.08333333333333333,
+          "recall": 0.2,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 3652,
+          "latency_ms": 2.244999981485307,
+          "method": "keyword+concept",
+          "why": "Table, sorting, layout rhythm and landmarks; the commerce-only entries must not appear for a dashboard."
+        },
+        {
+          "id": "Q13",
+          "kind": "task",
+          "limit": 12,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-APP-002",
+            "PB-APP-003",
+            "PB-DBG-013",
+            "PB-ERR-005",
+            "PB-REACT-004",
+            "PB-SEC-002",
+            "PB-UI-003",
+            "PB-WEB-001"
+          ],
+          "relevant": [
+            "PB-A11Y-002",
+            "PB-APP-003",
+            "PB-ERR-005",
+            "PB-SEC-002",
+            "PB-UI-004"
+          ],
+          "hits": [
+            "PB-A11Y-002",
+            "PB-APP-003",
+            "PB-ERR-005",
+            "PB-SEC-002"
+          ],
+          "precision": 0.4444444444444444,
+          "recall": 0.8,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 2824,
+          "latency_ms": 1.9919169717468321,
+          "method": "keyword+concept",
+          "why": "Form-centric: validation, boundary checks, labelled controls, empty/loading states, bounded input. No cart or table entries."
+        },
+        {
+          "id": "Q14",
+          "kind": "task",
+          "limit": 12,
+          "returned": [
+            "PB-A11Y-003",
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-REACT-006",
+            "PB-WEB-001",
+            "PB-WEB-002",
+            "PB-WEB-003"
+          ],
+          "relevant": [
+            "PB-A11Y-005",
+            "PB-APP-004",
+            "PB-REACT-006",
+            "PB-UI-002",
+            "PB-UI-005"
+          ],
+          "hits": [
+            "PB-APP-004",
+            "PB-REACT-006"
+          ],
+          "precision": 0.25,
+          "recall": 0.4,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 2843,
+          "latency_ms": 2.0052079926244915,
+          "method": "keyword+concept",
+          "why": "Lists and derived filtering for a content site; keys and layout rhythm matter, cart entries do not."
+        },
+        {
+          "id": "Q15",
+          "kind": "task",
+          "limit": 12,
+          "returned": [
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-CMP-003",
+            "PB-CMP-005",
+            "PB-DBG-006",
+            "PB-DBG-010",
+            "PB-DBG-011",
+            "PB-DBG-013",
+            "PB-REACT-001",
+            "PB-REACT-004",
+            "PB-UI-001",
+            "PB-UI-003"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-CMP-003",
+            "PB-REACT-003",
+            "PB-UI-004"
+          ],
+          "hits": [
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-CMP-003"
+          ],
+          "precision": 0.25,
+          "recall": 0.6,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 3733,
+          "latency_ms": 2.284583984874189,
+          "method": "keyword+concept",
+          "why": "State machine behaviour: one source of truth, immutable updates, derived score, designed states, app-owned components."
+        },
+        {
+          "id": "Q16",
+          "kind": "task",
+          "limit": 12,
+          "returned": [
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-REACT-004",
+            "PB-UI-001",
+            "PB-WEB-001"
+          ],
+          "relevant": [
+            "PB-APP-001",
+            "PB-APP-004",
+            "PB-CMP-005",
+            "PB-DBG-009",
+            "PB-DBG-013"
+          ],
+          "hits": [
+            "PB-APP-004"
+          ],
+          "precision": 0.2,
+          "recall": 0.2,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1635,
+          "latency_ms": 1.5019999991636723,
+          "method": "keyword",
+          "why": "A catalogue with derived search and a visible state change on enrol. Seats and courses are not a cart, so the commerce entries must not be pulled in."
+        },
+        {
+          "id": "Q17",
+          "kind": "task",
+          "limit": 12,
+          "returned": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-003",
+            "PB-RESP-005",
+            "PB-RESP-007",
+            "PB-UI-005"
+          ],
+          "relevant": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-003",
+            "PB-RESP-004",
+            "PB-RESP-006"
+          ],
+          "hits": [
+            "PB-RESP-001",
+            "PB-RESP-002",
+            "PB-RESP-003"
+          ],
+          "precision": 0.5,
+          "recall": 0.6,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1758,
+          "latency_ms": 1.5710000006947666,
+          "method": "keyword+concept",
+          "why": "The responsive cluster, ordered by how directly each fixes the symptom."
+        },
+        {
+          "id": "Q18",
+          "kind": "stage",
+          "limit": 12,
+          "returned": [
+            "PB-CMP-001",
+            "PB-CMP-002",
+            "PB-CMP-003",
+            "PB-CMP-005",
+            "PB-DBG-001",
+            "PB-DBG-002",
+            "PB-DBG-006",
+            "PB-DBG-010",
+            "PB-DBG-011",
+            "PB-REACT-001"
+          ],
+          "relevant": [
+            "PB-CMP-003",
+            "PB-CMP-005",
+            "PB-DBG-011",
+            "PB-REACT-001",
+            "PB-REACT-002"
+          ],
+          "hits": [
+            "PB-CMP-003",
+            "PB-CMP-005",
+            "PB-DBG-011",
+            "PB-REACT-001"
+          ],
+          "precision": 0.4,
+          "recall": 0.8,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 3210,
+          "latency_ms": 1.4202090096659958,
+          "method": "keyword+concept",
+          "why": "Architecture stage: shallow files, ship what you import, small components, selective library use, app-owned components."
+        },
+        {
+          "id": "Q19",
+          "kind": "negative",
+          "limit": 12,
+          "returned": [],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 0,
+          "latency_ms": 0.7479170162696391,
+          "method": "none",
+          "why": "Negative control: front-end engineering entries are not relevant. Precision here means the engine returns nothing rather than confabulating."
+        },
+        {
+          "id": "Q20",
+          "kind": "negative",
+          "limit": 12,
+          "returned": [],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 0,
+          "latency_ms": 0.5213750118855387,
+          "method": "none",
+          "why": "Negative control: nonsense tokens must not match by accident."
+        }
+      ]
+    }
+  ]
+}

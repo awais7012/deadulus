@@ -210,3 +210,25 @@ five-condition decision rule against A1. Awaiting approval; no arm has been run.
 The amended addendum is re-hashed (`sha256` beside the file) and supersedes the draft hash; nothing
 ran against the draft. **No arm is run until the researcher says go**, and no new arms will be added
 after this experiment — the winner (or A1) is frozen and the test phase follows.
+
+## Genre knowledge enrichment (complete; NOT run) — 2026-11-14
+
+Four genre entries (`PB-WEB-001`…`PB-WEB-004`, booking/dashboard/blog/quiz), each anchored on a measured
+A1-pilot failure, category `website_patterns`, all `measured`. Corpus 58 → 62 entries; taxonomy v1 → v2
+(one subcategory, `website_patterns` → `quiz`); `knowledge.db` rebuilt (62 entries, 62 FTS rows, 0
+orphans, 63 components intact).
+
+Two defects in my own entries were found and fixed by measurement, not by inspection: `retrieve.strong()`
+treats a **substring** match on the title as sufficient, so titles containing `count` / `answer` / `per`
+made the entries eligible for a cart query, a truncation error and an LMS task (P@5 0.509 → 0.543 after
+the terms revision). A third defect is **not** mine and is **not** fixed: `retrieve()` never orders by
+its BM25 score, so the keyword path returns insertion order and the enrichment has no effect at all
+(genre-entry-in-context 0.000 before and after). It is recorded as decision D1 with a measured one-line
+fix, and the panel is blocked until it and D2 (the `component_usage` exclusion vs byte-identical payloads)
+are decided. New: `tests/retrieval_queries_genre.jsonl` (6 labelled queries, gold sets declared before
+measurement), `tests/evaluate_retrieval_sets.py`, `tests/shadow_ranking.py`,
+`evaluation_agent/d2_prompt_verify.py`, `evaluation_agent/dev-sweep-plan-amendment-13.md`,
+`docs/GENRE_KNOWLEDGE_ENRICHMENT_REPORT.md`. Addendum 12 preserved and unmodified; the original 20-query
+evaluation and `tests/retrieval-eval.json` preserved. 416 tests pass; starter build/lint, protection,
+40/40 component checks, 5/5 demos, 8/8 static and 12/12 React genre fixtures all green.
+

@@ -1,0 +1,794 @@
+{
+  "label": "genre \u2014 shipped",
+  "queries": "tests/retrieval_queries_genre.jsonl",
+  "db": "/Users/apple/coding/fyp-research/langchain-baseline/daedalus-knowledge/knowledge.db",
+  "impl": "retrieve",
+  "patch": null,
+  "query_count": 6,
+  "results": [
+    {
+      "limit": 3,
+      "top1_accuracy": null,
+      "exact_error_n": 0,
+      "precision_at_k": 0.08333333333333333,
+      "recall_at_k": 0.08333333333333333,
+      "scored_queries": 4,
+      "exclusion_ok": true,
+      "exclusion_violations": [],
+      "negative_returned": {
+        "GQ5": [],
+        "GQ6": [
+          "PB-A11Y-003",
+          "PB-APP-001",
+          "PB-APP-002"
+        ]
+      },
+      "negative_empty": false,
+      "genre_in_context_rate": 0.0,
+      "genre_in_context_n": 4,
+      "mean_context_tokens": 708.5,
+      "max_context_tokens": 871,
+      "mean_latency_ms": 3.4331458300584927,
+      "rows": [
+        {
+          "id": "GQ1",
+          "kind": "task",
+          "limit": 3,
+          "returned": [
+            "PB-A11Y-001",
+            "PB-A11Y-002",
+            "PB-A11Y-003"
+          ],
+          "relevant": [
+            "PB-APP-003",
+            "PB-APP-004",
+            "PB-WEB-001"
+          ],
+          "hits": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 829,
+          "latency_ms": 5.151457997271791,
+          "method": "keyword+concept",
+          "why": "Booking task. The page must add a row on submit, refuse an empty name with a visible message (PB-WEB-001 states the flow contract; PB-APP-003 is the validation rule it relies on) and filter the list by name from one array (PB-APP-004). The dashboard, index and quiz entries are other genres and must not be pulled in by the shared words filter/search/list."
+        },
+        {
+          "id": "GQ2",
+          "kind": "task",
+          "limit": 3,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-APP-002",
+            "PB-APP-004"
+          ],
+          "relevant": [
+            "PB-APP-004",
+            "PB-RESP-005",
+            "PB-WEB-002"
+          ],
+          "hits": [
+            "PB-APP-004"
+          ],
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 825,
+          "latency_ms": 4.552792001049966,
+          "method": "keyword+concept",
+          "why": "Dashboard task. Sorting, filtering and the chart/table consistency are PB-WEB-002; deriving the visible rows is PB-APP-004; the task must work at 375 px with a table, which is PB-RESP-005."
+        },
+        {
+          "id": "GQ3",
+          "kind": "task",
+          "limit": 3,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-A11Y-003",
+            "PB-APP-001"
+          ],
+          "relevant": [
+            "PB-APP-004",
+            "PB-ERR-004",
+            "PB-WEB-003"
+          ],
+          "hits": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 871,
+          "latency_ms": 4.338207974797115,
+          "method": "keyword+concept",
+          "why": "Blog task. The category control, the index to detail round trip and the derived post count are PB-WEB-003; the filter itself is PB-APP-004; 'No posts match' is PB-ERR-004 (every empty state needs a way forward)."
+        },
+        {
+          "id": "GQ4",
+          "kind": "task",
+          "limit": 3,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-A11Y-005",
+            "PB-APP-001"
+          ],
+          "relevant": [
+            "PB-WEB-004"
+          ],
+          "hits": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 861,
+          "latency_ms": 4.277500003809109,
+          "method": "keyword+concept",
+          "why": "Quiz task. The only entry that states the scored step-through contract is PB-WEB-004. The corpus had no quiz coverage at all before this work, so the gold set is deliberately just that entry rather than a padded list."
+        },
+        {
+          "id": "GQ5",
+          "kind": "negative",
+          "limit": 3,
+          "returned": [],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 0,
+          "latency_ms": 0.5580830038525164,
+          "method": "none",
+          "why": "Off-domain control: no engineering genre entry may be dragged in by a general-knowledge request. Nothing relevant should be returned at all."
+        },
+        {
+          "id": "GQ6",
+          "kind": "negative",
+          "limit": 3,
+          "returned": [
+            "PB-A11Y-003",
+            "PB-APP-001",
+            "PB-APP-002"
+          ],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 865,
+          "latency_ms": 1.7208339995704591,
+          "method": "keyword+concept",
+          "why": "Cross-genre control with shared vocabulary (list, score, history): a chess board is none of the four genres, so no genre entry may appear. This is the leakage test that the metadata filter cannot do, because the genre entries are tagged 'all'."
+        }
+      ]
+    },
+    {
+      "limit": 5,
+      "top1_accuracy": null,
+      "exact_error_n": 0,
+      "precision_at_k": 0.05,
+      "recall_at_k": 0.08333333333333333,
+      "scored_queries": 4,
+      "exclusion_ok": true,
+      "exclusion_violations": [],
+      "negative_returned": {
+        "GQ5": [],
+        "GQ6": [
+          "PB-A11Y-003",
+          "PB-APP-001",
+          "PB-APP-002",
+          "PB-APP-004",
+          "PB-REACT-006"
+        ]
+      },
+      "negative_empty": false,
+      "genre_in_context_rate": 0.0,
+      "genre_in_context_n": 4,
+      "mean_context_tokens": 1194.6666666666667,
+      "max_context_tokens": 1455,
+      "mean_latency_ms": 3.39534033749563,
+      "rows": [
+        {
+          "id": "GQ1",
+          "kind": "task",
+          "limit": 5,
+          "returned": [
+            "PB-A11Y-001",
+            "PB-A11Y-002",
+            "PB-A11Y-003",
+            "PB-APP-001",
+            "PB-APP-002"
+          ],
+          "relevant": [
+            "PB-APP-003",
+            "PB-APP-004",
+            "PB-WEB-001"
+          ],
+          "hits": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 1407,
+          "latency_ms": 4.7206669987645,
+          "method": "keyword+concept",
+          "why": "Booking task. The page must add a row on submit, refuse an empty name with a visible message (PB-WEB-001 states the flow contract; PB-APP-003 is the validation rule it relies on) and filter the list by name from one array (PB-APP-004). The dashboard, index and quiz entries are other genres and must not be pulled in by the shared words filter/search/list."
+        },
+        {
+          "id": "GQ2",
+          "kind": "task",
+          "limit": 5,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-APP-006",
+            "PB-CMP-001"
+          ],
+          "relevant": [
+            "PB-APP-004",
+            "PB-RESP-005",
+            "PB-WEB-002"
+          ],
+          "hits": [
+            "PB-APP-004"
+          ],
+          "precision": 0.2,
+          "recall": 0.3333333333333333,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 1454,
+          "latency_ms": 4.52270801179111,
+          "method": "keyword+concept",
+          "why": "Dashboard task. Sorting, filtering and the chart/table consistency are PB-WEB-002; deriving the visible rows is PB-APP-004; the task must work at 375 px with a table, which is PB-RESP-005."
+        },
+        {
+          "id": "GQ3",
+          "kind": "task",
+          "limit": 5,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-A11Y-003",
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-APP-003"
+          ],
+          "relevant": [
+            "PB-APP-004",
+            "PB-ERR-004",
+            "PB-WEB-003"
+          ],
+          "hits": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 1455,
+          "latency_ms": 4.346125002484769,
+          "method": "keyword+concept",
+          "why": "Blog task. The category control, the index to detail round trip and the derived post count are PB-WEB-003; the filter itself is PB-APP-004; 'No posts match' is PB-ERR-004 (every empty state needs a way forward)."
+        },
+        {
+          "id": "GQ4",
+          "kind": "task",
+          "limit": 5,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-A11Y-005",
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-APP-006"
+          ],
+          "relevant": [
+            "PB-WEB-004"
+          ],
+          "hits": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 1414,
+          "latency_ms": 4.454749985598028,
+          "method": "keyword+concept",
+          "why": "Quiz task. The only entry that states the scored step-through contract is PB-WEB-004. The corpus had no quiz coverage at all before this work, so the gold set is deliberately just that entry rather than a padded list."
+        },
+        {
+          "id": "GQ5",
+          "kind": "negative",
+          "limit": 5,
+          "returned": [],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 0,
+          "latency_ms": 0.5945830198470503,
+          "method": "none",
+          "why": "Off-domain control: no engineering genre entry may be dragged in by a general-knowledge request. Nothing relevant should be returned at all."
+        },
+        {
+          "id": "GQ6",
+          "kind": "negative",
+          "limit": 5,
+          "returned": [
+            "PB-A11Y-003",
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-REACT-006"
+          ],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 1438,
+          "latency_ms": 1.7332090064883232,
+          "method": "keyword+concept",
+          "why": "Cross-genre control with shared vocabulary (list, score, history): a chess board is none of the four genres, so no genre entry may appear. This is the leakage test that the metadata filter cannot do, because the genre entries are tagged 'all'."
+        }
+      ]
+    },
+    {
+      "limit": 8,
+      "top1_accuracy": null,
+      "exact_error_n": 0,
+      "precision_at_k": 0.125,
+      "recall_at_k": 0.3333333333333333,
+      "scored_queries": 4,
+      "exclusion_ok": false,
+      "exclusion_violations": [
+        "GQ6"
+      ],
+      "negative_returned": {
+        "GQ5": [],
+        "GQ6": [
+          "PB-A11Y-003",
+          "PB-APP-001",
+          "PB-APP-002",
+          "PB-APP-004",
+          "PB-REACT-006",
+          "PB-WEB-001",
+          "PB-WEB-002"
+        ]
+      },
+      "negative_empty": false,
+      "genre_in_context_rate": 0.0,
+      "genre_in_context_n": 4,
+      "mean_context_tokens": 2005.0,
+      "max_context_tokens": 2481,
+      "mean_latency_ms": 3.3802363371554143,
+      "rows": [
+        {
+          "id": "GQ1",
+          "kind": "task",
+          "limit": 8,
+          "returned": [
+            "PB-A11Y-001",
+            "PB-A11Y-002",
+            "PB-A11Y-003",
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-APP-003",
+            "PB-APP-004",
+            "PB-CMP-002"
+          ],
+          "relevant": [
+            "PB-APP-003",
+            "PB-APP-004",
+            "PB-WEB-001"
+          ],
+          "hits": [
+            "PB-APP-003",
+            "PB-APP-004"
+          ],
+          "precision": 0.25,
+          "recall": 0.6666666666666666,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 2313,
+          "latency_ms": 4.761999996844679,
+          "method": "keyword+concept",
+          "why": "Booking task. The page must add a row on submit, refuse an empty name with a visible message (PB-WEB-001 states the flow contract; PB-APP-003 is the validation rule it relies on) and filter the list by name from one array (PB-APP-004). The dashboard, index and quiz entries are other genres and must not be pulled in by the shared words filter/search/list."
+        },
+        {
+          "id": "GQ2",
+          "kind": "task",
+          "limit": 8,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-APP-006",
+            "PB-CMP-001",
+            "PB-CMP-002",
+            "PB-CMP-003",
+            "PB-CMP-005"
+          ],
+          "relevant": [
+            "PB-APP-004",
+            "PB-RESP-005",
+            "PB-WEB-002"
+          ],
+          "hits": [
+            "PB-APP-004"
+          ],
+          "precision": 0.125,
+          "recall": 0.3333333333333333,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 2481,
+          "latency_ms": 4.531957994913682,
+          "method": "keyword+concept",
+          "why": "Dashboard task. Sorting, filtering and the chart/table consistency are PB-WEB-002; deriving the visible rows is PB-APP-004; the task must work at 375 px with a table, which is PB-RESP-005."
+        },
+        {
+          "id": "GQ3",
+          "kind": "task",
+          "limit": 8,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-A11Y-003",
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-APP-003",
+            "PB-APP-004",
+            "PB-CMP-002",
+            "PB-CMP-003"
+          ],
+          "relevant": [
+            "PB-APP-004",
+            "PB-ERR-004",
+            "PB-WEB-003"
+          ],
+          "hits": [
+            "PB-APP-004"
+          ],
+          "precision": 0.125,
+          "recall": 0.3333333333333333,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 2418,
+          "latency_ms": 4.343209002399817,
+          "method": "keyword+concept",
+          "why": "Blog task. The category control, the index to detail round trip and the derived post count are PB-WEB-003; the filter itself is PB-APP-004; 'No posts match' is PB-ERR-004 (every empty state needs a way forward)."
+        },
+        {
+          "id": "GQ4",
+          "kind": "task",
+          "limit": 8,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-A11Y-005",
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-APP-006",
+            "PB-CMP-001",
+            "PB-CMP-002",
+            "PB-CMP-003"
+          ],
+          "relevant": [
+            "PB-WEB-004"
+          ],
+          "hits": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 2438,
+          "latency_ms": 4.319291998399422,
+          "method": "keyword+concept",
+          "why": "Quiz task. The only entry that states the scored step-through contract is PB-WEB-004. The corpus had no quiz coverage at all before this work, so the gold set is deliberately just that entry rather than a padded list."
+        },
+        {
+          "id": "GQ5",
+          "kind": "negative",
+          "limit": 8,
+          "returned": [],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 0,
+          "latency_ms": 0.5710420082323253,
+          "method": "none",
+          "why": "Off-domain control: no engineering genre entry may be dragged in by a general-knowledge request. Nothing relevant should be returned at all."
+        },
+        {
+          "id": "GQ6",
+          "kind": "negative",
+          "limit": 8,
+          "returned": [
+            "PB-A11Y-003",
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-REACT-006",
+            "PB-WEB-001",
+            "PB-WEB-002"
+          ],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": false,
+          "excluded_violations": [
+            "PB-WEB-001",
+            "PB-WEB-002"
+          ],
+          "genre_in_context": null,
+          "context_tokens": 2380,
+          "latency_ms": 1.7539170221425593,
+          "method": "keyword+concept",
+          "why": "Cross-genre control with shared vocabulary (list, score, history): a chess board is none of the four genres, so no genre entry may appear. This is the leakage test that the metadata filter cannot do, because the genre entries are tagged 'all'."
+        }
+      ]
+    },
+    {
+      "limit": 12,
+      "top1_accuracy": null,
+      "exact_error_n": 0,
+      "precision_at_k": 0.08333333333333333,
+      "recall_at_k": 0.3333333333333333,
+      "scored_queries": 4,
+      "exclusion_ok": false,
+      "exclusion_violations": [
+        "GQ6"
+      ],
+      "negative_returned": {
+        "GQ5": [],
+        "GQ6": [
+          "PB-A11Y-003",
+          "PB-APP-001",
+          "PB-APP-002",
+          "PB-APP-004",
+          "PB-REACT-006",
+          "PB-WEB-001",
+          "PB-WEB-002"
+        ]
+      },
+      "negative_empty": false,
+      "genre_in_context_rate": 0.0,
+      "genre_in_context_n": 4,
+      "mean_context_tokens": 2843.5,
+      "max_context_tokens": 3714,
+      "mean_latency_ms": 3.393812677434956,
+      "rows": [
+        {
+          "id": "GQ1",
+          "kind": "task",
+          "limit": 12,
+          "returned": [
+            "PB-A11Y-001",
+            "PB-A11Y-002",
+            "PB-A11Y-003",
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-APP-003",
+            "PB-APP-004",
+            "PB-APP-006",
+            "PB-CMP-002",
+            "PB-CMP-003",
+            "PB-CMP-005",
+            "PB-DBG-001"
+          ],
+          "relevant": [
+            "PB-APP-003",
+            "PB-APP-004",
+            "PB-WEB-001"
+          ],
+          "hits": [
+            "PB-APP-003",
+            "PB-APP-004"
+          ],
+          "precision": 0.16666666666666666,
+          "recall": 0.6666666666666666,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 3631,
+          "latency_ms": 4.797750007128343,
+          "method": "keyword+concept",
+          "why": "Booking task. The page must add a row on submit, refuse an empty name with a visible message (PB-WEB-001 states the flow contract; PB-APP-003 is the validation rule it relies on) and filter the list by name from one array (PB-APP-004). The dashboard, index and quiz entries are other genres and must not be pulled in by the shared words filter/search/list."
+        },
+        {
+          "id": "GQ2",
+          "kind": "task",
+          "limit": 12,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-APP-006",
+            "PB-CMP-001",
+            "PB-CMP-002",
+            "PB-CMP-003",
+            "PB-CMP-005",
+            "PB-CMP-006",
+            "PB-DBG-001",
+            "PB-DBG-002",
+            "PB-DBG-003"
+          ],
+          "relevant": [
+            "PB-APP-004",
+            "PB-RESP-005",
+            "PB-WEB-002"
+          ],
+          "hits": [
+            "PB-APP-004"
+          ],
+          "precision": 0.08333333333333333,
+          "recall": 0.3333333333333333,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 3713,
+          "latency_ms": 4.550042009213939,
+          "method": "keyword+concept",
+          "why": "Dashboard task. Sorting, filtering and the chart/table consistency are PB-WEB-002; deriving the visible rows is PB-APP-004; the task must work at 375 px with a table, which is PB-RESP-005."
+        },
+        {
+          "id": "GQ3",
+          "kind": "task",
+          "limit": 12,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-A11Y-003",
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-APP-003",
+            "PB-APP-004",
+            "PB-APP-006",
+            "PB-CMP-002",
+            "PB-CMP-003",
+            "PB-CMP-004",
+            "PB-DBG-001",
+            "PB-DBG-002"
+          ],
+          "relevant": [
+            "PB-APP-004",
+            "PB-ERR-004",
+            "PB-WEB-003"
+          ],
+          "hits": [
+            "PB-APP-004"
+          ],
+          "precision": 0.08333333333333333,
+          "recall": 0.3333333333333333,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 3623,
+          "latency_ms": 4.370167007436976,
+          "method": "keyword+concept",
+          "why": "Blog task. The category control, the index to detail round trip and the derived post count are PB-WEB-003; the filter itself is PB-APP-004; 'No posts match' is PB-ERR-004 (every empty state needs a way forward)."
+        },
+        {
+          "id": "GQ4",
+          "kind": "task",
+          "limit": 12,
+          "returned": [
+            "PB-A11Y-002",
+            "PB-A11Y-005",
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-APP-006",
+            "PB-CMP-001",
+            "PB-CMP-002",
+            "PB-CMP-003",
+            "PB-CMP-005",
+            "PB-DBG-001",
+            "PB-DBG-002",
+            "PB-DBG-003"
+          ],
+          "relevant": [
+            "PB-WEB-004"
+          ],
+          "hits": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": false,
+          "context_tokens": 3714,
+          "latency_ms": 4.387125023640692,
+          "method": "keyword+concept",
+          "why": "Quiz task. The only entry that states the scored step-through contract is PB-WEB-004. The corpus had no quiz coverage at all before this work, so the gold set is deliberately just that entry rather than a padded list."
+        },
+        {
+          "id": "GQ5",
+          "kind": "negative",
+          "limit": 12,
+          "returned": [],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": true,
+          "excluded_violations": [],
+          "genre_in_context": null,
+          "context_tokens": 0,
+          "latency_ms": 0.5594580143224448,
+          "method": "none",
+          "why": "Off-domain control: no engineering genre entry may be dragged in by a general-knowledge request. Nothing relevant should be returned at all."
+        },
+        {
+          "id": "GQ6",
+          "kind": "negative",
+          "limit": 12,
+          "returned": [
+            "PB-A11Y-003",
+            "PB-APP-001",
+            "PB-APP-002",
+            "PB-APP-004",
+            "PB-REACT-006",
+            "PB-WEB-001",
+            "PB-WEB-002"
+          ],
+          "relevant": [],
+          "hits": [],
+          "precision": 0.0,
+          "recall": null,
+          "top1_ok": null,
+          "excluded_ok": false,
+          "excluded_violations": [
+            "PB-WEB-001",
+            "PB-WEB-002"
+          ],
+          "genre_in_context": null,
+          "context_tokens": 2380,
+          "latency_ms": 1.698334002867341,
+          "method": "keyword+concept",
+          "why": "Cross-genre control with shared vocabulary (list, score, history): a chess board is none of the four genres, so no genre entry may appear. This is the leakage test that the metadata filter cannot do, because the genre entries are tagged 'all'."
+        }
+      ]
+    }
+  ]
+}

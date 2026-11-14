@@ -1,0 +1,58 @@
+=== dev-booking-1 (site_type=other) ========================
+    [PASS] 1 D2_KB and D2_KB_TEMPLATE_LITE get identical knowledge — ids=['PB-A11Y-001', 'PB-A11Y-002', 'PB-A11Y-003', 'PB-APP-001', 'PB-APP-002']
+    [PASS] 2 D2_TEMPLATE_LITE gets no knowledge payload
+    [PASS] 3 A1 gets neither intervention
+    [PASS] 4 combined arm = same knowledge as D2_KB + a component sheet — components=12
+    [PASS] 5 knowledge within the token budget — 898 <= 1600
+    [PASS] 6 no component_usage entry in D2_KB — leaked=[]
+    [PASS] 7 component sheet within 15 components and 3 KB — 12 components, 1389 bytes
+    [PASS] 8 no wrong/right worked example in any payload — entries carrying examples at all: 10 (dropped by the renderer)
+
+=== dev-dashboard-1 (site_type=dashboard) ========================
+    [FAIL] 1 D2_KB and D2_KB_TEMPLATE_LITE get identical knowledge — ids=['PB-A11Y-002', 'PB-APP-002', 'PB-APP-004', 'PB-APP-006', 'PB-DBG-001']
+    [PASS] 2 D2_TEMPLATE_LITE gets no knowledge payload
+    [PASS] 3 A1 gets neither intervention
+    [FAIL] 4 combined arm = same knowledge as D2_KB + a component sheet — components=15
+    [PASS] 5 knowledge within the token budget — 975 <= 1600
+    [PASS] 6 no component_usage entry in D2_KB — leaked=[]
+    [PASS] 7 component sheet within 15 components and 3 KB — 15 components, 1775 bytes
+    [PASS] 8 no wrong/right worked example in any payload — entries carrying examples at all: 10 (dropped by the renderer)
+
+=== dev-blog-1 (site_type=blog) ========================
+    [PASS] 1 D2_KB and D2_KB_TEMPLATE_LITE get identical knowledge — ids=['PB-A11Y-002', 'PB-A11Y-003', 'PB-APP-001', 'PB-APP-002', 'PB-APP-003']
+    [PASS] 2 D2_TEMPLATE_LITE gets no knowledge payload
+    [PASS] 3 A1 gets neither intervention
+    [PASS] 4 combined arm = same knowledge as D2_KB + a component sheet — components=13
+    [PASS] 5 knowledge within the token budget — 930 <= 1600
+    [PASS] 6 no component_usage entry in D2_KB — leaked=[]
+    [PASS] 7 component sheet within 15 components and 3 KB — 13 components, 1494 bytes
+    [PASS] 8 no wrong/right worked example in any payload — entries carrying examples at all: 10 (dropped by the renderer)
+
+=== dev-quiz-1 (site_type=other) ========================
+    [PASS] 1 D2_KB and D2_KB_TEMPLATE_LITE get identical knowledge — ids=['PB-A11Y-002', 'PB-A11Y-005', 'PB-APP-001', 'PB-APP-002', 'PB-APP-006']
+    [PASS] 2 D2_TEMPLATE_LITE gets no knowledge payload
+    [PASS] 3 A1 gets neither intervention
+    [PASS] 4 combined arm = same knowledge as D2_KB + a component sheet — components=12
+    [PASS] 5 knowledge within the token budget — 882 <= 1600
+    [PASS] 6 no component_usage entry in D2_KB — leaked=[]
+    [PASS] 7 component sheet within 15 components and 3 KB — 12 components, 1389 bytes
+    [PASS] 8 no wrong/right worked example in any payload — entries carrying examples at all: 10 (dropped by the renderer)
+
+comparison table (knowledge ids and component count per task and arm):
+task              arm                   kb ids                                         kb tok components
+dev-booking-1     A1                    -                                                   0          0
+dev-booking-1     D2_KB                 PB-A11Y-001,PB-A11Y-002,PB-A11Y-003,PB-APP-001,PB-APP-002    898          0
+dev-booking-1     D2_TEMPLATE_LITE      -                                                   0         12
+dev-booking-1     D2_KB_TEMPLATE_LITE   PB-A11Y-001,PB-A11Y-002,PB-A11Y-003,PB-APP-001,PB-APP-002    898         12
+dev-dashboard-1   A1                    -                                                   0          0
+dev-dashboard-1   D2_KB                 PB-A11Y-002,PB-APP-002,PB-APP-004,PB-APP-006,PB-DBG-001    972          0
+dev-dashboard-1   D2_TEMPLATE_LITE      -                                                   0         15
+dev-dashboard-1   D2_KB_TEMPLATE_LITE   PB-A11Y-002,PB-APP-002,PB-APP-004,PB-APP-006,PB-CMP-001    975         15
+dev-blog-1        A1                    -                                                   0          0
+dev-blog-1        D2_KB                 PB-A11Y-002,PB-A11Y-003,PB-APP-001,PB-APP-002,PB-APP-003    930          0
+dev-blog-1        D2_TEMPLATE_LITE      -                                                   0         13
+dev-blog-1        D2_KB_TEMPLATE_LITE   PB-A11Y-002,PB-A11Y-003,PB-APP-001,PB-APP-002,PB-APP-003    930         13
+dev-quiz-1        A1                    -                                                   0          0
+dev-quiz-1        D2_KB                 PB-A11Y-002,PB-A11Y-005,PB-APP-001,PB-APP-002,PB-APP-006    882          0
+dev-quiz-1        D2_TEMPLATE_LITE      -                                                   0         12
+dev-quiz-1        D2_KB_TEMPLATE_LITE   PB-A11Y-002,PB-A11Y-005,PB-APP-001,PB-APP-002,PB-APP-006    882         12

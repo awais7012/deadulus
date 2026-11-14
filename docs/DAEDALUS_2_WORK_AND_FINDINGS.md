@@ -22,7 +22,9 @@ pre-registered plan for the panel that has not been run).
 | Component starter (`daedalus-starter/`) | **done** — 42 files, 63 components, builds in ~95 ms, 0 lint warnings |
 | Component manifest + protection | **done** — manifest parsed from source, sha256 per protected file, verified |
 | Knowledge base (`daedalus-knowledge/`) | **done for this stage** — 58 entries (27 verified / 26 measured / 5 convention) |
-| Retrieval engine | **done and measured** — BM25 + metadata + concept expansion; top-1 0.90 on errors, P@5 0.55 |
+| Retrieval engine | **done and measured — with a correction (2026-11-14)**: the engine computes BM25 but
+never orders by it, so matches return in insertion order; top-1 0.90 on errors comes from the signature path.
+See `docs/GENRE_KNOWLEDGE_ENRICHMENT_REPORT.md` and amendment 13 (D1). |
 | Model-facing render | **done and hashed** — mean 186.5 tokens/entry, ~8 fit in 1600 |
 | `D2_TEMPLATE_LITE` mechanism | **done** — ≤15 components, ≤3 KB sheet, no example, count recorded |
 | Four new dev tasks | **done** — booking, dashboard, blog, quiz; 9 checks each |

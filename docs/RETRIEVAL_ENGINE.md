@@ -10,6 +10,19 @@ expansion. No model call, no embedding model, ~1.4 ms per query.
    token" appears in both a CSS error and a JSON-parse error, so it cannot decide alone.
 2. **keyword** — FTS5 BM25 with column weights `title 10, principle 8, rationale 4, body 2, keywords 5,
    signatures 7`, so a title or keyword match outranks a match buried in prose.
+
+> **Correction (2026-11-14, genre-knowledge enrichment task).** The shipped engine does
+> **not** currently order its matches by BM25: the keyword query has no `ORDER BY`, so SQLite
+> returns FTS5 matches in `playbooks` rowid order (insertion order, alphabetical by entries
+> file). The column weights are computed but cannot reorder anything, and the best-scoring
+> entry may never reach the prompt. The numbers recorded below therefore describe insertion
+> order, not ranked retrieval; the top-1 = 0.900 result comes from the **signature** path,
+> which is unaffected. This is decision D1 in
+> `evaluation_agent/dev-sweep-plan-amendment-13.md`, which measures the one-line fix
+> (`ORDER BY bm25(...) ASC`) and does not apply it, because it changes the knowledge arm's
+> payload. A shadow engine that applies it for measurement only lives in
+> `daedalus-knowledge/tests/shadow_ranking.py`.
+
 3. **concept** — a deterministic alias table expands the query with the words entries actually use
    (`404 → asset, missing, image`; `cart → commerce, quantity, total`). This is the cheap stand-in for
    embeddings, and it is measured.
