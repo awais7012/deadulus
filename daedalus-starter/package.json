@@ -1,0 +1,24 @@
+{
+  "name": "daedalus-starter",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Daedalus 2.0 starter: protected component library, design tokens and layout infrastructure for generated applications.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "manifest": "python3 tools/generate_manifest.py",
+    "verify": "python3 tools/verify_protection.py"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.88.0",
+    "vite": "^8.3.4"
+  }
+}

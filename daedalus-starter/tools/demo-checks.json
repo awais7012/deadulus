@@ -1,0 +1,71 @@
+{
+  "storefront": {
+    "label": "E-commerce",
+    "steps": [
+      { "do": "click", "selector": ".dd-product .dd-btn-primary" },
+      { "do": "wait", "ms": 300 },
+      { "do": "fill", "selector": "input[type=\"search\"]", "value": "grinder" },
+      { "do": "wait", "ms": 350 },
+      { "do": "fill", "selector": "input[type=\"search\"]", "value": "" },
+      { "do": "wait", "ms": 350 }
+    ],
+    "expect": [
+      { "kind": "text", "value": "Cart (1)" },
+      { "kind": "count", "selector": ".dd-product", "min": 1 },
+      { "kind": "text", "value": "Ethiopian Roast" }
+    ]
+  },
+  "saas": {
+    "label": "SaaS landing",
+    "steps": [
+      { "do": "click", "selector": ".dd-accordion__trigger" },
+      { "do": "wait", "ms": 250 }
+    ],
+    "expect": [
+      { "kind": "text", "value": "Which models are supported?" },
+      { "kind": "count", "selector": ".dd-card", "min": 6 },
+      { "kind": "count", "selector": ".dd-accordion__panel", "min": 1 }
+    ]
+  },
+  "dashboard": {
+    "label": "Dashboard",
+    "steps": [
+      { "do": "click", "selector": ".dd-table__sort" },
+      { "do": "wait", "ms": 250 },
+      { "do": "fill", "selector": "input[type=\"search\"]", "value": "Coffee" },
+      { "do": "wait", "ms": 400 }
+    ],
+    "expect": [
+      { "kind": "count", "selector": ".dd-stat__value", "min": 4 },
+      { "kind": "text", "value": "Ethiopian Roast" },
+      { "kind": "count", "selector": ".dd-chart", "min": 2 }
+    ]
+  },
+  "tasks": {
+    "label": "Task manager",
+    "steps": [
+      { "do": "fill", "selector": "#new-task", "value": "Verify the starter build" },
+      { "do": "click", "selector": "button[type=\"submit\"]" },
+      { "do": "wait", "ms": 350 }
+    ],
+    "expect": [
+      { "kind": "text", "value": "Verify the starter build" },
+      { "kind": "count", "selector": ".dd-cart-item", "min": 6 }
+    ]
+  },
+  "portfolio": {
+    "label": "Portfolio",
+    "steps": [
+      { "do": "fill", "selector": "#pf-name", "value": "Jane Doe" },
+      { "do": "fill", "selector": "#pf-email", "value": "jane@example.com" },
+      { "do": "fill", "selector": "#pf-message", "value": "I would like to build a dashboard." },
+      { "do": "click", "selector": "form button[type=\"submit\"]" },
+      { "do": "wait", "ms": 600 }
+    ],
+    "expect": [
+      { "kind": "text", "value": "I build interfaces that explain themselves." },
+      { "kind": "count", "selector": ".dd-card", "min": 4 },
+      { "kind": "absent", "value": "This field is required" }
+    ]
+  }
+}

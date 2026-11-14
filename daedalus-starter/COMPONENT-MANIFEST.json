@@ -1,0 +1,3010 @@
+{
+  "version": 1,
+  "generated_by": "tools/generate_manifest.py",
+  "library": "daedalus-starter",
+  "stack": {
+    "react": "^19.3.1",
+    "vite": "^8.3.4",
+    "language": "javascript/jsx"
+  },
+  "zones": {
+    "protected": "src/components/ui/** + src/styles/tokens.css (hash-verified, model must not edit)",
+    "controlled": "src/components/shared/** (import freely; changes require review)",
+    "model_owned": "src/components/generated/** (the model may create and edit anything here)"
+  },
+  "counts": {
+    "components": 63,
+    "by_category": {
+      "actions": 5,
+      "charts": 6,
+      "commerce": 6,
+      "data-display": 8,
+      "feedback": 11,
+      "forms": 8,
+      "icons": 2,
+      "layout": 10,
+      "navigation": 7
+    }
+  },
+  "components": [
+    {
+      "name": "Button",
+      "path": "@/components/ui/actions.jsx",
+      "category": "actions",
+      "description": "Button \u2014 the library's single action primitive.",
+      "props": {
+        "variant": {
+          "type": "'primary'|'secondary'|'outline'|'ghost'|'destructive'",
+          "default": "primary",
+          "required": false
+        },
+        "loading": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "icon": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "iconAfter": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "as": {
+          "type": "React.ElementType",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "c5c2d986049efb3e7eae2ec59186611c404ab621f4f800be93d7be2e2f593a34",
+      "variants": [
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "destructive"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "variant_note": "@param {'primary'|'secondary'|'outline'|'ghost'|'destructive'} [props.variant='primary']",
+      "examples": [
+        "<Button>Save</Button>",
+        "<Button variant=\"outline\" size=\"sm\">Cancel</Button>",
+        "<Button variant=\"destructive\" icon=\"trash\">Delete</Button>",
+        "<Button loading>Saving\u2026</Button>"
+      ]
+    },
+    {
+      "name": "IconButton",
+      "path": "@/components/ui/actions.jsx",
+      "category": "actions",
+      "description": "Button \u2014 the library's single action primitive.",
+      "props": {
+        "variant": {
+          "type": "'primary'|'secondary'|'outline'|'ghost'|'destructive'",
+          "default": "primary",
+          "required": false
+        },
+        "loading": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "icon": {
+          "type": "string",
+          "required": true
+        },
+        "iconAfter": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "as": {
+          "type": "React.ElementType",
+          "default": null,
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "size": {
+          "type": "'sm'|'md'|'lg'",
+          "default": "md",
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "c5c2d986049efb3e7eae2ec59186611c404ab621f4f800be93d7be2e2f593a34",
+      "variants": [
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "destructive"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "variant_note": "@param {'primary'|'secondary'|'outline'|'ghost'|'destructive'} [props.variant='primary']"
+    },
+    {
+      "name": "LinkButton",
+      "path": "@/components/ui/actions.jsx",
+      "category": "actions",
+      "description": "Button \u2014 the library's single action primitive.",
+      "props": {
+        "variant": {
+          "type": "'primary'|'secondary'|'outline'|'ghost'|'destructive'",
+          "default": "primary",
+          "required": false
+        },
+        "loading": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "icon": {
+          "type": "string",
+          "required": true
+        },
+        "iconAfter": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "as": {
+          "type": "React.ElementType",
+          "default": null,
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "size": {
+          "type": "'sm'|'md'|'lg'",
+          "default": "md",
+          "required": false
+        },
+        "href": {
+          "type": "string",
+          "required": true
+        },
+        "external": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "c5c2d986049efb3e7eae2ec59186611c404ab621f4f800be93d7be2e2f593a34",
+      "variants": [
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "destructive"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "variant_note": "@param {'primary'|'secondary'|'outline'|'ghost'|'destructive'} [props.variant='primary']"
+    },
+    {
+      "name": "DropdownMenu",
+      "path": "@/components/ui/actions.jsx",
+      "category": "actions",
+      "description": "Button \u2014 the library's single action primitive.",
+      "props": {
+        "variant": {
+          "type": "'primary'|'secondary'|'outline'|'ghost'|'destructive'",
+          "default": "secondary",
+          "required": false
+        },
+        "loading": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "icon": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "iconAfter": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "as": {
+          "type": "React.ElementType",
+          "default": null,
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "size": {
+          "type": "'sm'|'md'|'lg'",
+          "default": "md",
+          "required": false
+        },
+        "href": {
+          "type": "string",
+          "required": true
+        },
+        "external": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "c5c2d986049efb3e7eae2ec59186611c404ab621f4f800be93d7be2e2f593a34",
+      "variants": [
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "destructive"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "variant_note": "@param {'primary'|'secondary'|'outline'|'ghost'|'destructive'} [props.variant='primary']"
+    },
+    {
+      "name": "ActionMenu",
+      "path": "@/components/ui/actions.jsx",
+      "category": "actions",
+      "description": "Button \u2014 the library's single action primitive.",
+      "props": {
+        "variant": {
+          "type": "'primary'|'secondary'|'outline'|'ghost'|'destructive'",
+          "default": "secondary",
+          "required": false
+        },
+        "loading": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "icon": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "iconAfter": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "as": {
+          "type": "React.ElementType",
+          "default": null,
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "default": "Actions",
+          "required": false
+        },
+        "size": {
+          "type": "'sm'|'md'|'lg'",
+          "default": "md",
+          "required": false
+        },
+        "href": {
+          "type": "string",
+          "required": true
+        },
+        "external": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "items": {
+          "type": "Array",
+          "required": true
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "c5c2d986049efb3e7eae2ec59186611c404ab621f4f800be93d7be2e2f593a34",
+      "variants": [
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "destructive"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "variant_note": "@param {'primary'|'secondary'|'outline'|'ghost'|'destructive'} [props.variant='primary']"
+    },
+    {
+      "name": "ChartLegend",
+      "path": "@/components/ui/charts.jsx",
+      "category": "charts",
+      "description": "Normalise a series into 0..1 vertical positions inside a padded viewport. */ function scale(values, width, height, pad = 8) { const max = Math.max(...values, 1) const min = Math.min(...values, 0) const span = max - min || 1 const innerH = height - pad * 2 return values.map((v, i) => { const x = values.length === 1 ? width / 2 : (i / (values.length - 1)) * width const y = pad + innerH - ((v - min) / span) * innerH return { x, y, v } }) } /** ChartLegend \u2014 the colour key under a chart.",
+      "props": {},
+      "children": false,
+      "protected": true,
+      "source_sha256": "d7b962f31e13a56853e4372d46fa406b3dab99c9d299a8b7d3edc996f843ae2c"
+    },
+    {
+      "name": "ChartTooltip",
+      "path": "@/components/ui/charts.jsx",
+      "category": "charts",
+      "description": "Normalise a series into 0..1 vertical positions inside a padded viewport. */ function scale(values, width, height, pad = 8) { const max = Math.max(...values, 1) const min = Math.min(...values, 0) const span = max - min || 1 const innerH = height - pad * 2 return values.map((v, i) => { const x = values.length === 1 ? width / 2 : (i / (values.length - 1)) * width const y = pad + innerH - ((v - min) / span) * innerH return { x, y, v } }) } /** ChartLegend \u2014 the colour key under a chart.",
+      "props": {},
+      "children": false,
+      "protected": true,
+      "source_sha256": "d7b962f31e13a56853e4372d46fa406b3dab99c9d299a8b7d3edc996f843ae2c"
+    },
+    {
+      "name": "ChartContainer",
+      "path": "@/components/ui/charts.jsx",
+      "category": "charts",
+      "description": "Normalise a series into 0..1 vertical positions inside a padded viewport. */ function scale(values, width, height, pad = 8) { const max = Math.max(...values, 1) const min = Math.min(...values, 0) const span = max - min || 1 const innerH = height - pad * 2 return values.map((v, i) => { const x = values.length === 1 ? width / 2 : (i / (values.length - 1)) * width const y = pad + innerH - ((v - min) / span) * innerH return { x, y, v } }) } /** ChartLegend \u2014 the colour key under a chart.",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "legend": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "d7b962f31e13a56853e4372d46fa406b3dab99c9d299a8b7d3edc996f843ae2c",
+      "examples": [
+        "<ChartContainer title=\"Revenue\"><LineChart values={[1,3,2]} /></ChartContainer>"
+      ]
+    },
+    {
+      "name": "LineChart",
+      "path": "@/components/ui/charts.jsx",
+      "category": "charts",
+      "description": "Normalise a series into 0..1 vertical positions inside a padded viewport. */ function scale(values, width, height, pad = 8) { const max = Math.max(...values, 1) const min = Math.min(...values, 0) const span = max - min || 1 const innerH = height - pad * 2 return values.map((v, i) => { const x = values.length === 1 ? width / 2 : (i / (values.length - 1)) * width const y = pad + innerH - ((v - min) / span) * innerH return { x, y, v } }) } /** ChartLegend \u2014 the colour key under a chart.",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "legend": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "values": {
+          "type": "number[]",
+          "required": true
+        },
+        "labels": {
+          "type": "string[]",
+          "default": null,
+          "required": false
+        },
+        "dots": {
+          "type": "boolean",
+          "default": "false",
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "d7b962f31e13a56853e4372d46fa406b3dab99c9d299a8b7d3edc996f843ae2c"
+    },
+    {
+      "name": "BarChart",
+      "path": "@/components/ui/charts.jsx",
+      "category": "charts",
+      "description": "Normalise a series into 0..1 vertical positions inside a padded viewport. */ function scale(values, width, height, pad = 8) { const max = Math.max(...values, 1) const min = Math.min(...values, 0) const span = max - min || 1 const innerH = height - pad * 2 return values.map((v, i) => { const x = values.length === 1 ? width / 2 : (i / (values.length - 1)) * width const y = pad + innerH - ((v - min) / span) * innerH return { x, y, v } }) } /** ChartLegend \u2014 the colour key under a chart.",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "legend": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "values": {
+          "type": "number[]",
+          "required": true
+        },
+        "labels": {
+          "type": "string[]",
+          "default": null,
+          "required": false
+        },
+        "dots": {
+          "type": "boolean",
+          "default": "false",
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "d7b962f31e13a56853e4372d46fa406b3dab99c9d299a8b7d3edc996f843ae2c"
+    },
+    {
+      "name": "Sparkline",
+      "path": "@/components/ui/charts.jsx",
+      "category": "charts",
+      "description": "Normalise a series into 0..1 vertical positions inside a padded viewport. */ function scale(values, width, height, pad = 8) { const max = Math.max(...values, 1) const min = Math.min(...values, 0) const span = max - min || 1 const innerH = height - pad * 2 return values.map((v, i) => { const x = values.length === 1 ? width / 2 : (i / (values.length - 1)) * width const y = pad + innerH - ((v - min) / span) * innerH return { x, y, v } }) } /** ChartLegend \u2014 the colour key under a chart.",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "legend": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "values": {
+          "type": "number[]",
+          "required": true
+        },
+        "labels": {
+          "type": "string[]",
+          "default": null,
+          "required": false
+        },
+        "dots": {
+          "type": "boolean",
+          "default": "false",
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "d7b962f31e13a56853e4372d46fa406b3dab99c9d299a8b7d3edc996f843ae2c"
+    },
+    {
+      "name": "PriceDisplay",
+      "path": "@/components/ui/commerce.jsx",
+      "category": "commerce",
+      "description": "Format a price for display.",
+      "props": {
+        "value": {
+          "type": "number",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "default": "$",
+          "required": false
+        },
+        "compareAt": {
+          "type": "number",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "54be2b72ee11f04541a46833b3c4276e1912fe185a285982308d0dcdc8be9c11"
+    },
+    {
+      "name": "ProductCard",
+      "path": "@/components/ui/commerce.jsx",
+      "category": "commerce",
+      "description": "Format a price for display.",
+      "props": {
+        "value": {
+          "type": "number",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "default": "$",
+          "required": false
+        },
+        "compareAt": {
+          "type": "number",
+          "default": null,
+          "required": false
+        },
+        "onAdd": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        },
+        "action": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "54be2b72ee11f04541a46833b3c4276e1912fe185a285982308d0dcdc8be9c11"
+    },
+    {
+      "name": "ProductGrid",
+      "path": "@/components/ui/commerce.jsx",
+      "category": "commerce",
+      "description": "Format a price for display.",
+      "props": {
+        "value": {
+          "type": "number",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "default": "$",
+          "required": false
+        },
+        "compareAt": {
+          "type": "number",
+          "default": null,
+          "required": false
+        },
+        "onAdd": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        },
+        "action": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "products": {
+          "type": "Array<object>",
+          "required": true
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "54be2b72ee11f04541a46833b3c4276e1912fe185a285982308d0dcdc8be9c11",
+      "examples": [
+        "<ProductGrid products={products} onAdd={addToCart} />"
+      ]
+    },
+    {
+      "name": "QuantitySelector",
+      "path": "@/components/ui/commerce.jsx",
+      "category": "commerce",
+      "description": "Format a price for display.",
+      "props": {
+        "value": {
+          "type": "number",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "default": "$",
+          "required": false
+        },
+        "compareAt": {
+          "type": "number",
+          "default": null,
+          "required": false
+        },
+        "onAdd": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        },
+        "action": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "products": {
+          "type": "Array<object>",
+          "required": true
+        },
+        "min": {
+          "type": "number",
+          "default": "1",
+          "required": false
+        },
+        "onChange": {
+          "type": "Function",
+          "required": true
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "54be2b72ee11f04541a46833b3c4276e1912fe185a285982308d0dcdc8be9c11"
+    },
+    {
+      "name": "CartItem",
+      "path": "@/components/ui/commerce.jsx",
+      "category": "commerce",
+      "description": "Format a price for display.",
+      "props": {
+        "value": {
+          "type": "number",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "default": "$",
+          "required": false
+        },
+        "compareAt": {
+          "type": "number",
+          "default": null,
+          "required": false
+        },
+        "onAdd": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        },
+        "action": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "products": {
+          "type": "Array<object>",
+          "required": true
+        },
+        "min": {
+          "type": "number",
+          "default": "1",
+          "required": false
+        },
+        "onChange": {
+          "type": "Function",
+          "required": true
+        },
+        "onQuantity": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "54be2b72ee11f04541a46833b3c4276e1912fe185a285982308d0dcdc8be9c11"
+    },
+    {
+      "name": "ProductGallery",
+      "path": "@/components/ui/commerce.jsx",
+      "category": "commerce",
+      "description": "Format a price for display.",
+      "props": {
+        "value": {
+          "type": "number",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "default": "$",
+          "required": false
+        },
+        "compareAt": {
+          "type": "number",
+          "default": null,
+          "required": false
+        },
+        "onAdd": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        },
+        "action": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "products": {
+          "type": "Array<object>",
+          "required": true
+        },
+        "min": {
+          "type": "number",
+          "default": "1",
+          "required": false
+        },
+        "onChange": {
+          "type": "Function",
+          "required": true
+        },
+        "onQuantity": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "54be2b72ee11f04541a46833b3c4276e1912fe185a285982308d0dcdc8be9c11"
+    },
+    {
+      "name": "Card",
+      "path": "@/components/ui/data.jsx",
+      "category": "data-display",
+      "description": "Card \u2014 the surface primitive.",
+      "props": {
+        "variant": {
+          "type": "'default'|'elevated'|'interactive'|'flush'",
+          "default": "default",
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "footer": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "6cdb8aa17e7b502d44ad7eda3642f1065b8ee0362fae7427bb25ddc51498bcab",
+      "variant_note": "@param {'default'|'elevated'|'interactive'|'flush'} [props.variant='default']",
+      "examples": [
+        "<Card title=\"Revenue\">\u2026</Card>",
+        "<Card variant=\"elevated\" footer={<Button>OK</Button>}>\u2026</Card>"
+      ]
+    },
+    {
+      "name": "Badge",
+      "path": "@/components/ui/data.jsx",
+      "category": "data-display",
+      "description": "Card \u2014 the surface primitive.",
+      "props": {
+        "variant": {
+          "type": "'neutral'|'accent'|'success'|'warning'|'destructive'|'outline'",
+          "default": "neutral",
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "footer": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "6cdb8aa17e7b502d44ad7eda3642f1065b8ee0362fae7427bb25ddc51498bcab",
+      "variant_note": "@param {'default'|'elevated'|'interactive'|'flush'} [props.variant='default']"
+    },
+    {
+      "name": "Avatar",
+      "path": "@/components/ui/data.jsx",
+      "category": "data-display",
+      "description": "Card \u2014 the surface primitive.",
+      "props": {
+        "variant": {
+          "type": "'neutral'|'accent'|'success'|'warning'|'destructive'|'outline'",
+          "default": "neutral",
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "footer": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "name": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "src": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "size": {
+          "type": "'sm'|'md'|'lg'",
+          "default": "md",
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "6cdb8aa17e7b502d44ad7eda3642f1065b8ee0362fae7427bb25ddc51498bcab",
+      "variant_note": "@param {'default'|'elevated'|'interactive'|'flush'} [props.variant='default']"
+    },
+    {
+      "name": "Table",
+      "path": "@/components/ui/data.jsx",
+      "category": "data-display",
+      "description": "Card \u2014 the surface primitive.",
+      "props": {
+        "variant": {
+          "type": "'neutral'|'accent'|'success'|'warning'|'destructive'|'outline'",
+          "default": "neutral",
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "footer": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "name": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "src": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "size": {
+          "type": "'sm'|'md'|'lg'",
+          "default": "md",
+          "required": false
+        },
+        "columns": {
+          "type": "string[]",
+          "required": true
+        },
+        "rows": {
+          "type": "Array<Array<React.ReactNode>>",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "6cdb8aa17e7b502d44ad7eda3642f1065b8ee0362fae7427bb25ddc51498bcab",
+      "variant_note": "@param {'default'|'elevated'|'interactive'|'flush'} [props.variant='default']"
+    },
+    {
+      "name": "DataTable",
+      "path": "@/components/ui/data.jsx",
+      "category": "data-display",
+      "description": "Card \u2014 the surface primitive.",
+      "props": {
+        "variant": {
+          "type": "'neutral'|'accent'|'success'|'warning'|'destructive'|'outline'",
+          "default": "neutral",
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "footer": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "name": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "src": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "size": {
+          "type": "'sm'|'md'|'lg'",
+          "default": "md",
+          "required": false
+        },
+        "columns": {
+          "type": "string[]",
+          "required": true
+        },
+        "rows": {
+          "type": "Array<Array<React.ReactNode>>",
+          "default": null,
+          "required": false
+        },
+        "data": {
+          "type": "Array<object>",
+          "required": true
+        },
+        "sortKey": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "onSort": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        },
+        "pageSize": {
+          "type": "number",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "6cdb8aa17e7b502d44ad7eda3642f1065b8ee0362fae7427bb25ddc51498bcab",
+      "variant_note": "@param {'default'|'elevated'|'interactive'|'flush'} [props.variant='default']",
+      "examples": [
+        "<DataTable columns={cols} data={rows} sortKey=\"name\" onSort={onSort} pageSize={5} />"
+      ]
+    },
+    {
+      "name": "StatCard",
+      "path": "@/components/ui/data.jsx",
+      "category": "data-display",
+      "description": "Card \u2014 the surface primitive.",
+      "props": {
+        "variant": {
+          "type": "'neutral'|'accent'|'success'|'warning'|'destructive'|'outline'",
+          "default": "neutral",
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "footer": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "name": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "src": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "size": {
+          "type": "'sm'|'md'|'lg'",
+          "default": "md",
+          "required": false
+        },
+        "columns": {
+          "type": "string[]",
+          "required": true
+        },
+        "rows": {
+          "type": "Array<Array<React.ReactNode>>",
+          "default": null,
+          "required": false
+        },
+        "data": {
+          "type": "Array<object>",
+          "required": true
+        },
+        "sortKey": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "onSort": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        },
+        "pageSize": {
+          "type": "number",
+          "default": null,
+          "required": false
+        },
+        "value": {
+          "type": "string|number",
+          "required": true
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "delta": {
+          "type": "number",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "6cdb8aa17e7b502d44ad7eda3642f1065b8ee0362fae7427bb25ddc51498bcab",
+      "variant_note": "@param {'default'|'elevated'|'interactive'|'flush'} [props.variant='default']",
+      "examples": [
+        "<StatCard label=\"Valid runs\" value=\"21/21\" delta={4.5} icon=\"check-circle\" />"
+      ]
+    },
+    {
+      "name": "Progress",
+      "path": "@/components/ui/data.jsx",
+      "category": "data-display",
+      "description": "Card \u2014 the surface primitive.",
+      "props": {
+        "variant": {
+          "type": "'neutral'|'accent'|'success'|'warning'|'destructive'|'outline'",
+          "default": "neutral",
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "footer": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "name": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "src": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "size": {
+          "type": "'sm'|'md'|'lg'",
+          "default": "md",
+          "required": false
+        },
+        "columns": {
+          "type": "string[]",
+          "required": true
+        },
+        "rows": {
+          "type": "Array<Array<React.ReactNode>>",
+          "default": null,
+          "required": false
+        },
+        "data": {
+          "type": "Array<object>",
+          "required": true
+        },
+        "sortKey": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "onSort": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        },
+        "pageSize": {
+          "type": "number",
+          "default": null,
+          "required": false
+        },
+        "value": {
+          "type": "number",
+          "default": null,
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "delta": {
+          "type": "number",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "6cdb8aa17e7b502d44ad7eda3642f1065b8ee0362fae7427bb25ddc51498bcab",
+      "variant_note": "@param {'default'|'elevated'|'interactive'|'flush'} [props.variant='default']",
+      "examples": [
+        "<Progress label=\"Complete\" value={60} />"
+      ]
+    },
+    {
+      "name": "Accordion",
+      "path": "@/components/ui/data.jsx",
+      "category": "data-display",
+      "description": "Card \u2014 the surface primitive.",
+      "props": {
+        "variant": {
+          "type": "'neutral'|'accent'|'success'|'warning'|'destructive'|'outline'",
+          "default": "neutral",
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "footer": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "name": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "src": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "size": {
+          "type": "'sm'|'md'|'lg'",
+          "default": "md",
+          "required": false
+        },
+        "columns": {
+          "type": "string[]",
+          "required": true
+        },
+        "rows": {
+          "type": "Array<Array<React.ReactNode>>",
+          "default": null,
+          "required": false
+        },
+        "data": {
+          "type": "Array<object>",
+          "required": true
+        },
+        "sortKey": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "onSort": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        },
+        "pageSize": {
+          "type": "number",
+          "default": null,
+          "required": false
+        },
+        "value": {
+          "type": "number",
+          "default": null,
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "delta": {
+          "type": "number",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "6cdb8aa17e7b502d44ad7eda3642f1065b8ee0362fae7427bb25ddc51498bcab",
+      "variant_note": "@param {'default'|'elevated'|'interactive'|'flush'} [props.variant='default']"
+    },
+    {
+      "name": "Alert",
+      "path": "@/components/ui/feedback.jsx",
+      "category": "feedback",
+      "description": "Alert \u2014 inline status message.",
+      "props": {
+        "variant": {
+          "type": "'info'|'success'|'warning'|'destructive'",
+          "default": "info",
+          "required": false
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": true,
+      "protected": true,
+      "source_sha256": "2f6c0ca507dacd3802507656221e06382e4133a914263b94e3c93d628cc9b026",
+      "variant_note": "@param {'info'|'success'|'warning'|'destructive'} [props.variant='info']",
+      "examples": [
+        "<Alert variant=\"warning\" title=\"Low stock\">Two products need attention.</Alert>"
+      ]
+    },
+    {
+      "name": "LoadingSpinner",
+      "path": "@/components/ui/feedback.jsx",
+      "category": "feedback",
+      "description": "Alert \u2014 inline status message.",
+      "props": {
+        "variant": {
+          "type": "'info'|'success'|'warning'|'destructive'",
+          "default": "info",
+          "required": false
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": true,
+      "protected": true,
+      "source_sha256": "2f6c0ca507dacd3802507656221e06382e4133a914263b94e3c93d628cc9b026",
+      "variant_note": "@param {'info'|'success'|'warning'|'destructive'} [props.variant='info']"
+    },
+    {
+      "name": "Skeleton",
+      "path": "@/components/ui/feedback.jsx",
+      "category": "feedback",
+      "description": "Alert \u2014 inline status message.",
+      "props": {
+        "variant": {
+          "type": "'info'|'success'|'warning'|'destructive'",
+          "default": "info",
+          "required": false
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "lines": {
+          "type": "number",
+          "default": "1",
+          "required": false
+        }
+      },
+      "children": true,
+      "protected": true,
+      "source_sha256": "2f6c0ca507dacd3802507656221e06382e4133a914263b94e3c93d628cc9b026",
+      "variant_note": "@param {'info'|'success'|'warning'|'destructive'} [props.variant='info']"
+    },
+    {
+      "name": "EmptyState",
+      "path": "@/components/ui/feedback.jsx",
+      "category": "feedback",
+      "description": "Alert \u2014 inline status message.",
+      "props": {
+        "variant": {
+          "type": "'info'|'success'|'warning'|'destructive'",
+          "default": "info",
+          "required": false
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "lines": {
+          "type": "number",
+          "default": "1",
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "action": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": true,
+      "protected": true,
+      "source_sha256": "2f6c0ca507dacd3802507656221e06382e4133a914263b94e3c93d628cc9b026",
+      "variant_note": "@param {'info'|'success'|'warning'|'destructive'} [props.variant='info']",
+      "examples": [
+        "<EmptyState title=\"No products\" description=\"Try another filter.\" action={<Button>Reset</Button>} />"
+      ]
+    },
+    {
+      "name": "ErrorState",
+      "path": "@/components/ui/feedback.jsx",
+      "category": "feedback",
+      "description": "Alert \u2014 inline status message.",
+      "props": {
+        "variant": {
+          "type": "'info'|'success'|'warning'|'destructive'",
+          "default": "info",
+          "required": false
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "lines": {
+          "type": "number",
+          "default": "1",
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "action": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "message": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "error": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "code": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "onRetry": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": true,
+      "protected": true,
+      "source_sha256": "2f6c0ca507dacd3802507656221e06382e4133a914263b94e3c93d628cc9b026",
+      "variant_note": "@param {'info'|'success'|'warning'|'destructive'} [props.variant='info']"
+    },
+    {
+      "name": "ErrorBoundary",
+      "path": "@/components/ui/feedback.jsx",
+      "category": "feedback",
+      "description": "Alert \u2014 inline status message.",
+      "props": {
+        "variant": {
+          "type": "'info'|'success'|'warning'|'destructive'",
+          "default": "info",
+          "required": false
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "lines": {
+          "type": "number",
+          "default": "1",
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "action": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "message": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "error": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "code": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "onRetry": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": true,
+      "protected": true,
+      "source_sha256": "2f6c0ca507dacd3802507656221e06382e4133a914263b94e3c93d628cc9b026",
+      "variant_note": "@param {'info'|'success'|'warning'|'destructive'} [props.variant='info']"
+    },
+    {
+      "name": "Tooltip",
+      "path": "@/components/ui/feedback.jsx",
+      "category": "feedback",
+      "description": "Alert \u2014 inline status message.",
+      "props": {
+        "variant": {
+          "type": "'info'|'success'|'warning'|'destructive'",
+          "default": "info",
+          "required": false
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "lines": {
+          "type": "number",
+          "default": "1",
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "action": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "message": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "error": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "code": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "onRetry": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "children": true,
+      "protected": true,
+      "source_sha256": "2f6c0ca507dacd3802507656221e06382e4133a914263b94e3c93d628cc9b026",
+      "variant_note": "@param {'info'|'success'|'warning'|'destructive'} [props.variant='info']"
+    },
+    {
+      "name": "Modal",
+      "path": "@/components/ui/feedback.jsx",
+      "category": "feedback",
+      "description": "Alert \u2014 inline status message.",
+      "props": {
+        "variant": {
+          "type": "'info'|'success'|'warning'|'destructive'",
+          "default": "info",
+          "required": false
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "lines": {
+          "type": "number",
+          "default": "1",
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "action": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "message": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "error": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "code": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "onRetry": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "open": {
+          "type": "boolean",
+          "required": true
+        },
+        "onClose": {
+          "type": "Function",
+          "required": true
+        },
+        "footer": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": true,
+      "protected": true,
+      "source_sha256": "2f6c0ca507dacd3802507656221e06382e4133a914263b94e3c93d628cc9b026",
+      "variant_note": "@param {'info'|'success'|'warning'|'destructive'} [props.variant='info']",
+      "examples": [
+        "<Modal open={open} onClose={close} title=\"Cart\">\u2026</Modal>"
+      ]
+    },
+    {
+      "name": "Dialog",
+      "path": "@/components/ui/feedback.jsx",
+      "category": "feedback",
+      "description": "Alert \u2014 inline status message.",
+      "props": {
+        "variant": {
+          "type": "'info'|'success'|'warning'|'destructive'",
+          "default": "info",
+          "required": false
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "lines": {
+          "type": "number",
+          "default": "1",
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "action": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "message": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "error": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "code": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "onRetry": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "open": {
+          "type": "boolean",
+          "required": true
+        },
+        "onClose": {
+          "type": "Function",
+          "required": true
+        },
+        "footer": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "confirmLabel": {
+          "type": "string",
+          "default": "Confirm",
+          "required": false
+        },
+        "onConfirm": {
+          "type": "Function",
+          "required": true
+        }
+      },
+      "children": true,
+      "protected": true,
+      "source_sha256": "2f6c0ca507dacd3802507656221e06382e4133a914263b94e3c93d628cc9b026",
+      "variant_note": "@param {'info'|'success'|'warning'|'destructive'} [props.variant='info']"
+    },
+    {
+      "name": "ToastRegion",
+      "path": "@/components/ui/feedback.jsx",
+      "category": "feedback",
+      "description": "Alert \u2014 inline status message.",
+      "props": {
+        "variant": {
+          "type": "'info'|'success'|'warning'|'destructive'",
+          "default": "info",
+          "required": false
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "lines": {
+          "type": "number",
+          "default": "1",
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "action": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "message": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "error": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "code": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "onRetry": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "open": {
+          "type": "boolean",
+          "required": true
+        },
+        "onClose": {
+          "type": "Function",
+          "required": true
+        },
+        "footer": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "confirmLabel": {
+          "type": "string",
+          "default": "Confirm",
+          "required": false
+        },
+        "onConfirm": {
+          "type": "Function",
+          "required": true
+        }
+      },
+      "children": true,
+      "protected": true,
+      "source_sha256": "2f6c0ca507dacd3802507656221e06382e4133a914263b94e3c93d628cc9b026",
+      "variant_note": "@param {'info'|'success'|'warning'|'destructive'} [props.variant='info']"
+    },
+    {
+      "name": "Toast",
+      "path": "@/components/ui/feedback.jsx",
+      "category": "feedback",
+      "description": "",
+      "props": {},
+      "children": false,
+      "protected": true,
+      "source_sha256": "2f6c0ca507dacd3802507656221e06382e4133a914263b94e3c93d628cc9b026"
+    },
+    {
+      "name": "Input",
+      "path": "@/components/ui/forms.jsx",
+      "category": "forms",
+      "description": "Input \u2014 single-line text control.",
+      "props": {
+        "label": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "hint": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "error": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "type": {
+          "type": "'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'",
+          "default": "text",
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "0919b0cbb85d62e1554babc42d9a5edb049151deea7cf61a606206f71af96394",
+      "examples": [
+        "<Input label=\"Email\" type=\"email\" value={email} onChange={e => setEmail(e.target.value)} error={errors.email} />"
+      ]
+    },
+    {
+      "name": "Textarea",
+      "path": "@/components/ui/forms.jsx",
+      "category": "forms",
+      "description": "Input \u2014 single-line text control.",
+      "props": {
+        "label": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "hint": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "error": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "type": {
+          "type": "'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'",
+          "default": "text",
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "0919b0cbb85d62e1554babc42d9a5edb049151deea7cf61a606206f71af96394"
+    },
+    {
+      "name": "Select",
+      "path": "@/components/ui/forms.jsx",
+      "category": "forms",
+      "description": "Input \u2014 single-line text control.",
+      "props": {
+        "label": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "hint": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "error": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "type": {
+          "type": "'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'",
+          "default": "text",
+          "required": false
+        },
+        "placeholder": {
+          "type": "string",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "0919b0cbb85d62e1554babc42d9a5edb049151deea7cf61a606206f71af96394"
+    },
+    {
+      "name": "Checkbox",
+      "path": "@/components/ui/forms.jsx",
+      "category": "forms",
+      "description": "Input \u2014 single-line text control.",
+      "props": {
+        "label": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "hint": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "error": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "type": {
+          "type": "'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'",
+          "default": "text",
+          "required": false
+        },
+        "placeholder": {
+          "type": "string",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "0919b0cbb85d62e1554babc42d9a5edb049151deea7cf61a606206f71af96394"
+    },
+    {
+      "name": "RadioGroup",
+      "path": "@/components/ui/forms.jsx",
+      "category": "forms",
+      "description": "Input \u2014 single-line text control.",
+      "props": {
+        "label": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "hint": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "error": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "type": {
+          "type": "'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'",
+          "default": "text",
+          "required": false
+        },
+        "placeholder": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "name": {
+          "type": "string",
+          "required": true
+        },
+        "value": {
+          "type": "string",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "0919b0cbb85d62e1554babc42d9a5edb049151deea7cf61a606206f71af96394"
+    },
+    {
+      "name": "Switch",
+      "path": "@/components/ui/forms.jsx",
+      "category": "forms",
+      "description": "Input \u2014 single-line text control.",
+      "props": {
+        "label": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "hint": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "error": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "type": {
+          "type": "'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'",
+          "default": "text",
+          "required": false
+        },
+        "placeholder": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "name": {
+          "type": "string",
+          "required": true
+        },
+        "value": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "checked": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "0919b0cbb85d62e1554babc42d9a5edb049151deea7cf61a606206f71af96394"
+    },
+    {
+      "name": "SearchInput",
+      "path": "@/components/ui/forms.jsx",
+      "category": "forms",
+      "description": "Input \u2014 single-line text control.",
+      "props": {
+        "label": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "hint": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "error": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "type": {
+          "type": "'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'",
+          "default": "text",
+          "required": false
+        },
+        "placeholder": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "name": {
+          "type": "string",
+          "required": true
+        },
+        "value": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "checked": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "0919b0cbb85d62e1554babc42d9a5edb049151deea7cf61a606206f71af96394"
+    },
+    {
+      "name": "FormField",
+      "path": "@/components/ui/forms.jsx",
+      "category": "forms",
+      "description": "Input \u2014 single-line text control.",
+      "props": {
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "hint": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "error": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "type": {
+          "type": "'text'|'email'|'password'|'number'|'search'|'tel'|'url'|'date'",
+          "default": "text",
+          "required": false
+        },
+        "placeholder": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "name": {
+          "type": "string",
+          "required": true
+        },
+        "value": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "checked": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "required": true
+        }
+      },
+      "children": true,
+      "protected": true,
+      "source_sha256": "0919b0cbb85d62e1554babc42d9a5edb049151deea7cf61a606206f71af96394"
+    },
+    {
+      "name": "ICON_NAMES",
+      "path": "@/components/ui/icons.jsx",
+      "category": "icons",
+      "description": "",
+      "props": {},
+      "children": false,
+      "protected": true,
+      "source_sha256": "e331f51eed9a4df7685d043be77d21dd0ca4b39af9d25995da216a73faa0a524"
+    },
+    {
+      "name": "Icon",
+      "path": "@/components/ui/icons.jsx",
+      "category": "icons",
+      "description": "Icon \u2014 a stroke SVG that inherits `currentColor`.",
+      "props": {
+        "props": {
+          "type": "object",
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "required": true
+        },
+        "size": {
+          "type": "number",
+          "default": "20",
+          "required": false
+        },
+        "strokeWidth": {
+          "type": "number",
+          "default": "1.75",
+          "required": false
+        },
+        "className": {
+          "type": "string",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "e331f51eed9a4df7685d043be77d21dd0ca4b39af9d25995da216a73faa0a524",
+      "examples": [
+        "<Icon name=\"cart\" size={18} />"
+      ]
+    },
+    {
+      "name": "Container",
+      "path": "@/components/ui/layout.jsx",
+      "category": "layout",
+      "description": "Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container \u2014 a centred, padded content column.",
+      "props": {
+        "width": {
+          "type": "'sm'|'md'|'lg'|'xl'",
+          "default": "lg",
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "94460ab4ef8892983685065068799972eedf6e08f9adff708dab35e91b441e8c"
+    },
+    {
+      "name": "Section",
+      "path": "@/components/ui/layout.jsx",
+      "category": "layout",
+      "description": "Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container \u2014 a centred, padded content column.",
+      "props": {
+        "width": {
+          "type": "'sm'|'md'|'lg'|'xl'",
+          "default": "lg",
+          "required": false
+        },
+        "size": {
+          "type": "'tight'|'normal'|'roomy'",
+          "default": "normal",
+          "required": false
+        },
+        "subtitle": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "id": {
+          "type": "string",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "94460ab4ef8892983685065068799972eedf6e08f9adff708dab35e91b441e8c"
+    },
+    {
+      "name": "Stack",
+      "path": "@/components/ui/layout.jsx",
+      "category": "layout",
+      "description": "Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container \u2014 a centred, padded content column.",
+      "props": {
+        "width": {
+          "type": "'sm'|'md'|'lg'|'xl'",
+          "default": "lg",
+          "required": false
+        },
+        "size": {
+          "type": "'tight'|'normal'|'roomy'",
+          "default": "normal",
+          "required": false
+        },
+        "subtitle": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "id": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "gap": {
+          "type": "number|string",
+          "default": "4",
+          "required": false
+        },
+        "divide": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "94460ab4ef8892983685065068799972eedf6e08f9adff708dab35e91b441e8c",
+      "examples": [
+        "<Stack gap={4}><h2>Title</h2><p>Body</p></Stack>"
+      ]
+    },
+    {
+      "name": "Row",
+      "path": "@/components/ui/layout.jsx",
+      "category": "layout",
+      "description": "Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container \u2014 a centred, padded content column.",
+      "props": {
+        "width": {
+          "type": "'sm'|'md'|'lg'|'xl'",
+          "default": "lg",
+          "required": false
+        },
+        "size": {
+          "type": "'tight'|'normal'|'roomy'",
+          "default": "normal",
+          "required": false
+        },
+        "subtitle": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "id": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "gap": {
+          "type": "number|string",
+          "default": "3",
+          "required": false
+        },
+        "divide": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "nowrap": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "94460ab4ef8892983685065068799972eedf6e08f9adff708dab35e91b441e8c"
+    },
+    {
+      "name": "Flex",
+      "path": "@/components/ui/layout.jsx",
+      "category": "layout",
+      "description": "Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container \u2014 a centred, padded content column.",
+      "props": {
+        "width": {
+          "type": "'sm'|'md'|'lg'|'xl'",
+          "default": "lg",
+          "required": false
+        },
+        "size": {
+          "type": "'tight'|'normal'|'roomy'",
+          "default": "normal",
+          "required": false
+        },
+        "subtitle": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "id": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "gap": {
+          "type": "number|string",
+          "default": "3",
+          "required": false
+        },
+        "divide": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "nowrap": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "94460ab4ef8892983685065068799972eedf6e08f9adff708dab35e91b441e8c"
+    },
+    {
+      "name": "Grid",
+      "path": "@/components/ui/layout.jsx",
+      "category": "layout",
+      "description": "Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container \u2014 a centred, padded content column.",
+      "props": {
+        "width": {
+          "type": "'sm'|'md'|'lg'|'xl'",
+          "default": "lg",
+          "required": false
+        },
+        "size": {
+          "type": "'tight'|'normal'|'roomy'",
+          "default": "normal",
+          "required": false
+        },
+        "subtitle": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "id": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "gap": {
+          "type": "number|string",
+          "default": "6",
+          "required": false
+        },
+        "divide": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "nowrap": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "min": {
+          "type": "number",
+          "default": "16",
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "94460ab4ef8892983685065068799972eedf6e08f9adff708dab35e91b441e8c",
+      "examples": [
+        "<Grid min={16} gap={6}>{items.map(i => <Card key={i.id} title={i.name} />)}</Grid>"
+      ]
+    },
+    {
+      "name": "Divider",
+      "path": "@/components/ui/layout.jsx",
+      "category": "layout",
+      "description": "Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container \u2014 a centred, padded content column.",
+      "props": {
+        "width": {
+          "type": "'sm'|'md'|'lg'|'xl'",
+          "default": "lg",
+          "required": false
+        },
+        "size": {
+          "type": "'tight'|'normal'|'roomy'",
+          "default": "normal",
+          "required": false
+        },
+        "subtitle": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "id": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "gap": {
+          "type": "number|string",
+          "default": "6",
+          "required": false
+        },
+        "divide": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "nowrap": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "min": {
+          "type": "number",
+          "default": "16",
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "94460ab4ef8892983685065068799972eedf6e08f9adff708dab35e91b441e8c"
+    },
+    {
+      "name": "Spacer",
+      "path": "@/components/ui/layout.jsx",
+      "category": "layout",
+      "description": "Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container \u2014 a centred, padded content column.",
+      "props": {
+        "width": {
+          "type": "'sm'|'md'|'lg'|'xl'",
+          "default": "lg",
+          "required": false
+        },
+        "size": {
+          "type": "'tight'|'normal'|'roomy'",
+          "default": "normal",
+          "required": false
+        },
+        "subtitle": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "id": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "gap": {
+          "type": "number|string",
+          "default": "6",
+          "required": false
+        },
+        "divide": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "nowrap": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "min": {
+          "type": "number",
+          "default": "16",
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "94460ab4ef8892983685065068799972eedf6e08f9adff708dab35e91b441e8c"
+    },
+    {
+      "name": "PageHeader",
+      "path": "@/components/ui/layout.jsx",
+      "category": "layout",
+      "description": "Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container \u2014 a centred, padded content column.",
+      "props": {
+        "width": {
+          "type": "'sm'|'md'|'lg'|'xl'",
+          "default": "lg",
+          "required": false
+        },
+        "size": {
+          "type": "'tight'|'normal'|'roomy'",
+          "default": "normal",
+          "required": false
+        },
+        "subtitle": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "id": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "gap": {
+          "type": "number|string",
+          "default": "6",
+          "required": false
+        },
+        "divide": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "nowrap": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "min": {
+          "type": "number",
+          "default": "16",
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "breadcrumb": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "94460ab4ef8892983685065068799972eedf6e08f9adff708dab35e91b441e8c"
+    },
+    {
+      "name": "Art",
+      "path": "@/components/ui/layout.jsx",
+      "category": "layout",
+      "description": "Resolve a spacing step (or free-form CSS length) to a CSS value. */ export function space(value) { if (value === undefined || value === null || value === false) return undefined if (typeof value === 'number') return `var(--space-${value})` return String(value) } function cx(...parts) { return parts.filter(Boolean).join(' ') } /** Container \u2014 a centred, padded content column.",
+      "props": {
+        "width": {
+          "type": "'sm'|'md'|'lg'|'xl'",
+          "default": "lg",
+          "required": false
+        },
+        "size": {
+          "type": "'tight'|'normal'|'roomy'",
+          "default": "normal",
+          "required": false
+        },
+        "subtitle": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "id": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "gap": {
+          "type": "number|string",
+          "default": "6",
+          "required": false
+        },
+        "divide": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "nowrap": {
+          "type": "boolean",
+          "default": null,
+          "required": false
+        },
+        "min": {
+          "type": "number",
+          "default": "16",
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "breadcrumb": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "hue": {
+          "type": "number",
+          "default": "220",
+          "required": false
+        },
+        "emoji": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "height": {
+          "type": "number|string",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "94460ab4ef8892983685065068799972eedf6e08f9adff708dab35e91b441e8c"
+    },
+    {
+      "name": "Navbar",
+      "path": "@/components/ui/navigation.jsx",
+      "category": "navigation",
+      "description": "Navbar \u2014 top application bar.",
+      "props": {
+        "brand": {
+          "type": "string",
+          "required": true
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "brandHref": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "ac294e206d879fca216a7825aa7569743793706c31dc924d0e7691698e42ca08",
+      "examples": [
+        "<Navbar brand=\"Shop\" links={[{label:'Home',href:'#',active:true}]} actions={<Button size=\"sm\">Cart</Button>} />"
+      ]
+    },
+    {
+      "name": "MobileNavigation",
+      "path": "@/components/ui/navigation.jsx",
+      "category": "navigation",
+      "description": "Navbar \u2014 top application bar.",
+      "props": {
+        "brand": {
+          "type": "string",
+          "required": true
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "brandHref": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "ac294e206d879fca216a7825aa7569743793706c31dc924d0e7691698e42ca08"
+    },
+    {
+      "name": "Sidebar",
+      "path": "@/components/ui/navigation.jsx",
+      "category": "navigation",
+      "description": "Navbar \u2014 top application bar.",
+      "props": {
+        "brand": {
+          "type": "string",
+          "required": true
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "brandHref": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "ac294e206d879fca216a7825aa7569743793706c31dc924d0e7691698e42ca08"
+    },
+    {
+      "name": "SidebarNavigation",
+      "path": "@/components/ui/navigation.jsx",
+      "category": "navigation",
+      "description": "Navbar \u2014 top application bar.",
+      "props": {
+        "brand": {
+          "type": "string",
+          "required": true
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "brandHref": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "ac294e206d879fca216a7825aa7569743793706c31dc924d0e7691698e42ca08"
+    },
+    {
+      "name": "Breadcrumb",
+      "path": "@/components/ui/navigation.jsx",
+      "category": "navigation",
+      "description": "Navbar \u2014 top application bar.",
+      "props": {
+        "brand": {
+          "type": "string",
+          "required": true
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "brandHref": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "ac294e206d879fca216a7825aa7569743793706c31dc924d0e7691698e42ca08"
+    },
+    {
+      "name": "Tabs",
+      "path": "@/components/ui/navigation.jsx",
+      "category": "navigation",
+      "description": "Navbar \u2014 top application bar.",
+      "props": {
+        "brand": {
+          "type": "string",
+          "required": true
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "brandHref": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "value": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "onChange": {
+          "type": "Function",
+          "default": null,
+          "required": false
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "ac294e206d879fca216a7825aa7569743793706c31dc924d0e7691698e42ca08",
+      "examples": [
+        "<Tabs value={tab} onChange={setTab} tabs={[{id:'all',label:'All'},{id:'done',label:'Done'}]} />"
+      ]
+    },
+    {
+      "name": "Pagination",
+      "path": "@/components/ui/navigation.jsx",
+      "category": "navigation",
+      "description": "Navbar \u2014 top application bar.",
+      "props": {
+        "brand": {
+          "type": "string",
+          "required": true
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "brandHref": {
+          "type": "React.ReactNode",
+          "default": null,
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "value": {
+          "type": "string",
+          "default": null,
+          "required": false
+        },
+        "onChange": {
+          "type": "Function",
+          "required": true
+        },
+        "page": {
+          "type": "number",
+          "required": true
+        },
+        "pages": {
+          "type": "number",
+          "required": true
+        }
+      },
+      "children": false,
+      "protected": true,
+      "source_sha256": "ac294e206d879fca216a7825aa7569743793706c31dc924d0e7691698e42ca08"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/actions.jsx",
+      "sha256": "c5c2d986049efb3e7eae2ec59186611c404ab621f4f800be93d7be2e2f593a34"
+    },
+    {
+      "path": "src/components/ui/charts.jsx",
+      "sha256": "d7b962f31e13a56853e4372d46fa406b3dab99c9d299a8b7d3edc996f843ae2c"
+    },
+    {
+      "path": "src/components/ui/commerce.jsx",
+      "sha256": "54be2b72ee11f04541a46833b3c4276e1912fe185a285982308d0dcdc8be9c11"
+    },
+    {
+      "path": "src/components/ui/data.jsx",
+      "sha256": "6cdb8aa17e7b502d44ad7eda3642f1065b8ee0362fae7427bb25ddc51498bcab"
+    },
+    {
+      "path": "src/components/ui/feedback.jsx",
+      "sha256": "2f6c0ca507dacd3802507656221e06382e4133a914263b94e3c93d628cc9b026"
+    },
+    {
+      "path": "src/components/ui/forms.jsx",
+      "sha256": "0919b0cbb85d62e1554babc42d9a5edb049151deea7cf61a606206f71af96394"
+    },
+    {
+      "path": "src/components/ui/icons.jsx",
+      "sha256": "e331f51eed9a4df7685d043be77d21dd0ca4b39af9d25995da216a73faa0a524"
+    },
+    {
+      "path": "src/components/ui/layout.jsx",
+      "sha256": "94460ab4ef8892983685065068799972eedf6e08f9adff708dab35e91b441e8c"
+    },
+    {
+      "path": "src/components/ui/navigation.jsx",
+      "sha256": "ac294e206d879fca216a7825aa7569743793706c31dc924d0e7691698e42ca08"
+    },
+    {
+      "path": "src/styles/tokens.css",
+      "sha256": "0d6da69a38734af5a7ccecec4d5a497ecb17fbe058ea1e2aa19c0f31c948ceaa"
+    }
+  ]
+}
