@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — BAD (sort never changes order)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1c2430; overflow-wrap: anywhere; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px; border-bottom: 1px solid #e4e7ee; }
+  main { padding: 16px; max-width: 1100px; }
+  h1 { font-size: 20px; margin: 0; }
+  input, select, button { padding: 8px 10px; border: 1px solid #cbd2dc; border-radius: 6px; font: inherit; background: #fff; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #3538cd; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .list > li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #eef1f5; list-style: none; }
+  .list { padding: 0; margin: 16px 0; }
+  .muted { color: #5b6478; font-size: 13px; }
+  .err { color: #d92d20; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eef1f5; font-size: 14px; }
+  th { cursor: pointer; background: #f7f8fb; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stat { border: 1px solid #e4e7ee; border-radius: 8px; padding: 12px; }
+  .stat b { display: block; font-size: 22px; }
+  .chart { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin: 16px 0; }
+  .chart div { flex: 1; background: #3538cd; border-radius: 4px 4px 0 0; }
+  .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { border: 1px solid #e4e7ee; border-radius: 8px; padding: 12px; }
+  .card h2 { font-size: 16px; margin: 4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Northwind Analytics</h1>
+  <nav aria-label="Sections"><a href="#">Overview</a> <a href="#">Products</a> <a href="#">Orders</a></nav>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><span>Revenue</span><b>$61,400</b></div>
+    <div class="stat"><span>Orders</span><b>1,208</b></div>
+    <div class="stat"><span>Customers</span><b>342</b></div>
+    <div class="stat"><span>Refund rate</span><b>1.2%</b></div>
+  </div>
+  <div class="chart" aria-label="Revenue by month">
+    <div style="height:40%"></div><div style="height:62%"></div><div style="height:55%"></div>
+    <div style="height:74%"></div><div style="height:88%"></div><div style="height:97%"></div>
+  </div>
+  <div class="row"><input id="search" type="search" placeholder="Search products" aria-label="Search products"></div>
+  <table>
+    <thead><tr><th data-col="0">Name</th><th data-col="1">Category</th><th data-col="2">Price</th><th data-col="3">Stock</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <p class="muted" id="empty" hidden>No products match</p>
+</main>
+<script>
+const rows = [
+  ['Ethiopian Roast','Coffee',14.5,12], ['Colombian Roast','Coffee',12,30],
+  ['Pour-Over','Equipment',38,4], ['Burr Grinder','Equipment',89,6],
+  ['Travel Mug','Lifestyle',21,25], ['Cupping Set','Lifestyle',45,3],
+];
+let sortCol = -1, dir = 1;
+const el = id => document.getElementById(id);
+function render() {
+  const q = el('search').value.toLowerCase();
+  let view = rows.filter(r => r[0].toLowerCase().includes(q));
+  if (sortCol >= 0) {
+    view = view.slice().sort((a, b) => (a[sortCol] > b[sortCol] ? 1 : -1) * dir);
+  }
+  el('tbody').innerHTML = view.map(r =>
+    `<tr><td>${r[0]}</td><td>${r[1]}</td><td>$${r[2].toFixed(2)}</td><td>${r[3]}</td></tr>`).join('');
+  el('empty').hidden = view.length > 0;
+}
+document.querySelectorAll('th').forEach(th => {
+  th.onclick = () => {
+    const col = Number(th.dataset.col);
+    if (col === sortCol) dir = -dir; else { sortCol = col; dir = 1; }
+    /* deliberately broken: the header is clickable but the order never changes */
+    dir = 1; sortCol = -1;
+    render();
+  };
+});
+function SORT(col) { /* the real sort happens in render via sortCol/dir */ }
+el('search').oninput = render;
+render();
+
+</script>
+</body>
+</html>

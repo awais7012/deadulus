@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — BAD (double counting)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1c2430; overflow-wrap: anywhere; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px; border-bottom: 1px solid #e4e7ee; }
+  main { padding: 16px; max-width: 1100px; }
+  h1 { font-size: 20px; margin: 0; }
+  input, select, button { padding: 8px 10px; border: 1px solid #cbd2dc; border-radius: 6px; font: inherit; background: #fff; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #3538cd; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .list > li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #eef1f5; list-style: none; }
+  .list { padding: 0; margin: 16px 0; }
+  .muted { color: #5b6478; font-size: 13px; }
+  .err { color: #d92d20; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eef1f5; font-size: 14px; }
+  th { cursor: pointer; background: #f7f8fb; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stat { border: 1px solid #e4e7ee; border-radius: 8px; padding: 12px; }
+  .stat b { display: block; font-size: 22px; }
+  .chart { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin: 16px 0; }
+  .chart div { flex: 1; background: #3538cd; border-radius: 4px 4px 0 0; }
+  .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { border: 1px solid #e4e7ee; border-radius: 8px; padding: 12px; }
+  .card h2 { font-size: 16px; margin: 4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Quick quiz</h1>
+  <span id="progress">Question 1 of 8</span>
+  <span id="score">Score: 0</span>
+</header>
+<main>
+  <section id="quiz">
+    <h2 id="qtext"></h2>
+    <div class="row" role="group" aria-label="Answers">
+      <button type="button" data-answer="A">A) First option</button>
+      <button type="button" data-answer="B">B) Second option</button>
+      <button type="button" data-answer="C">C) Third option</button>
+      <button type="button" data-answer="D">D) Fourth option</button>
+    </div>
+    <p class="muted" id="feedback"></p>
+    <div class="row"><button type="button" id="next" hidden>Next</button></div>
+  </section>
+  <section id="result" hidden>
+    <h2>Result</h2>
+    <p id="final"></p>
+    <button type="button" id="restart">Restart</button>
+  </section>
+</main>
+<script>
+const QUESTIONS = 8;
+let q = 0, score = 0, answered = false;
+const el = id => document.getElementById(id);
+function render() {
+  if (q >= QUESTIONS) {
+    el('quiz').hidden = true; el('result').hidden = false;
+    el('final').textContent = 'Final score: ' + score + ' of ' + QUESTIONS;
+    return;
+  }
+  el('quiz').hidden = false; el('result').hidden = true;
+  el('progress').textContent = 'Question ' + (q + 1) + ' of ' + QUESTIONS;
+  el('score').textContent = 'Score: ' + score;
+  el('qtext').textContent = 'Sample question ' + (q + 1) + '. Which answer is correct?';
+  answered = false;
+  for (const b of document.querySelectorAll('[data-answer]')) {
+    b.disabled = false;
+    b.className = '';
+  }
+  el('feedback').textContent = '';
+  el('next').hidden = true;
+}
+const ANSWER = (btn) => {
+  if (answered) { score += 1; el('score').textContent = 'Score: ' + score; return; return; }
+  answered = true;
+  const correct = btn.dataset.answer === 'A';
+  if (correct) score += 1;
+  el('feedback').textContent = correct ? 'Correct' : 'Wrong';
+  el('score').textContent = 'Score: ' + score;
+  el('next').hidden = false;
+  /* deliberately broken: the answers stay clickable, so a second click can count again */
+};
+document.querySelectorAll('[data-answer]').forEach(b => { b.onclick = () => ANSWER(b); });
+el('next').onclick = () => { q += 1; render(); };
+el('restart').onclick = () => { q = 0; score = 0; render(); };
+render();
+
+</script>
+</body>
+</html>

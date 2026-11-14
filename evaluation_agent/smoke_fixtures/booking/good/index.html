@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking — GOOD</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1c2430; overflow-wrap: anywhere; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px; border-bottom: 1px solid #e4e7ee; }
+  main { padding: 16px; max-width: 1100px; }
+  h1 { font-size: 20px; margin: 0; }
+  input, select, button { padding: 8px 10px; border: 1px solid #cbd2dc; border-radius: 6px; font: inherit; background: #fff; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #3538cd; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .list > li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #eef1f5; list-style: none; }
+  .list { padding: 0; margin: 16px 0; }
+  .muted { color: #5b6478; font-size: 13px; }
+  .err { color: #d92d20; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eef1f5; font-size: 14px; }
+  th { cursor: pointer; background: #f7f8fb; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stat { border: 1px solid #e4e7ee; border-radius: 8px; padding: 12px; }
+  .stat b { display: block; font-size: 22px; }
+  .chart { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin: 16px 0; }
+  .chart div { flex: 1; background: #3538cd; border-radius: 4px 4px 0 0; }
+  .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { border: 1px solid #e4e7ee; border-radius: 8px; padding: 12px; }
+  .card h2 { font-size: 16px; margin: 4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Fade &amp; Co</h1>
+  <span id="count">Bookings: 0</span>
+</header>
+<main>
+  <div class="row">
+    <input id="name" type="text" placeholder="Your name" aria-label="Your name">
+    <input id="date" type="date" aria-label="Date">
+    <select id="slot" aria-label="Time slot"><option value="">Slot</option><option>09:00</option><option>10:00</option></select>
+    <select id="service" aria-label="Service"><option value="">Service</option><option>Haircut</option><option>Shave</option></select>
+    <button type="button" id="book">Book</button>
+  </div>
+  <p class="err" id="err" hidden>Please enter a name before booking.</p>
+  <div class="row"><input id="search" type="search" placeholder="Search bookings" aria-label="Search bookings"></div>
+  <ul class="list" id="list"></ul>
+  <p class="muted" id="empty">No bookings yet</p>
+</main>
+<script>
+const state = [];
+let seq = 0;
+const el = id => document.getElementById(id);
+function render() {
+  const q = el('search').value.toLowerCase();
+  const rows = state.filter(b => b.name.toLowerCase().includes(q));
+  el('list').innerHTML = '';
+  for (const b of rows) {
+    const li = document.createElement('li');
+    li.innerHTML = `<span>${b.name}</span><span class="muted">${b.date} ${b.slot} ${b.service}</span>`;
+    const cancel = document.createElement('button');
+    cancel.textContent = 'Cancel';
+    cancel.onclick = () => { CANCEL(b.id); };
+    li.appendChild(cancel);
+    el('list').appendChild(li);
+  }
+  el('empty').hidden = state.length > 0;
+  el('count').textContent = 'Bookings: ' + state.length;
+}
+function CANCEL(id) {
+  const i = state.findIndex(b => b.id === id);
+  if (i >= 0) state.splice(i, 1);
+  render();
+}
+el('book').onclick = () => {
+  const name = el('name').value.trim();
+  if (!name) { el('err').hidden = false; el('name').focus(); return; }
+  el('err').hidden = true;
+  state.push({ id: ++seq, name, date: el('date').value || 'today',
+               slot: el('slot').value || '09:00', service: el('service').value || 'Haircut' });
+  el('name').value = '';
+  render();
+};
+el('search').oninput = render;
+state.push({ id: ++seq, name: 'Bilal Khan', date: '2026-12-01', slot: '10:00', service: 'Shave' });
+state.push({ id: ++seq, name: 'Sara Ali', date: '2026-12-02', slot: '11:00', service: 'Haircut' });
+render();
+
+</script>
+</body>
+</html>

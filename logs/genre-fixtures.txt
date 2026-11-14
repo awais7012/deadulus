@@ -1,0 +1,44 @@
+Genre checker fixtures (smoke_genre v1) — validated before any model run
+
+[OK ] booking/good: score=4/4 fail=- nf=-
+      BK1=PASS  {'rows': [2, 3], 'count': [2, 3], 'appeared': True}
+      BK2=PASS  {'rows': [3, 3], 'message': True}
+      BK3=PASS  {'rows': [3, 2], 'count': [3, 2], 'target': ['bilal', 'khan', '2026-12-01']}
+      BK4=PASS  {'query': 'Ali', 'rows': [2, 1, 2]}
+[OK ] booking/bad-cancel: score=3/4 fail=['BK3'] nf=-
+      BK1=PASS  {'rows': [2, 3], 'count': [2, 3], 'appeared': True}
+      BK2=PASS  {'rows': [3, 3], 'message': True}
+      BK3=FAIL  {'rows': [3, 3], 'count': [3, 3], 'target': ['bilal', 'khan', '2026-12-01']}
+      BK4=PASS  {'query': 'Khan', 'rows': [3, 1, 3]}
+[OK ] dashboard/good: score=4/4 fail=- nf=-
+      DB1=PASS  {'header': 'Name', 'before': ['Ethiopian Roast', 'Colombian Roast', 'Pour-Over', 'Burr Grinder'], 'after1': ['Burr Grinder', 'Colombian Roast', 'Cupping Set', 'Ethiopian Roast'], 'after2': ['Travel Mug', 'Pour-Over', 'Ethiopian Roast', 'Cupping Set'], 'changed': True, 'reversed': True}
+      DB2=PASS  {'query': 'Ethiopian', 'rows': [6, 1, 6]}
+      DB3=PASS  {'bars': 6, 'svgs': 0}
+      DB4=PASS  {'labels': ['Revenue', 'Orders', 'Customers', 'Refund']}
+[OK ] dashboard/bad-sort: score=3/4 fail=['DB1'] nf=-
+      DB1=FAIL  {'header': 'Name', 'before': ['Ethiopian Roast', 'Colombian Roast', 'Pour-Over', 'Burr Grinder'], 'after1': ['Ethiopian Roast', 'Colombian Roast', 'Pour-Over', 'Burr Grinder'], 'after2': ['Ethiopian Roast', 'Colombian Roast', 'Pour-Over', 'Burr Grinder'], 'changed': False, 'reversed': False}
+      DB2=PASS  {'query': 'Ethiopian', 'rows': [6, 1, 6]}
+      DB3=PASS  {'bars': 6, 'svgs': 0}
+      DB4=PASS  {'labels': ['Revenue', 'Orders', 'Customers', 'Refund']}
+[OK ] blog/good: score=4/4 fail=- nf=-
+      BL1=PASS  {'category': 'Design', 'cards': [6, 2, 6]}
+      BL2=PASS  {'cards': [6, 6], 'back_visible': True, 'opened': True}
+      BL3=PASS  {'empty_message': True}
+      BL4=PASS  {'cards': 6, 'asserted': 6}
+[OK ] blog/bad-empty: score=3/4 fail=['BL3'] nf=-
+      BL1=PASS  {'category': 'Design', 'cards': [6, 2, 6]}
+      BL2=PASS  {'cards': [6, 6], 'back_visible': True, 'opened': True}
+      BL3=FAIL  {'empty_message': False}
+      BL4=PASS  {'cards': 6, 'asserted': 6}
+[OK ] quiz/good: score=4/4 fail=- nf=-
+      QZ1=PASS  {'score': [0, 1], 'buttons': 4, 'gained': 1}
+      QZ2=PASS  {'score': [1, 1], 'prevented_by_disabled_controls': True}
+      QZ3=PASS  {'question': [(1, 8), (2, 8)]}
+      QZ4=PASS  {'question': (1, 8), 'score': 0, 'steps': 12}
+[OK ] quiz/bad-double: score=2/4 fail=['QZ1', 'QZ2'] nf=-
+      QZ1=FAIL  {'score': [0, 4], 'buttons': 4, 'gained': 4}
+      QZ2=FAIL  {'score': [4, 5], 'clicked': 3}
+      QZ3=PASS  {'question': [(1, 8), (2, 8)]}
+      QZ4=PASS  {'question': (1, 8), 'score': 0, 'steps': 12}
+
+8/8 fixture cases behaved as required

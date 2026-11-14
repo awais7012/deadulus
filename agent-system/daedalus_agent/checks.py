@@ -320,5 +320,33 @@ def run_smoke(dist_dir: Path, *, site_type: str, check_ids: list[str] | None = N
 
     if crud_version is None:
         crud_version = str((cfg.load_config().get("smoke") or {}).get("crud_version", "v1"))
-    return smoke_v2.run_smoke(Path(dist_dir), site_type=site_type, check_ids=check_ids,
+
+    # Daedalus 2.0: the genre checks (BK/DB/BL/QZ) live in their own versioned module. They are split
+    # out *before* smoke_v2 so that module keeps receiving exactly the ids it knows — no unknown id can
+    # inflate its denominator — and the two results are merged into one score with one denominator, so
+    # every arm on a task is measured on the same set of checks.
+    from evaluation_agent import smoke_genre
+    ids = list(check_ids) if check_ids is not None else None
+    base_ids, genre_ids = ids, []
+    if ids is not None:
+        genre_ids = [c for c in ids if c in smoke_genre.CHECKS]
+        base_ids = [c for c in ids if c not in smoke_genre.CHECKS]
+
+    base = smoke_v2.run_smoke(Path(dist_dir), site_type=site_type, check_ids=base_ids,
                               timeout_ms=timeout_ms, task_id=task_id, crud_version=crud_version)
+    if not genre_ids:
+        return base
+
+    extra = smoke_genre.run_smoke(Path(dist_dir), check_ids=genre_ids, timeout_ms=timeout_ms,
+                                  task_id=task_id, site_type=site_type)
+    merged_checks = {**base["checks"], **extra["checks"]}
+    applicable = len(merged_checks)
+    return {
+        "site_type": site_type,
+        "genre": extra.get("genre"),
+        "checks": merged_checks,
+        "applicable": applicable,
+        "score": base["score"] + extra["score"],
+        "not_found": sum(1 for v in merged_checks.values() if v == "NF" or v == "NOT_FOUND"),
+        "details": {**base["details"], **extra["details"]},
+    }

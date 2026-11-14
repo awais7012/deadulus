@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — GOOD</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1c2430; overflow-wrap: anywhere; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px; border-bottom: 1px solid #e4e7ee; }
+  main { padding: 16px; max-width: 1100px; }
+  h1 { font-size: 20px; margin: 0; }
+  input, select, button { padding: 8px 10px; border: 1px solid #cbd2dc; border-radius: 6px; font: inherit; background: #fff; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #3538cd; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .list > li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #eef1f5; list-style: none; }
+  .list { padding: 0; margin: 16px 0; }
+  .muted { color: #5b6478; font-size: 13px; }
+  .err { color: #d92d20; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eef1f5; font-size: 14px; }
+  th { cursor: pointer; background: #f7f8fb; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stat { border: 1px solid #e4e7ee; border-radius: 8px; padding: 12px; }
+  .stat b { display: block; font-size: 22px; }
+  .chart { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin: 16px 0; }
+  .chart div { flex: 1; background: #3538cd; border-radius: 4px 4px 0 0; }
+  .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { border: 1px solid #e4e7ee; border-radius: 8px; padding: 12px; }
+  .card h2 { font-size: 16px; margin: 4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Field Notes</h1>
+  <span id="count">Posts: 6</span>
+</header>
+<main>
+  <div class="row" role="group" aria-label="Categories">
+    <button type="button" data-cat="All">All</button>
+    <button type="button" data-cat="Engineering">Engineering</button>
+    <button type="button" data-cat="Design">Design</button>
+    <button type="button" data-cat="Research">Research</button>
+  </div>
+  <div class="row"><input id="search" type="search" placeholder="Search posts" aria-label="Search posts"></div>
+  <section id="index" class="cards">
+    <article class="card" data-post="0"><span class="muted">Engineering</span><h2>Designing for keyboard users</h2><p class="muted">2026-02-11 · Ayesha Rahman</p><p>Focus order is a feature. Here is how we test it without a mouse.</p><button type="button" class="open">Read post</button></article>
+    <article class="card" data-post="1"><span class="muted">Design</span><h2>A token pipeline that survives theming</h2><p class="muted">2026-02-04 · Hamza Iqbal</p><p>One set of variables, three themes, zero duplicated colours.</p><button type="button" class="open">Read post</button></article>
+    <article class="card" data-post="2"><span class="muted">Research</span><h2>What we measured about small models</h2><p class="muted">2026-01-28 · Ayesha Rahman</p><p>Five configurations, one clear winner, and a lot of failed runs.</p><button type="button" class="open">Read post</button></article>
+    <article class="card" data-post="3"><span class="muted">Design</span><h2>Empty states are not filler</h2><p class="muted">2026-01-22 · Sara Ali</p><p>The first screen a new user sees is the empty one. Design it first.</p><button type="button" class="open">Read post</button></article>
+    <article class="card" data-post="4"><span class="muted">Research</span><h2>Repair loops need evidence</h2><p class="muted">2026-01-15 · Hamza Iqbal</p><p>Re-sending the same error produces the same broken structure.</p><button type="button" class="open">Read post</button></article>
+    <article class="card" data-post="5"><span class="muted">Engineering</span><h2>Import paths, again</h2><p class="muted">2026-01-08 · Bilal Khan</p><p>Six unresolved imports, one cause: a file plan that was never delivered.</p><button type="button" class="open">Read post</button></article>
+  </section>
+  <p class="muted" id="empty" hidden>No posts match</p>
+  <section id="post" hidden>
+    <button type="button" id="back">Back to all posts</button>
+    <h2 id="post-title"></h2>
+    <p class="muted" id="post-meta"></p>
+    <p id="post-body"></p>
+  </section>
+</main>
+<script>
+const POSTS = [...document.querySelectorAll('[data-post]')].map(card => ({
+  el: card,
+  title: card.querySelector('h2').textContent,
+  cat: card.querySelector('.muted').textContent,
+  meta: card.querySelectorAll('.muted')[1].textContent,
+  body: card.querySelectorAll('p')[1].textContent,
+}));
+let category = 'All';
+const el = id => document.getElementById(id);
+function render() {
+  const q = el('search').value.toLowerCase();
+  let shown = 0;
+  for (const p of POSTS) {
+    const match = (category === 'All' || p.cat === category) && p.title.toLowerCase().includes(q);
+    p.el.hidden = !match;
+    if (match) shown += 1;
+  }
+  const none = shown === 0;
+  EMPTY(none);
+  el('count').textContent = 'Posts: ' + shown;
+}
+function EMPTY(none) { el('empty').hidden = !none; }
+document.querySelectorAll('[data-cat]').forEach(b => {
+  b.onclick = () => { category = b.dataset.cat; render(); };
+});
+el('search').oninput = render;
+for (const p of POSTS) {
+  p.el.querySelector('.open').onclick = () => {
+    el('index').hidden = true;
+    el('empty').hidden = true;
+    el('post').hidden = false;
+    el('post-title').textContent = p.title;
+    el('post-meta').textContent = p.meta;
+    el('post-body').textContent = p.body;
+  };
+}
+el('back').onclick = () => { el('post').hidden = true; el('index').hidden = false; render(); };
+render();
+
+</script>
+</body>
+</html>
