@@ -1,0 +1,241 @@
+// filepath: src/data.js
+```javascript
+const posts = [
+  {
+    id: 1,
+    title: "The Future of Web Development",
+    date: "2023-04-01",
+    author: "John Doe",
+    category: "Engineering",
+    excerpt: "Exploring the latest trends and technologies in web development.",
+    body: "Web development is constantly evolving, and it's exciting to see what the future holds. From the latest frameworks to new programming languages, there's always something new to learn."
+  },
+  {
+    id: 2,
+    title: "The Art of Design",
+    date: "2023-03-15",
+    author: "Jane Smith",
+    category: "Design",
+    excerpt: "Discovering the principles of design and how they can be applied to create visually appealing and user-friendly interfaces.",
+    body: "Design is not just about aesthetics; it's about creating experiences that are intuitive and enjoyable. By understanding the principles of design, we can create interfaces that are both functional and beautiful."
+  },
+  {
+    id: 3,
+    title: "The Science of Research",
+    date: "2023-02-20",
+    author: "Alice Johnson",
+    category: "Research",
+    excerpt: "Exploring the methods and techniques used in scientific research and how they can be applied to solve real-world problems.",
+    body: "Research is a critical part of any scientific endeavor. By using the right methods and techniques, we can gain valuable insights and develop new solutions to complex problems."
+  },
+  {
+    id: 4,
+    title: "The Power of React",
+    date: "2023-01-10",
+    author: "Bob Brown",
+    category: "Engineering",
+    excerpt: "Discovering the features and benefits of the popular JavaScript library, React.",
+    body: "React is a powerful JavaScript library for building user interfaces. With its component-based architecture and virtual DOM, it can help developers build complex applications with ease."
+  },
+  {
+    id: 5,
+    title: "The Beauty of Typography",
+    date: "2023-01-05",
+    author: "Charlie Davis",
+    category: "Design",
+    excerpt: "Exploring the principles of typography and how they can be used to create visually appealing and readable text.",
+    body: "Typography is an important aspect of design. By using the right fonts and styles, we can create text that is both aesthetically pleasing and easy to read."
+  },
+  {
+    id: 6,
+    title: "The Importance of Research",
+    date: "2023-01-01",
+    author: "David Evans",
+    category: "Research",
+    excerpt: "Exploring the importance of research in scientific and academic pursuits.",
+    body: "Research is essential for advancing knowledge and developing new solutions. By conducting thorough research, we can gain valuable insights and make meaningful contributions to our fields."
+  }
+];
+
+export default posts;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import posts from './data';
+
+const App = () => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedPost, setSelectedPost] = useState(null);
+
+  const filteredPosts = posts.filter(post => {
+    const titleMatch = post.title.toLowerCase().includes(searchTerm.toLowerCase());
+    const categoryMatch = selectedCategory === 'All' || post.category === selectedCategory;
+    return titleMatch && categoryMatch;
+  });
+
+  const handleSearchChange = (event) => {
+    setSearchTerm(event.target.value);
+  };
+
+  const handleCategoryChange = (event) => {
+    setSelectedCategory(event.target.value);
+  };
+
+  const handlePostClick = (id) => {
+    setSelectedPost(posts.find(post => post.id === id));
+  };
+
+  const handleBackClick = () => {
+    setSelectedPost(null);
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>My Blog</h1>
+        <p>Posts: {filteredPosts.length}</p>
+      </header>
+      <main className="main">
+        <div className="search-filter">
+          <input
+            type="text"
+            placeholder="Search..."
+            value={searchTerm}
+            onChange={handleSearchChange}
+          />
+          <select value={selectedCategory} onChange={handleCategoryChange}>
+            <option value="All">All</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Design">Design</option>
+            <option value="Research">Research</option>
+          </select>
+        </div>
+        {selectedPost ? (
+          <div className="post-detail">
+            <h2>{selectedPost.title}</h2>
+            <p>Author: {selectedPost.author}</p>
+            <p>Date: {selectedPost.date}</p>
+            <p>{selectedPost.body}</p>
+            <button onClick={handleBackClick}>Back</button>
+          </div>
+        ) : (
+          <div className="post-list">
+            {filteredPosts.map(post => (
+              <div key={post.id} className="post-card" onClick={() => handlePostClick(post.id)}>
+                <h3>{post.title}</h3>
+                <p>{post.date}</p>
+                <p>{post.author}</p>
+                <p>{post.excerpt}</p>
+                <p>{post.category}</p>
+              </div>
+            ))}
+            {filteredPosts.length === 0 && <p>No posts match</p>}
+          </div>
+        )}
+      </main>
+      <footer className="footer">
+        <p>&copy; 2023 My Blog</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  padding: 24px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.main {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-filter {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.search-filter input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-right: 16px;
+}
+
+.search-filter select {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.post-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.post-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+}
+
+.post-detail {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.footer {
+  padding: 24px;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+```

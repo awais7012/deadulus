@@ -1,0 +1,76 @@
+A1 checker pilot — verdicts measured with smoke_genre v1.2
+Pilot runs are excluded from every decision and every mean.
+
+=== dev-blog-1 trial-103.invalid-smoke  (agent-system/runs/PILOT/A1/dev-blog-1/trial-103.invalid-smoke/final/dist)
+=== dev-blog-1 trial-103.invalid-smoke  (agent-system/runs/PILOT/A1/dev-blog-1/trial-103.invalid-smoke/final/dist)
+  screenshot: logs/pilot-shots/dev-blog-1-trial-103.invalid-smoke-375.png
+  screenshot: logs/pilot-shots/dev-blog-1-trial-103.invalid-smoke-1280.png
+=== dev-booking-1 trial-101.invalid-smoke  (agent-system/runs/PILOT/A1/dev-booking-1/trial-101.invalid-smoke/final/dist)
+=== dev-booking-1 trial-101.invalid-smoke  (agent-system/runs/PILOT/A1/dev-booking-1/trial-101.invalid-smoke/final/dist)
+  screenshot: logs/pilot-shots/dev-booking-1-trial-101.invalid-smoke-375.png
+  screenshot: logs/pilot-shots/dev-booking-1-trial-101.invalid-smoke-1280.png
+=== dev-booking-1 trial-105  (agent-system/runs/PILOT/A1/dev-booking-1/trial-105/final/dist)
+=== dev-booking-1 trial-105  (agent-system/runs/PILOT/A1/dev-booking-1/trial-105/final/dist)
+  screenshot: logs/pilot-shots/dev-booking-1-trial-105-375.png
+  screenshot: logs/pilot-shots/dev-booking-1-trial-105-1280.png
+=== dev-dashboard-1 trial-102.invalid-smoke  (agent-system/runs/PILOT/A1/dev-dashboard-1/trial-102.invalid-smoke/final/dist)
+=== dev-dashboard-1 trial-102.invalid-smoke  (agent-system/runs/PILOT/A1/dev-dashboard-1/trial-102.invalid-smoke/final/dist)
+  screenshot: logs/pilot-shots/dev-dashboard-1-trial-102.invalid-smoke-375.png
+  screenshot: logs/pilot-shots/dev-dashboard-1-trial-102.invalid-smoke-1280.png
+=== dev-quiz-1 trial-104.invalid-smoke  (agent-system/runs/PILOT/A1/dev-quiz-1/trial-104.invalid-smoke/final/dist)
+=== dev-quiz-1 trial-104.invalid-smoke  (agent-system/runs/PILOT/A1/dev-quiz-1/trial-104.invalid-smoke/final/dist)
+  screenshot: logs/pilot-shots/dev-quiz-1-trial-104.invalid-smoke-375.png
+  screenshot: logs/pilot-shots/dev-quiz-1-trial-104.invalid-smoke-1280.png
+  score 8/9 nf=0 genre=blog
+    S1   PASS      {"console": [], "page": [], "failed": []}
+    S2   PASS      {"count": 3, "target": 3, "kind": "sections"}
+    S3   PASS      {"viewports": {"375": {"sw": 375, "iw": 375, "bw": 375}, "1280": {"sw": 1280, "iw": 1280, "bw": 1280}}, "offenders": []}
+    S4   PASS      {"clicked": 0, "page_errors": [], "err": null}
+    S5   PASS      {"snippets": [], "words": []}
+    BL1  FAIL      {"category": "Design", "clickable_control_found": false, "cards": [6, 6]}
+    BL2  PASS      {"cards": [6, 6], "back_visible": true, "opened": true}
+    BL3  PASS      {"empty_message": true}
+    BL4  PASS      {"cards": 6, "asserted": 6}
+
+  score 7/8 nf=0 genre=booking
+    S1   PASS      {"console": [], "page": [], "failed": []}
+    S2   PASS      {"count": 3, "target": 3, "kind": "sections"}
+    S3   PASS      {"viewports": {"375": {"sw": 375, "iw": 375, "bw": 359}, "1280": {"sw": 1280, "iw": 1280, "bw": 1264}}, "offenders": []}
+    S4   PASS      {"clicked": 1, "page_errors": [], "err": null}
+    S5   PASS      {"snippets": [], "words": []}
+    BK1  PASS      {"rows": [0, 1], "count": [0, 1], "appeared": true}
+    BK2  FAIL      {"rows": [1, 1], "message": false}
+    BK3  PASS      {"rows": [1, 0], "count": [1, 0], "target": ["ada", "lovelace", "-"]}
+
+  score 7/8 nf=0 genre=booking
+    S1   PASS      {"console": [], "page": [], "failed": []}
+    S2   PASS      {"count": 3, "target": 3, "kind": "sections"}
+    S3   PASS      {"viewports": {"375": {"sw": 375, "iw": 375, "bw": 359}, "1280": {"sw": 1280, "iw": 1280, "bw": 1264}}, "offenders": []}
+    S4   PASS      {"clicked": 1, "page_errors": [], "err": null}
+    S5   PASS      {"snippets": [], "words": []}
+    BK1  PASS      {"rows": [0, 1], "count": [0, 1], "appeared": true}
+    BK2  FAIL      {"rows": [1, 1], "message": false}
+    BK3  PASS      {"rows": [1, 0], "count": [1, 0], "target": ["ada", "lovelace", "-"]}
+
+  score 6/9 nf=0 genre=dashboard
+    S1   PASS      {"console": [], "page": [], "failed": []}
+    S2   PASS      {"count": 4, "target": 3, "kind": "sections"}
+    S3   PASS      {"viewports": {"375": {"sw": 375, "iw": 375, "bw": 359}, "1280": {"sw": 1280, "iw": 1280, "bw": 1264}}, "offenders": []}
+    S4   PASS      {"clicked": 3, "page_errors": [], "err": null}
+    S5   PASS      {"snippets": [], "words": []}
+    DB1  FAIL      "no table or row grid on the page (the task requires one)"
+    DB2  FAIL      "no table or row grid on the page (the task requires one)"
+    DB3  FAIL      {"bars": 0, "svgs": 0}
+    DB4  PASS      {"labels": ["Revenue", "Orders", "Customers", "Refund"]}
+
+  score 7/9 nf=0 genre=quiz
+    S1   PASS      {"console": [], "page": [], "failed": []}
+    S2   FAIL      {"count": 2, "target": 3, "kind": "sections"}
+    S3   PASS      {"viewports": {"375": {"sw": 375, "iw": 375, "bw": 375}, "1280": {"sw": 1280, "iw": 1280, "bw": 1280}}, "offenders": []}
+    S4   PASS      {"clicked": 5, "page_errors": [], "err": null}
+    S5   PASS      {"snippets": [], "words": []}
+    QZ1  PASS      {"score": [0, 1], "buttons": 4, "gained": 1, "scoring_button": 0}
+    QZ2  FAIL      {"score": [1, 2], "target": 0, "scoring_button": 0}
+    QZ3  PASS      {"question": [[6, 8], [7, 8]]}
+    QZ4  PASS      {"question": [1, 8], "score": 0, "steps": 0}
+

@@ -30,7 +30,7 @@ DASHBOARD = ["DB1", "DB2", "DB3", "DB4"]
 BLOG = ["BL1", "BL2", "BL3", "BL4"]
 QUIZ = ["QZ1", "QZ2", "QZ3", "QZ4"]
 CHECKS = BOOKING + DASHBOARD + BLOG + QUIZ
-VERSION = "v1.1"
+VERSION = "v1.2"
 
 GENRE_BY_TASK = {
     "dev-booking-1": "booking",
@@ -215,17 +215,37 @@ def _fill(page, attr: str, value: str) -> bool:
             return False
 
 
-def _select_first(page) -> bool:
-    """Set the first <select> to a real option so a required slot/service is filled."""
-    js = """() => {
-      const el = document.querySelector('select');
-      if (!el) return false;
-      if (el.options.length > 1) el.selectedIndex = 1;
-      el.dispatchEvent(new Event('change', { bubbles: true }));
-      return true;
-    }"""
+def _select_all(page) -> int:
+    """Set EVERY <select> to a real option.
+
+    A form with two selects (time and service) refuses while either is on its placeholder; filling only
+    the first made a correct app look broken in the pilot. Returns how many selects were set.
+    """
+    # Playwright's select_option dispatches the events React actually listens to; assigning
+    # selectedIndex in raw JS leaves a controlled component's state on the placeholder (measured).
+    n = 0
+    loc = page.locator("select")
+    for i in range(loc.count()):
+        sel = loc.nth(i)
+        try:
+            if sel.locator("option").count() > 1:
+                sel.select_option(index=1, timeout=1500)
+                n += 1
+        except Exception:
+            continue
+    page.wait_for_timeout(200)
+    return n
+
+
+def _fill_date(page) -> bool:
+    """Fill an empty date input with a valid date, as a user must before submitting."""
+    loc = page.locator("input[type=date]")
     try:
-        return bool(page.evaluate(js))
+        if loc.count() == 0:
+            return False
+        if not loc.first.input_value():
+            loc.first.fill("2026-12-05", timeout=1500)     # React-safe: native setter + events
+        return True
     except Exception:
         return False
 
@@ -242,7 +262,8 @@ def _booking(page, applicable, results, details):
             results["BK1"], details["BK1"] = NF, "no name input found"
         else:
             _fill(page, "data-genre-input", "Ada Lovelace")
-            _select_first(page)
+            _fill_date(page)
+            _select_all(page)
             ok = _click_text(page, r"^\s*(book|add|reserve|confirm)\b")
             after_rows = len(_rows(page))
             after_n = _num_after(page, count_re)
@@ -290,8 +311,14 @@ def _booking(page, applicable, results, details):
 
     if "BK4" in applicable:
         rows = _rows(page)
-        if len(rows) < 2 or not _search_input(page):
-            results["BK4"], details["BK4"] = NF, "needs two rows and a search box"
+        if len(rows) < 2:
+            results["BK4"], details["BK4"] = NF, "fewer than two rows to search"
+        elif not _search_input(page):
+            inputs = page.locator("input[type=text], input[type=search], input:not([type])").count()
+            results["BK4"] = FAIL if inputs == 0 else NF
+            details["BK4"] = {"textarea_or_input_count": inputs,
+                              "reason": "no search box" if inputs == 0
+                                        else "an unlabelled text input exists but nothing identifies it as search"}
         else:
             before = len(rows)
             fragment = rows[0].split()[1] if len(rows[0].split()) > 1 else rows[0][:4]
@@ -307,27 +334,76 @@ def _booking(page, applicable, results, details):
 # dashboard
 # --------------------------------------------------------------------------- #
 _TABLE_JS = """() => {
+  const clean = s => (s || '').replace(/\\s+/g, ' ').trim();
+  document.querySelectorAll('[data-genre-th]').forEach(e => e.removeAttribute('data-genre-th'));
+
+  const readRows = (rowEls) => rowEls
+    .map(r => [...r.children].map(c => clean(c.innerText).slice(0, 40)))
+    .filter(cells => cells.length >= 2);
+
+  document.querySelectorAll('[data-genre-table]').forEach(e => e.removeAttribute('data-genre-table'));
   const t = document.querySelector('table');
-  if (!t) return null;
-  const headers = [...t.querySelectorAll('thead th, tr:first-child th')].map(th => (th.innerText||'').trim());
-  const body = [...t.querySelectorAll('tbody tr')].filter(tr => tr.querySelectorAll('td').length);
+  if (t) {
+    t.setAttribute('data-genre-table', '1');
+    const ths = [...t.querySelectorAll('thead th, tr:first-child th')];
+    const body = [...t.querySelectorAll('tbody tr')].filter(tr => tr.querySelectorAll('td').length);
+    ths.forEach((th, i) => th.setAttribute('data-genre-th', String(i)));
+    return {
+      kind: 'table',
+      headers: ths.map(th => clean(th.innerText)),
+      rows: readRows(body),
+      sortables: ths.map((th, i) => ({ i, label: clean(th.innerText), clickable: true })),
+    };
+  }
+
+  // A grid of divs: the largest group of sibling elements that each hold >= 2 cells. The header row
+  // may live in the SAME container (first child) or in the container immediately BEFORE it — both are
+  // common (measured: the div-style dashboard fixture separates .thead from .tbody).
+  const rowsOf = (el) => [...el.children].filter(k => k.children.length >= 2);
+  const claimsTable = (el) => /table|grid|rows|datagrid/i.test(
+    (el.className || '') + ' ' + (el.id || '') + ' ' + (el.getAttribute('role') || ''));
+
+  let best = null;
+  for (const el of document.querySelectorAll('div, section, ul, ol, [role=table], [role=grid]')) {
+    const rows = rowsOf(el);
+    if (rows.length < 2 || rows.length !== el.children.length) continue;
+    const prev = el.previousElementSibling;
+    const prevIsHeader = !!(prev && prev.children.length >= 2 &&
+                            prev.children.length === rows[0].children.length);
+    // A row of cards is not a table: demand a matching header container or an explicit table hint.
+    if (!prevIsHeader && !claimsTable(el)) continue;
+    if (!best || rows.length > best.rows.length) best = { el, rows, prevIsHeader, prev };
+  }
+  if (!best) return null;
+
+  const headRow = best.prevIsHeader ? best.prev : best.rows[0];
+  const bodyRows = best.prevIsHeader ? best.rows : best.rows.slice(1);
+  if (bodyRows.length < 2) return null;
+
+  best.el.setAttribute('data-genre-table', '1');
+  const ths = [...headRow.children];
+  ths.forEach((th, i) => th.setAttribute('data-genre-th', String(i)));
   return {
-    headers,
-    rows: body.map(tr => [...tr.querySelectorAll('td')].map(td => (td.innerText||'').trim().slice(0, 40))),
-    sortables: [...t.querySelectorAll('thead th, tr:first-child th')].map((th, i) => ({
-      i, label: (th.innerText||'').trim(), clickable: !!th.querySelector('button,a') ||
-        ['pointer', 'default'].includes(getComputedStyle(th).cursor) || th.hasAttribute('onclick')
+    kind: 'grid',
+    headers: ths.map(th => clean(th.innerText)),
+    rows: readRows(bodyRows),
+    sortables: ths.map((th, i) => ({
+      i, label: clean(th.innerText),
+      clickable: !!th.querySelector('button,a,[role=button]') ||
+                 ['pointer'].includes(getComputedStyle(th).cursor) || th.hasAttribute('onclick'),
     })),
   };
 }"""
 
 
 def _dashboard(page, applicable, results, details):
-    table = page.evaluate(_TABLE_JS) if page.locator("table").count() else None
+    table = page.evaluate(_TABLE_JS)
 
     if "DB1" in applicable:
-        if not table or len(table["rows"]) < 2:
-            results["DB1"], details["DB1"] = NF, "no table with at least two rows"
+        if not table:
+            results["DB1"], details["DB1"] = FAIL, "no table or row grid on the page (the task requires one)"
+        elif len(table["rows"]) < 2:
+            results["DB1"], details["DB1"] = NF, "table has fewer than two rows to sort"
         else:
             order_before = [r[0] for r in table["rows"]]
             header = None
@@ -354,17 +430,19 @@ def _dashboard(page, applicable, results, details):
                                   "changed": bool(changed), "reversed": reversed_back}
 
     if "DB2" in applicable:
-        if not table or len(table["rows"]) < 2 or not _search_input(page):
-            results["DB2"], details["DB2"] = NF, "needs a table with two rows and a search box"
+        if not table:
+            results["DB2"], details["DB2"] = FAIL, "no table or row grid on the page (the task requires one)"
+        elif len(table["rows"]) < 2:
+            results["DB2"], details["DB2"] = NF, "table has fewer than two rows to filter"
+        elif not _search_input(page):
+            results["DB2"], details["DB2"] = FAIL, "no search box for the table"
         else:
-            before = len(table["rows"])
+            before = _count_rows(page) if _count_rows(page) is not None else len(table["rows"])
             fragment = table["rows"][0][0].split()[0] if table["rows"][0][0] else ""
             _fill(page, "data-genre-search", fragment)
-            narrowed = page.evaluate(_TABLE_JS)
-            n_narrowed = len((narrowed or {}).get("rows", [])) if narrowed else None
+            n_narrowed = _count_rows(page)
             _fill(page, "data-genre-search", "")
-            restored = page.evaluate(_TABLE_JS)
-            n_restored = len((restored or {}).get("rows", [])) if restored else None
+            n_restored = _count_rows(page)
             if not fragment:
                 results["DB2"], details["DB2"] = NF, "first row has no text to search for"
             else:
@@ -395,18 +473,40 @@ def _dashboard(page, applicable, results, details):
         }"""
         got = page.evaluate(js)
         ok = got["bars"] >= 3 or (got["svgs"] >= 1 and got["bars"] >= 1)
-        results["DB3"] = PASS if ok else (NF if got["svgs"] == 0 and got["bars"] == 0 else FAIL)
+        results["DB3"] = PASS if ok else FAIL
         details["DB3"] = got
 
     if "DB4" in applicable:
         text = _text(page)
         labels = [w for w in ("Revenue", "Orders", "Customers", "Refund") if re.search(w, text, re.IGNORECASE)]
-        results["DB4"] = PASS if len(labels) >= 4 else (NF if not labels else FAIL)
+        results["DB4"] = PASS if len(labels) >= 4 else FAIL
         details["DB4"] = {"labels": labels}
 
 
+_COUNT_ROWS_JS = """() => {
+  const el = document.querySelector('[data-genre-table]');
+  if (!el) return null;
+  if (el.tagName === 'TABLE') return el.querySelectorAll('tbody tr').length;
+  return [...el.children].filter(k => k.children.length >= 2).length;
+}"""
+
+
+def _count_rows(page) -> int | None:
+    """Rows in the detected table, counted from the tagged container.
+
+    Re-running the detector after a filter is wrong: a filtered table can have ONE row, and the
+    detector needs two to be sure it is looking at a table (measured: DB2 read `null` after its own
+    search narrowed the list).
+    """
+    try:
+        n = page.evaluate(_COUNT_ROWS_JS)
+        return None if n is None else int(n)
+    except Exception:
+        return None
+
+
 def _click_header(page, index: int) -> bool:
-    loc = page.locator("table thead th, table tr:first-child th").nth(index)
+    loc = page.locator(f"[data-genre-th='{index}']").first
     try:
         inner = loc.locator("button, a").first
         if inner.count():
@@ -452,7 +552,7 @@ def _blog(page, applicable, results, details):
     if "BL4" in applicable:
         n_cards, asserted = _cards(page), _num_after(page, count_re)
         if asserted is None:
-            results["BL4"], details["BL4"] = NF, "no 'Posts: N' header"
+            results["BL4"], details["BL4"] = FAIL, "no 'Posts: N' header (the task requires one)"
         else:
             results["BL4"] = PASS if n_cards >= asserted else FAIL
             details["BL4"] = {"cards": n_cards, "asserted": asserted}
@@ -464,16 +564,25 @@ def _blog(page, applicable, results, details):
             if re.search(candidate, _text(page), re.IGNORECASE):
                 label = candidate
                 break
-        if before < 2 or label is None:
-            results["BL1"], details["BL1"] = NF, "no category control and two cards"
+        if before < 2:
+            results["BL1"], details["BL1"] = NF, "fewer than two cards to filter"
+        elif label is None:
+            results["BL1"], details["BL1"] = FAIL, "no category labels at all"
         else:
             clicked = _click_text(page, rf"^\s*{label}\s*$")
             narrowed = _cards(page)
+            if not clicked:
+                # the labels are there but nothing is clickable: an inert filter is a failure.
+                # Record it and CONTINUE — returning here skipped BL2 and BL3 (measured).
+                results["BL1"] = FAIL
+                details["BL1"] = {"category": label, "clickable_control_found": False,
+                                  "cards": [before, narrowed]}
             restored_ok = _click_text(page, r"^\s*(all|everything)\s*$")
             restored = _cards(page)
-            results["BL1"] = PASS if (clicked and narrowed < before and restored_ok
-                                      and restored == before) else FAIL
-            details["BL1"] = {"category": label, "cards": [before, narrowed, restored]}
+            if "BL1" not in results:
+                results["BL1"] = PASS if (clicked and narrowed < before and restored_ok
+                                          and restored == before) else FAIL
+                details["BL1"] = {"category": label, "cards": [before, narrowed, restored]}
 
     if "BL2" in applicable:
         before = _cards(page)
@@ -488,8 +597,10 @@ def _blog(page, applicable, results, details):
             details["BL2"] = {"cards": [before, after], "back_visible": back_visible, "opened": opened}
 
     if "BL3" in applicable:
-        if _cards(page) == 0 or not _search_input(page):
-            results["BL3"], details["BL3"] = NF, "needs cards and a search box"
+        if _cards(page) == 0:
+            results["BL3"], details["BL3"] = NF, "no cards, so nothing can be filtered to empty"
+        elif not _search_input(page):
+            results["BL3"], details["BL3"] = FAIL, "no search box (the task requires one)"
         else:
             _fill(page, "data-genre-search", "zzzqqq not a real post")
             text = _text(page)
@@ -585,7 +696,7 @@ def _quiz(page, applicable, results, details):
         start = _score(page)
         n = _answer_buttons(page)
         if start is None or n == 0:
-            results["QZ1"], details["QZ1"] = NF, "no score or no A-D answer buttons"
+            results["QZ1"], details["QZ1"] = FAIL, "no score or no A-D answer buttons"
         else:
             clicked = 0
             for i in range(n):
@@ -606,7 +717,7 @@ def _quiz(page, applicable, results, details):
         before = _score(page)
         n = _answer_buttons(page)
         if before is None or n == 0:
-            results["QZ2"], details["QZ2"] = NF, "no score or no answer buttons"
+            results["QZ2"], details["QZ2"] = FAIL, "no score or no answer buttons"
         else:
             enabled = []
             for i in range(n):
@@ -680,7 +791,13 @@ def run_smoke(dist_dir, *, check_ids=None, timeout_ms: int = 9000, task_id: str 
         return {"site_type": site_type, "checks": {}, "applicable": 0, "score": 0,
                 "not_found": 0, "details": {}}
 
-    import smoke_v2  # the project's serve helper; no behaviour is taken from smoke_v2 itself
+    # The serve helper, imported the same two ways the rest of the project imports it: as part of the
+    # package (the harness path) or as a bare module (the fixture validators' path). Missing this made
+    # the pilot's smoke measurement raise inside the run, where it was swallowed (found by the pilot).
+    try:
+        from evaluation_agent import smoke_v2
+    except ImportError:
+        import smoke_v2
 
     with sync_playwright() as p:
         browser = p.chromium.launch()

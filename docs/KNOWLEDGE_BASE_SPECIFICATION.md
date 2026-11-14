@@ -1,6 +1,6 @@
 # Knowledge base specification
 
-**Status: complete for this stage — 59 entries (the researcher's ~60 cap). `performance` and `website_patterns` are deliberately empty; see §7.**
+**Status: complete for this stage — 58 entries (59 before PB-REACT-008 was merged into PB-REACT-001). `performance` and `website_patterns` are deliberately empty; see §7.**
 Location: `daedalus-knowledge/`. Storage: SQLite + FTS5 (stdlib only, no dependency, offline).
 
 ## 1. What this is (and what it is not)
@@ -26,7 +26,7 @@ Two further constraints come from the project's own measurements:
 |---|---|---|---|
 | `ui_ux_visual_design` | UI/UX and visual design | **5** | hierarchy, typography, colour, spacing, layout_composition, navigation, components, states, theming, genre_identity |
 | `responsive_design` | Responsive design | **7** | mobile_first, layout_mechanics, units, breakpoints, responsive_components, overflow, touch |
-| `react_architecture` | React architecture | **8** | composition, state_ownership, data_flow, hooks, effects, lists, file_organisation, errors_in_render |
+| `react_architecture` | React architecture | **7** | composition, state_ownership, data_flow, hooks, effects, lists, file_organisation, errors_in_render |
 | `application_logic` | Application logic and CRUD | **6** | create_read_update_delete, forms_validation, search_filter_sort, derived_state, persistence, commerce_flows, multi_step |
 | `error_handling` | Error handling and reliability | **5** | boundaries, async_failures, user_messaging, fallbacks_retry, logging, degradation |
 | `debugging` | Debugging and troubleshooting | **13** | imports_exports, jsx_syntax, runtime_errors, hooks_errors, build_vite, css_build, assets_network, state_bugs |
@@ -78,8 +78,8 @@ Integrity: no duplicate ids, no duplicate error signatures across entries, no du
 Provenance: `verified` requires `source_urls`; `measured` requires an `evidence` string.
 
 ```
-entries: 59 | by status: {verified: 29, measured: 25, convention: 5}
-error signatures: 49 | examples: 59 | subcategory coverage: 48/76
+entries: 58 | by status: {verified: 27, measured: 26, convention: 5}
+error signatures: 49 | examples: 58 | subcategory coverage: 47/76
 all entries valid
 ```
 

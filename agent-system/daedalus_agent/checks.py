@@ -349,4 +349,5 @@ def run_smoke(dist_dir: Path, *, site_type: str, check_ids: list[str] | None = N
         "score": base["score"] + extra["score"],
         "not_found": sum(1 for v in merged_checks.values() if v == "NF" or v == "NOT_FOUND"),
         "details": {**base["details"], **extra["details"]},
+        "raw": extra.get("raw", {}),      # every requested genre id, NOT_FOUND included
     }

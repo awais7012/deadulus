@@ -115,8 +115,15 @@ def _prepare_opts(args, config, task, *, client=None, runs_root=None, ledger=Non
         from .sandbox import ensure_node_modules_cache
         nm_cache = ensure_node_modules_cache()
     if runs_root is None:
-        runs_root = (_hosted_runs_root(config, args) if _backend(args) == "openrouter"
-                     else cfg.RUNS_DIR)
+        # An explicit --runs-root is honoured for local runs too: the checker-validation pilot writes
+        # to runs/PILOT/ so its runs can never pool with the experiment's (addendum 12, §2c).
+        explicit_root = getattr(args, "runs_root", None)
+        if explicit_root:
+            runs_root = Path(explicit_root).resolve()
+        elif _backend(args) == "openrouter":
+            runs_root = _hosted_runs_root(config, args)
+        else:
+            runs_root = cfg.RUNS_DIR
     if client is None:
         client = _client(config, args, ledger)
     return arms_mod.RunOpts(
@@ -145,7 +152,9 @@ def cmd_run(args) -> int:
         return 5
     print(f"\nstatus={rec['status']} passed={rec['passed']} "
           f"calls={rec['model_calls']} tools={rec['tool_actions']}")
-    print(f"run: {results_mod.trial_dir(cfg.RUNS_DIR, args.arm, task['id'], args.trial)}")
+    explicit = getattr(args, "runs_root", None)
+    root = Path(explicit).resolve() if explicit else cfg.RUNS_DIR
+    print(f"run: {results_mod.trial_dir(root, args.arm, task['id'], args.trial)}")
     return 0
 
 

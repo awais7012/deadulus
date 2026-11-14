@@ -134,13 +134,13 @@ export default function CheckoutBar({ total, onPay }) {
 
 ---
 
-## PB-CMP-003 — Put your own components in the application's folder
+## PB-CMP-003 — Put your own components in the zone the template reserves for them
 
 `component_usage` / `ownership_zones` · **MEASURED** · severity `medium` · framework `react` · applies to all
 
-**Principle.** Anything specific to this site - a checkout bar, a quiz card, a booking calendar - belongs in the app's own components folder, built from the library primitives.
+**Principle.** Anything specific to this site belongs in the model-owned zone — src/App.jsx, src/data/**, src/components/generated/** and your own stylesheet — never in the protected or controlled folders.
 
-**Why.** This keeps the boundary honest: the library stays generic and shared, and the app stays free to change without touching anything that other pages depend on. It is also what makes a later library upgrade safe.
+**Why.** The template reserves three zones: protected (src/components/ui/**), which the model must not write; controlled (src/components/shared/**), which may be imported but not edited; and model-owned, which is yours. Writing outside your zone is either refused or restored, and the attempt is counted, so it costs the run.
 
 **When it applies**
 - A component that only this site needs
@@ -149,36 +149,39 @@ export default function CheckoutBar({ total, onPay }) {
 - Anything you are tempted to add to the library
 
 **Implementation**
-1. Create one file per component in the app's own folder, named after the component.
-2. Import library primitives; keep the site-specific logic and copy here.
-3. Keep it presentational: pass data in, raise events out.
-4. If a pattern repeats across two or three sites, that is the signal to promote it to the library deliberately - not to edit the library mid-run.
+1. Write the page in src/App.jsx and the content in src/data/ (any file under src/data is yours).
+2. Put a component the page needs in src/components/generated/<Name>.jsx (one file per component).
+3. Import the library from '@/components/ui' and the shared helpers from '@/components/shared'; import nothing from the protected folders in order to change it.
+4. Keep site-specific styles in your own stylesheet (for example src/styles/app.css), using the design tokens.
 
 **Anti-patterns**
-- Adding a site-specific component to the shared library
-- Putting page data inside a reusable component
-- A component that fetches or writes storage while also rendering
-- Naming a file Component1.jsx
+- Editing or adding a file under src/components/ui/**
+- Writing into src/components/shared/** to adjust a hook or layout
+- Adding a site-specific component to the library folder
+- Replacing a library file with your own implementation of the same component
 
-**Example — App component built from primitives** (jsx)
+**Example — The model-owned zone, exactly as the template names it** (jsx)
 
 ```jsx
-// library/ui/QuizCard.jsx  (site-specific, added to the shared library)
+// src/components/ui/QuizCard.jsx  (protected: refused and restored)
 ```
 
 ```jsx
-// src/components/generated/QuizCard.jsx
+// src/components/generated/QuizCard.jsx  (yours)
 import { Card, Button, Stack, Badge } from '@/components/ui'
+export default function QuizCard({ q, onAnswer }) {
+  return <Card><Stack gap={3}><h2>{q.text}</h2><Button onClick={onAnswer}>Answer</Button></Stack></Card>
+}
 ```
 
 **Verification**
-- Site-specific components live outside the library path.
-- The library's protected hashes are unchanged after the run.
-- App components receive data through props.
+- Every file the run writes is under src/App.jsx, src/data/, src/components/generated/ or your own stylesheet.
+- No file under src/components/ui/** or src/components/shared/** is created, modified or deleted.
+- The harness's tamper counter stays at zero (a tampered run is invalid and scores 0).
 
 **Evidence.** The starter defines three zones (protected / controlled / model-owned) and verify_protection.py enforces the direction of imports; Stage 16's tamper events are the measured failure this prevents.
 
-**Retrieval keywords.** component, generated, app folder, ownership, zone, compose, custom, primitive
+**Retrieval keywords.** component, generated, zone, ownership, protected, app folder, compose, custom
 
 **Related.** PB-CMP-001, PB-REACT-001
 
@@ -286,7 +289,7 @@ import { Container, Section, Grid, Card, Button, Badge } from '@/components/ui'
 
 ## PB-CMP-006 — Reuse the shared hooks instead of re-implementing state logic
 
-`component_usage` / `composition` · **VERIFIED (cited)** · severity `medium` · framework `react` · applies to all, ecommerce, dashboard, tasks
+`component_usage` / `composition` · **MEASURED** · severity `medium` · framework `react` · applies to all, ecommerce, dashboard, tasks
 
 **Principle.** For carts, collections, filters, async work and disclosure state, use the provided hooks rather than writing that logic again.
 
@@ -330,10 +333,7 @@ function Cart() {
 - Async failures surface as visible state rather than unhandled rejections.
 - No shared hook file is modified.
 
-**Evidence.** The starter's shared hooks are unit-tested (11 passing tests for the pure helpers) and its component behaviour is asserted in a real browser; the measured cost of re-implementing is the 21 cart-related check failures in the error catalog.
-
-**Sources**
-- https://react.dev/learn
+**Evidence.** The starter's shared hooks are covered by unit tests (11 passing tests for the pure helpers) and the component behaviour is asserted in a real browser; the measured cost of re-implementing the same logic is the 14 cart-behaviour check failures in the error catalog (E-a 4 + E-b 10).
 
 **Retrieval keywords.** hook, reuse, usecart, usecollection, useasync, state logic, duplicate, shared
 
@@ -343,57 +343,58 @@ function Cart() {
 
 # Category: react_architecture  (6 entries)
 
-## PB-REACT-001 — Compose small components instead of configuring one large one
+## PB-REACT-001 — Default to one App.jsx and one data module; extract at three uses
 
-`react_architecture` / `composition` · **VERIFIED (cited)** · severity `medium` · framework `react` · applies to all
+`react_architecture` / `file_organisation` · **MEASURED** · severity `medium` · framework `react` · applies to all
 
-**Principle.** Build a screen from a handful of small components with narrow props, rather than one component with many flags.
+**Principle.** Start with src/App.jsx and one data file; create a separate component file only when the same markup is used three or more times, or when the file is genuinely large.
 
-**Why.** Every added boolean makes the component's states multiply, and a model that writes one large component tends to get its internal state tangled. Composition keeps each piece readable and testable, and it is what makes the protected library useful: you assemble pages from Card, Grid, Button rather than re-implementing them.
+**Why.** Every extra file is another import to resolve and another contract to keep consistent, and the measured corpus shows the cost: eight occurrences of importing a component that was never written, and six distinct unresolved relative paths. Extracting on the third use keeps a page readable without turning a small app into a file tree.
 
 **When it applies**
-- A component is growing past a screenful of props
-- You are adding a boolean that changes layout
-- The same markup block appears twice with different data
-- A section has a header, a body and a list
+- Starting any page or feature
+- The same markup block appears a second time
+- A single file is getting long
+- Deciding whether to create a components folder
 
 **Implementation**
-1. Split by responsibility, not by size: a card is one component, a grid of cards is another.
-2. Pass data as props and keep behavior in the parent that owns the data.
-3. Prefer composition (children, or a render prop for one slot) over a boolean that swaps layout.
-4. If a prop exists only to change what is rendered, it is probably a second component.
+1. Write src/App.jsx for the page and src/data.js for the content; export arrays of objects with stable ids.
+2. When the same markup block is used for the third time, turn it into a component in the same file as its first use.
+3. Move that component to src/components/generated/<Name>.jsx only when the file passes roughly 150 lines, or when a second page needs it.
+4. Keep the structure flat: no folder-per-component, and no subfolder more than one level deep.
 
 **Anti-patterns**
-- <ProductCard compact borderless showBadge badgeText onBadgeClick /> where each flag rewrites the internals
-- A 300-line component with five useState calls that all describe the same thing
-- Copy-pasting a markup block instead of extracting it
-- A single App.jsx that contains every section of the site
+- src/components/features/shop/cards/ProductCard/index.jsx for a single component
+- Splitting into five files before anything is used twice
+- Importing a component file that was never written
+- Mixing the data, the styles and the behaviour of several screens in one file
 
-**Example — Two components beat four flags** (jsx)
+**Example — One page and one data module until a third use appears** (jsx)
 
 ```jsx
-<Card variant="list" dense showHeader headerTitle="Recent" headerActions={<Button/>} scrollable />
+// five files for one page, and one import points at a file that was never written
+import ProductGrid from './components/catalog/ProductGrid/ProductGrid'
 ```
 
 ```jsx
-<Card title="Recent" actions={<Button />}>
-  <Stack gap={3}>{items.map(i => <Row key={i.id} item={i} />)}</Stack>
-</Card>
+// src/data.js
+export const products = [{ id: 'p1', name: 'Roast', price: 14.5 }]
+
+// src/App.jsx
+import { products } from './data.js'
+export default function App() { return <ul>{products.map(p => <li key={p.id}>{p.name}</li>)}</ul> }
 ```
 
 **Verification**
-- Count the boolean props on each component: more than two suggests a split.
-- Each component's props describe data, not presentation modes.
-- The page reads as a list of sections, each one importable on its own.
+- No import path contains more than one '../'.
+- No file exists that is imported from nowhere.
+- Every extracted component is used at least three times (or its file is over ~150 lines).
 
-**Evidence.** React documentation on composition and thinking in React; the measured A2 diagnosis records that multi-file coordination, not component size, was the failure - so the guidance here is to split by responsibility and keep it shallow.
+**Evidence.** error-catalog.md junior-mistake #5 (8 occurrences of importing a component that was never emitted) and the six distinct unresolved relative-path targets; a2-diagnosis.md records multi-file coordination as the A2 failure mode.
 
-**Sources**
-- https://react.dev/learn
+**Retrieval keywords.** file, structure, folder, organisation, extract, component, data module, split, import
 
-**Retrieval keywords.** component, composition, props, split, boolean, small components, children, reuse
-
-**Related.** PB-REACT-008, PB-DBG-011
+**Related.** PB-DBG-002, PB-DBG-011, PB-CMP-005
 
 ---
 
@@ -443,10 +444,10 @@ function Catalogue({ products }) {
 - Type in the search box: only the catalogue subtree re-renders.
 - No setter is passed more than two levels deep.
 
-**Evidence.** React documentation on state placement ("state is isolated to the component instance that owns it").
+**Evidence.** react.dev, "Sharing state between components": the page's guidance is that state belongs to the closest common ancestor of the components that need it, which is the rule this entry states in its own words.
 
 **Sources**
-- https://react.dev/learn
+- https://react.dev/learn/sharing-state-between-components
 
 **Retrieval keywords.** state, ownership, lift, prop drilling, rerender, usestate, context, parent
 
@@ -501,7 +502,7 @@ const total = items.reduce((n, i) => n + (i.price ?? 0) * (i.quantity ?? 1), 0) 
 **Evidence.** React documentation on avoiding redundant state; this project measured the consequence in the cart checks (E-a/E-b, 14 occurrences) where a displayed counter did not follow the mutated list.
 
 **Sources**
-- https://react.dev/learn
+- https://react.dev/learn/choosing-the-state-structure
 
 **Retrieval keywords.** derived state, compute, total, count, duplicate state, usememo, filter, recompute
 
@@ -554,11 +555,64 @@ const total = items.reduce((n, i) => n + (i.price ?? 0) * (i.quantity ?? 1), 0) 
 **Evidence.** React documentation on rendering lists (keys must be stable and unique among siblings).
 
 **Sources**
-- https://react.dev/learn
+- https://react.dev/learn/rendering-lists
 
 **Retrieval keywords.** key, list, map, index, identity, reorder, delete, warning
 
 **Related.** PB-APP-002, PB-REACT-001
+
+---
+
+## PB-REACT-004 — Make inputs controlled and keep one source of truth per field
+
+`react_architecture` / `state_ownership` · **VERIFIED (cited)** · severity `medium` · framework `react` · applies to all
+
+**Principle.** Every input's value comes from state and every change writes back to that state; never mix controlled and uncontrolled inputs for the same data.
+
+**Why.** An uncontrolled input drifts from the state it is supposed to represent, which produces the confusing class of bugs where validation and display disagree. Controlled inputs also make validation, reset and error messages straightforward because the value is always available.
+
+**When it applies**
+- Any <input>, <textarea> or <select> the app reads
+- Search boxes that drive a filter
+- Forms with validation or a submit action
+- Inputs that must be reset after submit
+
+**Implementation**
+1. Hold one state object for a form (or one value per field) and pass value + onChange.
+2. Convert numbers with Number() at the boundary rather than trusting the string.
+3. For a select, bind value on the select, not selected on the options.
+4. After a successful submit, reset the state explicitly so the field clears.
+
+**Anti-patterns**
+- value={name} with no onChange (the field becomes read-only and warns)
+- defaultValue plus later reading form.elements for the truth
+- Read-only fields implemented as disabled inputs with no name
+- Resetting by manipulating the DOM instead of the state
+
+**Example — Value and setter travel together** (jsx)
+
+```jsx
+<input id="t" />   // later: document.getElementById('t').value
+```
+
+```jsx
+const [title, setTitle] = useState('')
+<Input id="t" value={title} onChange={e => setTitle(e.target.value)} />
+```
+
+**Verification**
+- Type and immediately read the state in a render: they always match.
+- No React warning about a value prop without an onChange.
+- Submitting resets the field to its initial state.
+
+**Evidence.** React documentation on controlled components; the project's form checks exercise the same path (a submitted value must appear in the rendered list).
+
+**Sources**
+- https://react.dev/reference/react-dom/components/input
+
+**Retrieval keywords.** input, controlled, form, state, value, onchange, uncontrolled, reset
+
+**Related.** PB-APP-003, PB-REACT-003
 
 ---
 
@@ -612,61 +666,10 @@ export function useCollection(seed = []) {
 **Evidence.** React documentation on reusing logic with custom hooks (each call gets isolated state).
 
 **Sources**
-- https://react.dev/learn
+- https://react.dev/learn/reusing-logic-with-custom-hooks
 
 **Retrieval keywords.** hook, custom hook, usecallback, share, logic, usestate, module scope
 
 **Related.** PB-REACT-002, PB-APP-006
-
----
-
-## PB-REACT-008 — Keep the file structure shallow and each file to one job
-
-`react_architecture` / `file_organisation` · **MEASURED** · severity `medium` · framework `react` · applies to all
-
-**Principle.** Prefer a few flat files with obvious names over a deep folder tree, and give each file one responsibility.
-
-**Why.** Every extra directory level is another chance to get a relative path wrong - the measured corpus contains six distinct unresolved-import targets and a run that shipped only its entry file. A shallow structure also means a reader can see the whole app at once.
-
-**When it applies**
-- Deciding whether to create a components folder
-- Naming a new file
-- A file passing 200 lines
-- Adding a subfolder inside a subfolder
-
-**Implementation**
-1. Aim for src/App.jsx, src/data.js and a handful of components in the same directory.
-2. Name the file after the one thing it exports (ProductCard.jsx exports ProductCard).
-3. Keep data in its own module so components stay presentational.
-4. Only introduce a subfolder when there are genuinely many files of one kind.
-
-**Anti-patterns**
-- src/components/features/shop/cards/ProductCard/index.jsx for a single component
-- Importing a file that was never written
-- A file that exports three unrelated helpers and two components
-- Mixing data, styles and behaviour in one large file
-
-**Example — Shallow, obvious, complete** (jsx)
-
-```jsx
-src/components/features/catalog/ProductGrid/ProductGrid.jsx
-// imported as '../../components/features/catalog/ProductGrid/ProductGrid'
-```
-
-```jsx
-src/ProductGrid.jsx
-// imported as './ProductGrid.jsx'
-```
-
-**Verification**
-- No import path contains more than one '../'.
-- Every file name matches its default export.
-- The build's transformed-module count is close to the number of files you wrote.
-
-**Evidence.** error-catalog.md junior-mistake #5 (8 occurrences of importing a component that was never emitted) and the six unresolved relative-import targets: both are symptoms of a deep or undelivered file plan.
-
-**Retrieval keywords.** file, structure, folder, organisation, path, import, shallow, naming
-
-**Related.** PB-DBG-002, PB-DBG-011
 
 ---

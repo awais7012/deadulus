@@ -20,7 +20,7 @@ OUT = HERE.parent / "docs" / "KB-SAMPLE-FOR-REVIEW.md"
 SAMPLE = {
     "component_usage": ["PB-CMP-001", "PB-CMP-002", "PB-CMP-003", "PB-CMP-004", "PB-CMP-005", "PB-CMP-006"],
     "react_architecture": ["PB-REACT-001", "PB-REACT-002", "PB-REACT-003", "PB-REACT-006",
-                           "PB-REACT-007", "PB-REACT-008"],
+                           "PB-REACT-004", "PB-REACT-007"],
 }
 
 HEADER = """# Knowledge base — sample for review

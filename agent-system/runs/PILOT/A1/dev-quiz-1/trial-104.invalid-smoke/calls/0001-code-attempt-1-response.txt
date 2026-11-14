@@ -1,0 +1,178 @@
+// filepath: src/data.js
+```javascript
+export const questions = [
+  {
+    id: 1,
+    question: "What is the capital of Peru?",
+    answers: ["A) Lima", "B) Bogota", "C) Mexico City", "D) Rio de Janeiro"],
+    correctAnswer: "A) Lima"
+  },
+  {
+    id: 2,
+    question: "Which planet is closest to the Sun?",
+    answers: ["A) Earth", "B) Venus", "C) Mars", "D) Mercury"],
+    correctAnswer: "D) Mercury"
+  },
+  {
+    id: 3,
+    question: "Who wrote 'To Kill a Mockingbird'?",
+    answers: ["A) Harper Lee", "B) Jane Austen", "C) Mark Twain", "D) Ernest Hemingway"],
+    correctAnswer: "A) Harper Lee"
+  },
+  {
+    id: 4,
+    question: "What is the chemical symbol for water?",
+    answers: ["A) H2O", "B) CO2", "C) O2", "D) NaCl"],
+    correctAnswer: "A) H2O"
+  },
+  {
+    id: 5,
+    question: "Which country is the largest producer of coffee?",
+    answers: ["A) Brazil", "B) Colombia", "C) Vietnam", "D) Indonesia"],
+    correctAnswer: "A) Brazil"
+  },
+  {
+    id: 6,
+    question: "What is the tallest mammal?",
+    answers: ["A) Giraffe", "B) Elephant", "C) Hippopotamus", "D) Blue Whale"],
+    correctAnswer: "D) Blue Whale"
+  },
+  {
+    id: 7,
+    question: "Who painted the Mona Lisa?",
+    answers: ["A) Leonardo da Vinci", "B) Vincent van Gogh", "C) Pablo Picasso", "D) Claude Monet"],
+    correctAnswer: "A) Leonardo da Vinci"
+  },
+  {
+    id: 8,
+    question: "What is the largest desert in the world?",
+    answers: ["A) Sahara Desert", "B) Gobi Desert", "C) Arabian Desert", "D) Atacama Desert"],
+    correctAnswer: "A) Sahara Desert"
+  }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { questions } from './data';
+
+const App = () => {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [score, setScore] = useState(0);
+  const [showResult, setShowResult] = useState(false);
+
+  const handleAnswer = (answer) => {
+    if (answer === questions[currentQuestion].correctAnswer) {
+      setScore(score + 1);
+    }
+    setCurrentQuestion(currentQuestion + 1);
+  };
+
+  const handleNext = () => {
+    setCurrentQuestion(currentQuestion + 1);
+  };
+
+  const handleRestart = () => {
+    setCurrentQuestion(0);
+    setScore(0);
+    setShowResult(false);
+  };
+
+  if (showResult) {
+    return (
+      <div className="container">
+        <h1>Quiz Result</h1>
+        <p>Final Score: {score}</p>
+        <button onClick={handleRestart}>Restart</button>
+      </div>
+    );
+  }
+
+  if (currentQuestion >= questions.length) {
+    setShowResult(true);
+    return null;
+  }
+
+  return (
+    <div className="container">
+      <header>
+        <h1>Question {currentQuestion + 1} of {questions.length}</h1>
+        <p>Score: {score}</p>
+      </header>
+      <main>
+        <p>{questions[currentQuestion].question}</p>
+        <button onClick={() => handleAnswer(questions[currentQuestion].answers[0])}>A) {questions[currentQuestion].answers[0]}</button>
+        <button onClick={() => handleAnswer(questions[currentQuestion].answers[1])}>B) {questions[currentQuestion].answers[1]}</button>
+        <button onClick={() => handleAnswer(questions[currentQuestion].answers[2])}>C) {questions[currentQuestion].answers[2]}</button>
+        <button onClick={() => handleAnswer(questions[currentQuestion].answers[3])}>D) {questions[currentQuestion].answers[3]}</button>
+      </main>
+      {currentQuestion < questions.length - 1 && <button onClick={handleNext}>Next</button>}
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+main {
+  margin-bottom: 24px;
+}
+
+button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:active {
+  background-color: var(--primary);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+```

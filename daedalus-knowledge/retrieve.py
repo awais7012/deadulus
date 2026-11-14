@@ -142,6 +142,35 @@ ERROR_CLASS_TERMS = {
 }
 
 
+# --------------------------------------------------------------------------- #
+# file-structure advice must never contradict itself inside one prompt
+# --------------------------------------------------------------------------- #
+# Exactly one entry is the authority on where code goes. Until the 001/008 merge the corpus carried
+# two entries with different advice (one said "split into small components", the other "one file per
+# component"), and a prompt containing both would tell the model to do two incompatible things.
+STRUCTURE_AUTHORITY = "PB-REACT-001"
+# Entries that also discuss files and are compatible with the authority, with the stance they state.
+STRUCTURE_STANCE = {
+    "PB-REACT-001": "single-file default; extract at three uses; move to src/components/generated only when large or shared",
+    "PB-DBG-002": "resolve a relative import against the importing file",
+    "PB-DBG-011": "ship every file you import, in the same answer",
+    "PB-CMP-003": "write only in the model-owned zone",
+    "PB-CMP-005": "use few components, consistently",
+}
+# Pairs that must never appear together (id, id, reason). Empty after the merge; the guard stays so a
+# future entry cannot reintroduce the conflict unnoticed.
+FORBIDDEN_PAIRS: list[tuple[str, str, str]] = []
+
+
+def structure_conflicts(ids: list[str]) -> list[str]:
+    """Reasons the retrieved set gives contradictory file-structure advice (empty when it does not)."""
+    found = [reason for a, b, reason in FORBIDDEN_PAIRS if a in ids and b in ids]
+    authorities = [i for i in ids if i == STRUCTURE_AUTHORITY]
+    if len(authorities) > 1:                                   # unreachable with a set, kept explicit
+        found.append(f"{len(authorities)} structural authorities in one block")
+    return found
+
+
 @dataclass
 class Retrieved:
     id: str
@@ -231,7 +260,8 @@ def _signature_hits(con: sqlite3.Connection, text: str, limit: int) -> list[sqli
 def retrieve(query: str = "", *, db: Path | str = DB, site_type: str | None = None,
              framework: str | None = None, category: str | None = None, stage: str | None = None,
              error_class: str | None = None, error_text: str | None = None, limit: int = 5,
-             budget_tokens: int | None = None, log: bool = True) -> RetrievalResult:
+             budget_tokens: int | None = None, log: bool = True,
+             exclude_categories: list[str] | None = None) -> RetrievalResult:
     """Retrieve the most relevant entries for a task, a stage or a failure."""
     t0 = time.monotonic()
     con = _connect(db)
@@ -251,6 +281,7 @@ def retrieve(query: str = "", *, db: Path | str = DB, site_type: str | None = No
         elif stage and stage in STAGE_CATEGORIES:
             allowed_categories = STAGE_CATEGORIES[stage]
 
+        excluded = set(exclude_categories or [])
         fts = _fts_query(expanded)
         weights = ", ".join(str(w) for w in BM25_WEIGHTS)
         rows = con.execute(
@@ -265,6 +296,8 @@ def retrieve(query: str = "", *, db: Path | str = DB, site_type: str | None = No
         # metadata filters as predicates: excluded, not merely demoted
         filtered = []
         for r in rows:
+            if excluded and r["category"] in excluded:
+                continue
             if allowed_categories and r["category"] not in allowed_categories:
                 continue
             if framework and con.execute(

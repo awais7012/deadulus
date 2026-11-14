@@ -1,5 +1,5 @@
 Genre checker on BUILT React apps — real pipeline (npm build + check_react + checks)
-smoke_genre v1.1
+smoke_genre v1.2
 
 [OK ] booking/semantic: genre={'BK1': 'PASS', 'BK2': 'PASS', 'BK3': 'PASS', 'BK4': 'PASS'} failing=- nf=- s_checks_failing=-
        BK1 detail: {"rows": [2, 3], "count": [2, 3], "appeared": true}
@@ -23,7 +23,9 @@ smoke_genre v1.1
        DB2 detail: {"query": "Ethiopian", "rows": [6, 1, 6]}
        DB3 detail: {"bars": 6, "svgs": 0}
        DB4 detail: {"labels": ["Revenue", "Orders", "Customers", "Refund"]}
-[OK ] dashboard/div: genre={'DB3': 'PASS', 'DB4': 'PASS'} failing=- nf=- s_checks_failing=['S2']
+[OK ] dashboard/div: genre={'DB1': 'PASS', 'DB2': 'PASS', 'DB3': 'PASS', 'DB4': 'PASS'} failing=- nf=- s_checks_failing=['S2']
+       DB1 detail: {"header": "name", "before": ["Ethiopian Roast", "Colombian Roast", "Pour-Over", "Burr Grinder"], "after1": ["Burr Grinder", "Colombian Roast", "Cupping Set", "Ethiopian Roast"], "after2": ["Travel Mu
+       DB2 detail: {"query": "Ethiopian", "rows": [6, 1, 6]}
        DB3 detail: {"bars": 6, "svgs": 0}
        DB4 detail: {"labels": ["Revenue", "Orders", "Customers", "Refund"]}
        S detail: {"S2": {"count": 1, "target": 3, "kind": "sections"}}
@@ -66,14 +68,3 @@ smoke_genre v1.1
        QZ4 detail: {"question": [1, 8], "score": 0, "steps": 7}
 
 12/12 React fixture cases behaved as required
-
-PROBE — the four genre check sets against stored A1 outputs from adjacent genres
-Expectation: a feature that is absent must be NOT_FOUND, never FAIL.
-
-  A1/dev-portfolio-1/t1        booking: P0/F0/N4  dashboard: P0/F0/N4  blog: P0/F0/N4  quiz: P0/F0/N4
-  A1/dev-portfolio-1/t2        booking: P0/F0/N4  dashboard: P0/F0/N4  blog: P0/F0/N4  quiz: P0/F0/N4
-  A1/dev-landing-1/t1          booking: P0/F0/N4  dashboard: P0/F0/N4  blog: P0/F0/N4  quiz: P0/F0/N4
-  A1/dev-tasks-1/t1            booking: P0/F0/N4  dashboard: P0/F0/N4  blog: P0/F0/N4  quiz: P0/F0/N4
-  A1/dev-lms-1/t1              booking: P0/F0/N4  dashboard: P0/F0/N4  blog: P0/F0/N4  quiz: P0/F0/N4
-  A1/dev-ecom-V2/t1            booking: P0/F0/N4  dashboard: P0/F0/N4  blog: P0/F0/N4  quiz: P0/F0/N4
-

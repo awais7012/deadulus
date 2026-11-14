@@ -35,7 +35,7 @@ def genre():
 
 
 def test_genre_check_ids_are_versioned_and_stable(genre):
-    assert genre.VERSION == "v1.1"
+    assert genre.VERSION == "v1.2"
     assert genre.CHECKS == genre.BOOKING + genre.DASHBOARD + genre.BLOG + genre.QUIZ
     assert len(genre.CHECKS) == 16
     assert len(set(genre.CHECKS)) == 16

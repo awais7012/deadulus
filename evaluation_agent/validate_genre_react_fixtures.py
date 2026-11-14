@@ -126,8 +126,10 @@ def fixtures_mode() -> int:
             lines.append(f"[BAD] {genre}/{case}: build/gate failed at {res['stage']}: {res.get('error_text', '')[:200]}")
             failures += 1
             continue
-        failing = {c for c, v in res["genre_checks"].items() if v == "FAIL"}
-        nf = {c for c, v in res["genre_checks"].items() if v == "NOT_FOUND"}
+        raw = res["smoke"].get("raw") or res["genre_checks"]
+        failing = {c for c, v in raw.items() if v == "FAIL"}
+        nf = {c for c, v in raw.items() if v == "NOT_FOUND"}
+        # every genre check must actually run on a correct fixture: a NOT_FOUND would otherwise hide
         ok = failing == set(expected or set()) and not nf
         s_fail = {c: v for c, v in res["s_checks"].items() if v != "PASS"}
         mark = "OK " if ok else "BAD"

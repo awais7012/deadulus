@@ -122,6 +122,107 @@ base check **S2** (which asks for three landmarks) on all four div-style fixture
 property of div-only markup, it applies identically to every arm, and `smoke_v2` is frozen — so it is
 reported, not changed.
 
+### 2a-iii. Checker-validation pilot (A1 only, excluded from everything)
+
+Before the 48-run panel, the nine-check measurement is exercised **once per new task on real model
+output** — because a checker that has only ever seen hand-written fixtures is not yet evidence.
+
+| | |
+|---|---|
+| arm | **A1 only** (the incumbent, unchanged) |
+| cells | one run each on `dev-booking-1`, `dev-dashboard-1`, `dev-blog-1`, `dev-quiz-1` |
+| seeds | **101, 102, 103, 104** — the trial number is the seed, and these are deliberately **not** trials 1–3 |
+| location | `--runs-root agent-system/runs/PILOT` → `runs/PILOT/A1/<task>/trial-10x/` |
+| status | **excluded from every decision, every mean, every table and every figure.** They do not live under `runs/A1/`, so no reporting tool can pick them up; they are evidence about the *instrument*, not about an arm. |
+
+After the four runs the pilot prints, per run: the verdicts of `S1–S5` and of the four genre checks; the
+built screenshots at **375 px and 1280 px** with their paths; and, for any check whose verdict disagrees
+with a human reading of that page, **which check and why**.
+
+**If any check disagrees with a human reading**, only `smoke_genre` may change (to **v1.2**), all **20
+fixtures** (12 React + 8 static) must be re-validated, and this addendum must be updated and re-hashed
+before the panel starts. The experiment does not run against an instrument that a human has contradicted.
+
+### 2a-iv. Checker defects the pilot found (smoke_genre → v1.2)
+
+The pilot ran A1 once per new task and then measured the artifacts. Five defects became visible only
+against real model output; each was fixed in the **checker** (never in a fixture), and all **20
+fixtures** (12 React + 8 static) were re-validated afterwards: **20/20**.
+
+| # | defect, with what it did to a human's reading | fix |
+|---|---|---|
+| 1 | **the smoke measurement raised inside the run** (`import smoke_v2` failed when the module is imported as `evaluation_agent.smoke_genre`), and `_finalize` recorded `None` — a valid run looked unmeasured | dual import (package or bare module); `_finalize` now records **`smoke_error`** on the run so this can never be silent again |
+| 2 | **a correct app looked broken**: BK1 filled only the first select and left "Select service" on its placeholder, so the app legitimately refused the booking | every `<select>` and an empty date input are filled with **real Playwright interactions** (raw `value` assignment does not reach React state) |
+| 3 | **an absent feature scored as neutral**: a dashboard with no table and no chart measured **6/6**, because a missing element returned NOT_FOUND and was dropped from the denominator | inside a **confirmed genre**, an artefact the task requires but that is absent is now **FAIL**; NOT_FOUND is kept only for the wrong-genre gate and for checks whose precondition a previous failing check failed to create (no rows to cancel) |
+| 4 | **a legitimate div grid read as "no table"**: DB1/DB2 demanded a `<table>` element | generic detection: a `<table>` **or** a row grid (a container of repeated rows, with a matching header container or an explicit table/grid role or class). A **row of cards is explicitly not a table** — the stat cards were being sorted as if they were products |
+| 5 | **a filtered table became "no table"**: DB2 re-ran the detector after its own search narrowed the list to one row, which needs two rows to recognise a table | rows are counted from the **tagged container** (`data-genre-table`), so a filter that leaves one row still measures correctly |
+
+**Pilot verdicts after v1.2** (A1, one run per task; screenshots at 375 and 1280 px in `logs/pilot-shots/`,
+full table in `logs/pilot-report.txt`):
+
+| task | score | what a human would say | verdicts |
+|---|---|---|---|
+| `dev-blog-1` | **8/9** | the page works; the category row is inert text, not a filter | `BL1` FAIL (no clickable category control), `BL2`/`BL3`/`BL4` PASS |
+| `dev-booking-1` | **7/8** | add and cancel work; an empty name is refused **without a message**; there is no identifiable search box | `BK1` PASS, `BK3` PASS, `BK2` FAIL, `BK4` NOT_FOUND |
+| `dev-dashboard-1` | **6/9** | only stat cards exist — no product table, no chart, no search | `DB4` PASS, `DB1`/`DB2`/`DB3` FAIL |
+| `dev-quiz-1` | **7/9** | answering the same question twice does increase the score; the page has two landmarks | `QZ1`/`QZ3`/`QZ4` PASS, `QZ2` FAIL, `S2` FAIL |
+
+Every remaining verdict agrees with the page as read by hand. Two notes are recorded rather than
+"fixed": `BK4` returns NOT_FOUND because a text box exists that nothing identifies as search (an
+ambiguous element is not a failure), and `S2` fails a page with two landmarks (rule-true, and not
+arm-neutral — see below).
+
+**S2 is not arm-neutral — recorded here deliberately.** `S2` asks for three landmarks (`section`,
+`header`, `footer`, `main`, `article`, `nav`). An arm whose components render landmarks gets it for
+free; a hand-written page that uses plain `div`s does not (measured: all four div-style fixtures lose
+S2 while passing every genre check). So S2 **favours arms whose components render landmarks** — which
+includes `D2_TEMPLATE_LITE`, whose library does. It is therefore reported per arm but must never be read
+as a pure quality signal, and a comparison that turns on S2 alone is not a design-quality result.
+`smoke_v2` is frozen, so this is disclosed rather than changed.
+
+### 3a. What the model actually reads (fixed before the run)
+
+**One renderer, hashed.** Only `daedalus_knowledge.render.render_model_facing` produces knowledge text,
+and every arm that injects entries uses it. It emits: the **principle**, at most **three do-steps**, at
+most **two don'ts**, and the **right** snippet clipped to **six lines**. It never emits the rationale,
+the evidence, the verification steps, the source URLs, the retrieval keywords, the related ids, or the
+wrong example — those are for the researcher, and a wrong/right pair invites copying (the measured
+lesson of arm T).
+
+```
+render_model_facing sha256: 3208d3f43cad5e1d32a82d0a9fa5db24b1d124e30131e171b58da5aabc29dd81
+```
+
+**Cost, measured over the 58 entries:** mean **186.5** tokens per entry (median 181), so the
+1600-token budget holds about **8** entries at the mean and **10** if the shortest are
+chosen. The arm's retrieval limit is 5, which always fits.
+
+**Retrieval policy.** `component_usage` entries are **excluded** from `D2_KB` (that arm has no component
+library, so "import from '@/components/ui'" would be advice it cannot follow) and **included** in
+`D2_KB_TEMPLATE_LITE` (which has the library). The exclusion is a SQL predicate — excluded entries are
+never returned, not merely ranked lower. A test asserts both directions.
+
+**One structure rule, no contradictions.** `PB-REACT-001` and `PB-REACT-008` said different things about
+files and were merged into a single entry: *default to `src/App.jsx` + one data module; extract a
+component at the third use, keep it in the same file until it is large or shared, and move it to
+`src/components/generated/` only then.* The "single App.jsx" anti-pattern was removed (it contradicted
+the default). The corpus is **58 entries**; `PB-REACT-001` is the only structural authority, and
+`retrieve.structure_conflicts()` runs on every assembled prompt — a prompt with contradictory
+file-structure advice raises instead of being sent.
+
+**Provenance corrections.** Entries now cite the specific react.dev page they use
+(`/learn/thinking-in-react`, `/learn/sharing-state-between-components`, `/learn/choosing-the-state-structure`,
+`/learn/rendering-lists`, `/learn/reusing-logic-with-custom-hooks`, `/learn/updating-objects-in-state`) rather
+than `/learn`; the quoted sentence in `PB-REACT-002` was replaced with a paraphrase of what the page
+actually argues; `PB-CMP-006` is relabelled **measured** (its evidence is the library's own tests, not a
+documentation claim); and the cart counts are reconciled against `error-catalog-draft.csv`:
+**14 cart-behaviour occurrences (E-a 4 + E-b 10)**, with E-c's 7 price-format occurrences counted
+separately because they assert formatting, not cart arithmetic.
+
+**`PB-CMP-003` states the write zones** exactly as the template enforces them: protected
+(`src/components/ui/**`, never written), controlled (`src/components/shared/**`, imported only), and
+model-owned (`src/App.jsx`, `src/data/**`, `src/components/generated/**`, your own stylesheet).
+
 ### 2b. Run panel
 
 **All four arms on all four cells, 3 trials = 48 runs.** A1 is re-run here on purpose: its stored numbers

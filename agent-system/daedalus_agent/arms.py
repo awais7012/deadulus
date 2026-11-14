@@ -700,6 +700,7 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
     # Stage 9a: MEASUREMENT-ONLY smoke for the arms that do not gate on it (B, D, A1, A2).
     # It never changes the status/valid flags; it only records the numbers.
     measure = None
+    smoke_error = None
     if opts.arm in BASELINE_ARMS and (project / "dist" / "index.html").exists():
         try:
             measure = checks_mod.run_smoke(project / "dist", site_type=state.route["site_type"],
@@ -711,9 +712,12 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
                          not_found=measure["not_found"], results=measure["checks"],
                          measurement=True)
         except Exception as exc:
+            # Visible on the record, not only in the trace: a smoke measurement that raised must never
+            # look like "this arm was not measured" when it is read from trial.json (the Stage 15
+            # import bug and the pilot's own v1.1 import bug were both invisible this way).
+            smoke_error = f"{type(exc).__name__}: {exc}"
             tracer.event("note", agent="controller", context_id="ctx-main", stage="final",
-                         message="smoke_measurement_failed",
-                         error=f"{type(exc).__name__}: {exc}")
+                         message="smoke_measurement_failed", error=smoke_error)
 
     if measure is not None:
         smoke_score, smoke_applicable = measure["score"], measure["applicable"]
@@ -796,6 +800,7 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
             "smoke_fraction": smoke_fraction,
             "smoke_pass": smoke_pass,
             "smoke_not_found": smoke_not_found,
+            "smoke_error": smoke_error,
             "model_calls": state.budgets.model_calls,
             "tool_actions": state.budgets.tool_actions,
             "repair_rounds": result.repair_rounds,
