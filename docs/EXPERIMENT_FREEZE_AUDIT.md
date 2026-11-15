@@ -13,7 +13,7 @@ execution occurred. Written 2026-11-15 on `feature/daedalus-2-architecture`.
 | branch | `feature/daedalus-2-architecture` |
 | HEAD at start of this task | `421920e1dd82d806a51feb1f36b290d03aa7ee9f` |
 | working tree at start | clean except the pre-existing untracked `runner/serve_domain.py` |
-| HEAD at end | the freeze commit recorded in `PANEL-FREEZE.json`'s repository block and in §8 below |
+| HEAD at end | `b1446dee069f7d61b87ef0649bcb94e6fea28146` — the freeze commit (this document's follow-up records it; the manifest was built from `421920e`, the state it audited) |
 
 **Commit ancestry, established from git rather than from the report.** The task named `992d142` as the
 remediation commit and the readiness report also referenced `421920e`. Both were checked:
@@ -162,8 +162,8 @@ in the frozen protocol without being reachable from the primary path.
 
 * **Authorized on the evidence above:** all 14 gates PASS, and `PANEL-FREEZE.json` exists with a verified
   checksum.
-* **Commit:** the freeze artifacts are committed on `feature/daedalus-2-architecture` (hash recorded in
-  §1 and in the manifest's repository block); nothing was pushed.
+* **Commit:** the freeze artifacts are committed on `feature/daedalus-2-architecture` as
+  **`b1446de`**, on top of `421920e` (the state the manifest was built from). Nothing was pushed.
 * **Execution:** per the researcher's amendment 2, execution is authorized **because** every gate passed.
   The audit closes by recording that, at the moment of freezing, **zero** model calls, arms, pilots and
   panel runs had occurred; the freeze itself performs none. Execution, if it proceeds, is reported
