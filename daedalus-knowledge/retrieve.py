@@ -15,6 +15,17 @@ Three methods, in this order of trust:
 Metadata filters (site type, framework, category, stage, error class) are applied as SQL predicates,
 so irrelevant knowledge is excluded rather than merely ranked lower - the point of the whole engine.
 
+Two properties this engine must have, both added after measurement rather than by inspection
+(amendment 14, decisions D1 and the leakage control):
+
+* **Relevance ordering.** Keyword matches are ordered by their own BM25 score (`ASC`, then by id for
+  determinism) *before* top-k truncation. Without an `ORDER BY`, SQLite returned FTS5 matches in
+  `playbooks` rowid order, i.e. insertion order, so the best-scoring entry could never reach the prompt.
+* **Leakage control.** An entry marked `dev_tuned` was derived from a development task's own checks or
+  pilot behaviour; a primary experimental arm must never retrieve one, because that would restate the
+  task rather than supply engineering knowledge. `allow_dev_tuned=False` is the default, and it is a
+  predicate (the row is excluded), not a demotion.
+
 Every call writes one row to `retrieval_logs` (query, method, returned ids, scores, limit, context
 size, latency) so retrieval quality is auditable from the database, not from memory.
 
@@ -162,6 +173,25 @@ STRUCTURE_STANCE = {
 FORBIDDEN_PAIRS: list[tuple[str, str, str]] = []
 
 
+_DEV_TUNED: dict[str, set[str]] = {}
+
+
+def dev_tuned_ids(db: Path | str = DB) -> set[str]:
+    """The ids marked `dev_tuned` (derived from a development task's own checks). Cached per database."""
+    key = str(db)
+    if key not in _DEV_TUNED:
+        con = _connect(db)
+        try:
+            _DEV_TUNED[key] = {r["id"] for r in con.execute("SELECT id FROM playbooks WHERE dev_tuned=1")}
+        finally:
+            con.close()
+    return _DEV_TUNED[key]
+
+
+def entry_is_dev_tuned(entry_id: str, db: Path | str = DB) -> bool:
+    return entry_id in dev_tuned_ids(db)
+
+
 def structure_conflicts(ids: list[str]) -> list[str]:
     """Reasons the retrieved set gives contradictory file-structure advice (empty when it does not)."""
     found = [reason for a, b, reason in FORBIDDEN_PAIRS if a in ids and b in ids]
@@ -261,7 +291,8 @@ def retrieve(query: str = "", *, db: Path | str = DB, site_type: str | None = No
              framework: str | None = None, category: str | None = None, stage: str | None = None,
              error_class: str | None = None, error_text: str | None = None, limit: int = 5,
              budget_tokens: int | None = None, log: bool = True,
-             exclude_categories: list[str] | None = None) -> RetrievalResult:
+             exclude_categories: list[str] | None = None,
+             allow_dev_tuned: bool = False) -> RetrievalResult:
     """Retrieve the most relevant entries for a task, a stage or a failure."""
     t0 = time.monotonic()
     con = _connect(db)
@@ -287,15 +318,19 @@ def retrieve(query: str = "", *, db: Path | str = DB, site_type: str | None = No
         rows = con.execute(
             f"""SELECT p.id, p.title, p.category, p.subcategory, p.principle, p.implementation,
                        p.rationale, p.when_to_apply, p.anti_patterns, p.verification,
+                       p.dev_tuned,
                        round(bm25(playbooks_fts, {weights}), 4) AS score
                 FROM playbooks_fts JOIN playbooks p ON p.id = playbooks_fts.id
-                WHERE playbooks_fts MATCH ?""",
+                WHERE playbooks_fts MATCH ?
+                ORDER BY bm25(playbooks_fts, {weights}) ASC, p.id ASC""",
             (fts,),
         ).fetchall() if fts else []
 
         # metadata filters as predicates: excluded, not merely demoted
         filtered = []
         for r in rows:
+            if r["dev_tuned"] and not allow_dev_tuned:
+                continue
             if excluded and r["category"] in excluded:
                 continue
             if allowed_categories and r["category"] not in allowed_categories:
@@ -317,9 +352,14 @@ def retrieve(query: str = "", *, db: Path | str = DB, site_type: str | None = No
         by_id = {r["id"]: r for r in filtered}
         ordered: list[sqlite3.Row] = []
         for sid in sig_ids:
-            row = by_id.get(sid) or con.execute(
-                "SELECT id,title,category,subcategory,principle,implementation,rationale,when_to_apply,"
-                "anti_patterns,verification, -99.0 AS score FROM playbooks WHERE id=?", (sid,)).fetchone()
+            row = by_id.get(sid)
+            if row is None:
+                row = con.execute(
+                    "SELECT id,title,category,subcategory,principle,implementation,rationale,"
+                    "when_to_apply,anti_patterns,verification,dev_tuned, -99.0 AS score "
+                    "FROM playbooks WHERE id=?", (sid,)).fetchone()
+                if row is not None and row["dev_tuned"] and not allow_dev_tuned:
+                    row = None        # a signature hit must not smuggle a dev-tuned entry in
             if row is not None and (not allowed_categories or row["category"] in allowed_categories):
                 ordered.append(row)
         for r in filtered:
@@ -427,10 +467,13 @@ def main() -> int:
     ap.add_argument("--error-class", default=None)
     ap.add_argument("--limit", type=int, default=5)
     ap.add_argument("--budget-tokens", type=int, default=None)
+    ap.add_argument("--allow-dev-tuned", action="store_true",
+                    help="include dev_tuned entries (exploratory arm D2_KB_WEB only)")
     args = ap.parse_args()
 
     res = retrieve(args.query, error_text=args.error, site_type=args.site_type, stage=args.stage,
-                   error_class=args.error_class, limit=args.limit, budget_tokens=args.budget_tokens)
+                   error_class=args.error_class, limit=args.limit, budget_tokens=args.budget_tokens,
+                   allow_dev_tuned=args.allow_dev_tuned)
     print(f"query: {args.query or args.error!r}  method={res.method}  limit={res.limit}  "
           f"context={res.context_tokens} tokens  latency={res.latency_ms:.1f} ms")
     for i in res.items:

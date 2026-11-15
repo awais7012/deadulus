@@ -86,6 +86,11 @@
       "description": "Canonical documentation only. Empty for entries grounded in this project's own measurements."
     },
     "related": { "type": "array", "items": { "type": "string", "pattern": "^PB-[A-Z0-9]{2,8}-[0-9]{3}$" } },
-    "version": { "type": "integer", "minimum": 1 }
+    "version": { "type": "integer", "minimum": 1 },
+    "dev_tuned": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when the entry's guidance was derived from the development tasks' own checks or pilot failures, so a primary experimental arm must not retrieve it (leakage control). Recorded in amendment 14; the entry text is not altered."
+    }
   }
 }

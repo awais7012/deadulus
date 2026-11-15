@@ -1,0 +1,82 @@
+D3 semantic relevance audit — cross-genre retrieval results
+engine: D1-corrected, dev_tuned allowed (exploratory D2_KB_WEB configuration)
+reviewer: single (engineer); the advisor adjudicates. Genre mismatch alone is never the reason.
+
+query retrieved    genre       rank    score  class         displaces? reason
+-----------------------------------------------------------------------------
+GQ1   PB-WEB-003   blog           5  -22.261  transferable  False      Its filter-control clause applies to the booking search box and its tally clau
+GQ1   PB-WEB-002   dashboard     12  -12.470  irrelevant    False      Below the k=5 boundary (rank 12): a booking page has no stat cards, chart or p
+GQ2   PB-WEB-003   blog           6  -23.217  transferable  False      Below the k=5 boundary (rank 6): the same filter/tally overlap as GQ1, no dash
+GQ3   PB-WEB-002   dashboard      4  -25.860  transferable  False      'Every control must change the data' applies to the blog's category and search
+GQ3   PB-WEB-001   booking        6  -23.793  transferable  False      Below the k=5 boundary (rank 6): the form-to-list-to-count contract maps onto 
+GQ4   PB-WEB-003   blog           2  -25.854  irrelevant    False      Its actionable instructions are a category filter and an index-to-detail round
+GQ4   PB-WEB-001   booking        9  -16.406  irrelevant    False      Below the k=5 boundary (rank 9): a quiz has no data-entry form and no record l
+GQ4   PB-WEB-002   dashboard     11  -15.444  irrelevant    False      Below the k=5 boundary (rank 11): a quiz has no table, chart or metric cards.
+GQ6   PB-WEB-002   dashboard      3   -7.942  transferable  False      Weak: 'one array behind everything' overlaps PB-APP-001, which ranks above it 
+GQ6   PB-WEB-001   booking        7   -3.852  irrelevant    False      Below the k=5 boundary (rank 7): a booking form and its record list have no co
+
+GQ1 / PB-WEB-003  (transferable, rank 5, in context)
+    principle: Make the category choice an actual control, keep the index to reading round trip lossless, and print a post tally that is derived from what is listed.
+    genre-specific: category choices, the post index and the reading view
+    reason: Its filter-control clause applies to the booking search box and its tally clause to 'Bookings: N'; the index-to-reading round trip does not apply.
+    displacement: no — the slot would go to PB-ERR-005; expected entries ['PB-APP-003', 'PB-APP-004', 'PB-WEB-001'] rank {'PB-APP-003': 3, 'PB-APP-004': None, 'PB-WEB-001': 1}
+GQ1 / PB-WEB-002  (irrelevant, rank 12, below the k=5 boundary)
+    principle: Make sort, filter and search visibly reorder or reduce the rows they sit above, and derive every number on the page from the same array the table rend
+    genre-specific: stat cards, the bar chart and the sortable product table
+    reason: Below the k=5 boundary (rank 12): a booking page has no stat cards, chart or product table; nothing in the entry applies.
+    displacement: no — the slot would go to None; expected entries ['PB-APP-003', 'PB-APP-004', 'PB-WEB-001'] rank {'PB-APP-003': 3, 'PB-APP-004': None, 'PB-WEB-001': 1}
+GQ2 / PB-WEB-003  (transferable, rank 6, below the k=5 boundary)
+    principle: Make the category choice an actual control, keep the index to reading round trip lossless, and print a post tally that is derived from what is listed.
+    genre-specific: category choices, the post index and the reading view
+    reason: Below the k=5 boundary (rank 6): the same filter/tally overlap as GQ1, no dashboard table here.
+    displacement: no — the slot would go to PB-RESP-003; expected entries ['PB-APP-004', 'PB-RESP-005', 'PB-WEB-002'] rank {'PB-APP-004': 3, 'PB-RESP-005': 2, 'PB-WEB-002': 1}
+GQ3 / PB-WEB-002  (transferable, rank 4, in context)
+    principle: Make sort, filter and search visibly reorder or reduce the rows they sit above, and derive every number on the page from the same array the table rend
+    genre-specific: stat cards, the bar chart and the sortable product table
+    reason: 'Every control must change the data' applies to the blog's category and search controls; its stats, chart and table instructions do not apply to a blog index.
+    displacement: no — the slot would go to PB-ERR-005; expected entries ['PB-APP-004', 'PB-ERR-004', 'PB-WEB-003'] rank {'PB-APP-004': 2, 'PB-ERR-004': 8, 'PB-WEB-003': 1}
+GQ3 / PB-WEB-001  (transferable, rank 6, below the k=5 boundary)
+    principle: Keep one array of records and derive the header count, the visible rows and the search from it, and never let a refused submit fail silently.
+    genre-specific: the booking form fields (name, date, time slot, service), Book and Cancel controls
+    reason: Below the k=5 boundary (rank 6): the form-to-list-to-count contract maps onto a filter panel with a derived tally; the booking form and cancel parts do not apply.
+    displacement: no — the slot would go to PB-REACT-002; expected entries ['PB-APP-004', 'PB-ERR-004', 'PB-WEB-003'] rank {'PB-APP-004': 2, 'PB-ERR-004': 8, 'PB-WEB-003': 1}
+GQ4 / PB-WEB-003  (irrelevant, rank 2, in context)
+    principle: Make the category choice an actual control, keep the index to reading round trip lossless, and print a post tally that is derived from what is listed.
+    genre-specific: category choices, the post index and the reading view
+    reason: Its actionable instructions are a category filter and an index-to-detail round trip, neither of which exists in a quiz; the one overlap (a derived tally) is already stated by PB-WEB-004.
+    displacement: no — the slot would go to PB-CMP-005; expected entries ['PB-WEB-004'] rank {'PB-WEB-004': 1}
+GQ4 / PB-WEB-001  (irrelevant, rank 9, below the k=5 boundary)
+    principle: Keep one array of records and derive the header count, the visible rows and the search from it, and never let a refused submit fail silently.
+    genre-specific: the booking form fields (name, date, time slot, service), Book and Cancel controls
+    reason: Below the k=5 boundary (rank 9): a quiz has no data-entry form and no record list to submit.
+    displacement: no — the slot would go to PB-RESP-004; expected entries ['PB-WEB-004'] rank {'PB-WEB-004': 1}
+GQ4 / PB-WEB-002  (irrelevant, rank 11, below the k=5 boundary)
+    principle: Make sort, filter and search visibly reorder or reduce the rows they sit above, and derive every number on the page from the same array the table rend
+    genre-specific: stat cards, the bar chart and the sortable product table
+    reason: Below the k=5 boundary (rank 11): a quiz has no table, chart or metric cards.
+    displacement: no — the slot would go to PB-REACT-001; expected entries ['PB-WEB-004'] rank {'PB-WEB-004': 1}
+GQ6 / PB-WEB-002  (transferable, rank 3, in context)
+    principle: Make sort, filter and search visibly reorder or reduce the rows they sit above, and derive every number on the page from the same array the table rend
+    genre-specific: stat cards, the bar chart and the sortable product table
+    reason: Weak: 'one array behind everything' overlaps PB-APP-001, which ranks above it and states it better; the dashboard-specific clauses do not apply to a chess board.
+    displacement: no — the slot would go to PB-APP-002; expected entries [] rank {}
+GQ6 / PB-WEB-001  (irrelevant, rank 7, below the k=5 boundary)
+    principle: Keep one array of records and derive the header count, the visible rows and the search from it, and never let a refused submit fail silently.
+    genre-specific: the booking form fields (name, date, time slot, service), Book and Cancel controls
+    reason: Below the k=5 boundary (rank 7): a booking form and its record list have no counterpart in a chess app with a move history and a scoreboard.
+    displacement: no — the slot would go to None; expected entries [] rank {}
+
+cross-genre results: 10 (in the top 5: 4)
+classification: {'transferable': 5, 'irrelevant': 5}
+displacement of an expected entry: 0 of 10
+
+GQ6 (chess) investigation — the mechanism, not a judgement:
+    query terms: ['chess', 'game', 'move', 'history', 'list', 'scoreboard']
+    concepts fired: ['list->map', 'list->key', 'list->array', 'list->filter']
+    PB-WEB-002 title: A dashboard page: its stats, chart and sortable rows all read one array
+    terms that are a substring of that title: ['array']
+    terms matching its keywords: ['filter']
+    strong() gate: title rule True, keyword rule False -> accepted
+    its bm25 score: -7.942
+    ranked order: [(1, 'PB-REACT-006'), (2, 'PB-APP-001'), (3, 'PB-WEB-002'), (4, 'PB-APP-002'), (5, 'PB-APP-004'), (6, 'PB-A11Y-003'), (7, 'PB-WEB-001')]
+    reading: the entries that genuinely help a chess board (a single source of truth, stable keys for the move list, immutable updates, derived state) rank 1, 2, 4 and 5 — above or beside it — so it displaces none of them; removing it promotes PB-A11Y-003. The mechanism accepts it because one shared noun ('array') appears in its title, which is vocabulary matching on substance that is only weakly transferable.

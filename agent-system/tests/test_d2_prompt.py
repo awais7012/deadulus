@@ -35,21 +35,30 @@ def render_mod():
 
 
 # ---------------------------------------------------------------- item 1: category policy
-def test_component_usage_is_excluded_without_a_library(monkeypatch):
-    """D2_KB has no library, so a rule that says "import from '@/components/ui'" is unusable there."""
+def test_component_usage_is_excluded_from_both_knowledge_arms(monkeypatch):
+    """Decision D2 (option C): `component_usage` is excluded from D2_KB **and** D2_KB_TEMPLATE_LITE.
+
+    Before D2 the template arm included the category, which made the two payloads differ by one slot on
+    the dashboard task. The exclusion is now part of the shared knowledge policy, so the component sheet
+    is the only difference between the arms.
+    """
     captured = {}
 
     def fake_retrieve(query="", **kwargs):
         captured["exclude"] = kwargs.get("exclude_categories")
+        captured["dev_tuned"] = kwargs.get("allow_dev_tuned")
         from retrieve import RetrievalResult
         return RetrievalResult(items=[], method="none", limit=kwargs.get("limit", 5))
 
     monkeypatch.setattr(d2_prompt.kb_retrieve, "retrieve", fake_retrieve)
+    for arm in ("D2_KB", "D2_KB_TEMPLATE_LITE", "D2_KB_WEB"):
+        d2_prompt.knowledge_selection("dev-booking-1", "other", arm)
+        assert captured["exclude"] == ["component_usage"], arm
+    # the only policy difference in the arm set is the leakage switch of the exploratory arm
     d2_prompt.knowledge_selection("dev-booking-1", "other", "D2_KB")
-    assert captured["exclude"] == ["component_usage"]
-
-    d2_prompt.knowledge_selection("dev-booking-1", "other", "D2_KB_TEMPLATE_LITE")
-    assert captured["exclude"] == []
+    assert captured["dev_tuned"] is False
+    d2_prompt.knowledge_selection("dev-booking-1", "other", "D2_KB_WEB")
+    assert captured["dev_tuned"] is True
 
 
 def test_template_arm_has_no_knowledge_and_kb_arm_has_no_components():
@@ -67,13 +76,15 @@ def test_component_usage_never_appears_in_the_kb_arm(task_id):
         assert d2_prompt.entry_for(eid)["category"] != "component_usage", f"{task_id}: {eid}"
 
 
-def test_template_arm_retrieval_may_include_component_usage():
-    """Not guaranteed for every task, but the *policy* must allow it (nothing filters the category)."""
+def test_no_component_usage_entry_reaches_either_knowledge_arm():
+    """Measured on the real corpus: the excluded category appears in neither arm's payload."""
     from daedalus_agent import config as cfg
-    task = cfg.load_task("dev-tasks-1")
-    res, excluded = d2_prompt.knowledge_selection("dev-tasks-1", task["site_type"], "D2_KB_TEMPLATE_LITE")
-    assert excluded == []
-    assert all(c["category"] != "component_usage" for c in [] if False)  # policy only, not a promise
+    for task_id in TASKS:
+        site = cfg.load_task(task_id)["site_type"]
+        for arm in ("D2_KB", "D2_KB_TEMPLATE_LITE", "D2_KB_WEB"):
+            _block, ids, _t, _d, _m = d2_prompt.knowledge_block(task_id, site, arm)
+            cats = {d2_prompt.entry_for(i)["category"] for i in ids}
+            assert "component_usage" not in cats, f"{task_id}/{arm}: {sorted(cats)}"
 
 
 # ---------------------------------------------------------------- structure advice
@@ -200,3 +211,60 @@ def test_record_is_serialisable_and_honest():
     assert rec["kb_budget_tokens"] == 1600 and rec["kb_limit"] == 5
     assert rec["structure_conflicts"] == []
     assert rec["render"].startswith("render_model_facing")
+
+
+# ---------------------------------------------------------------- decision D2: one shared payload
+@pytest.mark.parametrize("task_id", ["dev-booking-1", "dev-dashboard-1", "dev-blog-1", "dev-quiz-1"])
+def test_both_knowledge_arms_get_the_identical_payload(task_id):
+    """Same ids, same rendered text, same hash, same token count — the sheet is the only difference."""
+    import hashlib
+    from daedalus_agent import config as cfg
+    site = cfg.load_task(task_id)["site_type"]
+    kb = d2_prompt.assemble("D2_KB", task_id, site, "BASE")
+    combined = d2_prompt.assemble("D2_KB_TEMPLATE_LITE", task_id, site, "BASE")
+
+    assert kb.kb_ids == combined.kb_ids
+    assert kb.knowledge_block == combined.knowledge_block
+    assert kb.kb_tokens == combined.kb_tokens
+    assert kb.kb_method == combined.kb_method
+    assert (hashlib.sha256(kb.knowledge_block.encode()).hexdigest()
+            == hashlib.sha256(combined.knowledge_block.encode()).hexdigest())
+
+
+@pytest.mark.parametrize("task_id", ["dev-booking-1", "dev-dashboard-1", "dev-blog-1", "dev-quiz-1"])
+def test_combined_prompt_minus_the_sheet_is_byte_identical_to_d2_kb(task_id):
+    """The strongest acceptance test: drop the sheet from the combined prompt and the rest must match."""
+    from daedalus_agent import config as cfg
+    site = cfg.load_task(task_id)["site_type"]
+    kb = d2_prompt.assemble("D2_KB", task_id, site, "BASE")
+    combined = d2_prompt.assemble("D2_KB_TEMPLATE_LITE", task_id, site, "BASE")
+
+    assert combined.parts[-1].startswith("COMPONENT LIBRARY")      # the sheet is the last part
+    assert combined.parts[:-1] == kb.parts                          # byte-identical without it
+    assert "\n\n".join(combined.parts[:-1]) == kb.system_prompt
+
+
+@pytest.mark.parametrize("task_id", ["dev-booking-1", "dev-dashboard-1", "dev-blog-1", "dev-quiz-1"])
+def test_no_dev_tuned_entry_reaches_a_primary_arm(task_id):
+    """The leakage control, at the assembly boundary, for both primary knowledge arms."""
+    from daedalus_agent import config as cfg
+    site = cfg.load_task(task_id)["site_type"]
+    for arm in ("D2_KB", "D2_KB_TEMPLATE_LITE"):
+        a = d2_prompt.assemble(arm, task_id, site, "BASE")
+        for entry_id in a.kb_ids:
+            assert not a.kb_ids or not d2_prompt.kb_retrieve.entry_is_dev_tuned(entry_id), \
+                f"{task_id}/{arm} retrieved dev_tuned {entry_id}"
+
+
+def test_exploratory_arm_is_the_only_one_that_sees_dev_tuned_entries():
+    """D2_KB_WEB exists to bound the four dev_tuned entries; nothing else may retrieve them."""
+    a = d2_prompt.assemble("D2_KB_WEB", "dev-booking-1", "other", "BASE")
+    assert any(d2_prompt.kb_retrieve.entry_is_dev_tuned(i) for i in a.kb_ids)
+    assert a.dev_tuned_allowed is True and a.components_shown == 0
+
+
+def test_policies_are_explicit_and_primary_arms_are_never_exploratory():
+    for arm in d2_prompt.PRIMARY_ARMS:
+        assert d2_prompt.allows_dev_tuned(arm) is False
+    assert d2_prompt.allows_dev_tuned("D2_KB_WEB") is True
+    assert d2_prompt.PRIMARY_ARMS + d2_prompt.EXPLORATORY_ARMS == d2_prompt.ARMS

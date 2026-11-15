@@ -1,0 +1,356 @@
+{
+  "rows": [
+    {
+      "query_id": "GQ1",
+      "query_kind": "task",
+      "task_description": "Build a small booking page for a barber shop. A header shows the shop name and \"Bookings: N\". Below it a form books an appointment: a name field, a date field (",
+      "query_genre": "booking",
+      "retrieved_id": "PB-WEB-003",
+      "retrieved_genre": "blog",
+      "title": "A blog index: working category choices, a lossless reading round trip, an honest tally",
+      "principle": "Make the category choice an actual control, keep the index to reading round trip lossless, and print a post tally that is derived from what is listed.",
+      "genre_specific_instructions": "category choices, the post index and the reading view",
+      "relevance": "transferable",
+      "reason": "Its filter-control clause applies to the booking search box and its tally clause to 'Bookings: N'; the index-to-reading round trip does not apply.",
+      "rank": 5,
+      "in_top_k": true,
+      "bm25_score": -22.261,
+      "displaces_expected": false,
+      "slot_taken_by_would_be": "PB-ERR-005",
+      "expected_ids": [
+        "PB-APP-003",
+        "PB-APP-004",
+        "PB-WEB-001"
+      ],
+      "expected_ranks": {
+        "PB-APP-003": 3,
+        "PB-APP-004": null,
+        "PB-WEB-001": 1
+      }
+    },
+    {
+      "query_id": "GQ1",
+      "query_kind": "task",
+      "task_description": "Build a small booking page for a barber shop. A header shows the shop name and \"Bookings: N\". Below it a form books an appointment: a name field, a date field (",
+      "query_genre": "booking",
+      "retrieved_id": "PB-WEB-002",
+      "retrieved_genre": "dashboard",
+      "title": "A dashboard page: its stats, chart and sortable rows all read one array",
+      "principle": "Make sort, filter and search visibly reorder or reduce the rows they sit above, and derive every number on the page from the same array the table renders.",
+      "genre_specific_instructions": "stat cards, the bar chart and the sortable product table",
+      "relevance": "irrelevant",
+      "reason": "Below the k=5 boundary (rank 12): a booking page has no stat cards, chart or product table; nothing in the entry applies.",
+      "rank": 12,
+      "in_top_k": false,
+      "bm25_score": -12.47,
+      "displaces_expected": false,
+      "slot_taken_by_would_be": null,
+      "expected_ids": [
+        "PB-APP-003",
+        "PB-APP-004",
+        "PB-WEB-001"
+      ],
+      "expected_ranks": {
+        "PB-APP-003": 3,
+        "PB-APP-004": null,
+        "PB-WEB-001": 1
+      }
+    },
+    {
+      "query_id": "GQ2",
+      "query_kind": "task",
+      "task_description": "Build a small analytics dashboard for a coffee shop. A header shows the shop name and a navigation with three items: Overview, Products and Orders. The Overview",
+      "query_genre": "dashboard",
+      "retrieved_id": "PB-WEB-003",
+      "retrieved_genre": "blog",
+      "title": "A blog index: working category choices, a lossless reading round trip, an honest tally",
+      "principle": "Make the category choice an actual control, keep the index to reading round trip lossless, and print a post tally that is derived from what is listed.",
+      "genre_specific_instructions": "category choices, the post index and the reading view",
+      "relevance": "transferable",
+      "reason": "Below the k=5 boundary (rank 6): the same filter/tally overlap as GQ1, no dashboard table here.",
+      "rank": 6,
+      "in_top_k": false,
+      "bm25_score": -23.217,
+      "displaces_expected": false,
+      "slot_taken_by_would_be": "PB-RESP-003",
+      "expected_ids": [
+        "PB-APP-004",
+        "PB-RESP-005",
+        "PB-WEB-002"
+      ],
+      "expected_ranks": {
+        "PB-APP-004": 3,
+        "PB-RESP-005": 2,
+        "PB-WEB-002": 1
+      }
+    },
+    {
+      "query_id": "GQ3",
+      "query_kind": "task",
+      "task_description": "Build a small blog index. A header shows the blog name and \"Posts: N\". The index lists 6 posts as cards, each with a title, a date, an author, a two-line excerp",
+      "query_genre": "blog",
+      "retrieved_id": "PB-WEB-002",
+      "retrieved_genre": "dashboard",
+      "title": "A dashboard page: its stats, chart and sortable rows all read one array",
+      "principle": "Make sort, filter and search visibly reorder or reduce the rows they sit above, and derive every number on the page from the same array the table renders.",
+      "genre_specific_instructions": "stat cards, the bar chart and the sortable product table",
+      "relevance": "transferable",
+      "reason": "'Every control must change the data' applies to the blog's category and search controls; its stats, chart and table instructions do not apply to a blog index.",
+      "rank": 4,
+      "in_top_k": true,
+      "bm25_score": -25.86,
+      "displaces_expected": false,
+      "slot_taken_by_would_be": "PB-ERR-005",
+      "expected_ids": [
+        "PB-APP-004",
+        "PB-ERR-004",
+        "PB-WEB-003"
+      ],
+      "expected_ranks": {
+        "PB-APP-004": 2,
+        "PB-ERR-004": 8,
+        "PB-WEB-003": 1
+      }
+    },
+    {
+      "query_id": "GQ3",
+      "query_kind": "task",
+      "task_description": "Build a small blog index. A header shows the blog name and \"Posts: N\". The index lists 6 posts as cards, each with a title, a date, an author, a two-line excerp",
+      "query_genre": "blog",
+      "retrieved_id": "PB-WEB-001",
+      "retrieved_genre": "booking",
+      "title": "A booking flow submits, cancels and searches from one record array",
+      "principle": "Keep one array of records and derive the header count, the visible rows and the search from it, and never let a refused submit fail silently.",
+      "genre_specific_instructions": "the booking form fields (name, date, time slot, service), Book and Cancel controls",
+      "relevance": "transferable",
+      "reason": "Below the k=5 boundary (rank 6): the form-to-list-to-count contract maps onto a filter panel with a derived tally; the booking form and cancel parts do not apply.",
+      "rank": 6,
+      "in_top_k": false,
+      "bm25_score": -23.793,
+      "displaces_expected": false,
+      "slot_taken_by_would_be": "PB-REACT-002",
+      "expected_ids": [
+        "PB-APP-004",
+        "PB-ERR-004",
+        "PB-WEB-003"
+      ],
+      "expected_ranks": {
+        "PB-APP-004": 2,
+        "PB-ERR-004": 8,
+        "PB-WEB-003": 1
+      }
+    },
+    {
+      "query_id": "GQ4",
+      "query_kind": "task",
+      "task_description": "Build a small quiz. A header shows \"Question N of 8\" and \"Score: S\". The page shows one multiple-choice question at a time: the question text and four answer bu",
+      "query_genre": "quiz",
+      "retrieved_id": "PB-WEB-003",
+      "retrieved_genre": "blog",
+      "title": "A blog index: working category choices, a lossless reading round trip, an honest tally",
+      "principle": "Make the category choice an actual control, keep the index to reading round trip lossless, and print a post tally that is derived from what is listed.",
+      "genre_specific_instructions": "category choices, the post index and the reading view",
+      "relevance": "irrelevant",
+      "reason": "Its actionable instructions are a category filter and an index-to-detail round trip, neither of which exists in a quiz; the one overlap (a derived tally) is already stated by PB-WEB-004.",
+      "rank": 2,
+      "in_top_k": true,
+      "bm25_score": -25.854,
+      "displaces_expected": false,
+      "slot_taken_by_would_be": "PB-CMP-005",
+      "expected_ids": [
+        "PB-WEB-004"
+      ],
+      "expected_ranks": {
+        "PB-WEB-004": 1
+      }
+    },
+    {
+      "query_id": "GQ4",
+      "query_kind": "task",
+      "task_description": "Build a small quiz. A header shows \"Question N of 8\" and \"Score: S\". The page shows one multiple-choice question at a time: the question text and four answer bu",
+      "query_genre": "quiz",
+      "retrieved_id": "PB-WEB-001",
+      "retrieved_genre": "booking",
+      "title": "A booking flow submits, cancels and searches from one record array",
+      "principle": "Keep one array of records and derive the header count, the visible rows and the search from it, and never let a refused submit fail silently.",
+      "genre_specific_instructions": "the booking form fields (name, date, time slot, service), Book and Cancel controls",
+      "relevance": "irrelevant",
+      "reason": "Below the k=5 boundary (rank 9): a quiz has no data-entry form and no record list to submit.",
+      "rank": 9,
+      "in_top_k": false,
+      "bm25_score": -16.406,
+      "displaces_expected": false,
+      "slot_taken_by_would_be": "PB-RESP-004",
+      "expected_ids": [
+        "PB-WEB-004"
+      ],
+      "expected_ranks": {
+        "PB-WEB-004": 1
+      }
+    },
+    {
+      "query_id": "GQ4",
+      "query_kind": "task",
+      "task_description": "Build a small quiz. A header shows \"Question N of 8\" and \"Score: S\". The page shows one multiple-choice question at a time: the question text and four answer bu",
+      "query_genre": "quiz",
+      "retrieved_id": "PB-WEB-002",
+      "retrieved_genre": "dashboard",
+      "title": "A dashboard page: its stats, chart and sortable rows all read one array",
+      "principle": "Make sort, filter and search visibly reorder or reduce the rows they sit above, and derive every number on the page from the same array the table renders.",
+      "genre_specific_instructions": "stat cards, the bar chart and the sortable product table",
+      "relevance": "irrelevant",
+      "reason": "Below the k=5 boundary (rank 11): a quiz has no table, chart or metric cards.",
+      "rank": 11,
+      "in_top_k": false,
+      "bm25_score": -15.444,
+      "displaces_expected": false,
+      "slot_taken_by_would_be": "PB-REACT-001",
+      "expected_ids": [
+        "PB-WEB-004"
+      ],
+      "expected_ranks": {
+        "PB-WEB-004": 1
+      }
+    },
+    {
+      "query_id": "GQ6",
+      "query_kind": "negative",
+      "task_description": "build a chess game with a move history list and a scoreboard",
+      "query_genre": null,
+      "retrieved_id": "PB-WEB-002",
+      "retrieved_genre": "dashboard",
+      "title": "A dashboard page: its stats, chart and sortable rows all read one array",
+      "principle": "Make sort, filter and search visibly reorder or reduce the rows they sit above, and derive every number on the page from the same array the table renders.",
+      "genre_specific_instructions": "stat cards, the bar chart and the sortable product table",
+      "relevance": "transferable",
+      "reason": "Weak: 'one array behind everything' overlaps PB-APP-001, which ranks above it and states it better; the dashboard-specific clauses do not apply to a chess board.",
+      "rank": 3,
+      "in_top_k": true,
+      "bm25_score": -7.942,
+      "displaces_expected": false,
+      "slot_taken_by_would_be": "PB-APP-002",
+      "expected_ids": [],
+      "expected_ranks": {}
+    },
+    {
+      "query_id": "GQ6",
+      "query_kind": "negative",
+      "task_description": "build a chess game with a move history list and a scoreboard",
+      "query_genre": null,
+      "retrieved_id": "PB-WEB-001",
+      "retrieved_genre": "booking",
+      "title": "A booking flow submits, cancels and searches from one record array",
+      "principle": "Keep one array of records and derive the header count, the visible rows and the search from it, and never let a refused submit fail silently.",
+      "genre_specific_instructions": "the booking form fields (name, date, time slot, service), Book and Cancel controls",
+      "relevance": "irrelevant",
+      "reason": "Below the k=5 boundary (rank 7): a booking form and its record list have no counterpart in a chess app with a move history and a scoreboard.",
+      "rank": 7,
+      "in_top_k": false,
+      "bm25_score": -3.852,
+      "displaces_expected": false,
+      "slot_taken_by_would_be": null,
+      "expected_ids": [],
+      "expected_ranks": {}
+    }
+  ],
+  "findings": [
+    {
+      "query_id": "GQ1",
+      "returned": [
+        "PB-WEB-001",
+        "PB-UI-004",
+        "PB-APP-003",
+        "PB-APP-001",
+        "PB-WEB-003"
+      ],
+      "expected": [
+        "PB-APP-003",
+        "PB-APP-004",
+        "PB-WEB-001"
+      ],
+      "expected_ranks": {
+        "PB-APP-003": 3,
+        "PB-APP-004": null,
+        "PB-WEB-001": 1
+      }
+    },
+    {
+      "query_id": "GQ2",
+      "returned": [
+        "PB-WEB-002",
+        "PB-RESP-005",
+        "PB-APP-004",
+        "PB-UI-004",
+        "PB-REACT-001"
+      ],
+      "expected": [
+        "PB-APP-004",
+        "PB-RESP-005",
+        "PB-WEB-002"
+      ],
+      "expected_ranks": {
+        "PB-APP-004": 3,
+        "PB-RESP-005": 2,
+        "PB-WEB-002": 1
+      }
+    },
+    {
+      "query_id": "GQ3",
+      "returned": [
+        "PB-WEB-003",
+        "PB-APP-004",
+        "PB-UI-004",
+        "PB-WEB-002",
+        "PB-ERR-005"
+      ],
+      "expected": [
+        "PB-APP-004",
+        "PB-ERR-004",
+        "PB-WEB-003"
+      ],
+      "expected_ranks": {
+        "PB-APP-004": 2,
+        "PB-ERR-004": 8,
+        "PB-WEB-003": 1
+      }
+    },
+    {
+      "query_id": "GQ4",
+      "returned": [
+        "PB-WEB-004",
+        "PB-WEB-003",
+        "PB-CMP-005",
+        "PB-CMP-003",
+        "PB-REACT-002"
+      ],
+      "expected": [
+        "PB-WEB-004"
+      ],
+      "expected_ranks": {
+        "PB-WEB-004": 1
+      }
+    },
+    {
+      "query_id": "GQ5",
+      "returned": [],
+      "expected": [],
+      "expected_ranks": {}
+    },
+    {
+      "query_id": "GQ6",
+      "returned": [
+        "PB-REACT-006",
+        "PB-APP-001",
+        "PB-WEB-002",
+        "PB-APP-002",
+        "PB-APP-004"
+      ],
+      "expected": [],
+      "expected_ranks": {}
+    }
+  ],
+  "counts": {
+    "transferable": 5,
+    "irrelevant": 5
+  }
+}

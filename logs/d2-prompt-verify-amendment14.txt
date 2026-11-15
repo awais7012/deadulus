@@ -1,0 +1,80 @@
+payload verification — four primary arms plus the exploratory arm
+ordering: keyword matches ordered by bm25 before top-k truncation; dev_tuned entries are
+excluded from every primary arm (amendment 14)
+
+=== dev-booking-1 (site_type=other) ========================
+    [PASS] 1 identical knowledge payload (text + ids + sha256) — ids=['PB-UI-004', 'PB-APP-003', 'PB-APP-001', 'PB-ERR-005', 'PB-REACT-004'] sha=ae63a12dcd7602fc
+    [PASS] 2 D2_TEMPLATE_LITE gets no knowledge payload
+    [PASS] 3 A1 gets neither intervention
+    [PASS] 4 combined arm = same knowledge as D2_KB + a component sheet — components=12
+    [PASS] 5 knowledge within the token budget — 892 <= 1600
+    [PASS] 6 no component_usage in either knowledge arm (D2 option C)
+    [PASS] 7 sheet within 15 components and 3 KB — 12 components, 1389 bytes
+    [PASS] 8 no wrong/right worked example in any payload
+    [PASS] 9 no dev_tuned entry reaches a primary arm — leaked=[]
+    [PASS] 10 combined prompt minus the sheet is byte-identical to D2_KB — sha256 bd087d73ae009fa8 == bd087d73ae009fa8
+    (exploratory D2_KB_WEB: ids=['PB-WEB-001', 'PB-UI-004', 'PB-APP-003', 'PB-APP-001', 'PB-WEB-003'] tokens=1164, dev_tuned_allowed=True)
+
+=== dev-dashboard-1 (site_type=dashboard) ========================
+    [PASS] 1 identical knowledge payload (text + ids + sha256) — ids=['PB-RESP-005', 'PB-APP-004', 'PB-UI-004', 'PB-REACT-001', 'PB-RESP-003'] sha=5e1100fde81ee566
+    [PASS] 2 D2_TEMPLATE_LITE gets no knowledge payload
+    [PASS] 3 A1 gets neither intervention
+    [PASS] 4 combined arm = same knowledge as D2_KB + a component sheet — components=15
+    [PASS] 5 knowledge within the token budget — 981 <= 1600
+    [PASS] 6 no component_usage in either knowledge arm (D2 option C)
+    [PASS] 7 sheet within 15 components and 3 KB — 15 components, 1775 bytes
+    [PASS] 8 no wrong/right worked example in any payload
+    [PASS] 9 no dev_tuned entry reaches a primary arm — leaked=[]
+    [PASS] 10 combined prompt minus the sheet is byte-identical to D2_KB — sha256 71e06f6c9e3d7a8c == 71e06f6c9e3d7a8c
+    (exploratory D2_KB_WEB: ids=['PB-WEB-002', 'PB-RESP-005', 'PB-APP-004', 'PB-UI-004', 'PB-REACT-001'] tokens=1117, dev_tuned_allowed=True)
+
+=== dev-blog-1 (site_type=blog) ========================
+    [PASS] 1 identical knowledge payload (text + ids + sha256) — ids=['PB-APP-004', 'PB-UI-004', 'PB-ERR-005', 'PB-REACT-002', 'PB-ERR-004'] sha=3e655f6903354f7b
+    [PASS] 2 D2_TEMPLATE_LITE gets no knowledge payload
+    [PASS] 3 A1 gets neither intervention
+    [PASS] 4 combined arm = same knowledge as D2_KB + a component sheet — components=13
+    [PASS] 5 knowledge within the token budget — 993 <= 1600
+    [PASS] 6 no component_usage in either knowledge arm (D2 option C)
+    [PASS] 7 sheet within 15 components and 3 KB — 13 components, 1494 bytes
+    [PASS] 8 no wrong/right worked example in any payload
+    [PASS] 9 no dev_tuned entry reaches a primary arm — leaked=[]
+    [PASS] 10 combined prompt minus the sheet is byte-identical to D2_KB — sha256 214d5e3447df3474 == 214d5e3447df3474
+    (exploratory D2_KB_WEB: ids=['PB-WEB-003', 'PB-APP-004', 'PB-UI-004', 'PB-WEB-002', 'PB-ERR-005'] tokens=1206, dev_tuned_allowed=True)
+
+=== dev-quiz-1 (site_type=other) ========================
+    [PASS] 1 identical knowledge payload (text + ids + sha256) — ids=['PB-REACT-002', 'PB-REACT-003', 'PB-DBG-010', 'PB-RESP-002', 'PB-RESP-004'] sha=78817c703ad35f2c
+    [PASS] 2 D2_TEMPLATE_LITE gets no knowledge payload
+    [PASS] 3 A1 gets neither intervention
+    [PASS] 4 combined arm = same knowledge as D2_KB + a component sheet — components=12
+    [PASS] 5 knowledge within the token budget — 926 <= 1600
+    [PASS] 6 no component_usage in either knowledge arm (D2 option C)
+    [PASS] 7 sheet within 15 components and 3 KB — 12 components, 1389 bytes
+    [PASS] 8 no wrong/right worked example in any payload
+    [PASS] 9 no dev_tuned entry reaches a primary arm — leaked=[]
+    [PASS] 10 combined prompt minus the sheet is byte-identical to D2_KB — sha256 cd37aba631ab515c == cd37aba631ab515c
+    (exploratory D2_KB_WEB: ids=['PB-WEB-004', 'PB-WEB-003', 'PB-REACT-002', 'PB-REACT-003', 'PB-DBG-010'] tokens=1252, dev_tuned_allowed=True)
+
+comparison table (knowledge ids and component count per task and arm):
+task              arm                   kb ids                                               kb tok  comps
+dev-booking-1     A1                    -                                                         0      0
+dev-booking-1     D2_KB                 PB-UI-004,PB-APP-003,PB-APP-001,PB-ERR-005,PB-REACT-004    892      0
+dev-booking-1     D2_TEMPLATE_LITE      -                                                         0     12
+dev-booking-1     D2_KB_TEMPLATE_LITE   PB-UI-004,PB-APP-003,PB-APP-001,PB-ERR-005,PB-REACT-004    892     12
+dev-booking-1     D2_KB_WEB             PB-WEB-001,PB-UI-004,PB-APP-003,PB-APP-001,PB-WEB-003   1164      0
+dev-dashboard-1   A1                    -                                                         0      0
+dev-dashboard-1   D2_KB                 PB-RESP-005,PB-APP-004,PB-UI-004,PB-REACT-001,PB-RESP-003    981      0
+dev-dashboard-1   D2_TEMPLATE_LITE      -                                                         0     15
+dev-dashboard-1   D2_KB_TEMPLATE_LITE   PB-RESP-005,PB-APP-004,PB-UI-004,PB-REACT-001,PB-RESP-003    981     15
+dev-dashboard-1   D2_KB_WEB             PB-WEB-002,PB-RESP-005,PB-APP-004,PB-UI-004,PB-REACT-001   1117      0
+dev-blog-1        A1                    -                                                         0      0
+dev-blog-1        D2_KB                 PB-APP-004,PB-UI-004,PB-ERR-005,PB-REACT-002,PB-ERR-004    993      0
+dev-blog-1        D2_TEMPLATE_LITE      -                                                         0     13
+dev-blog-1        D2_KB_TEMPLATE_LITE   PB-APP-004,PB-UI-004,PB-ERR-005,PB-REACT-002,PB-ERR-004    993     13
+dev-blog-1        D2_KB_WEB             PB-WEB-003,PB-APP-004,PB-UI-004,PB-WEB-002,PB-ERR-005   1206      0
+dev-quiz-1        A1                    -                                                         0      0
+dev-quiz-1        D2_KB                 PB-REACT-002,PB-REACT-003,PB-DBG-010,PB-RESP-002,PB-RESP-004    926      0
+dev-quiz-1        D2_TEMPLATE_LITE      -                                                         0     12
+dev-quiz-1        D2_KB_TEMPLATE_LITE   PB-REACT-002,PB-REACT-003,PB-DBG-010,PB-RESP-002,PB-RESP-004    926     12
+dev-quiz-1        D2_KB_WEB             PB-WEB-004,PB-WEB-003,PB-REACT-002,PB-REACT-003,PB-DBG-010   1252      0
+
+dev_tuned entries (never in a primary arm): PB-WEB-001,PB-WEB-002,PB-WEB-003,PB-WEB-004

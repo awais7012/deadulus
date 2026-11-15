@@ -232,3 +232,42 @@ measurement), `tests/evaluate_retrieval_sets.py`, `tests/shadow_ranking.py`,
 evaluation and `tests/retrieval-eval.json` preserved. 416 tests pass; starter build/lint, protection,
 40/40 component checks, 5/5 demos, 8/8 static and 12/12 React genre fixtures all green.
 
+## Remediation: D1, D2, D3 and the leakage control (complete, validated; NOT run) — 2026-11-15
+
+Starting HEAD `683f098`. Decisions D1 (BM25 ordering), D2 (option C: one shared knowledge payload, with
+`component_usage` excluded from both knowledge arms) and D3 (keep the `all` tagging) were implemented and
+validated, and a leakage control was added.
+
+D1: `retrieve()` now orders keyword matches by `bm25(playbooks_fts, weights) ASC, p.id ASC` before top-k
+truncation. Before the fix, SQLite returned FTS5 matches in `playbooks` rowid order, so the best-scoring
+entry could not reach the prompt. Corrected 20-query retrieval improves on both precision and recall
+(P@5 0.545 → 0.554, R@5 0.470 → 0.489) with top-1 unchanged at 0.900; the genre set reaches R@5 0.833 and
+genre-entry-in-context 1.00 in the exploratory configuration, up from 0.083 and 0.00. Eleven focused
+tests run against a synthetic database, plus a source-level guard.
+
+D2: `d2_prompt.shared_knowledge()` builds one payload per task and both knowledge arms read it, so the
+component sheet is the only difference between them. Ten payload checks across four tasks pass, including
+the strongest one — removing the sheet from the combined prompt leaves a prompt byte-for-byte identical
+to `D2_KB`'s (sha256 compared). The `component_usage` audit found no purely general entry in the category;
+none was reclassified, and the general principles it carries are stated in library-free form elsewhere.
+
+Leakage control (mandatory amendment): `PB-WEB-001`…`PB-WEB-004` are marked `dev_tuned` (metadata only)
+and are unreachable from every primary arm through a predicate in the engine, with tests at the engine and
+assembly boundaries. The exploratory arm `D2_KB_WEB` bounds their effect and is never eligible for
+selection; the panel order becomes A1 → D2_KB → D2_TEMPLATE_LITE → D2_KB_TEMPLATE_LITE → D2_KB_WEB
+(60 runs). It is registered in `d2_prompt.ARMS`, not in `arms.ARMS`, because the D2 arms are not wired
+into the harness and nothing may be run.
+
+D3: a single-reviewer semantic audit of all ten cross-genre results (including the chess negative
+control) classified them transferable 5 / irrelevant 5 / relevant 0, with **zero displacement** of an
+expected entry. GQ6's mechanism was traced: `strong()` accepted a dashboard entry because one shared noun
+(`array`) is a substring of its title, and the genuinely useful generic entries rank above it. Disposition:
+keep the `all` tagging, no schema change, no hard filter; the principle/instruction split and applicability
+metadata are recorded as future work.
+
+Regression: 441 tests pass, KB valid (62 entries, 51/77 coverage), build 105 ms + 0 lint, protection
+verified, 40/40 component checks, 5/5 demos, 8/8 static and 12/12 React genre fixtures, 40/40 payload
+checks. Historical artifacts verified byte-identical afterwards (addendum 12, amendment 13, both query
+datasets, seven historical result files, the historical payload-verification output, `runner/serve_domain.py`,
+and everything under `runs/`). No arm, no panel, no model call, no `FROZEN.json`, no push.
+

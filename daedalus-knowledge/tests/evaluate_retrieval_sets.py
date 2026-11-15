@@ -30,7 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from retrieve import retrieve  # noqa: E402
-from shadow_ranking import ranked_module, PATCH_DESCRIPTION  # noqa: E402
+from shadow_ranking import (ranked_module, shipped_module, PATCH_DESCRIPTION,  # noqa: E402
+                            LEGACY_DESCRIPTION, is_ordered)
 
 LIMITS = [3, 5, 8, 12]
 
@@ -49,12 +50,13 @@ def mean(values):
     return sum(values) / len(values) if values else 0.0
 
 
-def evaluate(queries: list[dict], db: Path, limit: int, impl=retrieve) -> dict:
+def evaluate(queries: list[dict], db: Path, limit: int, impl=retrieve,
+             allow_dev_tuned: bool = False) -> dict:
     rows = []
     for q in queries:
         res = impl(q.get("query", ""), error_text=q.get("error"), site_type=q.get("site_type"),
                    stage=q.get("stage"), error_class=q.get("error_class"), limit=limit,
-                   log=False, db=db)
+                   log=False, db=db, allow_dev_tuned=allow_dev_tuned)
         got = res.ids
         relevant = set(q.get("relevant", []))
         excluded = [i for i in q.get("must_exclude", []) if i in got]
@@ -103,22 +105,30 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--db", default=str(ROOT / "knowledge.db"))
     ap.add_argument("--label", default="")
-    ap.add_argument("--impl", default="retrieve", choices=["retrieve", "ranked"],
-                    help="'ranked' uses the shadow engine that orders matches by BM25 "
-                         "(proposed behaviour, not shipped)")
+    ap.add_argument("--impl", default="engine", choices=["engine", "ranked", "shipped"],
+                    help="engine = the shipped (D1-corrected) engine; 'ranked' is kept as an alias for "
+                         "historical reproductions; 'shipped' rebuilds the pre-D1 behaviour (no ORDER BY)")
+    ap.add_argument("--dev-tuned", default="exclude", choices=["exclude", "allow"],
+                    help="exclude (primary arms) or allow (exploratory D2_KB_WEB) dev_tuned entries")
     args = ap.parse_args()
 
     queries, db, out = load(Path(args.queries)), Path(args.db), Path(args.out)
-    impl = ranked_module().retrieve if args.impl == "ranked" else retrieve
-    results = [evaluate(queries, db, k, impl) for k in LIMITS]
+    if args.impl == "shipped":
+        impl, impl_note = shipped_module().retrieve, LEGACY_DESCRIPTION
+    else:
+        impl, impl_note = ranked_module().retrieve, PATCH_DESCRIPTION
+    allow_dev_tuned = args.dev_tuned == "allow"
+    results = [evaluate(queries, db, k, impl, allow_dev_tuned) for k in LIMITS]
     payload = {"label": args.label, "queries": str(args.queries), "db": str(db),
-               "impl": args.impl, "patch": PATCH_DESCRIPTION if args.impl == "ranked" else None,
+               "impl": args.impl, "ordering": impl_note,
+               "dev_tuned": args.dev_tuned, "dev_tuned_allowed": allow_dev_tuned,
+               "engine_has_ordering": is_ordered(),
                "query_count": len(queries), "results": results}
     out.write_text(json.dumps(payload, indent=2) + "\n")
 
-    print(f"retrieval evaluation — {args.label} | {len(queries)} queries | db={db.name} | impl={args.impl}")
-    if args.impl == "ranked":
-        print(f"  shadow engine: {PATCH_DESCRIPTION}")
+    print(f"retrieval evaluation — {args.label} | {len(queries)} queries | db={db.name} | impl={args.impl}"
+          f" | dev_tuned={args.dev_tuned}")
+    print(f"  ordering: {impl_note}")
     print()
     header = (f"{'limit':>5} {'P@k':>7} {'R@k':>7} {'genre ctx':>10} {'neg empty':>10} "
               f"{'excluded':>9} {'ctx tok':>8} {'max tok':>8} {'latency':>8}")

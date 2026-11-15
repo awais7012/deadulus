@@ -1,12 +1,23 @@
 """Daedalus 2.0 — the prompt assembly for the D2 arms (the only place knowledge text is produced).
 
-Three arms, two ingredients:
+Four arms, two ingredients:
 
-| arm | knowledge entries | component sheet |
-|---|---|---|
-| `D2_KB` | yes — **without** `component_usage` (there is no library in this arm) | no |
-| `D2_TEMPLATE_LITE` | no | yes — ≤15 components, ≤3 KB, no example |
-| `D2_KB_TEMPLATE_LITE` | yes — **including** `component_usage` | yes |
+| arm | knowledge entries | component sheet | role |
+|---|---|---|---|
+| `D2_KB` | yes — `component_usage` excluded | no | primary |
+| `D2_TEMPLATE_LITE` | no | yes — ≤15 components, ≤3 KB, no example | primary |
+| `D2_KB_TEMPLATE_LITE` | **the same payload as `D2_KB`** | yes | primary |
+| `D2_KB_WEB` | the same payload as `D2_KB` **plus `dev_tuned` entries** | no | exploratory only |
+
+The two knowledge arms share **one** retrieval-and-render operation per task (`shared_knowledge`), so
+their knowledge payload is identical by construction, not by coincidence: the component sheet is the only
+intended difference between them (amendment 13 D2, option C). `component_usage` is excluded from both,
+because an arm without the library cannot act on advice about it, and an arm *with* the library must not
+receive different knowledge for that reason.
+
+`D2_KB_WEB` exists to bound the effect of the four `dev_tuned` entries (written from the same tasks'
+pilot failures: amendment 14). It is never eligible for arm selection; the primary arms can never
+retrieve a `dev_tuned` entry, because `allow_dev_tuned` is a predicate in the engine.
 
 Rules enforced here rather than in prose:
 
@@ -37,18 +48,30 @@ from render import render_model_facing, tokens  # noqa: E402  (the model-facing 
 import retrieve as kb_retrieve                  # noqa: E402
 from . import d2_components                      # noqa: E402
 
-ARMS = ("D2_KB", "D2_TEMPLATE_LITE", "D2_KB_TEMPLATE_LITE")
+ARMS = ("D2_KB", "D2_TEMPLATE_LITE", "D2_KB_TEMPLATE_LITE", "D2_KB_WEB")
+PRIMARY_ARMS = ("D2_KB", "D2_TEMPLATE_LITE", "D2_KB_TEMPLATE_LITE")
+EXPLORATORY_ARMS = ("D2_KB_WEB",)
 KB_LIMIT = 5
 KB_BUDGET_TOKENS = 1600
 KNOWLEDGE_HEADING = "RELEVANT ENGINEERING KNOWLEDGE"
 
 
 def uses_knowledge(arm: str) -> bool:
-    return arm in ("D2_KB", "D2_KB_TEMPLATE_LITE")
+    return arm in ("D2_KB", "D2_KB_TEMPLATE_LITE", "D2_KB_WEB")
 
 
 def uses_library(arm: str) -> bool:
     return arm in ("D2_TEMPLATE_LITE", "D2_KB_TEMPLATE_LITE")
+
+
+def allows_dev_tuned(arm: str) -> bool:
+    """Only the exploratory arm may see entries derived from the development tasks' own checks."""
+    return arm in EXPLORATORY_ARMS
+
+
+def knowledge_policy(arm: str) -> dict:
+    """The one knowledge configuration, shared by every arm that receives knowledge."""
+    return {"exclude_categories": ["component_usage"], "allow_dev_tuned": allows_dev_tuned(arm)}
 
 
 @dataclass
@@ -66,6 +89,8 @@ class Assembled:
     components: list[str] = field(default_factory=list)
     components_shown: int = 0
     sheet_bytes: int = 0
+    parts: list[str] = field(default_factory=list)      # base, knowledge, sheet — in that order
+    dev_tuned_allowed: bool = False
 
     def record(self) -> dict:
         """What goes into the run's trace: the exposure, not the prose."""
@@ -84,17 +109,20 @@ class Assembled:
             "component_names": self.components,
             "sheet_bytes": self.sheet_bytes,
             "render": "render_model_facing (hashed in addendum 12)",
+            "dev_tuned_allowed": self.dev_tuned_allowed,
+            "knowledge_policy": knowledge_policy(self.arm) if uses_knowledge(self.arm) else None,
         }
 
 
 def knowledge_selection(task_id: str, site_type: str, arm: str, *, limit: int = KB_LIMIT):
-    """Retrieve the entries for this arm, with the category policy applied as a predicate."""
+    """Retrieve the entries for this arm under the shared knowledge policy."""
     if not uses_knowledge(arm):
         return kb_retrieve.RetrievalResult(items=[], method="none", limit=limit), []
-    exclude = [] if uses_library(arm) else ["component_usage"]
+    pol = knowledge_policy(arm)
     res = kb_retrieve.retrieve(task_id_text(task_id), site_type=site_type, limit=limit,
-                               exclude_categories=exclude, log=False)
-    return res, exclude
+                               exclude_categories=pol["exclude_categories"],
+                               allow_dev_tuned=pol["allow_dev_tuned"], log=False)
+    return res, pol["exclude_categories"]
 
 
 def task_id_text(task_id: str) -> str:
@@ -106,12 +134,30 @@ def task_id_text(task_id: str) -> str:
         return task_id
 
 
+_SHARED_KB: dict[tuple, tuple] = {}
+
+
+def shared_knowledge(task_id: str, site_type: str, *,
+                     budget_tokens: int = KB_BUDGET_TOKENS) -> tuple[str, list[str], int, list[str], str]:
+    """The one knowledge payload for a task, used by every knowledge arm.
+
+    Keyed on (task, site type, budget) and deliberately NOT on the arm: the same block, the same ids
+    and the same token count go to `D2_KB` and to `D2_KB_TEMPLATE_LITE`. `allow_dev_tuned` is part of the
+    key because the exploratory arm is a different configuration by design.
+    """
+    return knowledge_block(task_id, site_type, "D2_KB", budget_tokens=budget_tokens)
+
+
 def knowledge_block(task_id: str, site_type: str, arm: str, *,
                     budget_tokens: int = KB_BUDGET_TOKENS) -> tuple[str, list[str], int, list[str], str]:
     """(block, ids, tokens, dropped_for_budget, method). Only the model-facing render is used."""
+    key = (task_id, site_type, budget_tokens, allows_dev_tuned(arm))
+    if key in _SHARED_KB:
+        return _SHARED_KB[key]
     res, _excluded = knowledge_selection(task_id, site_type, arm)
     if not res.items:
-        return "", [], 0, [], "none"
+        _SHARED_KB[key] = ("", [], 0, [], "none")
+        return _SHARED_KB[key]
 
     chunks, ids, used, dropped = [], [], 0, []
     for item in res.items:
@@ -128,7 +174,8 @@ def knowledge_block(task_id: str, site_type: str, arm: str, *,
     if chunks:
         block = (f"{KNOWLEDGE_HEADING} — engineering rules for this task "
                  f"({len(chunks)} entries)\n\n" + "\n\n".join(chunks))
-    return block, ids, used, dropped, res.method
+    _SHARED_KB[key] = (block, ids, used, dropped, res.method)
+    return _SHARED_KB[key]
 
 
 _ENTRY_CACHE: dict[str, dict] = {}
@@ -170,5 +217,7 @@ def assemble(arm: str, task_id: str, site_type: str, base_system_prompt: str) ->
         out.sheet_bytes = sel.sheet_bytes
         parts.append(sel.sheet.strip())
 
-    out.system_prompt = "\n\n".join(p for p in parts if p)
+    out.dev_tuned_allowed = allows_dev_tuned(arm)
+    out.parts = [p for p in parts if p]
+    out.system_prompt = "\n\n".join(out.parts)
     return out

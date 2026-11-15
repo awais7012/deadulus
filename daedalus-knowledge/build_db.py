@@ -53,7 +53,8 @@ CREATE TABLE IF NOT EXISTS playbooks (
   evidence_status   TEXT NOT NULL,
   evidence          TEXT,
   source_urls       TEXT NOT NULL,      -- JSON array
-  version           INTEGER NOT NULL
+  version           INTEGER NOT NULL,
+  dev_tuned         INTEGER NOT NULL DEFAULT 0   -- 1 = must not reach a primary arm (amendment 14)
 );
 
 CREATE TABLE IF NOT EXISTS playbook_examples (
@@ -137,6 +138,7 @@ CREATE INDEX IF NOT EXISTS idx_playbooks_category ON playbooks(category, subcate
 CREATE INDEX IF NOT EXISTS idx_tags_kind_tag ON playbook_tags(kind, tag);
 CREATE INDEX IF NOT EXISTS idx_signatures ON playbook_error_signatures(signature);
 CREATE INDEX IF NOT EXISTS idx_components_category ON component_registry(category);
+CREATE INDEX IF NOT EXISTS idx_playbooks_dev_tuned ON playbooks(dev_tuned);
 """
 
 FTS = """
@@ -191,12 +193,13 @@ def build(db_path: Path) -> dict:
         con.execute(
             "INSERT INTO playbooks (id,title,category,subcategory,principle,rationale,when_to_apply,"
             "implementation,anti_patterns,verification,framework,severity,evidence_status,evidence,"
-            "source_urls,version) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "source_urls,version,dev_tuned) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (e["id"], e["title"], e["category"], e["subcategory"], e["principle"], e["rationale"],
              json.dumps(e["when_to_apply"]), json.dumps(e["implementation"]),
              json.dumps(e["anti_patterns"]), json.dumps(e["verification"]), e["framework"],
              e.get("severity"), e["evidence_status"], e.get("evidence"),
-             json.dumps(e.get("source_urls", [])), e.get("version", 1)),
+             json.dumps(e.get("source_urls", [])), e.get("version", 1),
+             1 if e.get("dev_tuned") else 0),
         )
         for i, ex in enumerate(e.get("examples", [])):
             con.execute("INSERT INTO playbook_examples VALUES (?,?,?,?,?,?,?)",
@@ -249,6 +252,7 @@ def build(db_path: Path) -> dict:
         "components": con.execute("SELECT COUNT(*) FROM component_registry").fetchone()[0],
         "templates": con.execute("SELECT COUNT(*) FROM template_registry").fetchone()[0],
         "fts_rows": con.execute("SELECT COUNT(*) FROM playbooks_fts").fetchone()[0],
+        "dev_tuned": con.execute("SELECT COUNT(*) FROM playbooks WHERE dev_tuned=1").fetchone()[0],
         "categories": dict(con.execute(
             "SELECT category, COUNT(*) FROM playbooks GROUP BY category ORDER BY 2 DESC").fetchall()),
     }
@@ -267,7 +271,8 @@ def main() -> int:
     if args.check:
         (ROOT / ".check.db").unlink(missing_ok=True)
 
-    print(f"knowledge.db: {stats['entries']} entries, {stats['examples']} examples, "
+    print(f"knowledge.db: {stats['entries']} entries ({stats['dev_tuned']} dev_tuned), "
+          f"{stats['examples']} examples, "
           f"{stats['signatures']} error signatures, {stats['components']} components, "
           f"{stats['templates']} templates")
     print(f"categories: {stats['categories']}")

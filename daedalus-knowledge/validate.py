@@ -109,6 +109,9 @@ def check_entry(entry: dict, taxonomy: dict) -> list[str]:
         if ex.get("wrong", "").strip() == ex.get("right", "").strip():
             problems.append(f"{where}: examples[{i}] 'wrong' and 'right' are identical")
 
+    if "dev_tuned" in entry and not isinstance(entry["dev_tuned"], bool):
+        problems.append(f"{where}: 'dev_tuned' must be true or false")
+
     for i, sig in enumerate(entry.get("error_signatures", [])):
         if len(sig) < 8:
             problems.append(f"{where}: error_signature[{i}] is too short to match reliably")

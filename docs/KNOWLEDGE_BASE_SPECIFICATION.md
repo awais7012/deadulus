@@ -1,5 +1,11 @@
 # Knowledge base specification
 
+**Entry schema note (2026-11-15, amendment 14).** Entries may carry `dev_tuned: true`. It marks
+guidance derived from a development task's own checks or pilot failures, which a primary
+experimental arm must never retrieve: `retrieve()` excludes those rows by default and only the
+exploratory arm `D2_KB_WEB` sets `allow_dev_tuned=True`. Four entries carry it: `PB-WEB-001`…
+`PB-WEB-004`.
+
 **Status: complete for this stage — 58 entries, plus 4 genre entries added by the genre-knowledge
 enrichment task (2026-11-14) for a total of 62. `PB-REACT-008` was merged into `PB-REACT-001`, which is
 why the commit at `d1811f0` recorded 59. `performance` remains deliberately empty; `website_patterns` is
