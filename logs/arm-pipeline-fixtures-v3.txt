@@ -1,0 +1,61 @@
+mandatory pre-run test v3 — every cell through checks.check_project (no model calls)
+overlay digest: d7401f0676bbb061493fa56d33c8b3e3ed33c5a3358b560c7086d1a2df47890e
+
+== 1. four fixtures x five arms, through the finalisation path ==
+
+-- A1 (plain environment, primary path): 4/4 --
+   [PASS] booking   build=True stage=ok               score=9/9 failing=-
+   [PASS] dashboard build=True stage=ok               score=9/9 failing=-
+   [PASS] blog      build=True stage=ok               score=9/9 failing=-
+   [PASS] quiz      build=True stage=ok               score=9/9 failing=-
+
+-- D2_KB (plain environment, primary path): 4/4 --
+   [PASS] booking   build=True stage=ok               score=9/9 failing=-
+   [PASS] dashboard build=True stage=ok               score=9/9 failing=-
+   [PASS] blog      build=True stage=ok               score=9/9 failing=-
+   [PASS] quiz      build=True stage=ok               score=9/9 failing=-
+
+-- D2_TEMPLATE_LITE (overlay environment, primary path): 4/4 --
+   [PASS] booking   build=True stage=ok               score=9/9 failing=-  TAMPER=[]
+   [PASS] dashboard build=True stage=ok               score=9/9 failing=-  TAMPER=[]
+   [PASS] blog      build=True stage=ok               score=9/9 failing=-  TAMPER=[]
+   [PASS] quiz      build=True stage=ok               score=9/9 failing=-  TAMPER=[]
+
+-- D2_KB_TEMPLATE_LITE (overlay environment, primary path): 4/4 --
+   [PASS] booking   build=True stage=ok               score=9/9 failing=-  TAMPER=[]
+   [PASS] dashboard build=True stage=ok               score=9/9 failing=-  TAMPER=[]
+   [PASS] blog      build=True stage=ok               score=9/9 failing=-  TAMPER=[]
+   [PASS] quiz      build=True stage=ok               score=9/9 failing=-  TAMPER=[]
+
+-- D2_KB_WEB (plain environment, exploratory path): 4/4 --
+   [PASS] booking   build=True stage=ok               score=9/9 failing=-
+   [PASS] dashboard build=True stage=ok               score=9/9 failing=-
+   [PASS] blog      build=True stage=ok               score=9/9 failing=-
+   [PASS] quiz      build=True stage=ok               score=9/9 failing=-
+
+== 2. the amended rule and the environment ==
+   [PASS] (c) the overlay's own main.jsx and placeholder page pass — no violations
+   [PASS] (a) '@/missing/thing' is rejected — ["src/App.jsx: forbidden import '@/missing/thing' (no such file under src/)"]
+   [PASS] (b) an external package is rejected — ["src/App.jsx: forbidden import 'lodash'"]
+   [PASS] (c') a resolving '@/components/ui' import passes — no violations
+   [PASS] (d) protected-file edit → tamper, restored byte-for-byte, rule={'valid': False, 'smoke_score': 0}
+   [PASS] (e) unchanged starter fails the gate (stage=gate, template_app=True)
+
+== 3. every import path in each arm's prompt resolves ==
+   [PASS] A1                    plain    paths=- unresolved=-
+   [PASS] D2_KB                 plain    paths=- unresolved=-
+   [PASS] D2_TEMPLATE_LITE      overlay  paths=['@/components/ui'] unresolved=-
+   [PASS] D2_KB_TEMPLATE_LITE   overlay  paths=['@/components/ui'] unresolved=-
+   [PASS] D2_KB_WEB             plain    paths=- unresolved=-
+
+== 4. plain arms' projects are unchanged (panel v2 dirs vs the pristine template) ==
+   [PASS] A1/dev-booking-1/trial-1       files=17 model_written=3 mismatched=-
+   [PASS] A1/dev-booking-1/trial-2       files=17 model_written=3 mismatched=-
+   [PASS] A1/dev-booking-1/trial-3       files=17 model_written=3 mismatched=-
+   [PASS] D2_KB/dev-booking-1/trial-1    files=17 model_written=3 mismatched=-
+
+== 5. end-to-end dry run per template arm (model stubbed by a fixture) ==
+   [PASS] D2_TEMPLATE_LITE      blog       status=PASS valid=True smoke=9/9 tamper=None
+   [PASS] D2_KB_TEMPLATE_LITE   dashboard  status=PASS valid=True smoke=9/9 tamper=None
+
+RESULT: ALL GATES PASS

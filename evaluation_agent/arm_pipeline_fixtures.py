@@ -1,27 +1,29 @@
 #!/usr/bin/env python3
-"""Mandatory pre-panel test: push the hand-written fixtures through EVERY arm's own pipeline.
+"""Amendment 15 step 4 — the mandatory pre-run test, now through the path real runs use.
 
-For each arm — `A1`, `D2_KB`, `D2_TEMPLATE_LITE`, `D2_KB_TEMPLATE_LITE`, and `D2_KB_WEB` (through the
-exploratory path) — and each of the four genres, this runs that arm's real pipeline, with **no model
-call**:
+The panel-v2 version of this test exercised `runner.check_react` (build + gate + runtime) but never
+`checks.check_project`, which is what a run's finalisation actually calls — and that is exactly how the
+`forbidden_imports` defect went unnoticed. This version closes the gap.
 
-    arm's project preparation -> frozen extractor -> (template arms: protected-file restore)
-      -> check_react (build, template gate, forbidden imports, runtime) -> the nine task checks
+  1. each arm's four fixtures go through **`checks.check_project`** (build → gate → forbidden imports →
+     runtime) and then the nine task checks, through that arm's own project preparation and restore;
+     required: 20/20 cells, 9/9 checks each;
+  2. the amended rule and the environment:
+       (a) an app importing a non-existent `@/…` file FAILS;
+       (b) an app importing an external package FAILS;
+       (c) the overlay's **own** `src/main.jsx` and placeholder page PASS the rule, and a resolving
+           `@/components/ui` import passes;
+       (d) a protected-file edit is tamper ⇒ invalid, score 0;
+       (e) an unchanged starter page FAILS the template gate;
+  3. every import path an arm's prompt names resolves in that arm's project;
+  4. the plain arms' project preparation is unchanged;
+  5. **one end-to-end dry run per template arm through `arms.run_arm`**, with the model call stubbed by a
+     fixture response — the real path (prepare → extractor → restore → build → gate → smoke → record) —
+     confirming the cell is valid.
 
-The template arms get fixtures written **against the library** (`@/components/ui/...`); the plain arms get
-the react-only fixtures. A cell passes only if the build+gate+runtime check passes **and** all nine
-checks PASS (no FAIL, no NOT_FOUND).
+No model is invoked anywhere in this script.
 
-It also verifies, once each:
-  * an **unchanged starter** project fails the template gate (real build, real gate);
-  * a **protected-file edit** is restored byte-for-byte and, by the registered rule, invalidates the run
-    and scores it 0;
-  * every import path referenced by each arm's **model-facing prompt** resolves in that arm's prepared
-    project — and the plain arms' prompts reference no library path at all;
-  * A1's and D2_KB's project directories from panel v1 still match the pristine template byte-for-byte
-    in every file the model did not write, i.e. the plain preparation did not change.
-
-  python3 evaluation_agent/arm_pipeline_fixtures.py        # writes logs/arm-pipeline-fixtures.txt
+  python3 evaluation_agent/arm_pipeline_fixtures.py        # writes logs/arm-pipeline-fixtures-v3.txt
 """
 from __future__ import annotations
 
@@ -42,8 +44,10 @@ from daedalus_agent import checks as checks_mod        # noqa: E402
 from daedalus_agent import config as cfg               # noqa: E402
 from daedalus_agent import d2_prompt                   # noqa: E402
 from daedalus_agent import d2_template_env as env      # noqa: E402
+from daedalus_agent import router as router_mod        # noqa: E402
+from daedalus_agent.ollama_client import ChatResponse  # noqa: E402
 from daedalus_agent.sandbox import ensure_node_modules_cache  # noqa: E402
-from runner.check import template_default_gate  # noqa: E402
+from runner.check import template_default_gate         # noqa: E402
 
 FIXTURES = HERE / "smoke_fixtures"
 GENRES = ["booking", "dashboard", "blog", "quiz"]
@@ -53,7 +57,7 @@ ARMS = [("A1", "plain", "primary"), ("D2_KB", "plain", "primary"),
         ("D2_TEMPLATE_LITE", "overlay", "primary"),
         ("D2_KB_TEMPLATE_LITE", "overlay", "primary"),
         ("D2_KB_WEB", "plain", "exploratory")]
-OUT = REPO / "logs" / "arm-pipeline-fixtures.txt"
+OUT = REPO / "logs" / "arm-pipeline-fixtures-v3.txt"
 
 
 def response_text(genre: str, env_kind: str) -> str:
@@ -88,56 +92,66 @@ def run_cell(arm: str, env_kind: str, genre: str, scratch: Path) -> dict:
         shutil.rmtree(project)
     prepare(project, env_kind, arm)
 
-    text = response_text(genre, env_kind)
-    extraction = checks_mod.extract_text(text, project, "react")
+    extraction = checks_mod.extract_text(response_text(genre, env_kind), project, "react")
     record = {"arm": arm, "environment": env_kind, "genre": genre,
               "extract_ok": bool(extraction.ok), "files": list(extraction.files_written or [])}
     if not extraction.ok:
         record.update(ok=False, stage="extract", checks={}, error=extraction.error)
         return record
 
-    discipline = None
     if env_kind == "overlay":
         discipline = env.restore(project, extraction.files_written)
         record["discipline"] = {k: discipline[k] for k in ("tamper", "extra_writes")}
 
-    oc = checks_mod.check_react(project, "npm",
-                                template_dir=(env.OVERLAY_DIR if env_kind == "overlay" else None))
-    gate = template_default_gate(project, env.OVERLAY_DIR if env_kind == "overlay"
-                                 else checks_mod.DEFAULT_TEMPLATE)
-    record.update(build_ok=bool(oc.ok), stage=oc.stage,
-                  gate_flagged=bool(gate.get("flagged")))
+    # THE FINALISATION PATH a real run uses (build → gate → forbidden imports → runtime)
+    oc = checks_mod.check_project(project,
+                                  template_dir=(env.OVERLAY_DIR if env_kind == "overlay" else None))
+    record.update(build_ok=bool(oc.ok), stage=oc.stage)
     if not oc.ok:
-        record.update(ok=False, checks={},
-                      error=(getattr(oc, "error_text", "") or "")[:400])
+        record.update(ok=False, checks={}, error=(getattr(oc, "error_text", "") or "")[:400])
         return record
 
     smoke = checks_mod.run_smoke(project / "dist", site_type=task["site_type"],
                                  check_ids=list(task["checks"]), task_id=TASK_OF[genre],
                                  timeout_ms=9000)
-    checks = smoke.get("checks", {})
-    all_pass = (len(checks) == len(task["checks"])
-                and all(v == "PASS" for v in checks.values()))
-    record.update(ok=all_pass, checks=checks, score=smoke.get("score"),
-                  applicable=smoke.get("applicable"))
+    got = smoke.get("checks", {})
+    record.update(ok=(len(got) == len(task["checks"]) and all(v == "PASS" for v in got.values())),
+                  checks=got, score=smoke.get("score"), applicable=smoke.get("applicable"))
     return record
 
 
-def check_unchanged_starter_fails(scratch: Path) -> dict:
-    """A real build + the real gate: the prepared placeholder must be flagged."""
-    project = scratch / "gate-unchanged"
+def check_alias_rule(scratch: Path) -> list[dict]:
+    """(a) missing '@/…' fails, (b) an external package fails, (c) the environment passes."""
+    project = scratch / "rule-probe"
     if project.exists():
         shutil.rmtree(project)
     env.prepare(project, arm="D2_TEMPLATE_LITE")
-    oc = checks_mod.check_react(project, "npm", template_dir=env.OVERLAY_DIR)
-    gate = template_default_gate(project, env.OVERLAY_DIR)
-    return {"ok": (not oc.ok) and oc.stage == "template_default",
-            "stage": oc.stage, "gate_flagged": bool(gate.get("flagged")),
-            "template_app": bool(gate.get("template_app"))}
+    out = []
+
+    clean = checks_mod.forbidden_imports(project)
+    out.append({"check": "(c) the overlay's own main.jsx and placeholder page pass", "ok": clean == [],
+                "detail": clean or "no violations"})
+
+    app = project / "src" / "App.jsx"
+    app.write_text("import { Nope } from '@/missing/thing'\nexport default function App() { return null }\n")
+    viol = checks_mod.forbidden_imports(project)
+    out.append({"check": "(a) '@/missing/thing' is rejected",
+                "ok": bool(viol) and "no such file" in viol[0], "detail": viol or "NOT rejected"})
+
+    app.write_text("import _ from 'lodash'\nexport default function App() { return null }\n")
+    viol = checks_mod.forbidden_imports(project)
+    out.append({"check": "(b) an external package is rejected",
+                "ok": bool(viol) and "lodash" in viol[0], "detail": viol or "NOT rejected"})
+
+    app.write_text("import { Card } from '@/components/ui/data.jsx'\n"
+                   "export default function App() { return Card }\n")
+    viol = checks_mod.forbidden_imports(project)
+    out.append({"check": "(c') a resolving '@/components/ui' import passes", "ok": viol == [],
+                "detail": viol or "no violations"})
+    return out
 
 
 def check_tamper(scratch: Path) -> dict:
-    """A protected-file edit is restored byte-for-byte and, by the rule, invalidates the run."""
     project = scratch / "tamper"
     if project.exists():
         shutil.rmtree(project)
@@ -147,25 +161,37 @@ def check_tamper(scratch: Path) -> dict:
     target.write_text("// model edit\n" + target.read_text())
     out = env.restore(project, ["src/components/ui/layout.jsx"])
     restored = hashlib.sha256(target.read_bytes()).hexdigest() == original
-    valid, score, fraction, passed = arms_mod.apply_template_discipline(
-        True, 9, 1.0, True, out)
+    valid, score, fraction, passed = arms_mod.apply_template_discipline(True, 9, 1.0, True, out)
     return {"ok": out["tamper"] == ["src/components/ui/layout.jsx"] and restored
-            and (valid, score) == (False, 0),
-            "tamper": out["tamper"], "restored_byte_for_byte": restored,
-            "rule_result": {"valid": valid, "smoke_score": score}}
+            and (valid, score) == (False, 0), "tamper": out["tamper"],
+            "restored_byte_for_byte": restored, "rule_result": {"valid": valid, "smoke_score": score}}
+
+
+def check_unchanged_starter(scratch: Path) -> dict:
+    project = scratch / "gate-unchanged"
+    if project.exists():
+        shutil.rmtree(project)
+    prepare(project, "overlay", "D2_TEMPLATE_LITE")   # includes the node_modules link:
+    # check_project does not run `npm install` (runner.check_react does), so a probe must link the cache
+    oc = checks_mod.check_project(project, template_dir=env.OVERLAY_DIR)
+    gate = template_default_gate(project, env.OVERLAY_DIR)
+    # note: `checks.check_project` reports the template gate as stage "gate"; the frozen
+    # `runner.check_react` reports the same condition as "template_default". Accept either name, but
+    # require the specific reason: the page is the starter page.
+    return {"ok": (not oc.ok) and oc.stage in ("gate", "template_default") and gate["template_app"],
+            "stage": oc.stage, "gate_flagged": bool(gate.get("flagged")),
+            "template_app": bool(gate["template_app"])}
 
 
 def check_prompt_imports(scratch: Path) -> list[dict]:
-    """Every import path an arm's prompt names must resolve in that arm's prepared project."""
     rows = []
     for arm, env_kind, _path in ARMS:
-        task_id = "dev-booking-1"                     # the sheet is chosen by site type; booking = 'other'
-        task = cfg.load_task(task_id)
+        task = cfg.load_task("dev-booking-1")      # booking routes to site_type 'other'
         if arm == "A1":
             prompt = arms_mod.generic_system_prompt() + "\n\n" + arms_mod.playbooks_block(
-                __import__("daedalus_agent.router", fromlist=["route"]).route(task["prompt"])["playbooks"])
+                router_mod.route(task["prompt"])["playbooks"])
         else:
-            prompt = d2_prompt.assemble(arm, task_id, task["site_type"], "BASE").system_prompt
+            prompt = d2_prompt.assemble(arm, "dev-booking-1", task["site_type"], "BASE").system_prompt
         project = scratch / f"prompt-{arm}"
         if not project.exists():
             prepare(project, env_kind, arm)
@@ -177,16 +203,15 @@ def check_prompt_imports(scratch: Path) -> list[dict]:
 
 
 def check_plain_projects_unchanged() -> dict:
-    """Panel v1's A1/D2_KB projects: every file the model did NOT write still equals the template."""
     template = env.template_manifest()
     rows = []
     for run in ["A1/dev-booking-1/trial-1", "A1/dev-booking-1/trial-2", "A1/dev-booking-1/trial-3",
                 "D2_KB/dev-booking-1/trial-1"]:
-        project = REPO / "agent-system" / "runs" / run / "project"
+        project = REPO / "agent-system" / "runs" / "PANEL-V2" / run / "project"
         if not project.exists():
             continue
-        written = set()
         trial = json.loads((project.parent / "trial.json").read_text())
+        written = set()
         for a in trial.get("attempts") or []:
             written.update(a.get("files") or [])
         manifest = env.file_manifest(project)
@@ -199,62 +224,102 @@ def check_plain_projects_unchanged() -> dict:
     return {"ok": bool(rows) and all(r["ok"] for r in rows), "rows": rows}
 
 
+class StubClient:
+    """Stands in for Ollama: returns a fixture as the model's reply. No network, no inference."""
+
+    def __init__(self, content: str):
+        self.content = content
+        self.calls = 0
+
+    def version(self) -> str:
+        return cfg.load_config().ollama_version_pin
+
+    def chat(self, messages, *, model=None, options=None, fmt=None):
+        self.calls += 1
+        return ChatResponse(content=self.content, model=model or "stub", done_reason="stop",
+                            prompt_eval_count=1200, eval_count=len(self.content) // 4,
+                            wall_seconds=1.0)
+
+
+def check_dry_run(arm: str, genre: str, scratch: Path) -> dict:
+    """One end-to-end `arms.run_arm` with the model stubbed by a fixture."""
+    task = cfg.load_task(TASK_OF[genre])
+    opts = arms_mod.RunOpts(arm=arm, task=task, trial=1, runs_root=scratch / f"dryrun-{arm}" / "runs",
+                            repo_root=REPO, config=cfg.load_config(),
+                            client=StubClient(response_text(genre, "overlay")),
+                            allow_placeholders=False, echo=False,
+                            npm=shutil.which("npm") or "npm",
+                            nm_cache=ensure_node_modules_cache(), run_set="dev",
+                            backend="ollama", condition=None, exploratory=False)
+    rec = arms_mod.run_arm(opts)
+    return {"arm": arm, "genre": genre,
+            "ok": bool(rec.get("valid")) and rec.get("status") == "PASS",
+            "status": rec.get("status"), "valid": rec.get("valid"),
+            "smoke": f"{rec.get('smoke_score')}/{rec.get('smoke_applicable')}",
+            "discipline": (rec.get("extra") or {}).get("template_discipline")}
+
+
 def main() -> int:
-    scratch = Path(tempfile.mkdtemp(prefix="arm-pipeline-"))
-    lines = ["mandatory pre-panel arm-pipeline fixture test (no model calls)",
-             f"library overlay digest: {env.overlay_digest()}", ""]
+    scratch = Path(tempfile.mkdtemp(prefix="arm-pipeline-v3-"))
+    lines = ["mandatory pre-run test v3 — every cell through checks.check_project (no model calls)",
+             f"overlay digest: {env.overlay_digest()}", ""]
     failures = []
 
-    lines.append("== 1. four fixtures x five arms ==")
+    lines.append("== 1. four fixtures x five arms, through the finalisation path ==")
     for arm, env_kind, path in ARMS:
         rows = [run_cell(arm, env_kind, g, scratch) for g in GENRES]
         good = sum(1 for r in rows if r.get("ok"))
         lines.append(f"\n-- {arm} ({env_kind} environment, {path} path): {good}/4 --")
         for r in rows:
-            verdict = "PASS" if r.get("ok") else "FAIL"
-            checks = r.get("checks") or {}
-            failing = [k for k, v in checks.items() if v != "PASS"]
-            lines.append(f"   [{verdict}] {r['genre']:<9} build={r.get('build_ok')} "
-                         f"stage={r.get('stage'):<16} extract={r.get('extract_ok')} "
-                         f"score={r.get('score')}/{r.get('applicable')} "
-                         f"failing={failing or '-'}"
+            failing = [k for k, v in (r.get("checks") or {}).items() if v != "PASS"]
+            lines.append(f"   [{'PASS' if r.get('ok') else 'FAIL'}] {r['genre']:<9} "
+                         f"build={r.get('build_ok')} stage={str(r.get('stage')):<16} "
+                         f"score={r.get('score')}/{r.get('applicable')} failing={failing or '-'}"
                          + (f"  TAMPER={r['discipline']['tamper']}" if r.get("discipline") else ""))
             if not r.get("ok"):
                 lines.append(f"        error: {(r.get('error') or '')[:300]}")
         if good != 4:
             failures.append(f"{arm}: {good}/4 fixtures passed")
 
-    lines.append("\n== 2. an unchanged starter page must fail the gate ==")
-    gate = check_unchanged_starter_fails(scratch)
-    lines.append(f"   [{'PASS' if gate['ok'] else 'FAIL'}] stage={gate['stage']} "
-                 f"gate_flagged={gate['gate_flagged']} template_app={gate['template_app']}")
-    if not gate["ok"]:
-        failures.append("unchanged starter did not fail the gate")
-
-    lines.append("\n== 3. a protected-file edit is restored and invalidates the run ==")
+    lines.append("\n== 2. the amended rule and the environment ==")
+    for r in check_alias_rule(scratch):
+        lines.append(f"   [{'PASS' if r['ok'] else 'FAIL'}] {r['check']} — {r['detail']}")
+        if not r["ok"]:
+            failures.append(r["check"])
     tamper = check_tamper(scratch)
-    lines.append(f"   [{'PASS' if tamper['ok'] else 'FAIL'}] tamper={tamper['tamper']} "
-                 f"restored_byte_for_byte={tamper['restored_byte_for_byte']} "
-                 f"rule={tamper['rule_result']}")
+    lines.append(f"   [{'PASS' if tamper['ok'] else 'FAIL'}] (d) protected-file edit → tamper, restored "
+                 f"byte-for-byte, rule={tamper['rule_result']}")
     if not tamper["ok"]:
-        failures.append("tamper detection/restore/invalidation failed")
+        failures.append("tamper rule")
+    gate = check_unchanged_starter(scratch)
+    lines.append(f"   [{'PASS' if gate['ok'] else 'FAIL'}] (e) unchanged starter fails the gate "
+                 f"(stage={gate['stage']}, template_app={gate['template_app']})")
+    if not gate["ok"]:
+        failures.append("unchanged starter gate")
 
-    lines.append("\n== 4. every import path in each arm's prompt resolves in its project ==")
-    for row in check_prompt_imports(scratch):
-        lines.append(f"   [{'PASS' if row['ok'] else 'FAIL'}] {row['arm']:<22}{row['environment']:<9}"
-                     f"paths={row['import_paths'] or '-'} unresolved={row['unresolved'] or '-'}")
-        if not row["ok"]:
-            failures.append(f"{row['arm']}: unresolved prompt imports {row['unresolved']}")
+    lines.append("\n== 3. every import path in each arm's prompt resolves ==")
+    for r in check_prompt_imports(scratch):
+        lines.append(f"   [{'PASS' if r['ok'] else 'FAIL'}] {r['arm']:<22}{r['environment']:<9}"
+                     f"paths={r['import_paths'] or '-'} unresolved={r['unresolved'] or '-'}")
+        if not r["ok"]:
+            failures.append(f"{r['arm']}: unresolved prompt imports {r['unresolved']}")
 
-    lines.append("\n== 5. plain arms' projects are unchanged (panel v1 dirs vs the pristine template) ==")
+    lines.append("\n== 4. plain arms' projects are unchanged (panel v2 dirs vs the pristine template) ==")
     plain = check_plain_projects_unchanged()
     for r in plain["rows"]:
-        lines.append(f"   [{'PASS' if r['ok'] else 'FAIL'}] {r['run']:<34} files={r['files']} "
-                     f"model_written={r['model_written']} "
-                     f"mismatched={r['mismatched_untouched_files'] or '-'} "
-                     f"missing={r['missing_template_files'] or '-'}")
+        lines.append(f"   [{'PASS' if r['ok'] else 'FAIL'}] {r['run']:<30} files={r['files']} "
+                     f"model_written={r['model_written']} mismatched={r['mismatched_untouched_files'] or '-'}")
     if not plain["ok"]:
         failures.append("plain-arm project preparation changed")
+
+    lines.append("\n== 5. end-to-end dry run per template arm (model stubbed by a fixture) ==")
+    for arm, genre in (("D2_TEMPLATE_LITE", "blog"), ("D2_KB_TEMPLATE_LITE", "dashboard")):
+        r = check_dry_run(arm, genre, scratch)
+        lines.append(f"   [{'PASS' if r['ok'] else 'FAIL'}] {r['arm']:<22}{genre:<10} "
+                     f"status={r['status']} valid={r['valid']} smoke={r['smoke']} "
+                     f"tamper={(r['discipline'] or {}).get('tamper')}")
+        if not r["ok"]:
+            failures.append(f"dry run {arm}")
 
     lines.append("")
     lines.append("RESULT: " + ("ALL GATES PASS" if not failures else "FAILURES: " + "; ".join(failures)))

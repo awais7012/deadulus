@@ -144,6 +144,12 @@ correction (library overlay, per-arm environment, tamper rule) is documented in
 
 1. **H2/H3 are untested**, for the checker reason in §6 — the 0.000 means are a rule artefact as much as
    a model result.
+1b. **S2 is timing dependent (measured later, amendment 15).** Re-measuring these stored cells flips S2 in
+   12 of 36 cases — in **both** directions — because `smoke_v2._SECTIONS_JS` counts *rendered* landmark
+   boxes 600 ms after `load`. The arms were all measured together in this one window, so the comparison
+   between them is internally consistent, but every cell carries up to one check of noise (≤ 1/9) and the
+   means should be read with that in mind. The reported gaps are much larger than one check (A1 − `D2_KB`
+   = 0.227 ≈ two checks per cell). See `STAGE18-AMENDMENT15-OUTCOME.md` §2–§3.
 2. H1 is a clean comparison on the same 12 cells for both arms; it is negative.
 3. The panel is small: 3 trials per task, one model, one machine; the bootstrap CI is descriptive.
 4. The exploratory arm is n = 12 with no registered inferential test.

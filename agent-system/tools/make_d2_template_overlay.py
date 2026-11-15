@@ -78,8 +78,8 @@ export default defineConfig({
 MAIN_JSX = """import React from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
-import { ToastProvider } from '@/components/shared/hooks.jsx'
-import { ErrorBoundary } from '@/components/ui/feedback.jsx'
+import { ToastProvider } from './components/shared/hooks.jsx'
+import { ErrorBoundary } from './components/ui/feedback.jsx'
 import './styles/globals.css'
 
 // Mount order matters: the toast region must exist before any page can push a notification, and the

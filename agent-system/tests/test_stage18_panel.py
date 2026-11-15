@@ -341,3 +341,53 @@ def test_overlay_and_sheet_are_unchanged_by_this_work():
     # the sheet text itself is produced by d2_components from the starter manifest, unchanged
     assert d2_prompt.d2_components.MAX_COMPONENTS == 15
     assert d2_prompt.d2_components.MAX_SHEET_BYTES == 3072
+
+
+# ---------------------------------------------------------------- amendment 15: the alias rule
+def test_alias_rule_semantics(tmp_path):
+    """`@/…` is allowed only when it resolves under src/; everything else is unchanged."""
+    from daedalus_agent import checks, d2_template_env as env
+    project = tmp_path / "p"
+    env.prepare(project, arm="D2_TEMPLATE_LITE")
+    app = project / "src" / "App.jsx"
+
+    # the environment's own entry uses relative imports, so a fresh project is clean
+    assert checks.forbidden_imports(project) == []
+    # the placeholder page imports the library through the alias and resolves
+    assert "@/components/ui" in (project / "src" / "App.jsx").read_text()
+    assert checks.forbidden_imports(project) == []
+
+    # a resolving library import passes
+    app.write_text("import { Card } from '@/components/ui/data.jsx'\next default 1\n"
+                   if False else "import { Card } from '@/components/ui/data.jsx'\nexport default Card\n")
+    assert checks.forbidden_imports(project) == []
+
+    # a missing aliased path is still rejected, with the reason
+    app.write_text("import { X } from '@/missing/thing'\nexport default X\n")
+    viol = checks.forbidden_imports(project)
+    assert len(viol) == 1 and "no such file under src/" in viol[0]
+
+    # escaping src/ is rejected
+    app.write_text("import x from '@/../package.json'\nexport default x\n")
+    assert checks.forbidden_imports(project)
+
+    # an external package is rejected exactly as before
+    app.write_text("import _ from 'lodash'\nexport default _\n")
+    viol = checks.forbidden_imports(project)
+    assert len(viol) == 1 and "lodash" in viol[0]
+    # and react is still allowed
+    app.write_text("import React from 'react'\nexport default React\n")
+    assert checks.forbidden_imports(project) == []
+
+
+def test_plain_arm_projects_have_no_alias_specifiers(tmp_path):
+    """The rule change cannot reach A1/D2_KB/D2_KB_WEB: their projects contain no '@/…' import."""
+    from daedalus_agent import checks, d2_template_env as env
+    project = tmp_path / "plain"
+    checks.prepare_react_project(project, checks.DEFAULT_TEMPLATE)
+    # (a stray mention in a comment is harmless; what matters is that no *import* uses the alias)
+    assert checks.forbidden_imports(project) == []
+    import re
+    specs = [sp for p in (project / "src").rglob("*") if p.is_file() and p.suffix in (".js", ".jsx")
+             for sp in checks._check._IMPORT_RE.findall(p.read_text(errors="replace"))]
+    assert not any(sp.startswith("@/") for sp in specs), specs

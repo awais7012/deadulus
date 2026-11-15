@@ -115,12 +115,43 @@ def _iter_src_files(project_dir: Path):
     return [p for p in src.rglob("*") if p.is_file() and p.suffix in (".js", ".jsx", ".ts", ".tsx", ".mjs")]
 
 
+_ALIAS_EXT = ("", ".js", ".jsx", ".mjs", ".cjs", ".css", ".json",
+              "/index.js", "/index.jsx", "/index.mjs")
+
+
+def alias_resolves(spec: str, project_dir: Path) -> bool:
+    """True when `@/<path>` names an existing file or directory **inside the project's src/**.
+
+    Amendment 15: the template arms' library is imported through the project's own `@` alias (the
+    published component contract), so an aliased specifier is not an external package. It is still
+    restricted: it must resolve to something that exists under `src/`, and it may not escape `src/`.
+    `@/missing/thing` is therefore still rejected, exactly like any other unresolvable bare specifier.
+    """
+    rel = spec[2:].lstrip("/").strip()
+    if not rel or rel.startswith("..") or "/../" in rel:
+        return False
+    src = (Path(project_dir) / "src").resolve()
+    target = src / rel
+    try:
+        target.resolve().relative_to(src)
+    except (ValueError, OSError):
+        return False
+    return any(Path(str(target) + ext).exists() for ext in _ALIAS_EXT)
+
+
 def forbidden_imports(project_dir: Path) -> list[str]:
+    """Bare specifiers are forbidden except `react`/`react-dom` and a resolvable in-project `@/` path."""
     violations = []
     for f in _iter_src_files(project_dir):
         text = f.read_text(errors="replace")
         for spec in _check._IMPORT_RE.findall(text):
             if spec.startswith(".") or spec.startswith("/") or spec.startswith("#"):
+                continue
+            if spec.startswith("@/"):
+                if alias_resolves(spec, project_dir):
+                    continue
+                violations.append(f"{f.relative_to(project_dir)}: forbidden import {spec!r} "
+                                  f"(no such file under src/)")
                 continue
             bare = spec
             if bare in ALLOWED_BARE:
