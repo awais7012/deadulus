@@ -1,0 +1,212 @@
+"""Stage 18 — the panel arms: wiring, measurement parity, and exploratory isolation.
+
+The freeze requires (freeze task §4, amendment 14 §3):
+  1. the four primary arms select through the primary path and nothing else;
+  2. `D2_KB_WEB` cannot enter the primary comparison, and when it runs it writes to a separate runs
+     root with an explicit label;
+  3. the D2 arms are A1 plus an injected prompt — same path, same measurement, no extra call, no fixer.
+
+These tests never call a model: `_single_shot` is monkeypatched where a run would otherwise start.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[2]
+for _p in (REPO / "agent-system", REPO / "daedalus-knowledge"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+from daedalus_agent import arms as arms_mod      # noqa: E402
+from daedalus_agent import config as cfg         # noqa: E402
+from daedalus_agent import cli as cli_mod        # noqa: E402
+
+
+# ---------------------------------------------------------------- registry and selector
+def test_panel_registries():
+    assert arms_mod.PANEL_PRIMARY_ARMS == ["A1", "D2_KB", "D2_TEMPLATE_LITE", "D2_KB_TEMPLATE_LITE"]
+    assert arms_mod.D2_EXPLORATORY_ARMS == ["D2_KB_WEB"]
+    assert set(arms_mod.D2_ALL_ARMS) == {"D2_KB", "D2_TEMPLATE_LITE", "D2_KB_TEMPLATE_LITE",
+                                        "D2_KB_WEB"}
+    for arm in arms_mod.D2_ALL_ARMS:
+        assert arm in arms_mod.ARMS, f"{arm} must be selectable"
+        assert arm in arms_mod.BASELINE_ARMS, f"{arm} must get the same smoke measurement as A1"
+
+
+def test_primary_selector_accepts_the_four_primary_arms():
+    assert arms_mod.primary_arms_only(arms_mod.PANEL_PRIMARY_ARMS) == arms_mod.PANEL_PRIMARY_ARMS
+
+
+def test_primary_selector_rejects_the_exploratory_arm():
+    with pytest.raises(arms_mod.RefuseToRun):
+        arms_mod.primary_arms_only(["A1", "D2_KB_WEB"])
+    with pytest.raises(arms_mod.RefuseToRun):
+        arms_mod.primary_arms_only(["D2_KB_WEB"])
+
+
+def test_is_exploratory():
+    assert arms_mod.is_exploratory("D2_KB_WEB") is True
+    for arm in arms_mod.PANEL_PRIMARY_ARMS:
+        assert arms_mod.is_exploratory(arm) is False
+
+
+def test_run_arm_refuses_an_exploratory_arm_without_the_flag(tmp_path):
+    """The cell-level guard: no run directory may be created for an exploratory arm."""
+    task = cfg.load_task("dev-booking-1")
+    opts = SimpleNamespace(arm="D2_KB_WEB", task=task, trial=1, runs_root=tmp_path,
+                          exploratory=False, echo=False, config=cfg.load_config(),
+                          client=object(), allow_placeholders=False, nm_cache=None,
+                          run_set=None, backend="ollama", condition=None, repo_root=REPO,
+                          npm="npm")
+    with pytest.raises(arms_mod.RefuseToRun):
+        arms_mod.run_arm(opts)
+    assert not (tmp_path / "D2_KB_WEB").exists(), "the refused run must not create a directory"
+
+
+# ---------------------------------------------------------------- CLI isolation
+def test_batch_refuses_the_exploratory_arm_on_the_primary_path(tmp_path, capsys):
+    args = SimpleNamespace(arms="A1,D2_KB_WEB", tasks="dev-booking-1", trials="1", final=False,
+                           allow_placeholders=False, resume=False, cooldown=None, max_minutes=None,
+                           exploratory=False, set="dev", runs_root=str(tmp_path), backend="ollama",
+                           model=None, max_usd=None, condition=None, repair_mode=None,
+                           unload=True, echo=False)
+    rc = cli_mod.cmd_batch(args)
+    assert rc == 2, "the primary path must refuse an exploratory arm"
+    assert "exploratory" in capsys.readouterr().out.lower()
+    assert list(tmp_path.iterdir()) == [], "nothing may be written when the plan is refused"
+
+
+def test_batch_refuses_a_primary_arm_on_the_exploratory_path(tmp_path, capsys):
+    args = SimpleNamespace(arms="D2_KB", tasks="dev-booking-1", trials="1", final=False,
+                           allow_placeholders=False, resume=False, cooldown=None, max_minutes=None,
+                           exploratory=True, set="dev", runs_root=str(tmp_path), backend="ollama",
+                           model=None, max_usd=None, condition=None, repair_mode=None,
+                           unload=True, echo=False)
+    rc = cli_mod.cmd_batch(args)
+    assert rc == 2
+    assert "exploratory" in capsys.readouterr().out.lower()
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_exploratory_path_uses_a_separate_runs_root():
+    config = cfg.load_config()
+    primary = cli_mod._resolve_runs_root(SimpleNamespace(runs_root=None, backend="ollama"), config,
+                                         exploratory=False)
+    exploratory = cli_mod._resolve_runs_root(SimpleNamespace(runs_root=None, backend="ollama"),
+                                             config, exploratory=True)
+    assert primary == cfg.RUNS_DIR
+    assert exploratory == cfg.RUNS_DIR / "EXPLORATORY"
+    assert exploratory != primary, "exploratory runs must not pool with the panel's runs"
+
+
+def test_an_explicit_runs_root_still_wins():
+    config = cfg.load_config()
+    got = cli_mod._resolve_runs_root(SimpleNamespace(runs_root="/tmp/somewhere", backend="ollama"),
+                                     config, exploratory=True)
+    assert got == Path("/tmp/somewhere").resolve()
+
+
+# ---------------------------------------------------------------- the arm's prompt
+class _FakeTracer:
+    def __init__(self):
+        self.events = []
+
+    def event(self, name, **kw):
+        self.events.append((name, kw))
+
+
+def _fake_state(arm, task_id):
+    task = cfg.load_task(task_id)
+    return SimpleNamespace(arm=arm, opts=SimpleNamespace(arm=arm, task=task),
+                           route={"site_type": task["site_type"], "playbooks": []},
+                           tracer=_FakeTracer())
+
+
+@pytest.mark.parametrize("arm", ["D2_KB", "D2_TEMPLATE_LITE", "D2_KB_TEMPLATE_LITE", "D2_KB_WEB"])
+def test_d2_arm_is_a1_plus_its_intervention(arm, monkeypatch):
+    """Captured through a patched `_single_shot`: no model call is made."""
+    state = _fake_state(arm, "dev-booking-1")
+    captured = {}
+
+    def fake_single_shot(state_, *, system_prompt, fixers=None):
+        captured["prompt"] = system_prompt
+        captured["fixers"] = fixers
+        return SimpleNamespace()
+
+    monkeypatch.setattr(arms_mod, "_single_shot", fake_single_shot)
+    arms_mod._run_d2(state)
+
+    a1 = arms_mod.generic_system_prompt() + "\n\n" + arms_mod.playbooks_block(
+        state.route["playbooks"])
+    prompt = captured["prompt"]
+    assert prompt.startswith(a1 + "\n\n"), "the arm must start from A1's prompt unchanged"
+    assert captured["fixers"] is None, "no D2 arm may run a fixer"
+
+    from daedalus_agent import d2_prompt
+    if d2_prompt.uses_knowledge(arm):
+        assert d2_prompt.KNOWLEDGE_HEADING in prompt
+    else:
+        assert d2_prompt.KNOWLEDGE_HEADING not in prompt
+    if d2_prompt.uses_library(arm):
+        assert "COMPONENT LIBRARY" in prompt
+    else:
+        assert "COMPONENT LIBRARY" not in prompt
+
+
+def test_d2_exposure_is_recorded_on_the_trace(monkeypatch):
+    state = _fake_state("D2_KB_TEMPLATE_LITE", "dev-quiz-1")
+    monkeypatch.setattr(arms_mod, "_single_shot",
+                        lambda state_, *, system_prompt, fixers=None: SimpleNamespace())
+    arms_mod._run_d2(state)
+    name, kw = next(e for e in state.tracer.events if e[0] == "d2_exposure")
+    assert kw["kb_ids"] and kw["components_shown"] > 0
+    assert kw["exploratory"] is False
+    assert kw["dev_tuned_allowed"] is False
+    assert kw["knowledge_policy"] == {"exclude_categories": ["component_usage"],
+                                      "allow_dev_tuned": False}
+
+
+def test_exploratory_arm_records_its_status(monkeypatch):
+    state = _fake_state("D2_KB_WEB", "dev-booking-1")
+    monkeypatch.setattr(arms_mod, "_single_shot",
+                        lambda state_, *, system_prompt, fixers=None: SimpleNamespace())
+    arms_mod._run_d2(state)
+    _name, kw = next(e for e in state.tracer.events if e[0] == "d2_exposure")
+    assert kw["exploratory"] is True and kw["dev_tuned_allowed"] is True
+
+
+def test_a1_source_block_is_still_the_frozen_composition(monkeypatch):
+    """A1's prompt composition must remain byte-identical in source (Stage 17's guard).
+
+    The D2 arms repeat the composition instead of extracting it, precisely so this literal survives.
+    """
+    src = Path(arms_mod.__file__).read_text()
+    assert ('def _run_a1(state: RunState) -> stages_mod.LoopResult:\n'
+            '    system = generic_system_prompt() + "\\n\\n" + '
+            'playbooks_block(state.route["playbooks"])') in src
+    state = _fake_state("A1", "dev-booking-1")
+    captured = {}
+    monkeypatch.setattr(arms_mod, "_single_shot",
+                        lambda state_, *, system_prompt, fixers=None: captured.update(
+                            prompt=system_prompt))
+    arms_mod._run_a1(state)
+    assert captured["prompt"] == (arms_mod.generic_system_prompt() + "\n\n"
+                                  + arms_mod.playbooks_block(state.route["playbooks"]))
+
+
+def test_d2_base_prompt_equals_a1_composition(monkeypatch):
+    """The D2 arms start from the same composition A1 uses, for the same task."""
+    state = _fake_state("D2_KB", "dev-booking-1")
+    captured = {}
+    monkeypatch.setattr(arms_mod, "_single_shot",
+                        lambda state_, *, system_prompt, fixers=None: captured.update(
+                            prompt=system_prompt))
+    arms_mod._run_d2(state)
+    a1 = arms_mod.generic_system_prompt() + "\n\n" + arms_mod.playbooks_block(
+        state.route["playbooks"])
+    assert captured["prompt"].startswith(a1 + "\n\n")

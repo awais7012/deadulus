@@ -1,0 +1,171 @@
+# Daedalus 2.0 — experiment freeze audit
+
+Records what was inspected, what was changed, every gate's evidence, the arm-registry discrepancy and its
+resolution, unresolved items, the freeze authorization, and the confirmation that no experimental
+execution occurred. Written 2026-11-15 on `feature/daedalus-2-architecture`.
+
+---
+
+## 1. Repository identity
+
+| item | value |
+|---|---|
+| branch | `feature/daedalus-2-architecture` |
+| HEAD at start of this task | `421920e1dd82d806a51feb1f36b290d03aa7ee9f` |
+| working tree at start | clean except the pre-existing untracked `runner/serve_domain.py` |
+| HEAD at end | the freeze commit recorded in `PANEL-FREEZE.json`'s repository block and in §8 below |
+
+**Commit ancestry, established from git rather than from the report.** The task named `992d142` as the
+remediation commit and the readiness report also referenced `421920e`. Both were checked:
+
+* `992d142` — "D1 BM25 ordering, D2 shared KB payload, D3 audit, dev_tuned leakage control; none run":
+  the remediation work (13 files changed).
+* `421920e` — "docs: record the final HEAD in the readiness report; clarify the entry version note": a
+  **descendant** of `992d142`, documentation only (one file).
+* Both are ancestors of the freeze commit (`git merge-base --is-ancestor` returns 0 for each), and there
+  is no other commit between them and the freeze work.
+
+## 2. Authoritative documents read
+
+Addendum 12 (the pre-registered panel, §2b run panel, §3 arms, §4 conditions held identical, §5 the
+decision rule and tamper rule, §5b reporting), amendment 13 (genre enrichment), amendment 14 (D1, D2, D3,
+the leakage control, the 60-run order), `docs/EXPERIMENT_READINESS_REPORT.md` (regression, integrity and
+the 14-gate table), plus, by source inspection rather than by report: `daedalus_agent/arms.py`,
+`daedalus_agent/cli.py`, `daedalus_agent/config.py`, `config/agent_config.json`, `config/stages/generic.md`,
+the routed playbooks, `daedalus_agent/checks.py`, `evaluation_agent/smoke_genre.py`, `smoke_v2.py`,
+`smoke_crud` (v2), `daedalus-knowledge/retrieve.py`, `build_db.py`, `validate.py`, `render.py`,
+`agent-system/daedalus_agent/d2_prompt.py`, `d2_components.py`, the four task JSONs, `results.py`,
+`tasks/*.json` and the run layout under `runs/`.
+
+**Contradictions resolved against the implementation, not the prose:**
+
+1. Addendum 12 §4 says "`smoke_genre` v1"; the shipped checker is **v1.2** and the patches are recorded in
+   addendum 12 **§2a-iv** (the pilot found five defects). The freeze uses v1.2, which is what the
+   pre-registration itself records, and quotes the version explicitly rather than silently.
+2. Amendment 14 §5 states `D2_KB_WEB` is registered in `d2_prompt.ARMS` and not in `arms.ARMS`. That was
+   true when written but is **no longer sufficient**: the panel must execute the arm through the harness.
+   Resolved in §6 below, with the smallest change that keeps the primary path clean.
+3. The readiness report's gate table lists "Experiment configuration | unchanged". Adding arms changes
+   `arms.py`; the *scientific* variables (tasks, checks, seeds, thresholds, decision rule, model, KB,
+   prompts) are unchanged, and §6 documents exactly what changed.
+
+## 3. Initial integrity of protected artifacts
+
+Hashed before any edit and after all edits — all identical:
+
+| artifact | sha256 |
+|---|---|
+| `dev-sweep-plan-addendum-12.md` | `a6f2c202…` |
+| `dev-sweep-plan-amendment-13.md` | `be159e61…` |
+| `dev-sweep-plan-amendment-14.md` | `c6a3c4da…` |
+| `tests/retrieval_queries.jsonl` (original 20) | `112e6082…` |
+| `tests/retrieval_queries_genre.jsonl` | `e98b5087…` |
+| `tests/retrieval-eval.json` (Phase 3) | `f54d7178…` |
+| six enrichment-era result files | `50cfd79a…`, `e025e75d…`, `5ce4675a…`, `88233a96…`, `5c3c03a0…`, `e988e47e…` |
+| `logs/d2-prompt-verify.txt` (historical verify output) | `e5240f8e…` |
+| `runner/serve_domain.py` (pre-existing, untracked) | `dba3ceaf…` |
+
+`git status --porcelain agent-system/runs` was empty before and after: **no historical run record was
+modified**, and `runner/serve_domain.py` remains untracked and untouched.
+
+**A1 preservation is verified two ways**: (a) `_run_a1`'s source lines are byte-identical to what the
+frozen Stage 17 guard asserts (`tests/test_stage17.py::test_a1_and_every_other_arm_prompt_is_unchanged`,
+which still passes), and (b) the *composed* A1 system prompt for `dev-booking-1` was recomputed and
+compared with the stored historical A1 record
+(`runs/PILOT/A1/dev-booking-1/trial-105/calls/0001-code-attempt-1-request.json`): **7,076 characters,
+identical**.
+
+## 4. Gate evidence
+
+| gate | result | evidence |
+|---|---|---|
+| Repository identity | PASS | branch `feature/daedalus-2-architecture`; `992d142` and `421920e` both ancestors of HEAD (checked with `git merge-base --is-ancestor`) |
+| Historical integrity | PASS | 14 protected artifacts match their recorded hashes; `runs/` unchanged; A1 prompt byte-identical to the stored record |
+| Primary design | PASS | 4 arms × 4 tasks × 3 trials = 48, agreed by the harness's own `_plan_cells` |
+| Exploratory design | PASS | `D2_KB_WEB` × 4 tasks × 3 trials = 12, isolated runs root |
+| Allocation | PASS | 48 + 12 = 60 (`logs/panel-plan.json`, regenerated deterministically) |
+| Arm isolation | PASS | `primary_arms_only` refuses `D2_KB_WEB`; exploratory path refuses primaries; roots differ (`runs` vs `EXPLORATORY`); 16 tests |
+| D1 | PASS | `ORDER BY bm25(playbooks_fts, weights) ASC, p.id ASC` present; `dev_tuned` predicate in the filter loop and in the signature path; 11 tests |
+| D2 | PASS | verifier reports 40/40 checks, including combined-minus-sheet byte-identical to `D2_KB` (sha256) for all four tasks |
+| D3 | PASS | audit artifact: 10 cross-genre results, transferable 5 / irrelevant 5, displacement 0/10; `all` tagging kept; no schema change; no filter |
+| Model configuration | PASS | `qwen2.5-coder:7b`, Ollama pin `0.40.15` (server reachable, model present, version matches), temp 0.2, `num_ctx` 12288, seed = trial |
+| Evaluation protocol | PASS | `check_react` + `smoke_v2` + `smoke_crud` v2 + `smoke_genre` v1.2; 9 checks per task; tamper = invalid 0 |
+| Statistical protocol | PASS | the six registered conditions are quoted verbatim from addendum 12 §5; bootstrap CI descriptive only; no new test added |
+| Artifact integrity | PASS | every hash in `PANEL-FREEZE.json` recomputed from the files at build time |
+| Execution boundary | PASS | no arm, panel, pilot or model call was made; `runs/` has no changes |
+
+`evaluation_agent/panel_freeze.py` implements these checks and **refuses to write the manifest if any
+gate fails** (it exits non-zero without creating the file).
+
+## 5. Freeze artifacts
+
+| artifact | sha256 |
+|---|---|
+| `PANEL-FREEZE.json` | `8335fad47789f1ccef0093401f52d02ed3966628e72f1eed67cc98ac2d528688` |
+| `PANEL-FREEZE.json.sha256` | contains the same digest; verified independently by `shasum -a 256` and by recomputation |
+| `docs/EXPERIMENT_FREEZE_PROTOCOL.md` | see §8 |
+| `docs/EXPERIMENT_FREEZE_AUDIT.md` | this file |
+| `logs/panel-plan.txt`, `logs/panel-plan.json` | the 60-cell allocation with per-cell exposure |
+| `evaluation_agent/panel_freeze.py`, `panel_plan.py` | the gate checker and the allocation generator |
+| `agent-system/tests/test_stage18_panel.py` | 16 tests for wiring, measurement parity and isolation |
+
+`FROZEN.json` was **not** created — reserved for the arm chosen for the test phase after the panel, per
+the authorization's amendment 1.
+
+## 6. The arm-registry discrepancy and its resolution
+
+**Discrepancy.** Amendment 14 recorded the four D2 arms as prompt-builder concepts (`d2_prompt.ARMS`) and
+explicitly not runnable through `arms.ARMS`. Inspection confirmed that: `arms.ARMS` held only the eleven
+1.x arms, `run_arm` had no D2 branch, and `--arm/--arms` validate against `arms.ARMS`. As it stood, the
+frozen design could not be executed, and the batch runner had no exploratory path at all.
+
+**Smallest safe change, implemented and tested:**
+
+1. `arms.ARMS` gains the four D2 arms; `arms.BASELINE_ARMS` gains them too, so each receives the **same**
+   smoke measurement as A1 (`_finalize` only measures arms in that list). `PANEL_PRIMARY_ARMS`,
+   `D2_PRIMARY_ARMS`, `D2_EXPLORATORY_ARMS` are declared explicitly.
+2. `run_arm` dispatches the four arms to a new `_run_d2`, which composes A1's prompt **exactly as
+   `_run_a1` composes it** (the composition is repeated, not extracted, so `_run_a1`'s guarded source
+   stays byte-identical), appends the `d2_prompt` intervention, records a `d2_exposure` trace event
+   (knowledge ids, tokens, components, policy, exploratory flag) and then runs A1's path with no fixer
+   and no extra model call.
+3. **Isolation** (amendment 3): `arms.primary_arms_only()` raises `RefuseToRun` for any exploratory arm;
+   both `run` and `batch` call it on the primary path and refuse *before* planning or creating any
+   directory; `--exploratory` requires the arm to be exploratory and switches the runs root to
+   `runs/EXPLORATORY/` with `condition = "exploratory"`. `run_arm` itself refuses an exploratory arm
+   unless `opts.exploratory` is set, before computing or creating a path.
+4. Tests (`tests/test_stage18_panel.py`, 16): the selector accepts the four primaries and rejects
+   `D2_KB_WEB`; `run_arm` refuses it without creating a directory; `cmd_batch` returns 2 for
+   `--arms A1,D2_KB_WEB` on the primary path and for `--arms D2_KB --exploratory`, writing nothing; the
+   exploratory root differs from the primary root; explicit `--runs-root` still wins; each D2 arm's prompt
+   starts from A1's unchanged composition with only its own intervention added and no fixer; the exposure
+   event carries the right policy; A1's source composition and its captured prompt are unchanged.
+
+The primary comparison therefore contains only the four primary arms, and `D2_KB_WEB` can be represented
+in the frozen protocol without being reachable from the primary path.
+
+## 7. Unresolved items
+
+1. **`D2_KB_WEB` has no inferential analysis** in the registered protocol, n = 12. It is reported
+   descriptively; no test was invented.
+2. **The D2 arm implementations are new code and are unexercised against the model** at freeze time. The
+   prompt assembly, the path and the measurement parity are verified deterministically (tests + the
+   payload verifier) but the first real cell is the first end-to-end execution; the documented
+   one-re-run-per-infrastructure-failure rule covers a plumbing failure, and any such re-run is recorded.
+3. **Addendum 12 §4's "smoke_genre v1"** wording versus the shipped v1.2 is resolved as in §2; the
+   addendum is not edited.
+4. `performance` remains the only empty KB category; residual substring title matching in `strong()`
+   remains, with measured zero displacement.
+5. The panel is small (3 trials per cell) and single-model.
+
+## 8. Freeze authorization, commit and execution status
+
+* **Authorized on the evidence above:** all 14 gates PASS, and `PANEL-FREEZE.json` exists with a verified
+  checksum.
+* **Commit:** the freeze artifacts are committed on `feature/daedalus-2-architecture` (hash recorded in
+  §1 and in the manifest's repository block); nothing was pushed.
+* **Execution:** per the researcher's amendment 2, execution is authorized **because** every gate passed.
+  The audit closes by recording that, at the moment of freezing, **zero** model calls, arms, pilots and
+  panel runs had occurred; the freeze itself performs none. Execution, if it proceeds, is reported
+  separately in `STAGE18-PANEL-RESULTS.md`, and no checker, KB entry, prompt, arm definition or threshold
+  may change once the first panel run starts.

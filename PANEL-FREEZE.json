@@ -1,0 +1,1101 @@
+{
+  "schema": "daedalus-panel-freeze/1",
+  "kind": "experiment design and configuration freeze",
+  "manifest_name": "PANEL-FREEZE.json",
+  "note": "FROZEN.json is deliberately NOT created: it is reserved for the arm chosen for the test phase after the panel. This manifest freezes the design; it does not authorize or record an execution.",
+  "freeze_timestamp_utc": "2026-11-15T10:13:57+00:00",
+  "repository": {
+    "branch": "feature/daedalus-2-architecture",
+    "head": "421920e1dd82d806a51feb1f36b290d03aa7ee9f",
+    "remediation_commit": "992d142308cfbe076dec506565eb194cca326db4",
+    "remediation_follow_up": "421920e1dd82d806a51feb1f36b290d03aa7ee9f",
+    "panel_executed": false
+  },
+  "protocol_version": "stage18-panel/1",
+  "protocol_documents": {
+    "human_readable": "docs/EXPERIMENT_FREEZE_PROTOCOL.md",
+    "audit": "docs/EXPERIMENT_FREEZE_AUDIT.md",
+    "addendum_12": "evaluation_agent/dev-sweep-plan-addendum-12.md",
+    "amendment_13": "evaluation_agent/dev-sweep-plan-amendment-13.md",
+    "amendment_14": "evaluation_agent/dev-sweep-plan-amendment-14.md",
+    "readiness_report": "docs/EXPERIMENT_READINESS_REPORT.md",
+    "allocation": "logs/panel-plan.json"
+  },
+  "arms": {
+    "primary": [
+      "A1",
+      "D2_KB",
+      "D2_TEMPLATE_LITE",
+      "D2_KB_TEMPLATE_LITE"
+    ],
+    "exploratory": [
+      "D2_KB_WEB"
+    ],
+    "primary_roles": {
+      "A1": "baseline",
+      "D2_KB": "knowledge",
+      "D2_TEMPLATE_LITE": "component sheet",
+      "D2_KB_TEMPLATE_LITE": "knowledge + component sheet"
+    },
+    "exploratory_role": "knowledge with the four dev_tuned genre entries available; never eligible for selection; reported separately",
+    "exploratory_isolated_path": {
+      "flag": "--exploratory",
+      "runs_root": "agent-system/runs/EXPLORATORY",
+      "condition_label": "exploratory",
+      "primary_selector": "arms.primary_arms_only()"
+    }
+  },
+  "run_counts": {
+    "primary": 48,
+    "exploratory": 12,
+    "total": 60
+  },
+  "allocation": {
+    "tasks": [
+      "dev-booking-1",
+      "dev-dashboard-1",
+      "dev-blog-1",
+      "dev-quiz-1"
+    ],
+    "trials": [
+      1,
+      2,
+      3
+    ],
+    "seed_rule": "seed = trial number",
+    "primary_cells": [
+      {
+        "arm": "A1",
+        "task_id": "dev-booking-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "other",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 0,
+        "kb_strategy": "none"
+      },
+      {
+        "arm": "D2_KB",
+        "task_id": "dev-booking-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-UI-004",
+          "PB-APP-003",
+          "PB-APP-001",
+          "PB-ERR-005",
+          "PB-REACT-004"
+        ],
+        "kb_tokens": 892,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_TEMPLATE_LITE",
+        "task_id": "dev-booking-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "other",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 12,
+        "kb_strategy": "sheet"
+      },
+      {
+        "arm": "D2_KB_TEMPLATE_LITE",
+        "task_id": "dev-booking-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-UI-004",
+          "PB-APP-003",
+          "PB-APP-001",
+          "PB-ERR-005",
+          "PB-REACT-004"
+        ],
+        "kb_tokens": 892,
+        "components_shown": 12,
+        "kb_strategy": "knowledge+sheet"
+      },
+      {
+        "arm": "A1",
+        "task_id": "dev-booking-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "other",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 0,
+        "kb_strategy": "none"
+      },
+      {
+        "arm": "D2_KB",
+        "task_id": "dev-booking-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-UI-004",
+          "PB-APP-003",
+          "PB-APP-001",
+          "PB-ERR-005",
+          "PB-REACT-004"
+        ],
+        "kb_tokens": 892,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_TEMPLATE_LITE",
+        "task_id": "dev-booking-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "other",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 12,
+        "kb_strategy": "sheet"
+      },
+      {
+        "arm": "D2_KB_TEMPLATE_LITE",
+        "task_id": "dev-booking-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-UI-004",
+          "PB-APP-003",
+          "PB-APP-001",
+          "PB-ERR-005",
+          "PB-REACT-004"
+        ],
+        "kb_tokens": 892,
+        "components_shown": 12,
+        "kb_strategy": "knowledge+sheet"
+      },
+      {
+        "arm": "A1",
+        "task_id": "dev-booking-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "other",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 0,
+        "kb_strategy": "none"
+      },
+      {
+        "arm": "D2_KB",
+        "task_id": "dev-booking-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-UI-004",
+          "PB-APP-003",
+          "PB-APP-001",
+          "PB-ERR-005",
+          "PB-REACT-004"
+        ],
+        "kb_tokens": 892,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_TEMPLATE_LITE",
+        "task_id": "dev-booking-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "other",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 12,
+        "kb_strategy": "sheet"
+      },
+      {
+        "arm": "D2_KB_TEMPLATE_LITE",
+        "task_id": "dev-booking-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-UI-004",
+          "PB-APP-003",
+          "PB-APP-001",
+          "PB-ERR-005",
+          "PB-REACT-004"
+        ],
+        "kb_tokens": 892,
+        "components_shown": 12,
+        "kb_strategy": "knowledge+sheet"
+      },
+      {
+        "arm": "A1",
+        "task_id": "dev-dashboard-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "dashboard",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 0,
+        "kb_strategy": "none"
+      },
+      {
+        "arm": "D2_KB",
+        "task_id": "dev-dashboard-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "dashboard",
+        "kb_ids": [
+          "PB-RESP-005",
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-REACT-001",
+          "PB-RESP-003"
+        ],
+        "kb_tokens": 981,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_TEMPLATE_LITE",
+        "task_id": "dev-dashboard-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "dashboard",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 15,
+        "kb_strategy": "sheet"
+      },
+      {
+        "arm": "D2_KB_TEMPLATE_LITE",
+        "task_id": "dev-dashboard-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "dashboard",
+        "kb_ids": [
+          "PB-RESP-005",
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-REACT-001",
+          "PB-RESP-003"
+        ],
+        "kb_tokens": 981,
+        "components_shown": 15,
+        "kb_strategy": "knowledge+sheet"
+      },
+      {
+        "arm": "A1",
+        "task_id": "dev-dashboard-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "dashboard",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 0,
+        "kb_strategy": "none"
+      },
+      {
+        "arm": "D2_KB",
+        "task_id": "dev-dashboard-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "dashboard",
+        "kb_ids": [
+          "PB-RESP-005",
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-REACT-001",
+          "PB-RESP-003"
+        ],
+        "kb_tokens": 981,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_TEMPLATE_LITE",
+        "task_id": "dev-dashboard-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "dashboard",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 15,
+        "kb_strategy": "sheet"
+      },
+      {
+        "arm": "D2_KB_TEMPLATE_LITE",
+        "task_id": "dev-dashboard-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "dashboard",
+        "kb_ids": [
+          "PB-RESP-005",
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-REACT-001",
+          "PB-RESP-003"
+        ],
+        "kb_tokens": 981,
+        "components_shown": 15,
+        "kb_strategy": "knowledge+sheet"
+      },
+      {
+        "arm": "A1",
+        "task_id": "dev-dashboard-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "dashboard",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 0,
+        "kb_strategy": "none"
+      },
+      {
+        "arm": "D2_KB",
+        "task_id": "dev-dashboard-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "dashboard",
+        "kb_ids": [
+          "PB-RESP-005",
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-REACT-001",
+          "PB-RESP-003"
+        ],
+        "kb_tokens": 981,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_TEMPLATE_LITE",
+        "task_id": "dev-dashboard-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "dashboard",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 15,
+        "kb_strategy": "sheet"
+      },
+      {
+        "arm": "D2_KB_TEMPLATE_LITE",
+        "task_id": "dev-dashboard-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "dashboard",
+        "kb_ids": [
+          "PB-RESP-005",
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-REACT-001",
+          "PB-RESP-003"
+        ],
+        "kb_tokens": 981,
+        "components_shown": 15,
+        "kb_strategy": "knowledge+sheet"
+      },
+      {
+        "arm": "A1",
+        "task_id": "dev-blog-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "blog",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 0,
+        "kb_strategy": "none"
+      },
+      {
+        "arm": "D2_KB",
+        "task_id": "dev-blog-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "blog",
+        "kb_ids": [
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-ERR-005",
+          "PB-REACT-002",
+          "PB-ERR-004"
+        ],
+        "kb_tokens": 993,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_TEMPLATE_LITE",
+        "task_id": "dev-blog-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "blog",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 13,
+        "kb_strategy": "sheet"
+      },
+      {
+        "arm": "D2_KB_TEMPLATE_LITE",
+        "task_id": "dev-blog-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "blog",
+        "kb_ids": [
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-ERR-005",
+          "PB-REACT-002",
+          "PB-ERR-004"
+        ],
+        "kb_tokens": 993,
+        "components_shown": 13,
+        "kb_strategy": "knowledge+sheet"
+      },
+      {
+        "arm": "A1",
+        "task_id": "dev-blog-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "blog",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 0,
+        "kb_strategy": "none"
+      },
+      {
+        "arm": "D2_KB",
+        "task_id": "dev-blog-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "blog",
+        "kb_ids": [
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-ERR-005",
+          "PB-REACT-002",
+          "PB-ERR-004"
+        ],
+        "kb_tokens": 993,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_TEMPLATE_LITE",
+        "task_id": "dev-blog-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "blog",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 13,
+        "kb_strategy": "sheet"
+      },
+      {
+        "arm": "D2_KB_TEMPLATE_LITE",
+        "task_id": "dev-blog-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "blog",
+        "kb_ids": [
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-ERR-005",
+          "PB-REACT-002",
+          "PB-ERR-004"
+        ],
+        "kb_tokens": 993,
+        "components_shown": 13,
+        "kb_strategy": "knowledge+sheet"
+      },
+      {
+        "arm": "A1",
+        "task_id": "dev-blog-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "blog",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 0,
+        "kb_strategy": "none"
+      },
+      {
+        "arm": "D2_KB",
+        "task_id": "dev-blog-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "blog",
+        "kb_ids": [
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-ERR-005",
+          "PB-REACT-002",
+          "PB-ERR-004"
+        ],
+        "kb_tokens": 993,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_TEMPLATE_LITE",
+        "task_id": "dev-blog-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "blog",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 13,
+        "kb_strategy": "sheet"
+      },
+      {
+        "arm": "D2_KB_TEMPLATE_LITE",
+        "task_id": "dev-blog-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "blog",
+        "kb_ids": [
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-ERR-005",
+          "PB-REACT-002",
+          "PB-ERR-004"
+        ],
+        "kb_tokens": 993,
+        "components_shown": 13,
+        "kb_strategy": "knowledge+sheet"
+      },
+      {
+        "arm": "A1",
+        "task_id": "dev-quiz-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "other",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 0,
+        "kb_strategy": "none"
+      },
+      {
+        "arm": "D2_KB",
+        "task_id": "dev-quiz-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-REACT-002",
+          "PB-REACT-003",
+          "PB-DBG-010",
+          "PB-RESP-002",
+          "PB-RESP-004"
+        ],
+        "kb_tokens": 926,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_TEMPLATE_LITE",
+        "task_id": "dev-quiz-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "other",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 12,
+        "kb_strategy": "sheet"
+      },
+      {
+        "arm": "D2_KB_TEMPLATE_LITE",
+        "task_id": "dev-quiz-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-REACT-002",
+          "PB-REACT-003",
+          "PB-DBG-010",
+          "PB-RESP-002",
+          "PB-RESP-004"
+        ],
+        "kb_tokens": 926,
+        "components_shown": 12,
+        "kb_strategy": "knowledge+sheet"
+      },
+      {
+        "arm": "A1",
+        "task_id": "dev-quiz-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "other",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 0,
+        "kb_strategy": "none"
+      },
+      {
+        "arm": "D2_KB",
+        "task_id": "dev-quiz-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-REACT-002",
+          "PB-REACT-003",
+          "PB-DBG-010",
+          "PB-RESP-002",
+          "PB-RESP-004"
+        ],
+        "kb_tokens": 926,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_TEMPLATE_LITE",
+        "task_id": "dev-quiz-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "other",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 12,
+        "kb_strategy": "sheet"
+      },
+      {
+        "arm": "D2_KB_TEMPLATE_LITE",
+        "task_id": "dev-quiz-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-REACT-002",
+          "PB-REACT-003",
+          "PB-DBG-010",
+          "PB-RESP-002",
+          "PB-RESP-004"
+        ],
+        "kb_tokens": 926,
+        "components_shown": 12,
+        "kb_strategy": "knowledge+sheet"
+      },
+      {
+        "arm": "A1",
+        "task_id": "dev-quiz-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "other",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 0,
+        "kb_strategy": "none"
+      },
+      {
+        "arm": "D2_KB",
+        "task_id": "dev-quiz-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-REACT-002",
+          "PB-REACT-003",
+          "PB-DBG-010",
+          "PB-RESP-002",
+          "PB-RESP-004"
+        ],
+        "kb_tokens": 926,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_TEMPLATE_LITE",
+        "task_id": "dev-quiz-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "other",
+        "kb_ids": [],
+        "kb_tokens": 0,
+        "components_shown": 12,
+        "kb_strategy": "sheet"
+      },
+      {
+        "arm": "D2_KB_TEMPLATE_LITE",
+        "task_id": "dev-quiz-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-REACT-002",
+          "PB-REACT-003",
+          "PB-DBG-010",
+          "PB-RESP-002",
+          "PB-RESP-004"
+        ],
+        "kb_tokens": 926,
+        "components_shown": 12,
+        "kb_strategy": "knowledge+sheet"
+      }
+    ],
+    "exploratory_cells": [
+      {
+        "arm": "D2_KB_WEB",
+        "task_id": "dev-booking-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-WEB-001",
+          "PB-UI-004",
+          "PB-APP-003",
+          "PB-APP-001",
+          "PB-WEB-003"
+        ],
+        "kb_tokens": 1164,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_KB_WEB",
+        "task_id": "dev-booking-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-WEB-001",
+          "PB-UI-004",
+          "PB-APP-003",
+          "PB-APP-001",
+          "PB-WEB-003"
+        ],
+        "kb_tokens": 1164,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_KB_WEB",
+        "task_id": "dev-booking-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-WEB-001",
+          "PB-UI-004",
+          "PB-APP-003",
+          "PB-APP-001",
+          "PB-WEB-003"
+        ],
+        "kb_tokens": 1164,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_KB_WEB",
+        "task_id": "dev-dashboard-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "dashboard",
+        "kb_ids": [
+          "PB-WEB-002",
+          "PB-RESP-005",
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-REACT-001"
+        ],
+        "kb_tokens": 1117,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_KB_WEB",
+        "task_id": "dev-dashboard-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "dashboard",
+        "kb_ids": [
+          "PB-WEB-002",
+          "PB-RESP-005",
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-REACT-001"
+        ],
+        "kb_tokens": 1117,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_KB_WEB",
+        "task_id": "dev-dashboard-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "dashboard",
+        "kb_ids": [
+          "PB-WEB-002",
+          "PB-RESP-005",
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-REACT-001"
+        ],
+        "kb_tokens": 1117,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_KB_WEB",
+        "task_id": "dev-blog-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "blog",
+        "kb_ids": [
+          "PB-WEB-003",
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-WEB-002",
+          "PB-ERR-005"
+        ],
+        "kb_tokens": 1206,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_KB_WEB",
+        "task_id": "dev-blog-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "blog",
+        "kb_ids": [
+          "PB-WEB-003",
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-WEB-002",
+          "PB-ERR-005"
+        ],
+        "kb_tokens": 1206,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_KB_WEB",
+        "task_id": "dev-blog-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "blog",
+        "kb_ids": [
+          "PB-WEB-003",
+          "PB-APP-004",
+          "PB-UI-004",
+          "PB-WEB-002",
+          "PB-ERR-005"
+        ],
+        "kb_tokens": 1206,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_KB_WEB",
+        "task_id": "dev-quiz-1",
+        "trial": 1,
+        "seed": 1,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-WEB-004",
+          "PB-WEB-003",
+          "PB-REACT-002",
+          "PB-REACT-003",
+          "PB-DBG-010"
+        ],
+        "kb_tokens": 1252,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_KB_WEB",
+        "task_id": "dev-quiz-1",
+        "trial": 2,
+        "seed": 2,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-WEB-004",
+          "PB-WEB-003",
+          "PB-REACT-002",
+          "PB-REACT-003",
+          "PB-DBG-010"
+        ],
+        "kb_tokens": 1252,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      },
+      {
+        "arm": "D2_KB_WEB",
+        "task_id": "dev-quiz-1",
+        "trial": 3,
+        "seed": 3,
+        "site_type": "other",
+        "kb_ids": [
+          "PB-WEB-004",
+          "PB-WEB-003",
+          "PB-REACT-002",
+          "PB-REACT-003",
+          "PB-DBG-010"
+        ],
+        "kb_tokens": 1252,
+        "components_shown": 0,
+        "kb_strategy": "knowledge"
+      }
+    ]
+  },
+  "model": {
+    "provider": "ollama",
+    "id": "qwen2.5-coder:7b",
+    "slug": "qwen2.5-coder-7b",
+    "ollama_version_pin": "0.40.15",
+    "temperature": 0.2,
+    "num_ctx": 12288,
+    "seed_rule": "seed = trial number",
+    "num_predict": {
+      "brief": 300,
+      "plan": 2048,
+      "code": 6144,
+      "repair": 3072,
+      "debug": 3072,
+      "single_shot": 8192,
+      "default": 3072
+    },
+    "budgets": {
+      "max_model_calls": 14,
+      "max_tool_actions": 40,
+      "max_repair_rounds": 3,
+      "max_turns_per_stage": 8,
+      "max_wall_seconds": 1500,
+      "rollback_after_same_error": 2,
+      "playbook_calls": 3
+    },
+    "request": {
+      "stream": false,
+      "timeout_seconds": 1800,
+      "transport_retries": 2
+    }
+  },
+  "interventions": {
+    "retrieval": {
+      "limit": 5,
+      "budget_tokens": 1600,
+      "ordering": "ORDER BY bm25(playbooks_fts, weights) ASC, p.id ASC",
+      "excluded_categories": [
+        "component_usage"
+      ],
+      "dev_tuned_excluded_from_primaries": true
+    },
+    "component_sheet": {
+      "max_components": 15,
+      "max_bytes": 3072,
+      "worked_example": false
+    },
+    "renderer": "render_model_facing (render.py)",
+    "fixers": "none in any arm"
+  },
+  "evaluation": {
+    "checks_per_task": 9,
+    "ids": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "genre-specific x4"
+    ],
+    "build_gate": "check_react (build + starter-page gate + 404 rule)",
+    "smoke": {
+      "smoke_v2": true,
+      "smoke_crud": "v2",
+      "smoke_genre": "v1.2",
+      "viewports": [
+        375,
+        1280
+      ],
+      "timeout_ms": 9000
+    },
+    "invalid_rule": "tamper in a template arm = invalid, scores 0 (not excluded)"
+  },
+  "statistical_protocol": {
+    "source": "dev-sweep-plan-addendum-12.md \u00a75 (unchanged)",
+    "conditions": [
+      "mean smoke_fraction (invalid=0) >= A1 + 0.05",
+      "valid count >= A1 - 1",
+      "no single new-task cell worse than A1's cell by more than 0.10",
+      "declared discipline held (template: protected integrity, zero library edits; knowledge: context never above 1600 tokens)",
+      "no unexplained infrastructure failure (documented re-run instead)",
+      ">= A1 on at least 3 of the 4 tasks (task means over three trials)"
+    ],
+    "selection": "among passing arms the highest mean; if none passes, A1 stays",
+    "descriptive_only": "per-cell means and a seeded bootstrap 95% CI (10,000 resamples)",
+    "exploratory_analysis": "descriptive; no inferential test is registered for D2_KB_WEB"
+  },
+  "retry_rules": {
+    "max_minutes_per_window": 120,
+    "cooldown_seconds": 20,
+    "resume": true,
+    "generation_watchdog_minutes": 30,
+    "documented_reruns_per_cell": 1,
+    "mid_panel_changes": "none"
+  },
+  "artifacts": {
+    "dev-sweep-plan-addendum-12.md": "a6f2c202c216bf304d60896dd786d5a61220d3c438b7b6ccb5176f9f823369eb",
+    "dev-sweep-plan-amendment-13.md": "be159e61bc96543a4042bb6b158331fc1c13e7825f872144ebc178c3cd2de960",
+    "dev-sweep-plan-amendment-14.md": "c6a3c4daee643dd5735e5ff1377807405ad3f4fe38a1d8914018e3bc665b8fc0",
+    "retrieval_queries.jsonl": "112e60820db38c7d7138d6eec83635a3c4d879ed168260781b4cfa81899fcbc2",
+    "retrieval_queries_genre.jsonl": "e98b5087d139e26305d76ea19c99d700891b215fec73be36aaf9573696fd46f2",
+    "retrieval-eval.json": "f54d7178329ba59526e6bd664943627893b53e1b0dc19cebfde52760e513ef52",
+    "d2-prompt-verify.txt": "e5240f8e33d4802b92aee8167e6fdacb06d26e8b0bcd9943feb969b4cde8edfa",
+    "serve_domain.py": "dba3ceaf0eac57c1419e6a3f0373cadf83923a885b52e8a935721412102be695",
+    "retrieval-eval-20-before.json": "50cfd79a8377190f36c2cfb62ba213f4e9a4e06fe323b1a9f93dc91a3a2652d2",
+    "retrieval-eval-20-after.json": "e025e75df5c557fe782dac647c560fd9f359bfc1797a1630076068f24eb4b009",
+    "retrieval-eval-20-ranked.json": "5ce4675a17154bc137ace24dc3a9aefbbb12f3e545c584a6d8a20d466cde652f",
+    "retrieval-eval-genre-before.json": "88233a96e1551ea41238d3a4ba016d5f7e62f8797df1fd45a21f36124a2f0057",
+    "retrieval-eval-genre-after.json": "5c3c03a041760dddb281f58fae160b921438bfa904613b51c62de1c28311c740",
+    "retrieval-eval-genre-ranked.json": "e988e47e93ead78e46bb1f89aabc36781e1a619e899e4e9c1aaa82a3d2b487f8",
+    "kb_entries_sha256": "6fd877cbbdf33d9857710073baed5e0ed96f7609d9e7f7d45ca2eac382f79726",
+    "knowledge_db_sha256": "0232e3d31f91249907c25f9a6a590e428dfea44678624adbfe692cd3f39774f1",
+    "retrieve_py_sha256": "22a82538662a9a989831ad9014c5c9b6da4bb77c3acbff915ad4d3392b1e27ed",
+    "render_py_sha256": "cadf2fec0a185a1bdce5996d872397200585a831fd517a4e8be6b93d7f38059b",
+    "render_function_sha256": "3208d3f43cad5e1d32a82d0a9fa5db24b1d124e30131e171b58da5aabc29dd81",
+    "schema_sha256": "b07e119afe7414975363059beaf7c69a78c2809af9c3899b0b9a66791b92c306",
+    "taxonomy_sha256": "096e911e07d8f1a42a1740117f840d5e3e0ce7f73920dfcb67ee0db9fe6373c5",
+    "d2_prompt_sha256": "fe345d093faeb7437b4c93143c647df80a9a99f8dc82c52dc5047dbde75ac96f",
+    "d2_components_sha256": "980357a4599076ad12b141f14390b65ecb2bee3656161d54f7e5fa344e8eab82",
+    "arms_py_sha256": "a8b7bb502968270a7b0027d0aa8c8b32f33a76ffae795f640b0f0406fe776274",
+    "cli_py_sha256": "bf4e20dc662b12fcb7613ab41bc36b745d3956386837a37ebb9c1771fb8604a0",
+    "checks_py_sha256": "82184cafb31e8dd671ffaaae91c50fc339a781c33c53ebb56d87c27e9a2d1f8e",
+    "smoke_genre_sha256": "64d110d0afb4e90bc98338f33da142f65f984a6d88c9ae241a49c05766517074",
+    "smoke_v2_sha256": "dd93f70ef8bb9ea3fa9e3d6c87771a5a0885eef8ee6441e7bb889f22d8ed855b",
+    "smoke_crud_sha256": "92fa4cf1b171c97ff6eb820b89153d94a6a9fe504728fd4b5507953b7e310d2d",
+    "agent_config_sha256": "e92e8499df68210140b395afd2b4b1e95169439cc714c17f912d85918be23afd",
+    "panel_plan_sha256": "15c666cbbdde1d00d759a81333190dfe60245a008343725579977fb5fc87d84c"
+  },
+  "task_hashes": {
+    "prompt_sha256": {
+      "dev-booking-1": "894447bfe7c57f301de9a83b8b450d4f6a47725c12cf8dd588742fdf3d46bc64",
+      "dev-dashboard-1": "8d4615b265c5b4f66bcfc83834403192244ef980517ee6c1626d3f2da2ddf7ad",
+      "dev-blog-1": "4cc9fbb28f3d6c818ce035b51a0827fedcdd8a27cccb69b79c4dfd0db1b074c7",
+      "dev-quiz-1": "7c18714838bc4adc32c0ea179870bd542b9dc924b74f937f7ff36015e4bab481"
+    },
+    "file_sha256": {
+      "dev-blog-1.json": "c7627e12ab5442bea7e7c09a91acbf8f7b0ac9b12f3c0669a8d89782b71ba7f7",
+      "dev-booking-1.json": "6ba7045b3d1ca4f23d7f7ec9f93207ea5e30557e10ca7336c10d9f662a921c3e",
+      "dev-dashboard-1.json": "f0627bb28d84543061ce563f6139105eeffb6126bf8bb60fd3417d2d80818d2b",
+      "dev-ecom-V1.json": "ef8c8a54d8d3acb1fbe1c3019d37cc0a37743e2f419d444e21a068c1956e3c60",
+      "dev-ecom-V2.json": "e09382a0603c1b8b38f367cb73aa62fd2de86ac2fa88e850ff9605df5d1ca5e7",
+      "dev-ecom-V3.json": "8bd40dda85fd7e92591888d2115695e1327ef0c2bfb8dc64e6ebce5c5793e99c",
+      "dev-landing-1.json": "02ce503021bdb8184c2271a6eaa4d48bd6c36cd5fce89ee6b8e179fd3505e317",
+      "dev-lms-1.json": "bbaa656f80f47741268d1b21da692160072259c6960cdf897876624564227c52",
+      "dev-portfolio-1.json": "260df7d63b246d06c642c60435749e122917398406af2ba9a497ea5a0babc28f",
+      "dev-quiz-1.json": "2b4b981005bfac2fd2a455ad6a34005b7afaeadbfe8198e59c9bab5a65457e78",
+      "dev-tasks-1.json": "cce612363938d52b2e01cdfbe2d3e9b18ed70dca6aec90846a4c118d7d870a43",
+      "draft_new_tasks.json": "25628cb4079e0fb243929541c07b13f72f9133e479babea94bc0b0f8f9c098f3",
+      "test-ecom-V4.json": "c17901c3a9c8b6ca772cafe3766b7cb91529aad48476e3720a0a3a8760425b34",
+      "test-ecom-V5.json": "1f52d918639f1f87a5f9d00b7bf63e05abec2bd26309afc8b42e2ec42696a0db"
+    }
+  },
+  "secrets": "none; this manifest contains no credential, key or token",
+  "freeze_status": "FROZEN \u2014 design and configuration locked; panel NOT executed"
+}

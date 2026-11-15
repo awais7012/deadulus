@@ -108,8 +108,31 @@ def _apply_overrides(args, config):
     return config
 
 
+def _exploratory_root() -> Path:
+    """The isolated runs root for the exploratory condition (never pooled with the primary runs)."""
+    return cfg.RUNS_DIR / "EXPLORATORY"
+
+
+def _resolve_runs_root(args, config, *, exploratory: bool) -> Path:
+    """Primary runs go to RUNS_DIR; exploratory runs to runs/EXPLORATORY/ (or an explicit root)."""
+    explicit = getattr(args, "runs_root", None)
+    if explicit:
+        return Path(explicit).resolve()
+    if _backend(args) == "openrouter":
+        return _hosted_runs_root(config, args)
+    return _exploratory_root() if exploratory else cfg.RUNS_DIR
+
+
 def _prepare_opts(args, config, task, *, client=None, runs_root=None, ledger=None):
     config = _apply_overrides(args, config)
+    exploratory = bool(getattr(args, "exploratory", False))
+    if exploratory:
+        # the exploratory path runs the exploratory condition and nothing else
+        if args.arm not in arms_mod.D2_EXPLORATORY_ARMS:
+            raise arms_mod.RefuseToRun(
+                f"--exploratory runs {arms_mod.D2_EXPLORATORY_ARMS} only, not {args.arm!r}")
+    else:
+        arms_mod.primary_arms_only([args.arm])
     nm_cache = None
     if args.arm in ("A3", "A3m"):
         from .sandbox import ensure_node_modules_cache
@@ -117,13 +140,7 @@ def _prepare_opts(args, config, task, *, client=None, runs_root=None, ledger=Non
     if runs_root is None:
         # An explicit --runs-root is honoured for local runs too: the checker-validation pilot writes
         # to runs/PILOT/ so its runs can never pool with the experiment's (addendum 12, §2c).
-        explicit_root = getattr(args, "runs_root", None)
-        if explicit_root:
-            runs_root = Path(explicit_root).resolve()
-        elif _backend(args) == "openrouter":
-            runs_root = _hosted_runs_root(config, args)
-        else:
-            runs_root = cfg.RUNS_DIR
+        runs_root = _resolve_runs_root(args, config, exploratory=exploratory)
     if client is None:
         client = _client(config, args, ledger)
     return arms_mod.RunOpts(
@@ -131,7 +148,9 @@ def _prepare_opts(args, config, task, *, client=None, runs_root=None, ledger=Non
         repo_root=cfg.REPO_ROOT, config=config, client=client,
         allow_placeholders=args.allow_placeholders, echo=True, npm=shutil.which("npm") or "npm",
         nm_cache=nm_cache, run_set=getattr(args, "set", None),
-        backend=_backend(args), condition=_condition_name(args, config))
+        backend=_backend(args),
+        condition=_condition_name(args, config) or ("exploratory" if exploratory else None),
+        exploratory=exploratory)
 
 
 def cmd_run(args) -> int:
@@ -200,6 +219,18 @@ def cmd_batch(args) -> int:
     cfg.require_final_for(tasks, args.final)
     cfg.require_frozen_for(tasks)
     trials = [int(x) for x in str(args.trials).split(",") if x.strip()]
+    exploratory = bool(getattr(args, "exploratory", False))
+    if exploratory:
+        bad = [a for a in arms if a not in arms_mod.D2_EXPLORATORY_ARMS]
+        if bad:
+            print(f"--exploratory runs {arms_mod.D2_EXPLORATORY_ARMS} only; got {bad}")
+            return 2
+    else:
+        try:
+            arms_mod.primary_arms_only(arms)      # refuses D2_KB_WEB on the primary path
+        except arms_mod.RefuseToRun as exc:
+            print(f"!! {exc}")
+            return 2
 
     nm_cache = None
     if any(a in ("A3", "A3m") for a in arms):
@@ -208,14 +239,15 @@ def cmd_batch(args) -> int:
 
     cells = list(_plan_cells(arms, tasks, trials))
     hosted = _backend(args) == "openrouter"
-    runs_root = _hosted_runs_root(config, args) if hosted else cfg.RUNS_DIR
+    runs_root = _resolve_runs_root(args, config, exploratory=exploratory)
     condition = _condition_name(args, config)
     ledger = None
     if hosted:
         from .hosted_client import CostLedger, HostedBudgetExhausted
         ledger = CostLedger(cap_usd=getattr(args, "max_usd", None))
     client = _client(config, args, ledger)
-    print(f"batch: {len(cells)} cells | arms={arms} | cooldown={args.cooldown}s | "
+    print(f"batch: {len(cells)} cells | arms={arms} | exploratory={exploratory} | "
+          f"runs_root={runs_root} | cooldown={args.cooldown}s | "
           f"resume={args.resume} | allow_placeholders={args.allow_placeholders} | "
           f"max_minutes={args.max_minutes}"
           + (f" | backend=openrouter model={config.model} condition={condition} "
@@ -246,6 +278,7 @@ def cmd_batch(args) -> int:
             time.sleep(args.cooldown)
         first = False
         opts = arms_mod.RunOpts(arm=arm, task=task, trial=trial, runs_root=runs_root,
+                                exploratory=exploratory,
                                 repo_root=cfg.REPO_ROOT, config=config, client=client,
                                 allow_placeholders=args.allow_placeholders, echo=True,
                                 npm=shutil.which("npm") or "npm", nm_cache=nm_cache,
@@ -396,6 +429,8 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--allow-placeholders", action="store_true")
     r.add_argument("--final", action="store_true")
     r.add_argument("--set", dest="set", help="override the run's set label, e.g. smoke")
+    r.add_argument("--exploratory", action="store_true",
+                   help="run the isolated exploratory condition (D2_KB_WEB) into runs/EXPLORATORY/")
     r.add_argument("--repair-mode", choices=["file_rewrite", "line_patch"], default=None,
                    help="override config.repair_mode for this run")
     _add_hosted_args(r)
@@ -413,6 +448,8 @@ def build_parser() -> argparse.ArgumentParser:
                    help="finish the current run, then pause (exit 0)")
     b.add_argument("--unload", action="store_true", default=True)
     b.add_argument("--set", dest="set", help="override the run's set label, e.g. smoke")
+    b.add_argument("--exploratory", action="store_true",
+                   help="run the isolated exploratory condition (D2_KB_WEB) into runs/EXPLORATORY/")
     b.add_argument("--repair-mode", choices=["file_rewrite", "line_patch"], default=None,
                    help="override config.repair_mode for these runs")
     _add_hosted_args(b)

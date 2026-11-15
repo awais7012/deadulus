@@ -1,0 +1,71 @@
+frozen panel allocation (deterministic, no model calls)
+primary arms : ['A1', 'D2_KB', 'D2_TEMPLATE_LITE', 'D2_KB_TEMPLATE_LITE']
+exploratory  : ['D2_KB_WEB'] (isolated runs root, never selectable on the primary path)
+tasks        : ['dev-booking-1', 'dev-dashboard-1', 'dev-blog-1', 'dev-quiz-1']
+trials/seeds : [1, 2, 3]  (seed = trial number, per config.agent_config.json options.seed_rule)
+primary cells: 48   exploratory cells: 12   total: 60
+harness enumeration agrees: 48 + 12
+
+  #  arm                   task              trial seed   kb tok comps  kb ids
+  1  A1                    dev-booking-1         1    1        0     0  -
+  2  D2_KB                 dev-booking-1         1    1      892     0  PB-UI-004,PB-APP-003,PB-APP-001,PB-ERR-005,PB-REACT-004
+  3  D2_TEMPLATE_LITE      dev-booking-1         1    1        0    12  -
+  4  D2_KB_TEMPLATE_LITE   dev-booking-1         1    1      892    12  PB-UI-004,PB-APP-003,PB-APP-001,PB-ERR-005,PB-REACT-004
+  5  A1                    dev-booking-1         2    2        0     0  -
+  6  D2_KB                 dev-booking-1         2    2      892     0  PB-UI-004,PB-APP-003,PB-APP-001,PB-ERR-005,PB-REACT-004
+  7  D2_TEMPLATE_LITE      dev-booking-1         2    2        0    12  -
+  8  D2_KB_TEMPLATE_LITE   dev-booking-1         2    2      892    12  PB-UI-004,PB-APP-003,PB-APP-001,PB-ERR-005,PB-REACT-004
+  9  A1                    dev-booking-1         3    3        0     0  -
+ 10  D2_KB                 dev-booking-1         3    3      892     0  PB-UI-004,PB-APP-003,PB-APP-001,PB-ERR-005,PB-REACT-004
+ 11  D2_TEMPLATE_LITE      dev-booking-1         3    3        0    12  -
+ 12  D2_KB_TEMPLATE_LITE   dev-booking-1         3    3      892    12  PB-UI-004,PB-APP-003,PB-APP-001,PB-ERR-005,PB-REACT-004
+ 13  A1                    dev-dashboard-1       1    1        0     0  -
+ 14  D2_KB                 dev-dashboard-1       1    1      981     0  PB-RESP-005,PB-APP-004,PB-UI-004,PB-REACT-001,PB-RESP-003
+ 15  D2_TEMPLATE_LITE      dev-dashboard-1       1    1        0    15  -
+ 16  D2_KB_TEMPLATE_LITE   dev-dashboard-1       1    1      981    15  PB-RESP-005,PB-APP-004,PB-UI-004,PB-REACT-001,PB-RESP-003
+ 17  A1                    dev-dashboard-1       2    2        0     0  -
+ 18  D2_KB                 dev-dashboard-1       2    2      981     0  PB-RESP-005,PB-APP-004,PB-UI-004,PB-REACT-001,PB-RESP-003
+ 19  D2_TEMPLATE_LITE      dev-dashboard-1       2    2        0    15  -
+ 20  D2_KB_TEMPLATE_LITE   dev-dashboard-1       2    2      981    15  PB-RESP-005,PB-APP-004,PB-UI-004,PB-REACT-001,PB-RESP-003
+ 21  A1                    dev-dashboard-1       3    3        0     0  -
+ 22  D2_KB                 dev-dashboard-1       3    3      981     0  PB-RESP-005,PB-APP-004,PB-UI-004,PB-REACT-001,PB-RESP-003
+ 23  D2_TEMPLATE_LITE      dev-dashboard-1       3    3        0    15  -
+ 24  D2_KB_TEMPLATE_LITE   dev-dashboard-1       3    3      981    15  PB-RESP-005,PB-APP-004,PB-UI-004,PB-REACT-001,PB-RESP-003
+ 25  A1                    dev-blog-1            1    1        0     0  -
+ 26  D2_KB                 dev-blog-1            1    1      993     0  PB-APP-004,PB-UI-004,PB-ERR-005,PB-REACT-002,PB-ERR-004
+ 27  D2_TEMPLATE_LITE      dev-blog-1            1    1        0    13  -
+ 28  D2_KB_TEMPLATE_LITE   dev-blog-1            1    1      993    13  PB-APP-004,PB-UI-004,PB-ERR-005,PB-REACT-002,PB-ERR-004
+ 29  A1                    dev-blog-1            2    2        0     0  -
+ 30  D2_KB                 dev-blog-1            2    2      993     0  PB-APP-004,PB-UI-004,PB-ERR-005,PB-REACT-002,PB-ERR-004
+ 31  D2_TEMPLATE_LITE      dev-blog-1            2    2        0    13  -
+ 32  D2_KB_TEMPLATE_LITE   dev-blog-1            2    2      993    13  PB-APP-004,PB-UI-004,PB-ERR-005,PB-REACT-002,PB-ERR-004
+ 33  A1                    dev-blog-1            3    3        0     0  -
+ 34  D2_KB                 dev-blog-1            3    3      993     0  PB-APP-004,PB-UI-004,PB-ERR-005,PB-REACT-002,PB-ERR-004
+ 35  D2_TEMPLATE_LITE      dev-blog-1            3    3        0    13  -
+ 36  D2_KB_TEMPLATE_LITE   dev-blog-1            3    3      993    13  PB-APP-004,PB-UI-004,PB-ERR-005,PB-REACT-002,PB-ERR-004
+ 37  A1                    dev-quiz-1            1    1        0     0  -
+ 38  D2_KB                 dev-quiz-1            1    1      926     0  PB-REACT-002,PB-REACT-003,PB-DBG-010,PB-RESP-002,PB-RESP-004
+ 39  D2_TEMPLATE_LITE      dev-quiz-1            1    1        0    12  -
+ 40  D2_KB_TEMPLATE_LITE   dev-quiz-1            1    1      926    12  PB-REACT-002,PB-REACT-003,PB-DBG-010,PB-RESP-002,PB-RESP-004
+ 41  A1                    dev-quiz-1            2    2        0     0  -
+ 42  D2_KB                 dev-quiz-1            2    2      926     0  PB-REACT-002,PB-REACT-003,PB-DBG-010,PB-RESP-002,PB-RESP-004
+ 43  D2_TEMPLATE_LITE      dev-quiz-1            2    2        0    12  -
+ 44  D2_KB_TEMPLATE_LITE   dev-quiz-1            2    2      926    12  PB-REACT-002,PB-REACT-003,PB-DBG-010,PB-RESP-002,PB-RESP-004
+ 45  A1                    dev-quiz-1            3    3        0     0  -
+ 46  D2_KB                 dev-quiz-1            3    3      926     0  PB-REACT-002,PB-REACT-003,PB-DBG-010,PB-RESP-002,PB-RESP-004
+ 47  D2_TEMPLATE_LITE      dev-quiz-1            3    3        0    12  -
+ 48  D2_KB_TEMPLATE_LITE   dev-quiz-1            3    3      926    12  PB-REACT-002,PB-REACT-003,PB-DBG-010,PB-RESP-002,PB-RESP-004
+
+exploratory (separate runs root runs/EXPLORATORY/, reported separately, never pooled):
+E 1  D2_KB_WEB             dev-booking-1         1    1     1164     0  PB-WEB-001,PB-UI-004,PB-APP-003,PB-APP-001,PB-WEB-003
+E 2  D2_KB_WEB             dev-booking-1         2    2     1164     0  PB-WEB-001,PB-UI-004,PB-APP-003,PB-APP-001,PB-WEB-003
+E 3  D2_KB_WEB             dev-booking-1         3    3     1164     0  PB-WEB-001,PB-UI-004,PB-APP-003,PB-APP-001,PB-WEB-003
+E 4  D2_KB_WEB             dev-dashboard-1       1    1     1117     0  PB-WEB-002,PB-RESP-005,PB-APP-004,PB-UI-004,PB-REACT-001
+E 5  D2_KB_WEB             dev-dashboard-1       2    2     1117     0  PB-WEB-002,PB-RESP-005,PB-APP-004,PB-UI-004,PB-REACT-001
+E 6  D2_KB_WEB             dev-dashboard-1       3    3     1117     0  PB-WEB-002,PB-RESP-005,PB-APP-004,PB-UI-004,PB-REACT-001
+E 7  D2_KB_WEB             dev-blog-1            1    1     1206     0  PB-WEB-003,PB-APP-004,PB-UI-004,PB-WEB-002,PB-ERR-005
+E 8  D2_KB_WEB             dev-blog-1            2    2     1206     0  PB-WEB-003,PB-APP-004,PB-UI-004,PB-WEB-002,PB-ERR-005
+E 9  D2_KB_WEB             dev-blog-1            3    3     1206     0  PB-WEB-003,PB-APP-004,PB-UI-004,PB-WEB-002,PB-ERR-005
+E10  D2_KB_WEB             dev-quiz-1            1    1     1252     0  PB-WEB-004,PB-WEB-003,PB-REACT-002,PB-REACT-003,PB-DBG-010
+E11  D2_KB_WEB             dev-quiz-1            2    2     1252     0  PB-WEB-004,PB-WEB-003,PB-REACT-002,PB-REACT-003,PB-DBG-010
+E12  D2_KB_WEB             dev-quiz-1            3    3     1252     0  PB-WEB-004,PB-WEB-003,PB-REACT-002,PB-REACT-003,PB-DBG-010

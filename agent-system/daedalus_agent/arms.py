@@ -29,9 +29,20 @@ from .stages import Budgets, ModelRunner
 from .tools import Toolbox
 from .trace import Tracer, read_events
 
-ARMS = ["A1", "A2", "A3", "A3m", "B", "D", "K1", "K2", "T", "T0", "A5"]
+ARMS = ["A1", "A2", "A3", "A3m", "B", "D", "K1", "K2", "T", "T0", "A5",
+        "D2_KB", "D2_TEMPLATE_LITE", "D2_KB_TEMPLATE_LITE", "D2_KB_WEB"]
 # K1 uses the same single-shot baseline path as A1 (measurement-only smoke).
-BASELINE_ARMS = ["A1", "A2", "B", "D", "K1", "K2", "T", "T0", "A5"]
+# The four D2 arms share A1's path (one call, no fixers) and are measured the same way, so they are
+# listed here too: `_finalize` only runs the smoke measurement for arms in this list.
+BASELINE_ARMS = ["A1", "A2", "B", "D", "K1", "K2", "T", "T0", "A5",
+                 "D2_KB", "D2_TEMPLATE_LITE", "D2_KB_TEMPLATE_LITE", "D2_KB_WEB"]
+
+# Stage 18 (amendment 14): the panel's primary conditions and the isolated exploratory one.
+D2_PRIMARY_ARMS = ["D2_KB", "D2_TEMPLATE_LITE", "D2_KB_TEMPLATE_LITE"]
+D2_EXPLORATORY_ARMS = ["D2_KB_WEB"]
+D2_ALL_ARMS = D2_PRIMARY_ARMS + D2_EXPLORATORY_ARMS
+# The primary confirmatory comparison: A1 plus the three D2 primary arms.
+PANEL_PRIMARY_ARMS = ["A1"] + D2_PRIMARY_ARMS
 ECOMMERCE_ONLY_ARMS = ["D"]               # D carries the e-commerce sys-domain prompt; B is generic
 # Stage 10: B is the plain no-system-prompt baseline and runs on every site type (that is what
 # makes the pre-registered 15 B runs); only D is e-commerce only.
@@ -42,6 +53,26 @@ MAX_ATTEMPTS = 3
 
 class RefuseToRun(RuntimeError):
     pass
+
+
+def is_exploratory(arm: str) -> bool:
+    """True for an arm that may only run through the isolated exploratory path."""
+    return arm in D2_EXPLORATORY_ARMS
+
+
+def primary_arms_only(arms) -> list[str]:
+    """Refuse any arm list that would put an exploratory condition into the primary comparison.
+
+    The four primary arms select through the primary path; `D2_KB_WEB` needs `--exploratory`, which
+    writes to a separate runs root. This is the guard the freeze relies on (amendment 14 §3, and the
+    exploratory isolation required by the freeze task §4).
+    """
+    bad = [a for a in arms if is_exploratory(a)]
+    if bad:
+        raise RefuseToRun(
+            f"{bad} is an exploratory condition and cannot run through the primary path; "
+            f"pass --exploratory (separate runs root, reported separately)")
+    return list(arms)
 
 
 # --------------------------------------------------------------------------- #
@@ -86,6 +117,8 @@ class RunOpts:
     # Stage 12: "ollama" (default, version-pinned) or "openrouter" (hosted condition).
     backend: str = "ollama"
     condition: str | None = None
+    # Stage 18: set only by the isolated exploratory path (--exploratory, separate runs root).
+    exploratory: bool = False
 
 
 @dataclass
@@ -109,6 +142,12 @@ class RunState:
 def run_arm(opts: RunOpts) -> dict:
     if opts.arm not in ARMS:
         raise ValueError(f"unknown arm {opts.arm!r}")
+    # Exploratory conditions are refused before any path is computed or created, so a refused cell
+    # leaves nothing behind on disk.
+    if is_exploratory(opts.arm) and not bool(getattr(opts, "exploratory", False)):
+        raise RefuseToRun(
+            f"{opts.arm} is an exploratory condition; run it through the exploratory path only "
+            f"(--exploratory, separate runs root)")
     task = opts.task
     cfg.require_frozen_for([task])
     trial = int(opts.trial)
@@ -180,6 +219,8 @@ def run_arm(opts: RunOpts) -> dict:
             result = _run_d(state)
         elif opts.arm == "A3":
             result = _run_a3(state)
+        elif opts.arm in D2_ALL_ARMS:
+            result = _run_d2(state)
         else:
             result = _run_a3m(state)
     except VersionDriftError:
@@ -349,6 +390,35 @@ def _plan_stage(state: RunState, *, brief_ctx: str = "ctx-main", plan_ctx: str =
 def _run_a1(state: RunState) -> stages_mod.LoopResult:
     system = generic_system_prompt() + "\n\n" + playbooks_block(state.route["playbooks"])
     return _single_shot(state, system_prompt=system)
+
+
+def _run_d2(state: RunState) -> stages_mod.LoopResult:
+    """A D2 arm: A1's system prompt plus this arm's intervention, then A1's exact path.
+
+    The intervention is assembled by `d2_prompt`, which is the only place knowledge text is produced
+    and which enforces the arm policies: `component_usage` is excluded from both knowledge arms, and
+    `dev_tuned` entries are excluded from every primary arm (only the exploratory `D2_KB_WEB` allows
+    them). No extra model call is made and no fixer runs, so the arm differs from A1 in the prompt
+    only.
+    """
+    from . import d2_prompt
+    task = state.opts.task
+    # A1's prompt, composed exactly as `_run_a1` composes it. The composition is repeated rather than
+    # extracted because `_run_a1`'s source is guarded byte-for-byte by
+    # tests/test_stage17.py::test_a1_and_every_other_arm_prompt_is_unchanged — extracting it would
+    # change that source and weaken a frozen historical guard.
+    base = generic_system_prompt() + "\n\n" + playbooks_block(state.route["playbooks"])
+    assembled = d2_prompt.assemble(state.opts.arm, task["id"], state.route["site_type"], base)
+    state.tracer.event(
+        "d2_exposure", agent="controller", stage="start",
+        exploratory=is_exploratory(state.opts.arm),
+        kb_ids=assembled.kb_ids, kb_tokens=assembled.kb_tokens, kb_method=assembled.kb_method,
+        kb_limit=d2_prompt.KB_LIMIT, kb_budget_tokens=d2_prompt.KB_BUDGET_TOKENS,
+        components_shown=assembled.components_shown, component_names=assembled.components,
+        sheet_bytes=assembled.sheet_bytes, dev_tuned_allowed=assembled.dev_tuned_allowed,
+        knowledge_policy=(d2_prompt.knowledge_policy(state.opts.arm)
+                          if d2_prompt.uses_knowledge(state.opts.arm) else None))
+    return _single_shot(state, system_prompt=assembled.system_prompt)
 
 
 # --------------------------------------------------------------------------- #
