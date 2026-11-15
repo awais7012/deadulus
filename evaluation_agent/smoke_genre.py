@@ -30,7 +30,7 @@ DASHBOARD = ["DB1", "DB2", "DB3", "DB4"]
 BLOG = ["BL1", "BL2", "BL3", "BL4"]
 QUIZ = ["QZ1", "QZ2", "QZ3", "QZ4"]
 CHECKS = BOOKING + DASHBOARD + BLOG + QUIZ
-VERSION = "v1.2"
+VERSION = "v1.3"
 
 GENRE_BY_TASK = {
     "dev-booking-1": "booking",
@@ -807,7 +807,7 @@ def run_smoke(dist_dir, *, check_ids=None, timeout_ms: int = 9000, task_id: str 
                 page = ctx.new_page()
                 page.set_default_timeout(timeout_ms)
                 page.goto(url, wait_until="load")
-                page.wait_for_timeout(600)
+                smoke_v2.settle(page, timeout_ms)      # amendment 16: the same settle as the S-checks
                 if not genre_present(genre, _text(page), page):
                     for cid in applicable:
                         results[cid] = NF

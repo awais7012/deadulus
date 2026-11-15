@@ -1,19 +1,19 @@
 {
-  "schema": "daedalus-panel-freeze/2",
+  "schema": "daedalus-panel-freeze/3",
   "kind": "experiment design and configuration freeze",
   "manifest_name": "PANEL-FREEZE.json",
-  "version": 2,
+  "version": 3,
   "supersedes": {
-    "manifest": "evaluation_agent/frozen-panel-v1/PANEL-FREEZE.json",
-    "sha256": "8335fad47789f1ccef0093401f52d02ed3966628e72f1eed67cc98ac2d528688",
-    "reason": "panel v1 was aborted at cell 6: the D2_TEMPLATE_LITE and D2_KB_TEMPLATE_LITE projects lacked the component library their usage sheet instructed them to import, so both failed at failure_stage=build for a configuration reason. v2 prepares those two arms' projects from daedalus-starter (library present, alias configured); nothing else changed.",
-    "v1_run_evidence": "agent-system/runs/ (4 completed cells and the *.crashed-infra-1, *.config-invalid-1, *.interrupted-1 directories), not used in any analysis"
+    "manifest": "evaluation_agent/frozen-panel-v2/PANEL-FREEZE.json",
+    "sha256": "ff518ccbfcd27d8b6b866ae2765552e5ab757435992fa937a2f163dfba0a4602",
+    "reason": "amendments 15-16: (a) forbidden_imports now allows the project's own '@/...' alias when it resolves under src/, which is what made the panel-v2 template arms unmeasurable; (b) smoke_v2's S2 was timing dependent, so the browser measurement now settles (root child, fonts, network idle, bounded quiescence on the rendered landmark count). The 36 stored A1/D2_KB/D2_KB_WEB cells were re-scored under the settled instrument into logs/panel-v2-rescored.json; stability is 0 flips over two passes. Panel v2's own files are unchanged.",
+    "v2_run_evidence": "agent-system/runs/PANEL-V2/ (60 cells) and STAGE18-PANEL-RESULTS.md; not edited, not re-run"
   },
   "note": "FROZEN.json is deliberately NOT created: it is reserved for the arm chosen for the test phase after the panel. This manifest freezes the design; it does not authorize or record an execution.",
-  "freeze_timestamp_utc": "2026-11-15T11:53:58+00:00",
+  "freeze_timestamp_utc": "2026-11-15T21:26:37+00:00",
   "repository": {
     "branch": "feature/daedalus-2-architecture",
-    "head": "1ecf7134b0259888529e15efc8b3a83e30473dd7",
+    "head": "879bbb2321f35fa4865d80562eff9ee01008a5dc",
     "remediation_commit": "992d142308cfbe076dec506565eb194cca326db4",
     "remediation_follow_up": "421920e1dd82d806a51feb1f36b290d03aa7ee9f",
     "panel_executed": false
@@ -985,7 +985,7 @@
   },
   "template_environment": {
     "overlay_dir": "agent-system/templates/d2-template-lite",
-    "overlay_combined_sha256": "fa92bed48069af3ed1fe0af6c1b2a3b2e3aae0dc73fca50b87ee416aab51c5f0",
+    "overlay_combined_sha256": "d7401f0676bbb061493fa56d33c8b3e3ed33c5a3358b560c7086d1a2df47890e",
     "overlay_files": [
       "src/App.jsx",
       "src/components/shared/hooks.jsx",
@@ -1121,9 +1121,29 @@
     "exploratory_analysis": "descriptive; no inferential test is registered for D2_KB_WEB"
   },
   "panel_runs_root": {
-    "primary": "agent-system/runs/PANEL-V2",
-    "exploratory": "agent-system/runs/PANEL-V2/EXPLORATORY",
-    "note": "a new root so panel v1's write-once cells are untouched"
+    "primary": "agent-system/runs/PANEL-V3",
+    "exploratory": "agent-system/runs/PANEL-V3/EXPLORATORY",
+    "note": "v3 runs only D2_TEMPLATE_LITE and D2_KB_TEMPLATE_LITE (24 cells); A1 and D2_KB come from panel v2, A1 re-scored under the settled instrument"
+  },
+  "measurement_instrument": {
+    "settle": "smoke_v2.settle: #root has a child, document.fonts.ready, network idle, then a bounded quiescence window (count unchanged for 1200 ms, max 4000 ms) on the rendered landmark count, then two animation frames",
+    "used_by": [
+      "smoke_v2.run_smoke (S1-S5)",
+      "smoke_genre.run_smoke (the four genre checks)"
+    ],
+    "s2_fallback_bound": "top-level blocks must be rendered, non-empty and not script/style/link/template/noscript",
+    "thresholds_unchanged": "3 landmarks; 6 repeated items for e-commerce",
+    "stability": {
+      "passes": 2,
+      "cells": 36,
+      "flips": 0,
+      "log": "logs/amendment16-stability.txt"
+    },
+    "rescored_a1": {
+      "file": "logs/panel-v2-rescored.json",
+      "cells": 12,
+      "mean": 0.8102
+    }
   },
   "retry_rules": {
     "max_minutes_per_window": 120,
@@ -1159,9 +1179,9 @@
     "d2_components_sha256": "980357a4599076ad12b141f14390b65ecb2bee3656161d54f7e5fa344e8eab82",
     "arms_py_sha256": "4c7f0bfd3946f8dbf1ed5c746ee23877b58d8d850281a5fa48162f9c427da76f",
     "cli_py_sha256": "d0ece27fa567c0dce9ce491ef50fa257b7ee14a7c025d101aa78f8e417ffda0c",
-    "checks_py_sha256": "82184cafb31e8dd671ffaaae91c50fc339a781c33c53ebb56d87c27e9a2d1f8e",
-    "smoke_genre_sha256": "64d110d0afb4e90bc98338f33da142f65f984a6d88c9ae241a49c05766517074",
-    "smoke_v2_sha256": "dd93f70ef8bb9ea3fa9e3d6c87771a5a0885eef8ee6441e7bb889f22d8ed855b",
+    "checks_py_sha256": "728f753fc7d983ad618fa2dd30c8c1fec9afd71901330037ecb7ef52d1b69283",
+    "smoke_genre_sha256": "65bd76ad56aa3f84dbb100c0804b307aa9d7581ec69e18751193778f60a1333d",
+    "smoke_v2_sha256": "7c8c29150899b6a8b255237be05a22049e69b3b2bf49c881f926fea8163a48dc",
     "smoke_crud_sha256": "92fa4cf1b171c97ff6eb820b89153d94a6a9fe504728fd4b5507953b7e310d2d",
     "agent_config_sha256": "e92e8499df68210140b395afd2b4b1e95169439cc714c17f912d85918be23afd",
     "panel_plan_sha256": "15c666cbbdde1d00d759a81333190dfe60245a008343725579977fb5fc87d84c"

@@ -256,3 +256,27 @@ After the blocker in §8 was approved for correction, the design was re-frozen.
   `agent-system/runs/PANEL-V2/EXPLORATORY` (`D2_KB_WEB`), so v1's write-once cells are untouched.
 * **No mid-panel fixes.** If anything breaks during v2, the panel stops and is reported.
 
+## 12. Panel-freeze v3 — the measurement instrument
+
+Amendments 15 and 16 fixed the two defects that limited panel v2. Both were instrument defects found by
+re-measuring, independent of any arm's output.
+
+| # | defect | evidence at the time | fix in v3 |
+|---|---|---|---|
+| 1 | `forbidden_imports` treated the project's own `@` alias as an external package, so the template arms could not be measured | 13 of 24 template cells failed on the environment's own `src/main.jsx` | `@/…` allowed **only** when it resolves under `src/`; `@/missing/x` and external packages still rejected; the overlay entry uses relative imports |
+| 2 | S2 was timing dependent: a fixed 600 ms wait, then counting *rendered* landmark boxes | 12 of 36 stored cells moved by one check, both directions, on re-measurement | a deterministic settle (root child, fonts, network idle, bounded quiescence, two frames) used by both `smoke_v2` and `smoke_genre`; S2's fallback bounded |
+
+Both were proven harmless where they had to be: the alias rule returns **identical violations (zero)** on
+all 36 stored plain-arm projects, and the settled instrument gives **zero flips across two passes** over
+those 36 cells.
+
+**v3 state:** `PANEL-FREEZE.json` schema `daedalus-panel-freeze/3`, sha256
+**`3556338cf9c351a54436f05a1c57013ebde2e562a2805e9a67f4acac733eb779`**, **17 gates, all PASS**
+(the 16 from v2 plus `Measurement instrument`), `supersedes` v2 `ff518ccb…`, runs root
+`agent-system/runs/PANEL-V3`, and the re-scored A1 (0.8102) recorded as the comparison baseline.
+v2's manifest and checksum are preserved byte-for-byte in `evaluation_agent/frozen-panel-v2/` and marked
+superseded. Panel v2's cells and results are unchanged.
+
+**Execution:** 24 cells (the two template arms only) into `runs/PANEL-V3`, with the same watchdog,
+`--cooldown 20 --max-minutes 120 --resume`, and no mid-run fixes.
+

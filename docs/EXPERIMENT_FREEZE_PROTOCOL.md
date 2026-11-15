@@ -253,3 +253,35 @@ through **each arm's own** preparation, extraction, restore, build, `check_react
 an unchanged-starter gate failure, a tamper fixture, prompt-import resolution per arm, and proof that the
 plain arms' projects are byte-identical to before. It reports **ALL GATES PASS** (20/20 cells).
 
+---
+
+## 17. Panel-freeze v3 (supersedes v2): a deterministic browser measurement
+
+Panel v2 ran all 60 cells and produced the reported comparison, but re-measuring its stored artifacts
+(amendment 15) showed that **S2 was timing dependent**: 12 of 36 cells moved by one check, in both
+directions, because `smoke_v2` waited a fixed 600 ms before any check measured the page while S2 counts
+*rendered* landmark boxes.
+
+**v3 changes the instrument, not the questions.** Before any check measures, `smoke_v2.settle` now waits
+for `#root` to have a child, `document.fonts.ready`, network idle, and then a **bounded quiescence window**
+(the rendered landmark count unchanged for 1200 ms, capped at 4000 ms) followed by two animation frames.
+`smoke_genre` uses the same settle. S2's body-children fallback is bounded to real, rendered, non-empty
+content. **No threshold, task, KB entry, sheet, renderer or decision rule changed** — 3 landmarks and 6
+repeated items are exactly as registered.
+
+Evidence: two passes over the 36 stored `A1`/`D2_KB`/`D2_KB_WEB` cells with **zero flips**
+(`logs/amendment16-stability.txt`); three new S2 fixtures (late landmarks PASS, absent FAIL, a `0×0`
+landmark FAIL); the 20 existing fixtures still 9/9 on every arm through `checks.check_project`; one
+end-to-end `arms.run_arm` dry run per template arm with the model stubbed (both valid at 9/9)
+(`logs/arm-pipeline-fixtures-v3.txt`).
+
+**A1 is re-scored under the settled instrument** (`logs/panel-v2-rescored.json`): A1 0.7789 → **0.8102**,
+`D2_KB` 0.5521 → 0.6007, `D2_KB_WEB` 0.6644 → 0.6736. The direction does not favour one arm (A1 +0.031,
+`D2_KB` +0.049, `D2_KB_WEB` +0.009), and the decision is unchanged: `D2_KB` still fails every condition
+against the re-scored A1 (0.6007 vs 0.8102; worst task −0.630), so **A1 stayed**.
+
+**Scope of v3:** `D2_TEMPLATE_LITE` and `D2_KB_TEMPLATE_LITE` × 4 dev tasks × 3 trials = **24 cells**
+into `agent-system/runs/PANEL-V3`; `A1` and `D2_KB` are not re-run; the comparison uses the **rescored
+A1** and the unchanged six conditions. Panel v2's files are untouched; its manifest is preserved
+byte-for-byte in `evaluation_agent/frozen-panel-v2/` and marked superseded.
+

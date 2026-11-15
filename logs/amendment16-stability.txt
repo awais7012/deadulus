@@ -1,0 +1,49 @@
+amendment 16 — stability (two passes) and re-score of the 36 stored cells
+instrument: deterministic settle; cells: 36; passes: 2
+
+  [STABLE ] A1          dev-blog-1        t1  old=0.889 new=0.889  settled=True  changed=-
+  [STABLE ] A1          dev-blog-1        t2  old=0.889 new=0.889  settled=True  changed=-
+  [STABLE ] A1          dev-blog-1        t3  old=0.889 new=0.889  settled=True  changed=-
+  [STABLE ] A1          dev-booking-1     t1  old=0.750 new=0.875  settled=True  changed=S2:FAIL->PASS
+  [STABLE ] A1          dev-booking-1     t2  old=0.625 new=0.750  settled=True  changed=S2:FAIL->PASS
+  [STABLE ] A1          dev-booking-1     t3  old=0.750 new=0.875  settled=True  changed=S2:FAIL->PASS
+  [STABLE ] A1          dev-dashboard-1   t1  old=0.778 new=0.778  settled=True  changed=-
+  [STABLE ] A1          dev-dashboard-1   t2  old=0.444 new=0.444  settled=True  changed=-
+  [STABLE ] A1          dev-dashboard-1   t3  old=0.778 new=0.778  settled=True  changed=-
+  [STABLE ] A1          dev-quiz-1        t1  old=1.000 new=1.000  settled=True  changed=-
+  [STABLE ] A1          dev-quiz-1        t2  old=0.778 new=0.778  settled=True  changed=-
+  [STABLE ] A1          dev-quiz-1        t3  old=0.778 new=0.778  settled=True  changed=-
+  [STABLE ] D2_KB       dev-blog-1        t1  old=0.750 new=0.750  settled=True  changed=-
+  [STABLE ] D2_KB       dev-blog-1        t2  old=0.750 new=0.750  settled=True  changed=-
+  [STABLE ] D2_KB       dev-blog-1        t3  old=0.778 new=0.778  settled=True  changed=-
+  [STABLE ] D2_KB       dev-booking-1     t1  old=0.750 new=0.750  settled=True  changed=-
+  [STABLE ] D2_KB       dev-booking-1     t2  old=0.625 new=0.750  settled=True  changed=S2:FAIL->PASS
+  [STABLE ] D2_KB       dev-booking-1     t3  old=0.750 new=0.875  settled=True  changed=S2:FAIL->PASS
+  [STABLE ] D2_KB       dev-dashboard-1   t1  old=0.556 new=0.667  settled=True  changed=S2:FAIL->PASS
+  [STABLE ] D2_KB       dev-dashboard-1   t2  old=0.444 new=0.556  settled=True  changed=S2:FAIL->PASS
+  [STABLE ] D2_KB       dev-dashboard-1   t3  old=0.556 new=0.667  settled=True  changed=S2:FAIL->PASS
+  [STABLE ] D2_KB       dev-quiz-1        t1  old=0.667 new=0.667  settled=True  changed=-
+  [STABLE ] D2_KB       dev-quiz-1        t2  old=0.000 new=0.000  settled=True  changed=S1:None->FAIL,S2:None->NOT_FOUND,S3:None->PASS,S4:None->PASS,S5:None->PASS
+  [STABLE ] D2_KB       dev-quiz-1        t3  old=0.000 new=0.000  settled=True  changed=S1:None->FAIL,S2:None->NOT_FOUND,S3:None->PASS,S4:None->PASS,S5:None->PASS
+  [STABLE ] D2_KB_WEB   dev-blog-1        t1  old=0.778 new=0.778  settled=True  changed=-
+  [STABLE ] D2_KB_WEB   dev-blog-1        t2  old=0.889 new=0.889  settled=True  changed=-
+  [STABLE ] D2_KB_WEB   dev-blog-1        t3  old=0.778 new=0.778  settled=True  changed=-
+  [STABLE ] D2_KB_WEB   dev-booking-1     t1  old=0.889 new=1.000  settled=True  changed=S2:FAIL->PASS
+  [STABLE ] D2_KB_WEB   dev-booking-1     t2  old=0.750 new=0.750  settled=True  changed=-
+  [STABLE ] D2_KB_WEB   dev-booking-1     t3  old=0.889 new=1.000  settled=True  changed=S2:FAIL->PASS
+  [STABLE ] D2_KB_WEB   dev-dashboard-1   t1  old=0.778 new=0.667  settled=True  changed=S2:PASS->FAIL
+  [STABLE ] D2_KB_WEB   dev-dashboard-1   t2  old=0.000 new=0.000  settled=True  changed=-
+  [STABLE ] D2_KB_WEB   dev-dashboard-1   t3  old=0.444 new=0.444  settled=True  changed=-
+  [STABLE ] D2_KB_WEB   dev-quiz-1        t1  old=0.444 new=0.444  settled=True  changed=-
+  [STABLE ] D2_KB_WEB   dev-quiz-1        t2  old=0.778 new=0.778  settled=True  changed=-
+  [STABLE ] D2_KB_WEB   dev-quiz-1        t3  old=0.556 new=0.556  settled=True  changed=-
+
+per arm (old -> new):
+  A1          0.7789 -> 0.8102  delta=+0.0312  changed=3 (up 3, down 0)
+  D2_KB       0.5521 -> 0.6007  delta=+0.0486  changed=7 (up 5, down 0)
+  D2_KB_WEB   0.6644 -> 0.6736  delta=+0.0093  changed=3 (up 2, down 1)
+
+flips between the two passes: 0 (required: 0)
+conditions for D2_KB vs rescored A1: mean 0.6007 vs 0.8102 | worst task delta ('dev-quiz-1', -0.6296)
+  c1=N c2=N c3=N c4=Y c5=Y c6=N
+  passes=False (panel v2 decision: D2_KB did not pass; A1 stayed)

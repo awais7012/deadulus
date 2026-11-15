@@ -41,6 +41,11 @@ overlay digest: d7401f0676bbb061493fa56d33c8b3e3ed33c5a3358b560c7086d1a2df47890e
    [PASS] (d) protected-file edit → tamper, restored byte-for-byte, rule={'valid': False, 'smoke_score': 0}
    [PASS] (e) unchanged starter fails the gate (stage=gate, template_app=True)
 
+== 2b. S2 fixtures (amendment 16) ==
+   [PASS] late      expected S2=PASS got=PASS detail={'count': 3, 'target': 3, 'kind': 'sections'} settle={'root': True, 'fonts': True, 'networkidle': True, 'frames': {'n': 3, 'stable_ms': 1200, 'settled': True}} | old instrument at 600 ms counted 1
+   [PASS] absent    expected S2=FAIL got=FAIL detail={'count': 1, 'target': 3, 'kind': 'sections'} settle={'root': True, 'fonts': True, 'networkidle': True, 'frames': {'n': 1, 'stable_ms': 1200, 'settled': True}}
+   [PASS] zero-box  expected S2=FAIL got=FAIL detail={'count': 2, 'target': 3, 'kind': 'sections'} settle={'root': True, 'fonts': True, 'networkidle': True, 'frames': {'n': 2, 'stable_ms': 1201, 'settled': True}}
+
 == 3. every import path in each arm's prompt resolves ==
    [PASS] A1                    plain    paths=- unresolved=-
    [PASS] D2_KB                 plain    paths=- unresolved=-

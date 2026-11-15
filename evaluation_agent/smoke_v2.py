@@ -180,9 +180,15 @@ _SECTIONS_JS = """() => {
     const r=s.getBoundingClientRect();
     if(r.height>10 && r.width>10) n++;
   }
-  // also count top-level blocks under body
+  // also count top-level blocks under body -- bounded (amendment 16) to real, rendered content:
+  // never a non-rendering element, never an empty wrapper. Across the 20 fixtures the fallback only
+  // ever sees one root child, so this bound changes no fixture verdict; it removes the only way the
+  // fallback could count layout artefacts as landmarks.
   if(n < 3 && document.body){
-    const kids=[...document.body.children].filter(c=>c.getBoundingClientRect().height>40);
+    const skip = new Set(['SCRIPT','STYLE','LINK','TEMPLATE','NOSCRIPT','META','TITLE']);
+    const kids=[...document.body.children].filter(c =>
+      !skip.has(c.tagName) && (c.innerText||'').trim().length > 0 &&
+      c.getBoundingClientRect().height>40);
     n=Math.max(n,kids.length);
   }
   return n;
@@ -201,6 +207,75 @@ _CLICK_ALL_JS = """() => {
 
 def _clean(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
+
+
+# --------------------------------------------------------------------------- #
+# amendment 16: deterministic settling before any check measures the page
+# --------------------------------------------------------------------------- #
+# Quiescence on the SAME count S2 uses (rendered landmarks), over a real time window rather than two
+# animation frames: ~32 ms is far too short to see an app that renders its landmarks from a timer (the
+# S2 fixture uses 900 ms, deliberately longer than the old fixed 600 ms). The window is bounded, and it
+# stops as soon as the count has been unchanged for STABLE_MS, so an ordinary page pays ~1.2 s.
+_SETTLE_JS = """() => new Promise(resolve => {
+  const STABLE_MS = 1200, MAX_MS = 4000, TICK = 100;
+  const count = () => [...document.querySelectorAll('section,header,footer,main,article,nav')]
+    .filter(el => { const r = el.getBoundingClientRect(); return r.height > 10 && r.width > 10; }).length;
+  let last = -1, since = performance.now(), start = since;
+  const timer = setInterval(() => {
+    const now = performance.now(), n = count();
+    if (n !== last) { last = n; since = now; }
+    if (now - since >= STABLE_MS || now - start >= MAX_MS) {
+      clearInterval(timer);
+      requestAnimationFrame(() => requestAnimationFrame(() =>
+        resolve({n: count(), stable_ms: Math.round(now - since), settled: true})));
+    }
+  }, TICK);
+})"""
+
+
+def settle_count(page) -> int:
+    """The rendered-landmark count the settle waits on (and S2 then judges)."""
+    return int(page.evaluate("""() => [...document.querySelectorAll('section,header,footer,main,article,nav')]
+      .filter(el => { const r = el.getBoundingClientRect(); return r.height > 10 && r.width > 10; }).length"""))
+
+
+def settle(page, timeout_ms: int = 9000) -> dict:
+    """Wait until the page has actually rendered, instead of a fixed 600 ms delay.
+
+    Amendment 16. The fixed delay made S2 (landmarks) timing dependent: it counts landmarks whose
+    *rendered* box is >10x10 px, so a page measured before layout settled could report 2 where the DOM
+    holds 3. Four bounded waits, identical for every arm and task:
+
+      1. #root has at least one child (bounded, so a genuinely empty app does not stall);
+      2. document.fonts.ready;
+      3. network idle (bounded);
+      4. two animation frames -- extended to two consecutive frames whose *landmark count is unchanged*,
+         so an app that renders its landmarks from a timer is measured after they exist.
+
+    Returns what happened, so a run can be audited.
+    """
+    steps: dict = {}
+    try:
+        page.wait_for_selector("#root > *", state="attached", timeout=min(timeout_ms, 3000))
+        steps["root"] = True
+    except Exception:
+        steps["root"] = False
+    try:
+        page.evaluate("async () => { if (document.fonts && document.fonts.ready) "
+                      "{ await document.fonts.ready } }")
+        steps["fonts"] = True
+    except Exception:
+        steps["fonts"] = False
+    try:
+        page.wait_for_load_state("networkidle", timeout=min(timeout_ms, 4000))
+        steps["networkidle"] = True
+    except Exception:
+        steps["networkidle"] = False
+    try:
+        steps["frames"] = page.evaluate(_SETTLE_JS)
+    except Exception:
+        steps["frames"] = None
+    return steps
 
 
 # --------------------------------------------------------------------------- #
@@ -233,7 +308,7 @@ def run_smoke(dist_dir: Path, *, site_type: str = "other",
                 page.on("pageerror", lambda e: page_errors.append(str(e)))
                 page.on("requestfailed", lambda r: failed_requests.append(r.url))
                 page.goto(url, wait_until="load")
-                page.wait_for_timeout(600)
+                details["settle"] = settle(page, timeout_ms)
 
                 # S1 -- mounts, no console errors, no failed requests
                 if "S1" in applicable:
@@ -263,7 +338,8 @@ def run_smoke(dist_dir: Path, *, site_type: str = "other",
                     offenders = []
                     for w in (375, 1280):
                         page.set_viewport_size({"width": w, "height": 900})
-                        page.wait_for_timeout(200)
+                        page.evaluate("() => new Promise(r => requestAnimationFrame("
+                                      "() => requestAnimationFrame(() => r(null))))")
                         m = page.evaluate(_OVERFLOW_JS)
                         over[w] = m
                         if m["sw"] > m["iw"] + 1:

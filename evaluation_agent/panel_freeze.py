@@ -162,10 +162,12 @@ def gates() -> tuple[list[tuple[str, bool, str]], dict]:
 
     # 11 evaluation protocol (checkers unchanged and versioned)
     import smoke_genre
-    ev = (smoke_genre.VERSION == "v1.2" and conf["smoke"]["crud_version"] == "v2")
+    tasks_nine = all(len(cfg.load_task(t)["checks"]) == 9 for t in TASKS)
+    ev = (smoke_genre.VERSION == "v1.3" and conf["smoke"]["crud_version"] == "v2" and tasks_nine)
     rows.append(("Evaluation protocol", ev,
                  f"check_react + smoke_v2 + smoke_crud {conf['smoke']['crud_version']} + "
-                 f"smoke_genre {smoke_genre.VERSION}; 9 checks per task; tamper = invalid 0"))
+                 f"smoke_genre {smoke_genre.VERSION} (settle, questions unchanged); "
+                 f"9 checks per task (all four tasks: {tasks_nine}); tamper = invalid 0"))
 
     # 12 statistical protocol (the registered rule must still be in the addendum verbatim)
     add12 = (REPO / "evaluation_agent/dev-sweep-plan-addendum-12.md").read_text()
@@ -230,14 +232,25 @@ def gates() -> tuple[list[tuple[str, bool, str]], dict]:
                  f"overlay {tempenv.overlay_digest()[:8]}… ({len(tempenv.overlay_files())} files); "
                  f"both template arms identical={same_overlay}; plain arms never get it"))
 
-    # 15 the mandatory pre-panel pipeline test
-    log = REPO / "logs" / "arm-pipeline-fixtures.txt"
+    # 15 the mandatory pre-panel pipeline test (the v3 harness: every cell through check_project)
+    log = REPO / "logs" / "arm-pipeline-fixtures-v3.txt"
     pipe_ok = log.exists() and "RESULT: ALL GATES PASS" in log.read_text()
     rows.append(("Arm-pipeline fixtures", pipe_ok,
-                 "logs/arm-pipeline-fixtures.txt: 20/20 fixture cells, gate, tamper, prompt imports, "
-                 "plain-arm projects unchanged"))
+                 "logs/arm-pipeline-fixtures-v3.txt: 20/20 fixture cells through check_project, S2 "
+                 "fixtures, gate, tamper, prompt imports, plain-arm projects unchanged, dry runs"))
 
-    # 16 execution boundary
+    # 16 measurement instrument (amendments 15-16)
+    stab = REPO / "logs" / "amendment16-stability.txt"
+    pipe = REPO / "logs" / "arm-pipeline-fixtures-v3.txt"
+    settle_present = "def settle(" in (REPO / "evaluation_agent" / "smoke_v2.py").read_text()
+    stab_text = stab.read_text() if stab.exists() else ""
+    instrument_ok = (settle_present and "flips between the two passes: 0" in stab_text
+                     and pipe.exists() and "RESULT: ALL GATES PASS" in pipe.read_text())
+    rows.append(("Measurement instrument", instrument_ok,
+                 "deterministic settle in smoke_v2 (+ used by smoke_genre v1.3); stability 0 flips over 2 "
+                 "passes x 36 cells; pre-run harness ALL GATES PASS"))
+
+    # 17 execution boundary
     runs_now = git("status", "--porcelain", "agent-system/runs")
     rows.append(("Execution boundary", not runs_now,
                  "no arm, panel or model call was made by this task; runs/ has no changes"))
@@ -247,6 +260,11 @@ def gates() -> tuple[list[tuple[str, bool, str]], dict]:
 
 def build(vals: dict) -> dict:
     from daedalus_agent import d2_template_env as tempenv
+    try:
+        _resc = json.loads((REPO / "logs" / "panel-v2-rescored.json").read_text())
+        rescored_a1_mean = _resc["per_arm"]["A1"]["mean_new"]
+    except Exception:
+        rescored_a1_mean = None
     import json as _json
     conf = json.loads((REPO / "agent-system/config/agent_config.json").read_text())
     env_digest = tempenv.overlay_digest()
@@ -257,21 +275,22 @@ def build(vals: dict) -> dict:
     primary = panel_plan.cells(arms_mod.PANEL_PRIMARY_ARMS)
     exploratory = panel_plan.cells(arms_mod.D2_EXPLORATORY_ARMS)
     return {
-        "schema": "daedalus-panel-freeze/2",
+        "schema": "daedalus-panel-freeze/3",
         "kind": "experiment design and configuration freeze",
         "manifest_name": "PANEL-FREEZE.json",
-        "version": 2,
+        "version": 3,
         "supersedes": {
-            "manifest": "evaluation_agent/frozen-panel-v1/PANEL-FREEZE.json",
-            "sha256": "8335fad47789f1ccef0093401f52d02ed3966628e72f1eed67cc98ac2d528688",
-            "reason": ("panel v1 was aborted at cell 6: the D2_TEMPLATE_LITE and D2_KB_TEMPLATE_LITE "
-                       "projects lacked the component library their usage sheet instructed them to "
-                       "import, so both failed at failure_stage=build for a configuration reason. "
-                       "v2 prepares those two arms' projects from daedalus-starter (library present, "
-                       "alias configured); nothing else changed."),
-            "v1_run_evidence": ("agent-system/runs/ (4 completed cells and the *.crashed-infra-1, "
-                                "*.config-invalid-1, *.interrupted-1 directories), not used in any "
-                                "analysis"),
+            "manifest": "evaluation_agent/frozen-panel-v2/PANEL-FREEZE.json",
+            "sha256": "ff518ccbfcd27d8b6b866ae2765552e5ab757435992fa937a2f163dfba0a4602",
+            "reason": ("amendments 15-16: (a) forbidden_imports now allows the project's own '@/...' "
+                       "alias when it resolves under src/, which is what made the panel-v2 template arms "
+                       "unmeasurable; (b) smoke_v2's S2 was timing dependent, so the browser measurement "
+                       "now settles (root child, fonts, network idle, bounded quiescence on the rendered "
+                       "landmark count). The 36 stored A1/D2_KB/D2_KB_WEB cells were re-scored under the "
+                       "settled instrument into logs/panel-v2-rescored.json; stability is 0 flips over "
+                       "two passes. Panel v2's own files are unchanged."),
+            "v2_run_evidence": ("agent-system/runs/PANEL-V2/ (60 cells) and STAGE18-PANEL-RESULTS.md; "
+                                "not edited, not re-run"),
         },
         "note": ("FROZEN.json is deliberately NOT created: it is reserved for the arm chosen for the test "
                  "phase after the panel. This manifest freezes the design; it does not authorize or "
@@ -361,9 +380,24 @@ def build(vals: dict) -> dict:
             "selection": "among passing arms the highest mean; if none passes, A1 stays",
             "descriptive_only": "per-cell means and a seeded bootstrap 95% CI (10,000 resamples)",
             "exploratory_analysis": "descriptive; no inferential test is registered for D2_KB_WEB"},
-        "panel_runs_root": {"primary": "agent-system/runs/PANEL-V2",
-                            "exploratory": "agent-system/runs/PANEL-V2/EXPLORATORY",
-                            "note": "a new root so panel v1's write-once cells are untouched"},
+        "panel_runs_root": {"primary": "agent-system/runs/PANEL-V3",
+                            "exploratory": "agent-system/runs/PANEL-V3/EXPLORATORY",
+                            "note": "v3 runs only D2_TEMPLATE_LITE and D2_KB_TEMPLATE_LITE (24 cells); "
+                                    "A1 and D2_KB come from panel v2, A1 re-scored under the settled "
+                                    "instrument"},
+        "measurement_instrument": {
+            "settle": ("smoke_v2.settle: #root has a child, document.fonts.ready, network idle, then a "
+                       "bounded quiescence window (count unchanged for 1200 ms, max 4000 ms) on the "
+                       "rendered landmark count, then two animation frames"),
+            "used_by": ["smoke_v2.run_smoke (S1-S5)", "smoke_genre.run_smoke (the four genre checks)"],
+            "s2_fallback_bound": ("top-level blocks must be rendered, non-empty and not script/style/link/"
+                                  "template/noscript"),
+            "thresholds_unchanged": "3 landmarks; 6 repeated items for e-commerce",
+            "stability": {"passes": 2, "cells": 36, "flips": 0,
+                          "log": "logs/amendment16-stability.txt"},
+            "rescored_a1": {"file": "logs/panel-v2-rescored.json",
+                            "cells": 12, "mean": rescored_a1_mean},
+        },
         "retry_rules": {"max_minutes_per_window": 120, "cooldown_seconds": conf["batch"]["cooldown_seconds"],
                         "resume": True, "generation_watchdog_minutes": 30,
                         "documented_reruns_per_cell": 1, "mid_panel_changes": "none"},

@@ -224,6 +224,50 @@ def check_plain_projects_unchanged() -> dict:
     return {"ok": bool(rows) and all(r["ok"] for r in rows), "rows": rows}
 
 
+S2_CASES = {"late": "PASS", "absent": "FAIL", "zero-box": "FAIL"}
+
+
+def check_s2_fixtures(scratch: Path) -> list[dict]:
+    """Amendment 16's S2 fixtures: late landmarks pass, absent fail, a 0x0 landmark fails.
+
+    Also demonstrates the old instrument directly on the `late` fixture: goto + the fixed 600 ms delay
+    counts one landmark, while the amended settle counts three.
+    """
+    from playwright.sync_api import sync_playwright
+    from evaluation_agent import smoke_v2 as sv2
+    rows = []
+    for name, expected in S2_CASES.items():
+        project = scratch / f"s2-{name}"
+        if project.exists():
+            shutil.rmtree(project)
+        prepare(project, "plain", "A1")
+        shutil.copyfile(FIXTURES / "s2" / name / "App.jsx", project / "src" / "App.jsx")
+        shutil.copyfile(FIXTURES / "s2" / name / "index.css", project / "src" / "index.css")
+        oc = checks_mod.check_project(project)
+        if not oc.ok:
+            rows.append({"name": name, "ok": False, "expected": expected,
+                         "stage": oc.stage, "error": (oc.error_text or "")[:200]})
+            continue
+        res = checks_mod.run_smoke(project / "dist", site_type="other",
+                                   check_ids=["S1", "S2"], timeout_ms=9000)
+        got = res["checks"].get("S2")
+        detail = res["details"].get("S2")
+        row = {"name": name, "ok": got == expected, "expected": expected, "got": got,
+               "detail": detail, "settle": res["details"].get("settle")}
+        if name == "late":
+            with sync_playwright() as pw:
+                b = pw.chromium.launch()
+                with sv2.serve(project / "dist") as url:
+                    pg = b.new_page()
+                    pg.goto(url, wait_until="load")
+                    pg.wait_for_timeout(600)                     # the OLD instrument
+                    old = pg.evaluate(sv2._SECTIONS_JS)
+                b.close()
+            row["old_instrument_count_at_600ms"] = old
+        rows.append(row)
+    return rows
+
+
 class StubClient:
     """Stands in for Ollama: returns a fixture as the model's reply. No network, no inference."""
 
@@ -296,6 +340,16 @@ def main() -> int:
                  f"(stage={gate['stage']}, template_app={gate['template_app']})")
     if not gate["ok"]:
         failures.append("unchanged starter gate")
+
+    lines.append("\n== 2b. S2 fixtures (amendment 16) ==")
+    for r in check_s2_fixtures(scratch):
+        extra = ""
+        if "old_instrument_count_at_600ms" in r:
+            extra = f" | old instrument at 600 ms counted {r['old_instrument_count_at_600ms']}"
+        lines.append(f"   [{'PASS' if r['ok'] else 'FAIL'}] {r['name']:<9} expected S2={r['expected']} "
+                     f"got={r.get('got')} detail={r.get('detail')} settle={r.get('settle')}{extra}")
+        if not r["ok"]:
+            failures.append(f"S2 fixture {r['name']}")
 
     lines.append("\n== 3. every import path in each arm's prompt resolves ==")
     for r in check_prompt_imports(scratch):
