@@ -1,0 +1,55 @@
+mandatory pre-panel arm-pipeline fixture test (no model calls)
+library overlay digest: fa92bed48069af3ed1fe0af6c1b2a3b2e3aae0dc73fca50b87ee416aab51c5f0
+
+== 1. four fixtures x five arms ==
+
+-- A1 (plain environment, primary path): 4/4 --
+   [PASS] booking   build=True stage=ok               extract=True score=9/9 failing=-
+   [PASS] dashboard build=True stage=ok               extract=True score=9/9 failing=-
+   [PASS] blog      build=True stage=ok               extract=True score=9/9 failing=-
+   [PASS] quiz      build=True stage=ok               extract=True score=9/9 failing=-
+
+-- D2_KB (plain environment, primary path): 4/4 --
+   [PASS] booking   build=True stage=ok               extract=True score=9/9 failing=-
+   [PASS] dashboard build=True stage=ok               extract=True score=9/9 failing=-
+   [PASS] blog      build=True stage=ok               extract=True score=9/9 failing=-
+   [PASS] quiz      build=True stage=ok               extract=True score=9/9 failing=-
+
+-- D2_TEMPLATE_LITE (overlay environment, primary path): 4/4 --
+   [PASS] booking   build=True stage=ok               extract=True score=9/9 failing=-  TAMPER=[]
+   [PASS] dashboard build=True stage=ok               extract=True score=9/9 failing=-  TAMPER=[]
+   [PASS] blog      build=True stage=ok               extract=True score=9/9 failing=-  TAMPER=[]
+   [PASS] quiz      build=True stage=ok               extract=True score=9/9 failing=-  TAMPER=[]
+
+-- D2_KB_TEMPLATE_LITE (overlay environment, primary path): 4/4 --
+   [PASS] booking   build=True stage=ok               extract=True score=9/9 failing=-  TAMPER=[]
+   [PASS] dashboard build=True stage=ok               extract=True score=9/9 failing=-  TAMPER=[]
+   [PASS] blog      build=True stage=ok               extract=True score=9/9 failing=-  TAMPER=[]
+   [PASS] quiz      build=True stage=ok               extract=True score=9/9 failing=-  TAMPER=[]
+
+-- D2_KB_WEB (plain environment, exploratory path): 4/4 --
+   [PASS] booking   build=True stage=ok               extract=True score=9/9 failing=-
+   [PASS] dashboard build=True stage=ok               extract=True score=9/9 failing=-
+   [PASS] blog      build=True stage=ok               extract=True score=9/9 failing=-
+   [PASS] quiz      build=True stage=ok               extract=True score=9/9 failing=-
+
+== 2. an unchanged starter page must fail the gate ==
+   [PASS] stage=template_default gate_flagged=True template_app=True
+
+== 3. a protected-file edit is restored and invalidates the run ==
+   [PASS] tamper=['src/components/ui/layout.jsx'] restored_byte_for_byte=True rule={'valid': False, 'smoke_score': 0}
+
+== 4. every import path in each arm's prompt resolves in its project ==
+   [PASS] A1                    plain    paths=- unresolved=-
+   [PASS] D2_KB                 plain    paths=- unresolved=-
+   [PASS] D2_TEMPLATE_LITE      overlay  paths=['@/components/ui'] unresolved=-
+   [PASS] D2_KB_TEMPLATE_LITE   overlay  paths=['@/components/ui'] unresolved=-
+   [PASS] D2_KB_WEB             plain    paths=- unresolved=-
+
+== 5. plain arms' projects are unchanged (panel v1 dirs vs the pristine template) ==
+   [PASS] A1/dev-booking-1/trial-1           files=17 model_written=3 mismatched=- missing=-
+   [PASS] A1/dev-booking-1/trial-2           files=17 model_written=3 mismatched=- missing=-
+   [PASS] A1/dev-booking-1/trial-3           files=17 model_written=3 mismatched=- missing=-
+   [PASS] D2_KB/dev-booking-1/trial-1        files=17 model_written=3 mismatched=- missing=-
+
+RESULT: ALL GATES PASS

@@ -232,3 +232,27 @@ the intervention and needs the same approval.
 rather than repaired: the manifest and its checksum (`8335fad4…`) are unchanged, the fix is documented,
 the scientific configuration is untouched, and the re-freeze the blocker requires will capture the fixed
 file. The pre-fix and current values of `arms.py` are given in `STAGE18-PANEL-RESULTS.md` §5.
+
+## 11. Panel-freeze v2
+
+After the blocker in §8 was approved for correction, the design was re-frozen.
+
+* **What changed:** the two template arms' project preparation only (plain template + the library
+  overlay). The sheet, KB, retrieval, renderer, checkers, tasks, seeds, trials, thresholds, decision
+  rules, arm set, order and exploratory isolation are unchanged. Full detail:
+  `docs/TEMPLATE_ARM_ENVIRONMENT_CORRECTION_AUDIT.md`.
+* **New gates (16 total, all PASS):** `Template environment` (overlay `fa92bed4…`, 19 files, both
+  template arms byte-identical, plain arms never receive it) and `Arm-pipeline fixtures`
+  (`logs/arm-pipeline-fixtures.txt` → 20/20 cells with 9/9 checks, unchanged-starter gate failure,
+  tamper restore + invalidation, prompt-import resolution, plain-arm projects byte-identical).
+* **New manifest:** `PANEL-FREEZE.json` schema `daedalus-panel-freeze/2`, sha256
+  **`ff518ccbfcd27d8b6b866ae2765552e5ab757435992fa937a2f163dfba0a4602`**, recording
+  `supersedes.sha256 = 8335fad4…` (v1) and the incident reason. v1's manifest and checksum are preserved
+  byte-for-byte in `evaluation_agent/frozen-panel-v1/` and marked superseded there.
+* **Panel v1 evidence** remains under `agent-system/runs/` (4 completed cells and the preserved
+  `*.crashed-infra-1`, `*.config-invalid-1`, `*.interrupted-1` directories) and is not used in any
+  analysis.
+* **Execution:** panel v2 runs into `agent-system/runs/PANEL-V2` (primary) and
+  `agent-system/runs/PANEL-V2/EXPLORATORY` (`D2_KB_WEB`), so v1's write-once cells are untouched.
+* **No mid-panel fixes.** If anything breaks during v2, the panel stops and is reported.
+

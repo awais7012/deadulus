@@ -204,3 +204,52 @@ Changed, minimally, to make the registered design executable and safely isolated
 prompt is byte-identical to the stored historical record), every task, check, seed, threshold, arm
 definition and decision rule, the KB entries, `taxonomy.json`, `retrieve.py`, `render.py`, the checkers,
 addendum 12, amendment 13, amendment 14, all historical results, and `runner/serve_domain.py`.
+
+---
+
+## 16. Panel-freeze v2 (supersedes v1)
+
+Panel v1 froze this design and was then executed; it was **aborted at cell 6** because the two template
+arms' projects did not contain the component library their usage sheet instructs them to import (the
+harness prepared every arm from the plain Vite template). The incident is recorded in
+`docs/EXPERIMENT_FREEZE_AUDIT.md` §8 and `STAGE18-PANEL-RESULTS.md`; v1's manifest and checksum are
+preserved byte-for-byte in `evaluation_agent/frozen-panel-v1/`.
+
+**v2 changes exactly one thing: what the two template arms are handed.**
+
+| arm | project source | library | `@` alias | sheet |
+|---|---|---|---|---|
+| `A1` | `runner/.cache/vite-react` | no | no | no |
+| `D2_KB` | `runner/.cache/vite-react` | no | no | no |
+| `D2_TEMPLATE_LITE` | plain template **+ overlay** | **yes** | **yes** | yes |
+| `D2_KB_TEMPLATE_LITE` | plain template **+ the same overlay** | **yes** | **yes** | yes |
+| `D2_KB_WEB` | `runner/.cache/vite-react` | no | no | no |
+
+The overlay (`agent-system/templates/d2-template-lite`, combined sha256
+`fa92bed48069af3ed1fe0af6c1b2a3b2e3aae0dc73fca50b87ee416aab51c5f0`) carries the full protected library as
+addendum 12 §3 registers it — `components/ui` (protected), `components/shared` hooks/layouts/lib
+(controlled), `styles` (tokens/themes/globals), the `@` alias, and the starter's entry wiring — and
+excludes the demo apps, the starter's own App/pages/data/lab, docs and tests. Both template arms receive
+the identical overlay. Library and template files are restored byte-for-byte after extraction and a write
+to one makes the run **invalid and scores 0**; the writable zones are `src/App.jsx`, `src/App.css`,
+`src/index.css`, `src/styles/app.css`, `src/data/**` and `src/components/generated/**`. No dependency had
+to be added: the starter and the runner template declare the same `react`/`react-dom` set, and the overlay
+project installs and builds offline.
+
+**Treatment statement, for the record:** the template treatment is *the component sheet **plus access to
+this library infrastructure***. The wording alone is not isolated; that confound is stated in
+`docs/TEMPLATE_ARM_ENVIRONMENT_CORRECTION_AUDIT.md` §8 and must be part of how the arms are described.
+
+Everything else is unchanged: the same tasks, nine checks per task, seeds (= trial number), 48 + 12
+allocation, six registered decision conditions, bootstrap CI descriptive only, `--cooldown 20
+--max-minutes 120 --resume`, the exploratory isolation, and the requirement of no mid-panel fixes. The
+panel runs into a **new results root** — `agent-system/runs/PANEL-V2` for the primary arms and
+`agent-system/runs/PANEL-V2/EXPLORATORY` for `D2_KB_WEB` — so v1's write-once cells stay untouched.
+
+Before any cell runs, the mandatory pre-panel test
+(`evaluation_agent/arm_pipeline_fixtures.py`, log `logs/arm-pipeline-fixtures.txt`) must pass: four
+fixtures (booking, dashboard, blog, quiz — the template arms' versions written against the library) pushed
+through **each arm's own** preparation, extraction, restore, build, `check_react` and nine checks, plus
+an unchanged-starter gate failure, a tamper fixture, prompt-import resolution per arm, and proof that the
+plain arms' projects are byte-identical to before. It reports **ALL GATES PASS** (20/20 cells).
+

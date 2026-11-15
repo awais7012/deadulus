@@ -23,6 +23,7 @@ from . import results as results_mod
 from . import router as router_mod
 from . import stages as stages_mod
 from .checks import extract_text
+from . import d2_template_env
 from .ollama_client import VersionDriftError
 from .sandbox import Sandbox, ensure_node_modules_cache
 from .stages import Budgets, ModelRunner
@@ -299,10 +300,21 @@ def _single_shot(state: RunState, *, system_prompt: str | None, fixers=None) -> 
     task = opts.task
     project = state.run_dir / "project"
     project.mkdir(parents=True, exist_ok=True)
-    checks_mod.prepare_react_project(project, checks_mod.DEFAULT_TEMPLATE)
+    # D2_TEMPLATE_LITE / D2_KB_TEMPLATE_LITE get the library-bearing environment their usage sheet
+    # describes (addendum 12 §3); every other arm gets the pristine template, byte-for-byte as before.
+    template_env = None
+    if d2_template_env.is_template_arm(opts.arm):
+        template_env = d2_template_env.prepare(project, arm=opts.arm)
+        tracer.event("note", agent="controller", context_id="ctx-main", stage="code",
+                     message="template_env", overlay_digest=template_env["overlay_digest"],
+                     overlay_files=len(template_env["overlay_files"]))
+    else:
+        checks_mod.prepare_react_project(project, checks_mod.DEFAULT_TEMPLATE)
 
     messages = baseline_messages(task["prompt"], system_prompt)
     attempts = []
+    tamper_all: list[str] = []
+    extra_all: list[str] = []
     passed = False
     last_errors: list[str] = []
     status = "FAIL"
@@ -323,6 +335,14 @@ def _single_shot(state: RunState, *, system_prompt: str | None, fixers=None) -> 
         messages.append({"role": "assistant", "content": content})
 
         extraction = extract_text(content, project, "react")
+        if template_env is not None:
+            # library/protected files are restored byte-for-byte and every attempt is counted
+            discipline = d2_template_env.restore(project, extraction.files_written)
+            tamper_all.extend(discipline["tamper"])
+            extra_all.extend(discipline["extra_writes"])
+            if discipline["tamper"] or discipline["extra_writes"]:
+                tracer.event("note", agent="controller", context_id="ctx-main", stage="code",
+                             message="template_discipline", attempt=k, **discipline)
         fixer_info = None
         if fixers is not None:
             extraction, fixer_info = fixers(project, content, extraction, k, resp.done_reason)
@@ -331,7 +351,13 @@ def _single_shot(state: RunState, *, system_prompt: str | None, fixers=None) -> 
                                          log_text=extraction.log_text(),
                                          error_text=extraction.error)
         else:
-            chk = checks_mod.check_react(project, opts.npm)
+            if template_env is not None:
+                # the gate compares against this arm's own (library-bearing) starter page
+                chk = checks_mod.check_react(project, opts.npm,
+                                             template_dir=d2_template_env.OVERLAY_DIR)
+            else:
+                # unchanged call shape for every other arm
+                chk = checks_mod.check_react(project, opts.npm)
         tracer.event("check_result", agent="controller", context_id="ctx-main", stage="code",
                      build_ok=chk.ok and chk.stage in ("ok", "runtime"),
                      gate_ok=chk.stage != "template_default", n_errors=0 if chk.ok else 1,
@@ -362,6 +388,11 @@ def _single_shot(state: RunState, *, system_prompt: str | None, fixers=None) -> 
                                 rollbacks=0, invalid_streak=0, last_errors=last_errors)
     setattr(res, "attempts", attempts)
     setattr(res, "project", project)
+    if template_env is not None:
+        setattr(res, "template_discipline", {
+            "tamper": sorted(set(tamper_all)), "extra_writes": sorted(set(extra_all)),
+            "tamper_count": len(set(tamper_all)), "extra_count": len(set(extra_all)),
+            "overlay_digest": template_env["overlay_digest"]})
     return res
 
 
@@ -739,6 +770,16 @@ def _debug_user_text(state: RunState, plan, report: str) -> str:
 # --------------------------------------------------------------------------- #
 # finalisation
 # --------------------------------------------------------------------------- #
+def apply_template_discipline(valid, smoke_score, smoke_fraction, smoke_pass, discipline):
+    """Addendum 12 §5a as a pure rule: any tamper event makes the run invalid and scores it 0.
+
+    Kept separate from `_finalize` so the rule can be tested without a full run.
+    """
+    if discipline and int(discipline.get("tamper_count") or 0) > 0:
+        return False, 0, 0.0, False
+    return valid, smoke_score, smoke_fraction, smoke_pass
+
+
 def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
     opts, tracer, runner = state.opts, state.tracer, state.runner
     task = opts.task
@@ -807,6 +848,11 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
 
     # `valid` is the uniform definition across arms: it builds, passes the gate and has no 404.
     valid = bool(final_oc.ok)
+    # Addendum 12 §5a: a write to a protected library/template file in a template arm makes the run
+    # INVALID and scores 0 - it is not dropped from the denominator, so the attempt costs the arm a cell.
+    discipline = getattr(result, "template_discipline", None)
+    valid, smoke_score, smoke_fraction, smoke_pass = apply_template_discipline(
+        valid, smoke_score, smoke_fraction, smoke_pass, discipline)
 
     passed = bool(final_oc.ok)
     # Stage 8: on the oneshot path smoke_v2 gates PASS (check + smoke must both be clean).
@@ -874,6 +920,7 @@ def _finalize(state: RunState, result: stages_mod.LoopResult) -> dict:
             "smoke_pass": smoke_pass,
             "smoke_not_found": smoke_not_found,
             "smoke_error": smoke_error,
+            "template_discipline": discipline,
             "model_calls": state.budgets.model_calls,
             "tool_actions": state.budgets.tool_actions,
             "repair_rounds": result.repair_rounds,

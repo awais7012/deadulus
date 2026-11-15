@@ -306,7 +306,13 @@ def template_default_gate(project_dir: Path, template_dir: Path) -> dict:
             "reachable_model": [str(Path(f).relative_to(project_dir.resolve())) for f in reachable_model]}
 
 
-def check_react(attempt_dir: Path, npm: str) -> CheckResult:
+def check_react(attempt_dir: Path, npm: str, template_dir: Path | None = None) -> CheckResult:
+    """Build + gate + forbidden-import check.
+
+    `template_dir` defaults to None, which means the pristine Vite template exactly as before; the
+    D2_TEMPLATE_LITE arms pass their own (library-bearing) template so the gate compares the page
+    against *their* starter page. Existing callers pass two arguments and are unaffected.
+    """
     log = []
     install_code, install_out = _run([npm, "install"], attempt_dir, INSTALL_TIMEOUT)
     log.append("$ npm install")
@@ -329,7 +335,7 @@ def check_react(attempt_dir: Path, npm: str) -> CheckResult:
         return CheckResult(ok=False, stage="build", log_text="\n".join(log) + "\n",
                            error_text=_trim_front(build_out.strip()))
 
-    gate = template_default_gate(attempt_dir, _TEMPLATE_DIR)
+    gate = template_default_gate(attempt_dir, Path(template_dir or _TEMPLATE_DIR))
     log.append("--- template / unreachable-code gate ---")
     log.append(f"flagged={gate['flagged']} template_app={gate['template_app']} "
                f"unreachable_code={gate['unreachable_code']}")

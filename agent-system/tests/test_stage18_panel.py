@@ -104,11 +104,14 @@ def test_exploratory_path_uses_a_separate_runs_root():
     assert exploratory != primary, "exploratory runs must not pool with the panel's runs"
 
 
-def test_an_explicit_runs_root_still_wins():
+def test_an_explicit_runs_root_still_wins_and_keeps_the_exploratory_isolated():
     config = cfg.load_config()
-    got = cli_mod._resolve_runs_root(SimpleNamespace(runs_root="/tmp/somewhere", backend="ollama"),
-                                     config, exploratory=True)
-    assert got == Path("/tmp/somewhere").resolve()
+    primary = cli_mod._resolve_runs_root(SimpleNamespace(runs_root="/tmp/panel-v2", backend="ollama"),
+                                         config, exploratory=False)
+    explo = cli_mod._resolve_runs_root(SimpleNamespace(runs_root="/tmp/panel-v2", backend="ollama"),
+                                       config, exploratory=True)
+    assert primary == Path("/tmp/panel-v2").resolve()
+    assert explo == (Path("/tmp/panel-v2").resolve() / "EXPLORATORY")
 
 
 # ---------------------------------------------------------------- the arm's prompt
@@ -212,3 +215,129 @@ def test_d2_base_prompt_equals_a1_composition(monkeypatch):
     a1 = arms_mod.generic_system_prompt() + "\n\n" + arms_mod.playbooks_block(
         state.route["playbooks"])
     assert captured["prompt"].startswith(a1 + "\n\n")
+
+
+# ---------------------------------------------------------------- the template-arm environment
+def test_plain_arms_never_receive_the_library(tmp_path):
+    """A1, D2_KB and D2_KB_WEB must prepare exactly as before: no library, no alias."""
+    from daedalus_agent import d2_template_env as env
+    for arm in ("A1", "D2_KB", "D2_KB_WEB"):
+        assert env.is_template_arm(arm) is False
+    # the plain preparation is a straight copy of the pristine template, byte for byte
+    import shutil
+    from daedalus_agent import checks
+    plain = tmp_path / "plain"
+    checks.prepare_react_project(plain, checks.DEFAULT_TEMPLATE)
+    assert env.file_manifest(plain) == env.template_manifest()
+    assert not (plain / "src" / "components").exists()
+    # the plain template configures no alias at all (it does import '@vitejs/plugin-react')
+    assert "alias" not in (plain / "vite.config.js").read_text()
+
+
+def test_both_template_arms_get_the_identical_overlay(tmp_path):
+    from daedalus_agent import d2_template_env as env
+    digests, manifests = {}, {}
+    for arm in env.TEMPLATE_ARMS:
+        project = tmp_path / arm
+        env.prepare(project, arm=arm)
+        digests[arm] = env.overlay_digest()
+        manifests[arm] = env.file_manifest(project)
+    assert digests["D2_TEMPLATE_LITE"] == digests["D2_KB_TEMPLATE_LITE"]
+    assert manifests["D2_TEMPLATE_LITE"] == manifests["D2_KB_TEMPLATE_LITE"]
+
+
+def test_repeated_preparation_is_identical(tmp_path):
+    from daedalus_agent import d2_template_env as env
+    a, b = tmp_path / "a", tmp_path / "b"
+    env.prepare(a, arm="D2_TEMPLATE_LITE")
+    env.prepare(b, arm="D2_TEMPLATE_LITE")
+    assert env.file_manifest(a) == env.file_manifest(b)
+
+
+def test_stale_files_cannot_appear_in_a_plain_preparation(tmp_path):
+    """A plain arm's project must be exactly the template, even if a template project exists nearby."""
+    from daedalus_agent import checks, d2_template_env as env
+    tpl_proj = tmp_path / "template-arm"
+    env.prepare(tpl_proj, arm="D2_TEMPLATE_LITE")
+    assert (tpl_proj / "src" / "components" / "ui").exists()
+    plain = tmp_path / "plain-arm"
+    checks.prepare_react_project(plain, checks.DEFAULT_TEMPLATE)
+    assert not (plain / "src" / "components").exists()
+    assert env.file_manifest(plain) == env.template_manifest()
+
+
+def test_every_import_path_in_the_template_prompt_resolves(tmp_path):
+    """The sheet's imports must exist in the prepared project (the defect that blocked panel v1)."""
+    from daedalus_agent import d2_template_env as env, d2_prompt
+    project = tmp_path / "tpl"
+    env.prepare(project, arm="D2_TEMPLATE_LITE")
+    sheet = d2_prompt.d2_components.select("other").sheet
+    paths = env.prompt_import_paths(sheet)
+    assert paths, "the sheet must reference at least one import path"
+    for spec in paths:
+        assert env.resolves_in_project(spec, project), f"{spec} does not resolve in the prepared project"
+
+
+def test_protected_write_is_restored_and_counted(tmp_path):
+    from daedalus_agent import d2_template_env as env
+    project = tmp_path / "tpl"
+    env.prepare(project, arm="D2_TEMPLATE_LITE")
+    target = project / "src" / "components" / "ui" / "layout.jsx"
+    original = target.read_bytes()
+    target.write_text("// tampered\nexport const Container = () => null\n")
+    out = env.restore(project, ["src/components/ui/layout.jsx"])
+    assert out["tamper"] == ["src/components/ui/layout.jsx"] and out["tamper_count"] == 1
+    assert target.read_bytes() == original, "the library file must be restored byte-for-byte"
+
+
+def test_the_tamper_rule_makes_a_run_invalid_and_scores_it_zero():
+    """Addendum 12 §5a, as the pure rule `_finalize` uses."""
+    assert arms_mod.apply_template_discipline(True, 7, 0.875, False, {"tamper_count": 0}) == \
+        (True, 7, 0.875, False)
+    assert arms_mod.apply_template_discipline(True, 7, 0.875, False, {"tamper_count": 2}) == \
+        (False, 0, 0.0, False)
+    assert arms_mod.apply_template_discipline(True, 7, 0.875, False, None) == (True, 7, 0.875, False)
+
+
+def test_allowed_zones_are_not_tamper(tmp_path):
+    from daedalus_agent import d2_template_env as env
+    project = tmp_path / "tpl"
+    env.prepare(project, arm="D2_TEMPLATE_LITE")
+    out = env.restore(project, ["src/App.jsx", "src/data/rows.js", "src/index.css",
+                                "src/components/generated/Card.jsx", "src/styles/app.css"])
+    assert out["tamper"] == [] and out["extra_writes"] == []
+    assert env.is_allowed_write("src/components/generated/Card.jsx")
+    assert not env.is_allowed_write("src/components/ui/layout.jsx")
+    assert not env.is_allowed_write("src/main.jsx")
+
+
+def test_gate_uses_this_arms_template(tmp_path):
+    """An unchanged template-arm project must FAIL the gate (the placeholder is not the model's work)."""
+    from daedalus_agent import d2_template_env as env
+    from runner import check as runner_check
+    project = tmp_path / "tpl"
+    env.prepare(project, arm="D2_TEMPLATE_LITE")
+    gate = runner_check.template_default_gate(project, env.OVERLAY_DIR)
+    assert gate["flagged"] is True and gate["template_app"] is True
+    # and the plain template's own gate is unaffected
+    assert runner_check._TEMPLATE_DIR != env.OVERLAY_DIR
+
+
+def test_overlay_and_sheet_are_unchanged_by_this_work():
+    """The corrective action forbids rewriting the sheet and the KB; prove both are untouched."""
+    import hashlib
+    from daedalus_agent import d2_prompt
+    recorded = {
+        "daedalus-knowledge/entries/website_patterns.jsonl":
+            "558b48d72dfd526dc542fde284fe0a64440bdb1e286369f907706b26101813d2",
+        "daedalus-knowledge/schema.json":
+            "b07e119afe7414975363059beaf7c69a78c2809af9c3899b0b9a66791b92c306",
+        "daedalus-knowledge/retrieve.py":
+            "22a82538662a9a989831ad9014c5c9b6da4bb77c3acbff915ad4d3392b1e27ed",
+    }
+    for rel, want in recorded.items():
+        got = hashlib.sha256((REPO / rel).read_bytes()).hexdigest()
+        assert got == want, f"{rel} changed: {got}"
+    # the sheet text itself is produced by d2_components from the starter manifest, unchanged
+    assert d2_prompt.d2_components.MAX_COMPONENTS == 15
+    assert d2_prompt.d2_components.MAX_SHEET_BYTES == 3072

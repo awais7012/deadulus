@@ -205,7 +205,39 @@ def gates() -> tuple[list[tuple[str, bool, str]], dict]:
                  f"retrieval {vals['retrieve_py_sha256'][:8]}…, renderer "
                  f"{vals['render_function_sha256'][:8]}…"))
 
-    # 14 execution boundary
+    # 14 template environment (the panel-v1 blocker)
+    from daedalus_agent import d2_template_env as tempenv
+    overlay_ok = (tempenv.OVERLAY_DIR.exists()
+                  and len(tempenv.overlay_files()) == 19
+                  and tempenv.overlay_digest() == tempenv.overlay_manifest()["combined_sha256"]
+                  and not any(tempenv.is_template_arm(a) for a in ("A1", "D2_KB", "D2_KB_WEB")))
+    same_overlay = True
+    import tempfile
+    from pathlib import Path as _P
+    if overlay_ok:
+        tmp = _P(tempfile.mkdtemp(prefix="freeze-overlay-"))
+        try:
+            m1, m2 = {}, {}
+            for arm in tempenv.TEMPLATE_ARMS:
+                tempenv.prepare(tmp / arm, arm=arm)
+            m1 = tempenv.file_manifest(tmp / tempenv.TEMPLATE_ARMS[0])
+            m2 = tempenv.file_manifest(tmp / tempenv.TEMPLATE_ARMS[1])
+            same_overlay = m1 == m2 and any(k.startswith("src/components/ui/") for k in m1)
+        finally:
+            import shutil as _sh
+            _sh.rmtree(tmp, ignore_errors=True)
+    rows.append(("Template environment", overlay_ok and same_overlay,
+                 f"overlay {tempenv.overlay_digest()[:8]}… ({len(tempenv.overlay_files())} files); "
+                 f"both template arms identical={same_overlay}; plain arms never get it"))
+
+    # 15 the mandatory pre-panel pipeline test
+    log = REPO / "logs" / "arm-pipeline-fixtures.txt"
+    pipe_ok = log.exists() and "RESULT: ALL GATES PASS" in log.read_text()
+    rows.append(("Arm-pipeline fixtures", pipe_ok,
+                 "logs/arm-pipeline-fixtures.txt: 20/20 fixture cells, gate, tamper, prompt imports, "
+                 "plain-arm projects unchanged"))
+
+    # 16 execution boundary
     runs_now = git("status", "--porcelain", "agent-system/runs")
     rows.append(("Execution boundary", not runs_now,
                  "no arm, panel or model call was made by this task; runs/ has no changes"))
@@ -214,13 +246,33 @@ def gates() -> tuple[list[tuple[str, bool, str]], dict]:
 
 
 def build(vals: dict) -> dict:
+    from daedalus_agent import d2_template_env as tempenv
+    import json as _json
     conf = json.loads((REPO / "agent-system/config/agent_config.json").read_text())
+    env_digest = tempenv.overlay_digest()
+    env_files = tempenv.overlay_files()
+    removed = tempenv.overlay_manifest()["removed_from_template"]
+    prot = _json.loads((REPO / "daedalus-starter" / "PROTECTED-FILES.json").read_text())["files"]
+    protected_list = [p["path"] for p in prot]
     primary = panel_plan.cells(arms_mod.PANEL_PRIMARY_ARMS)
     exploratory = panel_plan.cells(arms_mod.D2_EXPLORATORY_ARMS)
     return {
-        "schema": "daedalus-panel-freeze/1",
+        "schema": "daedalus-panel-freeze/2",
         "kind": "experiment design and configuration freeze",
         "manifest_name": "PANEL-FREEZE.json",
+        "version": 2,
+        "supersedes": {
+            "manifest": "evaluation_agent/frozen-panel-v1/PANEL-FREEZE.json",
+            "sha256": "8335fad47789f1ccef0093401f52d02ed3966628e72f1eed67cc98ac2d528688",
+            "reason": ("panel v1 was aborted at cell 6: the D2_TEMPLATE_LITE and D2_KB_TEMPLATE_LITE "
+                       "projects lacked the component library their usage sheet instructed them to "
+                       "import, so both failed at failure_stage=build for a configuration reason. "
+                       "v2 prepares those two arms' projects from daedalus-starter (library present, "
+                       "alias configured); nothing else changed."),
+            "v1_run_evidence": ("agent-system/runs/ (4 completed cells and the *.crashed-infra-1, "
+                                "*.config-invalid-1, *.interrupted-1 directories), not used in any "
+                                "analysis"),
+        },
         "note": ("FROZEN.json is deliberately NOT created: it is reserved for the arm chosen for the test "
                  "phase after the panel. This manifest freezes the design; it does not authorize or "
                  "record an execution."),
@@ -258,6 +310,29 @@ def build(vals: dict) -> dict:
                   "temperature": conf["options"]["temperature"], "num_ctx": conf["options"]["num_ctx"],
                   "seed_rule": conf["options"]["seed_rule"], "num_predict": conf["num_predict"],
                   "budgets": conf["budgets"], "request": conf["request"]},
+        "template_environment": {
+            "overlay_dir": "agent-system/templates/d2-template-lite",
+            "overlay_combined_sha256": env_digest,
+            "overlay_files": env_files,
+            "removed_from_template": removed,
+            "protected_files": protected_list,
+            "allowed_writes": list(tempenv.ALLOWED_FILES) + list(tempenv.ALLOWED_PREFIXES),
+            "per_arm": {
+                "A1": {"project": "runner/.cache/vite-react", "library": False, "alias": False,
+                       "sheet": False},
+                "D2_KB": {"project": "runner/.cache/vite-react", "library": False, "alias": False,
+                          "sheet": False},
+                "D2_TEMPLATE_LITE": {"project": "plain template + overlay", "library": True,
+                                     "alias": True, "sheet": True},
+                "D2_KB_TEMPLATE_LITE": {"project": "plain template + the same overlay",
+                                        "library": True, "alias": True, "sheet": True},
+                "D2_KB_WEB": {"project": "runner/.cache/vite-react", "library": False,
+                              "alias": False, "sheet": False},
+            },
+            "treatment_note": ("the template treatment is the component sheet PLUS access to this "
+                               "library infrastructure (addendum 12 §3); the wording alone is not "
+                               "isolated, and the correction audit states this confound"),
+        },
         "interventions": {
             "retrieval": {"limit": d2_prompt.KB_LIMIT, "budget_tokens": d2_prompt.KB_BUDGET_TOKENS,
                           "ordering": "ORDER BY bm25(playbooks_fts, weights) ASC, p.id ASC",
@@ -286,6 +361,9 @@ def build(vals: dict) -> dict:
             "selection": "among passing arms the highest mean; if none passes, A1 stays",
             "descriptive_only": "per-cell means and a seeded bootstrap 95% CI (10,000 resamples)",
             "exploratory_analysis": "descriptive; no inferential test is registered for D2_KB_WEB"},
+        "panel_runs_root": {"primary": "agent-system/runs/PANEL-V2",
+                            "exploratory": "agent-system/runs/PANEL-V2/EXPLORATORY",
+                            "note": "a new root so panel v1's write-once cells are untouched"},
         "retry_rules": {"max_minutes_per_window": 120, "cooldown_seconds": conf["batch"]["cooldown_seconds"],
                         "resume": True, "generation_watchdog_minutes": 30,
                         "documented_reruns_per_cell": 1, "mid_panel_changes": "none"},
@@ -310,7 +388,7 @@ def build(vals: dict) -> dict:
         },
         "task_hashes": {"prompt_sha256": vals["task_prompt_sha256"], "file_sha256": vals["task_file_sha256"]},
         "secrets": "none; this manifest contains no credential, key or token",
-        "freeze_status": "FROZEN — design and configuration locked; panel NOT executed",
+        "freeze_status": "FROZEN v2 (supersedes v1) — design and configuration locked; panel NOT executed",
     }
 
 

@@ -114,10 +114,15 @@ def _exploratory_root() -> Path:
 
 
 def _resolve_runs_root(args, config, *, exploratory: bool) -> Path:
-    """Primary runs go to RUNS_DIR; exploratory runs to runs/EXPLORATORY/ (or an explicit root)."""
+    """Primary runs go to RUNS_DIR; exploratory runs to a sibling EXPLORATORY/ directory.
+
+    An explicit --runs-root is honoured, and the exploratory condition stays isolated *under* it
+    (e.g. runs/PANEL-V2 for the primary panel, runs/PANEL-V2/EXPLORATORY for the exploratory arm).
+    """
     explicit = getattr(args, "runs_root", None)
     if explicit:
-        return Path(explicit).resolve()
+        root = Path(explicit).resolve()
+        return root / "EXPLORATORY" if exploratory else root
     if _backend(args) == "openrouter":
         return _hosted_runs_root(config, args)
     return _exploratory_root() if exploratory else cfg.RUNS_DIR

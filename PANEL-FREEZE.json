@@ -1,12 +1,19 @@
 {
-  "schema": "daedalus-panel-freeze/1",
+  "schema": "daedalus-panel-freeze/2",
   "kind": "experiment design and configuration freeze",
   "manifest_name": "PANEL-FREEZE.json",
+  "version": 2,
+  "supersedes": {
+    "manifest": "evaluation_agent/frozen-panel-v1/PANEL-FREEZE.json",
+    "sha256": "8335fad47789f1ccef0093401f52d02ed3966628e72f1eed67cc98ac2d528688",
+    "reason": "panel v1 was aborted at cell 6: the D2_TEMPLATE_LITE and D2_KB_TEMPLATE_LITE projects lacked the component library their usage sheet instructed them to import, so both failed at failure_stage=build for a configuration reason. v2 prepares those two arms' projects from daedalus-starter (library present, alias configured); nothing else changed.",
+    "v1_run_evidence": "agent-system/runs/ (4 completed cells and the *.crashed-infra-1, *.config-invalid-1, *.interrupted-1 directories), not used in any analysis"
+  },
   "note": "FROZEN.json is deliberately NOT created: it is reserved for the arm chosen for the test phase after the panel. This manifest freezes the design; it does not authorize or record an execution.",
-  "freeze_timestamp_utc": "2026-11-15T10:13:57+00:00",
+  "freeze_timestamp_utc": "2026-11-15T11:53:58+00:00",
   "repository": {
     "branch": "feature/daedalus-2-architecture",
-    "head": "421920e1dd82d806a51feb1f36b290d03aa7ee9f",
+    "head": "1ecf7134b0259888529e15efc8b3a83e30473dd7",
     "remediation_commit": "992d142308cfbe076dec506565eb194cca326db4",
     "remediation_follow_up": "421920e1dd82d806a51feb1f36b290d03aa7ee9f",
     "panel_executed": false
@@ -976,6 +983,88 @@
       "transport_retries": 2
     }
   },
+  "template_environment": {
+    "overlay_dir": "agent-system/templates/d2-template-lite",
+    "overlay_combined_sha256": "fa92bed48069af3ed1fe0af6c1b2a3b2e3aae0dc73fca50b87ee416aab51c5f0",
+    "overlay_files": [
+      "src/App.jsx",
+      "src/components/shared/hooks.jsx",
+      "src/components/shared/layouts.jsx",
+      "src/components/shared/lib.js",
+      "src/components/ui/actions.jsx",
+      "src/components/ui/charts.jsx",
+      "src/components/ui/commerce.jsx",
+      "src/components/ui/data.jsx",
+      "src/components/ui/feedback.jsx",
+      "src/components/ui/forms.jsx",
+      "src/components/ui/icons.jsx",
+      "src/components/ui/index.js",
+      "src/components/ui/layout.jsx",
+      "src/components/ui/navigation.jsx",
+      "src/main.jsx",
+      "src/styles/globals.css",
+      "src/styles/themes.css",
+      "src/styles/tokens.css",
+      "vite.config.js"
+    ],
+    "removed_from_template": [
+      "src/index.css",
+      "src/App.css"
+    ],
+    "protected_files": [
+      "src/components/ui/actions.jsx",
+      "src/components/ui/charts.jsx",
+      "src/components/ui/commerce.jsx",
+      "src/components/ui/data.jsx",
+      "src/components/ui/feedback.jsx",
+      "src/components/ui/forms.jsx",
+      "src/components/ui/icons.jsx",
+      "src/components/ui/layout.jsx",
+      "src/components/ui/navigation.jsx",
+      "src/styles/tokens.css"
+    ],
+    "allowed_writes": [
+      "src/App.jsx",
+      "src/App.css",
+      "src/index.css",
+      "src/styles/app.css",
+      "src/data/",
+      "src/components/generated/"
+    ],
+    "per_arm": {
+      "A1": {
+        "project": "runner/.cache/vite-react",
+        "library": false,
+        "alias": false,
+        "sheet": false
+      },
+      "D2_KB": {
+        "project": "runner/.cache/vite-react",
+        "library": false,
+        "alias": false,
+        "sheet": false
+      },
+      "D2_TEMPLATE_LITE": {
+        "project": "plain template + overlay",
+        "library": true,
+        "alias": true,
+        "sheet": true
+      },
+      "D2_KB_TEMPLATE_LITE": {
+        "project": "plain template + the same overlay",
+        "library": true,
+        "alias": true,
+        "sheet": true
+      },
+      "D2_KB_WEB": {
+        "project": "runner/.cache/vite-react",
+        "library": false,
+        "alias": false,
+        "sheet": false
+      }
+    },
+    "treatment_note": "the template treatment is the component sheet PLUS access to this library infrastructure (addendum 12 \u00a73); the wording alone is not isolated, and the correction audit states this confound"
+  },
   "interventions": {
     "retrieval": {
       "limit": 5,
@@ -1031,6 +1120,11 @@
     "descriptive_only": "per-cell means and a seeded bootstrap 95% CI (10,000 resamples)",
     "exploratory_analysis": "descriptive; no inferential test is registered for D2_KB_WEB"
   },
+  "panel_runs_root": {
+    "primary": "agent-system/runs/PANEL-V2",
+    "exploratory": "agent-system/runs/PANEL-V2/EXPLORATORY",
+    "note": "a new root so panel v1's write-once cells are untouched"
+  },
   "retry_rules": {
     "max_minutes_per_window": 120,
     "cooldown_seconds": 20,
@@ -1063,8 +1157,8 @@
     "taxonomy_sha256": "096e911e07d8f1a42a1740117f840d5e3e0ce7f73920dfcb67ee0db9fe6373c5",
     "d2_prompt_sha256": "fe345d093faeb7437b4c93143c647df80a9a99f8dc82c52dc5047dbde75ac96f",
     "d2_components_sha256": "980357a4599076ad12b141f14390b65ecb2bee3656161d54f7e5fa344e8eab82",
-    "arms_py_sha256": "a8b7bb502968270a7b0027d0aa8c8b32f33a76ffae795f640b0f0406fe776274",
-    "cli_py_sha256": "bf4e20dc662b12fcb7613ab41bc36b745d3956386837a37ebb9c1771fb8604a0",
+    "arms_py_sha256": "4c7f0bfd3946f8dbf1ed5c746ee23877b58d8d850281a5fa48162f9c427da76f",
+    "cli_py_sha256": "d0ece27fa567c0dce9ce491ef50fa257b7ee14a7c025d101aa78f8e417ffda0c",
     "checks_py_sha256": "82184cafb31e8dd671ffaaae91c50fc339a781c33c53ebb56d87c27e9a2d1f8e",
     "smoke_genre_sha256": "64d110d0afb4e90bc98338f33da142f65f984a6d88c9ae241a49c05766517074",
     "smoke_v2_sha256": "dd93f70ef8bb9ea3fa9e3d6c87771a5a0885eef8ee6441e7bb889f22d8ed855b",
@@ -1097,5 +1191,5 @@
     }
   },
   "secrets": "none; this manifest contains no credential, key or token",
-  "freeze_status": "FROZEN \u2014 design and configuration locked; panel NOT executed"
+  "freeze_status": "FROZEN v2 (supersedes v1) \u2014 design and configuration locked; panel NOT executed"
 }
