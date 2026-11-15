@@ -1,0 +1,11 @@
+[0001      33ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_KB_TEMPLATE_LITE mechanics_only=False
+[0002      33ms router     ctx-main   -       ] router_decision: site_type=dashboard playbooks=['site-dashboard', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['panel']
+[0003      35ms controller ctx-main   start   ] note
+[0004      55ms controller ctx-main   code    ] note
+[0005      55ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0006      55ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0007  191868ms coder      ctx-main   code    ] model_call_end: call=0001 in=3601 out=1697 done=stop 191802ms est_err=-343
+[0008  199961ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0009  200306ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=4 344ms
+[0010  209077ms controller ctx-main   final   ] smoke_result: score=8/9 nf=0
+[0011  209092ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=gate

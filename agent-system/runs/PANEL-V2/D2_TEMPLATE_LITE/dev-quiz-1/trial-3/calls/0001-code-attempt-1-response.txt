@@ -1,0 +1,177 @@
+// filepath: src/data.js
+```javascript
+export const questions = [
+  {
+    id: 1,
+    question: "What is the capital of France?",
+    answers: ["A) London", "B) Paris", "C) Berlin", "D) Madrid"],
+    correctAnswer: "B) Paris"
+  },
+  {
+    id: 2,
+    question: "Which planet is known as the Red Planet?",
+    answers: ["A) Earth", "B) Mars", "C) Venus", "D) Jupiter"],
+    correctAnswer: "B) Mars"
+  },
+  {
+    id: 3,
+    question: "What is the largest mammal?",
+    answers: ["A) Elephant", "B) Blue Whale", "C) Giraffe", "D) Lion"],
+    correctAnswer: "B) Blue Whale"
+  },
+  {
+    id: 4,
+    question: "Which country is known as the Land of the Free?",
+    answers: ["A) Canada", "B) United States", "C) Australia", "D) Brazil"],
+    correctAnswer: "B) United States"
+  },
+  {
+    id: 5,
+    question: "What is the chemical symbol for water?",
+    answers: ["A) H2O", "B) CO2", "C) O2", "D) NaCl"],
+    correctAnswer: "A) H2O"
+  },
+  {
+    id: 6,
+    question: "Which country is the largest in the world?",
+    answers: ["A) China", "B) Russia", "C) United States", "D) India"],
+    correctAnswer: "A) China"
+  },
+  {
+    id: 7,
+    question: "What is the tallest mammal?",
+    answers: ["A) Elephant", "B) Blue Whale", "C) Giraffe", "D) Lion"],
+    correctAnswer: "C) Giraffe"
+  },
+  {
+    id: 8,
+    question: "Which country is known as the Land of the Free?",
+    answers: ["A) Canada", "B) United States", "C) Australia", "D) Brazil"],
+    correctAnswer: "B) United States"
+  }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { Container, Section, Stack, Button, Badge } from '@/components/ui';
+import { questions } from './data';
+
+const App = () => {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [showResult, setShowResult] = useState(false);
+
+  const handleAnswer = (answer) => {
+    setSelectedAnswer(answer);
+    if (answer === questions[currentQuestion].correctAnswer) {
+      setScore(score + 1);
+    }
+  };
+
+  const handleNext = () => {
+    if (currentQuestion < questions.length - 1) {
+      setCurrentQuestion(currentQuestion + 1);
+      setSelectedAnswer(null);
+    } else {
+      setShowResult(true);
+    }
+  };
+
+  const handleRestart = () => {
+    setCurrentQuestion(0);
+    setScore(0);
+    setSelectedAnswer(null);
+    setShowResult(false);
+  };
+
+  return (
+    <Container width="lg">
+      <Section size="normal" id="quiz">
+        <Stack gap={4}>
+          <div>
+            <h1>Question {currentQuestion + 1} of {questions.length}</h1>
+            <Badge variant="neutral">Score: {score}</Badge>
+          </div>
+          {showResult ? (
+            <div>
+              <h2>Quiz Completed!</h2>
+              <p>Your final score is {score} out of {questions.length}</p>
+              <Button variant="primary" onClick={handleRestart}>
+                Restart
+              </Button>
+            </div>
+          ) : (
+            <>
+              <p>{questions[currentQuestion].question}</p>
+              <Stack gap={2}>
+                {questions[currentQuestion].answers.map((answer, index) => (
+                  <Button
+                    key={index}
+                    variant="primary"
+                    onClick={() => handleAnswer(answer)}
+                    disabled={selectedAnswer !== null}
+                  >
+                    {answer}
+                  </Button>
+                ))}
+              </Stack>
+              {selectedAnswer !== null && (
+                <p>
+                  {selectedAnswer === questions[currentQuestion].correctAnswer
+                    ? 'Correct'
+                    : 'Wrong'}
+                </p>
+              )}
+              {selectedAnswer !== null && (
+                <Button variant="primary" onClick={handleNext}>
+                  Next
+                </Button>
+              )}
+            </>
+          )}
+        </Stack>
+      </Section>
+    </Container>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+h1, h2, h3 {
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+```

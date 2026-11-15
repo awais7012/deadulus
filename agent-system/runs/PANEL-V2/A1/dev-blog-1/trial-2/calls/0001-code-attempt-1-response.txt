@@ -1,0 +1,234 @@
+// filepath: src/data.js
+```javascript
+const posts = [
+  {
+    id: 1,
+    title: "The Art of Debugging",
+    date: "2023-04-01",
+    author: "Jane Doe",
+    category: "Engineering",
+    excerpt: "Debugging is a critical skill for any developer. Learn the art of finding and fixing bugs.",
+    body: "Debugging is the process of finding and fixing errors in software. It is a critical skill for any developer. Learn the art of finding and fixing bugs."
+  },
+  {
+    id: 2,
+    title: "The Future of Web Design",
+    date: "2023-03-15",
+    author: "John Smith",
+    category: "Design",
+    excerpt: "The web is constantly evolving. What does the future hold for web design?",
+    body: "The web is constantly evolving. What does the future hold for web design? The web is constantly evolving. What does the future hold for web design?"
+  },
+  {
+    id: 3,
+    title: "The Science of Research",
+    date: "2023-02-20",
+    author: "Emily White",
+    category: "Research",
+    excerpt: "Research is the backbone of any scientific discovery. Learn the science of research.",
+    body: "Research is the backbone of any scientific discovery. Learn the science of research. Research is the backbone of any scientific discovery. Learn the science of research."
+  },
+  {
+    id: 4,
+    title: "The Power of React",
+    date: "2023-01-10",
+    author: "Michael Brown",
+    category: "Engineering",
+    excerpt: "React is a powerful tool for building user interfaces. Learn the power of React.",
+    body: "React is a powerful tool for building user interfaces. Learn the power of React. React is a powerful tool for building user interfaces. Learn the power of React."
+  },
+  {
+    id: 5,
+    title: "The Beauty of Design",
+    date: "2023-01-05",
+    author: "Sarah Lee",
+    category: "Design",
+    excerpt: "Design is the art of creating something visually appealing. Learn the beauty of design.",
+    body: "Design is the art of creating something visually appealing. Learn the beauty of design. Design is the art of creating something visually appealing. Learn the beauty of design."
+  },
+  {
+    id: 6,
+    title: "The Importance of Research",
+    date: "2022-12-30",
+    author: "David Green",
+    category: "Research",
+    excerpt: "Research is essential for any scientific discovery. Learn the importance of research.",
+    body: "Research is essential for any scientific discovery. Learn the importance of research. Research is essential for any scientific discovery. Learn the importance of research."
+  }
+];
+
+export default posts;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import posts from './data';
+
+const App = () => {
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('All');
+  const [selectedPost, setSelectedPost] = useState(null);
+
+  const filteredPosts = posts.filter(post => {
+    const matchesSearch = post.title.toLowerCase().includes(search.toLowerCase());
+    const matchesCategory = category === 'All' || post.category === category;
+    return matchesSearch && matchesCategory;
+  });
+
+  const handlePostClick = (id) => {
+    setSelectedPost(posts.find(post => post.id === id));
+  };
+
+  const handleBackClick = () => {
+    setSelectedPost(null);
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>My Blog</h1>
+        <p>Posts: {filteredPosts.length}</p>
+      </header>
+      <main className="main">
+        <div className="search">
+          <input
+            type="text"
+            placeholder="Search..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <select value={category} onChange={(e) => setCategory(e.target.value)}>
+            <option value="All">All</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Design">Design</option>
+            <option value="Research">Research</option>
+          </select>
+        </div>
+        {selectedPost ? (
+          <div className="post">
+            <h2>{selectedPost.title}</h2>
+            <p>{selectedPost.author}</p>
+            <p>{selectedPost.date}</p>
+            <p>{selectedPost.body}</p>
+            <button onClick={handleBackClick}>Back</button>
+          </div>
+        ) : (
+          <div className="posts">
+            {filteredPosts.map(post => (
+              <div key={post.id} className="post-card" onClick={() => handlePostClick(post.id)}>
+                <h3>{post.title}</h3>
+                <p>{post.date}</p>
+                <p>{post.author}</p>
+                <p>{post.excerpt}</p>
+                <p>{post.category}</p>
+              </div>
+            ))}
+            {filteredPosts.length === 0 && <p>No posts match</p>}
+          </div>
+        )}
+      </main>
+      <footer className="footer">
+        <p>&copy; 2023 My Blog</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  padding: 40px;
+  text-align: center;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.main {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.search {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.search input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+.search select {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.post-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+}
+
+.post {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.footer {
+  padding: 40px;
+  text-align: center;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+```

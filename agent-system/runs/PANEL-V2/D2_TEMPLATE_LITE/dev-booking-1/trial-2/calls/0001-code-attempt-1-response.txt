@@ -1,0 +1,298 @@
+// filepath: src/data.js
+```javascript
+export const services = ['Haircut', 'Shave', 'Colour'];
+```
+
+// filepath: src/components/ui/Container.jsx
+```jsx
+import { forwardRef } from 'react';
+
+const Container = forwardRef(({ width = 'lg', children }, ref) => (
+  <div ref={ref} className={`max-w-${width} mx-auto px-4 sm:px-6 lg:px-8`}>
+    {children}
+  </div>
+));
+
+export default Container;
+```
+
+// filepath: src/components/ui/Section.jsx
+```jsx
+import { forwardRef } from 'react';
+
+const Section = forwardRef(({ size = 'normal', subtitle, id, children }, ref) => (
+  <section ref={ref} id={id} className={`mt-${size === 'normal' ? '16' : '24'}`}>
+    {subtitle && <h2 className="text-xl font-medium text-gray-900">{subtitle}</h2>}
+    {children}
+  </section>
+));
+
+export default Section;
+```
+
+// filepath: src/components/ui/Stack.jsx
+```jsx
+import { forwardRef } from 'react';
+
+const Stack = forwardRef(({ gap = 4, divide, children }, ref) => (
+  <div ref={ref} className={`flex flex-col gap-${gap} ${divide ? 'divide-y divide-gray-200' : ''}`}>
+    {children}
+  </div>
+));
+
+export default Stack;
+```
+
+// filepath: src/components/ui/Grid.jsx
+```jsx
+import { forwardRef } from 'react';
+
+const Grid = forwardRef(({ min = 16, gap = 6, children }, ref) => (
+  <div ref={ref} className={`grid grid-cols-auto-fill gap-${gap} min-child-w-${min}`}>
+    {children}
+  </div>
+));
+
+export default Grid;
+```
+
+// filepath: src/components/ui/Card.jsx
+```jsx
+import { forwardRef } from 'react';
+
+const Card = forwardRef(({ variant = 'default', actions, footer, children }, ref) => (
+  <div ref={ref} className={`bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-lg transition-shadow ${variant}`}>
+    <div className="p-4">{children}</div>
+    {actions && <div className="border-t border-gray-200 p-4">{actions}</div>}
+    {footer && <div className="border-t border-gray-200 p-4">{footer}</div>}
+  </div>
+));
+
+export default Card;
+```
+
+// filepath: src/components/ui/Button.jsx
+```jsx
+import { forwardRef } from 'react';
+
+const Button = forwardRef(({ variant = 'primary', loading, disabled, icon, iconAfter, children, ...props }, ref) => {
+  const base = 'inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2';
+  const primary = `${base} bg-primary text-white hover:bg-primary-hover`;
+  const secondary = `${base} bg-white border border-gray-300 text-gray-700 hover:bg-gray-50`;
+  const outline = `${base} border border-gray-300 text-gray-700 hover:bg-gray-50`;
+  const ghost = `${base} bg-transparent text-gray-900 hover:bg-gray-50`;
+  const destructive = `${base} bg-danger text-white hover:bg-danger-hover`;
+
+  return (
+    <button
+      ref={ref}
+      {...props}
+      className={`${variant === 'primary' ? primary : variant === 'secondary' ? secondary : variant === 'outline' ? outline : variant === 'ghost' ? ghost : destructive} ${loading ? 'opacity-75 cursor-not-allowed' : ''}`}
+      disabled={disabled || loading}
+    >
+      {icon && <Icon name={icon} size={16} className="mr-2" />}
+      {children}
+      {iconAfter && <Icon name={iconAfter} size={16} className="ml-2" />}
+    </button>
+  );
+});
+
+export default Button;
+```
+
+// filepath: src/components/ui/Badge.jsx
+```jsx
+import { forwardRef } from 'react';
+
+const Badge = forwardRef(({ variant = 'neutral', children }, ref) => (
+  <span ref={ref} className={`inline-flex items-center px-2 py-1 text-xs font-medium rounded-full ${variant}`}>
+    {children}
+  </span>
+));
+
+export default Badge;
+```
+
+// filepath: src/components/ui/Icon.jsx
+```jsx
+import { forwardRef } from 'react';
+
+const Icon = forwardRef(({ name, size = 20, strokeWidth = 1.75, className }, ref) => (
+  <svg ref={ref} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} className={className}>
+    <use href={`/icons/${name}.svg#icon`} />
+  </svg>
+));
+
+export default Icon;
+```
+
+// filepath: src/components/ui/SearchInput.jsx
+```jsx
+import { forwardRef } from 'react';
+
+const SearchInput = forwardRef(({ value, onChange, ...props }, ref) => (
+  <div className="relative">
+    <input
+      ref={ref}
+      type="search"
+      value={value}
+      onChange={onChange}
+      className="block w-full px-4 py-2 text-gray-900 border border-gray-300 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary"
+      {...props}
+    />
+    {value && (
+      <button type="button" onClick={() => onChange({ target: { value: '' } })} className="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400 hover:text-gray-500">
+        <Icon name="close" size={16} />
+      </button>
+    )}
+  </div>
+));
+
+export default SearchInput;
+```
+
+// filepath: src/components/ui/Select.jsx
+```jsx
+import { forwardRef } from 'react';
+
+const Select = forwardRef(({ options, placeholder, ...props }, ref) => (
+  <select ref={ref} className="block w-full px-4 py-2 text-gray-900 border border-gray-300 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary" {...props}>
+    <option value="" disabled>{placeholder}</option>
+    {options.map(option => (
+      <option key={option.value} value={option.value}>{option.label}</option>
+    ))}
+  </select>
+));
+
+export default Select;
+```
+
+// filepath: src/components/ui/EmptyState.jsx
+```jsx
+import { forwardRef } from 'react';
+
+const EmptyState = forwardRef(({ title, action }, ref) => (
+  <div ref={ref} className="flex flex-col items-center justify-center h-full">
+    <p className="text-lg font-medium text-gray-900">{title}</p>
+    {action && (
+      <Button variant="primary" className="mt-4" onClick={action}>
+        {action.label}
+      </Button>
+    )}
+  </div>
+));
+
+export default EmptyState;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { Container, Section, Stack, Grid, Card, Button, Badge, Icon, SearchInput, Select, EmptyState } from '@/components/ui';
+import { services } from './data';
+
+const App = () => {
+  const [name, setName] = useState('');
+  const [date, setDate] = useState('');
+  const [time, setTime] = useState('');
+  const [service, setService] = useState('');
+  const [bookings, setBookings] = useState([]);
+  const [search, setSearch] = useState('');
+
+  const handleBook = () => {
+    if (!name) {
+      return;
+    }
+    setBookings([...bookings, { name, date, time, service }]);
+    setName('');
+    setDate('');
+    setTime('');
+    setService('');
+  };
+
+  const handleCancel = (index) => {
+    setBookings(bookings.filter((_, i) => i !== index));
+  };
+
+  const filteredBookings = bookings.filter((booking) => booking.name.toLowerCase().includes(search.toLowerCase()));
+
+  return (
+    <Container>
+      <Section size="normal" subtitle="Bookings: {bookings.length}">
+        <Stack gap={4}>
+          <form onSubmit={(e) => { e.preventDefault(); handleBook(); }}>
+            <Stack gap={4}>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="block w-full px-4 py-2 text-gray-900 border border-gray-300 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary"
+                placeholder="Name"
+                required
+              />
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="block w-full px-4 py-2 text-gray-900 border border-gray-300 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary"
+                required
+              />
+              <Select
+                options={services.map(service => ({ value: service, label: service }))}
+                placeholder="Service"
+                value={service}
+                onChange={(e) => setService(e.target.value)}
+                required
+              />
+              <Select
+                options={[
+                  { value: '09:00', label: '09:00' },
+                  { value: '10:00', label: '10:00' },
+                  { value: '11:00', label: '11:00' },
+                  { value: '13:00', label: '13:00' },
+                ]}
+                placeholder="Time"
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+                required
+              />
+              <Button variant="primary" type="submit">
+                Book
+              </Button>
+            </Stack>
+          </form>
+          <SearchInput
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search bookings"
+          />
+          <Grid min={16} gap={6}>
+            {filteredBookings.length > 0 ? (
+              filteredBookings.map((booking, index) => (
+                <Card key={index} variant="default">
+                  <div className="flex flex-col">
+                    <div className="flex justify-between items-center">
+                      <div className="flex flex-col">
+                        <h3 className="text-lg font-medium text-gray-900">{booking.name}</h3>
+                        <p className="text-sm text-gray-500">{booking.date} at {booking.time}</p>
+                      </div>
+                      <Button variant="destructive" onClick={() => handleCancel(index)}>
+                        Cancel
+                      </Button>
+                    </div>
+                    <p className="text-sm text-gray-500">{booking.service}</p>
+                  </div>
+                </Card>
+              ))
+            ) : (
+              <EmptyState title="No bookings yet" action={{ label: 'Book your first appointment', onClick: () => {} }} />
+            )}
+          </Grid>
+        </Stack>
+      </Section>
+    </Container>
+  );
+};
+
+export default App;
+```

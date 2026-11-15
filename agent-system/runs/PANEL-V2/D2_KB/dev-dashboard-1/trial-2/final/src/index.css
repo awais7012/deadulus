@@ -1,0 +1,124 @@
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+  --radius: 12px;
+  --spacing: 16px;
+}
+
+.app {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  background-color: var(--primary);
+  color: var(--surface);
+  padding: var(--spacing);
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.header nav {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing);
+}
+
+.header button {
+  background-color: var(--primary);
+  border: none;
+  border-radius: var(--radius);
+  color: var(--surface);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: var(--spacing) 2 * var(--spacing);
+  transition: background-color 0.3s;
+}
+
+.header button.active {
+  background-color: var(--primary-hover);
+}
+
+.main {
+  padding: var(--spacing);
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: var(--spacing);
+}
+
+.stat {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing);
+  text-align: center;
+}
+
+.products {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing);
+}
+
+.products input {
+  width: 100%;
+  padding: var(--spacing);
+  margin-bottom: var(--spacing);
+}
+
+.products table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.products th, .products td {
+  border: 1px solid var(--border);
+  padding: var(--spacing);
+  text-align: left;
+}
+
+.products th {
+  background-color: var(--primary);
+  color: var(--surface);
+  cursor: pointer;
+}
+
+.orders {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing);
+}
+
+.orders .chart {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: var(--spacing);
+}
+
+.orders .bar {
+  background-color: var(--primary);
+  color: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  transition: height 0.3s;
+}

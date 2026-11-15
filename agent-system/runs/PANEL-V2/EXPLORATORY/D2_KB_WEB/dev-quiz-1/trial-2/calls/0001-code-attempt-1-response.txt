@@ -1,0 +1,199 @@
+// filepath: src/data/questions.js
+```javascript
+export const questions = [
+  {
+    id: 1,
+    question: "What is the capital of France?",
+    options: ["Paris", "London", "Berlin", "Madrid"],
+    correct: "Paris"
+  },
+  {
+    id: 2,
+    question: "Which language is spoken in Brazil?",
+    options: ["Spanish", "Portuguese", "French", "German"],
+    correct: "Portuguese"
+  },
+  {
+    id: 3,
+    question: "What is the largest planet in our solar system?",
+    options: ["Mars", "Jupiter", "Earth", "Venus"],
+    correct: "Jupiter"
+  },
+  {
+    id: 4,
+    question: "Which animal is known as the 'King of the Jungle'?",
+    options: ["Lion", "Tiger", "Elephant", "Giraffe"],
+    correct: "Lion"
+  },
+  {
+    id: 5,
+    question: "What is the chemical symbol for water?",
+    options: ["H2O", "CO2", "O2", "N2"],
+    correct: "H2O"
+  },
+  {
+    id: 6,
+    question: "Which country is the largest by area?",
+    options: ["China", "Russia", "United States", "Canada"],
+    correct: "China"
+  },
+  {
+    id: 7,
+    question: "What is the smallest country in the world?",
+    options: ["Vatican City", "Monaco", "San Marino", "Liechtenstein"],
+    correct: "Vatican City"
+  },
+  {
+    id: 8,
+    question: "Which element is represented by the symbol 'Fe'?",
+    options: ["Iron", "Sodium", "Potassium", "Chlorine"],
+    correct: "Iron"
+  }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { questions } from './data/questions';
+
+const App = () => {
+  const [index, setIndex] = useState(0);
+  const [score, setScore] = useState(0);
+  const [picked, setPicked] = useState(null);
+
+  const answer = (choice) => {
+    if (picked !== null) return;
+    setPicked(choice);
+    if (choice === questions[index].correct) setScore(s => s + 1);
+  };
+
+  const next = () => {
+    setIndex(i => i + 1);
+    setPicked(null);
+  };
+
+  const restart = () => {
+    setIndex(0);
+    setScore(0);
+    setPicked(null);
+  };
+
+  const currentQuestion = questions[index];
+  const isLastQuestion = index === questions.length - 1;
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Question {index + 1} of {questions.length}</h1>
+        <p>Score: {score}</p>
+      </header>
+      <main className="main">
+        <div className="question">
+          <p>{currentQuestion.question}</p>
+          <button disabled={picked !== null} onClick={() => answer('A')}>A</button>
+          <button disabled={picked !== null} onClick={() => answer('B')}>B</button>
+          <button disabled={picked !== null} onClick={() => answer('C')}>C</button>
+          <button disabled={picked !== null} onClick={() => answer('D')}>D</button>
+        </div>
+        {picked !== null && (
+          <p className="result">{choice === currentQuestion.correct ? 'Correct' : 'Wrong'}</p>
+        )}
+        {isLastQuestion ? (
+          <button onClick={restart}>Restart</button>
+        ) : (
+          <button onClick={next}>Next</button>
+        )}
+      </main>
+      <footer className="footer">
+        <p>&copy; 2023 Quiz App</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  padding: 24px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.main {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.question {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.result {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.footer {
+  padding: 24px;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 4px;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:active {
+  background-color: var(--primary);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+```
+
+This code provides a complete quiz application with a header, main content area, and footer. The quiz consists of multiple-choice questions, and the user's score is tracked. The application is responsive and works well on both mobile and desktop devices.

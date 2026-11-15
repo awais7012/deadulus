@@ -1,0 +1,299 @@
+// filepath: src/data.js
+```javascript
+const posts = [
+  {
+    id: '1',
+    title: 'Building a Responsive Blog with React',
+    date: '2023-04-01',
+    author: 'Jane Doe',
+    category: 'Engineering',
+    excerpt: 'Learn how to build a responsive blog using React and Vite.',
+    body: 'In this post, we will explore the process of building a responsive blog using React and Vite...'
+  },
+  {
+    id: '2',
+    title: 'The Importance of Design in User Experience',
+    date: '2023-04-02',
+    author: 'John Smith',
+    category: 'Design',
+    excerpt: 'Discover how design plays a crucial role in creating a positive user experience.',
+    body: 'Design is not just about aesthetics; it is about creating a seamless and intuitive user experience...'
+  },
+  {
+    id: '3',
+    title: 'Exploring the Latest Research in AI',
+    date: '2023-04-03',
+    author: 'Emily Johnson',
+    category: 'Research',
+    excerpt: 'Get an overview of the latest research in artificial intelligence.',
+    body: 'Artificial intelligence is rapidly advancing, and its impact on various industries is significant...'
+  },
+  {
+    id: '4',
+    title: 'The Future of Web Development',
+    date: '2023-04-04',
+    author: 'Michael Brown',
+    category: 'Engineering',
+    excerpt: 'Discuss the future trends and advancements in web development.',
+    body: 'Web development is constantly evolving, and it is exciting to see what the future holds...'
+  },
+  {
+    id: '5',
+    title: 'The Role of Typography in Design',
+    date: '2023-04-05',
+    author: 'Sarah Lee',
+    category: 'Design',
+    excerpt: 'Explore the importance of typography in creating a visually appealing design.',
+    body: 'Typography is a key element of design, and it can have a significant impact on the overall look and feel...'
+  },
+  {
+    id: '6',
+    title: 'The Benefits of Continuous Learning',
+    date: '2023-04-06',
+    author: 'David Wilson',
+    category: 'Research',
+    excerpt: 'Discuss the benefits of continuous learning and how it can help you grow and succeed.',
+    body: 'Continuous learning is essential in today\'s fast-paced world, and it can help you stay ahead...'
+  }
+];
+
+export default posts;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { Container, Section, Stack, Grid, Card, Button, SearchInput, Tabs, EmptyState } from '@/components/ui';
+import posts from './data';
+
+const App = () => {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('All');
+  const [sortKey, setSortKey] = useState('date');
+  const [sortDir, setSortDir] = useState('desc');
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const filteredPosts = posts.filter(post => 
+    post.title.toLowerCase().includes(query.toLowerCase()) &&
+    (category === 'All' || post.category === category)
+  );
+
+  const visiblePosts = filteredPosts.slice((page - 1) * 6, page * 6);
+
+  const handleSearch = (e) => {
+    setQuery(e.target.value);
+    setPage(1);
+  };
+
+  const handleCategoryChange = (e) => {
+    setCategory(e.target.value);
+    setPage(1);
+  };
+
+  const handleSort = (key, dir) => {
+    setSortKey(key);
+    setSortDir(dir);
+    setPage(1);
+  };
+
+  const handlePageChange = (newPage) => {
+    setPage(newPage);
+  };
+
+  const handleRetry = () => {
+    setLoading(false);
+    setError(null);
+  };
+
+  const renderPosts = () => {
+    if (loading) {
+      return <Skeleton lines={3} />;
+    } else if (error) {
+      return <ErrorState code="LOAD_FAILED" onRetry={handleRetry} />;
+    } else if (visiblePosts.length === 0) {
+      return <EmptyState title="No posts match" action={<Button icon="plus">New post</Button>} />;
+    } else {
+      return (
+        <Grid min={16} gap={6}>
+          {visiblePosts.map(post => (
+            <Card key={post.id} variant="default" actions={
+              <Button variant="primary" onClick={() => handlePostClick(post.id)}>Read More</Button>
+            }>
+              <h3>{post.title}</h3>
+              <p>{post.date}</p>
+              <p>{post.author}</p>
+              <p>{post.excerpt}</p>
+              <Badge variant="neutral">{post.category}</Badge>
+            </Card>
+          ))}
+        </Grid>
+      );
+    }
+  };
+
+  const renderPost = (postId) => {
+    const post = posts.find(p => p.id === postId);
+    if (!post) {
+      return <EmptyState title="Post not found" action={<Button icon="arrow-left" onClick={() => handleBackClick()}>Back</Button>} />;
+    }
+    return (
+      <Stack gap={4}>
+        <h1>{post.title}</h1>
+        <p>{post.date}</p>
+        <p>{post.author}</p>
+        <p>{post.body}</p>
+        <Button variant="primary" onClick={() => handleBackClick()}>Back</Button>
+      </Stack>
+    );
+  };
+
+  const handlePostClick = (postId) => {
+    // Simulate navigation to post view
+    window.location.hash = `#${postId}`;
+  };
+
+  const handleBackClick = () => {
+    // Simulate navigation back to index
+    window.location.hash = '';
+  };
+
+  return (
+    <Container width="lg">
+      <Section size="normal" subtitle="Posts: 6">
+        <Stack gap={4}>
+          <SearchInput value={query} onChange={handleSearch} />
+          <Tabs tabs={['All', 'Engineering', 'Design', 'Research']} value={category} onChange={handleCategoryChange} />
+        </Stack>
+      </Section>
+      <Section size="normal">
+        {window.location.hash ? renderPost(window.location.hash.substring(1)) : renderPosts()}
+      </Section>
+    </Container>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+button {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover, button:focus-visible {
+  outline: none;
+}
+
+button.primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+button.primary:hover {
+  background-color: var(--primary-hover);
+}
+
+button.secondary {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+button.secondary:hover {
+  background-color: var(--border);
+}
+
+button.danger {
+  background-color: var(--danger);
+  color: white;
+}
+
+button.danger:hover {
+  background-color: var(--danger-hover);
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.badge {
+  background-color: var(--muted);
+  color: white;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 14px;
+}
+
+.skeleton {
+  background-color: var(--border);
+  border-radius: 4px;
+  animation: shimmer 2s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
+```

@@ -1,0 +1,226 @@
+// filepath: src/data/questions.js
+```javascript
+const questions = [
+  {
+    id: 1,
+    question: "What is the capital of France?",
+    answers: ["A) London", "B) Paris", "C) Berlin", "D) Madrid"],
+    correctAnswer: "B) Paris"
+  },
+  {
+    id: 2,
+    question: "Which planet is known as the Red Planet?",
+    answers: ["A) Earth", "B) Mars", "C) Venus", "D) Jupiter"],
+    correctAnswer: "B) Mars"
+  },
+  {
+    id: 3,
+    question: "What is the largest mammal on Earth?",
+    answers: ["A) Elephant", "B) Blue Whale", "C) Giraffe", "D) Lion"],
+    correctAnswer: "B) Blue Whale"
+  },
+  {
+    id: 4,
+    question: "Which gas do plants use during photosynthesis?",
+    answers: ["A) Oxygen", "B) Carbon Dioxide", "C) Nitrogen", "D) Hydrogen"],
+    correctAnswer: "B) Carbon Dioxide"
+  },
+  {
+    id: 5,
+    question: "What is the chemical symbol for water?",
+    answers: ["A) H2O", "B) CO2", "C) O2", "D) NaCl"],
+    correctAnswer: "A) H2O"
+  },
+  {
+    id: 6,
+    question: "Which country is known as the Land of the Free?",
+    answers: ["A) Canada", "B) United States", "C) Australia", "D) Brazil"],
+    correctAnswer: "B) United States"
+  },
+  {
+    id: 7,
+    question: "What is the tallest mammal?",
+    answers: ["A) Elephant", "B) Giraffe", "C) Blue Whale", "D) Lion"],
+    correctAnswer: "C) Blue Whale"
+  },
+  {
+    id: 8,
+    question: "Which element has the symbol 'Fe'?",
+    answers: ["A) Iron", "B) Gold", "C) Silver", "D) Copper"],
+    correctAnswer: "A) Iron"
+  }
+];
+
+export default questions;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import questions from './data/questions';
+
+const App = () => {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [score, setScore] = useState(0);
+  const [showResult, setShowResult] = useState(false);
+
+  const handleAnswer = (answer) => {
+    if (answer === questions[currentQuestion].correctAnswer) {
+      setScore(score + 1);
+    }
+    setCurrentQuestion(currentQuestion + 1);
+  };
+
+  const handleNext = () => {
+    setCurrentQuestion(currentQuestion + 1);
+  };
+
+  const handleRestart = () => {
+    setCurrentQuestion(0);
+    setScore(0);
+    setShowResult(false);
+  };
+
+  if (showResult) {
+    return (
+      <div className="container">
+        <h1>Quiz Result</h1>
+        <p>Final Score: {score}</p>
+        <button onClick={handleRestart}>Restart</button>
+      </div>
+    );
+  }
+
+  if (currentQuestion >= questions.length) {
+    setShowResult(true);
+    return null;
+  }
+
+  return (
+    <div className="container">
+      <div className="header">
+        <p>Question {currentQuestion + 1} of 8</p>
+        <p>Score: {score}</p>
+      </div>
+      <div className="question">
+        <p>{questions[currentQuestion].question}</p>
+        <div className="answers">
+          {questions[currentQuestion].answers.map((answer, index) => (
+            <button key={index} onClick={() => handleAnswer(answer)}>
+              {answer}
+            </button>
+          ))}
+        </div>
+      </div>
+      {currentQuestion < questions.length - 1 && (
+        <button onClick={handleNext}>Next</button>
+      )}
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-32: 32px;
+  --space-64: 64px;
+  --space-128: 128px;
+  --font-size-16: 16px;
+  --font-size-14: 14px;
+  --font-size-2rem: 2rem;
+  --font-size-1.5rem: 1.5rem;
+  --font-size-1.125rem: 1.125rem;
+  --line-height-1.6: 1.6;
+  --line-height-1.2: 1.2;
+  --font-weight-400: 400;
+  --font-weight-600: 600;
+  --font-weight-700: 700;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-64);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-32);
+}
+
+.question {
+  margin-bottom: var(--space-32);
+}
+
+.answers button {
+  display: block;
+  width: 100%;
+  padding: var(--space-16);
+  margin-bottom: var(--space-8);
+  border: 1px solid var(--border);
+  border-radius: var(--space-8);
+  background-color: var(--surface);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-1.6);
+  font-weight: var(--font-weight-400);
+  cursor: pointer;
+}
+
+.answers button:hover {
+  background-color: var(--primary-hover);
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: var(--space-16);
+  margin-top: var(--space-32);
+  border: 1px solid var(--border);
+  border-radius: var(--space-8);
+  background-color: var(--surface);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-1.6);
+  font-weight: var(--font-weight-600);
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:active {
+  background-color: var(--primary);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+```
+
+This code creates a simple quiz application with a header, question display, answer buttons, and a result panel. The quiz is stored in the `questions.js` file, and the main logic is handled in the `App.jsx` file. The CSS file `index.css` provides the styling for the application. The application is designed to be responsive and works well on both mobile and desktop devices.

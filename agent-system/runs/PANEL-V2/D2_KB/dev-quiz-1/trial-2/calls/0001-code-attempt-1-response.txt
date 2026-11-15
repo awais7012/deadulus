@@ -1,0 +1,208 @@
+// filepath: src/data/questions.js
+```javascript
+export const questions = [
+  {
+    question: "What is the capital of Peru?",
+    answers: ["A) Lima", "B) Bogota", "C) Mexico City", "D) Rio de Janeiro"],
+    correct: "A) Lima"
+  },
+  {
+    question: "Which language is spoken in Brazil?",
+    answers: ["A) Spanish", "B) Portuguese", "C) French", "D) German"],
+    correct: "B) Portuguese"
+  },
+  {
+    question: "What is the largest desert in the world?",
+    answers: ["A) Sahara", "B) Gobi", "C) Kalahari", "D) Sonoran"],
+    correct: "A) Sahara"
+  },
+  {
+    question: "Which country has the most time zones?",
+    answers: ["A) Russia", "B) China", "C) United States", "D) Brazil"],
+    correct: "A) Russia"
+  },
+  {
+    question: "What is the currency of Japan?",
+    answers: ["A) Yen", "B) Dollar", "C) Euro", "D) Pound"],
+    correct: "A) Yen"
+  },
+  {
+    question: "Which planet is closest to the Sun?",
+    answers: ["A) Mercury", "B) Venus", "C) Earth", "D) Mars"],
+    correct: "A) Mercury"
+  },
+  {
+    question: "What is the tallest mammal?",
+    answers: ["A) Elephant", "B) Giraffe", "C) Hippopotamus", "D) Blue Whale"],
+    correct: "D) Blue Whale"
+  },
+  {
+    question: "Which country is known as the 'Land of the Free'?",
+    answers: ["A) Canada", "B) United States", "C) Australia", "D) New Zealand"],
+    correct: "B) United States"
+  }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { questions } from './data/questions';
+
+const App = () => {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [score, setScore] = useState(0);
+  const [showResult, setShowResult] = useState(false);
+
+  const handleAnswer = (answer) => {
+    if (answer === questions[currentQuestion].correct) {
+      setScore(score + 1);
+    }
+    if (currentQuestion < questions.length - 1) {
+      setCurrentQuestion(currentQuestion + 1);
+    } else {
+      setShowResult(true);
+    }
+  };
+
+  const handleRestart = () => {
+    setCurrentQuestion(0);
+    setScore(0);
+    setShowResult(false);
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Quiz App</h1>
+        <p>Question {currentQuestion + 1} of {questions.length}</p>
+        <p>Score: {score}</p>
+      </header>
+      <main className="main">
+        {showResult ? (
+          <div className="result">
+            <h2>Quiz Completed!</h2>
+            <p>Your score: {score}</p>
+            <button onClick={handleRestart}>Restart</button>
+          </div>
+        ) : (
+          <>
+            <div className="question">
+              <p>{questions[currentQuestion].question}</p>
+            </div>
+            <div className="answers">
+              {questions[currentQuestion].answers.map((answer, index) => (
+                <button key={index} onClick={() => handleAnswer(answer)}>
+                  {answer}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </main>
+      <footer className="footer">
+        <p>&copy; 2023 Quiz App</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-32: 32px;
+  --space-64: 64px;
+  --space-128: 128px;
+  --font-size-16: 16px;
+  --font-size-14: 14px;
+  --font-size-2rem: 2rem;
+  --font-size-1.5rem: 1.5rem;
+  --font-size-1.125rem: 1.125rem;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  padding: var(--space-64);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.main {
+  flex: 1;
+  padding: var(--space-64);
+  background-color: var(--surface);
+}
+
+.question {
+  margin-bottom: var(--space-32);
+}
+
+.answers button {
+  display: block;
+  width: 100%;
+  padding: var(--space-16);
+  margin-bottom: var(--space-16);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--space-8);
+  cursor: pointer;
+}
+
+.answers button:hover {
+  background-color: var(--primary-hover);
+}
+
+.result {
+  text-align: center;
+}
+
+.result h2 {
+  margin-bottom: var(--space-16);
+}
+
+.result p {
+  margin-bottom: var(--space-32);
+}
+
+.footer {
+  padding: var(--space-64);
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  .header, .main, .footer {
+    padding: var(--space-40);
+  }
+}
+```
+
+This code creates a simple quiz application with a header, main content area, and footer. The quiz consists of multiple-choice questions, and the user's score is tracked. After completing the quiz, the user can restart the quiz from the beginning. The application is designed to be responsive and works well on both mobile and desktop devices.

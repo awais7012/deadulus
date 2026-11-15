@@ -1,0 +1,231 @@
+// filepath: src/data.js
+```javascript
+export const questions = [
+  {
+    id: 1,
+    question: "What is the capital of France?",
+    answers: ["A) London", "B) Paris", "C) Berlin", "D) Madrid"],
+    correctAnswer: "B) Paris"
+  },
+  {
+    id: 2,
+    question: "Which planet is known as the Red Planet?",
+    answers: ["A) Earth", "B) Mars", "C) Venus", "D) Jupiter"],
+    correctAnswer: "B) Mars"
+  },
+  {
+    id: 3,
+    question: "What is the largest mammal on Earth?",
+    answers: ["A) Elephant", "B) Blue Whale", "C) Giraffe", "D) Lion"],
+    correctAnswer: "B) Blue Whale"
+  },
+  {
+    id: 4,
+    question: "Which country is the largest in the world?",
+    answers: ["A) China", "B) Russia", "C) United States", "D) India"],
+    correctAnswer: "A) China"
+  },
+  {
+    id: 5,
+    question: "What is the chemical symbol for water?",
+    answers: ["A) H2O", "B) CO2", "C) O2", "D) NaCl"],
+    correctAnswer: "A) H2O"
+  },
+  {
+    id: 6,
+    question: "Which language is spoken in Brazil?",
+    answers: ["A) Spanish", "B) Portuguese", "C) French", "D) German"],
+    correctAnswer: "B) Portuguese"
+  },
+  {
+    id: 7,
+    question: "What is the tallest mammal?",
+    answers: ["A) Elephant", "B) Giraffe", "C) Blue Whale", "D) Lion"],
+    correctAnswer: "C) Blue Whale"
+  },
+  {
+    id: 8,
+    question: "Which country has the highest number of Nobel Prizes?",
+    answers: ["A) United States", "B) Russia", "C) United Kingdom", "D) Germany"],
+    correctAnswer: "A) United States"
+  }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { questions } from './data.js';
+
+const App = () => {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [showResult, setShowResult] = useState(false);
+
+  const handleAnswer = (answer) => {
+    setSelectedAnswer(answer);
+    if (answer === questions[currentQuestion].correctAnswer) {
+      setScore(score + 1);
+    }
+  };
+
+  const handleNext = () => {
+    if (currentQuestion < questions.length - 1) {
+      setCurrentQuestion(currentQuestion + 1);
+      setSelectedAnswer(null);
+    } else {
+      setShowResult(true);
+    }
+  };
+
+  const handleRestart = () => {
+    setCurrentQuestion(0);
+    setScore(0);
+    setSelectedAnswer(null);
+    setShowResult(false);
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Question {currentQuestion + 1} of 8</h1>
+        <p>Score: {score}</p>
+      </header>
+      <main className="main">
+        {showResult ? (
+          <div className="result">
+            <p>Final Score: {score}</p>
+            <button onClick={handleRestart}>Restart</button>
+          </div>
+        ) : (
+          <>
+            <p>{questions[currentQuestion].question}</p>
+            <div className="answers">
+              {questions[currentQuestion].answers.map((answer, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleAnswer(answer)}
+                  disabled={selectedAnswer !== null}
+                >
+                  {answer}
+                </button>
+              ))}
+            </div>
+            {selectedAnswer !== null && (
+              <p className="feedback">
+                {selectedAnswer === questions[currentQuestion].correctAnswer
+                  ? 'Correct'
+                  : 'Wrong'}
+              </p>
+            )}
+            <button
+              onClick={handleNext}
+              disabled={selectedAnswer === null}
+            >
+              Next
+            </button>
+          </>
+        )}
+      </main>
+      <footer className="footer">
+        <p>© 2023 Quiz App</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1100px;
+  width: 100%;
+  padding: 0 16px;
+}
+
+.header, .footer {
+  padding: 16px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+.header p {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.main {
+  padding: 32px 0;
+  text-align: center;
+}
+
+.answers button {
+  margin: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.answers button:hover {
+  background-color: var(--primary-hover);
+}
+
+.answers button:active {
+  background-color: var(--primary);
+}
+
+.feedback {
+  margin-top: 16px;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.result {
+  padding: 32px;
+  text-align: center;
+}
+
+.result p {
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+
+.footer {
+  padding: 16px;
+  text-align: center;
+}
+```

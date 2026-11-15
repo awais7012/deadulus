@@ -1,0 +1,306 @@
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+}
+
+nav ul li {
+  margin-left: 24px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+}
+
+nav ul li a:hover {
+  color: var(--primary);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  padding: 24px 0;
+}
+
+.stat-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.stat-card h2 {
+  font-size: 1.125rem;
+  margin: 0 0 8px 0;
+}
+
+.stat-card p {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.chart-wrap {
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+.chart {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.chart div {
+  width: 100%;
+  height: 24px;
+  background-color: var(--primary);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  white-space: nowrap;
+  background-color: var(--surface);
+  font-weight: 600;
+}
+
+th:hover {
+  background-color: var(--primary-hover);
+  cursor: pointer;
+}
+
+tr:nth-child(even) {
+  background-color: var(--surface);
+}
+
+tr:hover {
+  background-color: var(--primary-hover);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 24px;
+}
+
+.empty-state h2 {
+  font-size: 1.5rem;
+  margin: 0 0 8px 0;
+}
+
+.empty-state p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.empty-state button {
+  margin-top: 16px;
+}
+```
+
+// filepath: src/data.js
+```javascript
+const products = [
+  { id: 1, name: 'Espresso', category: 'Beverages', price: 3.5, stock: 100 },
+  { id: 2, name: 'Latte', category: 'Beverages', price: 4.5, stock: 150 },
+  { id: 3, name: 'Americano', category: 'Beverages', price: 3.0, stock: 120 },
+  { id: 4, name: 'Cappuccino', category: 'Beverages', price: 4.0, stock: 130 },
+  { id: 5, name: 'Mocha', category: 'Beverages', price: 4.5, stock: 110 },
+  { id: 6, name: 'Cafe au Lait', category: 'Beverages', price: 3.5, stock: 140 },
+];
+
+const stats = {
+  revenue: 12000,
+  orders: 500,
+  customers: 300,
+  refundRate: 2.5,
+};
+
+const chartData = [
+  { month: 'Jan', value: 2000 },
+  { month: 'Feb', value: 2500 },
+  { month: 'Mar', value: 3000 },
+  { month: 'Apr', value: 3500 },
+  { month: 'May', value: 4000 },
+  { month: 'Jun', value: 4500 },
+];
+
+export { products, stats, chartData };
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState, useMemo } from 'react';
+import { products, stats, chartData } from './data';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('Overview');
+  const [query, setQuery] = useState('');
+  const [sortKey, setSortKey] = useState('name');
+  const [sortDir, setSortDir] = useState(1);
+
+  const filteredProducts = useMemo(() => {
+    return products.filter(product =>
+      product.name.toLowerCase().includes(query.toLowerCase())
+    );
+  }, [query]);
+
+  const sortedProducts = useMemo(() => {
+    return filteredProducts.sort((a, b) => {
+      if (a[sortKey] < b[sortKey]) return -sortDir;
+      if (a[sortKey] > b[sortKey]) return sortDir;
+      return 0;
+    });
+  }, [filteredProducts, sortKey, sortDir]);
+
+  const handleSort = (key) => {
+    if (sortKey === key) {
+      setSortDir(prevDir => -prevDir);
+    } else {
+      setSortKey(key);
+      setSortDir(1);
+    }
+  };
+
+  return (
+    <div className="container">
+      <nav>
+        <h1>Coffee Shop Analytics</h1>
+        <ul>
+          <li><a href="#" onClick={() => setActiveTab('Overview')}>Overview</a></li>
+          <li><a href="#" onClick={() => setActiveTab('Products')}>Products</a></li>
+          <li><a href="#" onClick={() => setActiveTab('Orders')}>Orders</a></li>
+        </ul>
+      </nav>
+
+      {activeTab === 'Overview' && (
+        <div className="stats">
+          <div className="stat-card">
+            <h2>Revenue</h2>
+            <p>${stats.revenue.toFixed(2)}</p>
+          </div>
+          <div className="stat-card">
+            <h2>Orders</h2>
+            <p>{stats.orders}</p>
+          </div>
+          <div className="stat-card">
+            <h2>Customers</h2>
+            <p>{stats.customers}</p>
+          </div>
+          <div className="stat-card">
+            <h2>Refund Rate</h2>
+            <p>{stats.refundRate}%</p>
+          </div>
+        </div>
+      )}
+
+      {activeTab === 'Products' && (
+        <div>
+          <input
+            type="text"
+            placeholder="Search products..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th onClick={() => handleSort('name')}>Name</th>
+                  <th onClick={() => handleSort('category')}>Category</th>
+                  <th onClick={() => handleSort('price')}>Price</th>
+                  <th onClick={() => handleSort('stock')}>Stock</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedProducts.length > 0 ? (
+                  sortedProducts.map(product => (
+                    <tr key={product.id}>
+                      <td>{product.name}</td>
+                      <td>{product.category}</td>
+                      <td>${product.price.toFixed(2)}</td>
+                      <td>{product.stock}</td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="4">No products match</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {activeTab === 'Orders' && (
+        <div className="chart-wrap">
+          <div className="chart">
+            {chartData.map((data, index) => (
+              <div key={index} style={{ width: `${data.value / 1000 * 100}%` }}></div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default App;
+```

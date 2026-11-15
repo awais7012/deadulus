@@ -1,0 +1,108 @@
+{
+  "run_id": "D2_KB-dev-booking-1-t1",
+  "arm": "D2_KB",
+  "task_id": "dev-booking-1",
+  "trial": 1,
+  "status": "PASS",
+  "failure_stage": null,
+  "mechanics_only": false,
+  "per_agent": {
+    "controller": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "router": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "coder": {
+      "model_calls": 1,
+      "tokens_in": 3304,
+      "tokens_out": 1430,
+      "model_ms": 131624,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 131629
+    }
+  },
+  "per_stage": {
+    "-": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "start": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "code": {
+      "model_calls": 1,
+      "tokens_in": 3304,
+      "tokens_out": 1430,
+      "model_ms": 131624,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 131629
+    },
+    "final": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    }
+  },
+  "refusals_by_reason": {},
+  "check_rounds": 2,
+  "smoke_runs": 1,
+  "rollbacks": 0,
+  "snapshots": 0,
+  "n_events": 10,
+  "tokens": {
+    "in": 3304,
+    "out": 1430
+  },
+  "model_calls": 1,
+  "artifacts": {
+    "trace": "trace.jsonl",
+    "run_log": "run.log",
+    "calls": "calls/",
+    "final_src": "final/src",
+    "final_dist": "final/dist"
+  }
+}

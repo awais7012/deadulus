@@ -1,0 +1,294 @@
+// filepath: src/data.js
+```javascript
+export const stats = {
+  revenue: 12000,
+  orders: 500,
+  customers: 300,
+  refundRate: 2.5
+};
+
+export const products = [
+  { id: 'p1', name: 'Espresso', category: 'Coffee', price: 5, stock: 100 },
+  { id: 'p2', name: 'Latte', category: 'Coffee', price: 7, stock: 80 },
+  { id: 'p3', name: 'Cappuccino', category: 'Coffee', price: 6, stock: 90 },
+  { id: 'p4', name: 'Americano', category: 'Coffee', price: 4, stock: 120 },
+  { id: 'p5', name: 'Mocha', category: 'Coffee', price: 8, stock: 70 },
+  { id: 'p6', name: 'Tea', category: 'Tea', price: 3, stock: 150 }
+];
+
+export const months = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'
+];
+```
+
+// filepath: src/App.jsx
+```javascript
+import React, { useState, useMemo } from 'react';
+import { stats, products, months } from './data.js';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('Overview');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortKey, setSortKey] = useState('name');
+  const [sortDir, setSortDir] = useState('asc');
+
+  const filteredProducts = useMemo(() => {
+    return products.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+  }, [searchQuery]);
+
+  const sortedProducts = useMemo(() => {
+    return filteredProducts.slice().sort((a, b) => {
+      if (a[sortKey] < b[sortKey]) return sortDir === 'asc' ? -1 : 1;
+      if (a[sortKey] > b[sortKey]) return sortDir === 'asc' ? 1 : -1;
+      return 0;
+    });
+  }, [filteredProducts, sortKey, sortDir]);
+
+  const handleSort = (key) => {
+    if (sortKey === key) {
+      setSortDir(sortDir === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortKey(key);
+      setSortDir('asc');
+    }
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Coffee Shop Analytics</h1>
+        <nav>
+          <button onClick={() => setActiveTab('Overview')}>Overview</button>
+          <button onClick={() => setActiveTab('Products')}>Products</button>
+          <button onClick={() => setActiveTab('Orders')}>Orders</button>
+        </nav>
+      </header>
+      <main className="main">
+        {activeTab === 'Overview' && (
+          <div className="overview">
+            <StatCard label="Revenue" value={stats.revenue} />
+            <StatCard label="Orders" value={stats.orders} />
+            <StatCard label="Customers" value={stats.customers} />
+            <StatCard label="Refund Rate" value={stats.refundRate} />
+          </div>
+        )}
+        {activeTab === 'Products' && (
+          <div className="products">
+            <input
+              type="text"
+              placeholder="Search products..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            <table>
+              <thead>
+                <tr>
+                  <th onClick={() => handleSort('name')}>Name</th>
+                  <th onClick={() => handleSort('category')}>Category</th>
+                  <th onClick={() => handleSort('price')}>Price</th>
+                  <th onClick={() => handleSort('stock')}>Stock</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedProducts.length > 0 ? (
+                  sortedProducts.map(p => (
+                    <tr key={p.id}>
+                      <td>{p.name}</td>
+                      <td>{p.category}</td>
+                      <td>${p.price.toFixed(2)}</td>
+                      <td>{p.stock}</td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="4">No products match</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {activeTab === 'Orders' && (
+          <div className="orders">
+            <h2>Orders</h2>
+            <p>No orders data available</p>
+          </div>
+        )}
+      </main>
+      <footer className="footer">
+        <p>&copy; 2023 Coffee Shop Analytics</p>
+      </footer>
+    </div>
+  );
+};
+
+const StatCard = ({ label, value }) => (
+  <div className="stat-card">
+    <h3>{label}</h3>
+    <p>${value.toFixed(2)}</p>
+  </div>
+);
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+  --radius: 12px;
+  --spacing: 4px;
+  --font-size: 16px;
+  --line-height: 1.6;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  background-color: var(--primary);
+  color: var(--surface);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.header nav button {
+  background: none;
+  border: none;
+  color: var(--surface);
+  font-size: var(--font-size);
+  cursor: pointer;
+}
+
+.header nav button:hover {
+  text-decoration: underline;
+}
+
+.main {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--spacing);
+}
+
+.stat-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.stat-card h3 {
+  margin: 0;
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+}
+
+.stat-card p {
+  margin: 0;
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+}
+
+.products {
+  display: flex;
+  flex-direction: column;
+}
+
+.products input {
+  margin-bottom: var(--spacing);
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.products table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.products th, .products td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.products th {
+  background-color: var(--primary);
+  color: var(--surface);
+  cursor: pointer;
+}
+
+.products th:hover {
+  background-color: var(--primary-hover);
+}
+
+.products tr:last-child td {
+  border-bottom: none;
+}
+
+.orders {
+  padding: 16px;
+  text-align: center;
+}
+
+.orders h2 {
+  margin: 0;
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+}
+
+.orders p {
+  margin: 0;
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background-color: var(--primary);
+  color: var(--surface);
+}
+
+@media (max-width: 768px) {
+  .header nav button {
+    font-size: 14px;
+  }
+}
+```

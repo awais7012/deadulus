@@ -1,0 +1,108 @@
+{
+  "run_id": "D2_TEMPLATE_LITE-dev-quiz-1-t2",
+  "arm": "D2_TEMPLATE_LITE",
+  "task_id": "dev-quiz-1",
+  "trial": 2,
+  "status": "FAIL",
+  "failure_stage": "gate",
+  "mechanics_only": false,
+  "per_agent": {
+    "controller": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "router": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "coder": {
+      "model_calls": 1,
+      "tokens_in": 2648,
+      "tokens_out": 1354,
+      "model_ms": 119905,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 119913
+    }
+  },
+  "per_stage": {
+    "-": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "start": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    },
+    "code": {
+      "model_calls": 1,
+      "tokens_in": 2648,
+      "tokens_out": 1354,
+      "model_ms": 119905,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 119913
+    },
+    "final": {
+      "model_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "model_ms": 0,
+      "tool_actions": 0,
+      "format_retries": 0,
+      "repair_rounds": 0,
+      "refusals": {},
+      "wall_ms": 0
+    }
+  },
+  "refusals_by_reason": {},
+  "check_rounds": 2,
+  "smoke_runs": 1,
+  "rollbacks": 0,
+  "snapshots": 0,
+  "n_events": 12,
+  "tokens": {
+    "in": 2648,
+    "out": 1354
+  },
+  "model_calls": 1,
+  "artifacts": {
+    "trace": "trace.jsonl",
+    "run_log": "run.log",
+    "calls": "calls/",
+    "final_src": "final/src",
+    "final_dist": "final/dist"
+  }
+}

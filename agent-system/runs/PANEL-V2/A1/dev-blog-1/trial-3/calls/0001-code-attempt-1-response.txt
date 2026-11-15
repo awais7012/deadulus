@@ -1,0 +1,223 @@
+// filepath: src/data.js
+```javascript
+const posts = [
+  {
+    id: 1,
+    title: "The Art of Debugging",
+    date: "2023-04-01",
+    author: "John Doe",
+    category: "Engineering",
+    excerpt: "Debugging is a skill that every developer must master. Learn the art of finding and fixing errors in your code.",
+    body: "Debugging is a skill that every developer must master. Learn the art of finding and fixing errors in your code. It's not always easy, but with practice, you can become a debugging pro."
+  },
+  {
+    id: 2,
+    title: "The Future of Design",
+    date: "2023-03-15",
+    author: "Jane Smith",
+    category: "Design",
+    excerpt: "The future of design is bright. Discover the latest trends and techniques that will shape the industry.",
+    body: "The future of design is bright. Discover the latest trends and techniques that will shape the industry. From sustainable materials to interactive experiences, the possibilities are endless."
+  },
+  {
+    id: 3,
+    title: "The Science of Research",
+    date: "2023-02-20",
+    author: "Alice Johnson",
+    category: "Research",
+    excerpt: "Research is the foundation of all knowledge. Learn the science behind conducting effective research.",
+    body: "Research is the foundation of all knowledge. Learn the science behind conducting effective research. From hypothesis formulation to data analysis, the process is both challenging and rewarding."
+  },
+  {
+    id: 4,
+    title: "The Power of Engineering",
+    date: "2023-01-10",
+    author: "Bob Brown",
+    category: "Engineering",
+    excerpt: "Engineering is the backbone of modern society. Discover the power of engineering and how it shapes our world.",
+    body: "Engineering is the backbone of modern society. Discover the power of engineering and how it shapes our world. From bridges to smartphones, engineering plays a crucial role in our daily lives."
+  },
+  {
+    id: 5,
+    title: "The Beauty of Design",
+    date: "2022-12-05",
+    author: "Charlie Davis",
+    category: "Design",
+    excerpt: "Design is the language of beauty. Learn the principles of design and how to create visually stunning works.",
+    body: "Design is the language of beauty. Learn the principles of design and how to create visually stunning works. From typography to color theory, the elements of design are essential for creating a cohesive and appealing aesthetic."
+  },
+  {
+    id: 6,
+    title: "The Importance of Research",
+    date: "2022-11-20",
+    author: "Diana Evans",
+    category: "Research",
+    excerpt: "Research is essential for progress. Learn the importance of research and how it drives innovation.",
+    body: "Research is essential for progress. Learn the importance of research and how it drives innovation. From medical breakthroughs to technological advancements, research is the driving force behind progress."
+  }
+];
+
+export default posts;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import posts from './data.js';
+
+const App = () => {
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('All');
+  const [selectedPost, setSelectedPost] = useState(null);
+
+  const filteredPosts = posts.filter(post => {
+    return post.title.toLowerCase().includes(search.toLowerCase()) &&
+           (category === 'All' || post.category === category);
+  });
+
+  const handlePostClick = (id) => {
+    setSelectedPost(posts.find(post => post.id === id));
+  };
+
+  const handleBackClick = () => {
+    setSelectedPost(null);
+  };
+
+  return (
+    <div className="app">
+      <header>
+        <h1>My Blog</h1>
+        <p>Posts: {filteredPosts.length}</p>
+      </header>
+      <main>
+        <div className="search-filter">
+          <input
+            type="text"
+            placeholder="Search..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <select value={category} onChange={(e) => setCategory(e.target.value)}>
+            <option value="All">All</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Design">Design</option>
+            <option value="Research">Research</option>
+          </select>
+        </div>
+        {selectedPost ? (
+          <div className="post">
+            <h2>{selectedPost.title}</h2>
+            <p>Author: {selectedPost.author}</p>
+            <p>Date: {selectedPost.date}</p>
+            <p>{selectedPost.body}</p>
+            <button onClick={handleBackClick}>Back</button>
+          </div>
+        ) : (
+          <div className="post-list">
+            {filteredPosts.map(post => (
+              <div key={post.id} className="post-card" onClick={() => handlePostClick(post.id)}>
+                <h3>{post.title}</h3>
+                <p>{post.date}</p>
+                <p>{post.author}</p>
+                <p>{post.excerpt}</p>
+                <p>{post.category}</p>
+              </div>
+            ))}
+            {filteredPosts.length === 0 && <p>No posts match</p>}
+          </div>
+        )}
+      </main>
+      <footer>
+        <p>&copy; 2023 My Blog</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+.app {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: var(--surface);
+  padding: 2rem;
+  text-align: center;
+}
+
+main {
+  padding: 2rem;
+}
+
+.search-filter {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.search-filter input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.search-filter select {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.post-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.post-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  transition: transform 0.2s ease-in-out;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+}
+
+.post {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+}
+
+footer {
+  background-color: var(--surface);
+  padding: 1rem;
+  text-align: center;
+}
+```

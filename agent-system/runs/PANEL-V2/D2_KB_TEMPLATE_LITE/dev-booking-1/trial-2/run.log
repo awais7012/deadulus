@@ -1,0 +1,17 @@
+[0001      30ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_KB_TEMPLATE_LITE mechanics_only=False
+[0002      30ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+[0003      33ms controller ctx-main   start   ] note
+[0004      52ms controller ctx-main   code    ] note
+[0005      52ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0006      52ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0007   93299ms coder      ctx-main   code    ] model_call_end: call=0001 in=3710 out=1003 done=stop 93233ms est_err=-282
+[0008   93304ms controller ctx-main   code    ] note
+[0009  107770ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0010  107770ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0011  107771ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0012  200677ms coder      ctx-main   code    ] model_call_end: call=0002 in=6006 out=768 done=stop 92893ms est_err=-811
+[0013  200681ms controller ctx-main   code    ] note
+[0014  207353ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0015  207684ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=5 328ms
+[0016  211908ms controller ctx-main   final   ] smoke_result: score=4/6 nf=0
+[0017  211923ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=build

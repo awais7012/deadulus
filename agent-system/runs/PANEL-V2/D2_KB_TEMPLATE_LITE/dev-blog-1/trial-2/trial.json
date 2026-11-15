@@ -1,0 +1,109 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "dev-blog-1",
+  "prompt_type": "react",
+  "prompt_sha256": "4cc9fbb28f3d6c818ce035b51a0827fedcdd8a27cccb69b79c4dfd0db1b074c7",
+  "trial": 2,
+  "seed": 2,
+  "attempts_used": 2,
+  "passed": false,
+  "outcome": "FAIL",
+  "flagged": true,
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "runtime",
+      "done_reason": "stop",
+      "eval_count": 2449,
+      "prompt_eval_count": 3265,
+      "wall_seconds": 217.955,
+      "extraction_ok": true,
+      "files": [
+        "src/data.js",
+        "src/App.jsx",
+        "src/index.css"
+      ],
+      "ollama_version": "0.40.15"
+    },
+    {
+      "attempt": 2,
+      "check_ok": true,
+      "stage": "ok",
+      "done_reason": "stop",
+      "eval_count": 1225,
+      "prompt_eval_count": 6116,
+      "wall_seconds": 125.624,
+      "extraction_ok": true,
+      "files": [
+        "src/components/ui/Badge.jsx",
+        "src/App.jsx"
+      ],
+      "ollama_version": "0.40.15"
+    }
+  ],
+  "finished_at": "2026-11-15T17:48:41.740+00:00",
+  "experiment": "daedalus-agent",
+  "arm": "D2_KB_TEMPLATE_LITE",
+  "task_id": "dev-blog-1",
+  "status": "FAIL",
+  "failure_stage": "runtime",
+  "flags": {
+    "mechanics_only": false
+  },
+  "ollama_version": "0.40.15",
+  "tokens": {
+    "in": 9381,
+    "out": 3674
+  },
+  "wall_seconds": 370.018,
+  "gate": {
+    "template_default_flagged": null,
+    "stage": "gate"
+  },
+  "site_type": "blog",
+  "playbooks": [
+    "site-generic",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state"
+  ],
+  "set": "dev",
+  "generation_mode": "oneshot",
+  "repair_mode": "file_rewrite",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "valid": false,
+  "smoke_score": 6,
+  "smoke_applicable": 9,
+  "smoke_fraction": 0.6667,
+  "smoke_pass": false,
+  "smoke_not_found": 0,
+  "smoke_error": null,
+  "template_discipline": {
+    "tamper": [],
+    "extra_writes": [
+      "src/components/ui/Badge.jsx",
+      "src/data.js"
+    ],
+    "tamper_count": 0,
+    "extra_count": 2,
+    "overlay_digest": "fa92bed48069af3ed1fe0af6c1b2a3b2e3aae0dc73fca50b87ee416aab51c5f0"
+  },
+  "model_calls": 2,
+  "tool_actions": 0,
+  "repair_rounds": 1,
+  "rollbacks": 0,
+  "finished": true,
+  "ollama_version_pin": "0.40.15",
+  "trace": "trace.jsonl",
+  "summary": "summary.json"
+}

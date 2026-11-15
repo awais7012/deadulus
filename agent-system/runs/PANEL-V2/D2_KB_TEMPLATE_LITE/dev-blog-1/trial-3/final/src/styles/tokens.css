@@ -1,0 +1,138 @@
+/* Daedalus 2.0 design tokens.
+ *
+ * PROTECTED (shared/controlled): the model may READ these names and may override them in a theme
+ * it defines itself, but must not edit this file. Every visual decision in the library resolves to
+ * a token here, so a theme is a token override and nothing else.
+ *
+ * Layers:
+ *   1. primitives  -- a raw scale, never used directly by components
+ *   2. semantic    -- what components actually use (--bg, --text, --primary, ...)
+ *   3. structural  -- type scale, spacing, radii, shadows, motion, breakpoints
+ * Themes (themes.css) only ever override layer 2.
+ */
+
+:root {
+  /* ---------- 1. primitives: neutral ramp + spacing/type scales ---------- */
+  --n-0: #ffffff;
+  --n-50: #f8fafc;
+  --n-100: #f1f5f9;
+  --n-200: #e2e8f0;
+  --n-300: #cbd5e1;
+  --n-400: #94a3b8;
+  --n-500: #64748b;
+  --n-600: #475569;
+  --n-700: #334155;
+  --n-800: #1e293b;
+  --n-900: #0f172a;
+  --n-950: #020617;
+
+  /* type scale: fluid at the top of the range, stable at the bottom */
+  --fs-2xs: 0.75rem;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.05rem + 0.7vw, 1.5rem);
+  --fs-2xl: clamp(1.5rem, 1.15rem + 1.4vw, 2rem);
+  --fs-3xl: clamp(1.875rem, 1.3rem + 2.4vw, 2.75rem);
+  --fs-4xl: clamp(2.25rem, 1.4rem + 3.6vw, 3.5rem);
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.3;
+  --lh-normal: 1.55;
+
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+  --shadow-focus: 0 0 0 3px var(--ring);
+
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  --container-sm: 40rem;
+  --container-md: 56rem;
+  --container-lg: 72rem;
+  --container-xl: 84rem;
+}
+
+/* ---------- 3. structural: controlled content widths and shell metrics ---------- */
+:root {
+  --header-h: 4rem;
+  --sidebar-w: 16rem;
+  --sidebar-w-collapsed: 4.5rem;
+}
+
+/* ---------- 2. semantic defaults (theme "neutral" is the fallback) ---------- */
+:root,
+[data-theme="neutral"] {
+  --bg: var(--n-50);
+  --bg-elevated: var(--n-0);
+  --surface: var(--n-0);
+  --surface-2: var(--n-100);
+  --text: var(--n-900);
+  --text-muted: var(--n-500);
+  --text-inverse: var(--n-0);
+  --border: var(--n-200);
+  --border-strong: var(--n-300);
+
+  --primary: var(--n-900);
+  --primary-hover: var(--n-700);
+  --on-primary: var(--n-0);
+
+  --secondary: var(--n-100);
+  --secondary-hover: var(--n-200);
+  --on-secondary: var(--n-900);
+
+  --accent: #4f46e5;
+  --accent-soft: #eef2ff;
+  --on-accent: #ffffff;
+
+  --destructive: #dc2626;
+  --destructive-soft: #fef2f2;
+  --on-destructive: #ffffff;
+
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+  --info: #1d4ed8;
+  --info-soft: #eff6ff;
+
+  --ring: rgba(79, 70, 229, 0.35);
+  --radius: var(--radius-md);
+}

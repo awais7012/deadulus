@@ -1,0 +1,143 @@
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+.app {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  background-color: var(--primary);
+  color: var(--surface);
+  padding: 2rem;
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.header nav {
+  margin-top: 1rem;
+}
+
+.header button {
+  background-color: var(--primary);
+  border: none;
+  color: var(--surface);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.header button:hover {
+  background-color: var(--primary-hover);
+}
+
+.main {
+  padding: 2rem;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.stat-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.stat-card h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.stat-card p {
+  margin: 0.5rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.chart {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+
+.bar {
+  background-color: var(--primary);
+  color: var(--surface);
+  padding: 0.5rem 0;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.products {
+  margin-top: 2rem;
+}
+
+.products input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.products table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.products th, .products td {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.products th {
+  background-color: var(--primary);
+  color: var(--surface);
+  cursor: pointer;
+}
+
+.orders {
+  margin-top: 2rem;
+}
+
+.orders h2 {
+  margin: 0;
+}
+
+.orders p {
+  margin: 1rem 0 0;
+}
+
+.footer {
+  background-color: var(--primary);
+  color: var(--surface);
+  padding: 1rem;
+  text-align: center;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}

@@ -1,0 +1,137 @@
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+.app {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+.header nav button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.header nav button:hover {
+  background-color: var(--primary-hover);
+}
+
+.main {
+  padding: 24px;
+}
+
+.overview .stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin: 8px;
+}
+
+.overview .stat-card h2 {
+  font-size: 1.125rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.overview .stat-card p {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.overview .chart {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 24px;
+}
+
+.overview .chart .bar {
+  width: 100px;
+  background-color: var(--primary);
+  border-radius: 8px;
+  text-align: center;
+  color: white;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.products {
+  display: flex;
+  flex-direction: column;
+}
+
+.products input {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.products table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.products th, .products td {
+  padding: 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.products th {
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.products th:hover {
+  background-color: var(--primary-hover);
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.footer p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}

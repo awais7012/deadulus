@@ -1,0 +1,18 @@
+[0001      36ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_KB_WEB mechanics_only=False
+[0002      37ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop', 'product', 'products', 'price', 'order', 'stock']
+[0003      38ms controller ctx-main   start   ] note
+[0004      48ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      48ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006  225268ms coder      ctx-main   code    ] model_call_end: call=0001 in=3461 out=2189 done=stop 225212ms est_err=-310
+[0007  232220ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0008  232221ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0009  232221ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0010  353602ms coder      ctx-main   code    ] model_call_end: call=0002 in=5695 out=1131 done=stop 121371ms est_err=-761
+[0011  358646ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0012  358647ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0013  358647ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0014  486813ms coder      ctx-main   code    ] model_call_end: call=0003 in=6871 out=1170 done=stop 128155ms est_err=-829
+[0015  492005ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0016  495198ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=1 3192ms
+[0017  498469ms controller ctx-main   final   ] smoke_result: score=3/5 nf=1
+[0018  498477ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=runtime

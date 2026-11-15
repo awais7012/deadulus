@@ -1,0 +1,144 @@
+The error you're encountering is due to the `Badge` component not being defined in your code. I'll provide the missing `Badge` component and update the `App` component accordingly.
+
+// filepath: src/components/ui/Badge.jsx
+```jsx
+import React from 'react';
+import { Icon } from './Icon';
+
+const Badge = ({ variant, children }) => {
+  const variants = {
+    neutral: 'bg-gray-200 text-gray-700',
+    success: 'bg-green-100 text-green-700',
+    warning: 'bg-yellow-100 text-yellow-700',
+    danger: 'bg-red-100 text-red-700',
+  };
+
+  return (
+    <span className={`inline-flex items-center px-2 py-1 text-xs font-medium rounded ${variants[variant]}`}>
+      {children}
+    </span>
+  );
+};
+
+export default Badge;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { posts } from './data';
+import { Container, Section, Stack, Grid, Card, Button, SearchInput, Tabs, EmptyState, Badge } from '@/components/ui';
+
+const App = () => {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('All');
+  const [sortKey, setSortKey] = useState('date');
+  const [sortDir, setSortDir] = useState('desc');
+  const [page, setPage] = useState(1);
+  const [postId, setPostId] = useState(null);
+
+  const visiblePosts = posts
+    .filter(p => category === 'All' || p.category === category)
+    .filter(p => p.title.toLowerCase().includes(query.toLowerCase()))
+    .sort((a, b) => {
+      if (sortKey === 'date') {
+        return sortDir === 'desc' ? new Date(b.date) - new Date(a.date) : new Date(a.date) - new Date(b.date);
+      }
+      return sortDir === 'desc' ? b[sortKey].localeCompare(a[sortKey]) : a[sortKey].localeCompare(b[sortKey]);
+    })
+    .slice((page - 1) * 6, page * 6);
+
+  const handlePostClick = (id) => {
+    setPostId(id);
+  };
+
+  const handleBackClick = () => {
+    setPostId(null);
+  };
+
+  const handleSearchChange = (e) => {
+    setQuery(e.target.value);
+    setPage(1);
+  };
+
+  const handleCategoryChange = (e) => {
+    setCategory(e.target.value);
+    setPage(1);
+  };
+
+  const handleSortChange = (key, dir) => {
+    setSortKey(key);
+    setSortDir(dir);
+    setPage(1);
+  };
+
+  const handlePageChange = (newPage) => {
+    setPage(newPage);
+  };
+
+  return (
+    <Container width="lg">
+      <Section size="normal" id="blog-header">
+        <h1>My Blog</h1>
+        <p>Posts: {posts.length}</p>
+      </Section>
+      <Section size="normal" id="blog-controls">
+        <Stack gap={4}>
+          <SearchInput value={query} onChange={handleSearchChange} />
+          <Tabs tabs={['All', 'Engineering', 'Design', 'Research']} value={category} onChange={handleCategoryChange} />
+          <Button variant="primary" onClick={() => handleSortChange('date', 'desc')}>Newest</Button>
+          <Button variant="primary" onClick={() => handleSortChange('date', 'asc')}>Oldest</Button>
+        </Stack>
+      </Section>
+      <Section size="normal" id="blog-posts">
+        {postId ? (
+          <PostView postId={postId} onBack={handleBackClick} />
+        ) : (
+          <Grid min={16} gap={6}>
+            {visiblePosts.length > 0 ? (
+              visiblePosts.map(post => (
+                <Card key={post.id} variant="default" actions={[
+                  <Button key="read" onClick={() => handlePostClick(post.id)}>Read More</Button>
+                ]}>
+                  <h2>{post.title}</h2>
+                  <p>{post.date}</p>
+                  <p>{post.author}</p>
+                  <p>{post.excerpt}</p>
+                  <Badge variant="neutral">{post.category}</Badge>
+                </Card>
+              ))
+            ) : (
+              <EmptyState title="No posts match" action={<Button icon="plus">New post</Button>} />
+            )}
+          </Grid>
+        )}
+      </Section>
+      {postId && (
+        <Section size="normal" id="blog-pagination">
+          <Stack gap={4}>
+            <Button variant="secondary" onClick={() => handlePageChange(page - 1)} disabled={page === 1}>Previous</Button>
+            <Button variant="secondary" onClick={() => handlePageChange(page + 1)} disabled={page * 6 >= visiblePosts.length}>Next</Button>
+          </Stack>
+        </Section>
+      )}
+    </Container>
+  );
+};
+
+const PostView = ({ postId, onBack }) => {
+  const post = posts.find(p => p.id === postId);
+  return (
+    <Stack gap={4}>
+      <Button variant="secondary" onClick={onBack}>Back</Button>
+      <h1>{post.title}</h1>
+      <p>{post.date}</p>
+      <p>{post.author}</p>
+      <p>{post.body}</p>
+    </Stack>
+  );
+};
+
+export default App;
+```
+
+This should resolve the `ReferenceError: Badge is not defined` error. The `Badge` component is now defined and used in the `App` component.

@@ -1,0 +1,249 @@
+// filepath: src/data.js
+```javascript
+export const stats = {
+  revenue: 12000,
+  orders: 500,
+  customers: 300,
+  refundRate: 2.5
+};
+
+export const products = [
+  { id: 'p1', name: 'Espresso', category: 'Beverages', price: 3.5, stock: 100 },
+  { id: 'p2', name: 'Latte', category: 'Beverages', price: 4.5, stock: 80 },
+  { id: 'p3', name: 'Cappuccino', category: 'Beverages', price: 4.0, stock: 120 },
+  { id: 'p4', name: 'Americano', category: 'Beverages', price: 3.0, stock: 90 },
+  { id: 'p5', name: 'Mocha', category: 'Beverages', price: 4.0, stock: 70 },
+  { id: 'p6', name: 'Tea', category: 'Beverages', price: 2.0, stock: 150 }
+];
+
+export const months = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'
+];
+```
+
+// filepath: src/App.jsx
+```javascript
+import React, { useState } from 'react';
+import { stats, products, months } from './data.js';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('Overview');
+  const [search, setSearch] = useState('');
+
+  const filteredProducts = products.filter(p => p.name.toLowerCase().includes(search.toLowerCase()));
+
+  const handleSort = (key) => {
+    setProducts(prevProducts => {
+      const sortedProducts = [...prevProducts];
+      sortedProducts.sort((a, b) => {
+        if (a[key] < b[key]) return -1;
+        if (a[key] > b[key]) return 1;
+        return 0;
+      });
+      return sortedProducts;
+    });
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Coffee Shop Analytics</h1>
+        <nav>
+          <button onClick={() => setActiveTab('Overview')} className={activeTab === 'Overview' ? 'active' : ''}>Overview</button>
+          <button onClick={() => setActiveTab('Products')} className={activeTab === 'Products' ? 'active' : ''}>Products</button>
+          <button onClick={() => setActiveTab('Orders')} className={activeTab === 'Orders' ? 'active' : ''}>Orders</button>
+        </nav>
+      </header>
+      <main className="main">
+        {activeTab === 'Overview' && (
+          <div className="stats">
+            <Stat label="Revenue" value={stats.revenue} />
+            <Stat label="Orders" value={stats.orders} />
+            <Stat label="Customers" value={stats.customers} />
+            <Stat label="Refund Rate" value={`${stats.refundRate}%`} />
+          </div>
+        )}
+        {activeTab === 'Products' && (
+          <div className="products">
+            <input type="text" placeholder="Search products" value={search} onChange={e => setSearch(e.target.value)} />
+            <table>
+              <thead>
+                <tr>
+                  <th onClick={() => handleSort('name')}>Name</th>
+                  <th onClick={() => handleSort('category')}>Category</th>
+                  <th onClick={() => handleSort('price')}>Price</th>
+                  <th onClick={() => handleSort('stock')}>Stock</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredProducts.length > 0 ? (
+                  filteredProducts.map(p => (
+                    <tr key={p.id}>
+                      <td>{p.name}</td>
+                      <td>{p.category}</td>
+                      <td>${p.price.toFixed(2)}</td>
+                      <td>{p.stock}</td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="4">No products match</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {activeTab === 'Orders' && (
+          <div className="orders">
+            <div className="chart">
+              {months.map((month, index) => (
+                <div key={index} className="bar" style={{ height: `${Math.random() * 100}px` }}>
+                  {month}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+};
+
+const Stat = ({ label, value }) => (
+  <div className="stat">
+    <h2>{label}</h2>
+    <p>{value}</p>
+  </div>
+);
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+  --radius: 12px;
+  --spacing: 16px;
+}
+
+.app {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  background-color: var(--primary);
+  color: var(--surface);
+  padding: var(--spacing);
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.header nav {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing);
+}
+
+.header button {
+  background-color: var(--primary);
+  border: none;
+  border-radius: var(--radius);
+  color: var(--surface);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: var(--spacing) 2 * var(--spacing);
+  transition: background-color 0.3s;
+}
+
+.header button.active {
+  background-color: var(--primary-hover);
+}
+
+.main {
+  padding: var(--spacing);
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: var(--spacing);
+}
+
+.stat {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing);
+  text-align: center;
+}
+
+.products {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing);
+}
+
+.products input {
+  width: 100%;
+  padding: var(--spacing);
+  margin-bottom: var(--spacing);
+}
+
+.products table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.products th, .products td {
+  border: 1px solid var(--border);
+  padding: var(--spacing);
+  text-align: left;
+}
+
+.products th {
+  background-color: var(--primary);
+  color: var(--surface);
+  cursor: pointer;
+}
+
+.orders {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing);
+}
+
+.orders .chart {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: var(--spacing);
+}
+
+.orders .bar {
+  background-color: var(--primary);
+  color: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  transition: height 0.3s;
+}
+```

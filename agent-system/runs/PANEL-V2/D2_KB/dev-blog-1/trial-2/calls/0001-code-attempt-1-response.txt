@@ -1,0 +1,234 @@
+// filepath: src/data.js
+```javascript
+const posts = [
+  {
+    id: '1',
+    title: 'The Power of React',
+    date: '2023-04-01',
+    author: 'Jane Doe',
+    category: 'Engineering',
+    excerpt: 'React is a JavaScript library for building user interfaces.',
+    body: 'React is a JavaScript library for building user interfaces. It is maintained by Facebook and a community of individual developers and companies. React can be used as a base in the development of single-page or mobile applications.'
+  },
+  {
+    id: '2',
+    title: 'The Art of Design',
+    date: '2023-04-02',
+    author: 'John Smith',
+    category: 'Design',
+    excerpt: 'Design is the process of creating something that is both functional and aesthetically pleasing.',
+    body: 'Design is the process of creating something that is both functional and aesthetically pleasing. It involves a wide range of skills, including creativity, problem-solving, and technical expertise.'
+  },
+  {
+    id: '3',
+    title: 'The Future of Research',
+    date: '2023-04-03',
+    author: 'Emily White',
+    category: 'Research',
+    excerpt: 'Research is the process of investigating and exploring a topic in order to gain knowledge and understanding.',
+    body: 'Research is the process of investigating and exploring a topic in order to gain knowledge and understanding. It involves a wide range of methods, including experiments, surveys, and interviews.'
+  },
+  {
+    id: '4',
+    title: 'The Basics of React',
+    date: '2023-04-04',
+    author: 'Jane Doe',
+    category: 'Engineering',
+    excerpt: 'React is a JavaScript library for building user interfaces.',
+    body: 'React is a JavaScript library for building user interfaces. It is maintained by Facebook and a community of individual developers and companies. React can be used as a base in the development of single-page or mobile applications.'
+  },
+  {
+    id: '5',
+    title: 'The Elements of Design',
+    date: '2023-04-05',
+    author: 'John Smith',
+    category: 'Design',
+    excerpt: 'Design is the process of creating something that is both functional and aesthetically pleasing.',
+    body: 'Design is the process of creating something that is both functional and aesthetically pleasing. It involves a wide range of skills, including creativity, problem-solving, and technical expertise.'
+  },
+  {
+    id: '6',
+    title: 'The Methods of Research',
+    date: '2023-04-06',
+    author: 'Emily White',
+    category: 'Research',
+    excerpt: 'Research is the process of investigating and exploring a topic in order to gain knowledge and understanding.',
+    body: 'Research is the process of investigating and exploring a topic in order to gain knowledge and understanding. It involves a wide range of methods, including experiments, surveys, and interviews.'
+  }
+];
+
+export default posts;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import posts from './data';
+
+const App = () => {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('All');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [postsPerPage, setPostsPerPage] = useState(6);
+
+  const filteredPosts = posts.filter(post => 
+    post.title.toLowerCase().includes(query.toLowerCase()) &&
+    (category === 'All' || post.category === category)
+  );
+
+  const indexOfLastPost = currentPage * postsPerPage;
+  const indexOfFirstPost = indexOfLastPost - postsPerPage;
+  const currentPosts = filteredPosts.slice(indexOfFirstPost, indexOfLastPost);
+
+  const paginate = pageNumber => setCurrentPage(pageNumber);
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>My Blog</h1>
+        <p>Posts: {filteredPosts.length}</p>
+      </header>
+      <main className="main">
+        <div className="search-filter">
+          <input
+            type="text"
+            placeholder="Search posts..."
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+          />
+          <select value={category} onChange={e => setCategory(e.target.value)}>
+            <option value="All">All</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Design">Design</option>
+            <option value="Research">Research</option>
+          </select>
+        </div>
+        <div className="posts">
+          {currentPosts.map(post => (
+            <div key={post.id} className="post-card" onClick={() => window.location.href = `/post/${post.id}`}>
+              <h2>{post.title}</h2>
+              <p>{post.date}</p>
+              <p>{post.author}</p>
+              <p>{post.excerpt}</p>
+              <p>{post.category}</p>
+            </div>
+          ))}
+        </div>
+        <div className="pagination">
+          {Array.from({ length: Math.ceil(filteredPosts.length / postsPerPage) }, (_, i) => (
+            <button key={i + 1} onClick={() => paginate(i + 1)}>{i + 1}</button>
+          ))}
+        </div>
+      </main>
+      <footer className="footer">
+        <p>&copy; 2023 My Blog</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  padding: 24px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.main {
+  flex: 1;
+  padding: 24px;
+}
+
+.search-filter {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.search-filter input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-right: 16px;
+}
+
+.search-filter select {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.post-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.pagination button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin: 0 4px;
+  cursor: pointer;
+}
+
+.pagination button:hover {
+  background-color: var(--primary-hover);
+}
+
+.footer {
+  padding: 24px;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+```

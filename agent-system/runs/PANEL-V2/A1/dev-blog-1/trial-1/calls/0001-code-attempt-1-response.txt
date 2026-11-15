@@ -1,0 +1,230 @@
+// filepath: src/data.js
+```javascript
+const posts = [
+  {
+    id: 1,
+    title: "Introduction to React",
+    date: "2023-04-01",
+    author: "John Doe",
+    category: "Engineering",
+    excerpt: "Learn the basics of React and how to build interactive user interfaces.",
+    body: "React is a JavaScript library for building user interfaces. It is maintained by Facebook and a community of individual developers and companies. React can be used as a base in the development of single-page or mobile applications. React abstracts away the DOM from you, offering a simpler programming model and better performance."
+  },
+  {
+    id: 2,
+    title: "The Future of Web Design",
+    date: "2023-04-02",
+    author: "Jane Smith",
+    category: "Design",
+    excerpt: "Explore the latest trends and technologies shaping the future of web design.",
+    body: "The web design industry is constantly evolving, driven by new technologies and changing user expectations. From responsive design to interactive elements, the future of web design is exciting and full of possibilities."
+  },
+  {
+    id: 3,
+    title: "The Impact of AI on Research",
+    date: "2023-04-03",
+    author: "Alice Johnson",
+    category: "Research",
+    excerpt: "Discover how artificial intelligence is revolutionizing the field of research.",
+    body: "Artificial intelligence is having a profound impact on research across various disciplines. From data analysis to hypothesis testing, AI is helping researchers make new discoveries and advance their work."
+  },
+  {
+    id: 4,
+    title: "Building a Mobile App with React Native",
+    date: "2023-04-04",
+    author: "Bob Brown",
+    category: "Engineering",
+    excerpt: "Learn how to build a mobile app using React Native.",
+    body: "React Native is a popular open-source framework for building mobile applications. It allows developers to use React, a JavaScript library for building user interfaces, to create native mobile apps for both iOS and Android."
+  },
+  {
+    id: 5,
+    title: "The Role of Typography in Web Design",
+    date: "2023-04-05",
+    author: "Charlie Davis",
+    category: "Design",
+    excerpt: "Explore the importance of typography in creating a visually appealing and user-friendly website.",
+    body: "Typography is a crucial aspect of web design. It helps to establish a brand identity, improve readability, and enhance the overall user experience. A well-designed typography system can make a website more visually appealing and easier to navigate."
+  },
+  {
+    id: 6,
+    title: "The Benefits of Continuous Learning",
+    date: "2023-04-06",
+    author: "David Evans",
+    category: "Research",
+    excerpt: "Discover the benefits of continuous learning and how it can help you stay up-to-date with the latest trends and technologies.",
+    body: "Continuous learning is essential in today's rapidly changing world. It helps individuals stay relevant and competitive in their careers, and can lead to personal and professional growth. By investing in continuous learning, you can acquire new skills, knowledge, and perspectives that can help you succeed in your personal and professional life."
+  }
+];
+
+export default posts;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import posts from './data.js';
+
+const App = () => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedPost, setSelectedPost] = useState(null);
+
+  const filteredPosts = posts.filter(post => {
+    const categoryMatch = selectedCategory === 'All' || post.category === selectedCategory;
+    const titleMatch = post.title.toLowerCase().includes(searchTerm.toLowerCase());
+    return categoryMatch && titleMatch;
+  });
+
+  const handlePostClick = (id) => {
+    setSelectedPost(posts.find(post => post.id === id));
+  };
+
+  const handleBackClick = () => {
+    setSelectedPost(null);
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>My Blog</h1>
+        <p>Posts: {filteredPosts.length}</p>
+      </header>
+      <main className="main">
+        <div className="filters">
+          <input
+            type="text"
+            placeholder="Search..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
+            <option value="All">All</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Design">Design</option>
+            <option value="Research">Research</option>
+          </select>
+        </div>
+        {selectedPost ? (
+          <div className="post">
+            <h2>{selectedPost.title}</h2>
+            <p>Author: {selectedPost.author}</p>
+            <p>Date: {selectedPost.date}</p>
+            <p>{selectedPost.body}</p>
+            <button onClick={handleBackClick}>Back</button>
+          </div>
+        ) : (
+          <div className="post-list">
+            {filteredPosts.map(post => (
+              <div key={post.id} className="post-card" onClick={() => handlePostClick(post.id)}>
+                <h3>{post.title}</h3>
+                <p>{post.date}</p>
+                <p>{post.author}</p>
+                <p>{post.excerpt}</p>
+                <p>{post.category}</p>
+              </div>
+            ))}
+            {filteredPosts.length === 0 && <p>No posts match</p>}
+          </div>
+        )}
+      </main>
+      <footer className="footer">
+        <p>&copy; 2023 My Blog</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  padding: 24px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.main {
+  flex: 1;
+  padding: 24px;
+}
+
+.filters {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.filters input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-right: 16px;
+}
+
+.filters select {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.post-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.post-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+}
+
+.post {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.footer {
+  padding: 24px;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+```

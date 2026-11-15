@@ -1,0 +1,175 @@
+/* Daedalus 2.0 theme presets.
+ *
+ * A theme is a *token override* on [data-theme]. Nothing else changes, so any theme is guaranteed to
+ * work with every component in the library. Three presets ship here (plus dark variants), and a
+ * generated app may set `data-theme` on <html> or pass `theme` to <ThemeProvider>.
+ *
+ * Design intent (not arbitrary colour sets):
+ *   neutral  - quiet, high-contrast, product-agnostic. Good default for tools and dashboards.
+ *   saas     - indigo/blue accent on cool greys. Good for landing pages and product marketing.
+ *   editorial- warm paper, deep ink, serif display for headings. Good for portfolios and content.
+ *
+ * Each preset defines the same semantic slots, so contrast relationships stay consistent.
+ */
+
+/* ------------------------------------------------------------------ neutral */
+[data-theme="neutral"] {
+  color-scheme: light;
+}
+
+/* ------------------------------------------------------------------ modern SaaS */
+[data-theme="saas"] {
+  color-scheme: light;
+  --bg: #f7f8fb;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f1f3f9;
+  --text: #101828;
+  --text-muted: #5b6478;
+  --text-inverse: #ffffff;
+  --border: #e4e7ee;
+  --border-strong: #cfd4e0;
+
+  --primary: #3538cd;
+  --primary-hover: #2a2da8;
+  --on-primary: #ffffff;
+
+  --secondary: #eef0f6;
+  --secondary-hover: #e2e6f0;
+  --on-secondary: #101828;
+
+  --accent: #3538cd;
+  --accent-soft: #eef0ff;
+  --on-accent: #ffffff;
+
+  --destructive: #d92d20;
+  --destructive-soft: #fef3f2;
+  --success: #067647;
+  --success-soft: #ecfdf3;
+  --warning: #b54708;
+  --warning-soft: #fffaeb;
+  --info: #175cd3;
+  --info-soft: #eff8ff;
+
+  --ring: rgba(53, 56, 205, 0.35);
+  --radius: var(--radius-md);
+}
+
+/* ------------------------------------------------------------------ editorial / premium */
+[data-theme="editorial"] {
+  color-scheme: light;
+  --bg: #f7f4ef;
+  --bg-elevated: #fffdf9;
+  --surface: #fffdf9;
+  --surface-2: #f1ece3;
+  --text: #1c1a17;
+  --text-muted: #6b6459;
+  --text-inverse: #fffdf9;
+  --border: #e3dcd0;
+  --border-strong: #cec4b4;
+
+  --primary: #1c1a17;
+  --primary-hover: #3a352c;
+  --on-primary: #fffdf9;
+
+  --secondary: #efe8dc;
+  --secondary-hover: #e5dbca;
+  --on-secondary: #1c1a17;
+
+  --accent: #9a6b3f;
+  --accent-soft: #f6ece0;
+  --on-accent: #fffdf9;
+
+  --destructive: #a8322a;
+  --destructive-soft: #fbeeec;
+  --success: #3f6b4a;
+  --success-soft: #eef3ee;
+  --warning: #8a6320;
+  --warning-soft: #faf3e3;
+  --info: #3d5a80;
+  --info-soft: #eef2f7;
+
+  --font-sans: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --ring: rgba(154, 107, 63, 0.35);
+  --radius: var(--radius-sm);
+  --shadow-sm: 0 1px 2px rgba(60, 50, 35, 0.08);
+  --shadow-md: 0 6px 18px rgba(60, 50, 35, 0.1);
+}
+
+/* Serif display for headings, sans for UI text: the editorial preset's defining trait. */
+[data-theme="editorial"] .dd-h1,
+[data-theme="editorial"] .dd-h2,
+[data-theme="editorial"] .dd-display {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* ------------------------------------------------------------------ dark variants */
+[data-theme="neutral"][data-mode="dark"],
+[data-theme="saas"][data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --bg-elevated: #121732;
+  --surface: #141a33;
+  --surface-2: #1c2340;
+  --text: #eef1f8;
+  --text-muted: #a5adc4;
+  --text-inverse: #0b1020;
+  --border: #262c48;
+  --border-strong: #38405f;
+
+  --primary: #7c8cff;
+  --primary-hover: #9aa5ff;
+  --on-primary: #0b1020;
+
+  --secondary: #1c2340;
+  --secondary-hover: #262e52;
+  --on-secondary: #eef1f8;
+
+  --accent: #8b93ff;
+  --accent-soft: #1a2043;
+  --on-accent: #0b1020;
+
+  --destructive: #f97066;
+  --destructive-soft: #2a1414;
+  --success: #47cd89;
+  --success-soft: #10231a;
+  --warning: #fdb022;
+  --warning-soft: #2a2008;
+  --info: #6ba6ff;
+  --info-soft: #101c33;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="editorial"][data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #17150f;
+  --bg-elevated: #1e1b14;
+  --surface: #211d15;
+  --surface-2: #2a251b;
+  --text: #f2ece1;
+  --text-muted: #b9ae9b;
+  --text-inverse: #17150f;
+  --border: #352f24;
+  --border-strong: #4a4234;
+  --primary: #e8dcc6;
+  --primary-hover: #f5ecdb;
+  --on-primary: #17150f;
+  --secondary: #2a251b;
+  --secondary-hover: #352f24;
+  --on-secondary: #f2ece1;
+  --accent: #d3a46a;
+  --accent-soft: #2a2216;
+  --on-accent: #17150f;
+  --destructive: #e5776d;
+  --destructive-soft: #2b1512;
+  --success: #86b08e;
+  --success-soft: #17231a;
+  --warning: #d9a441;
+  --warning-soft: #2a2109;
+  --info: #8fb0d6;
+  --info-soft: #14202e;
+}

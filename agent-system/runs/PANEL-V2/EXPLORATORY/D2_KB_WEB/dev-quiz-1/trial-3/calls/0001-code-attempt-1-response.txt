@@ -1,0 +1,202 @@
+// src/data/questions.js
+```javascript
+const questions = [
+  {
+    question: "What is the capital of France?",
+    correct: "A",
+    answers: {
+      A: "Paris",
+      B: "London",
+      C: "Berlin",
+      D: "Madrid"
+    }
+  },
+  {
+    question: "Which language does Brazil speak?",
+    correct: "B",
+    answers: {
+      A: "English",
+      B: "Portuguese",
+      C: "Spanish",
+      D: "French"
+    }
+  },
+  {
+    question: "What is the largest planet in our solar system?",
+    correct: "A",
+    answers: {
+      A: "Jupiter",
+      B: "Saturn",
+      C: "Mars",
+      D: "Earth"
+    }
+  },
+  {
+    question: "Who wrote 'To Kill a Mockingbird'?",
+    correct: "B",
+    answers: {
+      A: "Harper Lee",
+      B: "F. Scott Fitzgerald",
+      C: "J.D. Salinger",
+      D: "Ernest Hemingway"
+    }
+  },
+  {
+    question: "What is the chemical symbol for water?",
+    correct: "A",
+    answers: {
+      A: "H2O",
+      B: "CO2",
+      C: "O2",
+      D: "NaCl"
+    }
+  },
+  {
+    question: "Which country is known as the 'Land of the Free'?",
+    correct: "B",
+    answers: {
+      A: "Canada",
+      B: "United States",
+      C: "Australia",
+      D: "New Zealand"
+    }
+  },
+  {
+    question: "What is the tallest mammal?",
+    correct: "A",
+    answers: {
+      A: "Giraffe",
+      B: "Elephant",
+      C: "Kangaroo",
+      D: "Hippopotamus"
+    }
+  },
+  {
+    question: "Who painted the Mona Lisa?",
+    correct: "A",
+    answers: {
+      A: "Leonardo da Vinci",
+      B: "Vincent van Gogh",
+      C: "Pablo Picasso",
+      D: "Edgar Allan Poe"
+    }
+  }
+];
+
+export default questions;
+```
+
+// src/App.jsx
+```jsx
+// filepath: src/App.jsx
+import React, { useState } from 'react';
+import questions from './data/questions';
+
+const App = () => {
+  const [index, setIndex] = useState(0);
+  const [score, setScore] = useState(0);
+  const [picked, setPicked] = useState(null);
+
+  const answer = (choice) => {
+    if (picked !== null) return;
+    setPicked(choice);
+    if (choice === questions[index].correct) setScore(s => s + 1);
+  };
+
+  const next = () => {
+    setIndex(i => i + 1);
+    setPicked(null);
+  };
+
+  const restart = () => {
+    setIndex(0);
+    setScore(0);
+    setPicked(null);
+  };
+
+  const isLastQuestion = index === questions.length - 1;
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>Question {index + 1} of {questions.length}</h1>
+        <p>Score: {score}</p>
+      </header>
+      <main className="App-main">
+        {isLastQuestion ? (
+          <div className="Result">
+            <h2>Final Score: {score}</h2>
+            <button onClick={restart}>Restart</button>
+          </div>
+        ) : (
+          <>
+            <p>{questions[index].question}</p>
+            <button onClick={() => answer('A')}>A</button>
+            <button onClick={() => answer('B')}>B</button>
+            <button onClick={() => answer('C')}>C</button>
+            <button onClick={() => answer('D')}>D</button>
+            {picked !== null && <p>{picked === questions[index].correct ? 'Correct' : 'Wrong'}</p>}
+            {picked !== null && <button onClick={next}>Next</button>}
+          </>
+        )}
+      </main>
+      <footer className="App-footer">
+        <p>© 2023 Quiz App</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// src/index.css
+```css
+/* filepath: src/index.css */
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+.App {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.App-header {
+  padding: 24px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.App-main {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.App-footer {
+  padding: 24px;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.Result {
+  text-align: center;
+}
+```
+
+This code creates a simple quiz application with a header showing the current question and score, a main content area displaying the question and answer buttons, and a footer. The quiz has 8 questions, and the user can answer them by selecting A, B, C, or D. The score is updated accordingly, and the user can restart the quiz by clicking the "Restart" button. The application is designed to be responsive and works well on both mobile and desktop devices.

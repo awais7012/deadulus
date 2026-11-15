@@ -1,0 +1,3 @@
+const bookings = [];
+
+export { bookings };

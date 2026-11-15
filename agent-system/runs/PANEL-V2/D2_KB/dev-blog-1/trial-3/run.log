@@ -1,0 +1,10 @@
+[0001      31ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_KB mechanics_only=False
+[0002      31ms router     ctx-main   -       ] router_decision: site_type=blog playbooks=['site-generic', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state'] matched=['blog', 'post', 'posts']
+[0003      32ms controller ctx-main   start   ] note
+[0004      41ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      41ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006  196804ms coder      ctx-main   code    ] model_call_end: call=0001 in=2900 out=2076 done=stop 196749ms est_err=-319
+[0007  205157ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0008  208297ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3138ms
+[0009  212552ms controller ctx-main   final   ] smoke_result: score=7/9 nf=0
+[0010  212559ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None

@@ -1,0 +1,176 @@
+// filepath: src/data/questions.js
+```javascript
+const questions = [
+  {
+    id: 1,
+    question: "What is the capital of France?",
+    answers: ["A) London", "B) Paris", "C) Berlin", "D) Madrid"],
+    correct: "B) Paris"
+  },
+  {
+    id: 2,
+    question: "Which programming language is often used for web development?",
+    answers: ["A) Java", "B) Python", "C) JavaScript", "D) C++"],
+    correct: "C) JavaScript"
+  },
+  {
+    id: 3,
+    question: "What is the largest planet in our solar system?",
+    answers: ["A) Earth", "B) Mars", "C) Jupiter", "D) Saturn"],
+    correct: "C) Jupiter"
+  },
+  {
+    id: 4,
+    question: "Which of the following is not a type of SQL database?",
+    answers: ["A) MySQL", "B) PostgreSQL", "C) MongoDB", "D) Oracle"],
+    correct: "C) MongoDB"
+  },
+  {
+    id: 5,
+    question: "What is the chemical symbol for water?",
+    answers: ["A) H2O", "B) CO2", "C) O2", "D) N2"],
+    correct: "A) H2O"
+  },
+  {
+    id: 6,
+    question: "Which of the following is a front-end framework?",
+    answers: ["A) Django", "B) React", "C) Flask", "D) Ruby on Rails"],
+    correct: "B) React"
+  },
+  {
+    id: 7,
+    question: "What is the largest desert in the world?",
+    answers: ["A) Sahara", "B) Gobi", "C) Amazon", "D) Arctic"],
+    correct: "A) Sahara"
+  },
+  {
+    id: 8,
+    question: "Which of the following is not a programming language?",
+    answers: ["A) Python", "B) Java", "C) HTML", "D) C++"],
+    correct: "C) HTML"
+  }
+];
+
+export default questions;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import questions from './data/questions';
+
+const App = () => {
+  const [index, setIndex] = useState(0);
+  const [score, setScore] = useState(0);
+  const [picked, setPicked] = useState(null);
+
+  const question = questions[index];
+
+  const answer = (choice) => {
+    if (picked !== null) return;
+    setPicked(choice);
+    if (choice === question.correct) setScore(s => s + 1);
+  };
+
+  const next = () => {
+    setIndex(i => i + 1);
+    setPicked(null);
+  };
+
+  const restart = () => {
+    setIndex(0);
+    setScore(0);
+    setPicked(null);
+  };
+
+  const isLastQuestion = index === questions.length - 1;
+
+  return (
+    <div className="App">
+      <header>
+        <h1>Question {index + 1} of {questions.length}</h1>
+        <p>Score: {score}</p>
+      </header>
+      <main>
+        {picked !== null ? (
+          <div>
+            <p>{picked === question.correct ? 'Correct' : 'Wrong'}</p>
+            <button onClick={next}>Next</button>
+          </div>
+        ) : (
+          <div>
+            <p>{question.question}</p>
+            <button onClick={() => answer('A')}>A</button>
+            <button onClick={() => answer('B')}>B</button>
+            <button onClick={() => answer('C')}>C</button>
+            <button onClick={() => answer('D')}>D</button>
+          </div>
+        )}
+      </main>
+      {isLastQuestion && (
+        <footer>
+          <p>Final Score: {score}</p>
+          <button onClick={restart}>Restart</button>
+        </footer>
+      )}
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+.App {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  padding: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+main {
+  text-align: center;
+}
+
+button {
+  padding: 8px 16px;
+  margin: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:active {
+  background-color: var(--primary);
+}
+
+footer {
+  text-align: center;
+  margin-top: 24px;
+}
+```

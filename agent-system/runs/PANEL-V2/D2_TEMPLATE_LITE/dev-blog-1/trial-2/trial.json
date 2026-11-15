@@ -1,0 +1,93 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "dev-blog-1",
+  "prompt_type": "react",
+  "prompt_sha256": "4cc9fbb28f3d6c818ce035b51a0827fedcdd8a27cccb69b79c4dfd0db1b074c7",
+  "trial": 2,
+  "seed": 2,
+  "attempts_used": 1,
+  "passed": false,
+  "outcome": "FAIL",
+  "flagged": true,
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": true,
+      "stage": "ok",
+      "done_reason": "stop",
+      "eval_count": 3225,
+      "prompt_eval_count": 2302,
+      "wall_seconds": 450.995,
+      "extraction_ok": true,
+      "files": [
+        "src/data.js",
+        "src/App.jsx",
+        "src/index.css"
+      ],
+      "ollama_version": "0.40.15"
+    }
+  ],
+  "finished_at": "2026-11-15T17:42:11.701+00:00",
+  "experiment": "daedalus-agent",
+  "arm": "D2_TEMPLATE_LITE",
+  "task_id": "dev-blog-1",
+  "status": "FAIL",
+  "failure_stage": "gate",
+  "flags": {
+    "mechanics_only": false
+  },
+  "ollama_version": "0.40.15",
+  "tokens": {
+    "in": 2302,
+    "out": 3225
+  },
+  "wall_seconds": 468.296,
+  "gate": {
+    "template_default_flagged": null,
+    "stage": "gate"
+  },
+  "site_type": "blog",
+  "playbooks": [
+    "site-generic",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state"
+  ],
+  "set": "dev",
+  "generation_mode": "oneshot",
+  "repair_mode": "file_rewrite",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "valid": false,
+  "smoke_score": 3,
+  "smoke_applicable": 5,
+  "smoke_fraction": 0.6,
+  "smoke_pass": false,
+  "smoke_not_found": 0,
+  "smoke_error": null,
+  "template_discipline": {
+    "tamper": [],
+    "extra_writes": [
+      "src/data.js"
+    ],
+    "tamper_count": 0,
+    "extra_count": 1,
+    "overlay_digest": "fa92bed48069af3ed1fe0af6c1b2a3b2e3aae0dc73fca50b87ee416aab51c5f0"
+  },
+  "model_calls": 1,
+  "tool_actions": 0,
+  "repair_rounds": 0,
+  "rollbacks": 0,
+  "finished": true,
+  "ollama_version_pin": "0.40.15",
+  "trace": "trace.jsonl",
+  "summary": "summary.json"
+}

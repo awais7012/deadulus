@@ -1,95 +1,168 @@
-# Stage 18 panel — execution record
+# Stage 18 panel — results (panel-freeze v2)
 
-**The panel did not complete and no result is claimed.** It was started under the researcher's
-authorization (amendment 2, all freeze gates passed) and **stopped after 6 cells** by a configuration
-defect in the two template arms. This document records exactly what ran, what it shows, why it was
-stopped, and what must happen before it can restart. The full account is
-`docs/EXPERIMENT_FREEZE_AUDIT.md` §8.
+**The full 60-cell panel ran.** Under the pre-registered decision rule, **A1 stays**.
 
-## 1. Outcome in one line
+One result must be read with care and is stated first because it limits what this panel can claim: the
+two component-sheet arms ended **0/12 valid**, but **half of their failures are caused by a checker rule,
+not by the model** (§6). Hypotheses H2 and H3 are therefore **not testable** from this panel. H1 is tested
+cleanly and is **negative**.
 
-**NO RESULT.** The frozen design remains valid; the execution of two of the four primary arms is
-blocked because the project those arms are handed does not contain the component library their
-instruction sheet tells them to import. One environment fix plus a re-freeze is required.
+---
 
-## 2. What ran (6 cells of 60)
+## 1. What ran
 
-| arm | task | trial | status | passed | smoke | failure stage |
-|---|---|---|---|---|---|---|
-| `A1` | `dev-booking-1` | 1 | PASS | True | 6/8 | — |
-| `A1` | `dev-booking-1` | 2 | PASS | True | 5/8 | — |
-| `A1` | `dev-booking-1` | 3 | PASS | True | 6/8 | — |
-| `D2_KB` | `dev-booking-1` | 1 | PASS | True | 6/8 | — |
-| `D2_TEMPLATE_LITE` | `dev-booking-1` | 1 | FAIL | False | 3/5 | **build** |
-| `D2_KB_TEMPLATE_LITE` | `dev-booking-1` | 1 | FAIL | False | 3/5 | **build** |
-
-Preserved, excluded from any analysis:
-
-* `*.config-invalid-1` (2 cells) — completed runs whose failure is a configuration artefact (§3).
-* `*.crashed-infra-1` (9 cells) — crashed on `unknown trace event type 'd2_exposure'` before the fix
-  (§4); preserved, not counted.
-* `D2_KB/dev-booking-1/trial-2.interrupted-1` — in flight when the panel was stopped.
-
-The four PASS cells are valid runs but were produced under the pre-fix manifest; they must be re-run with
-the rest after the fix so that every cell of the panel records one identical configuration.
-
-## 3. The blocker (root cause, with evidence)
-
-The component sheet handed to `D2_TEMPLATE_LITE` and `D2_KB_TEMPLATE_LITE` opens with:
-
-> COMPONENT LIBRARY — 12 components are available for this task. Import them from `@/components/ui`. Use
-> the documented props and variants; the library is protected (do not edit it). Build anything else you
-> need under `src/components/generated/`.
-
-But `_single_shot` prepares **every** arm's project from the same baseline template:
-
-| evidence | value |
+| item | value |
 |---|---|
-| template used | `runner/.cache/vite-react` |
-| its `src/` | `App.css`, `App.jsx`, `assets/`, `index.css`, `main.jsx` |
-| `src/components/` | **absent** |
-| `@` alias in its `vite.config.js` | **absent** |
-| the library that would satisfy the sheet | `daedalus-starter/` (63 components, 10 protected files, `ui/`, `shared/`, `generated/`) — not given to any arm |
-| prompt check | `@/components/ui` appears 0× in `A1`'s and `D2_KB`'s requests, **1×** in `D2_TEMPLATE_LITE`'s |
+| freeze | `PANEL-FREEZE.json` v2, sha256 `ff518ccbfcd27d8b6b866ae2765552e5ab757435992fa937a2f163dfba0a4602` (supersedes v1 `8335fad4…`) |
+| cells | **48 primary + 12 exploratory = 60**, all completed |
+| primary arms | `A1` → `D2_KB` → `D2_TEMPLATE_LITE` → `D2_KB_TEMPLATE_LITE` (order fixed within each task/trial block by `--arms`) |
+| exploratory arm | `D2_KB_WEB` through `--exploratory` (isolated path) |
+| results roots | `agent-system/runs/PANEL-V2/` and `agent-system/runs/PANEL-V2/EXPLORATORY/` |
+| model | `qwen2.5-coder:7b`, Ollama 0.40.15, temperature 0.2, `num_ctx` 12288, seed = trial number |
+| protocol | `--cooldown 20 --max-minutes 120 --resume`; one graceful pause at 120 min; no mid-panel changes |
+| panel v1 | aborted at cell 6 (template arms lacked the library); its cells are preserved and used in **no** analysis (§9, `STAGE18-PANEL-V1-INCIDENT.md`) |
 
-An arm told to import a library that does not exist cannot build, so both FAILs carry **no information
-about the component sheet**. `A1` and `D2_KB` do not reference the library and are unaffected.
+Execution ran in three windows: 25 cells, then 23 more after the 120-minute pause, then the 12
+exploratory cells. No checker, KB entry, prompt, arm or threshold was changed once the first cell ran.
 
-## 4. Why the panel was stopped instead of patched
+## 2. Primary results (48 cells)
 
-The registered treatment for the template arms is *A1 + the improved protected component library* (with
-the limited sheet), and `D2_KB_TEMPLATE_LITE` is defined as the sheet **plus** that same environment. The
-fix — preparing those arms' project from the starter — changes **what those arms receive**, i.e. the
-intervention, and the authorization forbids changing arms, checkers, KB or prompts once the panel is
-running. It also changes a variable a reviewer must see in the frozen manifest. So the panel stops and
-the decision goes back to the researcher.
+Scoring is the registered one: a cell is **invalid = 0**; a valid cell scores its `smoke_fraction`.
 
-## 5. Documented infrastructure failure (fixed in place)
+| arm | n | valid | **mean** | median | min | max | by task (booking / dashboard / blog / quiz) |
+|---|---|---|---|---|---|---|---|
+| **A1** | 12 | **12** | **0.779** | 0.83 | 0.44 | 1.00 | 0.71 / 0.67 / 0.89 / 0.85 |
+| `D2_KB` | 12 | 10 | **0.552** | 0.61 | 0.00 | 0.78 | 0.71 / 0.52 / 0.76 / 0.22 |
+| `D2_TEMPLATE_LITE` | 12 | 0 | **0.000** | 0.00 | 0.00 | 0.00 | 0.00 / 0.00 / 0.00 / 0.00 |
+| `D2_KB_TEMPLATE_LITE` | 12 | 0 | **0.000** | 0.00 | 0.00 | 0.00 | 0.00 / 0.00 / 0.00 / 0.00 |
 
-Nine of the first cells crashed with `ValueError: unknown trace event type 'd2_exposure'`. The trace
-schema's event enum is frozen **and is part of each run's config hash**, so adding the type would have
-put the D2 runs under a different config hash from A1's completed runs. It was fixed by emitting the
-exposure as an existing `note` event (`message="d2_exposure"`) — no schema change, no config-hash
-divergence — and one cell was re-run to verify (PASS). This is the one change made after the freeze was
-committed, and it is recorded here and in the audit. `arms.py` therefore differs from the `arms_py_sha256` recorded in
-`PANEL-FREEZE.json`:
+## 3. The six registered conditions (addendum 12 §5)
 
-* manifest (arms.py as frozen): `a8b7bb502968270a7b0027d0aa8c8b32f33a76ffae795f640b0f0406fe776274`
-* current (arms.py with the `note` fix): `4ec5f8074d5793d1953ce83644209ea34cc33b0a7bf1024e70d3171b236dc789`
+| arm | c1 mean ≥ A1+0.05 | c2 valid ≥ A1−1 | c3 no task < A1−0.10 | c4 discipline | c5 no infra failure | c6 ≥ A1 on 3/4 tasks | **passes** |
+|---|---|---|---|---|---|---|---|
+| `D2_KB` | ✗ | ✗ | ✗ | ✓ (max context 1013 ≤ 1600) | ✓ | ✗ | **no** |
+| `D2_TEMPLATE_LITE` | ✗ | ✗ | ✗ | ✓ (0 tamper) | ✓ | ✗ | **no** |
+| `D2_KB_TEMPLATE_LITE` | ✗ | ✗ | ✗ | ✓ (0 tamper) | ✓ | ✗ | **no** |
 
-The manifest itself and its checksum (`8335fad4…`) are unchanged, and the divergence is recorded rather
-than hidden; the re-freeze in §6 will capture the fixed file.
+**Decision: no arm passes, so A1 stays** — exactly the registered outcome when nothing clears the bar.
 
-## 6. What must happen before a restart
+### Descriptive bootstrap (10 000 resamples, seed 20261115; **not** a decision input)
 
-1. **Approval** of the environment fix (prepare the project from `daedalus-starter` for
-   `D2_TEMPLATE_LITE` and `D2_KB_TEMPLATE_LITE` only; `A1`, `D2_KB`, `D2_KB_WEB` keep
-   `runner/.cache/vite-react`), *or* an approved alternative: rewrite the sheet as a specification to
-   build rather than an import list. Both change the intervention and need the researcher's decision.
-2. **Re-freeze**: `PANEL-FREEZE.json` gains the project-template variable and its hashes; the checksum
-   changes; the gate checks re-run.
-3. **Re-run all 60 cells** under that single manifest, including the four cells already completed, so no
-   cell is mixed across configurations. The preserved `*.config-invalid-1`, `*.crashed-infra-1` and
-   `*.interrupted-1` directories stay as evidence and are never counted.
-4. No other change: the KB, retrieval, renderer, prompts, checkers, tasks, seeds, thresholds and the
-   registered decision rule stay exactly as frozen.
+| arm | 95 % CI of the mean |
+|---|---|
+| A1 | 0.697 – 0.850 |
+| `D2_KB` | 0.385 – 0.686 |
+| `D2_TEMPLATE_LITE` | 0.000 – 0.000 |
+| `D2_KB_TEMPLATE_LITE` | 0.000 – 0.000 |
+| `D2_KB_WEB` (exploratory) | 0.509 – 0.792 |
+
+## 4. What the numbers say, arm by arm
+
+**H1 — retrieved knowledge (`D2_KB`): tested, negative.** 10/12 valid at 0.552 against A1's 12/12 at
+0.779. The loss is not uniform: booking is unchanged (0.71 vs 0.71), dashboard and blog drop about 0.15
+and 0.13, and **quiz collapses to 0.22**. Two cells failed at `build`. With five retrieved entries of
+generic engineering advice the model did not improve; on the quiz task the injected rules coincided with
+its worst output. This continues the pattern the earlier arms showed: extra context is not free for a
+7B model.
+
+**H2/H3 — the component sheet (`D2_TEMPLATE_LITE`, `D2_KB_TEMPLATE_LITE`): not interpretable.** Both are
+0/12, but the failures split into two causes and only one is the model (§6). Under the pre-registration
+this counts as a failure and is reported as one — but it is **not evidence that the sheet hurts**, and it
+must not be described as such.
+
+**Exploratory `D2_KB_WEB` (12 cells, reported separately, never eligible for selection):** 11/12 valid at
+0.664 — above `D2_KB` (0.552), below A1 (0.779). It is the same arm plus the four `dev_tuned` genre
+entries, so its direction is mildly positive against its own base and still below the baseline, with
+n = 12 and no registered inferential test. It does not change the decision.
+
+## 5. Per-cell detail
+
+The full per-cell table (verdicts, score, failure stage, knowledge tokens, components shown) is in
+`logs/panel-analysis.json`, regenerated by `evaluation_agent/panel_analysis.py`. All 48 primary cells are
+present, and the exploratory 12 are under `exploratory`.
+
+## 6. Failure taxonomy — and the checker gap that limits H2/H3
+
+Every failing cell's first error was classified:
+
+| arm | valid | alias-rule artefact | model: used a library component without importing it | model: other (build / object-as-child) |
+|---|---|---|---|---|
+| `D2_TEMPLATE_LITE` | 0 | **7** | 4 | 1 |
+| `D2_KB_TEMPLATE_LITE` | 0 | **6** | 5 | 1 |
+| `D2_KB` | 10 | 0 | — | 2 (build) |
+| A1 | 12 | 0 | — | 0 |
+
+**The artefact.** The failing message is
+`src/main.jsx: forbidden import '@/components/shared/hooks.jsx'` — and `src/main.jsx` is the
+**environment's own entry file**, not the model's code. `daedalus_agent/checks.py::forbidden_imports`
+allows only `react` / `react-dom` as bare specifiers, so the project's own `@` alias is treated as an
+external package. That rule predates the library. Consequences:
+
+1. the overlay's entry (which wires `ErrorBoundary` and `ToastProvider`) violates it by itself, so 13
+   cells were invalidated by the environment;
+2. **every** run whose `src/App.jsx` imports `@/components/ui` — i.e. every run that follows the sheet —
+   would be flagged by the same rule, so *no* template-arm run could have been valid in this panel;
+3. the check runs in the **final** validation (`checks.check_project`), not in the per-attempt
+   `runner.check_react` loop, which is why some cells show a model error first and others the rule
+   violation.
+
+**Why the mandatory pipeline test missed it.** `arm_pipeline_fixtures.py` exercised each arm's
+preparation → extraction → restore → `runner.check_react` → the nine checks. `runner.check_react` does
+build + gate + runtime but **not** the forbidden-import rule, and the test never called
+`checks.check_project`, the path the run's finalisation uses. The fixtures showed 9/9 while real runs
+could not pass. That is a gap in my own gate, recorded rather than glossed.
+
+**Why it was not fixed mid-panel.** The panel brief forbids changing checkers, KB, prompts or arms once
+execution starts, and allowing `@/` in `forbidden_imports` is a checker change. The panel therefore
+finished under the frozen rule and the limitation is reported.
+
+## 7. What would make H2/H3 testable
+
+One change, and it needs a new pre-registration rather than a mid-panel edit: treat a project-internal
+alias (`@/…`) as a relative import in `forbidden_imports` — and, for robustness, wire the overlay's entry
+with relative paths so the environment itself never depends on the alias. Then re-run the two
+template-arm conditions (24 cells) under the unchanged decision rule and thresholds; the other arms'
+results stand as they are.
+
+## 8. Blind visual pack
+
+`logs/blind-packs/panel-v2/` — screenshots at 375 px and 1280 px for every finished run, shuffled ids,
+with a private `KEY.json` that is not part of any analysis. A presentation aid, not a decision input
+(addendum 12 §6).
+
+## 9. Panel v1 incident (recap)
+
+Panel v1 froze the same design and was aborted at cell 6: the template arms' projects did not contain the
+library their sheet instructs them to import, so both failed at `failure_stage=build` for a configuration
+reason — no result. Its manifest and checksum are preserved in `evaluation_agent/frozen-panel-v1/`, its
+cells under `agent-system/runs/` (4 completed plus `*.crashed-infra-1`, `*.config-invalid-1`,
+`*.interrupted-1`), and the narrative in `STAGE18-PANEL-V1-INCIDENT.md`; none of it is used here. The
+correction (library overlay, per-arm environment, tamper rule) is documented in
+`docs/TEMPLATE_ARM_ENVIRONMENT_CORRECTION_AUDIT.md`.
+
+## 10. Limitations
+
+1. **H2/H3 are untested**, for the checker reason in §6 — the 0.000 means are a rule artefact as much as
+   a model result.
+2. H1 is a clean comparison on the same 12 cells for both arms; it is negative.
+3. The panel is small: 3 trials per task, one model, one machine; the bootstrap CI is descriptive.
+4. The exploratory arm is n = 12 with no registered inferential test.
+5. S2 (landmarks) favours arms whose components render landmarks — disclosed in addendum 12; in this
+   panel A1's hand-written pages passed S2 on every cell, so the bias decided nothing.
+6. The template treatment is "sheet + access to this library", not the wording alone
+   (`docs/TEMPLATE_ARM_ENVIRONMENT_CORRECTION_AUDIT.md` §8).
+
+## 11. Decision
+
+> **A1 remains the configuration for the test phase.** No D2 arm cleared the pre-registered conditions.
+> This is a decision about *these arms as implemented*; it is **not** evidence that the component sheet
+> is harmful, because that arm could not be measured (§6).
+
+## 12. Reproduce
+
+```bash
+python3 evaluation_agent/panel_analysis.py       # per-cell table, six conditions, bootstrap CI
+jq '.arms, .conditions, .bootstrap' logs/panel-analysis.json
+python3 evaluation_agent/blind_pack.py --glob 'agent-system/runs/PANEL-V2/*/*/trial-*/final/dist' \
+    --out logs/blind-packs/panel-v2
+```

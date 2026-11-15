@@ -1,0 +1,99 @@
+The error you're encountering is due to the use of `clamp` in the CSS, which is not supported by the `lightningcss` minifier used by Vite. To fix this, you can replace the `clamp` function with a fallback value that works in all browsers.
+
+Here's the updated `src/index.css` file:
+
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-32: 32px;
+  --space-64: 64px;
+  --space-128: 128px;
+  --font-size-16: 16px;
+  --font-size-14: 14px;
+  --font-size-2rem: 2rem;
+  --font-size-1.5rem: 1.5rem;
+  --font-size-1.125rem: 1.125rem;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  padding: var(--space-64);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.main {
+  flex: 1;
+  padding: var(--space-64);
+  background-color: var(--surface);
+}
+
+.question {
+  margin-bottom: var(--space-32);
+}
+
+.answers button {
+  display: block;
+  width: 100%;
+  padding: var(--space-16);
+  margin-bottom: var(--space-16);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--space-8);
+  cursor: pointer;
+}
+
+.answers button:hover {
+  background-color: var(--primary-hover);
+}
+
+.result {
+  text-align: center;
+}
+
+.result h2 {
+  margin-bottom: var(--space-16);
+}
+
+.result p {
+  margin-bottom: var(--space-32);
+}
+
+.footer {
+  padding: var(--space-64);
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  .header, .main, .footer {
+    padding: var(--space-40);
+  }
+}
+```
+
+In this updated file, I've replaced the `clamp` function with a fallback value that works in all browsers. This should resolve the error you're encountering.

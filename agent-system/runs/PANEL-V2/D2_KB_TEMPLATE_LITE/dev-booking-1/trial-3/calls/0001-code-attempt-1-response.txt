@@ -1,0 +1,315 @@
+// filepath: src/data.js
+```javascript
+export const services = [
+  { value: 'haircut', label: 'Haircut' },
+  { value: 'shave', label: 'Shave' },
+  { value: 'colour', label: 'Colour' }
+];
+```
+
+// filepath: src/components/ui/BookingForm.jsx
+```jsx
+import { useState } from 'react';
+import { Button, Input, Select } from '@/components/ui';
+
+const BookingForm = ({ onBook }) => {
+  const [name, setName] = useState('');
+  const [date, setDate] = useState('');
+  const [time, setTime] = useState('');
+  const [service, setService] = useState('');
+  const [errors, setErrors] = useState({});
+
+  const validate = () => {
+    const newErrors = {};
+    if (!name.trim()) newErrors.name = 'Name is required';
+    return newErrors;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const errors = validate();
+    if (Object.keys(errors).length === 0) {
+      onBook({ name, date, time, service });
+      setName('');
+      setDate('');
+      setTime('');
+      setService('');
+    } else {
+      setErrors(errors);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <Stack gap={4}>
+        <Input
+          label="Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          error={errors.name}
+        />
+        <Input
+          label="Date"
+          type="date"
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+        />
+        <Select
+          label="Time"
+          options={[
+            { value: '09:00', label: '09:00' },
+            { value: '10:00', label: '10:00' },
+            { value: '11:00', label: '11:00' },
+            { value: '13:00', label: '13:00' }
+          ]}
+          value={time}
+          onChange={(e) => setTime(e.target.value)}
+        />
+        <Select
+          label="Service"
+          options={services}
+          value={service}
+          onChange={(e) => setService(e.target.value)}
+        />
+        <Button type="submit" variant="primary">
+          Book
+        </Button>
+      </Stack>
+    </form>
+  );
+};
+
+export default BookingForm;
+```
+
+// filepath: src/components/ui/BookingList.jsx
+```jsx
+import { useState } from 'react';
+import { Button } from '@/components/ui';
+
+const BookingList = ({ bookings, onRemove }) => {
+  const [filter, setFilter] = useState('');
+
+  const filteredBookings = bookings.filter((booking) =>
+    booking.name.toLowerCase().includes(filter.toLowerCase())
+  );
+
+  return (
+    <Stack gap={4}>
+      <SearchInput
+        value={filter}
+        onChange={(e) => setFilter(e.target.value)}
+        placeholder="Search by name"
+      />
+      {filteredBookings.length > 0 ? (
+        <Grid min={16} gap={6}>
+          {filteredBookings.map((booking) => (
+            <Card key={booking.id} variant="default">
+              <Stack gap={2}>
+                <Stack gap={1}>
+                  <h3>{booking.name}</h3>
+                  <p>{booking.date}</p>
+                  <p>{booking.time}</p>
+                  <p>{booking.service}</p>
+                </Stack>
+                <Button
+                  variant="destructive"
+                  onClick={() => onRemove(booking.id)}
+                >
+                  Cancel
+                </Button>
+              </Stack>
+            </Card>
+          ))}
+        </Grid>
+      ) : (
+        <EmptyState
+          title="No bookings yet"
+          description="Bookings you create will appear here."
+        />
+      )}
+    </Stack>
+  );
+};
+
+export default BookingList;
+```
+
+// filepath: src/components/ui/EmptyState.jsx
+```jsx
+import { Icon } from '@/components/ui';
+
+const EmptyState = ({ title, description, action }) => (
+  <Stack gap={4} align="center">
+    <Icon name="empty" size={40} />
+    <h3>{title}</h3>
+    <p>{description}</p>
+    {action && <Button>{action}</Button>}
+  </Stack>
+);
+
+export default EmptyState;
+```
+
+// filepath: src/App.jsx
+```jsx
+import { useState } from 'react';
+import { Container, Section, Stack } from '@/components/ui';
+import BookingForm from './components/ui/BookingForm';
+import BookingList from './components/ui/BookingList';
+import { services } from './data';
+
+const App = () => {
+  const [bookings, setBookings] = useState([]);
+
+  const addBooking = (booking) => {
+    setBookings([...bookings, { ...booking, id: Date.now() }]);
+  };
+
+  const removeBooking = (id) => {
+    setBookings(bookings.filter((booking) => booking.id !== id));
+  };
+
+  return (
+    <Container width="lg">
+      <Section size="normal" id="bookings">
+        <h1>Bookings: {bookings.length}</h1>
+        <BookingForm onBook={addBooking} />
+        <BookingList bookings={bookings} onRemove={removeBooking} />
+      </Section>
+    </Container>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.section {
+  padding: 64px 0;
+}
+
+.section--normal {
+  padding: 40px 0;
+}
+
+.section__heading {
+  margin-bottom: 24px;
+}
+
+.section__content {
+  margin-bottom: 40px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stack--divide {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 6px;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: var(--primary-hover);
+}
+
+.button--secondary {
+  background-color: transparent;
+  color: var(--text);
+}
+
+.button--outline {
+  border: 1px solid var(--text);
+  background-color: transparent;
+}
+
+.button--destructive {
+  background-color: var(--danger);
+  color: white;
+}
+
+.button--destructive:hover {
+  background-color: var(--danger-hover);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+.empty {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+```

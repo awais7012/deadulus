@@ -1,0 +1,286 @@
+// filepath: src/index.css
+```css
+:root {
+  --bg: #FAF6F1;
+  --surface: #FFFFFF;
+  --text: #2B1D14;
+  --muted: #7A6656;
+  --border: #E8DCCB;
+  --primary: #8B5A2B;
+  --primary-hover: #734A22;
+  --accent: #D97706;
+  --danger: #B91C1C;
+  --radius: 12px;
+  --spacing: 4px;
+  --padding: 40px;
+  --max-width: 1100px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--padding);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  padding: var(--spacing);
+}
+
+nav a.active {
+  color: var(--primary);
+}
+
+.stat-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing);
+  margin: var(--spacing) 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h2 {
+  margin: 0 0 var(--spacing);
+}
+
+.stat-card p {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.chart-wrap {
+  overflow-x: auto;
+  margin: var(--spacing) 0;
+}
+
+.chart {
+  display: flex;
+  justify-content: space-between;
+  height: 100px;
+}
+
+.chart div {
+  width: 100px;
+  height: 100px;
+  background-color: var(--accent);
+  margin: 0 var(--spacing);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: var(--spacing) 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: var(--spacing);
+  border: 1px solid var(--border);
+}
+
+th {
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+th:hover {
+  background-color: var(--primary-hover);
+}
+
+th:active {
+  background-color: var(--primary);
+}
+
+th[aria-sort="ascending"]::after {
+  content: ' ▲';
+}
+
+th[aria-sort="descending"]::after {
+  content: ' ▼';
+}
+
+.no-match {
+  text-align: center;
+  padding: var(--spacing);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--spacing);
+}
+
+.empty-state h2 {
+  margin: 0 0 var(--spacing);
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+.empty-state button {
+  margin-top: var(--spacing);
+}
+```
+
+// filepath: src/data.js
+```javascript
+export const items = [
+  { id: 1, name: 'Espresso', category: 'Beverages', price: 2.5, stock: 100 },
+  { id: 2, name: 'Latte', category: 'Beverages', price: 3.0, stock: 80 },
+  { id: 3, name: 'Cappuccino', category: 'Beverages', price: 3.5, stock: 90 },
+  { id: 4, name: 'Americano', category: 'Beverages', price: 2.0, stock: 120 },
+  { id: 5, name: 'Mocha', category: 'Beverages', price: 3.2, stock: 70 },
+  { id: 6, name: 'Cafe au Lait', category: 'Beverages', price: 2.8, stock: 110 },
+  { id: 7, name: 'Croissant', category: 'Pastries', price: 2.0, stock: 150 },
+  { id: 8, name: 'Bagel', category: 'Pastries', price: 1.5, stock: 130 },
+  { id: 9, name: 'Muffin', category: 'Pastries', price: 1.8, stock: 140 },
+  { id: 10, name: 'Cookie', category: 'Pastries', price: 1.2, stock: 160 },
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState, useMemo } from 'react';
+import { items } from './data';
+
+const App = () => {
+  const [nav, setNav] = useState('Overview');
+  const [query, setQuery] = useState('');
+  const [sortKey, setSortKey] = useState('name');
+  const [sortDir, setSortDir] = useState(1);
+  const [page, setPage] = useState(1);
+  const [size, setSize] = useState(6);
+
+  const filtered = useMemo(() => {
+    return items.filter(item => item.name.toLowerCase().includes(query.toLowerCase()));
+  }, [items, query]);
+
+  const sorted = useMemo(() => {
+    return filtered.sort((a, b) => {
+      if (a[sortKey] < b[sortKey]) return -sortDir;
+      if (a[sortKey] > b[sortKey]) return sortDir;
+      return 0;
+    });
+  }, [filtered, sortKey, sortDir]);
+
+  const visible = useMemo(() => {
+    return sorted.slice((page - 1) * size, page * size);
+  }, [sorted, page, size]);
+
+  const stats = {
+    Revenue: '$10,000',
+    Orders: '500',
+    Customers: '200',
+    'Refund rate': '2%',
+  };
+
+  const chartData = [
+    { label: 'Jan', value: 1000 },
+    { label: 'Feb', value: 1200 },
+    { label: 'Mar', value: 1100 },
+    { label: 'Apr', value: 1300 },
+    { label: 'May', value: 1400 },
+    { label: 'Jun', value: 1500 },
+  ];
+
+  return (
+    <div className="container">
+      <nav>
+        <a href="#" onClick={() => setNav('Overview')} className={nav === 'Overview' ? 'active' : ''}>Overview</a>
+        <a href="#" onClick={() => setNav('Products')} className={nav === 'Products' ? 'active' : ''}>Products</a>
+        <a href="#" onClick={() => setNav('Orders')} className={nav === 'Orders' ? 'active' : ''}>Orders</a>
+      </nav>
+
+      {nav === 'Overview' && (
+        <div>
+          <div className="stat-card">
+            <h2>Revenue</h2>
+            <p>{stats.Revenue}</p>
+          </div>
+          <div className="stat-card">
+            <h2>Orders</h2>
+            <p>{stats.Orders}</p>
+          </div>
+          <div className="stat-card">
+            <h2>Customers</h2>
+            <p>{stats.Customers}</p>
+          </div>
+          <div className="stat-card">
+            <h2>Refund rate</h2>
+            <p>{stats['Refund rate']}</p>
+          </div>
+
+          <div className="chart-wrap">
+            <div className="chart">
+              {chartData.map((data, index) => (
+                <div key={index} style={{ width: `${data.value / 10}%`, backgroundColor: index % 2 ? '#D97706' : '#8B5A2B' }}></div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {nav === 'Products' && (
+        <div>
+          <input type="text" placeholder="Search products" value={query} onChange={e => setQuery(e.target.value)} />
+          <table>
+            <thead>
+              <tr>
+                <th onClick={() => setSortKey('name')}>Name</th>
+                <th onClick={() => setSortKey('category')}>Category</th>
+                <th onClick={() => setSortKey('price')}>Price</th>
+                <th onClick={() => setSortKey('stock')}>Stock</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visible.length ? (
+                visible.map(item => (
+                  <tr key={item.id}>
+                    <td>{item.name}</td>
+                    <td>{item.category}</td>
+                    <td>${item.price.toFixed(2)}</td>
+                    <td>{item.stock}</td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="4" className="no-match">No products match</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {nav === 'Orders' && (
+        <div>
+          <h2>Orders</h2>
+          <p>No orders to display</p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default App;
+```

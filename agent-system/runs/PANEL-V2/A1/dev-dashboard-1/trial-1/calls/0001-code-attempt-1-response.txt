@@ -1,0 +1,297 @@
+// filepath: src/data.js
+```javascript
+export const stats = {
+  revenue: 12000,
+  orders: 300,
+  customers: 200,
+  refundRate: 2
+};
+
+export const products = [
+  { id: 1, name: 'Espresso', category: 'Beverages', price: 3.5, stock: 100 },
+  { id: 2, name: 'Latte', category: 'Beverages', price: 4.5, stock: 150 },
+  { id: 3, name: 'Cappuccino', category: 'Beverages', price: 4.0, stock: 120 },
+  { id: 4, name: 'Americano', category: 'Beverages', price: 3.0, stock: 180 },
+  { id: 5, name: 'Mocha', category: 'Beverages', price: 4.0, stock: 110 },
+  { id: 6, name: 'Caramel Macchiato', category: 'Beverages', price: 5.0, stock: 90 }
+];
+
+export const months = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { stats, products, months } from './data.js';
+
+const App = () => {
+  const [activeSection, setActiveSection] = useState('Overview');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [sortColumn, setSortColumn] = useState(null);
+  const [sortOrder, setSortOrder] = useState(null);
+
+  const filteredProducts = products.filter(product =>
+    product.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const sortedProducts = filteredProducts.sort((a, b) => {
+    if (sortColumn === 'name') {
+      return sortOrder === 'asc' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name);
+    } else if (sortColumn === 'category') {
+      return sortOrder === 'asc' ? a.category.localeCompare(b.category) : b.category.localeCompare(a.category);
+    } else if (sortColumn === 'price') {
+      return sortOrder === 'asc' ? a.price - b.price : b.price - a.price;
+    } else if (sortColumn === 'stock') {
+      return sortOrder === 'asc' ? a.stock - b.stock : b.stock - a.stock;
+    }
+    return 0;
+  });
+
+  const handleSort = (column) => {
+    if (sortColumn === column) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortColumn(column);
+      setSortOrder('asc');
+    }
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Coffee Shop Analytics</h1>
+        <nav>
+          <button onClick={() => setActiveSection('Overview')}>Overview</button>
+          <button onClick={() => setActiveSection('Products')}>Products</button>
+          <button onClick={() => setActiveSection('Orders')}>Orders</button>
+        </nav>
+      </header>
+      <main className="main">
+        {activeSection === 'Overview' && (
+          <div className="overview">
+            <div className="stat-card">
+              <h2>Revenue</h2>
+              <p>${stats.revenue.toFixed(2)}</p>
+            </div>
+            <div className="stat-card">
+              <h2>Orders</h2>
+              <p>{stats.orders}</p>
+            </div>
+            <div className="stat-card">
+              <h2>Customers</h2>
+              <p>{stats.customers}</p>
+            </div>
+            <div className="stat-card">
+              <h2>Refund Rate</h2>
+              <p>{stats.refundRate}%</p>
+            </div>
+            <div className="chart">
+              {months.map((month, index) => (
+                <div key={index} className="bar" style={{ height: `${(stats.revenue / 6000) * 100}%` }}>
+                  {month}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+        {activeSection === 'Products' && (
+          <div className="products">
+            <input
+              type="text"
+              placeholder="Search products..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+            <table>
+              <thead>
+                <tr>
+                  <th onClick={() => handleSort('name')}>Name</th>
+                  <th onClick={() => handleSort('category')}>Category</th>
+                  <th onClick={() => handleSort('price')}>Price</th>
+                  <th onClick={() => handleSort('stock')}>Stock</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedProducts.length > 0 ? (
+                  sortedProducts.map((product) => (
+                    <tr key={product.id}>
+                      <td>{product.name}</td>
+                      <td>{product.category}</td>
+                      <td>${product.price.toFixed(2)}</td>
+                      <td>{product.stock}</td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="4">No products match</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {activeSection === 'Orders' && (
+          <div className="orders">
+            <h2>Orders</h2>
+            <p>Coming soon...</p>
+          </div>
+        )}
+      </main>
+      <footer className="footer">
+        <p>&copy; 2023 Coffee Shop Analytics</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+.app {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  background-color: var(--primary);
+  color: var(--surface);
+  padding: 2rem;
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.header nav {
+  margin-top: 1rem;
+}
+
+.header button {
+  background-color: var(--primary);
+  border: none;
+  color: var(--surface);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.header button:hover {
+  background-color: var(--primary-hover);
+}
+
+.main {
+  padding: 2rem;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.stat-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.stat-card h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.stat-card p {
+  margin: 0.5rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.chart {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+
+.bar {
+  background-color: var(--primary);
+  color: var(--surface);
+  padding: 0.5rem 0;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.products {
+  margin-top: 2rem;
+}
+
+.products input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.products table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.products th, .products td {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.products th {
+  background-color: var(--primary);
+  color: var(--surface);
+  cursor: pointer;
+}
+
+.orders {
+  margin-top: 2rem;
+}
+
+.orders h2 {
+  margin: 0;
+}
+
+.orders p {
+  margin: 1rem 0 0;
+}
+
+.footer {
+  background-color: var(--primary);
+  color: var(--surface);
+  padding: 1rem;
+  text-align: center;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+```

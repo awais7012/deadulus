@@ -1,0 +1,319 @@
+// filepath: src/data.js
+```javascript
+const data = {
+  shopName: "Caffeinated Bliss",
+  stats: {
+    revenue: 15000,
+    orders: 500,
+    customers: 300,
+    refundRate: 2
+  },
+  products: [
+    { id: 1, name: "Espresso", category: "Beverages", price: 2.5, stock: 100 },
+    { id: 2, name: "Latte", category: "Beverages", price: 3.0, stock: 150 },
+    { id: 3, name: "Cappuccino", category: "Beverages", price: 3.5, stock: 120 },
+    { id: 4, name: "Americano", category: "Beverages", price: 2.0, stock: 80 },
+    { id: 5, name: "Mocha", category: "Beverages", price: 3.5, stock: 110 },
+    { id: 6, name: "Croissant", category: "Snacks", price: 1.5, stock: 200 }
+  ]
+};
+
+export default data;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.nav a.active {
+  color: var(--primary);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  padding: 24px 0;
+}
+
+.stat-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.stat-card h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.stat-card p {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 0;
+}
+
+.chart h3 {
+  font-size: 1.125rem;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.chart div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.chart div:last-child {
+  border-bottom: none;
+}
+
+.chart div span {
+  font-size: 1rem;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.chart div div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart div div div {
+  width: 100%;
+  height: 10px;
+  background-color: var(--primary);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+}
+
+.table th, .table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.table th {
+  background-color: var(--surface);
+  font-weight: 600;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: var(--surface);
+}
+
+.table tbody tr:hover {
+  background-color: var(--primary-hover);
+}
+
+.table tbody tr:hover td {
+  color: var(--text);
+}
+
+.table tbody tr.empty {
+  text-align: center;
+  color: var(--muted);
+}
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import data from './data.js';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('Overview');
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
+  };
+
+  const handleSearchChange = (event) => {
+    setSearchTerm(event.target.value);
+  };
+
+  const filteredProducts = data.products.filter((product) =>
+    product.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const sortProducts = (key) => {
+    const sortedProducts = [...filteredProducts].sort((a, b) => {
+      if (a[key] < b[key]) return -1;
+      if (a[key] > b[key]) return 1;
+      return 0;
+    });
+    setFilteredProducts(sortedProducts);
+  };
+
+  return (
+    <div className="container">
+      <header className="header">
+        <h1>{data.shopName}</h1>
+        <nav className="nav">
+          <a href="#" onClick={() => handleTabChange('Overview')} className={activeTab === 'Overview' ? 'active' : ''}>Overview</a>
+          <a href="#" onClick={() => handleTabChange('Products')} className={activeTab === 'Products' ? 'active' : ''}>Products</a>
+          <a href="#" onClick={() => handleTabChange('Orders')} className={activeTab === 'Orders' ? 'active' : ''}>Orders</a>
+        </nav>
+      </header>
+      {activeTab === 'Overview' && (
+        <div className="stats">
+          <div className="stat-card">
+            <h2>Revenue</h2>
+            <p>${data.stats.revenue.toFixed(2)}</p>
+          </div>
+          <div className="stat-card">
+            <h2>Orders</h2>
+            <p>{data.stats.orders}</p>
+          </div>
+          <div className="stat-card">
+            <h2>Customers</h2>
+            <p>{data.stats.customers}</p>
+          </div>
+          <div className="stat-card">
+            <h2>Refund Rate</h2>
+            <p>{data.stats.refundRate}%</p>
+          </div>
+        </div>
+      )}
+      {activeTab === 'Products' && (
+        <div className="table-container">
+          <input type="text" placeholder="Search products..." value={searchTerm} onChange={handleSearchChange} />
+          <table className="table">
+            <thead>
+              <tr>
+                <th onClick={() => sortProducts('name')}>Name</th>
+                <th onClick={() => sortProducts('category')}>Category</th>
+                <th onClick={() => sortProducts('price')}>Price</th>
+                <th onClick={() => sortProducts('stock')}>Stock</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredProducts.length > 0 ? (
+                filteredProducts.map((product) => (
+                  <tr key={product.id}>
+                    <td>{product.name}</td>
+                    <td>{product.category}</td>
+                    <td>${product.price.toFixed(2)}</td>
+                    <td>{product.stock}</td>
+                  </tr>
+                ))
+              ) : (
+                <tr className="empty">
+                  <td colSpan="4">No products match</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {activeTab === 'Orders' && (
+        <div className="chart">
+          <h3>Last 6 Months</h3>
+          <div>
+            <span>Jan</span>
+            <div>
+              <div style={{ width: '20%' }}></div>
+            </div>
+          </div>
+          <div>
+            <span>Feb</span>
+            <div>
+              <div style={{ width: '30%' }}></div>
+            </div>
+          </div>
+          <div>
+            <span>Mar</span>
+            <div>
+              <div style={{ width: '25%' }}></div>
+            </div>
+          </div>
+          <div>
+            <span>Apr</span>
+            <div>
+              <div style={{ width: '35%' }}></div>
+            </div>
+          </div>
+          <div>
+            <span>May</span>
+            <div>
+              <div style={{ width: '20%' }}></div>
+            </div>
+          </div>
+          <div>
+            <span>Jun</span>
+            <div>
+              <div style={{ width: '40%' }}></div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default App;
+```

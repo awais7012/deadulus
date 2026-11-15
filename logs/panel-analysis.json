@@ -1,0 +1,190 @@
+{
+  "cells_primary": 48,
+  "cells_exploratory": 12,
+  "scoring": "invalid = 0; valid cell scores its smoke_fraction",
+  "arms": {
+    "A1": {
+      "arm": "A1",
+      "n": 12,
+      "valid": 12,
+      "mean": 0.7789,
+      "median": 0.7778,
+      "min": 0.4444,
+      "max": 1.0,
+      "by_task": {
+        "dev-booking-1": 0.7083,
+        "dev-dashboard-1": 0.6667,
+        "dev-blog-1": 0.8889,
+        "dev-quiz-1": 0.8519
+      },
+      "mean_kb_tokens": null,
+      "tamper_events": 0,
+      "infra_failures": []
+    },
+    "D2_KB": {
+      "arm": "D2_KB",
+      "n": 12,
+      "valid": 10,
+      "mean": 0.5521,
+      "median": 0.6459,
+      "min": 0.0,
+      "max": 0.7778,
+      "by_task": {
+        "dev-booking-1": 0.7083,
+        "dev-dashboard-1": 0.5185,
+        "dev-blog-1": 0.7593,
+        "dev-quiz-1": 0.2222
+      },
+      "mean_kb_tokens": 963.5,
+      "tamper_events": 0,
+      "infra_failures": []
+    },
+    "D2_TEMPLATE_LITE": {
+      "arm": "D2_TEMPLATE_LITE",
+      "n": 12,
+      "valid": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "by_task": {
+        "dev-booking-1": 0.0,
+        "dev-dashboard-1": 0.0,
+        "dev-blog-1": 0.0,
+        "dev-quiz-1": 0.0
+      },
+      "mean_kb_tokens": null,
+      "tamper_events": 0,
+      "infra_failures": []
+    },
+    "D2_KB_TEMPLATE_LITE": {
+      "arm": "D2_KB_TEMPLATE_LITE",
+      "n": 12,
+      "valid": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "by_task": {
+        "dev-booking-1": 0.0,
+        "dev-dashboard-1": 0.0,
+        "dev-blog-1": 0.0,
+        "dev-quiz-1": 0.0
+      },
+      "mean_kb_tokens": 963.5,
+      "tamper_events": 0,
+      "infra_failures": []
+    }
+  },
+  "conditions": {
+    "D2_KB": {
+      "arm": "D2_KB",
+      "mean": 0.5521,
+      "valid": 10,
+      "by_task": {
+        "dev-booking-1": 0.7083,
+        "dev-dashboard-1": 0.5185,
+        "dev-blog-1": 0.7593,
+        "dev-quiz-1": 0.2222
+      },
+      "worst_task_delta": [
+        "dev-quiz-1",
+        -0.6297
+      ],
+      "c1_mean_ge_a1_plus_005": false,
+      "c2_valid_ge_a1_minus_1": false,
+      "c3_no_task_below_a1_by_010": false,
+      "c4_discipline": true,
+      "c4_detail": "max kb_tokens 1013",
+      "c5_no_unexplained_infra": true,
+      "c6_ge_a1_on_3_of_4_tasks": false,
+      "passes": false
+    },
+    "D2_TEMPLATE_LITE": {
+      "arm": "D2_TEMPLATE_LITE",
+      "mean": 0.0,
+      "valid": 0,
+      "by_task": {
+        "dev-booking-1": 0.0,
+        "dev-dashboard-1": 0.0,
+        "dev-blog-1": 0.0,
+        "dev-quiz-1": 0.0
+      },
+      "worst_task_delta": [
+        "dev-blog-1",
+        -0.8889
+      ],
+      "c1_mean_ge_a1_plus_005": false,
+      "c2_valid_ge_a1_minus_1": false,
+      "c3_no_task_below_a1_by_010": false,
+      "c4_discipline": true,
+      "c4_detail": "tamper events 0",
+      "c5_no_unexplained_infra": true,
+      "c6_ge_a1_on_3_of_4_tasks": false,
+      "passes": false
+    },
+    "D2_KB_TEMPLATE_LITE": {
+      "arm": "D2_KB_TEMPLATE_LITE",
+      "mean": 0.0,
+      "valid": 0,
+      "by_task": {
+        "dev-booking-1": 0.0,
+        "dev-dashboard-1": 0.0,
+        "dev-blog-1": 0.0,
+        "dev-quiz-1": 0.0
+      },
+      "worst_task_delta": [
+        "dev-blog-1",
+        -0.8889
+      ],
+      "c1_mean_ge_a1_plus_005": false,
+      "c2_valid_ge_a1_minus_1": false,
+      "c3_no_task_below_a1_by_010": false,
+      "c4_discipline": true,
+      "c4_detail": "tamper events 0",
+      "c5_no_unexplained_infra": true,
+      "c6_ge_a1_on_3_of_4_tasks": false,
+      "passes": false
+    }
+  },
+  "bootstrap": {
+    "D2_KB": [
+      0.3854,
+      0.6864
+    ],
+    "D2_TEMPLATE_LITE": [
+      0.0,
+      0.0
+    ],
+    "D2_KB_TEMPLATE_LITE": [
+      0.0,
+      0.0
+    ],
+    "A1": [
+      0.6968,
+      0.8496
+    ],
+    "D2_KB_WEB": [
+      0.5093,
+      0.7917
+    ]
+  },
+  "exploratory": {
+    "arm": "D2_KB_WEB",
+    "n": 12,
+    "valid": 11,
+    "mean": 0.6644,
+    "median": 0.7778,
+    "min": 0.0,
+    "max": 0.8889,
+    "by_task": {
+      "dev-booking-1": 0.8426,
+      "dev-dashboard-1": 0.4074,
+      "dev-blog-1": 0.8148,
+      "dev-quiz-1": 0.5926
+    },
+    "mean_kb_tokens": 1142.2,
+    "tamper_events": 0,
+    "infra_failures": []
+  }
+}

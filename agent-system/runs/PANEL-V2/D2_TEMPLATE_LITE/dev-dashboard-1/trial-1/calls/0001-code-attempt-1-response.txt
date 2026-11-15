@@ -1,0 +1,447 @@
+// filepath: src/data.js
+```javascript
+export const stats = {
+  revenue: 12000,
+  orders: 345,
+  customers: 234,
+  refundRate: 1.5
+};
+
+export const products = [
+  { id: 1, name: 'Espresso', category: 'Beverages', price: 3.5, stock: 100 },
+  { id: 2, name: 'Latte', category: 'Beverages', price: 4.0, stock: 150 },
+  { id: 3, name: 'Cappuccino', category: 'Beverages', price: 4.5, stock: 120 },
+  { id: 4, name: 'Americano', category: 'Beverages', price: 3.0, stock: 180 },
+  { id: 5, name: 'Mocha', category: 'Beverages', price: 4.2, stock: 90 },
+  { id: 6, name: 'Croissant', category: 'Pastries', price: 2.0, stock: 200 }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { stats, products } from './data';
+import { Container, Section, Stack, Grid, Card, Button, Badge, Icon, EmptyState } from '@/components/ui';
+
+const AnalyticsDashboard = () => {
+  const [activeSection, setActiveSection] = useState('Overview');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [sortedColumn, setSortedColumn] = useState(null);
+  const [sortOrder, setSortOrder] = useState('asc');
+
+  const filteredProducts = products.filter(product =>
+    product.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const handleSort = (column) => {
+    if (sortedColumn === column) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortedColumn(column);
+      setSortOrder('asc');
+    }
+  };
+
+  const renderTable = () => {
+    if (filteredProducts.length === 0) {
+      return (
+        <EmptyState
+          title="No products match"
+          action={<Button variant="primary">Add Product</Button>}
+        />
+      );
+    }
+
+    const sortedProducts = filteredProducts.sort((a, b) => {
+      if (sortedColumn === 'name') {
+        return sortOrder === 'asc' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name);
+      } else if (sortedColumn === 'category') {
+        return sortOrder === 'asc' ? a.category.localeCompare(b.category) : b.category.localeCompare(a.category);
+      } else if (sortedColumn === 'price') {
+        return sortOrder === 'asc' ? a.price - b.price : b.price - a.price;
+      } else if (sortedColumn === 'stock') {
+        return sortOrder === 'asc' ? a.stock - b.stock : b.stock - a.stock;
+      }
+      return 0;
+    });
+
+    return (
+      <table>
+        <thead>
+          <tr>
+            <th onClick={() => handleSort('name')}>Name</th>
+            <th onClick={() => handleSort('category')}>Category</th>
+            <th onClick={() => handleSort('price')}>Price</th>
+            <th onClick={() => handleSort('stock')}>Stock</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sortedProducts.map(product => (
+            <tr key={product.id}>
+              <td>{product.name}</td>
+              <td>{product.category}</td>
+              <td>{product.price.toFixed(2)}</td>
+              <td>{product.stock}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    );
+  };
+
+  return (
+    <Container width="lg">
+      <Section size="normal" id="header">
+        <h1>Coffee Shop Analytics</h1>
+        <nav>
+          <Button
+            variant="primary"
+            onClick={() => setActiveSection('Overview')}
+            disabled={activeSection === 'Overview'}
+          >
+            Overview
+          </Button>
+          <Button
+            variant="primary"
+            onClick={() => setActiveSection('Products')}
+            disabled={activeSection === 'Products'}
+          >
+            Products
+          </Button>
+          <Button
+            variant="primary"
+            onClick={() => setActiveSection('Orders')}
+            disabled={activeSection === 'Orders'}
+          >
+            Orders
+          </Button>
+        </nav>
+      </Section>
+
+      {activeSection === 'Overview' && (
+        <Section size="normal" id="overview">
+          <Grid min={16} gap={6}>
+            <Card variant="default">
+              <h2>Revenue</h2>
+              <p>${stats.revenue.toFixed(2)}</p>
+            </Card>
+            <Card variant="default">
+              <h2>Orders</h2>
+              <p>{stats.orders}</p>
+            </Card>
+            <Card variant="default">
+              <h2>Customers</h2>
+              <p>{stats.customers}</p>
+            </Card>
+            <Card variant="default">
+              <h2>Refund Rate</h2>
+              <p>{stats.refundRate}%</p>
+            </Card>
+          </Grid>
+        </Section>
+      )}
+
+      {activeSection === 'Products' && (
+        <Section size="normal" id="products">
+          <SearchInput
+            placeholder="Search products..."
+            value={searchTerm}
+            onChange={e => setSearchTerm(e.target.value)}
+          />
+          {renderTable()}
+        </Section>
+      )}
+
+      {activeSection === 'Orders' && (
+        <Section size="normal" id="orders">
+          <h2>Orders</h2>
+          <p>Coming soon...</p>
+        </Section>
+      )}
+    </Container>
+  );
+};
+
+export default AnalyticsDashboard;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 8px;
+  border: 1px solid var(--border);
+}
+
+th {
+  background-color: var(--surface);
+  font-weight: 600;
+}
+
+tr:nth-child(even) {
+  background-color: var(--muted);
+}
+```
+
+// filepath: src/components/ui/Container.jsx
+```jsx
+import React from 'react';
+
+const Container = ({ children, width }) => {
+  const widthClass = width === 'lg' ? 'max-w-1100' : '';
+  return (
+    <div className={`container mx-auto px-4 ${widthClass}`}>
+      {children}
+    </div>
+  );
+};
+
+export default Container;
+```
+
+// filepath: src/components/ui/Section.jsx
+```jsx
+import React from 'react';
+
+const Section = ({ children, size, subtitle, id }) => {
+  const sizeClass = size === 'normal' ? 'py-16' : '';
+  const subtitleClass = subtitle ? 'text-lg mb-4' : '';
+  return (
+    <section id={id} className={`section ${sizeClass}`}>
+      {subtitle && <p className={subtitleClass}>{subtitle}</p>}
+      {children}
+    </section>
+  );
+};
+
+export default Section;
+```
+
+// filepath: src/components/ui/Stack.jsx
+```jsx
+import React from 'react';
+
+const Stack = ({ children, gap, divide }) => {
+  const gapClass = gap === 4 ? 'gap-4' : '';
+  const divideClass = divide ? 'divide-y divide-gray-200' : '';
+  return (
+    <div className={`stack ${gapClass} ${divideClass}`}>
+      {children}
+    </div>
+  );
+};
+
+export default Stack;
+```
+
+// filepath: src/components/ui/Grid.jsx
+```jsx
+import React from 'react';
+
+const Grid = ({ children, min, gap }) => {
+  const minClass = min === 16 ? 'min-w-full' : '';
+  const gapClass = gap === 6 ? 'gap-6' : '';
+  return (
+    <div className={`grid ${minClass} ${gapClass}`}>
+      {children}
+    </div>
+  );
+};
+
+export default Grid;
+```
+
+// filepath: src/components/ui/Card.jsx
+```jsx
+import React from 'react';
+
+const Card = ({ children, variant, actions, footer }) => {
+  const variantClass = variant === 'default' ? 'bg-white shadow-md' : '';
+  const actionsClass = actions ? 'flex justify-between items-center' : '';
+  const footerClass = footer ? 'mt-4' : '';
+  return (
+    <div className={`card ${variantClass} rounded-lg border border-gray-200 p-4 ${actionsClass}`}>
+      {children}
+      {footer && <div className={footerClass}>{footer}</div>}
+    </div>
+  );
+};
+
+export default Card;
+```
+
+// filepath: src/components/ui/Button.jsx
+```jsx
+import React from 'react';
+
+const Button = ({ children, variant, loading, disabled, icon, iconAfter, onClick }) => {
+  const variantClass = variant === 'primary'
+    ? 'bg-primary text-white hover:bg-primary-hover'
+    : variant === 'secondary'
+    ? 'bg-white text-primary border border-primary hover:bg-primary hover:text-white'
+    : variant === 'outline'
+    ? 'bg-white text-primary border border-primary hover:bg-primary hover:text-white'
+    : variant === 'ghost'
+    ? 'bg-white text-primary hover:bg-primary hover:text-white'
+    : variant === 'destructive'
+    ? 'bg-danger text-white hover:bg-danger-hover'
+    : '';
+  const loadingClass = loading ? 'opacity-50 cursor-not-allowed' : '';
+  const disabledClass = disabled ? 'opacity-50 cursor-not-allowed' : '';
+  const iconClass = icon ? 'mr-2' : '';
+  const iconAfterClass = iconAfter ? 'ml-2' : '';
+  return (
+    <button
+      className={`button ${variantClass} ${loadingClass} ${disabledClass} rounded-lg px-4 py-2`}
+      onClick={onClick}
+      disabled={loading || disabled}
+    >
+      {icon && <Icon name={icon} className={iconClass} />}
+      {children}
+      {iconAfter && <Icon name={iconAfter} className={iconAfterClass} />}
+    </button>
+  );
+};
+
+export default Button;
+```
+
+// filepath: src/components/ui/Badge.jsx
+```jsx
+import React from 'react';
+
+const Badge = ({ children, variant }) => {
+  const variantClass = variant === 'neutral' ? 'bg-gray-200 text-gray-700' : '';
+  return (
+    <span className={`badge ${variantClass} px-2 py-1 rounded-lg`}>
+      {children}
+    </span>
+  );
+};
+
+export default Badge;
+```
+
+// filepath: src/components/ui/Icon.jsx
+```jsx
+import React from 'react';
+
+const Icon = ({ name, size, strokeWidth, className }) => {
+  const sizeClass = size === 20 ? 'w-5 h-5' : '';
+  const strokeWidthClass = strokeWidth === 1.75 ? 'stroke-2' : '';
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      className={`${sizeClass} ${strokeWidthClass} ${className}`}
+    >
+      <path d={`M${name}`} />
+    </svg>
+  );
+};
+
+export default Icon;
+```
+
+// filepath: src/components/ui/SearchInput.jsx
+```jsx
+import React from 'react';
+
+const SearchInput = ({ placeholder, value, onChange }) => {
+  return (
+    <div className="relative">
+      <input
+        type="text"
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+        className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+      />
+      {value && (
+        <button
+          onClick={() => onChange({ target: { value: '' } })}
+          className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white border border-gray-200 rounded-full p-1 hover:bg-gray-100"
+        >
+          <Icon name="x" size={16} strokeWidth={1.5} />
+        </button>
+      )}
+    </div>
+  );
+};
+
+export default SearchInput;
+```
+
+// filepath: src/components/ui/Select.jsx
+```jsx
+import React from 'react';
+
+const Select = ({ options, placeholder, onChange }) => {
+  return (
+    <select
+      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+      onChange={onChange}
+    >
+      <option value="" disabled>{placeholder}</option>
+      {options.map(option => (
+        <option key={option.value} value={option.value}>
+          {option.label}
+        </option>
+      ))}
+    </select>
+  );
+};
+
+export default Select;
+```
+
+// filepath: src/components/ui/EmptyState.jsx
+```jsx
+import React from 'react';
+
+const EmptyState = ({ title, action }) => {
+  return (
+    <div className="flex flex-col items-center justify-center py-16">
+      <p className="text-lg mb-4">{title}</p>
+      {action}
+    </div>
+  );
+};
+
+export default EmptyState;
+```

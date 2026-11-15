@@ -1,0 +1,222 @@
+// filepath: src/data.js
+```javascript
+export const posts = [
+  {
+    id: 1,
+    title: "React for Beginners",
+    date: "2023-04-01",
+    author: "John Doe",
+    category: "Engineering",
+    excerpt: "Learn the basics of React with this comprehensive guide.",
+    body: "React is a JavaScript library for building user interfaces. It is maintained by Facebook and a community of individual developers and companies. React can be used as a base in the development of single-page or mobile applications."
+  },
+  {
+    id: 2,
+    title: "The Art of Design",
+    date: "2023-04-02",
+    author: "Jane Smith",
+    category: "Design",
+    excerpt: "Explore the principles of design and how they can be applied to create visually appealing interfaces.",
+    body: "Design is the process of creating something that is both functional and aesthetically pleasing. It involves a wide range of skills, including visual aesthetics, user experience, and functionality."
+  },
+  {
+    id: 3,
+    title: "The Future of Research",
+    date: "2023-04-03",
+    author: "Alice Johnson",
+    category: "Research",
+    excerpt: "Discover the latest advancements in research and how they are shaping the future.",
+    body: "Research is the process of investigating and exploring a topic in order to gain a deeper understanding. It involves a wide range of methods, including experiments, surveys, and analysis."
+  },
+  {
+    id: 4,
+    title: "Building a React App",
+    date: "2023-04-04",
+    author: "Bob Brown",
+    category: "Engineering",
+    excerpt: "Learn how to build a React app from scratch.",
+    body: "Building a React app involves a wide range of steps, including setting up the development environment, creating components, and testing the app."
+  },
+  {
+    id: 5,
+    title: "The Elements of User Experience",
+    date: "2023-04-05",
+    author: "Charlie Davis",
+    category: "Design",
+    excerpt: "Explore the elements of user experience and how they can be used to create a seamless user interface.",
+    body: "User experience (UX) is the process of designing and creating products that are easy to use and provide a positive user experience. It involves a wide range of skills, including usability, interaction design, and visual design."
+  },
+  {
+    id: 6,
+    title: "The Latest in Research",
+    date: "2023-04-06",
+    author: "David Evans",
+    category: "Research",
+    excerpt: "Stay up-to-date with the latest research in various fields.",
+    body: "Research is an ongoing process that involves exploring new ideas and discovering new ways of thinking. It is an essential part of any field of study and helps to drive progress and innovation."
+  }
+];
+```
+
+// filepath: src/App.jsx
+```javascript
+import React, { useState } from 'react';
+import { posts } from './data';
+
+const App = () => {
+  const [category, setCategory] = useState('All');
+  const [search, setSearch] = useState('');
+  const [openId, setOpenId] = useState(null);
+
+  const filteredPosts = posts.filter(post => 
+    (category === 'All' || post.category === category) &&
+    post.title.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const handlePostClick = (id) => {
+    setOpenId(id);
+  };
+
+  const handleBackClick = () => {
+    setOpenId(null);
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>My Blog</h1>
+        <p>Posts: {filteredPosts.length}</p>
+      </header>
+      <main className="main">
+        <div className="search-filter">
+          <input
+            type="text"
+            placeholder="Search..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <div className="category-buttons">
+            <button onClick={() => setCategory('All')} aria-pressed={category === 'All'}>All</button>
+            <button onClick={() => setCategory('Engineering')} aria-pressed={category === 'Engineering'}>Engineering</button>
+            <button onClick={() => setCategory('Design')} aria-pressed={category === 'Design'}>Design</button>
+            <button onClick={() => setCategory('Research')} aria-pressed={category === 'Research'}>Research</button>
+          </div>
+        </div>
+        <div className="posts">
+          {filteredPosts.length > 0 ? (
+            filteredPosts.map(post => (
+              <div key={post.id} className="post-card" onClick={() => handlePostClick(post.id)}>
+                <h2>{post.title}</h2>
+                <p>{post.date}</p>
+                <p>{post.author}</p>
+                <p>{post.excerpt}</p>
+                <p>{post.category}</p>
+              </div>
+            ))
+          ) : (
+            <p>No posts match</p>
+          )}
+        </div>
+      </main>
+      {openId && (
+        <div className="post-detail">
+          <button onClick={handleBackClick}>Back</button>
+          {posts.find(post => post.id === openId) && (
+            <div>
+              <h1>{posts.find(post => post.id === openId).title}</h1>
+              <p>{posts.find(post => post.id === openId).date}</p>
+              <p>{posts.find(post => post.id === openId).author}</p>
+              <p>{posts.find(post => post.id === openId).body}</p>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+.app {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  background-color: var(--surface);
+  padding: 2rem;
+  text-align: center;
+}
+
+.main {
+  padding: 2rem;
+}
+
+.search-filter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.search-filter input {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.category-buttons button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-left: 0.5rem;
+}
+
+.category-buttons button[aria-pressed="true"] {
+  background-color: var(--primary);
+  color: white;
+}
+
+.post-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.post-detail {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+```

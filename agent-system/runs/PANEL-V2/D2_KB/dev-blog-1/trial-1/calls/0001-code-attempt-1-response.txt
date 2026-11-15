@@ -1,0 +1,275 @@
+// filepath: src/data.js
+```javascript
+const posts = [
+  {
+    id: 1,
+    title: "Introduction to React",
+    date: "2023-04-01",
+    author: "John Doe",
+    category: "Engineering",
+    excerpt: "Learn the basics of React and why it's so popular.",
+    body: "React is a JavaScript library for building user interfaces. It is maintained by Facebook and a community of individual developers and companies. React can be used as a base in the development of single-page or mobile applications. React abstracts away the DOM from you, offering a simpler programming model and better performance."
+  },
+  {
+    id: 2,
+    title: "The Future of Web Design",
+    date: "2023-04-02",
+    author: "Jane Smith",
+    category: "Design",
+    excerpt: "Explore the latest trends and technologies in web design.",
+    body: "Web design is constantly evolving. From responsive design to interactive elements, there are many new trends and technologies to consider. In this post, we'll explore some of the most exciting developments in web design."
+  },
+  {
+    id: 3,
+    title: "The Science of User Experience",
+    date: "2023-04-03",
+    author: "Alice Johnson",
+    category: "Research",
+    excerpt: "Dive into the science behind creating great user experiences.",
+    body: "User experience (UX) is a critical aspect of any product or service. It involves the entire user journey, from the first interaction to the final use. In this post, we'll explore the science behind creating great UX."
+  },
+  {
+    id: 4,
+    title: "Building a React App",
+    date: "2023-04-04",
+    author: "Bob Brown",
+    category: "Engineering",
+    excerpt: "Learn how to build a React app from scratch.",
+    body: "Building a React app involves several steps. From setting up the development environment to deploying the app, there are many things to consider. In this post, we'll walk you through the process of building a React app."
+  },
+  {
+    id: 5,
+    title: "The Role of Typography",
+    date: "2023-04-05",
+    author: "Charlie Davis",
+    category: "Design",
+    excerpt: "Understand the importance of typography in web design.",
+    body: "Typography is an essential aspect of web design. It involves the selection and arrangement of fonts to create a visually appealing and easy-to-read website. In this post, we'll explore the role of typography in web design."
+  },
+  {
+    id: 6,
+    title: "The Benefits of Research",
+    date: "2023-04-06",
+    author: "David Evans",
+    category: "Research",
+    excerpt: "Discover the many benefits of conducting research in your work.",
+    body: "Research is an essential aspect of any field. It involves gathering and analyzing data to gain insights and make informed decisions. In this post, we'll explore the benefits of conducting research in your work."
+  }
+];
+
+export default posts;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState, useMemo } from 'react';
+import posts from './data';
+
+const App = () => {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('All');
+  const [sortKey, setSortKey] = useState('date');
+  const [sortDir, setSortDir] = useState('desc');
+  const [page, setPage] = useState(1);
+  const [size, setSize] = useState(6);
+
+  const visiblePosts = useMemo(() => {
+    const filtered = posts.filter(p => 
+      category === 'All' || p.category === category
+    ).filter(p => 
+      p.title.toLowerCase().includes(query.toLowerCase())
+    );
+
+    const sorted = filtered.sort((a, b) => {
+      if (a[sortKey] < b[sortKey]) return sortDir === 'asc' ? -1 : 1;
+      if (a[sortKey] > b[sortKey]) return sortDir === 'asc' ? 1 : -1;
+      return 0;
+    });
+
+    return sorted.slice((page - 1) * size, page * size);
+  }, [posts, query, category, sortKey, sortDir, page, size]);
+
+  const handleSearch = (e) => {
+    setQuery(e.target.value);
+  };
+
+  const handleCategoryChange = (e) => {
+    setCategory(e.target.value);
+  };
+
+  const handleSort = (key) => {
+    if (sortKey === key) {
+      setSortDir(sortDir === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortKey(key);
+      setSortDir('desc');
+    }
+  };
+
+  const handlePageChange = (newPage) => {
+    setPage(newPage);
+  };
+
+  const handleBack = () => {
+    window.history.back();
+  };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>My Blog</h1>
+        <span>Posts: {posts.length}</span>
+      </header>
+      <main className="main">
+        <div className="search">
+          <input type="text" placeholder="Search..." value={query} onChange={handleSearch} />
+          <select value={category} onChange={handleCategoryChange}>
+            <option value="All">All</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Design">Design</option>
+            <option value="Research">Research</option>
+          </select>
+        </div>
+        <div className="posts">
+          {visiblePosts.length > 0 ? (
+            visiblePosts.map(post => (
+              <div key={post.id} className="post" onClick={() => window.location.href = `/post/${post.id}`}>
+                <h2>{post.title}</h2>
+                <span>{post.date}</span>
+                <span>{post.author}</span>
+                <p>{post.excerpt}</p>
+                <span>{post.category}</span>
+              </div>
+            ))
+          ) : (
+            <div className="empty">No posts match</div>
+          )}
+        </div>
+        <div className="pagination">
+          {Array.from({ length: Math.ceil(posts.length / size) }, (_, i) => (
+            <button key={i + 1} onClick={() => handlePageChange(i + 1)}>{i + 1}</button>
+          ))}
+        </div>
+      </main>
+      <footer className="footer">
+        <p>&copy; 2023 My Blog</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.main {
+  flex: 1;
+  padding: 16px;
+}
+
+.search {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.search input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.search select {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.post {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.post:hover {
+  transform: translateY(-2px);
+}
+
+.empty {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.pagination button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin: 0 4px;
+  cursor: pointer;
+}
+
+.pagination button:hover {
+  background-color: var(--primary-hover);
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+```
