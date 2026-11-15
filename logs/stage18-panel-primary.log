@@ -1,0 +1,163 @@
+panel start: 2026-11-15T10:15:38Z
+batch: 48 cells | arms=['A1', 'D2_KB', 'D2_TEMPLATE_LITE', 'D2_KB_TEMPLATE_LITE'] | exploratory=False | runs_root=/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs | cooldown=20s | resume=True | allow_placeholders=False | max_minutes=120.0
+
+=== A1 | dev-booking-1 | trial 1 ===
+[0001      19ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=A1 mechanics_only=False
+[0002      19ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+[0003      26ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0004      26ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0005  153353ms coder      ctx-main   code    ] model_call_end: call=0001 in=2411 out=1290 done=stop 153294ms est_err=-350
+[0006  162454ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0007  165661ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3205ms
+[0008  171472ms controller ctx-main   final   ] smoke_result: score=6/8 nf=0
+[0009  171482ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== D2_KB | dev-booking-1 | trial 1 ===
+[0001      34ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_KB mechanics_only=False
+[0002      34ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+  run crashed: ValueError: unknown trace event type 'd2_exposure'
+  cooldown 20s ...
+
+=== D2_TEMPLATE_LITE | dev-booking-1 | trial 1 ===
+[0001      30ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_TEMPLATE_LITE mechanics_only=False
+[0002      31ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+  run crashed: ValueError: unknown trace event type 'd2_exposure'
+  cooldown 20s ...
+
+=== D2_KB_TEMPLATE_LITE | dev-booking-1 | trial 1 ===
+[0001      25ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_KB_TEMPLATE_LITE mechanics_only=False
+[0002      26ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+  run crashed: ValueError: unknown trace event type 'd2_exposure'
+  cooldown 20s ...
+
+=== A1 | dev-booking-1 | trial 2 ===
+[0001      22ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=A1 mechanics_only=False
+[0002      22ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+[0003      31ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0004      32ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0005  119859ms coder      ctx-main   code    ] model_call_end: call=0001 in=2411 out=1319 done=stop 119822ms est_err=-350
+[0006  128673ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0007  131816ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3141ms
+[0008  136616ms controller ctx-main   final   ] smoke_result: score=5/8 nf=0
+[0009  136624ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== D2_KB | dev-booking-1 | trial 2 ===
+[0001      33ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_KB mechanics_only=False
+[0002      33ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+  run crashed: ValueError: unknown trace event type 'd2_exposure'
+  cooldown 20s ...
+
+=== D2_TEMPLATE_LITE | dev-booking-1 | trial 2 ===
+[0001      26ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_TEMPLATE_LITE mechanics_only=False
+[0002      26ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+  run crashed: ValueError: unknown trace event type 'd2_exposure'
+  cooldown 20s ...
+
+=== D2_KB_TEMPLATE_LITE | dev-booking-1 | trial 2 ===
+[0001      25ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_KB_TEMPLATE_LITE mechanics_only=False
+[0002      25ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+  run crashed: ValueError: unknown trace event type 'd2_exposure'
+  cooldown 20s ...
+
+=== A1 | dev-booking-1 | trial 3 ===
+[0001      27ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=A1 mechanics_only=False
+[0002      27ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+[0003      38ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0004      38ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0005  109502ms coder      ctx-main   code    ] model_call_end: call=0001 in=2411 out=1229 done=stop 109456ms est_err=-350
+[0006  118832ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0007  122013ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3178ms
+[0008  127304ms controller ctx-main   final   ] smoke_result: score=6/8 nf=0
+[0009  127311ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None
+  -> PASS calls=1 tools=0
+  cooldown 20s ...
+
+=== D2_KB | dev-booking-1 | trial 3 ===
+[0001      32ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_KB mechanics_only=False
+[0002      32ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+  run crashed: ValueError: unknown trace event type 'd2_exposure'
+  cooldown 20s ...
+
+=== D2_TEMPLATE_LITE | dev-booking-1 | trial 3 ===
+[0001      26ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_TEMPLATE_LITE mechanics_only=False
+[0002      27ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+  run crashed: ValueError: unknown trace event type 'd2_exposure'
+  cooldown 20s ...
+
+=== D2_KB_TEMPLATE_LITE | dev-booking-1 | trial 3 ===
+[0001      27ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_KB_TEMPLATE_LITE mechanics_only=False
+[0002      27ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+  run crashed: ValueError: unknown trace event type 'd2_exposure'
+  cooldown 20s ...
+
+# ---------------------------------------------------------------------------
+# DOCUMENTED INFRASTRUCTURE FAILURE AND RE-RUN (protocol §10)
+# 2026-11-15T10:26Z: the first nine D2 cells crashed with
+#   ValueError: unknown trace event type 'd2_exposure'
+# The trace schema's event enum is frozen and is part of the per-run config hash, so adding a new event
+# type would have put the D2 runs under a different config hash from A1's completed runs. Fixed by
+# emitting the exposure as an existing `note` event (message="d2_exposure") - no schema change, no
+# config-hash divergence. The nine crashed directories are preserved as *.crashed-infra-1 for audit and
+# are re-run by --resume below. A1/dev-booking-1 trials 1-3 completed BEFORE this failure and are valid
+# (A1 never emitted the event); D2_KB/dev-booking-1/trial-1 was re-run to verify the fix and passed.
+# ---------------------------------------------------------------------------
+resume: 2026-11-15T10:30:52Z
+batch: 48 cells | arms=['A1', 'D2_KB', 'D2_TEMPLATE_LITE', 'D2_KB_TEMPLATE_LITE'] | exploratory=False | runs_root=/Users/apple/coding/fyp-research/langchain-baseline/agent-system/runs | cooldown=20s | resume=True | allow_placeholders=False | max_minutes=120.0
+[skip] A1 dev-booking-1 trial 1 (complete)
+[skip] D2_KB dev-booking-1 trial 1 (complete)
+
+=== D2_TEMPLATE_LITE | dev-booking-1 | trial 1 ===
+[0001      21ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_TEMPLATE_LITE mechanics_only=False
+[0002      21ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+[0003      28ms controller ctx-main   start   ] note
+[0004      33ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      33ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006  118803ms coder      ctx-main   code    ] model_call_end: call=0001 in=2817 out=1302 done=stop 118760ms est_err=-332
+[0007  124783ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0008  124783ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0009  124783ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0010  210865ms coder      ctx-main   code    ] model_call_end: call=0002 in=5316 out=757 done=stop 86070ms est_err=-632
+[0011  210866ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0012  210867ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0013  210867ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0014  286161ms coder      ctx-main   code    ] model_call_end: call=0003 in=6144 out=735 done=stop 75281ms est_err=-537
+[0015  288741ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0016  289044ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 302ms
+[0017  292774ms controller ctx-main   final   ] smoke_result: score=3/5 nf=0
+[0018  292786ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=build
+  -> FAIL calls=3 tools=0
+  cooldown 20s ...
+
+=== D2_KB_TEMPLATE_LITE | dev-booking-1 | trial 1 ===
+[0001      30ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_KB_TEMPLATE_LITE mechanics_only=False
+[0002      31ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+[0003      49ms controller ctx-main   start   ] note
+[0004      57ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      58ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0006  171188ms coder      ctx-main   code    ] model_call_end: call=0001 in=3710 out=1690 done=stop 171111ms est_err=-282
+[0007  176198ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0008  176199ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0009  176199ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0010  216124ms coder      ctx-main   code    ] model_call_end: call=0002 in=6628 out=185 done=stop 39900ms est_err=-617
+[0011  218739ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0012  218739ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0013  218739ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0014  254705ms coder      ctx-main   code    ] model_call_end: call=0003 in=8040 out=204 done=stop 35957ms est_err=-816
+[0015  256387ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0016  256670ms controller ctx-main   final   ] check_result: build_ok=False gate_ok=False errors=1 282ms
+[0017  260289ms controller ctx-main   final   ] smoke_result: score=3/5 nf=0
+[0018  260303ms controller ctx-main   -       ] run_end: status=FAIL reason= failure_stage=build
+  -> FAIL calls=3 tools=0
+[skip] A1 dev-booking-1 trial 2 (complete)
+  cooldown 20s ...
+
+=== D2_KB | dev-booking-1 | trial 2 ===
+[0001      30ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_KB mechanics_only=False
+[0002      30ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+[0003      31ms controller ctx-main   start   ] note
+[0004      41ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0005      41ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2

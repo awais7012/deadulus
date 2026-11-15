@@ -163,7 +163,8 @@ def test_d2_exposure_is_recorded_on_the_trace(monkeypatch):
     monkeypatch.setattr(arms_mod, "_single_shot",
                         lambda state_, *, system_prompt, fixers=None: SimpleNamespace())
     arms_mod._run_d2(state)
-    name, kw = next(e for e in state.tracer.events if e[0] == "d2_exposure")
+    name, kw = next(e for e in state.tracer.events
+                    if e[0] == "note" and e[1].get("message") == "d2_exposure")
     assert kw["kb_ids"] and kw["components_shown"] > 0
     assert kw["exploratory"] is False
     assert kw["dev_tuned_allowed"] is False
@@ -176,7 +177,8 @@ def test_exploratory_arm_records_its_status(monkeypatch):
     monkeypatch.setattr(arms_mod, "_single_shot",
                         lambda state_, *, system_prompt, fixers=None: SimpleNamespace())
     arms_mod._run_d2(state)
-    _name, kw = next(e for e in state.tracer.events if e[0] == "d2_exposure")
+    _name, kw = next(e for e in state.tracer.events
+                     if e[0] == "note" and e[1].get("message") == "d2_exposure")
     assert kw["exploratory"] is True and kw["dev_tuned_allowed"] is True
 
 

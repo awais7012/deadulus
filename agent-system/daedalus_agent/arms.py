@@ -409,8 +409,11 @@ def _run_d2(state: RunState) -> stages_mod.LoopResult:
     # change that source and weaken a frozen historical guard.
     base = generic_system_prompt() + "\n\n" + playbooks_block(state.route["playbooks"])
     assembled = d2_prompt.assemble(state.opts.arm, task["id"], state.route["site_type"], base)
+    # Recorded as a `note` (an existing trace event type): the schema's event enum is part of the hashed
+    # configuration, so adding a new type would have changed the config hash of every later run and put
+    # the D2 runs under a different hash from A1's completed runs.
     state.tracer.event(
-        "d2_exposure", agent="controller", stage="start",
+        "note", agent="controller", stage="start", message="d2_exposure",
         exploratory=is_exploratory(state.opts.arm),
         kb_ids=assembled.kb_ids, kb_tokens=assembled.kb_tokens, kb_method=assembled.kb_method,
         kb_limit=d2_prompt.KB_LIMIT, kb_budget_tokens=d2_prompt.KB_BUDGET_TOKENS,

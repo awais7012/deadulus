@@ -158,14 +158,77 @@ in the frozen protocol without being reachable from the primary path.
    remains, with measured zero displacement.
 5. The panel is small (3 trials per cell) and single-model.
 
-## 8. Freeze authorization, commit and execution status
+## 8. Execution attempt and blocker (2026-11-15)
+
+All 14 freeze gates passed and the freeze was committed, so execution was authorized (amendment 2) and
+was started. It was **stopped after 6 cells** by a configuration defect in the template arms, found only
+by executing them.
+
+**What happened, in order.**
+
+1. First attempt: the nine D2 cells of the first (task, trial) block crashed with
+   `ValueError: unknown trace event type 'd2_exposure'`. The trace schema's event enum is frozen and is
+   part of the per-run config hash, so a new event type would have put the D2 runs under a different
+   config hash from A1's completed runs. Fixed by emitting the exposure as an existing `note` event
+   (`message="d2_exposure"`) — **no schema change, no config-hash divergence**. The nine crashed
+   directories are preserved as `*.crashed-infra-1`. A1's three cells completed before the failure and
+   never emitted the event, so they are unaffected. One `D2_KB` cell was re-run to verify the fix and
+   passed (PASS, 6/8, 1 model call).
+2. Panel resumed with `--resume`. The first `D2_TEMPLATE_LITE` and `D2_KB_TEMPLATE_LITE` cells both
+   **FAILed at `failure_stage=build`**.
+3. Diagnosis: the component sheet the template arms receive says *"Import them from `@/components/ui` …
+   the library is protected (do not edit it)"*, but `_single_shot` prepares **every** arm's project from
+   `runner/.cache/vite-react`, the plain baseline template, whose `src/` holds only
+   `App.css, App.jsx, assets, index.css, main.jsx` — **no `src/components/`, and no `@` alias in its
+   `vite.config.js`**. The library the sheet describes exists in `daedalus-starter/` (63 components, 10
+   protected files, `ui/`, `shared/`, `generated/`), which no arm receives. As a prompt-level check:
+   `@/components/ui` appears 0 times in A1's and `D2_KB`'s requests and 1 time in
+   `D2_TEMPLATE_LITE`'s.
+
+**Consequence.** Both observed template-arm failures are **configuration artefacts, not results**: an arm
+instructed to import a library that the prepared project does not contain cannot succeed, so the two
+cells carry no information about the sheet. `D2_KB` and `A1` are unaffected (neither references the
+library). The two affected cells are preserved as `*.config-invalid-1` and are excluded from any
+analysis.
+
+**Why this stops the panel rather than being fixed in place.** The correctness fix is to prepare the
+template arms' project from the starter (library, alias, tokens) instead of the plain template — the
+registered treatment for those arms is "A1 + the improved protected component library", and
+`D2_KB_TEMPLATE_LITE` is defined as the sheet *plus* that same environment. That changes **what the
+template arms receive**, which is a change to the intervention, and the authorization forbids changes to
+arms, checkers, KB or prompts once the panel is running. It also changes the environment a reviewer must
+see in the frozen manifest. So the panel was stopped, no further cells were run, and the decision is left
+to the researcher.
+
+**Minimum corrective action (proposed, not implemented).** In `_single_shot` (or an arm-conditional
+helper), prepare the project from `daedalus-starter` for `D2_TEMPLATE_LITE` and `D2_KB_TEMPLATE_LITE`
+only, keeping `runner/.cache/vite-react` for `A1`, `D2_KB` and `D2_KB_WEB`; verify with the existing
+protection/builder checks; then **re-freeze** (`PANEL-FREEZE.json` gains the project-template variable
+and its hashes, and its checksum changes) and run all 60 cells under that single manifest, so every cell
+records the same configuration. The four cells already completed (A1 ×3, `D2_KB` ×1) were produced under
+the pre-fix manifest and should be re-run with the rest rather than mixed in.
+
+An alternative the researcher may prefer: rewrite the sheet as a **specification to build** rather than
+an import list (the model would create `src/components/generated/**` itself). That is also a change to
+the intervention and needs the same approval.
+
+## 9. Freeze authorization, commit and execution status
 
 * **Authorized on the evidence above:** all 14 gates PASS, and `PANEL-FREEZE.json` exists with a verified
   checksum.
 * **Commit:** the freeze artifacts are committed on `feature/daedalus-2-architecture` as
   **`b1446de`**, on top of `421920e` (the state the manifest was built from). Nothing was pushed.
-* **Execution:** per the researcher's amendment 2, execution is authorized **because** every gate passed.
-  The audit closes by recording that, at the moment of freezing, **zero** model calls, arms, pilots and
-  panel runs had occurred; the freeze itself performs none. Execution, if it proceeds, is reported
-  separately in `STAGE18-PANEL-RESULTS.md`, and no checker, KB entry, prompt, arm definition or threshold
-  may change once the first panel run starts.
+* **Execution:** started under amendment 2 and **stopped after 6 cells** by the blocker in §8. At the
+  moment of freezing, **zero** model calls, arms, pilots and panel runs had occurred; the freeze itself
+  performed none. The execution attempt produced 4 valid cells and 2 configuration-invalid cells plus 9
+  preserved crashed-cell directories, all recorded above. **The panel is not complete and no result is
+  claimed.** It can only restart after the corrective action in §8 is approved and the manifest is
+  re-frozen.
+
+## 10. Frozen-artifact divergence created by the execution attempt
+
+`arms.py` was edited after `PANEL-FREEZE.json` was built (the `note`-event fix in §8), so the manifest's
+`artifacts.arms_py_sha256` is the pre-fix value and no longer matches the file on disk. This is recorded
+rather than repaired: the manifest and its checksum (`8335fad4…`) are unchanged, the fix is documented,
+the scientific configuration is untouched, and the re-freeze the blocker requires will capture the fixed
+file. The pre-fix and current values of `arms.py` are given in `STAGE18-PANEL-RESULTS.md` §5.

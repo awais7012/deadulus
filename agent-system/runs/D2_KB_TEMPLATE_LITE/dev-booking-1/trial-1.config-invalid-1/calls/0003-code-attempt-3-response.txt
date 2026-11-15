@@ -1,0 +1,13 @@
+It seems like there is an issue with the import statement in your `App.jsx` file. The error message indicates that Vite is unable to resolve the import for `@/components/ui`. This is likely because the path is incorrect or the module does not exist.
+To fix this, you need to ensure that the path is correct and that the module exists. In this case, the path is correct, so the issue is likely that the module does not exist. To fix this, you need to create the missing module.
+Here is an example of how you can create the missing module:
+```javascript
+// filepath: src/components/ui/index.js
+export { default as Button } from './Button';
+export { default as Input } from './Input';
+export { default as Select } from './Select';
+export { default as Badge } from './Badge';
+export { default as Icon } from './Icon';
+```
+
+Once you have created the missing module, you should be able to build your project without any errors.

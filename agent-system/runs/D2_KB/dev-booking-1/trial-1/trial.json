@@ -1,0 +1,86 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "slug": "qwen2.5-coder-7b",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "dev-booking-1",
+  "prompt_type": "react",
+  "prompt_sha256": "894447bfe7c57f301de9a83b8b450d4f6a47725c12cf8dd588742fdf3d46bc64",
+  "trial": 1,
+  "seed": 1,
+  "attempts_used": 1,
+  "passed": true,
+  "outcome": "PASS",
+  "flagged": false,
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": true,
+      "stage": "ok",
+      "done_reason": "stop",
+      "eval_count": 1430,
+      "prompt_eval_count": 3304,
+      "wall_seconds": 134.009,
+      "extraction_ok": true,
+      "files": [
+        "src/data.js",
+        "src/App.jsx",
+        "src/index.css"
+      ],
+      "ollama_version": "0.40.15"
+    }
+  ],
+  "finished_at": "2026-11-15T10:30:35.256+00:00",
+  "experiment": "daedalus-agent",
+  "arm": "D2_KB",
+  "task_id": "dev-booking-1",
+  "status": "PASS",
+  "failure_stage": null,
+  "flags": {
+    "mechanics_only": false
+  },
+  "ollama_version": "0.40.15",
+  "tokens": {
+    "in": 3304,
+    "out": 1430
+  },
+  "wall_seconds": 151.5,
+  "gate": {
+    "template_default_flagged": null,
+    "stage": "ok"
+  },
+  "site_type": "ecommerce",
+  "playbooks": [
+    "site-ecommerce",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms",
+    "behaviour-states"
+  ],
+  "set": "dev",
+  "generation_mode": "oneshot",
+  "repair_mode": "file_rewrite",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "valid": true,
+  "smoke_score": 6,
+  "smoke_applicable": 8,
+  "smoke_fraction": 0.75,
+  "smoke_pass": false,
+  "smoke_not_found": 0,
+  "smoke_error": null,
+  "model_calls": 1,
+  "tool_actions": 0,
+  "repair_rounds": 0,
+  "rollbacks": 0,
+  "finished": true,
+  "ollama_version_pin": "0.40.15",
+  "trace": "trace.jsonl",
+  "summary": "summary.json"
+}
