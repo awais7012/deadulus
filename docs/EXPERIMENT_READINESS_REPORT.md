@@ -54,7 +54,7 @@ initially asserted a `lms`-tagged entry was ineligible with no site filter given
 | branch | `feature/daedalus-2-architecture` |
 | HEAD at start | `683f0989c98101a440481323d35bacad23e6b2c6` |
 | working tree at start | clean except the pre-existing untracked `runner/serve_domain.py` |
-| HEAD at end | see the commit created with this report (the commit that adds amendment 14) |
+| HEAD at end | `992d142308cfbe076dec506565eb194cca326db4` (this task's commit) |
 | untracked at end | `runner/serve_domain.py` only (pre-existing, untouched, not committed) |
 
 **Protected artifacts — before and after.** Every hash below was computed before the work and again
@@ -80,7 +80,7 @@ after; nothing in this table changed.
 | `daedalus-knowledge/build_db.py` | `dev_tuned` column + index + count |
 | `daedalus-knowledge/validate.py` | `dev_tuned` type check |
 | `daedalus-knowledge/schema.json` | `dev_tuned` property |
-| `daedalus-knowledge/entries/website_patterns.jsonl` | `dev_tuned: true` on 4 entries (metadata only; text unchanged, version → 2) |
+| `daedalus-knowledge/entries/website_patterns.jsonl` | `dev_tuned: true` on 4 entries — **metadata only**; title, principle, steps, examples, provenance and version were not touched by this task (the entries are at version 2 from the genre-enrichment terms revision in the previous task) |
 | `daedalus-knowledge/tests/shadow_ranking.py` | builds either ordering direction |
 | `daedalus-knowledge/tests/evaluate_retrieval_sets.py` | `--impl engine\|ranked\|shipped`, `--dev-tuned exclude\|allow` |
 | `agent-system/daedalus_agent/d2_prompt.py` | shared KB, `component_usage` excluded from both arms, `D2_KB_WEB`, exposed `parts` |
