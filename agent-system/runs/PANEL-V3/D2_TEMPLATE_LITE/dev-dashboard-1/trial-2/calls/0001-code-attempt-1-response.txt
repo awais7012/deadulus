@@ -1,0 +1,1644 @@
+// filepath: src/data.js
+```javascript
+export const stats = {
+  revenue: 12000,
+  orders: 500,
+  customers: 300,
+  refundRate: 2.5
+};
+
+export const products = [
+  { id: 1, name: 'Espresso', category: 'Beverages', price: 3.5, stock: 100 },
+  { id: 2, name: 'Latte', category: 'Beverages', price: 4.5, stock: 150 },
+  { id: 3, name: 'Cappuccino', category: 'Beverages', price: 4.0, stock: 120 },
+  { id: 4, name: 'Americano', category: 'Beverages', price: 3.0, stock: 180 },
+  { id: 5, name: 'Mocha', category: 'Beverages', price: 4.0, stock: 130 },
+  { id: 6, name: 'Croissant', category: 'Snacks', price: 2.0, stock: 200 }
+];
+
+export const months = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { stats, products, months } from './data';
+import { Container, Section, Stack, Grid, Card, Button, Badge, Icon, EmptyState } from '@/components/ui';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('Overview');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortColumn, setSortColumn] = useState(null);
+  const [sortDirection, setSortDirection] = useState(null);
+
+  const filteredProducts = products.filter(product => 
+    product.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const sortedProducts = filteredProducts.sort((a, b) => {
+    if (sortColumn === null) return 0;
+    const aValue = a[sortColumn];
+    const bValue = b[sortColumn];
+    if (sortDirection === 'asc') return aValue < bValue ? -1 : 1;
+    return aValue > bValue ? -1 : 1;
+  });
+
+  const handleSort = (column) => {
+    if (sortColumn === column) {
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortColumn(column);
+      setSortDirection('asc');
+    }
+  };
+
+  return (
+    <Container width="lg">
+      <Section size="normal" id="header">
+        <h1>Coffee Shop Analytics</h1>
+        <nav>
+          <Button variant="primary" onClick={() => setActiveTab('Overview')} disabled={activeTab === 'Overview'}>Overview</Button>
+          <Button variant="primary" onClick={() => setActiveTab('Products')} disabled={activeTab === 'Products'}>Products</Button>
+          <Button variant="primary" onClick={() => setActiveTab('Orders')} disabled={activeTab === 'Orders'}>Orders</Button>
+        </nav>
+      </Section>
+      <Section size="normal" id="overview" style={{ display: activeTab === 'Overview' ? 'block' : 'none' }}>
+        <Grid min={16} gap={6}>
+          <Card variant="default">
+            <h2>Revenue</h2>
+            <h3>${stats.revenue.toFixed(2)}</h3>
+          </Card>
+          <Card variant="default">
+            <h2>Orders</h2>
+            <h3>{stats.orders}</h3>
+          </Card>
+          <Card variant="default">
+            <h2>Customers</h2>
+            <h3>{stats.customers}</h3>
+          </Card>
+          <Card variant="default">
+            <h2>Refund Rate</h2>
+            <h3>{stats.refundRate}%</h3>
+          </Card>
+        </Grid>
+        <div style={{ height: '200px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '100%', display: 'flex', flexDirection: 'column' }}>
+            {months.map((month, index) => (
+              <div key={index} style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0' }}>
+                <span>{month}</span>
+                <span style={{ width: '50px', height: '20px', backgroundColor: 'var(--surface)', borderRadius: '4px' }}></span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+      <Section size="normal" id="products" style={{ display: activeTab === 'Products' ? 'block' : 'none' }}>
+        <SearchInput value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
+        <Grid min={16} gap={6}>
+          {sortedProducts.length > 0 ? (
+            sortedProducts.map(product => (
+              <Card variant="default" key={product.id}>
+                <h2>{product.name}</h2>
+                <h3>{product.category}</h3>
+                <PriceDisplay value={product.price} />
+                <h3>{product.stock}</h3>
+              </Card>
+            ))
+          ) : (
+            <EmptyState title="No products match" action={<Button variant="primary">Add Product</Button>} />
+          )}
+        </Grid>
+      </Section>
+    </Container>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:hover, button:focus-visible {
+  opacity: 0.8;
+}
+
+button:active {
+  opacity: 0.7;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.section {
+  padding: 64px 0;
+}
+
+.section h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+.section h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.section h3 {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.section p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.section button {
+  margin-top: 16px;
+}
+
+.section button:last-child {
+  margin-top: 0;
+}
+
+.section .empty-state {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.section .empty-state button {
+  margin-top: 16px;
+}
+
+.section .empty-state button:last-child {
+  margin-top: 0;
+}
+
+.section .empty-state p {
+  margin-top: 8px;
+}
+
+.section .empty-state p:last-child {
+  margin-top: 0;
+}
+
+.section .empty-state svg {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 16px;
+}
+
+.section .empty-state svg path {
+  fill: var(--muted);
+}
+
+.section .empty-state svg circle {
+  fill: var(--muted);
+}
+
+.section .empty-state svg rect {
+  fill: var(--muted);
+}
+
+.section .empty-state svg line {
+  stroke: var(--muted);
+}
+
+.section .empty-state svg polygon {
+  fill: var(--muted);
+}
+
+.section .empty-state svg polyline {
+  stroke: var(--muted);
+}
+
+.section .empty-state svg text {
+  fill: var(--muted);
+}
+
+.section .empty-state svg tspan {
+  fill: var(--muted);
+}
+
+.section .empty-state svg title {
+  fill: var(--muted);
+}
+
+.section .empty-state svg desc {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feGaussianBlur {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feOffset {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMerge {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComponentTransfer {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncA {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncB {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncG {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFuncR {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feComposite {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feFlood {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feTurbulence {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feDisplacementMap {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpecularLighting {
+  fill: var(--muted);
+}
+
+.section .empty-state svg fePointLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feSpotLight {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feConvolveMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMorphology {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feBlend {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feColorMatrix {
+  fill: var(--muted);
+}
+
+.section .empty-state svg feMergeNode {
+  fill

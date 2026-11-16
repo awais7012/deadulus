@@ -1,0 +1,463 @@
+// filepath: src/data.js
+```javascript
+const posts = [
+  {
+    id: 1,
+    title: "The Future of Web Development",
+    date: "2023-04-01",
+    author: "Jane Doe",
+    category: "Engineering",
+    excerpt: "In this post, we explore the latest trends and technologies shaping the future of web development.",
+    body: "Web development is constantly evolving, with new frameworks and tools emerging every day. From the rise of serverless architecture to the increasing importance of security, there are many exciting developments to keep an eye on. In this post, we'll take a closer look at some of the most promising trends and technologies in the field."
+  },
+  {
+    id: 2,
+    title: "The Art of Design",
+    date: "2023-03-15",
+    author: "John Smith",
+    category: "Design",
+    excerpt: "In this post, we delve into the world of design and explore the principles that make great designs work.",
+    body: "Design is a complex and multifaceted field, with many different principles and techniques that can be applied to create effective and engaging designs. From color theory to typography, there are countless elements that can be used to create a visually appealing and user-friendly design. In this post, we'll explore some of the most important principles of design and how they can be applied to create great designs."
+  },
+  {
+    id: 3,
+    title: "The Science of Research",
+    date: "2023-02-20",
+    author: "Emily White",
+    category: "Research",
+    excerpt: "In this post, we take a look at the science of research and explore the methods and techniques used to conduct effective research.",
+    body: "Research is a critical part of any field, whether it's science, engineering, or any other discipline. It involves collecting and analyzing data to gain insights and make informed decisions. In this post, we'll explore some of the most important methods and techniques used in research, including experiments, surveys, and data analysis."
+  },
+  {
+    id: 4,
+    title: "The Power of Automation",
+    date: "2023-01-10",
+    author: "Michael Brown",
+    category: "Engineering",
+    excerpt: "In this post, we explore the power of automation and how it can be used to streamline processes and improve efficiency.",
+    body: "Automation is a powerful tool that can be used to streamline processes and improve efficiency. Whether it's automating repetitive tasks or integrating different systems, automation can help organizations save time and resources. In this post, we'll explore some of the most common uses of automation and how they can be applied to improve processes."
+  },
+  {
+    id: 5,
+    title: "The Role of Creativity in Design",
+    date: "2023-01-05",
+    author: "Sarah Lee",
+    category: "Design",
+    excerpt: "In this post, we explore the role of creativity in design and how it can be used to create innovative and engaging designs.",
+    body: "Creativity is a key element of design, and it can be used to create innovative and engaging designs. Whether it's coming up with new ideas or finding creative solutions to problems, creativity is an essential skill for any designer. In this post, we'll explore some of the most important aspects of creativity in design and how they can be applied to create great designs."
+  },
+  {
+    id: 6,
+    title: "The Benefits of Research",
+    date: "2023-01-01",
+    author: "David Green",
+    category: "Research",
+    excerpt: "In this post, we explore the benefits of research and how it can be used to gain insights and make informed decisions.",
+    body: "Research is a critical part of any field, whether it's science, engineering, or any other discipline. It involves collecting and analyzing data to gain insights and make informed decisions. In this post, we'll explore some of the most important benefits of research, including the ability to identify new trends and opportunities, as well as the ability to validate assumptions and make data-driven decisions."
+  }
+];
+
+export default posts;
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { Container, Section, Stack, Grid, Card, Button, Badge, SearchInput, Tabs, EmptyState, Avatar, Divider } from '@/components/ui';
+import posts from './data';
+
+const App = () => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedPost, setSelectedPost] = useState(null);
+
+  const filteredPosts = posts.filter(post => {
+    return post.title.toLowerCase().includes(searchTerm.toLowerCase()) &&
+      (selectedCategory === 'All' || post.category === selectedCategory);
+  });
+
+  const handleSearchChange = (event) => {
+    setSearchTerm(event.target.value);
+  };
+
+  const handleCategoryChange = (event) => {
+    setSelectedCategory(event.target.value);
+  };
+
+  const handlePostClick = (id) => {
+    setSelectedPost(posts.find(post => post.id === id));
+  };
+
+  const handleBackClick = () => {
+    setSelectedPost(null);
+  };
+
+  return (
+    <Container width="lg">
+      <Section size="normal" subtitle="Posts: {filteredPosts.length}" id="posts">
+        <Stack gap={4}>
+          <SearchInput value={searchTerm} onChange={handleSearchChange} />
+          <Tabs tabs={['All', 'Engineering', 'Design', 'Research']} value={selectedCategory} onChange={handleCategoryChange} />
+          {filteredPosts.length > 0 ? (
+            <Grid min={16} gap={6}>
+              {filteredPosts.map(post => (
+                <Card key={post.id} variant="default" actions={<Button variant="primary" onClick={() => handlePostClick(post.id)}>Read More</Button>} footer={<Badge variant="neutral">{post.category}</Badge>}>
+                  <h2>{post.title}</h2>
+                  <p>{post.date} by {post.author}</p>
+                  <p>{post.excerpt}</p>
+                </Card>
+              ))}
+            </Grid>
+          ) : (
+            <EmptyState title="No posts match" action={<Button variant="primary" onClick={() => setSelectedCategory('All')}>Show All Posts</Button>} />
+          )}
+        </Stack>
+      </Section>
+      {selectedPost && (
+        <Section size="normal" id="post">
+          <Stack gap={4}>
+            <Button variant="primary" onClick={handleBackClick}>Back</Button>
+            <h1>{selectedPost.title}</h1>
+            <p>{selectedPost.date} by {selectedPost.author}</p>
+            <p>{selectedPost.body}</p>
+          </Stack>
+        </Section>
+      )}
+    </Container>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+button {
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+  color: var(--surface);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background-color: var(--primary);
+  color: var(--surface);
+}
+
+button.primary:hover {
+  background-color: var(--primary-hover);
+}
+
+button.secondary {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+button.secondary:hover {
+  background-color: var(--border);
+}
+
+button.outline {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+button.outline:hover {
+  background-color: var(--border);
+}
+
+button.ghost {
+  background-color: transparent;
+  color: var(--text);
+  border-color: transparent;
+}
+
+button.ghost:hover {
+  background-color: var(--border);
+}
+
+button.destructive {
+  background-color: var(--danger);
+  color: var(--surface);
+}
+
+button.destructive:hover {
+  background-color: var(--danger-hover);
+}
+
+.card {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--surface);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge.neutral {
+  background-color: var(--muted);
+  color: var(--surface);
+}
+
+.badge.primary {
+  background-color: var(--primary);
+  color: var(--surface);
+}
+
+.badge.secondary {
+  background-color: var(--accent);
+  color: var(--surface);
+}
+
+.badge.danger {
+  background-color: var(--danger);
+  color: var(--surface);
+}
+
+.search-input {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  font-size: 1rem;
+  width: 100%;
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tabs button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background-color: transparent;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-bottom 0.2s;
+}
+
+.tabs button:hover {
+  border-bottom: 2px solid var(--primary);
+}
+
+.tabs button.active {
+  border-bottom: 2px solid var(--primary);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--surface);
+  font-size: 1rem;
+  width: 100%;
+}
+
+.empty-state h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state button {
+  margin-top: 1rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.section h1 {
+  margin-bottom: 1rem;
+}
+
+.section h2 {
+  margin-bottom: 0.5rem;
+}
+
+.section p {
+  margin-bottom: 1rem;
+}
+
+.section button {
+  margin-top: 1rem;
+}
+
+.section .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.section .card {
+  cursor: pointer;
+}
+
+.section .card:hover {
+  transform: translateY(-2px);
+}
+
+.section .badge {
+  margin-top: 0.5rem;
+}
+
+.section .search-input {
+  margin-bottom: 1rem;
+}
+
+.section .tabs {
+  margin-bottom: 1rem;
+}
+
+.section .empty-state {
+  margin-bottom: 1rem;
+}
+
+.section .empty-state h1 {
+  margin-bottom: 0.5rem;
+}
+
+.section .empty-state button {
+  margin-top: 1rem;
+}
+
+.section .divider {
+  margin-bottom: 1rem;
+}
+
+.section .divider.vertical {
+  height: 100%;
+  width: 1px;
+  background-color: var(--border);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 8px;
+  }
+
+  .section .grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+
+  .section .card {
+    padding: 0.5rem;
+  }
+
+  .section .badge {
+    margin-top: 0.25rem;
+  }
+
+  .section .search-input {
+    margin-bottom: 0.5rem;
+  }
+
+  .section .tabs {
+    margin-bottom: 0.5rem;
+  }
+
+  .section .empty-state {
+    margin-bottom: 0.5rem;
+  }
+
+  .section .divider {
+    margin-bottom: 0.5rem;
+  }
+
+  .section .divider.vertical {
+    height: 100%;
+    width: 1px;
+    background-color: var(--border);
+  }
+}
+```
+
+This code creates a small blog index with a header, a search box, a category filter, and a list of posts. Each post is displayed as a card with a title, date, author, excerpt, and category tag. Clicking a post opens a reading view for that post, which displays the title, author, date, and body text of the post. The index shows "No posts match" when a filter matches nothing. The design is responsive and works on both phones and desktops.

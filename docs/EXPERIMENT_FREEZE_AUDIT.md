@@ -280,3 +280,25 @@ superseded. Panel v2's cells and results are unchanged.
 **Execution:** 24 cells (the two template arms only) into `runs/PANEL-V3`, with the same watchdog,
 `--cooldown 20 --max-minutes 120 --resume`, and no mid-run fixes.
 
+## 13. Panel v3 executed — and the experiment is complete
+
+The 24 template-arm cells ran under v3 into `agent-system/runs/PANEL-V3` (18 cells, one graceful pause at
+the 120-minute limit, the last 6 after `--resume`; no mid-run fixes). **24/24 cells, 21 valid.**
+
+| arm | valid | mean | by task (book / dash / blog / quiz) |
+|---|---|---|---|
+| A1 (re-scored, panel v2) | 12/12 | **0.8102** | 0.833 / 0.667 / 0.889 / 0.852 |
+| `D2_TEMPLATE_LITE` | 11/12 | **0.6736** | 0.800 / 0.435 / 0.756 / 0.704 |
+| `D2_KB_TEMPLATE_LITE` | 10/12 | **0.5095** | 0.222 / 0.579 / 0.570 / 0.667 |
+
+Failure taxonomy: **0 alias artefacts** (the defect fixed in amendment 15 is gone), 3 model failures (all
+"used a library component without importing it"), 0 build, 0 other. Neither arm passes the six conditions
+(`D2_TEMPLATE_LITE` clears validity only), so **A1 remains the configuration**.
+
+The instrument was verified before the run: 17/17 freeze gates; stability 0 flips over two passes × 36
+cells; three S2 fixtures as specified; 20/20 fixtures at 9/9 through `checks.check_project`; one stubbed
+end-to-end `arms.run_arm` per template arm valid at 9/9. Blind pack: 48 screenshots
+(`logs/blind-packs/panel-v3`). Results: `STAGE18-PANEL-V3-RESULTS.md`; analysis `logs/panel-v3-analysis.json`.
+
+This closes the harness work: amendment 16 was the last one, and no further re-run is proposed.
+

@@ -1,0 +1,208 @@
+// filepath: src/data/questions.js
+```javascript
+export const questions = [
+  {
+    id: 1,
+    question: "What is the capital of Peru?",
+    answers: ["A) Lima", "B) Bogota", "C) Mexico City", "D) Rio de Janeiro"],
+    correctAnswer: "A) Lima"
+  },
+  {
+    id: 2,
+    question: "Which language is spoken in Brazil?",
+    answers: ["A) Spanish", "B) Portuguese", "C) French", "D) German"],
+    correctAnswer: "B) Portuguese"
+  },
+  {
+    id: 3,
+    question: "What is the largest desert in the world?",
+    answers: ["A) Sahara", "B) Gobi", "C) Kalahari", "D) Patagonian Desert"],
+    correctAnswer: "A) Sahara"
+  },
+  {
+    id: 4,
+    question: "Which country is known as the 'Land of the Free'?",
+    answers: ["A) Canada", "B) United States", "C) Australia", "D) Japan"],
+    correctAnswer: "B) United States"
+  },
+  {
+    id: 5,
+    question: "What is the currency of Japan?",
+    answers: ["A) Yen", "B) Euro", "C) Dollar", "D) Pound"],
+    correctAnswer: "A) Yen"
+  },
+  {
+    id: 6,
+    question: "Which planet is known as the Red Planet?",
+    answers: ["A) Earth", "B) Mars", "C) Venus", "D) Jupiter"],
+    correctAnswer: "B) Mars"
+  },
+  {
+    id: 7,
+    question: "What is the capital of Australia?",
+    answers: ["A) Sydney", "B) Melbourne", "C) Canberra", "D) Brisbane"],
+    correctAnswer: "C) Canberra"
+  },
+  {
+    id: 8,
+    question: "Which country is known for its kangaroos?",
+    answers: ["A) South Africa", "B) Brazil", "C) Australia", "D) Argentina"],
+    correctAnswer: "C) Australia"
+  }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { questions } from './data/questions';
+import { Container, Section, Stack, Button } from '@/components/ui';
+
+const Quiz = () => {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [showResult, setShowResult] = useState(false);
+
+  const handleAnswer = (answer) => {
+    setSelectedAnswer(answer);
+    if (answer === questions[currentQuestion].correctAnswer) {
+      setScore(score + 1);
+    }
+  };
+
+  const handleNext = () => {
+    if (currentQuestion < questions.length - 1) {
+      setCurrentQuestion(currentQuestion + 1);
+      setSelectedAnswer(null);
+    } else {
+      setShowResult(true);
+    }
+  };
+
+  const handleRestart = () => {
+    setCurrentQuestion(0);
+    setScore(0);
+    setSelectedAnswer(null);
+    setShowResult(false);
+  };
+
+  if (showResult) {
+    return (
+      <Container width="lg">
+        <Section size="normal" subtitle="Quiz Result">
+          <Stack gap={4}>
+            <div>
+              <h1>Final Score: {score}</h1>
+            </div>
+            <Button variant="primary" onClick={handleRestart}>
+              Restart
+            </Button>
+          </Stack>
+        </Section>
+      </Container>
+    );
+  }
+
+  return (
+    <Container width="lg">
+      <Section size="normal" subtitle="Quiz">
+        <Stack gap={4}>
+          <div>
+            <h1>Question {currentQuestion + 1} of {questions.length}</h1>
+            <p>{questions[currentQuestion].question}</p>
+          </div>
+          <Stack gap={2}>
+            {questions[currentQuestion].answers.map((answer, index) => (
+              <Button
+                key={index}
+                variant="primary"
+                onClick={() => handleAnswer(answer)}
+                disabled={selectedAnswer !== null}
+              >
+                {answer}
+              </Button>
+            ))}
+          </Stack>
+          {selectedAnswer !== null && (
+            <div>
+              {selectedAnswer === questions[currentQuestion].correctAnswer ? (
+                <p>Correct</p>
+              ) : (
+                <p>Wrong</p>
+              )}
+            </div>
+          )}
+          <Button variant="primary" onClick={handleNext} disabled={selectedAnswer === null}>
+            Next
+          </Button>
+        </Stack>
+      </Section>
+    </Container>
+  );
+};
+
+const App = () => (
+  <Quiz />
+);
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+  --space-3: 1rem;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.section {
+  padding: 2rem 0;
+}
+
+.stack {
+  gap: 0.75rem;
+}
+
+.button {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.button-primary {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+}
+
+.button-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.button-primary:disabled {
+  background-color: var(--muted);
+  cursor: not-allowed;
+}
+```

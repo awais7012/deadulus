@@ -1,0 +1,221 @@
+// filepath: src/data/questions.js
+```javascript
+const questions = [
+  {
+    id: 1,
+    question: "What is the capital of France?",
+    answers: ["A) London", "B) Paris", "C) Berlin", "D) Madrid"],
+    correctAnswer: "B) Paris"
+  },
+  {
+    id: 2,
+    question: "Which planet is closest to the Sun?",
+    answers: ["A) Earth", "B) Venus", "C) Mars", "D) Mercury"],
+    correctAnswer: "D) Mercury"
+  },
+  {
+    id: 3,
+    question: "What is the largest ocean on Earth?",
+    answers: ["A) Atlantic Ocean", "B) Pacific Ocean", "C) Indian Ocean", "D) Arctic Ocean"],
+    correctAnswer: "B) Pacific Ocean"
+  },
+  {
+    id: 4,
+    question: "Who wrote 'To Kill a Mockingbird'?",
+    answers: ["A) Harper Lee", "B) Ernest Hemingway", "C) F. Scott Fitzgerald", "D) Mark Twain"],
+    correctAnswer: "A) Harper Lee"
+  },
+  {
+    id: 5,
+    question: "What is the chemical symbol for water?",
+    answers: ["A) H2O", "B) CO2", "C) O2", "D) NaCl"],
+    correctAnswer: "A) H2O"
+  },
+  {
+    id: 6,
+    question: "Which country is the largest by land area?",
+    answers: ["A) Russia", "B) China", "C) United States", "D) Canada"],
+    correctAnswer: "A) Russia"
+  },
+  {
+    id: 7,
+    question: "What is the smallest country in the world?",
+    answers: ["A) Vatican City", "B) Monaco", "C) San Marino", "D) Liechtenstein"],
+    correctAnswer: "A) Vatican City"
+  },
+  {
+    id: 8,
+    question: "Who painted the Mona Lisa?",
+    answers: ["A) Leonardo da Vinci", "B) Vincent van Gogh", "C) Pablo Picasso", "D) Claude Monet"],
+    correctAnswer: "A) Leonardo da Vinci"
+  }
+];
+
+export default questions;
+```
+
+// filepath: src/App.jsx
+```javascript
+import React, { useState } from 'react';
+import { Container, Section, Stack, Button } from '@/components/ui';
+import questions from './data/questions';
+
+const Quiz = () => {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [showResult, setShowResult] = useState(false);
+
+  const handleAnswer = (answer) => {
+    setSelectedAnswer(answer);
+    if (answer === questions[currentQuestion].correctAnswer) {
+      setScore(score + 1);
+    }
+  };
+
+  const handleNext = () => {
+    if (currentQuestion < questions.length - 1) {
+      setCurrentQuestion(currentQuestion + 1);
+      setSelectedAnswer(null);
+    } else {
+      setShowResult(true);
+    }
+  };
+
+  const handleRestart = () => {
+    setCurrentQuestion(0);
+    setScore(0);
+    setShowResult(false);
+    setSelectedAnswer(null);
+  };
+
+  if (showResult) {
+    return (
+      <Container width="lg">
+        <Section size="normal" id="result">
+          <Stack gap={4}>
+            <h1>Quiz Result</h1>
+            <p>Score: {score} out of {questions.length}</p>
+            <Button variant="primary" onClick={handleRestart}>
+              Restart
+            </Button>
+          </Stack>
+        </Section>
+      </Container>
+    );
+  }
+
+  return (
+    <Container width="lg">
+      <Section size="normal" id="quiz">
+        <Stack gap={4}>
+          <h1>Question {currentQuestion + 1} of {questions.length}</h1>
+          <p>Score: {score}</p>
+          <p>{questions[currentQuestion].question}</p>
+          <Stack gap={2}>
+            <Button variant="primary" onClick={() => handleAnswer(questions[currentQuestion].answers[0])}>
+              {questions[currentQuestion].answers[0]}
+            </Button>
+            <Button variant="primary" onClick={() => handleAnswer(questions[currentQuestion].answers[1])}>
+              {questions[currentQuestion].answers[1]}
+            </Button>
+            <Button variant="primary" onClick={() => handleAnswer(questions[currentQuestion].answers[2])}>
+              {questions[currentQuestion].answers[2]}
+            </Button>
+            <Button variant="primary" onClick={() => handleAnswer(questions[currentQuestion].answers[3])}>
+              {questions[currentQuestion].answers[3]}
+            </Button>
+          </Stack>
+          {selectedAnswer && (
+            <p>{selectedAnswer === questions[currentQuestion].correctAnswer ? 'Correct' : 'Wrong'}</p>
+          )}
+          {currentQuestion < questions.length - 1 && (
+            <Button variant="primary" onClick={handleNext}>
+              Next
+            </Button>
+          )}
+        </Stack>
+      </Section>
+    </Container>
+  );
+};
+
+export default Quiz;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+  --space-3: 1rem;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.section {
+  padding: var(--space-6);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.section:hover {
+  transform: translateY(-2px);
+}
+
+.button {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.button:hover {
+  background-color: var(--primary-hover);
+  color: white;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+```

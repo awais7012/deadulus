@@ -1,0 +1,63 @@
+It seems like the `Stack` component is not defined or imported in any of the provided files. The `Stack` component is a common utility component used to vertically stack elements with a gap. If it's not defined, you can create it or import it from a library like `@mui/material` or `@chakra-ui/react`.
+
+Here's an example of how you can define a simple `Stack` component:
+
+// filepath: src/components/ui/Stack.jsx
+```jsx
+import React from 'react';
+import { Box } from '@mui/material';
+
+const Stack = ({ gap = 4, divide, children, ...props }) => (
+  <Box display="flex" flexDirection="column" gap={gap} {...props}>
+    {children}
+    {divide && (
+      <Box
+        sx={{
+          width: '100%',
+          height: 1,
+          backgroundColor: 'divider',
+        }}
+      />
+    )}
+  </Box>
+);
+
+export default Stack;
+```
+
+You can then use this `Stack` component in your `App.jsx` file:
+
+// filepath: src/App.jsx
+```jsx
+import { useState } from 'react';
+import { Container, Section, Stack } from '@/components/ui';
+import BookingForm from './components/ui/BookingForm';
+import BookingList from './components/ui/BookingList';
+import { services } from './data';
+
+const App = () => {
+  const [bookings, setBookings] = useState([]);
+
+  const addBooking = (booking) => {
+    setBookings([...bookings, { ...booking, id: Date.now() }]);
+  };
+
+  const removeBooking = (id) => {
+    setBookings(bookings.filter((booking) => booking.id !== id));
+  };
+
+  return (
+    <Container width="lg">
+      <Section size="normal" id="bookings">
+        <h1>Bookings: {bookings.length}</h1>
+        <BookingForm onBook={addBooking} />
+        <BookingList bookings={bookings} onRemove={removeBooking} />
+      </Section>
+    </Container>
+  );
+};
+
+export default App;
+```
+
+This should fix the error and allow the `Stack` component to be used in the `App` component.

@@ -285,3 +285,16 @@ into `agent-system/runs/PANEL-V3`; `A1` and `D2_KB` are not re-run; the comparis
 A1** and the unchanged six conditions. Panel v2's files are untouched; its manifest is preserved
 byte-for-byte in `evaluation_agent/frozen-panel-v2/` and marked superseded.
 
+---
+
+## 18. Panel v3 executed — final state
+
+24 cells (`D2_TEMPLATE_LITE`, `D2_KB_TEMPLATE_LITE` × 4 dev tasks × 3 trials) ran under v3 and were
+compared against the re-scored A1 from §17. Result: `D2_TEMPLATE_LITE` **0.6736** (11/12 valid) and
+`D2_KB_TEMPLATE_LITE` **0.5095** (10/12) against A1 **0.8102** (12/12). No arm passes the six conditions;
+**A1 remains the configuration**. Full report: `STAGE18-PANEL-V3-RESULTS.md`.
+
+The instrument behaved as frozen: zero alias failures, three genuine model failures, no build or
+infrastructure failures, and the S2 checks stable. This is the end of the harness amendments — no further
+re-run is proposed.
+

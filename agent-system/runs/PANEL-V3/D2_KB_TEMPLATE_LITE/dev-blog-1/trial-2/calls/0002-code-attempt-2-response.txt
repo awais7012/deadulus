@@ -1,0 +1,371 @@
+The error you're encountering is due to the `Badge` component not being defined in your code. I'll include the `Badge` component in the `@/components/ui` module and update the `App` component accordingly.
+
+Here's the updated code:
+
+// filepath: src/data.js
+```javascript
+export const posts = [
+  {
+    id: '1',
+    title: 'Understanding React State Management',
+    date: '2023-04-01',
+    author: 'Jane Doe',
+    category: 'Engineering',
+    excerpt: 'Learn how to manage state in React applications effectively.',
+    body: 'React state management is crucial for building interactive and dynamic user interfaces...'
+  },
+  {
+    id: '2',
+    title: 'The Art of Typography',
+    date: '2023-03-15',
+    author: 'John Smith',
+    category: 'Design',
+    excerpt: 'Explore the principles of typography and how to apply them in your designs.',
+    body: 'Typography is the art of arranging type to make written language legible and appealing...'
+  },
+  {
+    id: '3',
+    title: 'The Future of Web Development',
+    date: '2023-02-20',
+    author: 'Alice Johnson',
+    category: 'Research',
+    excerpt: 'Discussing the latest trends and technologies shaping the future of web development.',
+    body: 'Web development is constantly evolving, with new technologies and frameworks emerging...'
+  },
+  {
+    id: '4',
+    title: 'Building a Responsive Layout',
+    date: '2023-01-10',
+    author: 'Bob Brown',
+    category: 'Engineering',
+    excerpt: 'Learn how to create responsive layouts that work on all devices.',
+    body: 'Responsive design ensures that your website looks great on any device...'
+  },
+  {
+    id: '5',
+    title: 'The Role of Color in Design',
+    date: '2023-01-05',
+    author: 'Charlie Davis',
+    category: 'Design',
+    excerpt: 'Explore the impact of color on user experience and how to use it effectively.',
+    body: 'Color is a powerful tool in design, influencing mood and perception...'
+  },
+  {
+    id: '6',
+    title: 'Exploring the Web of Science',
+    date: '2023-01-01',
+    author: 'David Evans',
+    category: 'Research',
+    excerpt: 'A look at the latest research in the field of web science.',
+    body: 'Web science is an interdisciplinary field that studies the web and its impact...'
+  }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { posts } from './data';
+import { Container, Section, Stack, Grid, Card, Button, SearchInput, Tabs, EmptyState, Badge } from '@/components/ui';
+
+const App = () => {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('All');
+  const [sortKey, setSortKey] = useState('date');
+  const [sortDir, setSortDir] = useState('desc');
+  const [page, setPage] = useState(1);
+  const [postId, setPostId] = useState(null);
+
+  const visiblePosts = posts
+    .filter(p => category === 'All' || p.category === category)
+    .filter(p => p.title.toLowerCase().includes(query.toLowerCase()))
+    .sort((a, b) => {
+      if (sortKey === 'date') {
+        return sortDir === 'desc' ? new Date(b.date) - new Date(a.date) : new Date(a.date) - new Date(b.date);
+      }
+      return sortDir === 'desc' ? b[sortKey].localeCompare(a[sortKey]) : a[sortKey].localeCompare(b[sortKey]);
+    })
+    .slice((page - 1) * 6, page * 6);
+
+  const handlePostClick = (id) => {
+    setPostId(id);
+  };
+
+  const handleBackClick = () => {
+    setPostId(null);
+  };
+
+  const handleSearchChange = (e) => {
+    setQuery(e.target.value);
+    setPage(1);
+  };
+
+  const handleCategoryChange = (e) => {
+    setCategory(e.target.value);
+    setPage(1);
+  };
+
+  const handleSortChange = (key, dir) => {
+    setSortKey(key);
+    setSortDir(dir);
+    setPage(1);
+  };
+
+  const handlePageChange = (newPage) => {
+    setPage(newPage);
+  };
+
+  return (
+    <Container width="lg">
+      <Section size="normal" id="blog-header">
+        <h1>My Blog</h1>
+        <p>Posts: {posts.length}</p>
+      </Section>
+      <Section size="normal" id="blog-controls">
+        <Stack gap={4}>
+          <SearchInput value={query} onChange={handleSearchChange} />
+          <Tabs tabs={['All', 'Engineering', 'Design', 'Research']} value={category} onChange={handleCategoryChange} />
+          <Button variant="primary" onClick={() => handleSortChange('date', 'desc')}>Newest</Button>
+          <Button variant="primary" onClick={() => handleSortChange('date', 'asc')}>Oldest</Button>
+        </Stack>
+      </Section>
+      <Section size="normal" id="blog-posts">
+        {postId ? (
+          <PostView postId={postId} onBack={handleBackClick} />
+        ) : (
+          <Grid min={16} gap={6}>
+            {visiblePosts.length > 0 ? (
+              visiblePosts.map(post => (
+                <Card key={post.id} variant="default" actions={[
+                  <Button key="read" onClick={() => handlePostClick(post.id)}>Read More</Button>
+                ]}>
+                  <h2>{post.title}</h2>
+                  <p>{post.date}</p>
+                  <p>{post.author}</p>
+                  <p>{post.excerpt}</p>
+                  <Badge variant="neutral">{post.category}</Badge>
+                </Card>
+              ))
+            ) : (
+              <EmptyState title="No posts match" action={<Button icon="plus">New post</Button>} />
+            )}
+          </Grid>
+        )}
+      </Section>
+      {postId && (
+        <Section size="normal" id="blog-pagination">
+          <Stack gap={4}>
+            <Button variant="secondary" onClick={() => handlePageChange(page - 1)} disabled={page === 1}>Previous</Button>
+            <Button variant="secondary" onClick={() => handlePageChange(page + 1)} disabled={page * 6 >= visiblePosts.length}>Next</Button>
+          </Stack>
+        </Section>
+      )}
+    </Container>
+  );
+};
+
+const PostView = ({ postId, onBack }) => {
+  const post = posts.find(p => p.id === postId);
+  return (
+    <Stack gap={4}>
+      <Button variant="secondary" onClick={onBack}>Back</Button>
+      <h1>{post.title}</h1>
+      <p>{post.date}</p>
+      <p>{post.author}</p>
+      <p>{post.body}</p>
+    </Stack>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.section {
+  margin-bottom: 64px;
+}
+
+.section.normal {
+  margin-bottom: 40px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 6px;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.button {
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.button.primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.button.primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.button.secondary {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.button.secondary:hover {
+  background-color: var(--border);
+}
+
+.badge {
+  background-color: var(--muted);
+  color: white;
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+.search-input {
+  display: flex;
+  align-items: center;
+}
+
+.search-input input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-right: 8px;
+}
+
+.search-input button {
+  padding: 8px;
+  border: none;
+  background-color: var(--primary);
+  color: white;
+  border-radius: 8px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tabs button {
+  padding: 8px 16px;
+  border: none;
+  background-color: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background-color: var(--primary);
+  color: white;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.empty-state h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.empty-state p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.empty-state button {
+  padding: 8px 16px;
+  border: none;
+  background-color: var(--primary);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pagination {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.pagination button {
+  padding: 8px 16px;
+  border: none;
+  background-color: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pagination button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+```
+
+This should resolve the `Badge is not defined` error. Make sure that the `Badge` component is correctly imported and defined in the `@/components/ui` module.

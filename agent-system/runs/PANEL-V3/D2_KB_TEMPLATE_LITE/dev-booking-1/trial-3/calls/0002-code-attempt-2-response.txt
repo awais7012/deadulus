@@ -1,0 +1,38 @@
+The error is caused by the `Stack` component not being imported or defined anywhere in the code. To fix this, we need to import the `Stack` component from the `@/components/ui` library.
+
+Here's the updated `App.jsx` file with the `Stack` component imported:
+
+// filepath: src/App.jsx
+```jsx
+import { useState } from 'react';
+import { Container, Section, Stack } from '@/components/ui';
+import BookingForm from './components/ui/BookingForm';
+import BookingList from './components/ui/BookingList';
+import { services } from './data';
+
+const App = () => {
+  const [bookings, setBookings] = useState([]);
+
+  const addBooking = (booking) => {
+    setBookings([...bookings, { ...booking, id: Date.now() }]);
+  };
+
+  const removeBooking = (id) => {
+    setBookings(bookings.filter((booking) => booking.id !== id));
+  };
+
+  return (
+    <Container width="lg">
+      <Section size="normal" id="bookings">
+        <h1>Bookings: {bookings.length}</h1>
+        <BookingForm onBook={addBooking} />
+        <BookingList bookings={bookings} onRemove={removeBooking} />
+      </Section>
+    </Container>
+  );
+};
+
+export default App;
+```
+
+This should fix the error and allow the `Stack` component to be used in the `App` component.

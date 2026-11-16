@@ -1,0 +1,307 @@
+// filepath: src/data.js
+```javascript
+export const stats = {
+  revenue: 12000,
+  orders: 500,
+  customers: 300,
+  refundRate: 2
+};
+
+export const products = [
+  { id: 1, name: 'Espresso', category: 'Beverages', price: 3.5, stock: 100 },
+  { id: 2, name: 'Latte', category: 'Beverages', price: 4.5, stock: 150 },
+  { id: 3, name: 'Americano', category: 'Beverages', price: 3.0, stock: 120 },
+  { id: 4, name: 'Cappuccino', category: 'Beverages', price: 4.0, stock: 130 },
+  { id: 5, name: 'Mocha', category: 'Beverages', price: 4.5, stock: 140 },
+  { id: 6, name: 'Croissant', category: 'Pastries', price: 2.0, stock: 200 }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { stats, products } from './data';
+import { Container, Section, Stack, Grid, Card, Button, Badge, Icon, EmptyState } from '@/components/ui';
+
+const AnalyticsDashboard = () => {
+  const [sortColumn, setSortColumn] = useState(null);
+  const [sortOrder, setSortOrder] = useState('asc');
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const handleSort = (column) => {
+    if (sortColumn === column) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortColumn(column);
+      setSortOrder('asc');
+    }
+  };
+
+  const filteredProducts = products.filter(product =>
+    product.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const sortedProducts = filteredProducts.sort((a, b) => {
+    if (sortColumn === 'name') {
+      return sortOrder === 'asc' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name);
+    } else if (sortColumn === 'category') {
+      return sortOrder === 'asc' ? a.category.localeCompare(b.category) : b.category.localeCompare(a.category);
+    } else if (sortColumn === 'price') {
+      return sortOrder === 'asc' ? a.price - b.price : b.price - a.price;
+    } else if (sortColumn === 'stock') {
+      return sortOrder === 'asc' ? a.stock - b.stock : b.stock - a.stock;
+    }
+    return 0;
+  });
+
+  return (
+    <Container width="lg">
+      <Section size="normal" subtitle="Overview">
+        <Grid min={16} gap={6}>
+          <Card variant="default" footer={<Badge variant="neutral">Revenue</Badge>}>
+            <PriceDisplay value={stats.revenue} />
+          </Card>
+          <Card variant="default" footer={<Badge variant="neutral">Orders</Badge>}>
+            {stats.orders}
+          </Card>
+          <Card variant="default" footer={<Badge variant="neutral">Customers</Badge>}>
+            {stats.customers}
+          </Card>
+          <Card variant="default" footer={<Badge variant="neutral">Refund Rate</Badge>}>
+            {stats.refundRate}%
+          </Card>
+        </Grid>
+      </Section>
+      <Section size="normal" subtitle="Sales Overview">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h2>Sales in the last 6 months</h2>
+          <Button variant="outline" icon="refresh" iconAfter>
+            Refresh
+          </Button>
+        </div>
+        <div style={{ height: 200, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div style={{ flex: 1, display: 'flex', justifyContent: 'space-between' }}>
+            <div style={{ width: '20%', backgroundColor: '#f0f0f0', height: '100%' }}></div>
+            <div style={{ width: '20%', backgroundColor: '#e0e0e0', height: '100%' }}></div>
+            <div style={{ width: '20%', backgroundColor: '#d0d0d0', height: '100%' }}></div>
+            <div style={{ width: '20%', backgroundColor: '#c0c0c0', height: '100%' }}></div>
+            <div style={{ width: '20%', backgroundColor: '#b0b0b0', height: '100%' }}></div>
+          </div>
+          <div style={{ flex: 1, display: 'flex', justifyContent: 'space-between' }}>
+            <div style={{ width: '20%', backgroundColor: '#a0a0a0', height: '100%' }}></div>
+            <div style={{ width: '20%', backgroundColor: '#909090', height: '100%' }}></div>
+            <div style={{ width: '20%', backgroundColor: '#808080', height: '100%' }}></div>
+            <div style={{ width: '20%', backgroundColor: '#707070', height: '100%' }}></div>
+            <div style={{ width: '20%', backgroundColor: '#606060', height: '100%' }}></div>
+          </div>
+        </div>
+      </Section>
+      <Section size="normal" subtitle="Products">
+        <Stack gap={4}>
+          <SearchInput
+            placeholder="Search products..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          {sortedProducts.length > 0 ? (
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr>
+                  <th onClick={() => handleSort('name')}>
+                    Name {sortColumn === 'name' && <Icon name="sort" />}
+                  </th>
+                  <th onClick={() => handleSort('category')}>
+                    Category {sortColumn === 'category' && <Icon name="sort" />}
+                  </th>
+                  <th onClick={() => handleSort('price')}>
+                    Price {sortColumn === 'price' && <Icon name="sort" />}
+                  </th>
+                  <th onClick={() => handleSort('stock')}>
+                    Stock {sortColumn === 'stock' && <Icon name="sort" />}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedProducts.map((product) => (
+                  <tr key={product.id}>
+                    <td>{product.name}</td>
+                    <td>{product.category}</td>
+                    <td>
+                      <PriceDisplay value={product.price} />
+                    </td>
+                    <td>{product.stock}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <EmptyState title="No products match" action={<Button variant="primary">Add Product</Button>} />
+          )}
+        </Stack>
+      </Section>
+    </Container>
+  );
+};
+
+export default AnalyticsDashboard;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #f5f5f4;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #78716c;
+  --border: #e7e5e4;
+  --primary: #292524;
+  --primary-hover: #44403c;
+  --accent: #57534e;
+  --danger: #b91c1c;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.section {
+  margin-bottom: 64px;
+}
+
+.section h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.section p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.button {
+  background-color: var(--primary);
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.button:hover {
+  background-color: var(--primary-hover);
+}
+
+.button[disabled] {
+  background-color: var(--muted);
+  cursor: not-allowed;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  border: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
+}
+
+.table th {
+  background-color: var(--muted);
+  color: white;
+  cursor: pointer;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.empty-state h2 {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.empty-state button {
+  background-color: var(--primary);
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.empty-state button:hover {
+  background-color: var(--primary-hover);
+}
+```

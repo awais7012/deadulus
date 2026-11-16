@@ -1,0 +1,21 @@
+[0001      29ms controller ctx-main   -       ] run_start: model=qwen2.5-coder:7b arm=D2_KB_TEMPLATE_LITE mechanics_only=False
+[0002      30ms router     ctx-main   -       ] router_decision: site_type=blog playbooks=['site-generic', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state'] matched=['blog', 'post', 'posts']
+[0003      32ms controller ctx-main   start   ] note
+[0004      51ms controller ctx-main   code    ] note
+[0005      51ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0006      51ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0007  250881ms coder      ctx-main   code    ] model_call_end: call=0001 in=3265 out=2054 done=stop 250800ms est_err=-316
+[0008  250884ms controller ctx-main   code    ] note
+[0009  258530ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0010  258531ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0011  258532ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0012  378322ms coder      ctx-main   code    ] model_call_end: call=0002 in=5737 out=932 done=stop 119773ms est_err=-747
+[0013  378323ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0014  378323ms controller ctx-main   -       ] budget_update: model_calls 3/14
+[0015  378323ms coder      ctx-main   code    ] model_call_start: call=0003 stage=code num_predict=8192 msgs=6
+[0016  658825ms coder      ctx-main   code    ] model_call_end: call=0003 in=6740 out=2106 done=stop 280481ms est_err=-755
+[0017  658829ms controller ctx-main   code    ] note
+[0018  665484ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0019  668717ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3232ms
+[0020  674043ms controller ctx-main   final   ] smoke_result: score=3/5 nf=0
+[0021  674062ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=extract

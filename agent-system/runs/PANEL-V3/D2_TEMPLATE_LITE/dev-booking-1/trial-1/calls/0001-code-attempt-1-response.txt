@@ -1,0 +1,213 @@
+// filepath: src/data.js
+```javascript
+export const services = [
+  { value: 'haircut', label: 'Haircut' },
+  { value: 'shave', label: 'Shave' },
+  { value: 'colour', label: 'Colour' }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import React, { useState } from 'react';
+import { Container, Section, Stack, Grid, Card, Button, Badge, Icon, Select, EmptyState } from '@/components/ui';
+import { services } from './data';
+
+const App = () => {
+  const [name, setName] = useState('');
+  const [date, setDate] = useState('');
+  const [time, setTime] = useState('');
+  const [service, setService] = useState('');
+  const [bookings, setBookings] = useState([]);
+  const [search, setSearch] = useState('');
+
+  const handleBook = () => {
+    if (name.trim() === '') {
+      return;
+    }
+    setBookings([...bookings, { name, date, time, service }]);
+    setName('');
+    setDate('');
+    setTime('');
+    setService('');
+  };
+
+  const handleCancel = (index) => {
+    setBookings(bookings.filter((_, i) => i !== index));
+  };
+
+  const filteredBookings = bookings.filter((booking) =>
+    booking.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <Container width="lg">
+      <Section size="normal" id="header">
+        <h1>Barber Shop</h1>
+        <Badge variant="neutral">Bookings: {bookings.length}</Badge>
+      </Section>
+      <Section size="normal" id="form">
+        <Stack gap={4}>
+          <SearchInput
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search bookings"
+          />
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Name"
+            required
+          />
+          <input
+            type="date"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            required
+          />
+          <Select
+            options={services}
+            value={service}
+            onChange={(e) => setService(e.target.value)}
+            placeholder="Service"
+            required
+          />
+          <Button variant="primary" onClick={handleBook}>
+            Book
+          </Button>
+        </Stack>
+      </Section>
+      <Section size="normal" id="bookings">
+        <Grid min={16} gap={6}>
+          {filteredBookings.length > 0 ? (
+            filteredBookings.map((booking, index) => (
+              <Card key={index} variant="default">
+                <Stack gap={2}>
+                  <Stack gap={1}>
+                    <h2>{booking.name}</h2>
+                    <p>{booking.date}</p>
+                    <p>{booking.time}</p>
+                    <p>{booking.service}</p>
+                  </Stack>
+                  <Button variant="destructive" onClick={() => handleCancel(index)}>
+                    Cancel
+                  </Button>
+                </Stack>
+              </Card>
+            ))
+          ) : (
+            <EmptyState title="No bookings yet" action={<Button variant="primary">Book an appointment</Button>} />
+          )}
+        </Grid>
+      </Section>
+    </Container>
+  );
+};
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #000000;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --accent: #0ea5e9;
+  --danger: #dc2626;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.section {
+  padding: 64px 0;
+}
+
+.section.normal {
+  padding: 40px 0;
+}
+
+.section h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.section h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.section p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.section input,
+.section select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.section button {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.section button:hover {
+  background-color: var(--primary-hover);
+}
+
+.section button:disabled {
+  background-color: var(--muted);
+  cursor: not-allowed;
+}
+
+.section .empty-state {
+  text-align: center;
+}
+
+.section .empty-state h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.section .empty-state button {
+  padding: 8px 16px;
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.section .empty-state button:hover {
+  background-color: var(--primary-hover);
+}
+```
