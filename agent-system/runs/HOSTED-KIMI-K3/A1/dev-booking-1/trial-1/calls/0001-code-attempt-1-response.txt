@@ -1,0 +1,615 @@
+// filepath: src/App.jsx
+```jsx
+import { useMemo, useState } from 'react';
+
+const TIME_SLOTS = ['09:00', '10:00', '11:00', '13:00'];
+const SERVICES = ['Haircut', 'Shave', 'Colour'];
+
+function formatDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso + 'T00:00:00');
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString(undefined, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
+export default function App() {
+  const [bookings, setBookings] = useState([]);
+  const [nextId, setNextId] = useState(1);
+
+  const [name, setName] = useState('');
+  const [date, setDate] = useState('');
+  const [time, setTime] = useState(TIME_SLOTS[0]);
+  const [service, setService] = useState(SERVICES[0]);
+  const [nameError, setNameError] = useState('');
+  const [dateError, setDateError] = useState('');
+  const [search, setSearch] = useState('');
+
+  const visibleBookings = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return bookings;
+    return bookings.filter((b) => b.name.toLowerCase().includes(q));
+  }, [bookings, search]);
+
+  function validateName(value) {
+    if (!value.trim()) {
+      setNameError('Please enter a name for the booking.');
+      return false;
+    }
+    setNameError('');
+    return true;
+  }
+
+  function validateDate(value) {
+    if (!value) {
+      setDateError('Please pick a date.');
+      return false;
+    }
+    setDateError('');
+    return true;
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const nameOk = validateName(name);
+    const dateOk = validateDate(date);
+    if (!nameOk || !dateOk) return;
+
+    setBookings((prev) => [
+      ...prev,
+      { id: nextId, name: name.trim(), date, time, service },
+    ]);
+    setNextId((n) => n + 1);
+    setName('');
+    setDate('');
+    setTime(TIME_SLOTS[0]);
+    setService(SERVICES[0]);
+    setNameError('');
+    setDateError('');
+  }
+
+  function handleCancel(id) {
+    setBookings((prev) => prev.filter((b) => b.id !== id));
+  }
+
+  return (
+    <div className="page">
+      <header className="site-header">
+        <div className="container header-inner">
+          <span className="brand">✂️ The Sharp Chair</span>
+          <span className="booking-count" aria-live="polite">
+            Bookings: {bookings.length}
+          </span>
+        </div>
+      </header>
+
+      <main className="container main">
+        <section className="hero">
+          <h1>Book your chair</h1>
+          <p>
+            Walk-ins are welcome, but a booking skips the queue. Pick a slot
+            and we will have the clippers warmed up.
+          </p>
+        </section>
+
+        <section className="card form-card" aria-labelledby="form-heading">
+          <h2 id="form-heading">New appointment</h2>
+          <form onSubmit={handleSubmit} noValidate>
+            <div className="form-grid">
+              <div className="field">
+                <label htmlFor="name">
+                  Name <span className="required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    if (nameError) validateName(e.target.value);
+                  }}
+                  onBlur={(e) => validateName(e.target.value)}
+                  placeholder="e.g. Sam Carter"
+                  aria-invalid={nameError ? 'true' : 'false'}
+                  aria-describedby={nameError ? 'name-error' : undefined}
+                />
+                {nameError && (
+                  <p className="field-error" id="name-error" role="alert">
+                    {nameError}
+                  </p>
+                )}
+              </div>
+
+              <div className="field">
+                <label htmlFor="date">
+                  Date <span className="required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="date"
+                  type="date"
+                  value={date}
+                  onChange={(e) => {
+                    setDate(e.target.value);
+                    if (dateError) validateDate(e.target.value);
+                  }}
+                  onBlur={(e) => validateDate(e.target.value)}
+                  aria-invalid={dateError ? 'true' : 'false'}
+                  aria-describedby={dateError ? 'date-error' : undefined}
+                />
+                {dateError && (
+                  <p className="field-error" id="date-error" role="alert">
+                    {dateError}
+                  </p>
+                )}
+              </div>
+
+              <div className="field">
+                <label htmlFor="time">Time slot</label>
+                <select
+                  id="time"
+                  value={time}
+                  onChange={(e) => setTime(e.target.value)}
+                >
+                  {TIME_SLOTS.map((slot) => (
+                    <option key={slot} value={slot}>
+                      {slot}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="field">
+                <label htmlFor="service">Service</label>
+                <select
+                  id="service"
+                  value={service}
+                  onChange={(e) => setService(e.target.value)}
+                >
+                  {SERVICES.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" className="btn btn-primary">
+              Book
+            </button>
+          </form>
+        </section>
+
+        <section className="list-section" aria-labelledby="list-heading">
+          <div className="list-header">
+            <h2 id="list-heading">Upcoming bookings</h2>
+            <div className="field search-field">
+              <label htmlFor="search">Search by name</label>
+              <input
+                id="search"
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Filter bookings…"
+              />
+            </div>
+          </div>
+
+          {bookings.length === 0 ? (
+            <p className="empty-state">No bookings yet</p>
+          ) : visibleBookings.length === 0 ? (
+            <p className="empty-state">
+              No bookings match “{search.trim()}”.
+            </p>
+          ) : (
+            <ul className="booking-list">
+              {visibleBookings.map((b) => (
+                <li key={b.id} className="card booking-row">
+                  <div className="booking-info">
+                    <span className="booking-name">{b.name}</span>
+                    <span className="booking-meta">
+                      {formatDate(b.date)} · {b.time} · {b.service}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-danger"
+                    onClick={() => handleCancel(b.id)}
+                    aria-label={`Cancel booking for ${b.name}`}
+                  >
+                    Cancel
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container">
+          <p>
+            The Sharp Chair · 12 Fade Lane · Open Tue–Sat, 09:00–17:00
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+```
+
+// filepath: src/main.jsx
+```jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #FAF6F1;
+  --surface: #FFFFFF;
+  --text: #2B1D14;
+  --muted: #7A6656;
+  --border: #E8DCCB;
+  --primary: #8B5A2B;
+  --primary-hover: #734A22;
+  --accent: #D97706;
+  --danger: #B91C1C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+.booking-count {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  width: 100%;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.hero {
+  margin-bottom: 32px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 65ch;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(43, 29, 20, 0.08);
+}
+
+.form-card {
+  padding: 24px;
+  margin-bottom: 40px;
+}
+
+.form-card h2,
+.list-section h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+/* Form */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.required {
+  color: var(--danger);
+}
+
+.field input,
+.field select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-height: 40px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: var(--muted);
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  border-color: var(--primary);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.field-error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--danger);
+}
+
+/* Buttons */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 20px;
+  min-height: 40px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-danger {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: #FFFFFF;
+}
+
+/* List */
+.list-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.list-header h2 {
+  margin: 0;
+}
+
+.search-field {
+  max-width: 100%;
+}
+
+.empty-state {
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 32px 24px;
+  text-align: center;
+  margin: 0;
+}
+
+.booking-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booking-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  flex-wrap: wrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.booking-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(43, 29, 20, 0.12);
+}
+
+.booking-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.booking-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.booking-meta {
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 24px 0;
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Responsive */
+@media (min-width: 640px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .list-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .search-field {
+    width: 280px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .main {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+```
+
+// filepath: index.html
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Sharp Chair — Bookings</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```

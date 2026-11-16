@@ -1,0 +1,664 @@
+```jsx
+// filepath: src/App.jsx
+import { useState } from 'react';
+import { stats, monthlyRevenue, products } from './data.js';
+
+function Header({ page, setPage }) {
+  const [open, setOpen] = useState(false);
+  const items = ['Overview', 'Products', 'Orders'];
+  return (
+    <header className="site-header">
+      <div className="container header-inner">
+        <span className="brand">☕ Bean &amp; Brew</span>
+        <button
+          className="menu-btn"
+          aria-label="Toggle navigation"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+        >
+          ☰
+        </button>
+        <nav className={open ? 'nav nav-open' : 'nav'}>
+          {items.map((item) => (
+            <button
+              key={item}
+              className={page === item ? 'nav-link active' : 'nav-link'}
+              onClick={() => {
+                setPage(item);
+                setOpen(false);
+              }}
+            >
+              {item}
+            </button>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function StatCards() {
+  return (
+    <section className="stats-grid" aria-label="Key statistics">
+      {stats.map((s) => (
+        <article className="card stat-card" key={s.label}>
+          <span className="stat-icon" aria-hidden="true">{s.icon}</span>
+          <p className="stat-label">{s.label}</p>
+          <p className="stat-value">{s.value}</p>
+        </article>
+      ))}
+    </section>
+  );
+}
+
+function BarChart() {
+  const max = Math.max(...monthlyRevenue.map((m) => m.value));
+  return (
+    <section className="card chart-card" aria-label="Revenue last 6 months">
+      <h2>Revenue — last 6 months</h2>
+      <div className="chart">
+        {monthlyRevenue.map((m) => (
+          <div className="chart-col" key={m.month}>
+            <span className="chart-value">
+              €{(m.value / 1000).toFixed(1)}k
+            </span>
+            <div
+              className="chart-bar"
+              style={{ height: `${Math.round((m.value / max) * 100)}%` }}
+              role="img"
+              aria-label={`${m.month}: €${m.value}`}
+            />
+            <span className="chart-label">{m.month}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ProductTable() {
+  const [query, setQuery] = useState('');
+  const [sortKey, setSortKey] = useState('name');
+  const [sortDir, setSortDir] = useState(1);
+
+  const handleSort = (key) => {
+    if (key === sortKey) {
+      setSortDir((d) => -d);
+    } else {
+      setSortKey(key);
+      setSortDir(1);
+    }
+  };
+
+  const filtered = products.filter((p) =>
+    p.name.toLowerCase().includes(query.trim().toLowerCase())
+  );
+
+  const sorted = [...filtered].sort((a, b) => {
+    const av = a[sortKey];
+    const bv = b[sortKey];
+    if (typeof av === 'number') return (av - bv) * sortDir;
+    return String(av).localeCompare(String(bv)) * sortDir;
+  });
+
+  const arrow = (key) =>
+    sortKey === key ? (sortDir === 1 ? ' ▲' : ' ▼') : '';
+
+  const columns = [
+    { key: 'name', label: 'Name' },
+    { key: 'category', label: 'Category' },
+    { key: 'price', label: 'Price' },
+    { key: 'stock', label: 'Stock' },
+  ];
+
+  return (
+    <section className="card table-card" aria-label="Products">
+      <div className="table-head">
+        <h2>Products</h2>
+        <div className="search-field">
+          <label htmlFor="product-search">Search by name</label>
+          <input
+            id="product-search"
+            type="search"
+            placeholder="e.g. Latte"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+      </div>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              {columns.map((c) => (
+                <th key={c.key}>
+                  <button className="th-btn" onClick={() => handleSort(c.key)}>
+                    {c.label}
+                    <span aria-hidden="true">{arrow(c.key)}</span>
+                  </button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.length === 0 ? (
+              <tr>
+                <td colSpan={4} className="empty-cell">
+                  No products match
+                </td>
+              </tr>
+            ) : (
+              sorted.map((p) => (
+                <tr key={p.id}>
+                  <td>{p.name}</td>
+                  <td>{p.category}</td>
+                  <td className="num">€{p.price.toFixed(2)}</td>
+                  <td className="num">{p.stock}</td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function OrdersList() {
+  const orders = [
+    { id: 'ORD-1042', customer: 'Marta Silva', total: 12.4, status: 'Completed' },
+    { id: 'ORD-1041', customer: 'Jonas Weber', total: 7.8, status: 'Completed' },
+    { id: 'ORD-1040', customer: 'Aisha Khan', total: 15.2, status: 'Refunded' },
+    { id: 'ORD-1039', customer: 'Pedro Alves', total: 4.5, status: 'Completed' },
+    { id: 'ORD-1038', customer: 'Lena Fischer', total: 9.6, status: 'In progress' },
+  ];
+  return (
+    <section className="card table-card" aria-label="Recent orders">
+      <h2>Recent orders</h2>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Customer</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {orders.map((o) => (
+              <tr key={o.id}>
+                <td>{o.id}</td>
+                <td>{o.customer}</td>
+                <td className="num">€{o.total.toFixed(2)}</td>
+                <td>{o.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+export default function App() {
+  const [page, setPage] = useState('Overview');
+  return (
+    <>
+      <Header page={page} setPage={setPage} />
+      <main className="container main">
+        {page === 'Overview' && (
+          <>
+            <h1>Overview</h1>
+            <p className="lede">
+              How Bean &amp; Brew is doing this season, at a glance.
+            </p>
+            <StatCards />
+            <BarChart />
+            <ProductTable />
+          </>
+        )}
+        {page === 'Products' && (
+          <>
+            <h1>Products</h1>
+            <p className="lede">Browse, search and sort the menu items.</p>
+            <ProductTable />
+          </>
+        )}
+        {page === 'Orders' && (
+          <>
+            <h1>Orders</h1>
+            <p className="lede">The latest orders placed at the counter.</p>
+            <OrdersList />
+          </>
+        )}
+      </main>
+      <footer className="site-footer">
+        <div className="container">
+          <p>Bean &amp; Brew — 14 Roastery Lane, Porto · Open daily 7:30–18:00</p>
+        </div>
+      </footer>
+    </>
+  );
+}
+```
+
+```js
+// filepath: src/data.js
+export const stats = [
+  { label: 'Revenue', value: '€24,380', icon: '💶' },
+  { label: 'Orders', value: '3,412', icon: '🧾' },
+  { label: 'Customers', value: '1,208', icon: '🙂' },
+  { label: 'Refund rate', value: '1.8%', icon: '↩️' },
+];
+
+export const monthlyRevenue = [
+  { month: 'Sep', value: 3200 },
+  { month: 'Oct', value: 3850 },
+  { month: 'Nov', value: 3600 },
+  { month: 'Dec', value: 4900 },
+  { month: 'Jan', value: 4100 },
+  { month: 'Feb', value: 4730 },
+];
+
+export const products = [
+  { id: 1, name: 'Espresso', category: 'Hot drinks', price: 2.2, stock: 140 },
+  { id: 2, name: 'Cappuccino', category: 'Hot drinks', price: 3.4, stock: 96 },
+  { id: 3, name: 'Iced Latte', category: 'Cold drinks', price: 3.9, stock: 58 },
+  { id: 4, name: 'Cold Brew', category: 'Cold drinks', price: 4.2, stock: 34 },
+  { id: 5, name: 'Butter Croissant', category: 'Bakery', price: 2.8, stock: 22 },
+  { id: 6, name: 'Banana Bread', category: 'Bakery', price: 3.1, stock: 17 },
+];
+```
+
+```css
+/* filepath: src/index.css */
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+.lede {
+  color: var(--muted);
+  max-width: 65ch;
+  margin: 0 0 32px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 16px;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 40px;
+  font-size: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.menu-btn:hover {
+  background: var(--bg);
+}
+
+.nav {
+  display: none;
+  position: absolute;
+  top: 64px;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px 16px;
+  gap: 4px;
+}
+
+.nav-open {
+  display: flex;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  text-align: left;
+  font: inherit;
+  color: var(--muted);
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.nav-link:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.nav-link.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.nav-link:focus-visible,
+.menu-btn:focus-visible,
+.th-btn:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Main */
+.main {
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  padding: 24px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-icon {
+  font-size: 1.5rem;
+}
+
+.stat-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Chart */
+.chart-card {
+  margin-bottom: 24px;
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 220px;
+}
+
+.chart-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 6px;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 56px;
+  background: linear-gradient(180deg, var(--accent), var(--primary));
+  border-radius: 6px 6px 0 0;
+  min-height: 4px;
+}
+
+.chart-value {
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Table */
+.table-card {
+  margin-bottom: 24px;
+}
+
+.table-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.table-head h2 {
+  margin: 0;
+}
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+}
+
+.search-field label {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.search-field input {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 40px;
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+  padding: 0;
+}
+
+.th-btn {
+  font: inherit;
+  font-weight: 600;
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  padding: 10px 12px 10px 0;
+  min-height: 40px;
+}
+
+.th-btn:hover {
+  color: var(--primary);
+}
+
+td {
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.empty-cell {
+  text-align: center;
+  color: var(--muted);
+  padding: 32px 12px;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .menu-btn {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    border: none;
+    padding: 0;
+    gap: 8px;
+  }
+
+  .main {
+    padding-top: 64px;
+  }
+}
+```
+
+```html
+<!-- filepath: index.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bean &amp; Brew — Analytics</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+```jsx
+// filepath: src/main.jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+```
+
+The dashboard includes a sticky header with a mobile menu (below 768 px), four stat cards, a pure-CSS bar chart of the last 6 months, and a product table with click-to-sort headers (click again to reverse), a name search with a "No products match" empty state, plus simple Products and Orders pages reachable from the nav.

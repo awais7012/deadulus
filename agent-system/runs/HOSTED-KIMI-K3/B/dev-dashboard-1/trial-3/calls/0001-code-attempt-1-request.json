@@ -1,0 +1,18 @@
+{
+  "call_id": "0001",
+  "label": "code-attempt-1",
+  "model": "moonshotai/kimi-k3",
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "seed": 3
+  },
+  "format": null,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Build a small analytics dashboard for a coffee shop. A header shows the shop name and a navigation with three items: Overview, Products and Orders. The Overview area shows four stat cards, each with a label and a value: Revenue, Orders, Customers and Refund rate. Below the cards a bar chart of the last 6 months is drawn with divs or with SVG (no chart library). Below the chart a table lists 6 products with the columns Name, Category, Price and Stock. Clicking a column header sorts the table by that column and clicking it again reverses the order. A search box above the table filters the rows by name. When the filter matches nothing the table shows \"No products match\". Must work on a phone (375 px wide) and on a desktop. No backend: keep the data in the page.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands."
+    }
+  ]
+}

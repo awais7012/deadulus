@@ -1,0 +1,568 @@
+// filepath: src/App.jsx
+```jsx
+import { useMemo, useState } from "react";
+import "./App.css";
+
+const POSTS = [
+  {
+    id: 1,
+    title: "Designing a Tiny State Machine",
+    date: "2026-01-12",
+    author: "Ava Chen",
+    category: "Engineering",
+    excerpt:
+      "A practical walkthrough of modeling UI states explicitly, reducing impossible states, and keeping components predictable.",
+    body: [
+      "State machines are often associated with complex systems, but they are just as useful in small interfaces. The core idea is simple: define the states your UI can be in, define the events that can happen, and define the transitions between them. When you do this, you stop relying on scattered boolean flags and start making behavior explicit.",
+      "A good first step is to write down the states you actually need. For example, a form might be idle, submitting, succeeded, or failed. Once those states exist, it becomes easier to see which UI elements should be visible and which actions should be allowed. This also helps prevent bugs like showing a success message while a request is still in flight.",
+      "The biggest benefit is clarity. When a bug appears, you can ask: what state were we in, what event occurred, and what transition should have happened? That question is much easier to answer than digging through a pile of conditional rendering. Even a tiny state machine can make a component feel calmer and more reliable."
+    ]
+  },
+  {
+    id: 2,
+    title: "A Checklist for Accessible Forms",
+    date: "2026-01-28",
+    author: "Marco Ruiz",
+    category: "Design",
+    excerpt:
+      "Labels, focus states, error messaging, and keyboard flow—small improvements that make forms feel effortless for everyone.",
+    body: [
+      "Accessible forms start with the basics: every input needs a label, and the label should be programmatically associated with the field. Placeholders are not labels. They disappear as soon as someone starts typing, and they often fail contrast requirements. A visible label makes the form easier to scan and easier to complete.",
+      "Next, consider focus and keyboard behavior. Users should be able to tab through the form in a logical order, and the focused element should be clearly visible. If you use custom controls, make sure they behave like native ones: they should be reachable by keyboard, respond to Enter and Space appropriately, and expose their state to assistive technology.",
+      "Finally, treat error messages as part of the design, not an afterthought. Put errors near the fields they describe, use clear language, and avoid relying on color alone. When a submission fails, summarize what went wrong and move focus to the summary so screen reader users do not miss it. These details add up to a form that feels respectful."
+    ]
+  },
+  {
+    id: 3,
+    title: "What We Learned from 50 User Interviews",
+    date: "2026-02-03",
+    author: "Priya Nair",
+    category: "Research",
+    excerpt:
+      "Patterns that emerged across dozens of conversations: what people ask for, what they actually do, and where they get stuck.",
+    body: [
+      "After fifty interviews, the biggest lesson is that people rarely describe their problems in product terms. They describe moments: a deadline, a confusing screen, a workaround they invented. When you listen for those moments, you start to see the real shape of the problem. The best insights often come from stories, not feature requests.",
+      "Another pattern is the gap between what people say and what they do. Many participants claimed they wanted more settings, but their behavior showed they wanted fewer decisions. They wanted sensible defaults and a clear path forward. This is why observation matters: watching someone complete a task can reveal friction that never comes up in conversation.",
+      "Finally, small points of confusion repeated across interviews are usually worth fixing first. If ten people hesitate at the same step, that hesitation is a signal. You do not need a perfect solution to make progress. A clearer label, a better empty state, or a more forgiving flow can remove a surprising amount of pain."
+    ]
+  },
+  {
+    id: 4,
+    title: "Shipping Faster with Feature Flags",
+    date: "2026-02-14",
+    author: "Jonas Meyer",
+    category: "Engineering",
+    excerpt:
+      "How to roll out changes gradually, reduce deployment risk, and keep your main branch releasable without long-lived branches.",
+    body: [
+      "Feature flags let you separate deployment from release. You can merge code early, deploy it safely, and turn features on when you are ready. This reduces the pressure of big-bang releases and makes it easier to keep your main branch in a releasable state. The key is to treat flags as a temporary tool, not a permanent architecture.",
+      "A practical approach is to start with a simple flag system: a boolean in configuration, a per-user override, and a clear naming convention. Use flags to gate new UI, new endpoints, or risky refactors. Then roll out gradually—first to internal users, then to a small percentage, then to everyone. If something goes wrong, you can turn the flag off without rolling back the entire deployment.",
+      "The hidden cost of feature flags is complexity. Every flag adds a branch in behavior, and old flags can accumulate. To keep things healthy, track flags in one place, assign owners, and remove them once the rollout is complete. A flag that never gets cleaned up becomes technical debt with a friendly name."
+    ]
+  },
+  {
+    id: 5,
+    title: "Typography Tweaks That Improve Readability",
+    date: "2026-02-21",
+    author: "Sofia Rossi",
+    category: "Design",
+    excerpt:
+      "Line length, spacing, and hierarchy: subtle changes that make long-form reading feel lighter on both mobile and desktop.",
+    body: [
+      "Readable typography is mostly about constraints. On the web, long lines are tiring, so aim for a comfortable measure—often around 60 to 75 characters for body text. On mobile, that happens naturally, but on desktop you may need a max-width. This one change can make a page feel instantly more readable.",
+      "Spacing matters as much as font choice. Line-height should give the text room to breathe, and paragraph spacing should clearly separate ideas. If everything is evenly spaced, the page becomes a wall of text. A simple hierarchy—clear headings, consistent body size, and predictable spacing—helps readers scan and then settle in.",
+      "Finally, pay attention to contrast and weight. Light gray text might look elegant, but it can be hard to read, especially on small screens. Use a body color with strong contrast, and reserve lighter colors for metadata. Small typographic decisions compound, and the result is a reading experience that feels calm and intentional."
+    ]
+  },
+  {
+    id: 6,
+    title: "A Lightweight Approach to Usability Testing",
+    date: "2026-03-02",
+    author: "Daniel Kim",
+    category: "Research",
+    excerpt:
+      "You do not need a lab to learn something useful. A simple script, a few tasks, and five participants can reveal major issues.",
+    body: [
+      "Usability testing does not have to be a big production. A lightweight session can be as simple as a short script, a prototype, and a few realistic tasks. The goal is not to prove that a design is good; it is to find where people struggle. Even five participants can surface patterns, especially when the tasks reflect real goals.",
+      "Start by writing tasks that are concrete and outcome-based. Instead of asking someone to explore a page, ask them to accomplish something: find a setting, complete a purchase, or compare two options. Then watch and listen. Encourage participants to think aloud, and resist the urge to explain the interface. Silence is often where the learning happens.",
+      "After the sessions, look for repeated friction. One person getting lost might be an outlier; three people hesitating at the same step is a pattern. Capture issues as observations, not opinions, and rank them by severity. Lightweight testing works because it is repeatable: you can run it often, learn quickly, and improve the product in small steps."
+    ]
+  }
+];
+
+const CATEGORIES = ["All", "Engineering", "Design", "Research"];
+
+function formatDate(iso) {
+  const d = new Date(iso + "T00:00:00");
+  return d.toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  });
+}
+
+export default function App() {
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [query, setQuery] = useState("");
+  const [selectedPostId, setSelectedPostId] = useState(null);
+
+  const selectedPost = useMemo(
+    () => POSTS.find((p) => p.id === selectedPostId) || null,
+    [selectedPostId]
+  );
+
+  const filteredPosts = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return POSTS.filter((p) => {
+      const matchesCategory =
+        activeCategory === "All" ? true : p.category === activeCategory;
+      const matchesQuery = q.length === 0 ? true : p.title.toLowerCase().includes(q);
+      return matchesCategory && matchesQuery;
+    });
+  }, [activeCategory, query]);
+
+  function openPost(id) {
+    setSelectedPostId(id);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function goBack() {
+    setSelectedPostId(null);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  return (
+    <div className="page">
+      <header className="header">
+        <div className="headerInner">
+          <div>
+            <h1 className="blogName">Field Notes</h1>
+            <p className="postCount">Posts: {POSTS.length}</p>
+          </div>
+
+          {selectedPost ? (
+            <button className="backButton" onClick={goBack}>
+              ← Back
+            </button>
+          ) : null}
+        </div>
+      </header>
+
+      <main className="main">
+        {selectedPost ? (
+          <article className="reader">
+            <h2 className="readerTitle">{selectedPost.title}</h2>
+            <p className="readerMeta">
+              <span className="readerAuthor">{selectedPost.author}</span>
+              <span className="dot">•</span>
+              <time dateTime={selectedPost.date}>{formatDate(selectedPost.date)}</time>
+              <span className="dot">•</span>
+              <span className="tag">{selectedPost.category}</span>
+            </p>
+
+            {selectedPost.body.map((para, idx) => (
+              <p className="paragraph" key={idx}>
+                {para}
+              </p>
+            ))}
+          </article>
+        ) : (
+          <>
+            <section className="controls" aria-label="Filters">
+              <div className="categoryRow" role="group" aria-label="Category filter">
+                {CATEGORIES.map((c) => (
+                  <button
+                    key={c}
+                    className={
+                      c === activeCategory ? "chip chipActive" : "chip"
+                    }
+                    onClick={() => setActiveCategory(c)}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+
+              <label className="searchLabel">
+                <span className="srOnly">Search by title</span>
+                <input
+                  className="searchInput"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search by title…"
+                  type="search"
+                />
+              </label>
+            </section>
+
+            {filteredPosts.length === 0 ? (
+              <p className="emptyState">No posts match</p>
+            ) : (
+              <section className="grid" aria-label="Posts">
+                {filteredPosts.map((p) => (
+                  <button
+                    key={p.id}
+                    className="card"
+                    onClick={() => openPost(p.id)}
+                  >
+                    <div className="cardTop">
+                      <h3 className="cardTitle">{p.title}</h3>
+                      <span className="tag">{p.category}</span>
+                    </div>
+                    <p className="cardMeta">
+                      <time dateTime={p.date}>{formatDate(p.date)}</time>
+                      <span className="dot">•</span>
+                      <span>{p.author}</span>
+                    </p>
+                    <p className="excerpt">{p.excerpt}</p>
+                  </button>
+                ))}
+              </section>
+            )}
+          </>
+        )}
+      </main>
+    </div>
+  );
+}
+```
+
+// filepath: src/App.css
+```css
+:root {
+  --bg: #0b1020;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panelBorder: rgba(255, 255, 255, 0.12);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.68);
+  --muted2: rgba(255, 255, 255, 0.55);
+  --accent: #7dd3fc;
+  --accent2: #a78bfa;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+    Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background:
+    radial-gradient(1200px 600px at 20% 0%, rgba(125, 211, 252, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 90% 10%, rgba(167, 139, 250, 0.16), transparent 55%),
+    var(--bg);
+  color: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page {
+  min-height: 100%;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  background: rgba(11, 16, 32, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.headerInner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.blogName {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+.postCount {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.backButton {
+  border: 1px solid var(--panelBorder);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+  white-space: nowrap;
+}
+
+.backButton:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.backButton:active {
+  transform: translateY(0px);
+}
+
+.main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 16px 44px;
+}
+
+.controls {
+  display: grid;
+  gap: 12px;
+  margin: 6px 0 16px;
+}
+
+.categoryRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  border: 1px solid var(--panelBorder);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.chipActive {
+  background: linear-gradient(90deg, rgba(125, 211, 252, 0.22), rgba(167, 139, 250, 0.18));
+  border-color: rgba(125, 211, 252, 0.35);
+}
+
+.searchLabel {
+  display: block;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--panelBorder);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.searchInput:focus {
+  border-color: rgba(125, 211, 252, 0.45);
+  box-shadow: 0 0 0 4px rgba(125, 211, 252, 0.12);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.card {
+  text-align: left;
+  border: 1px solid var(--panelBorder);
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 14px 14px 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.card:active {
+  transform: translateY(0px);
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.cardMeta {
+  margin: 8px 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.dot {
+  opacity: 0.6;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.excerpt {
+  margin: 0;
+  color: var(--muted2);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.emptyState {
+  margin: 18px 0 0;
+  padding: 18px 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.reader {
+  border: 1px solid var(--panelBorder);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius);
+  padding: 16px 14px;
+  box-shadow: var(--shadow);
+}
+
+.readerTitle {
+  margin: 0 0 10px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.readerMeta {
+  margin: 0 0 14px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.readerAuthor {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.paragraph {
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.65;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reader {
+    padding: 22px 22px;
+  }
+
+  .readerTitle {
+    font-size: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+```
+
+// filepath: src/main.jsx
+```jsx
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App.jsx";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+```
+
+// filepath: index.html
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Field Notes</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```

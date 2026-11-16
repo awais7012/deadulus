@@ -1,0 +1,589 @@
+```jsx
+// filepath: src/App.jsx
+import { useState } from 'react';
+import { posts, categories } from './data.js';
+
+function Header({ count }) {
+  return (
+    <header className="site-header">
+      <div className="container header-inner">
+        <span className="blog-name">The Signal Blog</span>
+        <span className="post-count">Posts: {count}</span>
+      </div>
+    </header>
+  );
+}
+
+function PostCard({ post, onOpen }) {
+  return (
+    <article className="card">
+      <div className="card-body">
+        <span className="tag">{post.category}</span>
+        <h3 className="card-title">{post.title}</h3>
+        <p className="card-meta">
+          {post.author} · {post.date}
+        </p>
+        <p className="card-excerpt">{post.excerpt}</p>
+        <button className="btn btn-primary" onClick={() => onOpen(post.id)}>
+          Read post
+        </button>
+      </div>
+    </article>
+  );
+}
+
+function IndexView({ filtered, search, onSearch, category, onCategory, onOpen }) {
+  return (
+    <main className="container main-content">
+      <h1 className="page-title">Latest writing</h1>
+      <p className="page-subtitle">
+        Notes on engineering, design and research from our team.
+      </p>
+
+      <div className="controls">
+        <div className="filter-group" role="group" aria-label="Filter by category">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              className={
+                cat === category ? 'chip chip-active' : 'chip'
+              }
+              onClick={() => onCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+        <input
+          type="search"
+          className="search-input"
+          placeholder="Search by title…"
+          value={search}
+          onChange={(e) => onSearch(e.target.value)}
+          aria-label="Search posts by title"
+        />
+      </div>
+
+      {filtered.length === 0 ? (
+        <p className="empty-state">No posts match</p>
+      ) : (
+        <div className="card-grid">
+          {filtered.map((post) => (
+            <PostCard key={post.id} post={post} onOpen={onOpen} />
+          ))}
+        </div>
+      )}
+    </main>
+  );
+}
+
+function ReadingView({ post, onBack }) {
+  return (
+    <main className="container main-content">
+      <button className="btn btn-outline back-btn" onClick={onBack}>
+        ← Back to index
+      </button>
+      <article className="reading-view">
+        <span className="tag">{post.category}</span>
+        <h1 className="page-title">{post.title}</h1>
+        <p className="card-meta">
+          By {post.author} · {post.date}
+        </p>
+        {post.body.map((paragraph, i) => (
+          <p key={i} className="body-paragraph">
+            {paragraph}
+          </p>
+        ))}
+      </article>
+    </main>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <p>The Signal Blog — written in the open, one post at a time.</p>
+      </div>
+    </footer>
+  );
+}
+
+export default function App() {
+  const [category, setCategory] = useState('All');
+  const [search, setSearch] = useState('');
+  const [openPostId, setOpenPostId] = useState(null);
+
+  const query = search.trim().toLowerCase();
+  const filtered = posts.filter((post) => {
+    const matchesCategory = category === 'All' || post.category === category;
+    const matchesSearch = query === '' || post.title.toLowerCase().includes(query);
+    return matchesCategory && matchesSearch;
+  });
+
+  const openPost = posts.find((p) => p.id === openPostId) || null;
+
+  return (
+    <div className="app">
+      <Header count={posts.length} />
+      {openPost ? (
+        <ReadingView post={openPost} onBack={() => setOpenPostId(null)} />
+      ) : (
+        <IndexView
+          filtered={filtered}
+          search={search}
+          onSearch={setSearch}
+          category={category}
+          onCategory={setCategory}
+          onOpen={setOpenPostId}
+        />
+      )}
+      <Footer />
+    </div>
+  );
+}
+```
+
+```js
+// filepath: src/data.js
+export const categories = ['All', 'Engineering', 'Design', 'Research'];
+
+export const posts = [
+  {
+    id: 'post-1',
+    title: 'Shipping Smaller Bundles Without Losing Features',
+    date: 'March 4, 2025',
+    author: 'Maya Chen',
+    category: 'Engineering',
+    excerpt:
+      'How we cut our initial JavaScript payload by 40% through route-level code splitting, dependency audits, and a stricter budget in CI.',
+    body: [
+      'When our Lighthouse scores started slipping last quarter, the first suspect was bundle size. A quick analysis showed that nearly half of the JavaScript we shipped on the landing page was never executed during the first visit. We were paying the parse and compile cost for features most visitors never touched, and the bill came due on every cold load over a mobile connection.',
+      'The fix was not one big change but a series of small, boring ones. We enabled route-level code splitting so each page only loads its own code, audited our dependencies for duplicates and abandoned libraries, and replaced two heavy utility packages with a few lines of native code. Each change was small enough to review in minutes, but together they removed over 300 kilobytes from the critical path.',
+      'To keep the wins from eroding, we added a bundle budget check to CI. Any pull request that grows the entry chunk by more than five kilobytes fails the build with a report showing exactly which import caused the growth. Budgets turn performance from a periodic cleanup project into a daily habit, and our scores have held steady ever since.',
+    ],
+  },
+  {
+    id: 'post-2',
+    title: 'Designing Empty States That Actually Help',
+    date: 'February 18, 2025',
+    author: 'Jonas Weber',
+    category: 'Design',
+    excerpt:
+      'Empty states are the first thing new users see. Here is how we turned ours from dead ends into quiet onboarding moments.',
+    body: [
+      'Every product has empty states: the blank dashboard before the first project, the quiet inbox before the first message. For a long time we treated them as edge cases, showing a grey icon and a shrug of a sentence. Then we watched a new user sign up, land on an empty screen, and leave within thirty seconds. The emptiest screens were doing the heaviest lifting, and they were failing.',
+      'We rewrote each empty state around three questions: what is this space for, what can the user do right now, and what will it look like once it is full. The blank dashboard now shows a sample layout with a single clear action. The empty inbox explains what arrives there and offers a shortcut to send the first message. Each state ends with one primary button, never more than two choices.',
+      'The results were modest but real. Activation on the dashboard flow rose by nine percent, and support tickets asking "where do I start" dropped noticeably. The lesson generalizes: an empty state is not the absence of content, it is a piece of content with a job to do.',
+    ],
+  },
+  {
+    id: 'post-3',
+    title: 'What We Learned From 200 User Interviews',
+    date: 'February 2, 2025',
+    author: 'Priya Nair',
+    category: 'Research',
+    excerpt:
+      'Two hundred conversations later, the patterns were clear: users do not want more features, they want fewer surprises.',
+    body: [
+      'Over the past year we sat down with two hundred users across four continents, from first-week newcomers to admins managing thousands of seats. We asked them to walk us through their last real session, screen by screen, and to narrate what they expected at each step. The transcripts filled a wall, but the themes that emerged were remarkably consistent.',
+      'The strongest pattern was not a request for new capabilities. It was frustration with unpredictability: buttons that moved between releases, defaults that changed without notice, and notifications that arrived without context. Users described a low-grade vigilance, double-checking things they felt they should be able to trust. Every surprise, even a small one, taxed their confidence in the whole product.',
+      'We now evaluate proposals against a simple question: does this add a capability, or does it remove a surprise? When the answer is the latter, it usually wins. Features can be copied by competitors in a quarter; the feeling that a product behaves exactly as expected is much harder to replicate, and much harder to lose once earned.',
+    ],
+  },
+  {
+    id: 'post-4',
+    title: 'A Field Guide to Flaky Tests',
+    date: 'January 21, 2025',
+    author: 'Maya Chen',
+    category: 'Engineering',
+    excerpt:
+      'Flaky tests erode trust in the whole suite. A practical taxonomy of the five most common causes and how we fixed each one.',
+    body: [
+      'A test that fails once in fifty runs is worse than no test at all. It trains the team to click "re-run" without reading, and soon real regressions slip through behind a wall of shrugged-off red builds. After one too many false alarms, we spent a sprint cataloguing every flaky test in our suite and sorting them by root cause.',
+      'Five causes accounted for almost everything: reliance on wall-clock time, shared state between tests, unordered asynchronous assertions, fixed ports colliding in parallel runs, and animations that had not finished when the assertion fired. Each had a mechanical fix — fake timers, proper test isolation, polling assertions, dynamic ports, and disabling animation in the test environment. None required heroics.',
+      'The harder part was cultural. We made flakiness a first-class metric, visible on the team dashboard next to coverage, and gave fixing a flaky test the same priority as fixing a failing one. Six months later the suite runs green on the first attempt over 99% of the time, and a red build once again means something is actually wrong.',
+    ],
+  },
+  {
+    id: 'post-5',
+    title: 'Typography Is the Interface',
+    date: 'January 7, 2025',
+    author: 'Jonas Weber',
+    category: 'Design',
+    excerpt:
+      'Before colour, before illustration, before motion: most of what users read is type. Notes on building a type scale that carries the product.',
+    body: [
+      'Strip the colour, icons, and imagery from almost any interface and what remains is text. Users read their way through our products, which makes typography less a decorative choice and more the load-bearing structure of the experience. Yet type decisions are often made early, casually, and never revisited.',
+      'We rebuilt our scale from the reading experience outward. Body text sits at sixteen pixels with a line height of 1.6, headings tighten to 1.2, and every size on the scale is a deliberate step rather than an ad-hoc tweak. We limited ourselves to three weights and one family, because every additional font is another decision a future designer has to make under deadline.',
+      'The payoff shows up in places we did not expect. Support screenshots are easier to read. Long-form settings pages feel calmer. And because the scale is a small set of named steps, design reviews shifted from arguing about pixel values to arguing about hierarchy — which is the argument that actually matters.',
+    ],
+  },
+  {
+    id: 'post-6',
+    title: 'Running Research With a Team of Three',
+    date: 'December 10, 2024',
+    author: 'Priya Nair',
+    category: 'Research',
+    excerpt:
+      'You do not need a research department to learn from users. A lightweight weekly cadence that fits inside a small product team.',
+    body: [
+      'Small teams often skip research because the textbook version looks expensive: recruitment agencies, lab sessions, weeks of synthesis. We could not afford that, so we built a smaller machine. Every week, one of us runs three thirty-minute calls with users pulled from a standing opt-in list, while the other two take notes in a shared document.',
+      'The format is deliberately plain. We ask participants to share their screen and complete one real task from their own work, then we ask them to explain the moments where they hesitated. No scripts longer than five questions, no leading prompts. The constraint of three sessions a week forces us to act on findings quickly instead of hoarding them for a quarterly report.',
+      'After a year of this cadence we have a searchable archive of over a hundred and fifty sessions, and more importantly, a team reflex: nobody argues about what users want for long, because the next round of calls is never more than a few days away. Small research done continuously beats large research done once.',
+    ],
+  },
+];
+```
+
+```css
+/* filepath: src/index.css */
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Header */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  flex-wrap: wrap;
+}
+
+.blog-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.post-count {
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Main */
+.main-content {
+  flex: 1;
+  width: 100%;
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
+
+.page-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.page-subtitle {
+  color: var(--muted);
+  max-width: 65ch;
+  margin: 0 0 32px;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.chip-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.chip-active:hover {
+  background: var(--primary-hover);
+  color: #FFFFFF;
+}
+
+.search-input {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.search-input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-color: var(--primary);
+}
+
+/* Cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  max-width: 100%;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+}
+
+.card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px 10px;
+}
+
+.card-title {
+  font-size: 1.125rem;
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.card-meta {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.card-excerpt {
+  margin: 0;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Buttons */
+.btn {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-outline {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Empty state */
+.empty-state {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* Reading view */
+.back-btn {
+  margin-bottom: 24px;
+}
+
+.reading-view {
+  max-width: 65ch;
+}
+
+.reading-view .page-title {
+  margin-top: 16px;
+}
+
+.body-paragraph {
+  margin: 0 0 24px;
+  max-width: 65ch;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 24px 0;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (min-width: 640px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .search-input {
+    width: auto;
+    flex: 0 1 320px;
+  }
+}
+
+@media (min-width: 768px) {
+  .main-content {
+    padding-top: 64px;
+  }
+}
+```
+
+```jsx
+// filepath: src/main.jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+```
+
+```html
+<!-- filepath: index.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Signal Blog</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```

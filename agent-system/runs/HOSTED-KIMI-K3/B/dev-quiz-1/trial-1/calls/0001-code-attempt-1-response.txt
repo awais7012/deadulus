@@ -1,0 +1,421 @@
+Here are the files for the quiz application.
+
+```jsx
+// filepath: src/App.jsx
+import { useState } from 'react';
+import './App.css';
+
+const questions = [
+  {
+    text: "What is the capital of France?",
+    options: ["London", "Berlin", "Paris", "Madrid"],
+    correct: 2
+  },
+  {
+    text: "Which planet is known as the Red Planet?",
+    options: ["Venus", "Mars", "Jupiter", "Saturn"],
+    correct: 1
+  },
+  {
+    text: "What is 7 × 8?",
+    options: ["54", "56", "63", "48"],
+    correct: 1
+  },
+  {
+    text: "Who painted the Mona Lisa?",
+    options: ["Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Claude Monet"],
+    correct: 2
+  },
+  {
+    text: "What is the largest ocean on Earth?",
+    options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+    correct: 3
+  },
+  {
+    text: "Which element has the chemical symbol 'O'?",
+    options: ["Gold", "Oxygen", "Osmium", "Iron"],
+    correct: 1
+  },
+  {
+    text: "In which year did the Titanic sink?",
+    options: ["1912", "1905", "1920", "1898"],
+    correct: 0
+  },
+  {
+    text: "What is the smallest prime number?",
+    options: ["0", "1", "2", "3"],
+    correct: 2
+  }
+];
+
+function App() {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [showResult, setShowResult] = useState(false);
+
+  const question = questions[currentQuestion];
+  const isLastQuestion = currentQuestion === questions.length - 1;
+
+  const handleAnswer = (index) => {
+    if (selectedAnswer !== null) return; // Prevent double counting
+    
+    setSelectedAnswer(index);
+    if (index === question.correct) {
+      setScore(score + 1);
+    }
+  };
+
+  const handleNext = () => {
+    if (isLastQuestion) {
+      setShowResult(true);
+    } else {
+      setCurrentQuestion(currentQuestion + 1);
+      setSelectedAnswer(null);
+    }
+  };
+
+  const handleRestart = () => {
+    setCurrentQuestion(0);
+    setScore(0);
+    setSelectedAnswer(null);
+    setShowResult(false);
+  };
+
+  if (showResult) {
+    return (
+      <div className="quiz-container">
+        <div className="result-panel">
+          <h1>Quiz Complete!</h1>
+          <p className="final-score">Your Score: {score} / {questions.length}</p>
+          <button className="restart-btn" onClick={handleRestart}>
+            Restart Quiz
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="quiz-container">
+      <header className="quiz-header">
+        <div className="question-counter">
+          Question {currentQuestion + 1} of {questions.length}
+        </div>
+        <div className="score-display">
+          Score: {score}
+        </div>
+      </header>
+
+      <main className="question-section">
+        <h2 className="question-text">{question.text}</h2>
+        
+        <div className="options-grid">
+          {question.options.map((option, index) => {
+            const letter = String.fromCharCode(65 + index); // A, B, C, D
+            let buttonClass = "option-btn";
+            
+            if (selectedAnswer !== null) {
+              if (index === question.correct) {
+                buttonClass += " correct";
+              } else if (index === selectedAnswer) {
+                buttonClass += " wrong";
+              } else {
+                buttonClass += " disabled";
+              }
+            }
+
+            return (
+              <button
+                key={index}
+                className={buttonClass}
+                onClick={() => handleAnswer(index)}
+                disabled={selectedAnswer !== null}
+              >
+                <span className="option-letter">{letter}</span>
+                <span className="option-text">{option}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {selectedAnswer !== null && (
+          <div className="feedback-section">
+            <div className={`feedback ${selectedAnswer === question.correct ? 'correct' : 'wrong'}`}>
+              {selectedAnswer === question.correct ? "Correct!" : "Wrong!"}
+            </div>
+            <button className="next-btn" onClick={handleNext}>
+              {isLastQuestion ? "See Results" : "Next"}
+            </button>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default App;
+```
+
+```css
+// filepath: src/App.css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f0f2f5;
+  color: #1a1a1a;
+}
+
+.quiz-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 2px solid #e0e0e0;
+  margin-bottom: 24px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.question-counter {
+  color: #555;
+}
+
+.score-display {
+  color: #2c5f2d;
+  background-color: #e8f5e9;
+  padding: 4px 12px;
+  border-radius: 16px;
+}
+
+.question-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.question-text {
+  font-size: 1.5rem;
+  margin-bottom: 32px;
+  line-height: 1.4;
+  color: #1a1a1a;
+}
+
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  font-size: 1rem;
+  text-align: left;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: #2196f3;
+  background-color: #f5f9ff;
+}
+
+.option-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.option-btn.correct {
+  border-color: #4caf50;
+  background-color: #e8f5e9;
+  opacity: 1;
+}
+
+.option-btn.wrong {
+  border-color: #f44336;
+  background-color: #ffebee;
+  opacity: 1;
+}
+
+.option-btn.disabled {
+  opacity: 0.5;
+}
+
+.option-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+  margin-right: 12px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.option-btn.correct .option-letter {
+  background-color: #4caf50;
+  color: white;
+}
+
+.option-btn.wrong .option-letter {
+  background-color: #f44336;
+  color: white;
+}
+
+.option-text {
+  flex: 1;
+}
+
+.feedback-section {
+  margin-top: auto;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.feedback {
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-align: center;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.feedback.correct {
+  color: #2e7d32;
+  background-color: #e8f5e9;
+}
+
+.feedback.wrong {
+  color: #c62828;
+  background-color: #ffebee;
+}
+
+.next-btn {
+  padding: 16px 32px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  background-color: #2196f3;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.next-btn:hover {
+  background-color: #1976d2;
+}
+
+.result-panel {
+  text-align: center;
+  padding: 40px 20px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-top: 40px;
+}
+
+.result-panel h1 {
+  margin-top: 0;
+  color: #1a1a1a;
+}
+
+.final-score {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2196f3;
+  margin: 24px 0;
+}
+
+.restart-btn {
+  padding: 16px 32px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  background-color: #4caf50;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.restart-btn:hover {
+  background-color: #388e3c;
+}
+
+/* Mobile optimizations */
+@media (max-width: 480px) {
+  .quiz-container {
+    padding: 16px;
+  }
+  
+  .question-text {
+    font-size: 1.25rem;
+  }
+  
+  .option-btn {
+    padding: 14px;
+  }
+  
+  .quiz-header {
+    font-size: 1rem;
+  }
+}
+```
+
+```jsx
+// filepath: src/main.jsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App.jsx';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+);
+```
+
+```html
+// filepath: index.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz App</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```

@@ -1,0 +1,910 @@
+// filepath: src/App.jsx
+import { useState } from 'react';
+import Header from './components/Header';
+import Overview from './components/Overview';
+import Products from './components/Products';
+import Orders from './components/Orders';
+import Footer from './components/Footer';
+
+export default function App() {
+  const [page, setPage] = useState('overview');
+
+  return (
+    <div className="app">
+      <Header page={page} onNavigate={setPage} />
+      <main className="main">
+        <div className="container">
+          {page === 'overview' && <Overview />}
+          {page === 'products' && <Products />}
+          {page === 'orders' && <Orders />}
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+// filepath: src/main.jsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import './index.css';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+// filepath: src/index.css
+:root {
+  --bg: #FAF6F1;
+  --surface: #FFFFFF;
+  --text: #2B1D14;
+  --muted: #7A6656;
+  --border: #E8DCCB;
+  --primary: #8B5A2B;
+  --primary-hover: #734A22;
+  --accent: #D97706;
+  --danger: #B91C1C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  padding: 40px 0 64px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 1.125rem;
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0;
+}
+
+p {
+  max-width: 65ch;
+  margin: 0 0 16px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .header-inner {
+    padding: 0 24px;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.nav-list {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.nav-link.active {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.menu-btn:hover {
+  background: var(--bg);
+}
+
+.menu-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .menu-btn {
+    display: inline-flex;
+  }
+
+  .nav {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 8px 16px rgba(43, 29, 20, 0.08);
+    display: none;
+  }
+
+  .nav.open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    padding: 8px 16px 16px;
+    gap: 4px;
+  }
+
+  .nav-link {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- Cards & stats ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 24px 0 32px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(43, 29, 20, 0.06);
+  padding: 20px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(43, 29, 20, 0.1);
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.stat-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+/* ---------- Chart ---------- */
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(43, 29, 20, 0.06);
+  padding: 20px;
+  margin-bottom: 32px;
+}
+
+.chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 220px;
+  padding-top: 8px;
+}
+
+@media (min-width: 640px) {
+  .chart {
+    gap: 16px;
+  }
+}
+
+.chart-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 8px;
+}
+
+.chart-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 64px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, var(--accent), var(--primary));
+  transition: filter 0.15s ease;
+}
+
+.chart-col:hover .chart-bar {
+  filter: brightness(1.1);
+}
+
+.chart-label {
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- Table ---------- */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(43, 29, 20, 0.06);
+  padding: 20px;
+}
+
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.search-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 320px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.search-input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-color: var(--primary);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+td:first-child,
+th:first-child {
+  padding-left: 0;
+}
+
+td:last-child,
+th:last-child {
+  padding-right: 0;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: var(--bg);
+}
+
+.th-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.th-btn:hover {
+  color: var(--primary);
+}
+
+.th-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.sort-arrow {
+  font-size: 0.75em;
+  color: var(--primary);
+}
+
+.empty-row td {
+  text-align: center;
+  color: var(--muted);
+  padding: 32px 16px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.badge.low {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: var(--surface);
+}
+
+/* ---------- Sections ---------- */
+.section {
+  margin-bottom: 32px;
+}
+
+.section-head {
+  margin-bottom: 16px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 24px 0;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .footer-inner {
+    padding: 0 24px;
+  }
+}
+
+// filepath: src/data.js
+export const stats = [
+  { id: 'revenue', label: 'Revenue', value: '$24,580', sub: '+12.4% vs last month' },
+  { id: 'orders', label: 'Orders', value: '1,847', sub: '+8.1% vs last month' },
+  { id: 'customers', label: 'Customers', value: '1,203', sub: '312 new this month' },
+  { id: 'refunds', label: 'Refund rate', value: '1.8%', sub: '-0.3 pts vs last month' },
+];
+
+export const monthlyRevenue = [
+  { month: 'Sep', revenue: 16200 },
+  { month: 'Oct', revenue: 18450 },
+  { month: 'Nov', revenue: 17900 },
+  { month: 'Dec', revenue: 23100 },
+  { month: 'Jan', revenue: 19800 },
+  { month: 'Feb', revenue: 24580 },
+];
+
+export const products = [
+  { id: 1, name: 'Espresso', category: 'Hot drinks', price: 3.2, stock: 120 },
+  { id: 2, name: 'Cappuccino', category: 'Hot drinks', price: 4.5, stock: 86 },
+  { id: 3, name: 'Cold Brew', category: 'Cold drinks', price: 4.8, stock: 54 },
+  { id: 4, name: 'Matcha Latte', category: 'Hot drinks', price: 5.4, stock: 38 },
+  { id: 5, name: 'Butter Croissant', category: 'Bakery', price: 3.6, stock: 12 },
+  { id: 6, name: 'Blueberry Muffin', category: 'Bakery', price: 3.9, stock: 0 },
+];
+
+export const orders = [
+  { id: 'ORD-1042', customer: 'Maya Chen', items: '2× Cappuccino, 1× Croissant', total: 12.6, status: 'Completed', time: 'Today, 09:42' },
+  { id: 'ORD-1041', customer: 'Liam Carter', items: '1× Cold Brew', total: 4.8, status: 'Completed', time: 'Today, 09:15' },
+  { id: 'ORD-1040', customer: 'Sofia Reyes', items: '1× Matcha Latte, 1× Muffin', total: 9.3, status: 'Preparing', time: 'Today, 08:58' },
+  { id: 'ORD-1039', customer: 'Noah Patel', items: '3× Espresso', total: 9.6, status: 'Completed', time: 'Today, 08:31' },
+  { id: 'ORD-1038', customer: 'Emma Novak', items: '1× Cappuccino', total: 4.5, status: 'Refunded', time: 'Yesterday, 17:04' },
+  { id: 'ORD-1037', customer: 'Lucas Meyer', items: '2× Cold Brew, 2× Croissant', total: 16.8, status: 'Completed', time: 'Yesterday, 15:47' },
+];
+
+// filepath: src/components/Header.jsx
+import { useState } from 'react';
+
+const NAV_ITEMS = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'products', label: 'Products' },
+  { id: 'orders', label: 'Orders' },
+];
+
+export default function Header({ page, onNavigate }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleNavigate = (id) => {
+    onNavigate(id);
+    setMenuOpen(false);
+  };
+
+  return (
+    <header className="header">
+      <div className="header-inner">
+        <span className="brand">
+          <span className="brand-mark" aria-hidden="true">☕</span>
+          Bean Counter
+        </span>
+
+        <button
+          type="button"
+          className="menu-btn"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? '✕' : '☰'}
+        </button>
+
+        <nav className={`nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation">
+          <ul className="nav-list">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  className={`nav-link${page === item.id ? ' active' : ''}`}
+                  aria-current={page === item.id ? 'page' : undefined}
+                  onClick={() => handleNavigate(item.id)}
+                >
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+// filepath: src/components/Overview.jsx
+import { stats, monthlyRevenue } from '../data';
+import BarChart from './BarChart';
+import ProductTable from './ProductTable';
+
+export default function Overview() {
+  return (
+    <>
+      <div className="section-head">
+        <h1>Overview</h1>
+        <p className="muted">How Bean Counter is doing this month, at a glance.</p>
+      </div>
+
+      <div className="stats-grid">
+        {stats.map((stat) => (
+          <div className="card" key={stat.id}>
+            <p className="stat-label">{stat.label}</p>
+            <p className="stat-value">{stat.value}</p>
+            <p className="stat-sub">{stat.sub}</p>
+          </div>
+        ))}
+      </div>
+
+      <BarChart
+        data={monthlyRevenue}
+        title="Revenue, last 6 months"
+        subtitle="Gross sales per month"
+      />
+
+      <section className="section" aria-labelledby="overview-products">
+        <div className="section-head">
+          <h2 id="overview-products">Products</h2>
+          <p className="muted">Sort by any column, or search by name.</p>
+        </div>
+        <ProductTable />
+      </section>
+    </>
+  );
+}
+
+// filepath: src/components/BarChart.jsx
+const currency = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+});
+
+export default function BarChart({ data, title, subtitle }) {
+  const max = Math.max(...data.map((d) => d.revenue), 1);
+
+  return (
+    <section className="chart-card" aria-labelledby="chart-title">
+      <div className="chart-head">
+        <div>
+          <h2 id="chart-title">{title}</h2>
+          <span className="muted">{subtitle}</span>
+        </div>
+      </div>
+      <div className="chart" role="img" aria-label="Bar chart of monthly revenue for the last 6 months">
+        {data.map((d) => (
+          <div className="chart-col" key={d.month}>
+            <span className="chart-value">{currency.format(d.revenue)}</span>
+            <div
+              className="chart-bar"
+              style={{ height: `${Math.max((d.revenue / max) * 100, 2)}%` }}
+              title={`${d.month}: ${currency.format(d.revenue)}`}
+            />
+            <span className="chart-label">{d.month}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// filepath: src/components/ProductTable.jsx
+import { useMemo, useState } from 'react';
+import { products } from '../data';
+
+const money = (n) => `$${(n || 0).toFixed(2)}`;
+
+export default function ProductTable() {
+  const [query, setQuery] = useState('');
+  const [sortKey, setSortKey] = useState('name');
+  const [sortDir, setSortDir] = useState('asc');
+
+  const handleSort = (key) => {
+    if (key === sortKey) {
+      setSortDir((dir) => (dir === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortKey(key);
+      setSortDir('asc');
+    }
+  };
+
+  const rows = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const filtered = q
+      ? products.filter((p) => p.name.toLowerCase().includes(q))
+      : [...products];
+
+    filtered.sort((a, b) => {
+      const va = a[sortKey];
+      const vb = b[sortKey];
+      let cmp;
+      if (typeof va === 'number' && typeof vb === 'number') {
+        cmp = va - vb;
+      } else {
+        cmp = String(va).localeCompare(String(vb));
+      }
+      return sortDir === 'asc' ? cmp : -cmp;
+    });
+
+    return filtered;
+  }, [query, sortKey, sortDir]);
+
+  const arrow = (key) =>
+    sortKey === key ? (
+      <span className="sort-arrow" aria-hidden="true">
+        {sortDir === 'asc' ? '▲' : '▼'}
+      </span>
+    ) : null;
+
+  const ariaSort = (key) =>
+    sortKey === key ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none';
+
+  return (
+    <div className="table-card">
+      <div className="table-toolbar">
+        <div>
+          <label className="search-label" htmlFor="product-search">
+            Search products
+          </label>
+          <input
+            id="product-search"
+            type="search"
+            className="search-input"
+            placeholder="Filter by name…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+        <span className="muted">
+          {rows.length} of {products.length} products
+        </span>
+      </div>
+
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th aria-sort={ariaSort('name')}>
+                <button type="button" className="th-btn" onClick={() => handleSort('name')}>
+                  Name {arrow('name')}
+                </button>
+              </th>
+              <th aria-sort={ariaSort('category')}>
+                <button type="button" className="th-btn" onClick={() => handleSort('category')}>
+                  Category {arrow('category')}
+                </button>
+              </th>
+              <th aria-sort={ariaSort('price')}>
+                <button type="button" className="th-btn" onClick={() => handleSort('price')}>
+                  Price {arrow('price')}
+                </button>
+              </th>
+              <th aria-sort={ariaSort('stock')}>
+                <button type="button" className="th-btn" onClick={() => handleSort('stock')}>
+                  Stock {arrow('stock')}
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.length === 0 ? (
+              <tr className="empty-row">
+                <td colSpan="4">No products match</td>
+              </tr>
+            ) : (
+              rows.map((p) => (
+                <tr key={p.id}>
+                  <td>{p.name}</td>
+                  <td>{p.category}</td>
+                  <td className="num">{money(p.price)}</td>
+                  <td className="num">
+                    {p.stock === 0 ? (
+                      <span className="badge low">Out of stock</span>
+                    ) : p.stock <= 15 ? (
+                      <span className="badge low">{p.stock} left</span>
+                    ) : (
+                      p.stock
+                    )}
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+// filepath: src/components/Products.jsx
+import ProductTable from './ProductTable';
+
+export default function Products() {
+  return (
+    <>
+      <div className="section-head">
+        <h1>Products</h1>
+        <p className="muted">
+          Everything on the menu right now. Click a column header to sort, click again to reverse.
+        </p>
+      </div>
+      <ProductTable />
+    </>
+  );
+}
+
+// filepath: src/components/Orders.jsx
+import { orders } from '../data';
+
+const money = (n) => `$${(n || 0).toFixed(2)}`;
+
+export default function Orders() {
+  return (
+    <>
+      <div className="section-head">
+        <h1>Orders</h1>
+        <p className="muted">The most recent orders across the counter and mobile app.</p>
+      </div>
+
+      <div className="table-card">
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {orders.map((o) => (
+                <tr key={o.id}>
+                  <td className="num">{o.id}</td>
+                  <td>{o.customer}</td>
+                  <td style={{ whiteSpace: 'normal', minWidth: '180px' }}>{o.items}</td>
+                  <td className="num">{money(o.total)}</td>
+                  <td>
+                    <span className={`badge${o.status === 'Refunded' ? ' low' : ''}`}>
+                      {o.status}
+                    </span>
+                  </td>
+                  <td className="muted">{o.time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </>
+  );
+}
+
+// filepath: src/components/Footer.jsx
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="footer-inner">
+        <span>Bean Counter · 14 Roast Avenue, Portland</span>
+        <span>Data refreshes nightly · Demo dashboard</span>
+      </div>
+    </footer>
+  );
+}

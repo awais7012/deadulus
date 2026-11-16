@@ -1,0 +1,116 @@
+{
+  "model": "moonshotai/kimi-k3",
+  "slug": "moonshotai-kimi-k3",
+  "profile": "react",
+  "thinking": "default",
+  "timed_out": false,
+  "context_near_limit_any": false,
+  "prompt_id": "dev-booking-1",
+  "prompt_type": "react",
+  "prompt_sha256": "894447bfe7c57f301de9a83b8b450d4f6a47725c12cf8dd588742fdf3d46bc64",
+  "trial": 3,
+  "seed": 3,
+  "attempts_used": 2,
+  "passed": true,
+  "outcome": "PASS",
+  "flagged": false,
+  "truncated_any": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "check_ok": false,
+      "stage": "extract",
+      "done_reason": "stop",
+      "eval_count": 3984,
+      "prompt_eval_count": 2303,
+      "wall_seconds": 26.155,
+      "extraction_ok": false,
+      "files": [],
+      "ollama_version": null
+    },
+    {
+      "attempt": 2,
+      "check_ok": true,
+      "stage": "ok",
+      "done_reason": "stop",
+      "eval_count": 4000,
+      "prompt_eval_count": 6350,
+      "wall_seconds": 28.219,
+      "extraction_ok": true,
+      "files": [
+        "src/App.jsx",
+        "src/main.jsx",
+        "src/index.css",
+        "index.html"
+      ],
+      "ollama_version": null
+    }
+  ],
+  "finished_at": "2026-11-16T12:30:21.658+00:00",
+  "experiment": "daedalus-agent",
+  "arm": "A1",
+  "task_id": "dev-booking-1",
+  "status": "PASS",
+  "failure_stage": "extract",
+  "flags": {
+    "mechanics_only": false
+  },
+  "ollama_version": null,
+  "tokens": {
+    "in": 8653,
+    "out": 7984
+  },
+  "wall_seconds": 72.514,
+  "gate": {
+    "template_default_flagged": null,
+    "stage": "ok"
+  },
+  "site_type": "ecommerce",
+  "playbooks": [
+    "site-ecommerce",
+    "design-layout",
+    "design-typography",
+    "design-responsive",
+    "design-colour",
+    "behaviour-state",
+    "behaviour-forms",
+    "behaviour-states"
+  ],
+  "set": "dev",
+  "generation_mode": "oneshot",
+  "repair_mode": "file_rewrite",
+  "system_prompt_id": null,
+  "system_prompt_sha256": null,
+  "valid": true,
+  "smoke_score": 7,
+  "smoke_applicable": 8,
+  "smoke_fraction": 0.875,
+  "smoke_pass": false,
+  "smoke_not_found": 1,
+  "smoke_error": null,
+  "template_discipline": null,
+  "model_calls": 2,
+  "tool_actions": 0,
+  "repair_rounds": 1,
+  "rollbacks": 0,
+  "finished": true,
+  "ollama_version_pin": "0.40.15",
+  "trace": "trace.jsonl",
+  "summary": "summary.json",
+  "backend": "openrouter",
+  "condition": "hosted-kimi-k3",
+  "hosted": {
+    "providers": [
+      "InferenceNet",
+      "Makora"
+    ],
+    "models": [
+      "moonshotai/kimi-k3"
+    ],
+    "reasoning_tokens": 0,
+    "cost_usd": 0.127533,
+    "cost_unreported_calls": 0,
+    "truncated_calls": 0,
+    "calls": 2
+  }
+}

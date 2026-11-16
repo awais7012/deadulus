@@ -1,0 +1,271 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f0f2f5;
+  color: #1a1a1a;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #e0e0e0;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.question-counter {
+  color: #555;
+}
+
+.score-display {
+  color: #2563eb;
+}
+
+.quiz-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.question-text {
+  font-size: 1.5rem;
+  margin-bottom: 32px;
+  line-height: 1.4;
+  color: #1a1a1a;
+}
+
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  width: 100%;
+  min-height: 60px;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: #2563eb;
+  background-color: #f8fafc;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.option-btn:disabled {
+  cursor: not-allowed;
+}
+
+.option-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+  color: #555;
+  font-weight: bold;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+
+.option-text {
+  flex: 1;
+}
+
+.option-btn.correct {
+  border-color: #22c55e;
+  background-color: #f0fdf4;
+}
+
+.option-btn.correct .option-letter {
+  background-color: #22c55e;
+  color: white;
+}
+
+.option-btn.wrong {
+  border-color: #ef4444;
+  background-color: #fef2f2;
+}
+
+.option-btn.wrong .option-letter {
+  background-color: #ef4444;
+  color: white;
+}
+
+.option-btn.disabled {
+  opacity: 0.6;
+}
+
+.feedback-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeIn 0.3s ease;
+}
+
+.feedback {
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-align: center;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.correct-text {
+  color: #22c55e;
+  background-color: #f0fdf4;
+}
+
+.wrong-text {
+  color: #ef4444;
+  background-color: #fef2f2;
+}
+
+.next-btn {
+  padding: 16px 32px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: 100%;
+}
+
+.next-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.result-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  gap: 24px;
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  margin-top: 40px;
+}
+
+.result-panel h1 {
+  font-size: 2rem;
+  color: #1a1a1a;
+}
+
+.final-score {
+  font-size: 1.5rem;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.restart-btn {
+  padding: 16px 32px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  min-width: 200px;
+}
+
+.restart-btn:hover {
+  background-color: #1d4ed8;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile optimizations for 375px width */
+@media (max-width: 480px) {
+  .app {
+    padding: 16px;
+  }
+  
+  .header {
+    font-size: 1rem;
+    padding: 12px 0;
+    margin-bottom: 20px;
+  }
+  
+  .question-text {
+    font-size: 1.25rem;
+    margin-bottom: 24px;
+  }
+  
+  .option-btn {
+    padding: 14px;
+    min-height: 56px;
+  }
+  
+  .option-letter {
+    width: 28px;
+    height: 28px;
+    margin-right: 12px;
+    font-size: 0.9rem;
+  }
+  
+  .result-panel {
+    padding: 24px;
+    margin-top: 20px;
+  }
+  
+  .result-panel h1 {
+    font-size: 1.5rem;
+  }
+  
+  .final-score {
+    font-size: 1.25rem;
+  }
+}

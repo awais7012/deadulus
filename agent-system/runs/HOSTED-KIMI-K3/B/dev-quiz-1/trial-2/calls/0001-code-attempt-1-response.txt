@@ -1,0 +1,388 @@
+
+
+```jsx
+// filepath: src/App.jsx
+import { useState } from 'react';
+import './App.css';
+
+const questions = [
+  {
+    question: 'What is the capital of France?',
+    answers: ['London', 'Berlin', 'Paris', 'Madrid'],
+    correct: 2,
+  },
+  {
+    question: 'Which planet is known as the Red Planet?',
+    answers: ['Venus', 'Mars', 'Jupiter', 'Saturn'],
+    correct: 1,
+  },
+  {
+    question: 'What is 7 × 8?',
+    answers: ['54', '56', '63', '48'],
+    correct: 1,
+  },
+  {
+    question: 'Which language runs in a web browser?',
+    answers: ['Python', 'Java', 'C', 'JavaScript'],
+    correct: 3,
+  },
+  {
+    question: 'What is the largest ocean on Earth?',
+    answers: ['Atlantic', 'Indian', 'Pacific', 'Arctic'],
+    correct: 2,
+  },
+  {
+    question: 'How many sides does a hexagon have?',
+    answers: ['5', '6', '7', '8'],
+    correct: 1,
+  },
+  {
+    question: 'What is the chemical symbol for gold?',
+    answers: ['Ag', 'Fe', 'Au', 'Pb'],
+    correct: 2,
+  },
+  {
+    question: 'Which year did the first Moon landing occur?',
+    answers: ['1965', '1969', '1972', '1975'],
+    correct: 1,
+  },
+];
+
+const LABELS = ['A', 'B', 'C', 'D'];
+
+export default function App() {
+  const [current, setCurrent] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selected, setSelected] = useState(null);
+  const [finished, setFinished] = useState(false);
+
+  const q = questions[current];
+  const answered = selected !== null;
+
+  function handleAnswer(index) {
+    if (answered) return;
+    setSelected(index);
+    if (index === q.correct) {
+      setScore((s) => s + 1);
+    }
+  }
+
+  function handleNext() {
+    if (current + 1 >= questions.length) {
+      setFinished(true);
+    } else {
+      setCurrent((c) => c + 1);
+      setSelected(null);
+    }
+  }
+
+  function handleRestart() {
+    setCurrent(0);
+    setScore(0);
+    setSelected(null);
+    setFinished(false);
+  }
+
+  if (finished) {
+    return (
+      <div className="app">
+        <div className="result-panel">
+          <h1>Quiz Complete!</h1>
+          <p className="final-score">
+            Your score: {score} / {questions.length}
+          </p>
+          <button className="btn btn-restart" onClick={handleRestart}>
+            Restart
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="app">
+      <header className="quiz-header">
+        <span>
+          Question {current + 1} of {questions.length}
+        </span>
+        <span>Score: {score}</span>
+      </header>
+
+      <div className="question-card">
+        <p className="question-text">{q.question}</p>
+
+        <div className="answers">
+          {q.answers.map((answer, i) => {
+            let cls = 'btn btn-answer';
+            if (answered) {
+              if (i === q.correct) cls += ' correct';
+              else if (i === selected) cls += ' wrong';
+              else cls += ' dimmed';
+            }
+            return (
+              <button
+                key={i}
+                className={cls}
+                onClick={() => handleAnswer(i)}
+                disabled={answered}
+              >
+                <span className="answer-label">{LABELS[i]}</span>
+                <span className="answer-text">{answer}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {answered && (
+          <div className="feedback-area">
+            <p className={`feedback ${selected === q.correct ? 'feedback-correct' : 'feedback-wrong'}`}>
+              {selected === q.correct ? 'Correct' : 'Wrong'}
+            </p>
+            <button className="btn btn-next" onClick={handleNext}>
+              {current + 1 >= questions.length ? 'See Results' : 'Next'}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+```
+
+```css
+/* filepath: src/App.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #1a1a2e;
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+/* ── Question card ── */
+.question-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  flex: 1;
+}
+
+.question-text {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* ── Answer buttons ── */
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-answer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #f7f7fa;
+  border: 2px solid #e0e0e8;
+  text-align: left;
+  width: 100%;
+}
+
+.btn-answer:hover:not(:disabled) {
+  background: #ececf4;
+  border-color: #b0b0c8;
+}
+
+.btn-answer:disabled {
+  cursor: default;
+}
+
+.answer-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1a1a2e;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.answer-text {
+  flex: 1;
+}
+
+/* ── Answer states ── */
+.btn-answer.correct {
+  background: #d4edda;
+  border-color: #28a745;
+}
+
+.btn-answer.correct .answer-label {
+  background: #28a745;
+}
+
+.btn-answer.wrong {
+  background: #f8d7da;
+  border-color: #dc3545;
+}
+
+.btn-answer.wrong .answer-label {
+  background: #dc3545;
+}
+
+.btn-answer.dimmed {
+  opacity: 0.5;
+}
+
+/* ── Feedback & Next ── */
+.feedback-area {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.feedback {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.feedback-correct {
+  color: #28a745;
+}
+
+.feedback-wrong {
+  color: #dc3545;
+}
+
+.btn-next {
+  padding: 12px 32px;
+  background: #1a1a2e;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-next:hover {
+  background: #2d2d4e;
+}
+
+/* ── Result panel ── */
+.result-panel {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  margin-top: 40px;
+}
+
+.result-panel h1 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.final-score {
+  font-size: 1.25rem;
+  margin-bottom: 24px;
+  color: #444;
+}
+
+.btn-restart {
+  padding: 12px 32px;
+  background: #1a1a2e;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-restart:hover {
+  background: #2d2d4e;
+}
+
+/* ── Small screens ── */
+@media (max-width: 420px) {
+  .app {
+    padding: 12px;
+  }
+
+  .question-card {
+    padding: 18px 14px;
+  }
+
+  .question-text {
+    font-size: 1.05rem;
+  }
+
+  .btn-answer {
+    padding: 12px;
+  }
+
+  .answer-label {
+    min-width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+}
+```
+
+```jsx
+// filepath: src/main.jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+```

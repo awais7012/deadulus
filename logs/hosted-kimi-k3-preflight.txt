@@ -1,0 +1,27 @@
+Stage 19 pre-flight — hosted path, no paid calls
+OPENROUTER_API_KEY: set (never printed, never written into the repo)
+
+== 1. arms B and A1 x four fixtures, end to end through the hosted path ==
+   [PASS] B  booking    status=PASS valid=True score=9/9 calls=1 backend=openrouter condition=hosted-kimi-k3 provider=['stub-provider'] failing=-
+   [PASS] B  dashboard  status=PASS valid=True score=9/9 calls=1 backend=openrouter condition=hosted-kimi-k3 provider=['stub-provider'] failing=-
+   [PASS] B  blog       status=PASS valid=True score=9/9 calls=1 backend=openrouter condition=hosted-kimi-k3 provider=['stub-provider'] failing=-
+   [PASS] B  quiz       status=PASS valid=True score=9/9 calls=1 backend=openrouter condition=hosted-kimi-k3 provider=['stub-provider'] failing=-
+   [PASS] A1 booking    status=PASS valid=True score=9/9 calls=1 backend=openrouter condition=hosted-kimi-k3 provider=['stub-provider'] failing=-
+   [PASS] A1 dashboard  status=PASS valid=True score=9/9 calls=1 backend=openrouter condition=hosted-kimi-k3 provider=['stub-provider'] failing=-
+   [PASS] A1 blog       status=PASS valid=True score=9/9 calls=1 backend=openrouter condition=hosted-kimi-k3 provider=['stub-provider'] failing=-
+   [PASS] A1 quiz       status=PASS valid=True score=9/9 calls=1 backend=openrouter condition=hosted-kimi-k3 provider=['stub-provider'] failing=-
+
+== 2. cost accounting on stubbed usage ==
+   [PASS] {"ok": true, "spent_usd": 1.0, "calls": 3, "calls_without_cost": 1, "cap_usd": 4.0, "exhausted": false, "projection_24_cells_at_0.0137": 0.3288}
+
+== 3. the cap stops the run ==
+   [PASS] {"ok": true, "cells_run": 1, "return_code": 0, "pause_recorded": true, "pause_reason": "{\"seq\": 1, \"ts\": \"2026-11-16T12:23:35.989+00:00\", \"t_ms\": 0, \"run_id\": \"batch\", \"arm\": \"batch\", \"task_id\": \"batch\", \"trial\": 1, \"agent\": \"controller\", \"context_", "spent": 0.0137}
+
+== 4. 402 and 429 are infrastructure stops ==
+   [PASS] HTTP 402: HostedAccessDenied — 402 = access/credit refused: openrouter HTTP 402: stub HTTP 402
+   [PASS] HTTP 429: HostedError — 429 = rate limited: openrouter HTTP 429: stub HTTP 429
+
+== 5. no key material in any stub run directory ==
+   [PASS] files containing 'sk-or-': 0 (none)
+
+RESULT: ALL PREFLIGHT CHECKS PASS — a paid call may proceed

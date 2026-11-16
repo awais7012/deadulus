@@ -1,0 +1,18 @@
+{
+  "call_id": "0001",
+  "label": "code-attempt-1",
+  "model": "moonshotai/kimi-k3",
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 12288,
+    "num_predict": 8192,
+    "seed": 1
+  },
+  "format": null,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Build a small quiz. A header shows \"Question N of 8\" and \"Score: S\". The page shows one multiple-choice question at a time: the question text and four answer buttons labelled A, B, C and D. Pressing an answer marks it as right or wrong (show \"Correct\" or \"Wrong\"), raises the score by one when it is right, and then shows a Next button. Pressing Next advances to the following question. Answering the same question twice must not count twice. After the eighth question the page shows a result panel with the final score and a Restart button that returns to the first question with the score at 0. Must work on a phone (375 px wide) and on a desktop. No backend: keep the questions in the page.\n\nAssume a fresh Vite + React project already exists (npm create vite, react template, no extra libraries installed). Return the full contents of every file you want to create or replace, each in its own fenced code block whose first line is a comment with the path, for example // filepath: src/App.jsx. Use only react and react-dom plus plain CSS. Do not give setup commands."
+    }
+  ]
+}

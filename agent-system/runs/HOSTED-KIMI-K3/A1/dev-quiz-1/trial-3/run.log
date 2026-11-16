@@ -1,0 +1,10 @@
+[0001      24ms controller ctx-main   -       ] run_start: model=moonshotai/kimi-k3 arm=A1 mechanics_only=False
+[0002      24ms router     ctx-main   -       ] router_decision: site_type=dashboard playbooks=['site-dashboard', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['panel']
+[0003      35ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0004      35ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0005   24427ms controller ctx-main   -       ] note
+[0006   24432ms coder      ctx-main   code    ] model_call_end: call=0001 in=2121 out=3774 done=stop Nonems est_err=-245
+[0007   31512ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0008   34638ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3125ms
+[0009   45422ms controller ctx-main   final   ] smoke_result: score=7/9 nf=0
+[0010   45430ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=None

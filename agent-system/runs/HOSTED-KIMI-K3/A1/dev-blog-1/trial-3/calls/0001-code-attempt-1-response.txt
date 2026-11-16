@@ -1,0 +1,591 @@
+// filepath: src/data.js
+```javascript
+export const CATEGORIES = ['All', 'Engineering', 'Design', 'Research'];
+
+export const posts = [
+  {
+    id: 'post-1',
+    title: 'Shipping Features Faster with Feature Flags',
+    date: '2024-03-15',
+    author: 'Sarah Chen',
+    category: 'Engineering',
+    excerpt: 'How we reduced deployment risk and increased velocity by implementing a robust feature flag system across our microservices architecture.',
+    body: [
+      'Feature flags have transformed how our engineering team approaches deployment. By decoupling deployment from release, we can merge code into main daily without fear of breaking production. This shift has reduced our mean time to recovery from hours to minutes.',
+      'The implementation wasn\'t without challenges. We had to establish clear naming conventions, automate flag cleanup, and train the team on when to use flags versus when to ship directly. The key was treating flags as technical debt with explicit expiration dates.',
+      'Today, over 80% of our new features launch behind flags. This allows us to gather real user feedback, run A/B tests, and gradually roll out changes. The result is a more stable product and a more confident engineering team.'
+    ]
+  },
+  {
+    id: 'post-2',
+    title: 'The Psychology of Color in User Interfaces',
+    date: '2024-03-10',
+    author: 'Marcus Webb',
+    category: 'Design',
+    excerpt: 'Exploring how color choices influence user behavior, emotional responses, and accessibility in modern web applications.',
+    body: [
+      'Color is one of the most powerful tools in a designer\'s arsenal. It can guide attention, convey meaning, and evoke emotion. But with great power comes great responsibility—poor color choices can confuse users and create accessibility barriers.',
+      'Our research shows that users form opinions about a website within 50 milliseconds, and color plays a significant role in that first impression. Warm colors like orange and red can create urgency, while cool blues and greens promote trust and calm.',
+      'Accessibility must be at the forefront of color decisions. We now test all color combinations against WCAG contrast requirements and use tools to simulate color blindness. The result is interfaces that are both beautiful and inclusive.'
+    ]
+  },
+  {
+    id: 'post-3',
+    title: 'Understanding User Intent Through Search Analytics',
+    date: '2024-03-05',
+    author: 'Dr. Emily Rodriguez',
+    category: 'Research',
+    excerpt: 'A deep dive into how search query analysis reveals user needs, pain points, and opportunities for product improvement.',
+    body: [
+      'Search analytics provide an unfiltered window into user intent. Unlike surveys or interviews, search queries represent what users actually want in the moment they want it. This data has become central to our product development process.',
+      'We analyzed over 100,000 search queries from the past year and identified three distinct patterns: navigational searches for specific features, informational searches for how-to guidance, and problem-focused searches indicating pain points.',
+      'The insights led to concrete changes: we improved our onboarding flow, created targeted help documentation, and prioritized three new features based on unmet needs. Search data now informs every product decision we make.'
+    ]
+  },
+  {
+    id: 'post-4',
+    title: 'Building a Scalable Design System from Scratch',
+    date: '2024-02-28',
+    author: 'Jessica Park',
+    category: 'Design',
+    excerpt: 'Lessons learned from creating a comprehensive design system that serves 12 product teams and over 200 designers and engineers.',
+    body: [
+      'When we started building our design system two years ago, we had no idea it would become the foundation for every product we ship. The journey from scattered components to a unified system taught us valuable lessons about collaboration and governance.',
+      'The technical implementation was only half the battle. We spent equal time on documentation, contribution guidelines, and building a community around the system. Regular office hours and a dedicated Slack channel helped teams adopt and contribute back.',
+      'Today, our design system includes 150+ components, comprehensive usage guidelines, and automated testing. New team members can ship consistent, accessible interfaces from day one. The investment has paid for itself many times over.'
+    ]
+  },
+  {
+    id: 'post-5',
+    title: 'Optimizing Database Queries for Million-Row Tables',
+    date: '2024-02-20',
+    author: 'David Kim',
+    category: 'Engineering',
+    excerpt: 'Practical techniques for improving query performance, from indexing strategies to query restructuring and caching layers.',
+    body: [
+      'Database performance issues rarely announce themselves gradually. One day your queries are fast; the next, they\'re timing out. We learned this the hard way when our user analytics dashboard ground to a halt as tables grew past ten million rows.',
+      'Our optimization journey started with proper indexing. We analyzed slow query logs, identified missing indexes, and restructured queries to use covering indexes where possible. This alone improved performance by 10x for our most common queries.',
+      'For the remaining bottlenecks, we implemented a multi-layer caching strategy and moved expensive aggregations to background jobs. The dashboard now loads in under two seconds, and we have monitoring in place to catch performance regressions early.'
+    ]
+  },
+  {
+    id: 'post-6',
+    title: 'Remote Work Culture: Building Connection Across Time Zones',
+    date: '2024-02-12',
+    author: 'Dr. Emily Rodriguez',
+    category: 'Research',
+    excerpt: 'Findings from our year-long study on remote team dynamics, communication patterns, and strategies for maintaining culture.',
+    body: [
+      'When our company went fully remote in 2020, we worried about losing the spontaneous interactions that fueled innovation. Our research team spent a year studying how remote work affected collaboration, creativity, and employee wellbeing.',
+      'The data revealed surprising insights. While scheduled meetings increased by 40%, actual collaboration time decreased. Employees reported feeling more productive but less connected. The "water cooler effect" was real, and its absence had measurable impacts.',
+      'Based on these findings, we implemented structured informal time: virtual coffee chats, async video updates, and quarterly in-person offsites. Employee satisfaction scores have since recovered to pre-remote levels, and we\'ve maintained the productivity gains.'
+    ]
+  }
+];
+```
+
+// filepath: src/App.jsx
+```jsx
+import { useState } from 'react';
+import { posts, CATEGORIES } from './data';
+
+function App() {
+  const [selectedPost, setSelectedPost] = useState(null);
+  const [categoryFilter, setCategoryFilter] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredPosts = posts.filter(post => {
+    const matchesCategory = categoryFilter === 'All' || post.category === categoryFilter;
+    const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  const handlePostClick = (post) => {
+    setSelectedPost(post);
+    window.scrollTo(0, 0);
+  };
+
+  const handleBack = () => {
+    setSelectedPost(null);
+  };
+
+  if (selectedPost) {
+    return (
+      <div className="app">
+        <header className="header">
+          <div className="container">
+            <h1 className="blog-name">DevBlog</h1>
+            <p className="post-count">Posts: {posts.length}</p>
+          </div>
+        </header>
+
+        <main className="main">
+          <div className="container">
+            <button className="back-button" onClick={handleBack}>
+              ← Back to posts
+            </button>
+            
+            <article className="post-detail">
+              <div className="post-detail-header">
+                <span className="category-tag">{selectedPost.category}</span>
+                <h1 className="post-detail-title">{selectedPost.title}</h1>
+                <div className="post-detail-meta">
+                  <span className="author">{selectedPost.author}</span>
+                  <span className="date">{selectedPost.date}</span>
+                </div>
+              </div>
+              
+              <div className="post-detail-body">
+                {selectedPost.body.map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
+              </div>
+            </article>
+          </div>
+        </main>
+
+        <footer className="footer">
+          <div className="container">
+            <p>&copy; 2024 DevBlog. All rights reserved.</p>
+          </div>
+        </footer>
+      </div>
+    );
+  }
+
+  return (
+    <div className="app">
+      <header className="header">
+        <div className="container">
+          <h1 className="blog-name">DevBlog</h1>
+          <p className="post-count">Posts: {posts.length}</p>
+        </div>
+      </header>
+
+      <main className="main">
+        <div className="container">
+          <div className="filters">
+            <div className="search-box">
+              <input
+                type="text"
+                placeholder="Search posts by title..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="search-input"
+              />
+            </div>
+            
+            <div className="category-filters">
+              {CATEGORIES.map(category => (
+                <button
+                  key={category}
+                  className={`filter-button ${categoryFilter === category ? 'active' : ''}`}
+                  onClick={() => setCategoryFilter(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {filteredPosts.length === 0 ? (
+            <div className="no-results">
+              <p>No posts match</p>
+            </div>
+          ) : (
+            <div className="posts-grid">
+              {filteredPosts.map(post => (
+                <article
+                  key={post.id}
+                  className="post-card"
+                  onClick={() => handlePostClick(post)}
+                >
+                  <div className="post-card-header">
+                    <span className="category-tag">{post.category}</span>
+                    <h2 className="post-title">{post.title}</h2>
+                  </div>
+                  
+                  <p className="post-excerpt">{post.excerpt}</p>
+                  
+                  <div className="post-meta">
+                    <span className="author">{post.author}</span>
+                    <span className="date">{post.date}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </main>
+
+      <footer className="footer">
+        <div className="container">
+          <p>&copy; 2024 DevBlog. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+}
+
+/* Header */
+.header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.blog-name {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.post-count {
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  padding: 40px 0;
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding: 64px 0;
+  }
+}
+
+/* Filters */
+.filters {
+  margin-bottom: 32px;
+}
+
+.search-box {
+  margin-bottom: 16px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.search-input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-color: var(--primary);
+}
+
+.category-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 40px;
+}
+
+.filter-button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.filter-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.filter-button.active {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.filter-button.active:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Posts Grid */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .posts-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+}
+
+.post-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: var(--primary);
+}
+
+.post-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.category-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  background-color: var(--accent);
+  color: white;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  align-self: flex-start;
+}
+
+.post-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.post-excerpt {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.post-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--muted);
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.author {
+  font-weight: 600;
+}
+
+.date {
+  font-variant-numeric: tabular-nums;
+}
+
+/* No Results */
+.no-results {
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+/* Post Detail */
+.back-button {
+  padding: 12px 24px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 32px;
+  transition: all 0.2s;
+  min-height: 40px;
+}
+
+.back-button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background-color: var(--bg);
+}
+
+.back-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.post-detail {
+  max-width: 65ch;
+  margin: 0 auto;
+}
+
+.post-detail-header {
+  margin-bottom: 32px;
+}
+
+.post-detail-header .category-tag {
+  margin-bottom: 16px;
+}
+
+.post-detail-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.post-detail-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.post-detail-meta .author {
+  font-weight: 600;
+}
+
+.post-detail-meta .date {
+  font-variant-numeric: tabular-nums;
+}
+
+.post-detail-body {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.post-detail-body p {
+  margin-bottom: 24px;
+}
+
+.post-detail-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+```
+
+// filepath: src/main.jsx
+```jsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import './index.css';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+```
+
+// filepath: index.html
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevBlog</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```

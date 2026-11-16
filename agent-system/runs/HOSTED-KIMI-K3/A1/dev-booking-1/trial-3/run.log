@@ -1,0 +1,15 @@
+[0001      12ms controller ctx-main   -       ] run_start: model=moonshotai/kimi-k3 arm=A1 mechanics_only=False
+[0002      13ms router     ctx-main   -       ] router_decision: site_type=ecommerce playbooks=['site-ecommerce', 'design-layout', 'design-typography', 'design-responsive', 'design-colour', 'behaviour-state', 'behaviour-forms', 'behaviour-states'] matched=['shop']
+[0003      22ms controller ctx-main   -       ] budget_update: model_calls 1/14
+[0004      22ms coder      ctx-main   code    ] model_call_start: call=0001 stage=code num_predict=8192 msgs=2
+[0005   26178ms controller ctx-main   -       ] note
+[0006   26180ms coder      ctx-main   code    ] model_call_end: call=0001 in=2303 out=3984 done=stop Nonems est_err=-242
+[0007   26181ms controller ctx-main   code    ] check_result: build_ok=False gate_ok=True errors=1 0ms
+[0008   26181ms controller ctx-main   -       ] budget_update: model_calls 2/14
+[0009   26181ms coder      ctx-main   code    ] model_call_start: call=0002 stage=code num_predict=8192 msgs=4
+[0010   54401ms controller ctx-main   -       ] note
+[0011   54404ms coder      ctx-main   code    ] model_call_end: call=0002 in=6350 out=4000 done=stop Nonems est_err=-509
+[0012   62036ms controller ctx-main   code    ] check_result: build_ok=True gate_ok=True errors=0 0ms
+[0013   65203ms controller ctx-main   final   ] check_result: build_ok=True gate_ok=True errors=0 3165ms
+[0014   72506ms controller ctx-main   final   ] smoke_result: score=7/8 nf=1
+[0015   72514ms controller ctx-main   -       ] run_end: status=PASS reason= failure_stage=extract

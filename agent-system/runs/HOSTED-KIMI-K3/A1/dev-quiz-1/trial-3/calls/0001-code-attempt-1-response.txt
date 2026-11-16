@@ -1,0 +1,592 @@
+```jsx
+// filepath: src/App.jsx
+import { useState } from 'react';
+import { questions } from './data.js';
+
+export default function App() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selected, setSelected] = useState(null); // index of chosen answer, or null
+  const [finished, setFinished] = useState(false);
+
+  const total = questions.length;
+  const question = questions[currentIndex];
+  const answered = selected !== null;
+  const isLast = currentIndex === total - 1;
+
+  function handleAnswer(index) {
+    if (answered) return; // answering twice must not count twice
+    setSelected(index);
+    if (index === question.correctIndex) {
+      setScore((s) => s + 1);
+    }
+  }
+
+  function handleNext() {
+    if (!answered) return;
+    if (isLast) {
+      setFinished(true);
+    } else {
+      setCurrentIndex((i) => i + 1);
+      setSelected(null);
+    }
+  }
+
+  function handleRestart() {
+    setCurrentIndex(0);
+    setScore(0);
+    setSelected(null);
+    setFinished(false);
+  }
+
+  const letters = ['A', 'B', 'C', 'D'];
+
+  return (
+    <div className="app">
+      <header className="site-header">
+        <div className="container header-inner">
+          <span className="brand">Quick Quiz</span>
+          <div className="header-stats">
+            <span className="stat">
+              {finished
+                ? `Finished · ${total} of ${total}`
+                : `Question ${currentIndex + 1} of ${total}`}
+            </span>
+            <span className="stat stat-score">Score: {score}</span>
+          </div>
+        </div>
+      </header>
+
+      <main className="container main">
+        {finished ? (
+          <section className="card result-card" aria-live="polite">
+            <div className="result-emoji" aria-hidden="true">
+              {score >= total * 0.75 ? '🏆' : score >= total / 2 ? '👏' : '📚'}
+            </div>
+            <h1 className="result-title">Quiz complete!</h1>
+            <p className="result-score">
+              You scored <strong>{score}</strong> out of <strong>{total}</strong>
+            </p>
+            <p className="result-message">
+              {score === total
+                ? 'A perfect score — outstanding work!'
+                : score >= total * 0.75
+                  ? 'Great job — you really know your stuff.'
+                  : score >= total / 2
+                    ? 'A solid effort. A little revision and you will ace it.'
+                    : 'Good try! Have another go and watch your score climb.'}
+            </p>
+            <button type="button" className="btn btn-primary" onClick={handleRestart}>
+              Restart quiz
+            </button>
+          </section>
+        ) : (
+          <section className="card quiz-card">
+            <p className="question-category">{question.category}</p>
+            <h1 className="question-text">{question.question}</h1>
+
+            <div className="answers" role="group" aria-label="Answer choices">
+              {question.answers.map((answer, index) => {
+                let className = 'answer-btn';
+                if (answered) {
+                  if (index === question.correctIndex) className += ' answer-correct';
+                  else if (index === selected) className += ' answer-wrong';
+                  else className += ' answer-dim';
+                }
+                return (
+                  <button
+                    key={index}
+                    type="button"
+                    className={className}
+                    onClick={() => handleAnswer(index)}
+                    disabled={answered}
+                  >
+                    <span className="answer-letter" aria-hidden="true">
+                      {letters[index]}
+                    </span>
+                    <span className="answer-label">{answer}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="quiz-footer">
+              <div className="feedback" aria-live="polite">
+                {answered &&
+                  (selected === question.correctIndex ? (
+                    <p className="feedback-text feedback-correct">✓ Correct</p>
+                  ) : (
+                    <p className="feedback-text feedback-wrong">
+                      ✗ Wrong — the correct answer was{' '}
+                      {letters[question.correctIndex]}: {question.answers[question.correctIndex]}
+                    </p>
+                  ))}
+              </div>
+              {answered && (
+                <button type="button" className="btn btn-primary" onClick={handleNext}>
+                  {isLast ? 'See results' : 'Next question'}
+                </button>
+              )}
+            </div>
+          </section>
+        )}
+      </main>
+
+      <footer className="site-footer">
+        <div className="container">
+          <p className="footer-text">
+            Eight questions on science, geography and the world around us. No sign-up, no timer —
+            just pick an answer.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+```
+
+```js
+// filepath: src/data.js
+export const questions = [
+  {
+    category: 'Science',
+    question: 'Which planet in our solar system has the most confirmed moons?',
+    answers: ['Jupiter', 'Saturn', 'Uranus', 'Neptune'],
+    correctIndex: 1,
+  },
+  {
+    category: 'Geography',
+    question: 'What is the longest river in South America?',
+    answers: ['Paraná', 'Orinoco', 'Amazon', 'São Francisco'],
+    correctIndex: 2,
+  },
+  {
+    category: 'History',
+    question: 'In which year did humans first walk on the Moon?',
+    answers: ['1965', '1969', '1972', '1975'],
+    correctIndex: 1,
+  },
+  {
+    category: 'Biology',
+    question: 'Which part of the cell is known as its "powerhouse"?',
+    answers: ['Nucleus', 'Ribosome', 'Golgi apparatus', 'Mitochondrion'],
+    correctIndex: 3,
+  },
+  {
+    category: 'Language',
+    question: 'Which language has the most native speakers in the world?',
+    answers: ['English', 'Mandarin Chinese', 'Spanish', 'Hindi'],
+    correctIndex: 1,
+  },
+  {
+    category: 'Technology',
+    question: 'What does "HTTP" stand for?',
+    answers: [
+      'HyperText Transfer Protocol',
+      'High Throughput Transmission Process',
+      'HyperText Terminal Program',
+      'Host Transfer Text Protocol',
+    ],
+    correctIndex: 0,
+  },
+  {
+    category: 'Nature',
+    question: 'Which is the largest living animal on Earth?',
+    answers: ['African elephant', 'Colossal squid', 'Blue whale', 'Giraffe'],
+    correctIndex: 2,
+  },
+  {
+    category: 'Chemistry',
+    question: 'What is the chemical symbol for gold?',
+    answers: ['Gd', 'Go', 'Ag', 'Au'],
+    correctIndex: 3,
+  },
+];
+```
+
+```css
+/* filepath: src/index.css */
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+  --success: #15803D;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.header-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stat {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stat-score {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* ---------- Main ---------- */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  padding: 24px;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.question-category {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.question-text {
+  margin: 0 0 24px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Answers ---------- */
+.answers {
+  display: grid;
+  gap: 12px;
+}
+
+.answer-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+
+.answer-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--bg);
+}
+
+.answer-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.answer-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.answer-btn:disabled {
+  cursor: default;
+}
+
+.answer-letter {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.answer-label {
+  overflow-wrap: anywhere;
+}
+
+.answer-correct {
+  border-color: var(--success);
+  background: #F0FDF4;
+}
+
+.answer-correct .answer-letter {
+  background: var(--success);
+  border-color: var(--success);
+  color: #FFFFFF;
+}
+
+.answer-wrong {
+  border-color: var(--danger);
+  background: #FEF2F2;
+}
+
+.answer-wrong .answer-letter {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #FFFFFF;
+}
+
+.answer-dim {
+  opacity: 0.55;
+}
+
+/* ---------- Quiz footer / feedback ---------- */
+.quiz-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  min-height: 48px;
+}
+
+.feedback {
+  flex: 1 1 220px;
+}
+
+.feedback-text {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.feedback-correct {
+  color: var(--success);
+}
+
+.feedback-wrong {
+  color: var(--danger);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+  border: 1px solid var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Result panel ---------- */
+.result-card {
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.result-emoji {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.result-title {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.result-score {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-score strong {
+  color: var(--primary);
+}
+
+.result-message {
+  margin: 0 auto 24px;
+  max-width: 65ch;
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 24px 0;
+}
+
+.footer-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 640px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .card {
+    padding: 32px;
+  }
+
+  .answers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+```
+
+```jsx
+// filepath: src/main.jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
+```
+
+```html
+<!-- filepath: index.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Quiz — 8 Questions</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+How it meets the brief:
+
+- **Header** always shows "Question N of 8" and "Score: S" as pill badges; after the last question it switches to "Finished · 8 of 8".
+- **One question at a time** with four buttons labelled A–D. Clicking one immediately disables all four, highlights the correct answer green (and a wrong pick red), shows a "✓ Correct" / "✗ Wrong" message, and reveals the Next button.
+- **No double counting**: `handleAnswer` returns early once `answered` is true, and the buttons are disabled, so a question can only ever score once.
+- **Result panel** after question 8 shows the final score with a tailored message and a Restart button that resets index, score and selection.
+- **Responsive**: single-column answers at 375 px, two-column grid from 640 px up, fluid type via `clamp()`, and tap targets of at least 44–48 px.

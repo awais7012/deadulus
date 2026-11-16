@@ -64,7 +64,7 @@ def _client(config, args=None, ledger=None):
             config.model,
             timeout=float(config.request.timeout_seconds),
             transport_retries=int(config.request.transport_retries),
-            max_tokens=DEFAULT_MAX_TOKENS,
+            max_tokens=int(getattr(args, "max_tokens", None) or DEFAULT_MAX_TOKENS),
             ledger=ledger,
             condition=getattr(args, "condition", None) or DEFAULT_CONDITION,
         )
@@ -431,6 +431,8 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--arm", required=True, choices=arms_mod.ARMS)
     r.add_argument("--task", required=True)
     r.add_argument("--trial", type=int, default=1)
+    r.add_argument("--max-tokens", type=int, default=None,
+                   help="hosted only: max_tokens per request (addendum 17 fixes it at 16384)")
     r.add_argument("--allow-placeholders", action="store_true")
     r.add_argument("--final", action="store_true")
     r.add_argument("--set", dest="set", help="override the run's set label, e.g. smoke")
@@ -445,6 +447,8 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--arms", required=True)
     b.add_argument("--tasks", help="comma-separated task ids; default all dev+test tasks")
     b.add_argument("--trials", default="1")
+    b.add_argument("--max-tokens", type=int, default=None,
+                   help="hosted only: max_tokens per request (addendum 17 fixes it at 16384)")
     b.add_argument("--allow-placeholders", action="store_true")
     b.add_argument("--final", action="store_true")
     b.add_argument("--resume", action="store_true")

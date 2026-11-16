@@ -1,0 +1,939 @@
+{
+  "model": "moonshotai/kimi-k3",
+  "hosting": "OpenRouter",
+  "prices": {
+    "input_per_million_usd": 0.192,
+    "output_per_million_usd": 16.0
+  },
+  "cost_basis": "the provider's own usage.cost, summed per call (every call reported one)",
+  "per_arm": {
+    "A1": {
+      "cells": 12,
+      "valid": 12,
+      "mean": 0.8993,
+      "tokens_in": 45979,
+      "tokens_out": 65719,
+      "cost_usd": 0.921433,
+      "truncated_cells": 0,
+      "providers": [
+        "InferenceNet",
+        "Io Net",
+        "KT",
+        "Makora",
+        "Relace",
+        "River",
+        "Together",
+        "Wafer"
+      ]
+    },
+    "B": {
+      "cells": 12,
+      "valid": 12,
+      "mean": 0.875,
+      "tokens_in": 3204,
+      "tokens_out": 37820,
+      "cost_usd": 0.534067,
+      "truncated_cells": 0,
+      "providers": [
+        "InferenceNet",
+        "KT",
+        "Nebius",
+        "Relace",
+        "River",
+        "Wafer"
+      ]
+    }
+  },
+  "total": {
+    "cells": 24,
+    "valid": 24,
+    "mean": 0.8872,
+    "tokens_in": 49183,
+    "tokens_out": 103539,
+    "cost_usd": 1.4555,
+    "truncated_cells": 0,
+    "providers": [
+      "InferenceNet",
+      "Io Net",
+      "KT",
+      "Makora",
+      "Nebius",
+      "Relace",
+      "River",
+      "Together",
+      "Wafer"
+    ]
+  },
+  "cells": [
+    {
+      "arm": "A1",
+      "task": "dev-blog-1",
+      "trial": 1,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 5,
+      "smoke_applicable": 6,
+      "smoke_fraction": 0.8333,
+      "calls": 1,
+      "tokens_in": 1832,
+      "tokens_out": 5385,
+      "cost_usd": 0.052202,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.052202,
+      "cost_upper_usd": 0.052202,
+      "providers": [
+        "Wafer"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 1832,
+          "out": 5385,
+          "done": "stop",
+          "ms": 50322,
+          "provider": "Wafer",
+          "cost_usd": 0.052201632,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "A1",
+      "task": "dev-blog-1",
+      "trial": 2,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 9,
+      "smoke_applicable": 9,
+      "smoke_fraction": 1.0,
+      "calls": 1,
+      "tokens_in": 1832,
+      "tokens_out": 4699,
+      "cost_usd": 0.052049,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.052049,
+      "cost_upper_usd": 0.052049,
+      "providers": [
+        "Relace"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 1832,
+          "out": 4699,
+          "done": "stop",
+          "ms": 54233,
+          "provider": "Relace",
+          "cost_usd": 0.0520490013,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "A1",
+      "task": "dev-blog-1",
+      "trial": 3,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 9,
+      "smoke_applicable": 9,
+      "smoke_fraction": 1.0,
+      "calls": 1,
+      "tokens_in": 1835,
+      "tokens_out": 4238,
+      "cost_usd": 0.069075,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.069075,
+      "cost_upper_usd": 0.069075,
+      "providers": [
+        "KT"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 1835,
+          "out": 4238,
+          "done": "stop",
+          "ms": 19512,
+          "provider": "KT",
+          "cost_usd": 0.069075,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "A1",
+      "task": "dev-booking-1",
+      "trial": 1,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 7,
+      "smoke_applicable": 8,
+      "smoke_fraction": 0.875,
+      "calls": 1,
+      "tokens_in": 2303,
+      "tokens_out": 3625,
+      "cost_usd": 0.058352,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.058352,
+      "cost_upper_usd": 0.058352,
+      "providers": [
+        "Wafer"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 2303,
+          "out": 3625,
+          "done": "stop",
+          "ms": 31723,
+          "provider": "Wafer",
+          "cost_usd": 0.058352359,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "A1",
+      "task": "dev-booking-1",
+      "trial": 2,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 7,
+      "smoke_applicable": 8,
+      "smoke_fraction": 0.875,
+      "calls": 2,
+      "tokens_in": 7884,
+      "tokens_out": 6449,
+      "cost_usd": 0.112456,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.112456,
+      "cost_upper_usd": 0.112456,
+      "providers": [
+        "Makora",
+        "River"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 2303,
+          "out": 3218,
+          "done": "stop",
+          "ms": 16909,
+          "provider": "River",
+          "cost_usd": 0.055179,
+          "truncated": false
+        },
+        {
+          "in": 5581,
+          "out": 3231,
+          "done": "stop",
+          "ms": 18791,
+          "provider": "Makora",
+          "cost_usd": 0.057277,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "A1",
+      "task": "dev-booking-1",
+      "trial": 3,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 7,
+      "smoke_applicable": 8,
+      "smoke_fraction": 0.875,
+      "calls": 2,
+      "tokens_in": 8653,
+      "tokens_out": 7984,
+      "cost_usd": 0.127533,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.127533,
+      "cost_upper_usd": 0.127533,
+      "providers": [
+        "InferenceNet",
+        "Makora"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 2303,
+          "out": 3984,
+          "done": "stop",
+          "ms": 26157,
+          "provider": "Makora",
+          "cost_usd": 0.066047,
+          "truncated": false
+        },
+        {
+          "in": 6350,
+          "out": 4000,
+          "done": "stop",
+          "ms": 28221,
+          "provider": "InferenceNet",
+          "cost_usd": 0.0614859,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "A1",
+      "task": "dev-dashboard-1",
+      "trial": 1,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 9,
+      "smoke_applicable": 9,
+      "smoke_fraction": 1.0,
+      "calls": 1,
+      "tokens_in": 2274,
+      "tokens_out": 6120,
+      "cost_usd": 0.05938,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.05938,
+      "cost_upper_usd": 0.05938,
+      "providers": [
+        "Wafer"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 2274,
+          "out": 6120,
+          "done": "stop",
+          "ms": 46379,
+          "provider": "Wafer",
+          "cost_usd": 0.059379624,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "A1",
+      "task": "dev-dashboard-1",
+      "trial": 2,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 9,
+      "smoke_applicable": 9,
+      "smoke_fraction": 1.0,
+      "calls": 1,
+      "tokens_in": 2345,
+      "tokens_out": 4315,
+      "cost_usd": 0.065335,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.065335,
+      "cost_upper_usd": 0.065335,
+      "providers": [
+        "Io Net"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 2345,
+          "out": 4315,
+          "done": "stop",
+          "ms": 20640,
+          "provider": "Io Net",
+          "cost_usd": 0.0653345,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "A1",
+      "task": "dev-dashboard-1",
+      "trial": 3,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 9,
+      "smoke_applicable": 9,
+      "smoke_fraction": 1.0,
+      "calls": 2,
+      "tokens_in": 10655,
+      "tokens_out": 12140,
+      "cost_usd": 0.17065,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.17065,
+      "cost_upper_usd": 0.17065,
+      "providers": [
+        "InferenceNet",
+        "Wafer"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 2274,
+          "out": 6044,
+          "done": "stop",
+          "ms": 29452,
+          "provider": "InferenceNet",
+          "cost_usd": 0.1098153,
+          "truncated": false
+        },
+        {
+          "in": 8381,
+          "out": 6096,
+          "done": "stop",
+          "ms": 47679,
+          "provider": "Wafer",
+          "cost_usd": 0.060834756,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "A1",
+      "task": "dev-quiz-1",
+      "trial": 1,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 7,
+      "smoke_applicable": 9,
+      "smoke_fraction": 0.7778,
+      "calls": 1,
+      "tokens_in": 2121,
+      "tokens_out": 3373,
+      "cost_usd": 0.056958,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.056958,
+      "cost_upper_usd": 0.056958,
+      "providers": [
+        "Together"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 2121,
+          "out": 3373,
+          "done": "stop",
+          "ms": 25450,
+          "provider": "Together",
+          "cost_usd": 0.056958,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "A1",
+      "task": "dev-quiz-1",
+      "trial": 2,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 7,
+      "smoke_applicable": 9,
+      "smoke_fraction": 0.7778,
+      "calls": 1,
+      "tokens_in": 2124,
+      "tokens_out": 3617,
+      "cost_usd": 0.060627,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.060627,
+      "cost_upper_usd": 0.060627,
+      "providers": [
+        "KT"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 2124,
+          "out": 3617,
+          "done": "stop",
+          "ms": 15755,
+          "provider": "KT",
+          "cost_usd": 0.060627,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "A1",
+      "task": "dev-quiz-1",
+      "trial": 3,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 7,
+      "smoke_applicable": 9,
+      "smoke_fraction": 0.7778,
+      "calls": 1,
+      "tokens_in": 2121,
+      "tokens_out": 3774,
+      "cost_usd": 0.036816,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.036816,
+      "cost_upper_usd": 0.036816,
+      "providers": [
+        "Wafer"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 2121,
+          "out": 3774,
+          "done": "stop",
+          "ms": 24393,
+          "provider": "Wafer",
+          "cost_usd": 0.036815796,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "task": "dev-blog-1",
+      "trial": 1,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 9,
+      "smoke_applicable": 9,
+      "smoke_fraction": 1.0,
+      "calls": 1,
+      "tokens_in": 247,
+      "tokens_out": 4788,
+      "cost_usd": 0.076646,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.076646,
+      "cost_upper_usd": 0.076646,
+      "providers": [
+        "Wafer"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 247,
+          "out": 4788,
+          "done": "stop",
+          "ms": 38085,
+          "provider": "Wafer",
+          "cost_usd": 0.076645791,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "task": "dev-blog-1",
+      "trial": 2,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 9,
+      "smoke_applicable": 9,
+      "smoke_fraction": 1.0,
+      "calls": 1,
+      "tokens_in": 247,
+      "tokens_out": 4966,
+      "cost_usd": 0.075231,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.075231,
+      "cost_upper_usd": 0.075231,
+      "providers": [
+        "Nebius"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 247,
+          "out": 4966,
+          "done": "stop",
+          "ms": 21622,
+          "provider": "Nebius",
+          "cost_usd": 0.075231,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "task": "dev-blog-1",
+      "trial": 3,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 9,
+      "smoke_applicable": 9,
+      "smoke_fraction": 1.0,
+      "calls": 1,
+      "tokens_in": 247,
+      "tokens_out": 4310,
+      "cost_usd": 0.041416,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.041416,
+      "cost_upper_usd": 0.041416,
+      "providers": [
+        "Wafer"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 247,
+          "out": 4310,
+          "done": "stop",
+          "ms": 30196,
+          "provider": "Wafer",
+          "cost_usd": 0.04141614,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "task": "dev-booking-1",
+      "trial": 1,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 7,
+      "smoke_applicable": 8,
+      "smoke_fraction": 0.875,
+      "calls": 1,
+      "tokens_in": 296,
+      "tokens_out": 1812,
+      "cost_usd": 0.028068,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.028068,
+      "cost_upper_usd": 0.028068,
+      "providers": [
+        "River"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 296,
+          "out": 1812,
+          "done": "stop",
+          "ms": 8928,
+          "provider": "River",
+          "cost_usd": 0.028068,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "task": "dev-booking-1",
+      "trial": 2,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 7,
+      "smoke_applicable": 8,
+      "smoke_fraction": 0.875,
+      "calls": 1,
+      "tokens_in": 299,
+      "tokens_out": 2140,
+      "cost_usd": 0.032997,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.032997,
+      "cost_upper_usd": 0.032997,
+      "providers": [
+        "KT"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 299,
+          "out": 2140,
+          "done": "stop",
+          "ms": 10222,
+          "provider": "KT",
+          "cost_usd": 0.032997,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "task": "dev-booking-1",
+      "trial": 3,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 6,
+      "smoke_applicable": 8,
+      "smoke_fraction": 0.75,
+      "calls": 1,
+      "tokens_in": 296,
+      "tokens_out": 2291,
+      "cost_usd": 0.041371,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.041371,
+      "cost_upper_usd": 0.041371,
+      "providers": [
+        "InferenceNet"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 296,
+          "out": 2291,
+          "done": "stop",
+          "ms": 11226,
+          "provider": "InferenceNet",
+          "cost_usd": 0.0413712,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "task": "dev-dashboard-1",
+      "trial": 1,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 9,
+      "smoke_applicable": 9,
+      "smoke_fraction": 1.0,
+      "calls": 1,
+      "tokens_in": 267,
+      "tokens_out": 3037,
+      "cost_usd": 0.046356,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.046356,
+      "cost_upper_usd": 0.046356,
+      "providers": [
+        "River"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 267,
+          "out": 3037,
+          "done": "stop",
+          "ms": 13708,
+          "provider": "River",
+          "cost_usd": 0.046356,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "task": "dev-dashboard-1",
+      "trial": 2,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 9,
+      "smoke_applicable": 9,
+      "smoke_fraction": 1.0,
+      "calls": 1,
+      "tokens_in": 267,
+      "tokens_out": 3168,
+      "cost_usd": 0.048321,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.048321,
+      "cost_upper_usd": 0.048321,
+      "providers": [
+        "River"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 267,
+          "out": 3168,
+          "done": "stop",
+          "ms": 11793,
+          "provider": "River",
+          "cost_usd": 0.048321,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "task": "dev-dashboard-1",
+      "trial": 3,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 9,
+      "smoke_applicable": 9,
+      "smoke_fraction": 1.0,
+      "calls": 1,
+      "tokens_in": 267,
+      "tokens_out": 3808,
+      "cost_usd": 0.060979,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.060979,
+      "cost_upper_usd": 0.060979,
+      "providers": [
+        "Wafer"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 267,
+          "out": 3808,
+          "done": "stop",
+          "ms": 38222,
+          "provider": "Wafer",
+          "cost_usd": 0.060979264,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "task": "dev-quiz-1",
+      "trial": 1,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 6,
+      "smoke_applicable": 9,
+      "smoke_fraction": 0.6667,
+      "calls": 1,
+      "tokens_in": 257,
+      "tokens_out": 2503,
+      "cost_usd": 0.027594,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.027594,
+      "cost_upper_usd": 0.027594,
+      "providers": [
+        "Relace"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 257,
+          "out": 2503,
+          "done": "stop",
+          "ms": 12272,
+          "provider": "Relace",
+          "cost_usd": 0.0275936433,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "task": "dev-quiz-1",
+      "trial": 2,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 6,
+      "smoke_applicable": 9,
+      "smoke_fraction": 0.6667,
+      "calls": 1,
+      "tokens_in": 257,
+      "tokens_out": 2252,
+      "cost_usd": 0.024831,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.024831,
+      "cost_upper_usd": 0.024831,
+      "providers": [
+        "Relace"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 257,
+          "out": 2252,
+          "done": "stop",
+          "ms": 9066,
+          "provider": "Relace",
+          "cost_usd": 0.0248312628,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "task": "dev-quiz-1",
+      "trial": 3,
+      "status": "PASS",
+      "valid": true,
+      "smoke_score": 6,
+      "smoke_applicable": 9,
+      "smoke_fraction": 0.6667,
+      "calls": 1,
+      "tokens_in": 257,
+      "tokens_out": 2745,
+      "cost_usd": 0.030257,
+      "cost_basis": "provider-reported",
+      "cost_list_usd": 0.030257,
+      "cost_upper_usd": 0.030257,
+      "providers": [
+        "Relace"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "truncated": false,
+      "call_detail": [
+        {
+          "in": 257,
+          "out": 2745,
+          "done": "stop",
+          "ms": 16605,
+          "provider": "Relace",
+          "cost_usd": 0.0302569743,
+          "truncated": false
+        }
+      ]
+    }
+  ]
+}

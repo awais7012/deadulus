@@ -1,0 +1,597 @@
+```jsx
+// filepath: src/App.jsx
+import { useMemo, useState } from "react";
+import "./App.css";
+
+const NAV_ITEMS = ["Overview", "Products", "Orders"];
+
+const STATS = [
+  { label: "Revenue", value: "$24,380" },
+  { label: "Orders", value: "1,842" },
+  { label: "Customers", value: "1,120" },
+  { label: "Refund rate", value: "1.8%" },
+];
+
+const MONTHLY_REVENUE = [
+  { month: "Mar", value: 3200 },
+  { month: "Apr", value: 4100 },
+  { month: "May", value: 3800 },
+  { month: "Jun", value: 4600 },
+  { month: "Jul", value: 5200 },
+  { month: "Aug", value: 4900 },
+];
+
+const PRODUCTS = [
+  { id: 1, name: "Espresso", category: "Drinks", price: 3.2, stock: 120 },
+  { id: 2, name: "Cappuccino", category: "Drinks", price: 4.5, stock: 85 },
+  { id: 3, name: "Cold Brew", category: "Drinks", price: 4.8, stock: 60 },
+  { id: 4, name: "Blueberry Muffin", category: "Bakery", price: 3.6, stock: 42 },
+  { id: 5, name: "Croissant", category: "Bakery", price: 3.1, stock: 0 },
+  { id: 6, name: "House Blend Beans 1kg", category: "Retail", price: 18.0, stock: 25 },
+];
+
+const COLUMNS = [
+  { key: "name", label: "Name", sortable: true },
+  { key: "category", label: "Category", sortable: true },
+  { key: "price", label: "Price", sortable: true },
+  { key: "stock", label: "Stock", sortable: true },
+];
+
+function formatPrice(value) {
+  return `$${value.toFixed(2)}`;
+}
+
+export default function App() {
+  const [activeNav, setActiveNav] = useState("Overview");
+  const [query, setQuery] = useState("");
+  const [sortKey, setSortKey] = useState("name");
+  const [sortDir, setSortDir] = useState("asc");
+
+  const maxRevenue = useMemo(
+    () => Math.max(...MONTHLY_REVENUE.map((m) => m.value)),
+    []
+  );
+
+  const visibleProducts = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const filtered = q
+      ? PRODUCTS.filter((p) => p.name.toLowerCase().includes(q))
+      : [...PRODUCTS];
+
+    filtered.sort((a, b) => {
+      const av = a[sortKey];
+      const bv = b[sortKey];
+      let cmp;
+      if (typeof av === "number" && typeof bv === "number") {
+        cmp = av - bv;
+      } else {
+        cmp = String(av).localeCompare(String(bv));
+      }
+      return sortDir === "asc" ? cmp : -cmp;
+    });
+
+    return filtered;
+  }, [query, sortKey, sortDir]);
+
+  function handleSort(key) {
+    if (key === sortKey) {
+      setSortDir((d) => (d === "asc" ? "desc" : "asc"));
+    } else {
+      setSortKey(key);
+      setSortDir("asc");
+    }
+  }
+
+  return (
+    <div className="app">
+      <header className="header">
+        <div className="header-inner">
+          <div className="brand">
+            <span className="brand-mark" aria-hidden="true">
+              ☕
+            </span>
+            <h1 className="brand-name">Bean &amp; Brew</h1>
+          </div>
+          <nav className="nav" aria-label="Main navigation">
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item}
+                type="button"
+                className={`nav-item${activeNav === item ? " active" : ""}`}
+                onClick={() => setActiveNav(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      <main className="main">
+        {activeNav === "Overview" && (
+          <>
+            <section className="stats" aria-label="Key statistics">
+              {STATS.map((s) => (
+                <article className="stat-card" key={s.label}>
+                  <p className="stat-label">{s.label}</p>
+                  <p className="stat-value">{s.value}</p>
+                </article>
+              ))}
+            </section>
+
+            <section className="panel" aria-label="Revenue chart">
+              <h2 className="panel-title">Revenue — last 6 months</h2>
+              <div className="chart">
+                {MONTHLY_REVENUE.map((m) => (
+                  <div className="chart-col" key={m.month}>
+                    <span className="chart-value">
+                      ${(m.value / 1000).toFixed(1)}k
+                    </span>
+                    <div
+                      className="chart-bar"
+                      style={{ height: `${(m.value / maxRevenue) * 100}%` }}
+                      role="img"
+                      aria-label={`${m.month}: $${m.value}`}
+                    />
+                    <span className="chart-month">{m.month}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </>
+        )}
+
+        {(activeNav === "Overview" || activeNav === "Products") && (
+          <section className="panel" aria-label="Products">
+            <div className="panel-head">
+              <h2 className="panel-title">Products</h2>
+              <input
+                type="search"
+                className="search"
+                placeholder="Search by name…"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label="Search products by name"
+              />
+            </div>
+
+            <div className="table-wrap">
+              <table className="table">
+                <thead>
+                  <tr>
+                    {COLUMNS.map((col) => (
+                      <th key={col.key} scope="col">
+                        <button
+                          type="button"
+                          className={`th-btn${sortKey === col.key ? " sorted" : ""}`}
+                          onClick={() => handleSort(col.key)}
+                          aria-label={`Sort by ${col.label}`}
+                        >
+                          {col.label}
+                          <span className="sort-arrow" aria-hidden="true">
+                            {sortKey === col.key
+                              ? sortDir === "asc"
+                                ? " ▲"
+                                : " ▼"
+                              : ""}
+                          </span>
+                        </button>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {visibleProducts.length === 0 ? (
+                    <tr>
+                      <td className="empty" colSpan={COLUMNS.length}>
+                        No products match
+                      </td>
+                    </tr>
+                  ) : (
+                    visibleProducts.map((p) => (
+                      <tr key={p.id}>
+                        <td>{p.name}</td>
+                        <td>{p.category}</td>
+                        <td>{formatPrice(p.price)}</td>
+                        <td>
+                          {p.stock === 0 ? (
+                            <span className="badge out">Out of stock</span>
+                          ) : (
+                            p.stock
+                          )}
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {activeNav === "Orders" && (
+          <section className="panel" aria-label="Orders">
+            <h2 className="panel-title">Orders</h2>
+            <p className="placeholder">
+              Order management is coming soon. Check the Overview tab for
+              today&apos;s numbers.
+            </p>
+          </section>
+        )}
+      </main>
+    </div>
+  );
+}
+```
+
+```css
+/* filepath: src/App.css */
+:root {
+  --bg: #f6f3ee;
+  --surface: #ffffff;
+  --border: #e5ddd2;
+  --text: #2b2118;
+  --muted: #7a6a58;
+  --accent: #8b5e34;
+  --accent-dark: #6f4826;
+  --accent-soft: #f0e4d7;
+  --danger: #b3402e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-mark {
+  font-size: 22px;
+}
+
+.brand-name {
+  font-size: 20px;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-item {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.nav-item.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------- Layout ---------- */
+.main {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- Stat cards ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.stat-label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* ---------- Panels ---------- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.panel-title {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.panel-head .panel-title {
+  margin: 0;
+}
+
+.search {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  min-width: 200px;
+  background: #fff;
+  color: var(--text);
+}
+
+.search:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ---------- Chart ---------- */
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 220px;
+  padding-top: 8px;
+}
+
+.chart-col {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.chart-value {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 56px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+  border-radius: 6px 6px 0 0;
+  min-height: 4px;
+}
+
+.chart-month {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- Table ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 480px;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: #faf7f2;
+}
+
+.th-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.th-btn:hover,
+.th-btn.sorted {
+  color: var(--accent-dark);
+}
+
+.sort-arrow {
+  font-size: 10px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px 12px;
+}
+
+.badge.out {
+  display: inline-block;
+  background: #fbe9e6;
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.placeholder {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- Phone (≤ 480px) ---------- */
+@media (max-width: 480px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .brand {
+    justify-content: center;
+  }
+
+  .nav {
+    justify-content: center;
+  }
+
+  .nav-item {
+    flex: 1;
+    text-align: center;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-value {
+    font-size: 20px;
+  }
+
+  .chart {
+    gap: 6px;
+    height: 180px;
+  }
+
+  .search {
+    width: 100%;
+    min-width: 0;
+  }
+}
+```
+
+```jsx
+// filepath: src/main.jsx
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+```
+
+```css
+/* filepath: src/index.css */
+/* Global resets live in App.css; this file is kept intentionally minimal. */
+```
+
+```html
+<!-- filepath: index.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bean &amp; Brew — Analytics</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+Notes on how it meets the requirements:
+
+- **Header** — shop name "Bean & Brew" plus three nav buttons (Overview, Products, Orders). Overview shows stats + chart + table, Products shows just the table, Orders shows a placeholder.
+- **Stat cards** — Revenue, Orders, Customers, Refund rate in a 4-column grid that collapses to 2 columns on a 375 px phone.
+- **Bar chart** — pure divs: each bar's height is a percentage of the max month, with value and month labels; no chart library.
+- **Sortable table** — clicking a header sorts ascending; clicking the same header toggles direction (▲/▼ indicator). Numbers sort numerically, strings alphabetically.
+- **Search** — case-insensitive name filter; when nothing matches, a single row shows "No products match".
+- **Responsive** — sticky header stacks on phones, the table scrolls horizontally if needed, and the search box goes full-width below 480 px.
+- **No backend** — all data lives as constants in `App.jsx`.

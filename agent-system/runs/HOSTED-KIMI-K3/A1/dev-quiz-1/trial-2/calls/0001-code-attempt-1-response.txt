@@ -1,0 +1,577 @@
+// filepath: src/App.jsx
+```jsx
+import { useState } from 'react';
+import { questions } from './data.js';
+
+export default function App() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [isFinished, setIsFinished] = useState(false);
+
+  const question = questions[currentIndex];
+  const totalQuestions = questions.length;
+  const hasAnswered = selectedAnswer !== null;
+
+  function handleAnswer(letter) {
+    if (hasAnswered) return; // answering twice must not count twice
+    setSelectedAnswer(letter);
+    if (letter === question.correct) {
+      setScore((s) => s + 1);
+    }
+  }
+
+  function handleNext() {
+    if (currentIndex + 1 >= totalQuestions) {
+      setIsFinished(true);
+    } else {
+      setCurrentIndex((i) => i + 1);
+      setSelectedAnswer(null);
+    }
+  }
+
+  function handleRestart() {
+    setCurrentIndex(0);
+    setScore(0);
+    setSelectedAnswer(null);
+    setIsFinished(false);
+  }
+
+  return (
+    <div className="app">
+      <header className="header">
+        <div className="container header-inner">
+          <span className="brand">Quick Quiz</span>
+          <div className="header-stats">
+            <span className="stat">
+              Question {Math.min(currentIndex + 1, totalQuestions)} of {totalQuestions}
+            </span>
+            <span className="stat stat-score">Score: {score}</span>
+          </div>
+        </div>
+      </header>
+
+      <main className="container main">
+        {isFinished ? (
+          <section className="card result-card" aria-live="polite">
+            <div className="result-emoji" aria-hidden="true">
+              {score >= 6 ? '🏆' : score >= 4 ? '👍' : '📚'}
+            </div>
+            <h1 className="result-title">Quiz complete!</h1>
+            <p className="result-score">
+              You scored <strong>{score}</strong> out of {totalQuestions}
+            </p>
+            <p className="result-message">
+              {score === totalQuestions
+                ? 'A perfect score — outstanding work!'
+                : score >= 6
+                ? 'Great job! You really know your stuff.'
+                : score >= 4
+                ? 'Not bad — a little more practice will go a long way.'
+                : 'Keep at it! Try again and watch your score climb.'}
+            </p>
+            <button type="button" className="btn btn-primary" onClick={handleRestart}>
+              Restart quiz
+            </button>
+          </section>
+        ) : (
+          <section className="card quiz-card">
+            <h1 className="question-text">{question.text}</h1>
+
+            <div className="answers">
+              {question.answers.map((answer) => {
+                const isSelected = selectedAnswer === answer.letter;
+                const isCorrect = answer.letter === question.correct;
+                let className = 'answer-btn';
+                if (hasAnswered && isCorrect) className += ' answer-correct';
+                if (hasAnswered && isSelected && !isCorrect) className += ' answer-wrong';
+
+                return (
+                  <button
+                    key={answer.letter}
+                    type="button"
+                    className={className}
+                    onClick={() => handleAnswer(answer.letter)}
+                    disabled={hasAnswered}
+                  >
+                    <span className="answer-letter">{answer.letter}</span>
+                    <span className="answer-label">{answer.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {hasAnswered && (
+              <div className="feedback-row" aria-live="polite">
+                <p
+                  className={
+                    selectedAnswer === question.correct
+                      ? 'feedback feedback-correct'
+                      : 'feedback feedback-wrong'
+                  }
+                >
+                  {selectedAnswer === question.correct
+                    ? 'Correct! Well done.'
+                    : `Wrong — the correct answer was ${question.correct}.`}
+                </p>
+                <button type="button" className="btn btn-primary" onClick={handleNext}>
+                  {currentIndex + 1 === totalQuestions ? 'See results' : 'Next'}
+                </button>
+              </div>
+            )}
+          </section>
+        )}
+      </main>
+
+      <footer className="footer">
+        <div className="container">
+          <p className="footer-text">Eight quick questions — no sign-up, no pressure.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+```
+
+// filepath: src/data.js
+```js
+export const questions = [
+  {
+    id: 1,
+    text: 'Which planet in our solar system is known as the Red Planet?',
+    answers: [
+      { letter: 'A', label: 'Venus' },
+      { letter: 'B', label: 'Mars' },
+      { letter: 'C', label: 'Jupiter' },
+      { letter: 'D', label: 'Mercury' },
+    ],
+    correct: 'B',
+  },
+  {
+    id: 2,
+    text: 'What is the largest ocean on Earth?',
+    answers: [
+      { letter: 'A', label: 'Atlantic Ocean' },
+      { letter: 'B', label: 'Indian Ocean' },
+      { letter: 'C', label: 'Pacific Ocean' },
+      { letter: 'D', label: 'Arctic Ocean' },
+    ],
+    correct: 'C',
+  },
+  {
+    id: 3,
+    text: 'How many sides does a hexagon have?',
+    answers: [
+      { letter: 'A', label: 'Five' },
+      { letter: 'B', label: 'Seven' },
+      { letter: 'C', label: 'Eight' },
+      { letter: 'D', label: 'Six' },
+    ],
+    correct: 'D',
+  },
+  {
+    id: 4,
+    text: 'Which language is primarily used to style web pages?',
+    answers: [
+      { letter: 'A', label: 'CSS' },
+      { letter: 'B', label: 'HTML' },
+      { letter: 'C', label: 'Python' },
+      { letter: 'D', label: 'SQL' },
+    ],
+    correct: 'A',
+  },
+  {
+    id: 5,
+    text: 'What is the chemical symbol for gold?',
+    answers: [
+      { letter: 'A', label: 'Gd' },
+      { letter: 'B', label: 'Go' },
+      { letter: 'C', label: 'Au' },
+      { letter: 'D', label: 'Ag' },
+    ],
+    correct: 'C',
+  },
+  {
+    id: 6,
+    text: 'Which country is home to the kangaroo?',
+    answers: [
+      { letter: 'A', label: 'New Zealand' },
+      { letter: 'B', label: 'Australia' },
+      { letter: 'C', label: 'South Africa' },
+      { letter: 'D', label: 'Brazil' },
+    ],
+    correct: 'B',
+  },
+  {
+    id: 7,
+    text: 'In computing, what does “CPU” stand for?',
+    answers: [
+      { letter: 'A', label: 'Central Processing Unit' },
+      { letter: 'B', label: 'Computer Personal Unit' },
+      { letter: 'C', label: 'Central Program Utility' },
+      { letter: 'D', label: 'Core Processing Utility' },
+    ],
+    correct: 'A',
+  },
+  {
+    id: 8,
+    text: 'How many minutes are there in two and a half hours?',
+    answers: [
+      { letter: 'A', label: '120 minutes' },
+      { letter: 'B', label: '135 minutes' },
+      { letter: 'C', label: '160 minutes' },
+      { letter: 'D', label: '150 minutes' },
+    ],
+    correct: 'D',
+  },
+];
+```
+
+// filepath: src/main.jsx
+```jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+```
+
+// filepath: src/index.css
+```css
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #0EA5E9;
+  --danger: #DC2626;
+  --success: #15803D;
+  --success-bg: #F0FDF4;
+  --success-border: #BBF7D0;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Header */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.header-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stat {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-score {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Main */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  padding: 24px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.question-text {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0 0 24px;
+  overflow-wrap: anywhere;
+}
+
+/* Answers */
+.answers {
+  display: grid;
+  gap: 12px;
+}
+
+.answer-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+
+.answer-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--surface);
+}
+
+.answer-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.answer-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.answer-btn:disabled {
+  cursor: default;
+}
+
+.answer-letter {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.answer-label {
+  overflow-wrap: anywhere;
+}
+
+.answer-correct {
+  background: var(--success-bg);
+  border-color: var(--success);
+}
+
+.answer-correct .answer-letter {
+  background: var(--success);
+  border-color: var(--success);
+  color: #FFFFFF;
+}
+
+.answer-wrong {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+
+.answer-wrong .answer-letter {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #FFFFFF;
+}
+
+/* Feedback row */
+.feedback-row {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.feedback {
+  margin: 0;
+  font-weight: 600;
+}
+
+.feedback-correct {
+  color: var(--success);
+}
+
+.feedback-wrong {
+  color: var(--danger);
+}
+
+/* Buttons */
+.btn {
+  min-height: 44px;
+  padding: 10px 24px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+  border: 1px solid var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Result panel */
+.result-card {
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.result-emoji {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.result-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.result-score {
+  font-size: 1.125rem;
+  margin: 0 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-score strong {
+  color: var(--primary);
+  font-size: 1.5rem;
+}
+
+.result-message {
+  color: var(--muted);
+  max-width: 65ch;
+  margin: 0 auto 24px;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
+  text-align: center;
+}
+
+.footer-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .card {
+    padding: 32px;
+  }
+
+  .main {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+```
+
+// filepath: index.html
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Quiz</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```

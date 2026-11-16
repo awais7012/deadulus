@@ -1,0 +1,390 @@
+Here is the complete implementation for the barber shop booking page.
+
+```jsx
+// filepath: src/App.jsx
+import { useState } from 'react';
+
+const TIME_SLOTS = ['09:00', '10:00', '11:00', '13:00'];
+const SERVICES = ['Haircut', 'Shave', 'Colour'];
+
+export default function App() {
+  const [bookings, setBookings] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
+  
+  // Form state
+  const [name, setName] = useState('');
+  const [date, setDate] = useState('');
+  const [time, setTime] = useState(TIME_SLOTS[0]);
+  const [service, setService] = useState(SERVICES[0]);
+  const [nameError, setNameError] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    
+    if (!name.trim()) {
+      setNameError('Name is required');
+      return;
+    }
+    
+    setNameError('');
+    
+    const newBooking = {
+      id: Date.now(),
+      name: name.trim(),
+      date,
+      time,
+      service
+    };
+    
+    setBookings([...bookings, newBooking]);
+    
+    // Reset form
+    setName('');
+    setDate('');
+    setTime(TIME_SLOTS[0]);
+    setService(SERVICES[0]);
+  };
+
+  const handleCancel = (id) => {
+    setBookings(bookings.filter(booking => booking.id !== id));
+  };
+
+  const filteredBookings = bookings.filter(booking =>
+    booking.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Barber Shop</h1>
+        <div className="booking-count">Bookings: {bookings.length}</div>
+      </header>
+
+      <main className="main">
+        <form onSubmit={handleSubmit} className="booking-form">
+          <div className="form-group">
+            <label htmlFor="name">Name</label>
+            <div className="input-wrapper">
+              <input
+                id="name"
+                type="text"
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (e.target.value.trim()) setNameError('');
+                }}
+                placeholder="Enter your name"
+              />
+              {nameError && <span className="error-message">{nameError}</span>}
+            </div>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="date">Date</label>
+            <input
+              id="date"
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="time">Time</label>
+            <select
+              id="time"
+              value={time}
+              onChange={(e) => setTime(e.target.value)}
+            >
+              {TIME_SLOTS.map(slot => (
+                <option key={slot} value={slot}>{slot}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="service">Service</label>
+            <select
+              id="service"
+              value={service}
+              onChange={(e) => setService(e.target.value)}
+            >
+              {SERVICES.map(svc => (
+                <option key={svc} value={svc}>{svc}</option>
+              ))}
+            </select>
+          </div>
+
+          <button type="submit" className="book-button">Book</button>
+        </form>
+
+        <div className="search-section">
+          <input
+            type="text"
+            placeholder="Search by name..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="search-input"
+          />
+        </div>
+
+        <div className="bookings-list">
+          {filteredBookings.length === 0 ? (
+            <p className="no-bookings">No bookings yet</p>
+          ) : (
+            filteredBookings.map(booking => (
+              <div key={booking.id} className="booking-row">
+                <div className="booking-info">
+                  <span className="booking-name">{booking.name}</span>
+                  <span className="booking-details">
+                    {booking.date} at {booking.time} — {booking.service}
+                  </span>
+                </div>
+                <button
+                  onClick={() => handleCancel(booking.id)}
+                  className="cancel-button"
+                >
+                  Cancel
+                </button>
+              </div>
+            ))
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
+```
+
+```css
+/* filepath: src/App.css */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background-color: #2c3e50;
+  color: white;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.booking-count {
+  font-size: 1.1rem;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+}
+
+.main {
+  flex: 1;
+  padding: 1rem;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.booking-form {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.book-button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.book-button:hover {
+  background-color: #2980b9;
+}
+
+.search-section {
+  margin-bottom: 1rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.bookings-list {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.no-bookings {
+  padding: 2rem;
+  text-align: center;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.booking-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+  gap: 1rem;
+}
+
+.booking-row:last-child {
+  border-bottom: none;
+}
+
+.booking-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0; /* Prevents text overflow */
+}
+
+.booking-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.booking-details {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+.cancel-button {
+  padding: 0.5rem 1rem;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.cancel-button:hover {
+  background-color: #c0392b;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .booking-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .cancel-button {
+    align-self: flex-end;
+  }
+}
+```
+
+```jsx
+// filepath: src/main.jsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App.jsx';
+import './App.css';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+```
+
+```html
+<!-- filepath: index.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barber Shop Booking</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```

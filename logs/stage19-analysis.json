@@ -1,0 +1,419 @@
+{
+  "model": "moonshotai/kimi-k3",
+  "hosting": "OpenRouter",
+  "primary": {
+    "extractor": "frozen strict (runner/extract.py)",
+    "arms": {
+      "A1": {
+        "overall": {
+          "cells": 12,
+          "valid": 12,
+          "mean": 0.8993
+        },
+        "by_task": {
+          "dev-booking-1": 0.875,
+          "dev-dashboard-1": 1.0,
+          "dev-blog-1": 0.9444,
+          "dev-quiz-1": 0.7778
+        },
+        "truncated": 0,
+        "cost_usd": 0.921433,
+        "tokens_in": 45979,
+        "tokens_out": 65719,
+        "providers": [
+          "InferenceNet",
+          "Io Net",
+          "KT",
+          "Makora",
+          "Relace",
+          "River",
+          "Together",
+          "Wafer"
+        ],
+        "failures": []
+      },
+      "B": {
+        "overall": {
+          "cells": 12,
+          "valid": 12,
+          "mean": 0.875
+        },
+        "by_task": {
+          "dev-booking-1": 0.8333,
+          "dev-dashboard-1": 1.0,
+          "dev-blog-1": 1.0,
+          "dev-quiz-1": 0.6667
+        },
+        "truncated": 0,
+        "cost_usd": 0.534067,
+        "tokens_in": 3204,
+        "tokens_out": 37820,
+        "providers": [
+          "InferenceNet",
+          "KT",
+          "Nebius",
+          "Relace",
+          "River",
+          "Wafer"
+        ],
+        "failures": []
+      }
+    }
+  },
+  "secondary": {
+    "extractor": "tolerant, offline on stored responses, post-hoc but pre-registered",
+    "arms": {
+      "A1": {
+        "cells": 12,
+        "valid": 3,
+        "mean": 0.2315,
+        "identical_to_primary": 3
+      },
+      "B": {
+        "cells": 12,
+        "valid": 4,
+        "mean": 0.2951,
+        "identical_to_primary": 4
+      }
+    },
+    "cells": [
+      {
+        "arm": "A1",
+        "task": "dev-blog-1",
+        "trial": 1,
+        "written": [
+          "src/data.js",
+          "src/index.css",
+          "src/App.jsx",
+          "src/main.jsx"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "A1",
+        "task": "dev-blog-1",
+        "trial": 2,
+        "written": [
+          "src/App.jsx",
+          "src/data.js",
+          "src/index.css",
+          "src/main.jsx"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "A1",
+        "task": "dev-blog-1",
+        "trial": 3,
+        "written": [
+          "src/data.js",
+          "src/App.jsx",
+          "src/index.css",
+          "src/main.jsx"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "A1",
+        "task": "dev-booking-1",
+        "trial": 1,
+        "written": [
+          "src/App.jsx",
+          "src/main.jsx",
+          "src/index.css"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "A1",
+        "task": "dev-booking-1",
+        "trial": 2,
+        "written": [
+          "src/App.jsx",
+          "src/index.css",
+          "src/main.jsx"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "A1",
+        "task": "dev-booking-1",
+        "trial": 3,
+        "written": [
+          "src/App.jsx",
+          "src/main.jsx",
+          "src/index.css"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "A1",
+        "task": "dev-dashboard-1",
+        "trial": 1,
+        "written": [
+          "src/data.js",
+          "src/App.jsx",
+          "src/main.jsx",
+          "src/index.css"
+        ],
+        "ok": true,
+        "stage": "ok",
+        "score": 9,
+        "applicable": 9,
+        "fraction": 1.0
+      },
+      {
+        "arm": "A1",
+        "task": "dev-dashboard-1",
+        "trial": 2,
+        "written": [
+          "src/App.jsx",
+          "src/data.js",
+          "src/index.css",
+          "src/main.jsx"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "A1",
+        "task": "dev-dashboard-1",
+        "trial": 3,
+        "written": [
+          "src/App.jsx",
+          "src/main.jsx",
+          "src/index.css",
+          "src/data.js",
+          "src/components/Header.jsx",
+          "src/components/Overview.jsx",
+          "src/components/BarChart.jsx",
+          "src/components/ProductTable.jsx",
+          "src/components/Products.jsx",
+          "src/components/Orders.jsx",
+          "src/components/Footer.jsx"
+        ],
+        "ok": true,
+        "stage": "ok",
+        "score": 9,
+        "applicable": 9,
+        "fraction": 1.0
+      },
+      {
+        "arm": "A1",
+        "task": "dev-quiz-1",
+        "trial": 1,
+        "written": [
+          "src/App.jsx",
+          "src/data.js",
+          "src/index.css",
+          "src/main.jsx"
+        ],
+        "ok": true,
+        "stage": "ok",
+        "score": 7,
+        "applicable": 9,
+        "fraction": 0.7777777777777778
+      },
+      {
+        "arm": "A1",
+        "task": "dev-quiz-1",
+        "trial": 2,
+        "written": [
+          "src/App.jsx",
+          "src/data.js",
+          "src/main.jsx",
+          "src/index.css"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "A1",
+        "task": "dev-quiz-1",
+        "trial": 3,
+        "written": [
+          "src/App.jsx",
+          "src/data.js",
+          "src/index.css",
+          "src/main.jsx"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "B",
+        "task": "dev-blog-1",
+        "trial": 1,
+        "written": [
+          "src/App.jsx",
+          "src/posts.js",
+          "src/App.css",
+          "src/main.jsx",
+          "src/index.css"
+        ],
+        "ok": true,
+        "stage": "ok",
+        "score": 9,
+        "applicable": 9,
+        "fraction": 1.0
+      },
+      {
+        "arm": "B",
+        "task": "dev-blog-1",
+        "trial": 2,
+        "written": [
+          "src/App.jsx",
+          "src/App.css",
+          "src/main.jsx"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "B",
+        "task": "dev-blog-1",
+        "trial": 3,
+        "written": [
+          "src/App.jsx",
+          "src/posts.js",
+          "src/App.css",
+          "src/main.jsx"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "B",
+        "task": "dev-booking-1",
+        "trial": 1,
+        "written": [
+          "src/App.jsx",
+          "src/App.css",
+          "src/main.jsx"
+        ],
+        "ok": true,
+        "stage": "ok",
+        "score": 7,
+        "applicable": 8,
+        "fraction": 0.875
+      },
+      {
+        "arm": "B",
+        "task": "dev-booking-1",
+        "trial": 2,
+        "written": [
+          "src/App.jsx",
+          "src/App.css",
+          "src/main.jsx"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "B",
+        "task": "dev-booking-1",
+        "trial": 3,
+        "written": [
+          "src/App.jsx",
+          "src/App.css",
+          "src/main.jsx"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "B",
+        "task": "dev-dashboard-1",
+        "trial": 1,
+        "written": [
+          "src/App.jsx",
+          "src/App.css",
+          "src/main.jsx"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "B",
+        "task": "dev-dashboard-1",
+        "trial": 2,
+        "written": [
+          "src/App.jsx",
+          "src/App.css",
+          "src/main.jsx"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "B",
+        "task": "dev-dashboard-1",
+        "trial": 3,
+        "written": [
+          "src/App.jsx",
+          "src/App.css",
+          "src/main.jsx",
+          "src/index.css"
+        ],
+        "ok": true,
+        "stage": "ok",
+        "score": 9,
+        "applicable": 9,
+        "fraction": 1.0
+      },
+      {
+        "arm": "B",
+        "task": "dev-quiz-1",
+        "trial": 1,
+        "written": [
+          "src/App.jsx",
+          "src/App.css",
+          "src/main.jsx"
+        ],
+        "ok": false,
+        "stage": "build"
+      },
+      {
+        "arm": "B",
+        "task": "dev-quiz-1",
+        "trial": 2,
+        "written": [
+          "src/App.jsx",
+          "src/App.css",
+          "src/main.jsx"
+        ],
+        "ok": true,
+        "stage": "ok",
+        "score": 6,
+        "applicable": 9,
+        "fraction": 0.6666666666666666
+      },
+      {
+        "arm": "B",
+        "task": "dev-quiz-1",
+        "trial": 3,
+        "written": [
+          "src/App.jsx",
+          "src/App.css",
+          "src/main.jsx"
+        ],
+        "ok": false,
+        "stage": "build"
+      }
+    ]
+  },
+  "costs": {
+    "total_usd": 1.4555,
+    "per_arm": {
+      "A1": 0.921433,
+      "B": 0.534067
+    },
+    "cap_usd": 4.0
+  }
+}

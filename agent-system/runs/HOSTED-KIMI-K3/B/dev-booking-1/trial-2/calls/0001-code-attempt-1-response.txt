@@ -1,0 +1,379 @@
+// filepath: src/App.jsx
+```jsx
+import { useState } from 'react';
+import './App.css';
+
+const TIME_SLOTS = ['09:00', '10:00', '11:00', '13:00'];
+const SERVICES = ['Haircut', 'Shave', 'Colour'];
+
+function App() {
+  const [bookings, setBookings] = useState([]);
+  const [name, setName] = useState('');
+  const [date, setDate] = useState('');
+  const [timeSlot, setTimeSlot] = useState(TIME_SLOTS[0]);
+  const [service, setService] = useState(SERVICES[0]);
+  const [nameError, setNameError] = useState('');
+  const [search, setSearch] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (name.trim() === '') {
+      setNameError('Please enter a name');
+      return;
+    }
+
+    setNameError('');
+    setBookings((prev) => [
+      ...prev,
+      {
+        id: Date.now(),
+        name: name.trim(),
+        date,
+        timeSlot,
+        service,
+      },
+    ]);
+    setName('');
+    setDate('');
+    setTimeSlot(TIME_SLOTS[0]);
+    setService(SERVICES[0]);
+  };
+
+  const handleCancel = (id) => {
+    setBookings((prev) => prev.filter((b) => b.id !== id));
+  };
+
+  const filteredBookings = bookings.filter((b) =>
+    b.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1 className="shop-name">The Sharp Blade Barber Shop</h1>
+        <p className="booking-count">Bookings: {bookings.length}</p>
+      </header>
+
+      <main className="main">
+        <form className="booking-form" onSubmit={handleSubmit} noValidate>
+          <div className="field">
+            <label htmlFor="name">Name</label>
+            <div className="field-row">
+              <input
+                id="name"
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name"
+              />
+              {nameError && <span className="error">{nameError}</span>}
+            </div>
+          </div>
+
+          <div className="field">
+            <label htmlFor="date">Date</label>
+            <input
+              id="date"
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+            />
+          </div>
+
+          <div className="field">
+            <label htmlFor="time">Time slot</label>
+            <select
+              id="time"
+              value={timeSlot}
+              onChange={(e) => setTimeSlot(e.target.value)}
+            >
+              {TIME_SLOTS.map((slot) => (
+                <option key={slot} value={slot}>
+                  {slot}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="field">
+            <label htmlFor="service">Service</label>
+            <select
+              id="service"
+              value={service}
+              onChange={(e) => setService(e.target.value)}
+            >
+              {SERVICES.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <button type="submit" className="book-btn">
+            Book
+          </button>
+        </form>
+
+        <div className="search-row">
+          <label htmlFor="search">Search by name</label>
+          <input
+            id="search"
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Filter bookings..."
+          />
+        </div>
+
+        {filteredBookings.length === 0 ? (
+          <p className="empty">No bookings yet</p>
+        ) : (
+          <ul className="booking-list">
+            {filteredBookings.map((b) => (
+              <li key={b.id} className="booking-row">
+                <div className="booking-info">
+                  <span className="booking-name">{b.name}</span>
+                  <span className="booking-detail">{b.date}</span>
+                  <span className="booking-detail">{b.timeSlot}</span>
+                  <span className="booking-detail">{b.service}</span>
+                </div>
+                <button
+                  type="button"
+                  className="cancel-btn"
+                  onClick={() => handleCancel(b.id)}
+                >
+                  Cancel
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default App;
+```
+
+// filepath: src/App.css
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f4f4f5;
+  color: #1f2937;
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px;
+  background: #1f2937;
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+.shop-name {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.booking-count {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.main {
+  margin-top: 16px;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label,
+.search-row label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.field-row input {
+  width: auto;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 0.85rem;
+}
+
+.book-btn {
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #2563eb;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.book-btn:hover {
+  background: #1d4ed8;
+}
+
+.search-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 20px;
+}
+
+.empty {
+  margin-top: 16px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.booking-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.booking-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.booking-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  min-width: 0;
+}
+
+.booking-name {
+  font-weight: 700;
+}
+
+.booking-detail {
+  color: #4b5563;
+}
+
+.cancel-btn {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #dc2626;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background: #b91c1c;
+}
+
+@media (min-width: 600px) {
+  .booking-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+
+  .book-btn {
+    grid-column: 1 / -1;
+  }
+}
+```
+
+// filepath: src/main.jsx
+```jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+```
+
+// filepath: index.html
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Sharp Blade Barber Shop</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```

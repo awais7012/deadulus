@@ -1,0 +1,322 @@
+```jsx
+// filepath: src/App.jsx
+import { useState } from 'react';
+import './App.css';
+
+function App() {
+  const [bookings, setBookings] = useState([]);
+  const [name, setName] = useState('');
+  const [date, setDate] = useState('');
+  const [time, setTime] = useState('09:00');
+  const [service, setService] = useState('Haircut');
+  const [nameError, setNameError] = useState('');
+  const [search, setSearch] = useState('');
+
+  const handleBook = (e) => {
+    e.preventDefault();
+    if (name.trim() === '') {
+      setNameError('Please enter a name');
+      return;
+    }
+    setNameError('');
+    setBookings([
+      ...bookings,
+      { id: Date.now(), name: name.trim(), date, time, service },
+    ]);
+    setName('');
+    setDate('');
+    setTime('09:00');
+    setService('Haircut');
+  };
+
+  const handleCancel = (id) => {
+    setBookings(bookings.filter((b) => b.id !== id));
+  };
+
+  const filtered = bookings.filter((b) =>
+    b.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Sharp Cuts Barber Shop</h1>
+        <p className="count">Bookings: {bookings.length}</p>
+      </header>
+
+      <main className="main">
+        <form className="form" onSubmit={handleBook}>
+          <div className="field">
+            <label htmlFor="name">Name</label>
+            <input
+              id="name"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Your name"
+            />
+            {nameError && <span className="error">{nameError}</span>}
+          </div>
+
+          <div className="field">
+            <label htmlFor="date">Date</label>
+            <input
+              id="date"
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+            />
+          </div>
+
+          <div className="field">
+            <label htmlFor="time">Time slot</label>
+            <select
+              id="time"
+              value={time}
+              onChange={(e) => setTime(e.target.value)}
+            >
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="13:00">13:00</option>
+            </select>
+          </div>
+
+          <div className="field">
+            <label htmlFor="service">Service</label>
+            <select
+              id="service"
+              value={service}
+              onChange={(e) => setService(e.target.value)}
+            >
+              <option value="Haircut">Haircut</option>
+              <option value="Shave">Shave</option>
+              <option value="Colour">Colour</option>
+            </select>
+          </div>
+
+          <button type="submit" className="book-btn">
+            Book
+          </button>
+        </form>
+
+        <div className="search">
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by name..."
+          />
+        </div>
+
+        {filtered.length === 0 ? (
+          <p className="empty">No bookings yet</p>
+        ) : (
+          <ul className="list">
+            {filtered.map((b) => (
+              <li key={b.id} className="row">
+                <div className="row-info">
+                  <span className="row-name">{b.name}</span>
+                  <span className="row-detail">
+                    {b.date} · {b.time} · {b.service}
+                  </span>
+                </div>
+                <button
+                  className="cancel-btn"
+                  onClick={() => handleCancel(b.id)}
+                >
+                  Cancel
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default App;
+```
+
+```css
+/* filepath: src/App.css */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f4f4f5;
+  color: #18181b;
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 2px solid #18181b;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.count {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.main {
+  padding-top: 16px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #d4d4d8;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.search input {
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #d4d4d8;
+  border-radius: 6px;
+  width: 100%;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 0.8rem;
+}
+
+.book-btn {
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #18181b;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.book-btn:hover {
+  background: #3f3f46;
+}
+
+.search {
+  margin: 16px 0;
+}
+
+.empty {
+  text-align: center;
+  color: #71717a;
+  padding: 24px 0;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.row-name {
+  font-weight: 600;
+}
+
+.row-detail {
+  font-size: 0.875rem;
+  color: #52525b;
+}
+
+.cancel-btn {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  color: #dc2626;
+  background: transparent;
+  border: 1px solid #dc2626;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background: #fef2f2;
+}
+
+@media (min-width: 600px) {
+  .form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .book-btn {
+    grid-column: 1 / -1;
+  }
+}
+```
+
+```jsx
+// filepath: src/main.jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+```
