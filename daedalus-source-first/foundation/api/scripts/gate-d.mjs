@@ -1,7 +1,9 @@
-// Gate D driver: retrieve verified components + knowledge, ask Qwen to compose ONE TSX page,
-// then build it. `--dry-run` assembles and prints the exact prompt with no model call.
+// Gate D: ask Qwen to author ONE TSX page, build it, verify it in Chromium, and repair on real
+// errors. Two arms: `source-first` (verified component catalogue injected) and `baseline` (no
+// catalogue). The original model response and generated file are preserved before any repair.
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,11 +11,13 @@ const here = dirname(fileURLToPath(import.meta.url));
 const API = join(here, "..");
 const ROOT = join(API, "..", "..");
 const WEB = join(ROOT, "foundation", "web");
+const PY = join(ROOT, "..", ".venv", "bin", "python");
 
 const MODEL = "qwen2.5-coder:7b";
 const DIGEST = "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364";
 const ALLOWED_FILE = "src/components/generated/Generated.tsx";
-
+const DEFAULT_PROMPT =
+  "Build a premium responsive restaurant website with a beautiful product menu, animated call-to-action, clean navigation, product descriptions and a working MySQL-backed catalogue API.";
 const IMPORTS = {
   "block.magnetic-button": "@/components/blocks/magnetic-button",
   "block.chat-thread": "@/components/blocks/chat-thread",
@@ -21,90 +25,71 @@ const IMPORTS = {
   "block.analytics-metrics": "@/components/blocks/analytics-metrics",
 };
 
-const args = process.argv.slice(2);
-const option = (name, fallback = null) => {
-  const index = args.indexOf(name);
-  return index >= 0 ? args[index + 1] : fallback;
+const argv = process.argv.slice(2);
+const option = (name, fallback) => {
+  const index = argv.indexOf(name);
+  return index >= 0 ? argv[index + 1] : fallback;
 };
-const dryRun = args.includes("--dry-run");
-const prompt = option("--prompt");
-const output = option("--output");
-const retrievalLimit = Number(option("--limit", "3"));
+const prompt = option("--prompt", DEFAULT_PROMPT);
+const arm = option("--arm", "source-first");
+const output = option("--output", arm);
+const maxAttempts = Number(option("--max-attempts", "3"));
+const dryRun = argv.includes("--dry-run");
+const port = Number(option("--port", arm === "baseline" ? "4332" : "4331"));
 
-if (!prompt) {
-  console.error("Usage: node scripts/gate-d.mjs --prompt <text> [--output <dir> | --dry-run]");
-  process.exit(2);
-}
+const sha = (text) => createHash("sha256").update(text).digest("hex");
+const run = (cmd, args, cwd) => spawnSync(cmd, args, { cwd, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
 
-function run(script, scriptArgs) {
-  const result = spawnSync("node", ["--env-file=../../.env", script, ...scriptArgs], {
+function retrieve(query) {
+  const result = spawnSync("node", ["--env-file=../../.env", join(API, "scripts", "registry.mjs"), "retrieve", query], {
     cwd: API,
     encoding: "utf8",
   });
-  if (result.status !== 0) throw new Error(result.stderr || `command failed: ${script}`);
-  return result.stdout;
-}
-
-function retrieve(query) {
-  return JSON.parse(run(join(API, "scripts", "registry.mjs"), ["retrieve", query])).slice(0, retrievalLimit);
+  if (result.status !== 0) throw new Error(result.stderr || "retrieval failed");
+  return JSON.parse(result.stdout).slice(0, 3);
 }
 
 function buildPrompt(components, request) {
-  const catalogue = components
-    .map((component) =>
-      [
+  const system =
+    "You are a senior React engineer. Compose ONE TypeScript React page. Use only the imports you are " +
+    "given. Do not invent files, packages or APIs. Return the file contents inside a single ```tsx code fence.";
+  const lines = [
+    `Request: ${request}`,
+    "",
+    "Available imports:",
+    "- `@/components/ui/<name>` — 55 frozen shadcn/Radix primitives (button, card, input, badge, table, alert, skeleton, ...)",
+    "- `@/lib/api` — typed API client (api.products(), api.metrics(), api.chat(), api.sendChat(text))",
+    "- `framer-motion`, `lucide-react`",
+  ];
+  if (components.length) {
+    lines.push(
+      "",
+      "Verified component blocks (prefer these for the product menu and the animated call to action):",
+      ...components.flatMap((component) => [
         `- ${component.id}  (import from '${IMPORTS[component.id]}')`,
-        `  purpose: ${component.name} — ${component.summary ?? ""}`,
+        `  purpose: ${component.summary ?? component.name}`,
         `  capabilities: ${component.contract.capabilities.join(", ")}`,
         `  contract: ${component.contract.props.slice(0, 6).join("; ")}`,
         component.contract.apis.length ? `  uses API: ${component.contract.apis.join(", ")}` : null,
         component.contract.adapters.length ? `  uses adapter: ${component.contract.adapters.join(", ")}` : null,
-      ]
-        .filter(Boolean)
-        .join("\n"),
-    )
-    .join("\n");
-  const system =
-    "You are a senior React engineer. Compose ONE TypeScript React page from the verified blocks " +
-    "listed by the user. Use only the given imports. Do not invent files, packages or APIs.";
-  const user = [
-    `Request: ${request}`,
-    "",
-    "Verified blocks available (use the ones that fit the request):",
-    catalogue,
-    "",
-    "Integration helpers you may import:",
-    "- `@/lib/blocks/hooks` → useProductCatalogue(), useAnalyticsMetrics(), useChatThread()",
-    "- `@/lib/api` → the typed API client",
+      ]).filter(Boolean),
+      "",
+      "Integration helpers (use these to bind the blocks to real data):",
+      "- `@/lib/blocks/hooks` → useProductCatalogue() {items,status,error,reload}, useAnalyticsMetrics(), useChatThread()",
+    );
+  }
+  lines.push(
     "",
     `Output exactly one file: ${ALLOWED_FILE}`,
-    "It must `export default function Generated()` and render a responsive page (mobile-first, no horizontal overflow at 375px).",
-    "Return the file contents inside a single ```tsx code fence, and nothing else.",
-  ].join("\n");
-  return { system, user, text: `SYSTEM:\n${system}\n\nUSER:\n${user}` };
-}
-
-const components = retrieve(prompt);
-const assembled = buildPrompt(components, prompt);
-
-if (dryRun || !output) {
-  console.log(
-    JSON.stringify(
-      {
-        mode: "dry-run",
-        model: MODEL,
-        retrieved: components.map((component) => ({ id: component.id, score: component.score })),
-        allowedFile: ALLOWED_FILE,
-        prompt: assembled.text,
-      },
-      null,
-      2,
-    ),
+    "It must `export default function Generated()` and render a mobile-first responsive page (no horizontal overflow at 375px).",
   );
-  process.exit(0);
+  return { system, user: lines.join("\n") };
 }
 
-// ---- live mode ----
+function chatml(system, user) {
+  return `<|im_start|>system\n${system}<|im_end|>\n<|im_start|>user\n${user}<|im_end|>\n<|im_start|>assistant\n`;
+}
+
 async function httpJson(method, path, payload) {
   const response = await fetch(`http://127.0.0.1:11434${path}`, {
     method,
@@ -115,54 +100,122 @@ async function httpJson(method, path, payload) {
   return response.json();
 }
 
-const tags = await httpJson("GET", "/api/tags");
-const installed = tags.models.find((row) => row.name === MODEL);
-if (!installed || installed.digest !== DIGEST) {
-  throw new Error(`Ollama does not have the pinned ${MODEL} digest ${DIGEST}`);
+const components = arm === "source-first" ? retrieve(prompt) : [];
+const assembled = buildPrompt(components, prompt);
+
+if (dryRun) {
+  console.log(JSON.stringify({ arm, model: MODEL, retrieved: components.map((c) => c.id), prompt: chatml(assembled.system, assembled.user) }, null, 2));
+  process.exit(0);
 }
 
+const tags = await httpJson("GET", "/api/tags");
+const installed = tags.models.find((row) => row.name === MODEL);
+if (!installed || installed.digest !== DIGEST) throw new Error(`pinned ${MODEL} digest ${DIGEST} not present`);
+
 const outDir = join(ROOT, "generated-projects", output);
+const evid = join(ROOT, "evidence", "gate-d", output);
 rmSync(outDir, { recursive: true, force: true });
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "request.json"), JSON.stringify({ model: MODEL, digest: DIGEST, prompt, components, assembled }, null, 2));
-
-const started = Date.now();
-const response = await httpJson("POST", "/api/generate", {
-  model: MODEL,
-  prompt: `${assembled.text}\n\n`,
-  raw: true,
-  stream: false,
-  options: { num_ctx: 6144, seed: 1, temperature: 0 },
-});
-writeFileSync(join(outDir, "response.json"), JSON.stringify(response, null, 2));
-
-const fence = response.response.match(/```(?:tsx|ts|jsx)?\n([\s\S]*?)```/);
-const tsx = (fence ? fence[1] : response.response).trim();
-if (!tsx.includes("export default")) throw new Error("Qwen response did not contain a default-exported component");
-writeFileSync(join(outDir, "Generated.tsx"), tsx + "\n");
-
-// Assemble a buildable project from the frozen foundation and drop the generated file in.
+rmSync(evid, { recursive: true, force: true });
+mkdirSync(evid, { recursive: true });
 const project = join(outDir, "project");
-cpSync(WEB, project, {
-  recursive: true,
-  filter: (src) => !src.includes(`${WEB}/node_modules`) && !src.includes(`${WEB}/dist`),
-});
-const target = join(project, ALLOWED_FILE);
-mkdirSync(dirname(target), { recursive: true });
-writeFileSync(target, tsx + "\n");
+cpSync(WEB, project, { recursive: true, filter: (src) => !src.includes(`${WEB}/node_modules`) && !src.includes(`${WEB}/dist`) });
 
-const build = spawnSync("npm", ["run", "build"], { cwd: project, encoding: "utf8" });
-writeFileSync(join(outDir, "build.log"), `${build.stdout}\n${build.stderr}`);
+const install = run("npm", ["ci", "--no-audit", "--no-fund", "--prefer-offline"], project);
+writeFileSync(join(evid, "install.log"), `${install.stdout}\n${install.stderr}`);
+
+const commit = run("git", ["-C", join(ROOT, ".."), "rev-parse", "HEAD"]).stdout.trim();
+const seen = new Set();
+let feedback = "";
+let previous = "";
+let result = { attempt: 0, build: "failed", accepted: false, coverage: null, reason: "no attempt" };
+let firstAttempt = null;
+
+for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+  const attemptDir = join(evid, `attempt-${String(attempt).padStart(2, "0")}`);
+  mkdirSync(attemptDir, { recursive: true });
+  const user = feedback
+    ? `${assembled.user}\n\nYour previous attempt failed:\n${feedback}\n\nReturn the full corrected file in one \`\`\`tsx fence.\n\nPrevious attempt:\n\`\`\`tsx\n${previous.slice(0, 6000)}\n\`\`\``
+    : assembled.user;
+  const envelope = chatml(assembled.system, user);
+  writeFileSync(join(attemptDir, "prompt.txt"), envelope);
+
+  const started = Date.now();
+  const response = await httpJson("POST", "/api/generate", {
+    model: MODEL,
+    prompt: envelope,
+    raw: true,
+    stream: false,
+    options: { num_ctx: 6144, seed: 1, temperature: 0, num_predict: 4096, stop: ["<|im_end|>"] },
+  });
+  writeFileSync(join(attemptDir, "response.json"), JSON.stringify(response, null, 2));
+
+  const fence = response.response.match(/```(?:tsx|ts|jsx)?\n([\s\S]*?)```/);
+  const tsx = (fence ? fence[1] : response.response).trim();
+  writeFileSync(join(attemptDir, "Generated.tsx"), tsx + "\n");
+
+  const digest = sha(tsx);
+  const attemptResult = { attempt, seconds: Math.round((Date.now() - started) / 1000), outputBytes: tsx.length, outputSha: digest, build: "failed", accepted: false, coverage: null, reason: "" };
+
+  if (!tsx.includes("export default")) {
+    attemptResult.reason = "no default export";
+    feedback = "The file does not contain `export default function Generated()`.";
+  } else if (seen.has(digest)) {
+    attemptResult.reason = "repeated identical output (stopping)";
+    result = attemptResult;
+    if (attempt === 1) firstAttempt = attemptResult;
+    break;
+  } else {
+    seen.add(digest);
+    writeFileSync(join(project, ALLOWED_FILE), tsx + "\n");
+    const build = run("npm", ["run", "build"], project);
+    writeFileSync(join(attemptDir, "build.log"), `${build.stdout}\n${build.stderr}`);
+    if (build.status !== 0) {
+      attemptResult.reason = "build failed";
+      feedback = `The build failed:\n${(build.stdout + build.stderr).split("\n").filter((l) => /error|Error/.test(l)).slice(0, 12).join("\n") || (build.stdout + build.stderr).slice(-1500)}`;
+    } else {
+      attemptResult.build = "passed";
+      const verify = run(PY, [join(ROOT, "scripts", "verify_generated.py"), "--project", project, "--port", String(port), "--evidence", attemptDir]);
+      const report = JSON.parse((await import("node:fs")).readFileSync(join(attemptDir, "report.json"), "utf8"));
+      attemptResult.coverage = report.coverage;
+      const failed = report.checks.filter((c) => !c.passed).map((c) => c.name);
+      const renders = report.checks.find((c) => c.name === "page renders content")?.passed;
+      const noErrors = report.errors.length === 0;
+      attemptResult.accepted = Boolean(renders) && noErrors;
+      if (attemptResult.accepted) {
+        attemptResult.reason = "accepted";
+      } else {
+        attemptResult.reason = `failed checks: ${failed.join(", ") || "browser errors"}`;
+        feedback = `The page did not satisfy: ${failed.join(", ")}.${noErrors ? "" : ` Browser errors: ${report.errors.slice(0, 3).join(" | ")}`}`;
+      }
+    }
+  }
+
+  previous = tsx;
+  if (attempt === 1) firstAttempt = attemptResult;
+  result = attemptResult;
+  if (attemptResult.accepted) break;
+}
+
 const summary = {
+  gate: "D",
+  arm,
+  commit,
   model: MODEL,
   digest: DIGEST,
   prompt,
-  seconds: Math.round((Date.now() - started) / 1000),
-  retrieved: components.map((component) => component.id),
-  generatedFile: ALLOWED_FILE,
-  generatedBytes: tsx.length,
-  build: build.status === 0 ? "passed" : "failed",
+  retrieved: components.map((c) => c.id),
+  allowedFile: ALLOWED_FILE,
+  attempts: result.attempt,
+  maxAttempts,
+  firstAttempt,
+  final: result,
+  provenance: {
+    modelAuthored: [ALLOWED_FILE],
+    reusedFoundation: components.map((c) => IMPORTS[c.id]),
+    deterministicGeneration: ["foundation scaffold copy", "allowed-file write"],
+    codingAgentIntervention: "none",
+  },
 };
-writeFileSync(join(outDir, "summary.json"), JSON.stringify(summary, null, 2));
+writeFileSync(join(evid, "summary.json"), JSON.stringify(summary, null, 2));
 console.log(JSON.stringify(summary, null, 2));
-process.exit(build.status === 0 ? 0 : 1);
+process.exit(result.accepted ? 0 : 1);

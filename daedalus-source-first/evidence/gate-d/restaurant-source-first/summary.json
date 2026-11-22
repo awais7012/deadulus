@@ -1,0 +1,51 @@
+{
+  "gate": "D",
+  "arm": "source-first",
+  "commit": "0d43dce43f35d85121f8feb3b9af538f5f46ebf4",
+  "model": "qwen2.5-coder:7b",
+  "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "prompt": "Build a premium responsive restaurant website with a beautiful product menu, animated call-to-action, clean navigation, product descriptions and a working MySQL-backed catalogue API.",
+  "retrieved": [
+    "block.magnetic-button",
+    "block.product-catalogue",
+    "block.analytics-metrics"
+  ],
+  "allowedFile": "src/components/generated/Generated.tsx",
+  "attempts": 3,
+  "maxAttempts": 3,
+  "firstAttempt": {
+    "attempt": 1,
+    "seconds": 94,
+    "outputBytes": 3755,
+    "outputSha": "87070aace6ca88fc3e12bdf5aa59483635dd5f64c4d0012823f7553e425f7326",
+    "build": "failed",
+    "accepted": false,
+    "coverage": null,
+    "reason": "build failed"
+  },
+  "final": {
+    "attempt": 3,
+    "seconds": 90,
+    "outputBytes": 3760,
+    "outputSha": "5f03709099e02c8794353229f691d277f217551962a06c9e463f911e75d0e0f2",
+    "build": "failed",
+    "accepted": false,
+    "coverage": null,
+    "reason": "repeated identical output (stopping)"
+  },
+  "provenance": {
+    "modelAuthored": [
+      "src/components/generated/Generated.tsx"
+    ],
+    "reusedFoundation": [
+      "@/components/blocks/magnetic-button",
+      "@/components/blocks/product-catalogue",
+      "@/components/blocks/analytics-metrics"
+    ],
+    "deterministicGeneration": [
+      "foundation scaffold copy",
+      "allowed-file write"
+    ],
+    "codingAgentIntervention": "none"
+  }
+}

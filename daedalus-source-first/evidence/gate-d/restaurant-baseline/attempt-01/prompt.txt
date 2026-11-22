@@ -1,0 +1,13 @@
+<|im_start|>system
+You are a senior React engineer. Compose ONE TypeScript React page. Use only the imports you are given. Do not invent files, packages or APIs. Return the file contents inside a single ```tsx code fence.<|im_end|>
+<|im_start|>user
+Request: Build a premium responsive restaurant website with a beautiful product menu, animated call-to-action, clean navigation, product descriptions and a working MySQL-backed catalogue API.
+
+Available imports:
+- `@/components/ui/<name>` — 55 frozen shadcn/Radix primitives (button, card, input, badge, table, alert, skeleton, ...)
+- `@/lib/api` — typed API client (api.products(), api.metrics(), api.chat(), api.sendChat(text))
+- `framer-motion`, `lucide-react`
+
+Output exactly one file: src/components/generated/Generated.tsx
+It must `export default function Generated()` and render a mobile-first responsive page (no horizontal overflow at 375px).<|im_end|>
+<|im_start|>assistant

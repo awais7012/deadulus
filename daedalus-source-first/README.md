@@ -27,8 +27,8 @@ SHA-256 in `docs/isolation-check.txt`.
   `docs/GATE-B-REPORT.md`. Run `bash scripts/gateB.sh`.
 - **Gate C — advanced component registry + knowledge graph + dynamic data: complete and verified.**
   See `docs/GATE-C-REPORT.md`. Run `bash scripts/gateC.sh`.
-- **Gate D — first Qwen TSX composition: driver implemented, not yet run.** See
-  `docs/GATE-D-HANDOFF.md` for the exact command.
+- **Gate D — first Qwen TSX composition: run complete — negative result (0/2 arms built).** See
+  `docs/GATE-D-REPORT.md`. Reproduce with `bash scripts/gateD.sh`.
 
 ## Layout
 

@@ -1,0 +1,34 @@
+<|im_start|>system
+You are a senior React engineer. Compose ONE TypeScript React page. Use only the imports you are given. Do not invent files, packages or APIs. Return the file contents inside a single ```tsx code fence.<|im_end|>
+<|im_start|>user
+Request: Build a premium responsive restaurant website with a beautiful product menu, animated call-to-action, clean navigation, product descriptions and a working MySQL-backed catalogue API.
+
+Available imports:
+- `@/components/ui/<name>` — 55 frozen shadcn/Radix primitives (button, card, input, badge, table, alert, skeleton, ...)
+- `@/lib/api` — typed API client (api.products(), api.metrics(), api.chat(), api.sendChat(text))
+- `framer-motion`, `lucide-react`
+
+Verified component blocks (prefer these for the product menu and the animated call to action):
+- block.magnetic-button  (import from '@/components/blocks/magnetic-button')
+  purpose: Primary action button that leans toward the pointer with a spring, plus an inner layer that trails at a quarter strength.
+  capabilities: animated-call-to-action, pointer-reacting-control
+  contract: children: ReactNode; disabled: boolean; maxDistance: number; onClick: () => void; strength: number
+- block.product-catalogue  (import from '@/components/blocks/product-catalogue')
+  purpose: Responsive product grid with animated hover cards, category badges, price formatting and loading, empty and error states.
+  capabilities: add-to-collection, catalogue-grid, interactive-product-showcase
+  contract: error: string | null; items: CatalogueItem[]; onAdd: (item: CatalogueItem) => void; onRetry: () => void; onSelect: (item: CatalogueItem) => void; status: "loading" | "ready" | "error"
+  uses API: GET /api/products
+  uses adapter: toCatalogue
+- block.analytics-metrics  (import from '@/components/blocks/analytics-metrics')
+  purpose: Metric tiles plus a recharts bar chart, composed on the frozen shadcn chart primitive and driven by aggregated MySQL data.
+  capabilities: categorical-bar-chart, metrics-dashboard
+  contract: description: string; metrics: Metric[]; series: MetricPoint[]; seriesLabel: string; title: string
+  uses API: GET /api/metrics
+  uses adapter: toMetrics
+
+Integration helpers (use these to bind the blocks to real data):
+- `@/lib/blocks/hooks` → useProductCatalogue() {items,status,error,reload}, useAnalyticsMetrics(), useChatThread()
+
+Output exactly one file: src/components/generated/Generated.tsx
+It must `export default function Generated()` and render a mobile-first responsive page (no horizontal overflow at 375px).<|im_end|>
+<|im_start|>assistant

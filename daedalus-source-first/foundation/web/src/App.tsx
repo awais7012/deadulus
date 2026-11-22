@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes } from "react-router-dom";
+import Generated from "@/components/generated/Generated";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
@@ -33,6 +34,9 @@ function SiteHeader() {
         <nav className="flex flex-wrap items-center gap-3 sm:gap-4">
           <NavLink to="/" className={navClass} end>
             Records
+          </NavLink>
+          <NavLink to="/generated" className={navClass}>
+            Site
           </NavLink>
           <NavLink to="/lab" className={navClass}>
             Lab
@@ -76,6 +80,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<Browse />} />
             <Route path="/records/:id" element={<Detail />} />
+            <Route path="/generated" element={<Generated />} />
             <Route path="/lab" element={<Lab />} />
             <Route path="/login" element={<Login />} />
             <Route path="/admin" element={<Admin />} />
