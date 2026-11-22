@@ -1,0 +1,65 @@
+{
+  "run_id": "m2b-replay-2026-11-22T19-43-07-655Z",
+  "trace_id": "539803e822014bac",
+  "stages": [
+    {
+      "name": "artifact.load",
+      "implementation": "replay-m2b.mjs",
+      "parent": null,
+      "duration_ms": 0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "name": "retrieval.probe",
+      "implementation": "registry.mjs retrieve (existing tool, not wired into the pipeline)",
+      "parent": null,
+      "duration_ms": 100,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "name": "prompt.contract.build",
+      "implementation": "scaffold-m1.mjs contractM2()",
+      "parent": null,
+      "duration_ms": 5,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "name": "build.preview",
+      "implementation": "vite build in generated-projects/m2b-preview",
+      "parent": null,
+      "duration_ms": 5071,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "name": "serve",
+      "implementation": "fingerprint-web dist/server.js (Express static + SPA fallback)",
+      "parent": null,
+      "duration_ms": 1040,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "name": "browser.fidelity",
+      "implementation": "scripts/fidelity.py (Chromium, same viewport/data)",
+      "parent": null,
+      "duration_ms": 11638,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "name": "data.adapter.trace",
+      "implementation": "src/lib/api.ts -> contracts/products.ts -> blocks/*/adapter.ts",
+      "parent": null,
+      "duration_ms": 6,
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "artifact": "evidence/m2/m2b-site/attempt-02/assembled.tsx",
+  "artifact_sha256": "702661c3e9429829597f8ac2454bb4fde66c1a1929c28c23fa9b9b470fe188d9",
+  "stages_traced": 7
+}

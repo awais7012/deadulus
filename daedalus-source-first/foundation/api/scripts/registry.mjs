@@ -246,9 +246,16 @@ async function retrievals(query) {
         active ??= new Map(loadManifests().map(entry => [entry.id, entry]));
         const manifest = active.get(row.id);
         if (manifest?.contract) {
+          // Registry drift is reported, never fatal: a stale index row used to abort retrieval for
+          // the whole query, which is part of why the M1/M2 drivers hard-coded the selection.
+          const currentSha = sha256File(join(ROOT, manifest.canonicalPath));
           if (manifest.verification.releaseSha256 !== info?.releaseSha256 ||
-              sha256File(join(ROOT, manifest.canonicalPath)) !== indexed.get(row.id).canonical_sha256) {
-            throw Error("Registry version mismatch: " + row.id);
+              currentSha !== indexed.get(row.id).canonical_sha256) {
+            row.registryDrift = {
+              indexed_canonical_sha256: indexed.get(row.id).canonical_sha256,
+              current_canonical_sha256: currentSha,
+              hint: `re-seed: node scripts/registry.mjs seed ${row.id}`,
+            };
           }
           const exact = JSON.parse(readFileSync(join(ROOT, manifest.contract), "utf8"));
           const example = manifest.example ?? join(dirname(manifest.contract), "example.tsx");
@@ -368,4 +375,6 @@ if (!actions[command]) {
   process.exit(2);
 }
 const ok = await actions[command]();
-process.exit(ok === false ? 1 : 0);
+// Never process.exit() straight after a large console.log: on a pipe the write is asynchronous and
+// process.exit truncates it (retrieval output with contracts was cut at ~64 KB). Use exitCode instead.
+if (ok === false) process.exitCode = 1;

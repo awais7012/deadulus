@@ -1,0 +1,581 @@
+Build a premium, modern restaurant website with beautiful typography, responsive navigation, a visually impressive hero section, animated calls to action, an interactive food menu, detailed product information, and real products loaded from a database. The overall design should feel coherent, elegant and professionally finished on both desktop and mobile.
+
+You are composing a COMPLETE, polished restaurant website. The controller owns the shell: the
+file already has all imports and declares `site = useRestaurantSite()` plus three pre-built
+elements you must place: `ctaElement` (the animated hero call-to-action), `menuElement` (the live
+menu with all states) and `detailElement` (the dish panel). The shell provides five empty
+sections labelled NAV, HERO, MENU, STORY, FOOTER.
+
+Return exactly FIVE labelled blocks, in this order, each introduced by its label and a colon:
+NAV: contents of the top navigation <header>.
+HERO: contents of the hero <section> (a large <h1>, a supporting <p>, and {ctaElement}).
+MENU: contents of the menu <section> (a heading/intro, then {menuElement}).
+STORY: contents of the supporting <section> (a heading and a few cards).
+FOOTER: contents of the <footer> (site.name, site.links, a small note).
+
+Each block is JSX CHILDREN for an existing element: do NOT output the <header>/<section>/<footer>
+tags, <main>, imports, exports, fences, or prose outside the blocks. HERO must contain
+{ctaElement}; MENU must contain {menuElement}. The shell already renders {detailElement}.
+
+VISUAL REQUIREMENTS (REQUIRED - a violation fails the attempt):
+1. Layout container: wrap the content of EVERY section in `<div className="container-shell">`
+   (a centred, padded container provided by the foundation). Never leave section content flush.
+2. Navigation: render BOTH (a) a desktop row of links visible from md up, e.g.
+   `<div className="hidden md:flex items-center gap-6">{site.links.map(l => <Link key={l.href} to={l.href} .../>)}</div>`
+   AND (b) a mobile control `<button className="md:hidden" onClick={site.toggleMenu}>` plus
+   `{site.menuOpen && (<div className="md:hidden ...">...links...</div>)}`. Links must be real
+   <Link to={link.href}> anchors.
+3. Hero: the hero band must be `<div className="relative bg-primary text-primary-foreground">`
+   so the controller's inverse CTA contrasts with it. Keep the headline and copy legible.
+4. Imagery: you MAY use the curated local assets at /media/hero-dining.svg and
+   /media/texture-linen.svg. If you use a hero image, do it as an <img className="absolute inset-0
+   h-full w-full object-cover" src="/media/hero-dining.svg" alt=""/> inside the relative hero
+   container, with an overlay <div className="absolute inset-0 bg-primary/70"/> under the text.
+   NEVER invent external URLs: only /media/* paths are permitted.
+5. Colour: use ONLY theme tokens (bg-background, text-foreground, text-muted-foreground, bg-card,
+   border-border, bg-primary, text-primary-foreground, bg-secondary, bg-muted, bg-accent).
+   No raw palette classes (bg-white, text-gray-600, ...). No h-screen. Exactly ONE <h1> (the hero);
+   the nav brand is a <span> or <div> with text-foreground.
+6. Typography: hero <h1> text-4xl or larger; section headings text-2xl or larger; body text at
+   least text-sm. Use generous vertical spacing between sections (py-16 or more).
+
+Exact bindings (use ONLY these):
+- site: { name: string; status: "loading" | "ready" | "error"; error: string | null; reload: () => void;
+    dishes: ConveyorDish[]; detail: DetailItem | null; inspect: (dish: ConveyorDish) => void;
+    closeDetail: () => void; detailAction: { label: string; onActivate: (item: DetailItem) => void };
+    ordered: number; goToMenu: () => void; links: SiteLink[]; menuOpen: boolean; toggleMenu: () => void }
+- SiteLink: { label: string; href: string }
+- ctaElement / menuElement / detailElement: React.ReactNode (already built - just place them)
+
+Exact component prop types (use ONLY these):
+- Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter (divs; HTML div attributes only)
+- Button: variant "default"|"destructive"|"outline"|"secondary"|"ghost"|"link"; size "default"|"sm"|"lg"|"icon"; onClick; disabled; type
+- Badge: variant "default"|"secondary"|"destructive"|"outline"
+- Separator: className, orientation
+- Skeleton: className only
+- Alert: variant "default"|"destructive"; AlertTitle; AlertDescription
+- Link: to: string; className
+
+Use Tailwind utility classes for everything else. Keep one coherent palette, a clear hierarchy and
+a professional finish on desktop and mobile. Return the five labelled blocks only.
+
+=== COMPONENT SushiConveyorMenu (sushi-conveyor) ===
+import: import { SushiConveyorMenu } from "@/components/blocks/sushi-conveyor/sushi-conveyor-menu";
+dependencies: react@19.2.0, react-dom@19.2.0
+capabilities: data-driven-plate-belt, animated-conveyor-loop, hover-lift-and-caption, drag-and-flick-inertia, plate-dialog-with-add, keyboard-roving-plates, reduced-motion-aware
+suitable for: restaurant or food menu sections; product carousels that should feel physical; menu or catalogue showcase driven by an API; interactive editorial features
+limitations: Runs a requestAnimationFrame loop while the belt moves or a plate springs; it pauses when off-screen or when the tab is hidden. Requires the shadcn chart colour tokens (--chart-1..5) for the price-tier plate rings; they are provided by the foundation. Plates are placed by DOM transforms derived from a measured stage, so the container must have a determinate width. Under prefers-reduced-motion the belt holds still and autoplay is disabled; plates change in place.
+EXACT PROPS:
+  items: ConveyorDish[]
+  eyebrow?: string | undefined
+  heading?: string | undefined
+  caption?: string | undefined
+  action?: React.ReactNode
+  speed?: number | undefined
+  paused?: boolean | undefined
+  onPausedChange?: ((paused: boolean) => void) | undefined
+  autoplay?: boolean | undefined
+  interval?: number | undefined
+  active?: number | null | undefined
+  onActiveChange?: ((index: number | null) => void) | undefined
+  onOpenChange?: ((index: number | null) => void) | undefined
+  onAdd?: ((item: ConveyorDish) => void) | undefined
+  legend?: { [tier: number]: string; } | undefined
+  labels?: SushiConveyorMenuLabels | undefined
+  ref?: React.Ref<HTMLElement> | undefined
+  key?: React.Key | null | undefined
+  defaultChecked?: boolean | undefined
+  defaultValue?: string | number | readonly string[] | undefined
+  suppressContentEditableWarning?: boolean | undefined
+  suppressHydrationWarning?: boolean | undefined
+  accessKey?: string | undefined
+  autoCapitalize?: "off" | "none" | (string & {}) | "on" | "sentences" | "words" | "characters" | undefined
+  autoFocus?: boolean | undefined
+  className?: string | undefined
+  contentEditable?: "inherit" | (boolean | "true" | "false") | "plaintext-only" | undefined
+  contextMenu?: string | undefined
+  dir?: string | undefined
+  draggable?: (boolean | "true" | "false") | undefined
+  enterKeyHint?: "search" | "enter" | "done" | "go" | "next" | "previous" | "send" | undefined
+  hidden?: boolean | undefined
+  id?: string | undefined
+  lang?: string | undefined
+  nonce?: string | undefined
+  slot?: string | undefined
+  spellCheck?: (boolean | "true" | "false") | undefined
+  style?: React.CSSProperties | undefined
+  tabIndex?: number | undefined
+  title?: string | undefined
+  translate?: "yes" | "no" | undefined
+  radioGroup?: string | undefined
+  role?: React.AriaRole | undefined
+  about?: string | undefined
+  content?: string | undefined
+  datatype?: string | undefined
+  inlist?: any
+  prefix?: string | undefined
+  property?: string | undefined
+  rel?: string | undefined
+  resource?: string | undefined
+  rev?: string | undefined
+  typeof?: string | undefined
+  vocab?: string | undefined
+  autoCorrect?: string | undefined
+  autoSave?: string | undefined
+  color?: string | undefined
+  itemProp?: string | undefined
+  itemScope?: boolean | undefined
+  itemType?: string | undefined
+  itemID?: string | undefined
+  itemRef?: string | undefined
+  results?: number | undefined
+  security?: string | undefined
+  unselectable?: "off" | "on" | undefined
+  popover?: "" | "auto" | "manual" | "hint" | undefined
+  popoverTargetAction?: "toggle" | "show" | "hide" | undefined
+  popoverTarget?: string | undefined
+  inert?: boolean | undefined
+  inputMode?: "search" | "text" | "none" | "tel" | "url" | "email" | "numeric" | "decimal" | undefined
+  is?: string | undefined
+  exportparts?: string | undefined
+  part?: string | undefined
+  aria-activedescendant?: string | undefined
+  aria-atomic?: (boolean | "true" | "false") | undefined
+  aria-autocomplete?: "list" | "none" | "both" | "inline" | undefined
+  aria-braillelabel?: string | undefined
+  aria-brailleroledescription?: string | undefined
+  aria-busy?: (boolean | "true" | "false") | undefined
+  aria-checked?: boolean | "true" | "false" | "mixed" | undefined
+  aria-colcount?: number | undefined
+  aria-colindex?: number | undefined
+  aria-colindextext?: string | undefined
+  aria-colspan?: number | undefined
+  aria-controls?: string | undefined
+  aria-current?: boolean | "time" | "true" | "false" | "page" | "step" | "location" | "date" | undefined
+  aria-describedby?: string | undefined
+  aria-description?: string | undefined
+  aria-details?: string | undefined
+  aria-disabled?: (boolean | "true" | "false") | undefined
+  aria-dropeffect?: "link" | "copy" | "none" | "execute" | "move" | "popup" | undefined
+  aria-errormessage?: string | undefined
+  aria-expanded?: (boolean | "true" | "false") | undefined
+  aria-flowto?: string | undefined
+  aria-grabbed?: (boolean | "true" | "false") | undefined
+  aria-haspopup?: boolean | "dialog" | "menu" | "grid" | "listbox" | "tree" | "true" | "false" | undefined
+  aria-hidden?: (boolean | "true" | "false") | undefined
+  aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" | undefined
+  aria-keyshortcuts?: string | undefined
+  aria-label?: string | undefined
+  aria-labelledby?: string | undefined
+  aria-level?: number | undefined
+  aria-live?: "polite" | "off" | "assertive" | undefined
+  aria-modal?: (boolean | "true" | "false") | undefined
+  aria-multiline?: (boolean | "true" | "false") | undefined
+  aria-multiselectable?: (boolean | "true" | "false") | undefined
+  aria-orientation?: "horizontal" | "vertical" | undefined
+  aria-owns?: string | undefined
+  aria-placeholder?: string | undefined
+  aria-posinset?: number | undefined
+  aria-pressed?: boolean | "true" | "false" | "mixed" | undefined
+  aria-readonly?: (boolean | "true" | "false") | undefined
+  aria-relevant?: "text" | "additions" | "additions removals" | "additions text" | "all" | "removals" | "removals additions" | "removals text" | "text additions" | "text removals" | undefined
+  aria-required?: (boolean | "true" | "false") | undefined
+  aria-roledescription?: string | undefined
+  aria-rowcount?: number | undefined
+  aria-rowindex?: number | undefined
+  aria-rowindextext?: string | undefined
+  aria-rowspan?: number | undefined
+  aria-selected?: (boolean | "true" | "false") | undefined
+  aria-setsize?: number | undefined
+  aria-sort?: "none" | "ascending" | "descending" | "other" | undefined
+  aria-valuemax?: number | undefined
+  aria-valuemin?: number | undefined
+  aria-valuenow?: number | undefined
+  aria-valuetext?: string | undefined
+  children?: React.ReactNode
+  dangerouslySetInnerHTML?: { __html: string | TrustedHTML; } | undefined
+  onCopy?: React.ClipboardEventHandler<HTMLElement> | undefined
+  onCopyCapture?: React.ClipboardEventHandler<HTMLElement> | undefined
+  onCut?: React.ClipboardEventHandler<HTMLElement> | undefined
+  onCutCapture?: React.ClipboardEventHandler<HTMLElement> | undefined
+  onPaste?: React.ClipboardEventHandler<HTMLElement> | undefined
+  onPasteCapture?: React.ClipboardEventHandler<HTMLElement> | undefined
+  onCompositionEnd?: React.CompositionEventHandler<HTMLElement> | undefined
+  onCompositionEndCapture?: React.CompositionEventHandler<HTMLElement> | undefined
+  onCompositionStart?: React.CompositionEventHandler<HTMLElement> | undefined
+  onCompositionStartCapture?: React.CompositionEventHandler<HTMLElement> | undefined
+  onCompositionUpdate?: React.CompositionEventHandler<HTMLElement> | undefined
+  onCompositionUpdateCapture?: React.CompositionEventHandler<HTMLElement> | undefined
+  onFocus?: React.FocusEventHandler<HTMLElement> | undefined
+  onFocusCapture?: React.FocusEventHandler<HTMLElement> | undefined
+  onBlur?: React.FocusEventHandler<HTMLElement> | undefined
+  onBlurCapture?: React.FocusEventHandler<HTMLElement> | undefined
+  onChange?: React.FormEventHandler<HTMLElement> | undefined
+  onChangeCapture?: React.FormEventHandler<HTMLElement> | undefined
+  onBeforeInput?: React.InputEventHandler<HTMLElement> | undefined
+  onBeforeInputCapture?: React.FormEventHandler<HTMLElement> | undefined
+  onInput?: React.FormEventHandler<HTMLElement> | undefined
+  onInputCapture?: React.FormEventHandler<HTMLElement> | undefined
+  onReset?: React.FormEventHandler<HTMLElement> | undefined
+  onResetCapture?: React.FormEventHandler<HTMLElement> | undefined
+  onSubmit?: React.FormEventHandler<HTMLElement> | undefined
+  onSubmitCapture?: React.FormEventHandler<HTMLElement> | undefined
+  onInvalid?: React.FormEventHandler<HTMLElement> | undefined
+  onInvalidCapture?: React.FormEventHandler<HTMLElement> | undefined
+  onLoad?: React.ReactEventHandler<HTMLElement> | undefined
+  onLoadCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onError?: React.ReactEventHandler<HTMLElement> | undefined
+  onErrorCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onKeyDown?: React.KeyboardEventHandler<HTMLElement> | undefined
+  onKeyDownCapture?: React.KeyboardEventHandler<HTMLElement> | undefined
+  onKeyPress?: React.KeyboardEventHandler<HTMLElement> | undefined
+  onKeyPressCapture?: React.KeyboardEventHandler<HTMLElement> | undefined
+  onKeyUp?: React.KeyboardEventHandler<HTMLElement> | undefined
+  onKeyUpCapture?: React.KeyboardEventHandler<HTMLElement> | undefined
+  onAbort?: React.ReactEventHandler<HTMLElement> | undefined
+  onAbortCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onCanPlay?: React.ReactEventHandler<HTMLElement> | undefined
+  onCanPlayCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onCanPlayThrough?: React.ReactEventHandler<HTMLElement> | undefined
+  onCanPlayThroughCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onDurationChange?: React.ReactEventHandler<HTMLElement> | undefined
+  onDurationChangeCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onEmptied?: React.ReactEventHandler<HTMLElement> | undefined
+  onEmptiedCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onEncrypted?: React.ReactEventHandler<HTMLElement> | undefined
+  onEncryptedCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onEnded?: React.ReactEventHandler<HTMLElement> | undefined
+  onEndedCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onLoadedData?: React.ReactEventHandler<HTMLElement> | undefined
+  onLoadedDataCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onLoadedMetadata?: React.ReactEventHandler<HTMLElement> | undefined
+  onLoadedMetadataCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onLoadStart?: React.ReactEventHandler<HTMLElement> | undefined
+  onLoadStartCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onPause?: React.ReactEventHandler<HTMLElement> | undefined
+  onPauseCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onPlay?: React.ReactEventHandler<HTMLElement> | undefined
+  onPlayCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onPlaying?: React.ReactEventHandler<HTMLElement> | undefined
+  onPlayingCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onProgress?: React.ReactEventHandler<HTMLElement> | undefined
+  onProgressCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onRateChange?: React.ReactEventHandler<HTMLElement> | undefined
+  onRateChangeCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onSeeked?: React.ReactEventHandler<HTMLElement> | undefined
+  onSeekedCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onSeeking?: React.ReactEventHandler<HTMLElement> | undefined
+  onSeekingCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onStalled?: React.ReactEventHandler<HTMLElement> | undefined
+  onStalledCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onSuspend?: React.ReactEventHandler<HTMLElement> | undefined
+  onSuspendCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onTimeUpdate?: React.ReactEventHandler<HTMLElement> | undefined
+  onTimeUpdateCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onVolumeChange?: React.ReactEventHandler<HTMLElement> | undefined
+  onVolumeChangeCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onWaiting?: React.ReactEventHandler<HTMLElement> | undefined
+  onWaitingCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onAuxClick?: React.MouseEventHandler<HTMLElement> | undefined
+  onAuxClickCapture?: React.MouseEventHandler<HTMLElement> | undefined
+  onClick?: React.MouseEventHandler<HTMLElement> | undefined
+  onClickCapture?: React.MouseEventHandler<HTMLElement> | undefined
+  onContextMenu?: React.MouseEventHandler<HTMLElement> | undefined
+  onContextMenuCapture?: React.MouseEventHandler<HTMLElement> | undefined
+  onDoubleClick?: React.MouseEventHandler<HTMLElement> | undefined
+  onDoubleClickCapture?: React.MouseEventHandler<HTMLElement> | undefined
+  onDrag?: React.DragEventHandler<HTMLElement> | undefined
+  onDragCapture?: React.DragEventHandler<HTMLElement> | undefined
+  onDragEnd?: React.DragEventHandler<HTMLElement> | undefined
+  onDragEndCapture?: React.DragEventHandler<HTMLElement> | undefined
+  onDragEnter?: React.DragEventHandler<HTMLElement> | undefined
+  onDragEnterCapture?: React.DragEventHandler<HTMLElement> | undefined
+  onDragExit?: React.DragEventHandler<HTMLElement> | undefined
+  onDragExitCapture?: React.DragEventHandler<HTMLElement> | undefined
+  onDragLeave?: React.DragEventHandler<HTMLElement> | undefined
+  onDragLeaveCapture?: React.DragEventHandler<HTMLElement> | undefined
+  onDragOver?: React.DragEventHandler<HTMLElement> | undefined
+  onDragOverCapture?: React.DragEventHandler<HTMLElement> | undefined
+  onDragStart?: React.DragEventHandler<HTMLElement> | undefined
+  onDragStartCapture?: React.DragEventHandler<HTMLElement> | undefined
+  onDrop?: React.DragEventHandler<HTMLElement> | undefined
+  onDropCapture?: React.DragEventHandler<HTMLElement> | undefined
+  onMouseDown?: React.MouseEventHandler<HTMLElement> | undefined
+  onMouseDownCapture?: React.MouseEventHandler<HTMLElement> | undefined
+  onMouseEnter?: React.MouseEventHandler<HTMLElement> | undefined
+  onMouseLeave?: React.MouseEventHandler<HTMLElement> | undefined
+  onMouseMove?: React.MouseEventHandler<HTMLElement> | undefined
+  onMouseMoveCapture?: React.MouseEventHandler<HTMLElement> | undefined
+  onMouseOut?: React.MouseEventHandler<HTMLElement> | undefined
+  onMouseOutCapture?: React.MouseEventHandler<HTMLElement> | undefined
+  onMouseOver?: React.MouseEventHandler<HTMLElement> | undefined
+  onMouseOverCapture?: React.MouseEventHandler<HTMLElement> | undefined
+  onMouseUp?: React.MouseEventHandler<HTMLElement> | undefined
+  onMouseUpCapture?: React.MouseEventHandler<HTMLElement> | undefined
+  onSelect?: React.ReactEventHandler<HTMLElement> | undefined
+  onSelectCapture?: React.ReactEventHandler<HTMLElement> | undefined
+  onTouchCancel?: React.TouchEventHandler<HTMLElement> | undefined
+  onTouchCancelCapture?: React.TouchEventHandler<HTMLElement> | undefined
+  onTouchEnd?: React.TouchEventHandler<HTMLElement> | undefined
+  onTouchEndCapture?: React.TouchEventHandler<HTMLElement> | undefined
+  onTouchMove?: React.TouchEventHandler<HTMLElement> | undefined
+  onTouchMoveCapture?: React.TouchEventHandler<HTMLElement> | undefined
+  onTouchStart?: React.TouchEventHandler<HTMLElement> | undefined
+  onTouchStartCapture?: React.TouchEventHandler<HTMLElement> | undefined
+  onPointerDown?: React.PointerEventHandler<HTMLElement> | undefined
+  onPointerDownCapture?: React.PointerEventHandler<HTMLElement> | undefined
+  onPointerMove?: React.PointerEventHandler<HTMLElement> | undefined
+  onPointerMoveCapture?: React.PointerEventHandler<HTMLElement> | undefined
+  onPointerUp?: React.PointerEventHandler<HTMLElement> | undefined
+  onPointerUpCapture?: React.PointerEventHandler<HTMLElement> | undefined
+  onPointerCancel?: React.PointerEventHandler<HTMLElement> | undefined
+  onPointerCancelCapture?: React.PointerEventHandler<HTMLElement> | undefined
+  onPointerEnter?: React.PointerEventHandler<HTMLElement> | undefined
+  onPointerLeave?: React.PointerEventHandler<HTMLElement> | undefined
+  onPointerOver?: React.PointerEventHandler<HTMLElement> | undefined
+  onPointerOverCapture?: React.PointerEventHandler<HTMLElement> | undefined
+  onPointerOut?: React.PointerEventHandler<HTMLElement> | undefined
+  onPointerOutCapture?: React.PointerEventHandler<HTMLElement> | undefined
+  onGotPointerCapture?: React.PointerEventHandler<HTMLElement> | undefined
+  onGotPointerCaptureCapture?: React.PointerEventHandler<HTMLElement> | undefined
+  onLostPointerCapture?: React.PointerEventHandler<HTMLElement> | undefined
+  onLostPointerCaptureCapture?: React.PointerEventHandler<HTMLElement> | undefined
+  onScroll?: React.UIEventHandler<HTMLElement> | undefined
+  onScrollCapture?: React.UIEventHandler<HTMLElement> | undefined
+  onScrollEnd?: React.UIEventHandler<HTMLElement> | undefined
+  onScrollEndCapture?: React.UIEventHandler<HTMLElement> | undefined
+  onWheel?: React.WheelEventHandler<HTMLElement> | undefined
+  onWheelCapture?: React.WheelEventHandler<HTMLElement> | undefined
+  onAnimationStart?: React.AnimationEventHandler<HTMLElement> | undefined
+  onAnimationStartCapture?: React.AnimationEventHandler<HTMLElement> | undefined
+  onAnimationEnd?: React.AnimationEventHandler<HTMLElement> | undefined
+  onAnimationEndCapture?: React.AnimationEventHandler<HTMLElement> | undefined
+  onAnimationIteration?: React.AnimationEventHandler<HTMLElement> | undefined
+  onAnimationIterationCapture?: React.AnimationEventHandler<HTMLElement> | undefined
+  onToggle?: React.ToggleEventHandler<HTMLElement> | undefined
+  onBeforeToggle?: React.ToggleEventHandler<HTMLElement> | undefined
+  onTransitionCancel?: React.TransitionEventHandler<HTMLElement> | undefined
+  onTransitionCancelCapture?: React.TransitionEventHandler<HTMLElement> | undefined
+  onTransitionEnd?: React.TransitionEventHandler<HTMLElement> | undefined
+  onTransitionEndCapture?: React.TransitionEventHandler<HTMLElement> | undefined
+  onTransitionRun?: React.TransitionEventHandler<HTMLElement> | undefined
+  onTransitionRunCapture?: React.TransitionEventHandler<HTMLElement> | undefined
+  onTransitionStart?: React.TransitionEventHandler<HTMLElement> | undefined
+  onTransitionStartCapture?: React.TransitionEventHandler<HTMLElement> | undefined
+EXACT TYPE DECLARATIONS:
+// src/components/blocks/sushi-conveyor/adapter.ts#ConveyorDishOptions
+export interface ConveyorDishOptions {
+  /** Image used when a product has no photo. Defaults to the bundled neutral plate. */
+  imageFallback?: string;
+  /** Price bands, cheapest first. A price at or below a band gets that tier (1–5). */
+  tierBands?: number[];
+}
+
+// src/lib/contracts/products.ts#Product
+export interface Product {
+  id: number | string;
+  name: string;
+  description?: string;
+  category?: string;
+  price: number;
+  currency?: string;
+  imageUrl?: string | null;
+}
+
+// src/components/blocks/sushi-conveyor/sushi-conveyor-menu.tsx#DishTier
+export type DishTier = 1 | 2 | 3 | 4 | 5;
+
+// src/components/blocks/sushi-conveyor/sushi-conveyor-menu.tsx#ConveyorDish
+export interface ConveyorDish {
+  id: string;
+  /** Accessible name, chip text and dialog title. */
+  name: string;
+  /** One or two sentences for the caption and the dialog. */
+  description?: string;
+  /** Price text such as "$4.20", shown on the chip, the caption and the dialog. */
+  price: string;
+  /** Price tier 1–5. Kaiten plates are colour-coded by price, so the tier is drawn as the plate ring in chart colour 1–5. */
+  tier?: DishTier;
+  /** Top-down photo of the plate, centred on a transparent square canvas. */
+  image: string;
+  /** Short facts such as the piece count or allergens, listed as chips in the dialog. */
+  details?: string[];
+}
+
+// src/components/blocks/sushi-conveyor/sushi-conveyor-menu.tsx#SushiConveyorMenuLabels
+export interface SushiConveyorMenuLabels {
+  add: string;
+  close: string;
+  previous: string;
+  next: string;
+  /** Accessible name of the pause toggle. */
+  pause?: string;
+}
+
+// src/components/blocks/sushi-conveyor/sushi-conveyor-menu.tsx#SushiConveyorMenuProps
+export interface SushiConveyorMenuProps extends React.ComponentProps<"section"> {
+  items: ConveyorDish[];
+  eyebrow?: string;
+  heading?: string;
+  /** Shown under the belt while no plate is picked out. */
+  caption?: string;
+  /** Call to action rendered under the caption. */
+  action?: React.ReactNode;
+  /** Cruise speed of the belt in px/s, measured on the front lane. */
+  speed?: number;
+  /** Stops the belt (controlled). */
+  paused?: boolean;
+  onPausedChange?: (paused: boolean) => void;
+  /** Brings one plate after another to the front and lifts it, until the visitor interacts. */
+  autoplay?: boolean;
+  /** Milliseconds between autoplay plates. */
+  interval?: number;
+  /** Index of the lifted plate (controlled). */
+  active?: number | null;
+  onActiveChange?: (index: number | null) => void;
+  onOpenChange?: (index: number | null) => void;
+  /** Called by the dialog's add button. */
+  onAdd?: (item: ConveyorDish) => void;
+  /** Price label per tier for the legend. Derived from the items when omitted. */
+  legend?: { [tier: number]: string };
+  labels?: SushiConveyorMenuLabels;
+}
+
+// src/components/blocks/sushi-conveyor/sushi-conveyor-menu.tsx#Geo
+type Geo = {
+  width: number; height: number; d: number; r: number; s: number; l: number; pitch: number; n: number;
+  kb: number; cx: number; ym: number; a: number; b: number; band: number; slats: number; side: number; edgeTop: number;
+};
+
+// src/components/blocks/sushi-conveyor/sushi-conveyor-menu.tsx#Point
+type Point = { x: number; z: number; nx: number; nz: number; tx: number; tz: number };
+
+// src/components/blocks/sushi-conveyor/sushi-conveyor-menu.tsx#Sim
+type Sim = {
+  offset: number; v: number; mode: number; target: number;
+  lift: number[]; vlift: number[]; z: number[]; lane: string[];
+  raf: number; last: number; visible: boolean; init: boolean; touched: boolean; l: number; center: number; published: string;
+  px: number; py: number; inside: boolean; lock: boolean; lockX: number; lockY: number;
+};
+CANONICAL EXAMPLE:
+import { SushiConveyorMenu, type ConveyorDish } from "@/components/blocks/sushi-conveyor/sushi-conveyor-menu";
+
+const dishes: ConveyorDish[] = [
+  {
+    id: "salmon-nigiri",
+    name: "Salmon nigiri",
+    price: "$4.20",
+    tier: 2,
+    description: "Two slices of fresh salmon over seasoned rice, with pickled ginger.",
+    details: ["2 pieces", "Fish", "Chef's pick"],
+    image: "/sushi-plate.svg",
+  },
+  {
+    id: "dragon-roll",
+    name: "Dragon roll",
+    price: "$8.50",
+    tier: 5,
+    description: "Shrimp tempura roll draped in avocado, finished with eel sauce.",
+    details: ["4 pieces", "Shellfish", "Wheat"],
+    image: "/sushi-plate.svg",
+  },
+  {
+    id: "edamame",
+    name: "Salted edamame",
+    price: "$3.20",
+    tier: 1,
+    description: "A small bowl of steamed soybean pods with flaky sea salt.",
+    details: ["1 bowl", "Soy", "Vegan"],
+    image: "/sushi-plate.svg",
+  },
+];
+
+export const Example = () => (
+  <SushiConveyorMenu
+    items={dishes}
+    eyebrow="Kaiten · Lunch belt"
+    heading="A sushi belt that keeps turning, right on the page."
+    caption="Hover to stop the belt, flick to spin it, pick a plate to order."
+    autoplay
+    onAdd={() => undefined}
+  />
+);
+
+
+=== COMPONENT ProductDetail (product-detail) ===
+import: import { ProductDetail } from "@/components/blocks/product-detail/product-detail";
+dependencies: @radix-ui/react-dialog@1.1.15, @radix-ui/react-slot@1.2.4, class-variance-authority@0.7.1, clsx@2.1.1, lucide-react@0.575.0, react@19.2.0, tailwind-merge@3.5.0
+capabilities: product-quick-view, inspect-catalogue-item, product-details
+suitable for: cosmetics product details; restaurant menu item; merchandise quick view
+limitations: Read-only reference integration. Rendering a caller action does not persist a cart.
+EXACT PROPS:
+  item: DetailItem | null
+  onDismiss: () => void
+  action?: { label: string; onActivate: (item: DetailItem) => void; } | undefined
+EXACT TYPE DECLARATIONS:
+// src/lib/contracts/products.ts#Product
+export interface Product {
+  id: number | string;
+  name: string;
+  description?: string;
+  category?: string;
+  price: number;
+  currency?: string;
+  imageUrl?: string | null;
+}
+
+// src/components/blocks/product-detail/product-detail.tsx#DetailItem
+export interface DetailItem {
+  id: string | number;
+  title: string;
+  description?: string;
+  category?: string;
+  image?: string;
+  priceLabel: string;
+}
+
+// src/components/blocks/product-detail/product-detail.tsx#ProductDetailProps
+export interface ProductDetailProps {
+  item: DetailItem | null;
+  onDismiss: () => void;
+  action?: { label: string; onActivate: (item: DetailItem) => void };
+}
+CANONICAL EXAMPLE:
+import { ProductDetail } from "@/components/blocks/product-detail/product-detail";
+import { toDetailItem } from "@/components/blocks/product-detail/adapter";
+import type { Product } from "@/lib/contracts/products";
+
+export function QuickView({ product, close }: { product: Product | null; close: () => void }) {
+  return <ProductDetail item={product && toDetailItem(product)} onDismiss={close} />;
+}
+
+
+=== COMPONENT MagneticButton (magnetic-button) ===
+import: import { MagneticButton } from "@/components/blocks/magnetic-button";
+dependencies: clsx@2.1.1, framer-motion@14.14.0, react@19.2.0, tailwind-merge@3.5.0
+capabilities: 
+suitable for: 
+limitations: 
+EXACT PROPS:
+  children: ReactNode
+  strength?: number | undefined
+  maxDistance?: number | undefined
+  className?: string | undefined
+  onClick?: (() => void) | undefined
+  disabled?: boolean | undefined
+EXACT TYPE DECLARATIONS:
+// src/components/blocks/magnetic-button.tsx#MagneticButtonProps
+export interface MagneticButtonProps {
+  children: ReactNode;
+  strength?: number;
+  maxDistance?: number;
+  className?: string;
+  onClick?: () => void;
+  disabled?: boolean;
+}
+CANONICAL EXAMPLE:
+import { MagneticButton } from "@/components/blocks/magnetic-button";
+export function CallToAction({ open }: { open: () => void }) {
+  return <MagneticButton maxDistance={24} strength={0.6} onClick={open}>Explore the collection</MagneticButton>;
+}
+

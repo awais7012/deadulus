@@ -1,0 +1,90 @@
+{
+  "mode": "controller-fixture",
+  "browser": "156.0.8078.4",
+  "checks": [
+    {
+      "name": "controller nav renders real links",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "sushi keeps heading + caption props",
+      "passed": true,
+      "note": "'Five plates on the belt' / 'Salmon nigiri \u00b7 $4.20\\n\\nTwo slices of cur'"
+    },
+    {
+      "name": "sushi renders the 5 compatible plates",
+      "passed": true,
+      "note": "5"
+    },
+    {
+      "name": "sushi assets load",
+      "passed": true,
+      "note": "{'total': 5, 'loaded': 5}"
+    },
+    {
+      "name": "plate opens the dish dialog",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "add opens ProductDetail with the dish",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "dish orbit mounts and draws",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "orbit assets load",
+      "passed": true,
+      "note": "{'total': 10, 'loaded': 10}"
+    },
+    {
+      "name": "orbit keyboard stepping works",
+      "passed": true,
+      "note": "Dish 1 of 5: Char grill Salm -> Dish 2 of 5: Dragon Roll"
+    },
+    {
+      "name": "gate rejects pottery rows for food components",
+      "passed": true,
+      "note": "{\"ok\": false, \"text\": \"block.sushi-conveyor |  | 5/6 rows incompatible |  | accepts: food |  | rejec"
+    },
+    {
+      "name": "gate accepts pottery rows for the generic grid",
+      "passed": true,
+      "note": "{\"ok\": true, \"text\": \"block.product-catalogue |  | all 6 rows compatible |  | accepts: food, homewar"
+    },
+    {
+      "name": "no console errors",
+      "passed": true,
+      "note": "[]"
+    }
+  ],
+  "screenshots": [
+    "fixture-375.png",
+    "fixture-768.png",
+    "fixture-1280.png"
+  ],
+  "requirements": {
+    "nav": true,
+    "sushi_mounted": true,
+    "sushi_content_props": true,
+    "sushi_plates": true,
+    "sushi_assets": true,
+    "sushi_interaction": true,
+    "detail_flow": true,
+    "orbit_mounted": true,
+    "orbit_assets": true,
+    "orbit_interaction": true,
+    "gate_rejects": true,
+    "gate_accepts": true,
+    "no_overflow": true,
+    "no_console_errors": true
+  },
+  "requirementCoverage": "14/14",
+  "modelCalls": 0,
+  "provenance": "controller-authored fixture; verified registry components; fixture dataset documented"
+}

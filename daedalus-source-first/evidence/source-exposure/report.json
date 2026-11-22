@@ -1,0 +1,31 @@
+{
+  "selected_components": [
+    "sushi-conveyor",
+    "product-detail",
+    "magnetic-button"
+  ],
+  "old_prompt": {
+    "bytes": 4608,
+    "exact_prop_types_included": true,
+    "compiler_extracted_props": false,
+    "exact_type_declarations": false,
+    "canonical_example_file": false,
+    "canonical_source": false,
+    "dependencies_and_versions": false,
+    "capabilities_and_limitations": false
+  },
+  "new_prompt": {
+    "bytes": 30951,
+    "compiler_extracted_props": true,
+    "exact_type_declarations": true,
+    "canonical_example_file": true,
+    "dependencies_and_versions": true,
+    "capabilities_and_limitations": true,
+    "canonical_source": false
+  },
+  "delta": {
+    "added_bytes": 26343,
+    "note": "Same model, same request: only the component contract text changes. Not run as a generation experiment (the milestone forbids new generation)."
+  },
+  "finding": "M1/M2 prompts hand-wrote prop shapes and never injected the compiler-extracted contract, the canonical example, dependencies, limitations or source, even though component-contract.mjs and registry.retrieve already provide them."
+}

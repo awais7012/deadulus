@@ -1,0 +1,73 @@
+{
+  "adapter_chain": "api.products() -> parseProducts (contracts/products.ts) -> toOrbitDishes (blocks/dish-orbit-carousel/adapter.ts) -> <Dish>",
+  "product_count": 6,
+  "pairing": [
+    {
+      "mysql_row": {
+        "id": 1,
+        "name": "Stoneware mug",
+        "category": "Tableware",
+        "price": 28,
+        "image_url": null
+      },
+      "orbit_dish_rendered": "Stoneware",
+      "semantic_check_applied": false
+    },
+    {
+      "mysql_row": {
+        "id": 2,
+        "name": "Wide serving bowl",
+        "category": "Tableware",
+        "price": 54,
+        "image_url": null
+      },
+      "orbit_dish_rendered": null,
+      "semantic_check_applied": false
+    },
+    {
+      "mysql_row": {
+        "id": 3,
+        "name": "Studio apron",
+        "category": "Studio",
+        "price": 42,
+        "image_url": null
+      },
+      "orbit_dish_rendered": null,
+      "semantic_check_applied": false
+    },
+    {
+      "mysql_row": {
+        "id": 4,
+        "name": "Clay sampler",
+        "category": "Materials",
+        "price": 36,
+        "image_url": null
+      },
+      "orbit_dish_rendered": null,
+      "semantic_check_applied": false
+    },
+    {
+      "mysql_row": {
+        "id": 5,
+        "name": "Rib tool set",
+        "category": "Materials",
+        "price": 22,
+        "image_url": null
+      },
+      "orbit_dish_rendered": null,
+      "semantic_check_applied": false
+    },
+    {
+      "mysql_row": {
+        "id": 6,
+        "name": "Trimming wheel head",
+        "category": "Equipment",
+        "price": 119,
+        "image_url": null
+      },
+      "orbit_dish_rendered": null,
+      "semantic_check_applied": false
+    }
+  ],
+  "finding": "toOrbitDishes maps any Product into a Dish with no domain/semantic gate, so a pottery catalogue becomes 'chef dishes'."
+}

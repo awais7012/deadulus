@@ -9,6 +9,7 @@ import { useSite } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Admin } from "@/pages/Admin";
 import { Browse } from "@/pages/Browse";
+import { Fixture } from "@/pages/Fixture";
 import { Detail } from "@/pages/Detail";
 import { Lab } from "@/pages/Lab";
 import { Login } from "@/pages/Login";
@@ -103,6 +104,7 @@ export function App() {
     <SessionProvider>
       <Routes>
         <Route path="/restaurant" element={<RestaurantGenerated />} />
+        <Route path="/fixture" element={<Fixture />} />
         <Route path="*" element={<AppShell />} />
       </Routes>
     </SessionProvider>

@@ -1,0 +1,529 @@
+{
+  "run_id": "m2b-replay-2026-11-22T19-42-34-218Z",
+  "trace_id": "c0072c719cafe532",
+  "started_at": "2026-11-22T19:42:34.219Z",
+  "events": [
+    {
+      "trace_id": "c0072c719cafe532",
+      "span_id": "2ea6f78f-b024-48",
+      "parent_span_id": null,
+      "name": "artifact.load",
+      "implementation": "replay-m2b.mjs",
+      "start": "2026-11-22T19:42:34.221Z",
+      "input": {
+        "path": "evidence/m2/m2b-site/attempt-02/assembled.tsx"
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "sha256": "702661c3e9429829597f8ac2454bb4fde66c1a1929c28c23fa9b9b470fe188d9",
+        "bytes": 4462,
+        "controller_shell": {
+          "default_export": true,
+          "ctaElement": true,
+          "menuElement": true,
+          "detailElement": true
+        },
+        "model_authored_structure": {
+          "header": 1,
+          "section": 3,
+          "footer": 1,
+          "container_shell": 5,
+          "container_builtin": 0
+        }
+      },
+      "end": "2026-11-22T19:42:34.222Z",
+      "duration_ms": 1
+    },
+    {
+      "trace_id": "c0072c719cafe532",
+      "span_id": "bdb540fd-9e82-4a",
+      "parent_span_id": null,
+      "name": "retrieval.probe",
+      "implementation": "registry.mjs retrieve (existing tool, not wired into the pipeline)",
+      "start": "2026-11-22T19:42:34.222Z",
+      "input": {
+        "query": "restaurant menu product showcase"
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "query": "premium restaurant website interactive food menu with dish details",
+        "returned": [],
+        "rejected": [],
+        "note": "The live M1/M2 drivers never call this; they hard-code the selection (componentSelection in gate-m2.mjs)."
+      },
+      "end": "2026-11-22T19:42:34.316Z",
+      "duration_ms": 94
+    },
+    {
+      "trace_id": "c0072c719cafe532",
+      "span_id": "96450312-cf7a-4a",
+      "parent_span_id": null,
+      "name": "prompt.contract.build",
+      "implementation": "scaffold-m1.mjs contractM2()",
+      "start": "2026-11-22T19:42:34.316Z",
+      "input": {
+        "arm": "m2b"
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "prompt_bytes": 4608,
+        "prompt_sha256": "a5558f1be5c2827675e7f98277f797136025bcfdbcca4af44087020aae830634",
+        "exposes": {
+          "exact_prop_types": true,
+          "compiled_contract_json": false,
+          "component_source_code": false,
+          "example_file": false,
+          "screenshot_or_visual_reference": false,
+          "composition_recipe": false,
+          "real_tailwind_class_list": "partial (prose guidance, not the component's own classes)"
+        },
+        "note": "component-contract.mjs extracts exact types/declarations/modules/deps and registry.retrieve can return them, but the prompt uses hand-written prose contracts instead.",
+        "system_prompt": "<|im_start|>system You are a senior React engineer. Return only the five requested labelled JSX blocks.<|im_end|>"
+      },
+      "end": "2026-11-22T19:42:34.320Z",
+      "duration_ms": 4
+    },
+    {
+      "trace_id": "c0072c719cafe532",
+      "span_id": "1f2011e8-3a92-42",
+      "parent_span_id": null,
+      "name": "build.preview",
+      "implementation": "vite build in generated-projects/m2b-preview",
+      "start": "2026-11-22T19:42:34.321Z",
+      "input": {
+        "artifact": "M2-B assembled.tsx"
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "tsc": true,
+        "vite": true,
+        "dist": true
+      },
+      "end": "2026-11-22T19:42:39.332Z",
+      "duration_ms": 5011
+    },
+    {
+      "trace_id": "c0072c719cafe532",
+      "span_id": "d0f5af7a-6f66-40",
+      "parent_span_id": null,
+      "name": "serve",
+      "implementation": "fingerprint-web dist/server.js (Express static + SPA fallback)",
+      "start": "2026-11-22T19:42:39.334Z",
+      "input": {
+        "port": 4431
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "healthy": true,
+        "port": 4431
+      },
+      "end": "2026-11-22T19:42:40.376Z",
+      "duration_ms": 1042
+    },
+    {
+      "trace_id": "c0072c719cafe532",
+      "span_id": "c05823fc-efbb-46",
+      "parent_span_id": null,
+      "name": "browser.fidelity",
+      "implementation": "scripts/fidelity.py (Chromium, same viewport/data)",
+      "start": "2026-11-22T19:42:40.376Z",
+      "input": {
+        "standalone": "/lab",
+        "assembled": "/m2b-preview"
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "standalone": {
+          "sushi": {
+            "present": true,
+            "root": {
+              "w": 992,
+              "h": 604,
+              "left": 144,
+              "top": 148,
+              "overflowX": "hidden",
+              "fontSize": "16px"
+            },
+            "ancestors": [
+              {
+                "tag": "section",
+                "cls": "space-y-4",
+                "width": 992,
+                "left": 144
+              },
+              {
+                "tag": "div",
+                "cls": "space-y-12",
+                "width": 992,
+                "left": 144
+              },
+              {
+                "tag": "main",
+                "cls": "mx-auto w-full max-w-5xl flex-1 px-4 py-8",
+                "width": 1024,
+                "left": 128
+              },
+              {
+                "tag": "div",
+                "cls": "flex min-h-screen flex-col",
+                "width": 1280,
+                "left": 0
+              }
+            ],
+            "plates": 6,
+            "legend": {
+              "w": 198,
+              "h": 17,
+              "left": 541,
+              "top": 245,
+              "overflowX": "visible",
+              "fontSize": "11px"
+            },
+            "legend_items": 3,
+            "stage": {
+              "w": 960,
+              "h": 357,
+              "left": 160,
+              "top": 269,
+              "overflowX": "clip",
+              "fontSize": "16px"
+            },
+            "section": {
+              "tag": "section",
+              "cls": "relative isolate w-full overflow-hidden bg-background text-foreground [--belt:color-mix(in_oklab,var(--color-foreground)",
+              "heading": "A sushi belt that keeps turning, right on the page."
+            },
+            "images": {
+              "count": 6,
+              "loaded": 6,
+              "sample": [
+                {
+                  "src": "http://127.0.0.1:4431/sushi-plate.svg",
+                  "w": 512,
+                  "h": 512
+                },
+                {
+                  "src": "http://127.0.0.1:4431/sushi-plate.svg",
+                  "w": 512,
+                  "h": 512
+                },
+                {
+                  "src": "http://127.0.0.1:4431/sushi-plate.svg",
+                  "w": 512,
+                  "h": 512
+                }
+              ]
+            },
+            "plate_names": [
+              "Stoneware mug",
+              "Wide serving bowl",
+              "Studio apron",
+              "Clay sampler",
+              "Rib tool set",
+              "Trimming wheel head"
+            ],
+            "interaction_dialog_opens": true
+          },
+          "orbit": {
+            "present": true,
+            "root": {
+              "w": 992,
+              "h": 900,
+              "left": 144,
+              "top": 0,
+              "overflowX": "hidden",
+              "fontSize": "16px"
+            },
+            "ancestors": [
+              {
+                "tag": "div",
+                "cls": "dsh-trk",
+                "width": 992,
+                "left": 144
+              },
+              {
+                "tag": "section",
+                "cls": "space-y-4",
+                "width": 992,
+                "left": 144
+              },
+              {
+                "tag": "div",
+                "cls": "space-y-12",
+                "width": 992,
+                "left": 144
+              },
+              {
+                "tag": "main",
+                "cls": "mx-auto w-full max-w-5xl flex-1 px-4 py-8",
+                "width": 1024,
+                "left": 128
+              }
+            ],
+            "arc_drawn": true,
+            "sr": "Dish 1 of 5: Stoneware mug",
+            "dishes": {
+              "titles": [
+                {
+                  "t1": "Stoneware",
+                  "t2": "mug"
+                }
+              ],
+              "details": [
+                {
+                  "chef": "House kitchen",
+                  "kit": " ",
+                  "desc": "Hand-thrown 300ml mug with a matte clay glaze and a comfortable pulled handle.",
+                  "rating": "4.5"
+                }
+              ],
+              "thumbs": [
+                "Stoneware mug",
+                "Wide serving bowl",
+                "Studio apron",
+                "Clay sampler",
+                "Rib tool set"
+              ]
+            },
+            "images": {
+              "count": 10,
+              "loaded": 10
+            },
+            "interaction_steps": true
+          }
+        },
+        "assembled": {
+          "sushi": {
+            "present": true,
+            "root": {
+              "w": 1088,
+              "h": 523,
+              "left": 96,
+              "top": 377,
+              "overflowX": "hidden",
+              "fontSize": "16px"
+            },
+            "ancestors": [
+              {
+                "tag": "div",
+                "cls": "mx-auto w-full max-w-6xl",
+                "width": 1088,
+                "left": 96
+              },
+              {
+                "tag": "div",
+                "cls": "container-shell py-16",
+                "width": 1152,
+                "left": 64
+              },
+              {
+                "tag": "section",
+                "cls": "",
+                "width": 1280,
+                "left": 0
+              },
+              {
+                "tag": "div",
+                "cls": "min-h-svh bg-background text-foreground antialiased",
+                "width": 1280,
+                "left": 0
+              }
+            ],
+            "plates": 6,
+            "legend": {
+              "w": 198,
+              "h": 17,
+              "left": 136,
+              "top": 594,
+              "overflowX": "visible",
+              "fontSize": "11px"
+            },
+            "legend_items": 3,
+            "stage": {
+              "w": 576,
+              "h": 375,
+              "left": 568,
+              "top": 433,
+              "overflowX": "clip",
+              "fontSize": "16px"
+            },
+            "section": {
+              "tag": "section",
+              "cls": "relative isolate w-full overflow-hidden bg-background text-foreground [--belt:color-mix(in_oklab,var(--color-foreground)",
+              "heading": null
+            },
+            "images": {
+              "count": 6,
+              "loaded": 6,
+              "sample": [
+                {
+                  "src": "http://127.0.0.1:4431/sushi-plate.svg",
+                  "w": 512,
+                  "h": 512
+                },
+                {
+                  "src": "http://127.0.0.1:4431/sushi-plate.svg",
+                  "w": 512,
+                  "h": 512
+                },
+                {
+                  "src": "http://127.0.0.1:4431/sushi-plate.svg",
+                  "w": 512,
+                  "h": 512
+                }
+              ]
+            },
+            "plate_names": [
+              "Stoneware mug",
+              "Wide serving bowl",
+              "Studio apron",
+              "Clay sampler",
+              "Rib tool set",
+              "Trimming wheel head"
+            ],
+            "interaction_dialog_opens": true
+          },
+          "orbit": {
+            "present": false
+          }
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "dataMapping": {
+          "mysqlProducts": [
+            "Stoneware mug",
+            "Wide serving bowl",
+            "Studio apron",
+            "Clay sampler",
+            "Rib tool set",
+            "Trimming wheel head"
+          ],
+          "orbitDishes": [
+            "Stoneware"
+          ],
+          "assembledSushiPlates": [
+            "Stoneware mug",
+            "Wide serving bowl",
+            "Studio apron",
+            "Clay sampler",
+            "Rib tool set",
+            "Trimming wheel head"
+          ],
+          "standaloneSushiPlates": [
+            "Stoneware mug",
+            "Wide serving bowl",
+            "Studio apron",
+            "Clay sampler",
+            "Rib tool set",
+            "Trimming wheel head"
+          ]
+        }
+      },
+      "end": "2026-11-22T19:42:52.398Z",
+      "duration_ms": 12022
+    },
+    {
+      "trace_id": "c0072c719cafe532",
+      "span_id": "7c71bfce-a608-4e",
+      "parent_span_id": null,
+      "name": "data.adapter.trace",
+      "implementation": "src/lib/api.ts -> contracts/products.ts -> blocks/*/adapter.ts",
+      "start": "2026-11-22T19:42:52.398Z",
+      "input": {
+        "source": "MySQL products table via /api/products"
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "adapter_chain": "api.products() -> parseProducts (contracts/products.ts) -> toOrbitDishes (blocks/dish-orbit-carousel/adapter.ts) -> <Dish>",
+        "product_count": 6,
+        "pairing": [
+          {
+            "mysql_row": {
+              "id": 1,
+              "name": "Stoneware mug",
+              "category": "Tableware",
+              "price": 28,
+              "image_url": null
+            },
+            "orbit_dish_rendered": "Stoneware",
+            "semantic_check_applied": false
+          },
+          {
+            "mysql_row": {
+              "id": 2,
+              "name": "Wide serving bowl",
+              "category": "Tableware",
+              "price": 54,
+              "image_url": null
+            },
+            "orbit_dish_rendered": null,
+            "semantic_check_applied": false
+          },
+          {
+            "mysql_row": {
+              "id": 3,
+              "name": "Studio apron",
+              "category": "Studio",
+              "price": 42,
+              "image_url": null
+            },
+            "orbit_dish_rendered": null,
+            "semantic_check_applied": false
+          },
+          {
+            "mysql_row": {
+              "id": 4,
+              "name": "Clay sampler",
+              "category": "Materials",
+              "price": 36,
+              "image_url": null
+            },
+            "orbit_dish_rendered": null,
+            "semantic_check_applied": false
+          },
+          {
+            "mysql_row": {
+              "id": 5,
+              "name": "Rib tool set",
+              "category": "Materials",
+              "price": 22,
+              "image_url": null
+            },
+            "orbit_dish_rendered": null,
+            "semantic_check_applied": false
+          },
+          {
+            "mysql_row": {
+              "id": 6,
+              "name": "Trimming wheel head",
+              "category": "Equipment",
+              "price": 119,
+              "image_url": null
+            },
+            "orbit_dish_rendered": null,
+            "semantic_check_applied": false
+          }
+        ],
+        "finding": "toOrbitDishes maps any Product into a Dish with no domain/semantic gate, so a pottery catalogue becomes 'chef dishes'."
+      },
+      "end": "2026-11-22T19:42:52.405Z",
+      "duration_ms": 7
+    }
+  ]
+}
