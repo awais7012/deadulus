@@ -1,21 +1,21 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Metric, MetricPoint } from "@/components/blocks/analytics-metrics";
 import type { ChatThreadMessage } from "@/components/blocks/chat-thread";
-import type { CatalogueItem } from "@/components/blocks/product-catalogue";
 import { api } from "@/lib/api";
-import { toCatalogue, toChatMessages, toMetrics } from "@/lib/blocks/adapters";
+import { toChatMessages, toMetrics } from "@/lib/blocks/adapters";
+import type { Product } from "@/lib/contracts/products";
 
 type Status = "loading" | "ready" | "error";
 
 export interface CatalogueState {
-  items: CatalogueItem[];
+  items: Product[];
   status: Status;
   error: string | null;
   reload: () => void;
 }
 
 export function useProductCatalogue(): CatalogueState {
-  const [items, setItems] = useState<CatalogueItem[]>([]);
+  const [items, setItems] = useState<Product[]>([]);
   const [status, setStatus] = useState<Status>("loading");
   const [error, setError] = useState<string | null>(null);
 
@@ -23,7 +23,7 @@ export function useProductCatalogue(): CatalogueState {
     setStatus("loading");
     setError(null);
     try {
-      setItems(toCatalogue(await api.products()));
+      setItems(await api.products());
       setStatus("ready");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Catalogue request failed");

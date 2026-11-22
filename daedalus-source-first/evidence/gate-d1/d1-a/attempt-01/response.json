@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "created_at": "2026-11-22T14:25:08.69242Z",
+  "response": "```tsx\n<QWEN_BODY>\n  <header>\n    <nav>\n      <ul>\n        <li><Link to=\"/\">Home</Link></li>\n        <li><Link to=\"/menu\">Menu</Link></li>\n        <li><Link to=\"/about\">About</Link></li>\n        <li><Link to=\"/contact\">Contact</Link></li>\n      </ul>\n    </nav>\n  </header>\n  <main>\n    <section>\n      <h1>Our Menu</h1>\n      {catalogue.status === \"loading\" && (\n        <Skeleton variant=\"rectangular\" width=\"100%\" height={200} />\n      )}\n      {catalogue.status === \"error\" && (\n        <Alert severity=\"error\">\n          <AlertTitle>Error</AlertTitle>\n          <AlertDescription>{catalogue.error}</AlertDescription>\n        </Alert>\n      )}\n      {catalogue.status === \"ready\" && (\n        <div>\n          {catalogue.items.map(item => (\n            <Card key={item.id}>\n              <CardHeader>\n                <CardTitle>{item.name}</CardTitle>\n                <CardSubtitle>{item.category}</CardSubtitle>\n              </CardHeader>\n              <CardContent>\n                <img src={item.imageUrl || \"/default-image.jpg\"} alt={item.name} />\n                <p>{item.description}</p>\n                <p>{item.currency}{item.price}</p>\n              </CardContent>\n              <CardFooter>\n                <Button onClick={() => toast(`Added ${item.name} to cart`)}>\n                  Add to Cart\n                </Button>\n              </CardFooter>\n            </Card>\n          ))}\n        </div>\n      )}\n    </section>\n    <section>\n      <h2>Call to Action</h2>\n      <Button variant=\"contained\" color=\"primary\" onClick={() => toast(\"Thank you for visiting!\")}>\n        Visit Us Today!\n      </Button>\n    </section>\n  </main>\n  <footer>\n    <p>&copy; 2023 Restaurant Name. All rights reserved.</p>\n  </footer>\n</QWEN_BODY>\n```",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 45832595333,
+  "load_duration": 5647876375,
+  "prompt_eval_count": 203,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 1759048000,
+  "eval_count": 443,
+  "eval_duration": 38409008000
+}

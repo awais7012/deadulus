@@ -6,15 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export interface CatalogueItem {
-  id: string | number;
-  name: string;
-  description?: string;
-  category?: string;
-  price: number;
-  currency?: string;
-  imageUrl?: string | null;
-}
+import type { Product } from "@/lib/contracts/products";
+
+export type CatalogueItem = Product;
 
 export interface ProductCatalogueProps {
   items: CatalogueItem[];

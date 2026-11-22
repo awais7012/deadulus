@@ -29,6 +29,9 @@ SHA-256 in `docs/isolation-check.txt`.
   See `docs/GATE-C-REPORT.md`. Run `bash scripts/gateC.sh`.
 - **Gate D — first Qwen TSX composition: run complete — negative result (0/2 arms built).** See
   `docs/GATE-D-REPORT.md`. Reproduce with `bash scripts/gateD.sh`.
+- **Gate D.1 — constrained composition: run complete — negative on the frozen criterion (0/2 built),
+  but D1-B composed the verified components correctly.** See `docs/GATE-D1-REPORT.md` and
+  `experiments/gate-d1/PRE_REGISTRATION.md`. Reproduce with `bash scripts/gateD1.sh`.
 
 ## Layout
 

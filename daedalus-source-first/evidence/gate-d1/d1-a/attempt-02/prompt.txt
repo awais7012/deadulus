@@ -1,0 +1,88 @@
+<|im_start|>system
+You are a senior React engineer. Return only the requested JSX body.
+<|im_end|>
+<|im_start|>user
+Build a premium responsive restaurant website with a beautiful product menu, animated call-to-action, clean navigation, product descriptions and a working MySQL-backed catalogue API.
+
+Write ONLY the JSX body that goes where the QWEN_BODY markers are.
+Do not write imports, an export, or a function declaration.
+
+Available bindings:
+- catalogue: { items: Product[]; status: "loading" | "ready" | "error"; error: string | null; reload: () => void }
+- Product: { id: number; name: string; description: string; category: string; price: number; currency: string; imageUrl: string | null }
+- toast(message: string)
+- Link, Button, Badge, Input, Skeleton, Alert/AlertTitle/AlertDescription, Card/CardHeader/CardTitle/CardContent/CardFooter
+Return the body inside a single ```tsx code fence.
+
+Your previous attempt failed:
+src/components/generated/Generated.tsx(16,2): error TS2304: Cannot find name 'QWEN_BODY'.
+src/components/generated/Generated.tsx(31,19): error TS2322: Type '{ variant: string; width: string; height: number; }' is not assignable to type 'IntrinsicAttributes & HTMLAttributes<HTMLDivElement>'.
+src/components/generated/Generated.tsx(34,16): error TS2322: Type '{ children: Element[]; severity: string; }' is not assignable to type 'IntrinsicAttributes & HTMLAttributes<HTMLDivElement> & VariantProps<(props?: (ConfigVariants<{ variant: { default: string; destructive: string; }; }> & ClassProp) | undefined) => string> & RefAttributes<...>'.
+src/components/generated/Generated.tsx(45,18): error TS2552: Cannot find name 'CardSubtitle'. Did you mean 'CardTitle'?
+src/components/generated/Generated.tsx(45,48): error TS2552: Cannot find name 'CardSubtitle'. Did you mean 'CardTitle'?
+src/components/generated/Generated.tsx(64,15): error TS2322: Type '"contained"' is not assignable to type '"default" | "destructive" | "link" | "secondary" | "outline" | "ghost" | null | undefined'.
+src/components/generated/Generated.tsx(72,3): error TS2304: Cannot find name 'QWEN_BODY'.
+
+Return the full corrected JSX body in one ```tsx fence.
+
+Previous body:
+```tsx
+<QWEN_BODY>
+  <header>
+    <nav>
+      <ul>
+        <li><Link to="/">Home</Link></li>
+        <li><Link to="/menu">Menu</Link></li>
+        <li><Link to="/about">About</Link></li>
+        <li><Link to="/contact">Contact</Link></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h1>Our Menu</h1>
+      {catalogue.status === "loading" && (
+        <Skeleton variant="rectangular" width="100%" height={200} />
+      )}
+      {catalogue.status === "error" && (
+        <Alert severity="error">
+          <AlertTitle>Error</AlertTitle>
+          <AlertDescription>{catalogue.error}</AlertDescription>
+        </Alert>
+      )}
+      {catalogue.status === "ready" && (
+        <div>
+          {catalogue.items.map(item => (
+            <Card key={item.id}>
+              <CardHeader>
+                <CardTitle>{item.name}</CardTitle>
+                <CardSubtitle>{item.category}</CardSubtitle>
+              </CardHeader>
+              <CardContent>
+                <img src={item.imageUrl || "/default-image.jpg"} alt={item.name} />
+                <p>{item.description}</p>
+                <p>{item.currency}{item.price}</p>
+              </CardContent>
+              <CardFooter>
+                <Button onClick={() => toast(`Added ${item.name} to cart`)}>
+                  Add to Cart
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      )}
+    </section>
+    <section>
+      <h2>Call to Action</h2>
+      <Button variant="contained" color="primary" onClick={() => toast("Thank you for visiting!")}>
+        Visit Us Today!
+      </Button>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2023 Restaurant Name. All rights reserved.</p>
+  </footer>
+</QWEN_BODY>
+```<|im_end|>
+<|im_start|>assistant

@@ -1,0 +1,70 @@
+<|im_start|>system
+You are a senior React engineer. Return only the requested JSX body.
+<|im_end|>
+<|im_start|>user
+Build a premium responsive restaurant website with a beautiful product menu, animated call-to-action, clean navigation, product descriptions and a working MySQL-backed catalogue API.
+
+Write ONLY the JSX body that goes where the QWEN_BODY markers are.
+Do not write imports, an export, or a function declaration.
+
+Available bindings:
+- catalogue: { items: Product[]; status: "loading" | "ready" | "error"; error: string | null; reload: () => void }
+- Product: { id: number; name: string; description: string; category: string; price: number; currency: string; imageUrl: string | null }
+- toast(message: string)
+- Link, Button, Badge, Input, Skeleton, Alert/AlertTitle/AlertDescription, Card/CardHeader/CardTitle/CardContent/CardFooter
+- <ProductCatalogue items status error onAdd onRetry /> and <MagneticButton onClick>...</MagneticButton>
+Return the body inside a single ```tsx code fence.
+
+Your previous attempt failed:
+src/components/generated/Generated.tsx(18,2): error TS2304: Cannot find name 'QWEN_BODY'.
+src/components/generated/Generated.tsx(36,52): error TS2322: Type '{ count: number; }' is not assignable to type 'IntrinsicAttributes & HTMLAttributes<HTMLDivElement>'.
+src/components/generated/Generated.tsx(38,16): error TS2322: Type '{ children: Element[]; severity: string; }' is not assignable to type 'IntrinsicAttributes & HTMLAttributes<HTMLDivElement> & VariantProps<(props?: (ConfigVariants<{ variant: { default: string; destructive: string; }; }> & ClassProp) | undefined) => string> & RefAttributes<...>'.
+src/components/generated/Generated.tsx(58,3): error TS2304: Cannot find name 'QWEN_BODY'.
+
+Return the full corrected JSX body in one ```tsx fence.
+
+Previous body:
+```tsx
+<QWEN_BODY>
+  <header>
+    <nav>
+      <ul>
+        <li><Link to="/">Home</Link></li>
+        <li><Link to="/menu">Menu</Link></li>
+        <li><Link to="/about">About</Link></li>
+        <li><Link to="/contact">Contact</Link></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h1>Welcome to Our Restaurant</h1>
+      <MagneticButton onClick={() => toast("Order now!")}>Order Now</MagneticButton>
+    </section>
+    <section>
+      <h2>Product Menu</h2>
+      {catalogue.status === "loading" && <Skeleton count={4} />}
+      {catalogue.status === "error" && (
+        <Alert severity="error">
+          <AlertTitle>Error</AlertTitle>
+          <AlertDescription>{catalogue.error}</AlertDescription>
+          <Button onClick={catalogue.reload}>Retry</Button>
+        </Alert>
+      )}
+      {catalogue.status === "ready" && (
+        <ProductCatalogue
+          items={catalogue.items}
+          status={catalogue.status}
+          error={catalogue.error}
+          onAdd={(product) => toast(`${product.name} added to cart!`)}
+          onRetry={catalogue.reload}
+        />
+      )}
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2023 Restaurant Name. All rights reserved.</p>
+  </footer>
+</QWEN_BODY>
+```<|im_end|>
+<|im_start|>assistant

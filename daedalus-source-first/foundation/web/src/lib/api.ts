@@ -1,3 +1,4 @@
+import { parseProducts, type Product } from "@/lib/contracts/products";
 import type { AuthUser, RecordInput, RecordRow, Site } from "@/lib/types";
 
 export class ApiError extends Error {
@@ -45,7 +46,7 @@ export const api = {
   remove: (id: number, revision: number) =>
     request<null>("DELETE", `/api/manage/${id}`, { revision }),
 
-  products: () => request<unknown>("GET", "/api/products"),
+  products: async (): Promise<Product[]> => parseProducts(await request<unknown>("GET", "/api/products")),
   metrics: () => request<unknown>("GET", "/api/metrics"),
   chat: () => request<unknown>("GET", "/api/chat"),
   sendChat: (text: string) => request<unknown>("POST", "/api/chat", { text }),

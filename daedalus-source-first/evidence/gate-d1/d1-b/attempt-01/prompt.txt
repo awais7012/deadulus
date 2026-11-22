@@ -1,0 +1,17 @@
+<|im_start|>system
+You are a senior React engineer. Return only the requested JSX body.
+<|im_end|>
+<|im_start|>user
+Build a premium responsive restaurant website with a beautiful product menu, animated call-to-action, clean navigation, product descriptions and a working MySQL-backed catalogue API.
+
+Write ONLY the JSX body that goes where the QWEN_BODY markers are.
+Do not write imports, an export, or a function declaration.
+
+Available bindings:
+- catalogue: { items: Product[]; status: "loading" | "ready" | "error"; error: string | null; reload: () => void }
+- Product: { id: number; name: string; description: string; category: string; price: number; currency: string; imageUrl: string | null }
+- toast(message: string)
+- Link, Button, Badge, Input, Skeleton, Alert/AlertTitle/AlertDescription, Card/CardHeader/CardTitle/CardContent/CardFooter
+- <ProductCatalogue items status error onAdd onRetry /> and <MagneticButton onClick>...</MagneticButton>
+Return the body inside a single ```tsx code fence.<|im_end|>
+<|im_start|>assistant

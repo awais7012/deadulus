@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "created_at": "2026-11-22T14:27:56.84959Z",
+  "response": "```tsx\n<QWEN_BODY>\n  <header>\n    <nav>\n      <ul>\n        <li><Link to=\"/\">Home</Link></li>\n        <li><Link to=\"/menu\">Menu</Link></li>\n        <li><Link to=\"/about\">About</Link></li>\n        <li><Link to=\"/contact\">Contact</Link></li>\n      </ul>\n    </nav>\n  </header>\n  <main>\n    <section>\n      <h1>Welcome to Our Restaurant</h1>\n      <MagneticButton onClick={() => toast(\"Order now!\")}>Order Now</MagneticButton>\n    </section>\n    <section>\n      <h2>Product Menu</h2>\n      {catalogue.status === \"loading\" && <Skeleton count={4} />}\n      {catalogue.status === \"error\" && (\n        <Alert severity=\"error\">\n          <AlertTitle>Error</AlertTitle>\n          <AlertDescription>{catalogue.error}</AlertDescription>\n          <Button onClick={catalogue.reload}>Retry</Button>\n        </Alert>\n      )}\n      {catalogue.status === \"ready\" && (\n        <ProductCatalogue\n          items={catalogue.items}\n          status={catalogue.status}\n          error={catalogue.error}\n          onAdd={(product) => toast(`${product.name} added to cart!`)}\n          onRetry={catalogue.reload}\n        />\n      )}\n    </section>\n  </main>\n  <footer>\n    <p>&copy; 2023 Restaurant Name. All rights reserved.</p>\n  </footer>\n</QWEN_BODY>\n```",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 39372353041,
+  "load_duration": 6733875,
+  "prompt_eval_count": 775,
+  "prompt_eval_cached_count": 222,
+  "prompt_eval_duration": 5847376000,
+  "eval_count": 337,
+  "eval_duration": 33499192000
+}
