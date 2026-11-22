@@ -1,0 +1,30 @@
+{
+  "mode": "live",
+  "browser": "156.0.8078.4",
+  "checks": [
+    "dish orbit renders and gsap initialises",
+    "live data: 5 plates from /api/products (MySQL)",
+    "arc band path drawn",
+    "plate images present",
+    "keyboard steps to the next dish",
+    "side pager jumps to a dish",
+    "thumbnail strip jumps to a dish",
+    "overview/ingredients tabs toggle the card",
+    "page scroll changes the dish (2 -> 1)",
+    "375: renders, no overflow, screenshot",
+    "768: renders, no overflow, screenshot",
+    "1280: renders, no overflow, screenshot",
+    "reduced motion still changes the dish (instant)",
+    "no unexpected console errors or page exceptions"
+  ],
+  "screenshots": [
+    "live-dish-orbit-carousel-375.png",
+    "live-dish-orbit-carousel-768.png",
+    "live-dish-orbit-carousel-1280.png"
+  ],
+  "canonicalFiles": {
+    "foundation/web/src/components/blocks/dish-orbit-carousel/adapter.ts": "32d577e4adb1bb898ecf1e6d241cb341f7551b752f9a3db4ae08ef6d30c0ab97",
+    "foundation/web/src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx": "8d2fe824ff79601ddf6d09729a5df40e52ef79994f1252c68cd1260422661ba8"
+  },
+  "databaseVerified": true
+}

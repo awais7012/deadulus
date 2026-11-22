@@ -3,6 +3,8 @@ import { ProductDetail, type DetailItem } from "@/components/blocks/product-deta
 import { toDetailItem } from "@/components/blocks/product-detail/adapter";
 import { SushiConveyorMenu } from "@/components/blocks/sushi-conveyor/sushi-conveyor-menu";
 import { toConveyorDishes } from "@/components/blocks/sushi-conveyor/adapter";
+import { DishOrbitCarousel } from "@/components/blocks/dish-orbit-carousel/dish-orbit-carousel";
+import { toOrbitDishes } from "@/components/blocks/dish-orbit-carousel/adapter";
 import { SendMessageDemo } from "./SendMessageDemo";
 import { AnalyticsMetrics } from "@/components/blocks/analytics-metrics";
 import { ChatThread } from "@/components/blocks/chat-thread";
@@ -22,6 +24,10 @@ export function Lab() {
   const chat = useChatThread();
   const dishes = useMemo(
     () => (catalogue.status === "ready" ? toConveyorDishes(catalogue.items) : []),
+    [catalogue.status, catalogue.items],
+  );
+  const orbitDishes = useMemo(
+    () => (catalogue.status === "ready" ? toOrbitDishes(catalogue.items.slice(0, 5)) : []),
     [catalogue.status, catalogue.items],
   );
 
@@ -135,6 +141,26 @@ export function Lab() {
               setPlates((count) => count + 1);
               toast.success(`Added ${dish.name}`);
             }}
+          />
+        )}
+      </section>
+
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xl font-semibold tracking-tight">Dish orbit carousel</h2>
+          <span data-orbit-count className="rounded-full border border-border px-3 py-1 text-sm tabular-nums text-muted-foreground">
+            {orbitDishes.length} dishes
+          </span>
+        </div>
+        {catalogue.status === "error" ? (
+          <p role="alert" className="text-sm text-destructive">{catalogue.error}</p>
+        ) : catalogue.status === "loading" ? (
+          <Skeleton className="h-[28rem] w-full" />
+        ) : (
+          <DishOrbitCarousel
+            dishes={orbitDishes}
+            height="100svh"
+            onOrder={(dish) => toast.success(`Ordered ${dish.title} ${dish.subtitle}`)}
           />
         )}
       </section>

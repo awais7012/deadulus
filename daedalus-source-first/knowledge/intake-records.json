@@ -94,5 +94,24 @@
     ],
     "verification": "The conveyor tier rings resolved and rendered in Chromium only after the tokens were added; other blocks were unaffected.",
     "provenance": "experimentally-verified"
+  },
+  {
+    "id": "K-GSAP-SPLIT",
+    "kind": "performance",
+    "title": "Load gsap and ScrollTrigger by dynamic import inside scroll-driven blocks",
+    "body": "Scroll-driven blocks pull in a large animation runtime; import it lazily and gate on a ready flag.",
+    "applicability": "An imported block needs gsap and a plugin such as ScrollTrigger.",
+    "symptoms": "A block either adds tens of KB to the entry chunk or renders before its plugin is registered and mis-measures.",
+    "cause": "A static import loads the runtime for every visitor and can run before the plugin registers.",
+    "diagnosis": "Inspect the build output for a separate gsap chunk; log the ready flag before creating triggers.",
+    "implementation": "await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]), register the plugin, then set an animationReady state that gates the effects.",
+    "example": "Promise.all([import(\"gsap\"), import(\"gsap/ScrollTrigger\")]).then(([g, s]) => { g.gsap.registerPlugin(s.ScrollTrigger); setAnimationReady(true) })",
+    "source": "foundation/web/src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx",
+    "related": [
+      "block.dish-orbit-carousel",
+      "K-INTAKE-BIND"
+    ],
+    "verification": "Vite emitted gsap and ScrollTrigger as separate chunks, and the Chromium run waited on the drawn arc path before asserting the dish changed.",
+    "provenance": "experimentally-verified"
   }
 ]

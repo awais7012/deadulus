@@ -1,0 +1,167 @@
+{
+  "version": "1.0.0",
+  "symbol": "DishOrbitCarousel",
+  "entry": "dish-orbit-carousel.tsx",
+  "sourceEntry": "dish-orbit-carousel.tsx",
+  "name": "Dish Orbit Carousel",
+  "category": "carousel",
+  "summary": "A scroll-pinned kitchen display: the plated dish sits left, the next swings in over a wide orbit as the page scrolls, a pastel arc turns and morphs to the dish colour, the two-weight title wipes out and in, and a thumbnail strip, side pager, arrow keys and swipes jump between dishes.",
+  "design": [
+    "editorial",
+    "full-viewport",
+    "scroll-driven",
+    "data-driven",
+    "reduced-motion-aware"
+  ],
+  "license": "Workspace owner supplied by cloning github.com/awais7012/screenshot-perfect for local research. No upstream LICENSE file; separate redistribution rights unconfirmed.",
+  "permittedUse": "local-research",
+  "attribution": "Cloned from https://github.com/awais7012/screenshot-perfect at commit 912df4d9c799ea613d4935b44eb83f073329a17e (2026-11-22), path src/components/ui/dish-orbit-carousel.tsx. Original source sha256 425b5ce0bf4cb1b33c800e72d194a8c2391f21751af54d9480f0259849d99c88. Embedded Outfit font is OFL 1.1.",
+  "sourceApp": "github-awais7012-screenshot-perfect",
+  "capabilities": [
+    "scroll-pinned-stage",
+    "orbit-plate-swap",
+    "two-weight-title-wipe",
+    "morphing-arc-band",
+    "thumbnail-strip",
+    "side-pager",
+    "keyboard-and-swipe-nav",
+    "tabbed-detail-card",
+    "reduced-motion-aware"
+  ],
+  "suitableFor": [
+    "restaurant or menu hero sections",
+    "feature showreels that should feel physical",
+    "catalogue spotlights driven by an API",
+    "premium editorial landing pages"
+  ],
+  "unsuitableFor": [
+    "dense data tables",
+    "long-form reading pages",
+    "pages with their own inner scroll container"
+  ],
+  "primitives": [],
+  "themeTokens": [
+    "--color-background",
+    "--color-foreground",
+    "--color-primary",
+    "--color-muted-foreground"
+  ],
+  "apis": [],
+  "adapters": [
+    "toOrbitDishes"
+  ],
+  "events": [
+    {
+      "name": "onPlay",
+      "payload": "Dish, index"
+    },
+    {
+      "name": "onOrder",
+      "payload": "Dish, index"
+    },
+    {
+      "name": "onChange",
+      "payload": "index"
+    }
+  ],
+  "limitations": [
+    "Requires gsap and its ScrollTrigger plugin (loaded by dynamic import); nothing renders until they resolve.",
+    "Pins to the page's document scroll, so the host page must scroll the window — not an inner scroll container.",
+    "height must be a definite length; percentages collapse. It is one full viewport tall and reserves scroll = height * (1 + steps * 0.7).",
+    "Ships an embedded Outfit variable font by default (OFL 1.1); pass fontSrc={null} to use the host font.",
+    "Under prefers-reduced-motion the swap is instant (no orbit, wipe or arc morph), but scroll still changes the dish."
+  ],
+  "id": "block.dish-orbit-carousel",
+  "status": "pending-verification",
+  "sourcePath": "registry/releases/block.dish-orbit-carousel/1.0.0/original/dish-orbit-carousel.tsx",
+  "canonicalPath": "registry/releases/block.dish-orbit-carousel/1.0.0/canonical/dish-orbit-carousel.tsx",
+  "runtimePath": "foundation/web/src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx",
+  "files": [
+    {
+      "role": "source",
+      "path": "registry/releases/block.dish-orbit-carousel/1.0.0/original/demo.tsx",
+      "sha256": "dd25beee2a0c042013cdb72e5a63147f2d2b22bc80423c1763520580cdd81493"
+    },
+    {
+      "role": "source",
+      "path": "registry/releases/block.dish-orbit-carousel/1.0.0/original/dish-orbit-carousel.tsx",
+      "sha256": "425b5ce0bf4cb1b33c800e72d194a8c2391f21751af54d9480f0259849d99c88"
+    },
+    {
+      "role": "canonical",
+      "path": "registry/releases/block.dish-orbit-carousel/1.0.0/canonical/adapter.ts",
+      "sha256": "32d577e4adb1bb898ecf1e6d241cb341f7551b752f9a3db4ae08ef6d30c0ab97"
+    },
+    {
+      "role": "canonical",
+      "path": "registry/releases/block.dish-orbit-carousel/1.0.0/canonical/dish-orbit-carousel.tsx",
+      "sha256": "8d2fe824ff79601ddf6d09729a5df40e52ef79994f1252c68cd1260422661ba8"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "gsap",
+      "version": "3.15.1"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    }
+  ],
+  "props": [
+    {
+      "name": "dishes",
+      "required": true,
+      "type": "Dish[]"
+    },
+    {
+      "name": "height",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "backdrop",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loop",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "fontSrc",
+      "required": false,
+      "type": "string | null | undefined"
+    },
+    {
+      "name": "onPlay",
+      "required": false,
+      "type": "((dish: Dish, index: number) => void) | undefined"
+    },
+    {
+      "name": "onOrder",
+      "required": false,
+      "type": "((dish: Dish, index: number) => void) | undefined"
+    },
+    {
+      "name": "onChange",
+      "required": false,
+      "type": "((index: number) => void) | undefined"
+    },
+    {
+      "name": "className",
+      "required": false,
+      "type": "string | undefined"
+    }
+  ],
+  "contract": "registry/releases/block.dish-orbit-carousel/1.0.0/contract.json",
+  "recipe": "registry/releases/block.dish-orbit-carousel/1.0.0/integration.md",
+  "documentation": "registry/releases/block.dish-orbit-carousel/1.0.0/README.md",
+  "provenance": {
+    "original": "workspace-owner-supplied",
+    "canonical": "Codex-adapted",
+    "contract": "TypeScript compiler",
+    "instance": "deterministic copy"
+  }
+}

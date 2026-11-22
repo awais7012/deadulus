@@ -1,0 +1,153 @@
+{
+  "compiler": "5.8.3",
+  "symbol": "DishOrbitCarousel",
+  "importPath": "@/components/blocks/dish-orbit-carousel/dish-orbit-carousel",
+  "signatures": [
+    {
+      "signature": "({ dishes, height, backdrop, loop, fontSrc, onPlay, onOrder, onChange, className, }: DishOrbitCarouselProps): import(\"@types/react/jsx-runtime\").JSX.Element",
+      "props": [
+        {
+          "name": "dishes",
+          "required": true,
+          "type": "Dish[]"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "backdrop",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "loop",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "fontSrc",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "onPlay",
+          "required": false,
+          "type": "((dish: Dish, index: number) => void) | undefined"
+        },
+        {
+          "name": "onOrder",
+          "required": false,
+          "type": "((dish: Dish, index: number) => void) | undefined"
+        },
+        {
+          "name": "onChange",
+          "required": false,
+          "type": "((index: number) => void) | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ]
+    }
+  ],
+  "declarations": {
+    "src/components/blocks/dish-orbit-carousel/adapter.ts#DishRow": "export interface DishRow extends Product {\n  chef?: string;\n  kitchen?: string;\n  rating?: number;\n  likes?: number;\n  accent?: string;\n  ingredients?: string[];\n  eyebrow?: string;\n}",
+    "src/components/blocks/dish-orbit-carousel/adapter.ts#DishOrbitOptions": "export interface DishOrbitOptions {\n  /** Image used when a row has no photo. Defaults to the bundled neutral plate. */\n  imageFallback?: string;\n  /** Band/badge colours cycled per row when a row has no `accent`. */\n  accentPalette?: string[];\n  defaultChef?: string;\n  defaultRating?: number;\n}",
+    "src/lib/contracts/products.ts#Product": "export interface Product {\n  id: number | string;\n  name: string;\n  description?: string;\n  category?: string;\n  price: number;\n  currency?: string;\n  imageUrl?: string | null;\n}",
+    "src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx#GsapApi": "type GsapApi = typeof import(\"gsap\").gsap",
+    "src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx#ScrollTriggerApi": "type ScrollTriggerApi = typeof import(\"gsap/ScrollTrigger\").ScrollTrigger",
+    "src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx#ScrollTriggerHandle": "type ScrollTriggerHandle = ReturnType<ScrollTriggerApi[\"create\"]>",
+    "src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx#TimelineHandle": "type TimelineHandle = ReturnType<GsapApi[\"timeline\"]>",
+    "src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx#Dish": "export type Dish = {\n  /** The thin first title line, e.g. \"Char grill\". */\n  title: string\n  /** The heavy second title line, e.g. \"Ribeye\". */\n  subtitle: string\n  /** Plate photo, ideally a top-down cut-out (transparent PNG/WebP), square. */\n  image: string\n  alt?: string\n  /** Small line above the title. Defaults to \"#n Most loved dish\". */\n  eyebrow?: string\n  /** Two-line label under the thumbnail. Defaults to title + subtitle. */\n  label?: string\n  rating: number\n  chef: string\n  /** Kitchen or restaurant, under the chef's name. */\n  kitchen?: string\n  description: string\n  likes: number\n  ingredients?: string[]\n  /** Badge and band colour: hex or rgb(), so the band can morph between dishes. */\n  accent: string\n}",
+    "src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx#DishOrbitCarouselProps": "export type DishOrbitCarouselProps = {\n  dishes: Dish[]\n  /** Root height. A definite length: percentages collapse on a host page. */\n  height?: string\n  /** Optional photo behind the display, e.g. a kitchen wall. Washed by the theme background. */\n  backdrop?: string\n  /** Scroll on forever: past the last dish comes the first again, and up from the first, the last. */\n  loop?: boolean\n  /** Embedded display face (Outfit, OFL). Pass null to use the host's font. */\n  fontSrc?: string | null\n  onPlay?: (dish: Dish, index: number) => void\n  onOrder?: (dish: Dish, index: number) => void\n  onChange?: (index: number) => void\n  className?: string\n}"
+  },
+  "modules": {
+    "src/components/blocks/dish-orbit-carousel/adapter.ts": {
+      "exports": [
+        "DishOrbitOptions",
+        "DishRow",
+        "splitTitle",
+        "toOrbitDishes"
+      ],
+      "imports": [
+        {
+          "name": "@/lib/contracts/products",
+          "path": "src/lib/contracts/products.ts"
+        },
+        {
+          "name": "@/lib/contracts/products",
+          "path": "src/lib/contracts/products.ts"
+        },
+        {
+          "name": "./dish-orbit-carousel",
+          "path": "src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx"
+        }
+      ],
+      "sha256": "32d577e4adb1bb898ecf1e6d241cb341f7551b752f9a3db4ae08ef6d30c0ab97"
+    },
+    "src/lib/contracts/products.ts": {
+      "exports": [
+        "AdapterError",
+        "Product",
+        "parseProducts"
+      ],
+      "imports": [],
+      "sha256": "1eaa2b3e7a0ff369c2bad534f55093a7c1c83fea72a3b86ef1696f7437cecb27"
+    },
+    "src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx": {
+      "exports": [
+        "ARC_REST",
+        "ARC_SWEEP",
+        "Dish",
+        "DishOrbitCarousel",
+        "DishOrbitCarouselProps",
+        "arcPath",
+        "arcRest",
+        "default",
+        "fitSize",
+        "scrollSteps",
+        "segmentFor",
+        "stepDirection",
+        "stripStart",
+        "wrapIndex"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "gsap",
+          "package": "gsap"
+        },
+        {
+          "name": "gsap/ScrollTrigger",
+          "package": "gsap/ScrollTrigger"
+        },
+        {
+          "name": "gsap",
+          "package": "gsap"
+        },
+        {
+          "name": "gsap/ScrollTrigger",
+          "package": "gsap/ScrollTrigger"
+        }
+      ],
+      "sha256": "8d2fe824ff79601ddf6d09729a5df40e52ef79994f1252c68cd1260422661ba8"
+    }
+  },
+  "dependencies": [
+    {
+      "package": "gsap",
+      "version": "3.15.1"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    }
+  ]
+}
