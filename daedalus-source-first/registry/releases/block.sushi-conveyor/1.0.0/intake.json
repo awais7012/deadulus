@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "symbol": "SushiConveyorMenu",
+  "entry": "sushi-conveyor-menu.tsx",
+  "sourceEntry": "sushi-conveyor-menu.tsx",
+  "name": "Sushi Conveyor Menu",
+  "category": "carousel",
+  "summary": "A kaiten sushi belt drawn in SVG and DOM: plates ride a stadium loop with perspective, hover stops the belt and lifts a plate, drag or flick spins it, and picking a plate opens a dish dialog with an add-to-order action.",
+  "design": ["editorial", "playful", "data-driven", "pointer-driven", "reduced-motion-aware"],
+  "license": "Workspace owner supplied in chat for local research. Separate upstream redistribution rights unconfirmed.",
+  "permittedUse": "local-research",
+  "attribution": "User-supplied in chat (continuation bundle, original filename sushi-conveyor-menu.tsx). Original source sha256 bcc4e5b20e370ba8dd913b5180b1d05ad62d7185f6714be8832327f4ee4016aa.",
+  "sourceApp": "user-supplied-chat",
+  "capabilities": [
+    "data-driven-plate-belt",
+    "animated-conveyor-loop",
+    "hover-lift-and-caption",
+    "drag-and-flick-inertia",
+    "plate-dialog-with-add",
+    "keyboard-roving-plates",
+    "reduced-motion-aware"
+  ],
+  "suitableFor": [
+    "restaurant or food menu sections",
+    "product carousels that should feel physical",
+    "menu or catalogue showcase driven by an API",
+    "interactive editorial features"
+  ],
+  "unsuitableFor": ["dense data tables", "long text reading surfaces", "high-frequency repeated actions"],
+  "primitives": [],
+  "themeTokens": [
+    "--foreground",
+    "--background",
+    "--muted-foreground",
+    "--card",
+    "--card-foreground",
+    "--border",
+    "--ring",
+    "--chart-1",
+    "--chart-2",
+    "--chart-3",
+    "--chart-4",
+    "--chart-5"
+  ],
+  "apis": [],
+  "adapters": ["toConveyorDishes"],
+  "events": [
+    { "name": "onAdd", "payload": "ConveyorDish" },
+    { "name": "onActiveChange", "payload": "number | null" },
+    { "name": "onOpenChange", "payload": "number | null" },
+    { "name": "onPausedChange", "payload": "boolean" }
+  ],
+  "limitations": [
+    "Runs a requestAnimationFrame loop while the belt moves or a plate springs; it pauses when off-screen or when the tab is hidden.",
+    "Requires the shadcn chart colour tokens (--chart-1..5) for the price-tier plate rings; they are provided by the foundation.",
+    "Plates are placed by DOM transforms derived from a measured stage, so the container must have a determinate width.",
+    "Under prefers-reduced-motion the belt holds still and autoplay is disabled; plates change in place."
+  ]
+}

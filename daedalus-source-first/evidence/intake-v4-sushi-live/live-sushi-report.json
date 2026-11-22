@@ -1,0 +1,29 @@
+{
+  "mode": "live",
+  "browser": "156.0.8078.4",
+  "checks": [
+    "sushi conveyor section renders",
+    "live data: 6 plates match /api/products (MySQL)",
+    "belt geometry drawn (12 paths)",
+    "keyboard lift + caption (Wide serving bowl \u00b7 $54.00)",
+    "dish dialog opens (Wide serving bowl)",
+    "Escape closes the dish dialog",
+    "add to order increments the counter (1 plate ordered)",
+    "pointer drag moves the belt",
+    "375: renders, no overflow, screenshot",
+    "768: renders, no overflow, screenshot",
+    "1280: renders, no overflow, screenshot",
+    "reduced motion holds the belt still",
+    "no unexpected console errors or page exceptions"
+  ],
+  "screenshots": [
+    "live-sushi-conveyor-375.png",
+    "live-sushi-conveyor-768.png",
+    "live-sushi-conveyor-1280.png"
+  ],
+  "canonicalFiles": {
+    "foundation/web/src/components/blocks/sushi-conveyor/adapter.ts": "a88e52c2b9ba34501bfc565999cd4727bb99db713cbde3782696f4111090a545",
+    "foundation/web/src/components/blocks/sushi-conveyor/sushi-conveyor-menu.tsx": "2a0807582be303cf8feb59abd984758f89e6fa2d488c67ad23aa7977cb547197"
+  },
+  "databaseVerified": true
+}

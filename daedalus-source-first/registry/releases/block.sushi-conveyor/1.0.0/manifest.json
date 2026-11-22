@@ -1,0 +1,1611 @@
+{
+  "version": "1.0.0",
+  "symbol": "SushiConveyorMenu",
+  "entry": "sushi-conveyor-menu.tsx",
+  "sourceEntry": "sushi-conveyor-menu.tsx",
+  "name": "Sushi Conveyor Menu",
+  "category": "carousel",
+  "summary": "A kaiten sushi belt drawn in SVG and DOM: plates ride a stadium loop with perspective, hover stops the belt and lifts a plate, drag or flick spins it, and picking a plate opens a dish dialog with an add-to-order action.",
+  "design": [
+    "editorial",
+    "playful",
+    "data-driven",
+    "pointer-driven",
+    "reduced-motion-aware"
+  ],
+  "license": "Workspace owner supplied in chat for local research. Separate upstream redistribution rights unconfirmed.",
+  "permittedUse": "local-research",
+  "attribution": "User-supplied in chat (continuation bundle, original filename sushi-conveyor-menu.tsx). Original source sha256 bcc4e5b20e370ba8dd913b5180b1d05ad62d7185f6714be8832327f4ee4016aa.",
+  "sourceApp": "user-supplied-chat",
+  "capabilities": [
+    "data-driven-plate-belt",
+    "animated-conveyor-loop",
+    "hover-lift-and-caption",
+    "drag-and-flick-inertia",
+    "plate-dialog-with-add",
+    "keyboard-roving-plates",
+    "reduced-motion-aware"
+  ],
+  "suitableFor": [
+    "restaurant or food menu sections",
+    "product carousels that should feel physical",
+    "menu or catalogue showcase driven by an API",
+    "interactive editorial features"
+  ],
+  "unsuitableFor": [
+    "dense data tables",
+    "long text reading surfaces",
+    "high-frequency repeated actions"
+  ],
+  "primitives": [],
+  "themeTokens": [
+    "--foreground",
+    "--background",
+    "--muted-foreground",
+    "--card",
+    "--card-foreground",
+    "--border",
+    "--ring",
+    "--chart-1",
+    "--chart-2",
+    "--chart-3",
+    "--chart-4",
+    "--chart-5"
+  ],
+  "apis": [],
+  "adapters": [
+    "toConveyorDishes"
+  ],
+  "events": [
+    {
+      "name": "onAdd",
+      "payload": "ConveyorDish"
+    },
+    {
+      "name": "onActiveChange",
+      "payload": "number | null"
+    },
+    {
+      "name": "onOpenChange",
+      "payload": "number | null"
+    },
+    {
+      "name": "onPausedChange",
+      "payload": "boolean"
+    }
+  ],
+  "limitations": [
+    "Runs a requestAnimationFrame loop while the belt moves or a plate springs; it pauses when off-screen or when the tab is hidden.",
+    "Requires the shadcn chart colour tokens (--chart-1..5) for the price-tier plate rings; they are provided by the foundation.",
+    "Plates are placed by DOM transforms derived from a measured stage, so the container must have a determinate width.",
+    "Under prefers-reduced-motion the belt holds still and autoplay is disabled; plates change in place."
+  ],
+  "id": "block.sushi-conveyor",
+  "status": "pending-verification",
+  "sourcePath": "registry/releases/block.sushi-conveyor/1.0.0/original/sushi-conveyor-menu.tsx",
+  "canonicalPath": "registry/releases/block.sushi-conveyor/1.0.0/canonical/sushi-conveyor-menu.tsx",
+  "runtimePath": "foundation/web/src/components/blocks/sushi-conveyor/sushi-conveyor-menu.tsx",
+  "files": [
+    {
+      "role": "source",
+      "path": "registry/releases/block.sushi-conveyor/1.0.0/original/demo.tsx",
+      "sha256": "9a70d30d3ca58758689ded3e6e898bccd7df84947183c85d1bd9aa68dd9f04b2"
+    },
+    {
+      "role": "source",
+      "path": "registry/releases/block.sushi-conveyor/1.0.0/original/sushi-conveyor-menu.tsx",
+      "sha256": "bcc4e5b20e370ba8dd913b5180b1d05ad62d7185f6714be8832327f4ee4016aa"
+    },
+    {
+      "role": "canonical",
+      "path": "registry/releases/block.sushi-conveyor/1.0.0/canonical/adapter.ts",
+      "sha256": "a88e52c2b9ba34501bfc565999cd4727bb99db713cbde3782696f4111090a545"
+    },
+    {
+      "role": "canonical",
+      "path": "registry/releases/block.sushi-conveyor/1.0.0/canonical/sushi-conveyor-menu.tsx",
+      "sha256": "2a0807582be303cf8feb59abd984758f89e6fa2d488c67ad23aa7977cb547197"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "react",
+      "version": "19.2.0"
+    },
+    {
+      "package": "react-dom",
+      "version": "19.2.0"
+    }
+  ],
+  "props": [
+    {
+      "name": "items",
+      "required": true,
+      "type": "ConveyorDish[]"
+    },
+    {
+      "name": "eyebrow",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "heading",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "caption",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "action",
+      "required": false,
+      "type": "React.ReactNode"
+    },
+    {
+      "name": "speed",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "paused",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "onPausedChange",
+      "required": false,
+      "type": "((paused: boolean) => void) | undefined"
+    },
+    {
+      "name": "autoplay",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "interval",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "active",
+      "required": false,
+      "type": "number | null | undefined"
+    },
+    {
+      "name": "onActiveChange",
+      "required": false,
+      "type": "((index: number | null) => void) | undefined"
+    },
+    {
+      "name": "onOpenChange",
+      "required": false,
+      "type": "((index: number | null) => void) | undefined"
+    },
+    {
+      "name": "onAdd",
+      "required": false,
+      "type": "((item: ConveyorDish) => void) | undefined"
+    },
+    {
+      "name": "legend",
+      "required": false,
+      "type": "{ [tier: number]: string; } | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "SushiConveyorMenuLabels | undefined"
+    },
+    {
+      "name": "ref",
+      "required": false,
+      "type": "React.Ref<HTMLElement> | undefined"
+    },
+    {
+      "name": "key",
+      "required": false,
+      "type": "React.Key | null | undefined"
+    },
+    {
+      "name": "defaultChecked",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "defaultValue",
+      "required": false,
+      "type": "string | number | readonly string[] | undefined"
+    },
+    {
+      "name": "suppressContentEditableWarning",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "suppressHydrationWarning",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "accessKey",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "autoCapitalize",
+      "required": false,
+      "type": "\"off\" | \"none\" | (string & {}) | \"on\" | \"sentences\" | \"words\" | \"characters\" | undefined"
+    },
+    {
+      "name": "autoFocus",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "className",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "contentEditable",
+      "required": false,
+      "type": "\"inherit\" | (boolean | \"true\" | \"false\") | \"plaintext-only\" | undefined"
+    },
+    {
+      "name": "contextMenu",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "dir",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "draggable",
+      "required": false,
+      "type": "(boolean | \"true\" | \"false\") | undefined"
+    },
+    {
+      "name": "enterKeyHint",
+      "required": false,
+      "type": "\"search\" | \"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"send\" | undefined"
+    },
+    {
+      "name": "hidden",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "lang",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "nonce",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "slot",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "spellCheck",
+      "required": false,
+      "type": "(boolean | \"true\" | \"false\") | undefined"
+    },
+    {
+      "name": "style",
+      "required": false,
+      "type": "React.CSSProperties | undefined"
+    },
+    {
+      "name": "tabIndex",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "title",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "translate",
+      "required": false,
+      "type": "\"yes\" | \"no\" | undefined"
+    },
+    {
+      "name": "radioGroup",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "role",
+      "required": false,
+      "type": "React.AriaRole | undefined"
+    },
+    {
+      "name": "about",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "content",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "datatype",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "inlist",
+      "required": false,
+      "type": "any"
+    },
+    {
+      "name": "prefix",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "property",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "rel",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "resource",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "rev",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "typeof",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "vocab",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "autoCorrect",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "autoSave",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "color",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "itemProp",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "itemScope",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "itemType",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "itemID",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "itemRef",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "results",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "security",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "unselectable",
+      "required": false,
+      "type": "\"off\" | \"on\" | undefined"
+    },
+    {
+      "name": "popover",
+      "required": false,
+      "type": "\"\" | \"auto\" | \"manual\" | \"hint\" | undefined"
+    },
+    {
+      "name": "popoverTargetAction",
+      "required": false,
+      "type": "\"toggle\" | \"show\" | \"hide\" | undefined"
+    },
+    {
+      "name": "popoverTarget",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "inert",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "inputMode",
+      "required": false,
+      "type": "\"search\" | \"text\" | \"none\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | undefined"
+    },
+    {
+      "name": "is",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "exportparts",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "part",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-activedescendant",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-atomic",
+      "required": false,
+      "type": "(boolean | \"true\" | \"false\") | undefined"
+    },
+    {
+      "name": "aria-autocomplete",
+      "required": false,
+      "type": "\"list\" | \"none\" | \"both\" | \"inline\" | undefined"
+    },
+    {
+      "name": "aria-braillelabel",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-brailleroledescription",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-busy",
+      "required": false,
+      "type": "(boolean | \"true\" | \"false\") | undefined"
+    },
+    {
+      "name": "aria-checked",
+      "required": false,
+      "type": "boolean | \"true\" | \"false\" | \"mixed\" | undefined"
+    },
+    {
+      "name": "aria-colcount",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "aria-colindex",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "aria-colindextext",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-colspan",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "aria-controls",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-current",
+      "required": false,
+      "type": "boolean | \"time\" | \"true\" | \"false\" | \"page\" | \"step\" | \"location\" | \"date\" | undefined"
+    },
+    {
+      "name": "aria-describedby",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-description",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-details",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-disabled",
+      "required": false,
+      "type": "(boolean | \"true\" | \"false\") | undefined"
+    },
+    {
+      "name": "aria-dropeffect",
+      "required": false,
+      "type": "\"link\" | \"copy\" | \"none\" | \"execute\" | \"move\" | \"popup\" | undefined"
+    },
+    {
+      "name": "aria-errormessage",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-expanded",
+      "required": false,
+      "type": "(boolean | \"true\" | \"false\") | undefined"
+    },
+    {
+      "name": "aria-flowto",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-grabbed",
+      "required": false,
+      "type": "(boolean | \"true\" | \"false\") | undefined"
+    },
+    {
+      "name": "aria-haspopup",
+      "required": false,
+      "type": "boolean | \"dialog\" | \"menu\" | \"grid\" | \"listbox\" | \"tree\" | \"true\" | \"false\" | undefined"
+    },
+    {
+      "name": "aria-hidden",
+      "required": false,
+      "type": "(boolean | \"true\" | \"false\") | undefined"
+    },
+    {
+      "name": "aria-invalid",
+      "required": false,
+      "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\" | undefined"
+    },
+    {
+      "name": "aria-keyshortcuts",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-label",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-labelledby",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-level",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "aria-live",
+      "required": false,
+      "type": "\"polite\" | \"off\" | \"assertive\" | undefined"
+    },
+    {
+      "name": "aria-modal",
+      "required": false,
+      "type": "(boolean | \"true\" | \"false\") | undefined"
+    },
+    {
+      "name": "aria-multiline",
+      "required": false,
+      "type": "(boolean | \"true\" | \"false\") | undefined"
+    },
+    {
+      "name": "aria-multiselectable",
+      "required": false,
+      "type": "(boolean | \"true\" | \"false\") | undefined"
+    },
+    {
+      "name": "aria-orientation",
+      "required": false,
+      "type": "\"horizontal\" | \"vertical\" | undefined"
+    },
+    {
+      "name": "aria-owns",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-placeholder",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-posinset",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "aria-pressed",
+      "required": false,
+      "type": "boolean | \"true\" | \"false\" | \"mixed\" | undefined"
+    },
+    {
+      "name": "aria-readonly",
+      "required": false,
+      "type": "(boolean | \"true\" | \"false\") | undefined"
+    },
+    {
+      "name": "aria-relevant",
+      "required": false,
+      "type": "\"text\" | \"additions\" | \"additions removals\" | \"additions text\" | \"all\" | \"removals\" | \"removals additions\" | \"removals text\" | \"text additions\" | \"text removals\" | undefined"
+    },
+    {
+      "name": "aria-required",
+      "required": false,
+      "type": "(boolean | \"true\" | \"false\") | undefined"
+    },
+    {
+      "name": "aria-roledescription",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-rowcount",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "aria-rowindex",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "aria-rowindextext",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "aria-rowspan",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "aria-selected",
+      "required": false,
+      "type": "(boolean | \"true\" | \"false\") | undefined"
+    },
+    {
+      "name": "aria-setsize",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "aria-sort",
+      "required": false,
+      "type": "\"none\" | \"ascending\" | \"descending\" | \"other\" | undefined"
+    },
+    {
+      "name": "aria-valuemax",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "aria-valuemin",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "aria-valuenow",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "aria-valuetext",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "children",
+      "required": false,
+      "type": "React.ReactNode"
+    },
+    {
+      "name": "dangerouslySetInnerHTML",
+      "required": false,
+      "type": "{ __html: string | TrustedHTML; } | undefined"
+    },
+    {
+      "name": "onCopy",
+      "required": false,
+      "type": "React.ClipboardEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onCopyCapture",
+      "required": false,
+      "type": "React.ClipboardEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onCut",
+      "required": false,
+      "type": "React.ClipboardEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onCutCapture",
+      "required": false,
+      "type": "React.ClipboardEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPaste",
+      "required": false,
+      "type": "React.ClipboardEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPasteCapture",
+      "required": false,
+      "type": "React.ClipboardEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onCompositionEnd",
+      "required": false,
+      "type": "React.CompositionEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onCompositionEndCapture",
+      "required": false,
+      "type": "React.CompositionEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onCompositionStart",
+      "required": false,
+      "type": "React.CompositionEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onCompositionStartCapture",
+      "required": false,
+      "type": "React.CompositionEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onCompositionUpdate",
+      "required": false,
+      "type": "React.CompositionEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onCompositionUpdateCapture",
+      "required": false,
+      "type": "React.CompositionEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onFocus",
+      "required": false,
+      "type": "React.FocusEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onFocusCapture",
+      "required": false,
+      "type": "React.FocusEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onBlur",
+      "required": false,
+      "type": "React.FocusEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onBlurCapture",
+      "required": false,
+      "type": "React.FocusEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onChange",
+      "required": false,
+      "type": "React.FormEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onChangeCapture",
+      "required": false,
+      "type": "React.FormEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onBeforeInput",
+      "required": false,
+      "type": "React.InputEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onBeforeInputCapture",
+      "required": false,
+      "type": "React.FormEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onInput",
+      "required": false,
+      "type": "React.FormEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onInputCapture",
+      "required": false,
+      "type": "React.FormEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onReset",
+      "required": false,
+      "type": "React.FormEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onResetCapture",
+      "required": false,
+      "type": "React.FormEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onSubmit",
+      "required": false,
+      "type": "React.FormEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onSubmitCapture",
+      "required": false,
+      "type": "React.FormEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onInvalid",
+      "required": false,
+      "type": "React.FormEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onInvalidCapture",
+      "required": false,
+      "type": "React.FormEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onLoad",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onLoadCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onError",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onErrorCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onKeyDown",
+      "required": false,
+      "type": "React.KeyboardEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onKeyDownCapture",
+      "required": false,
+      "type": "React.KeyboardEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onKeyPress",
+      "required": false,
+      "type": "React.KeyboardEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onKeyPressCapture",
+      "required": false,
+      "type": "React.KeyboardEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onKeyUp",
+      "required": false,
+      "type": "React.KeyboardEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onKeyUpCapture",
+      "required": false,
+      "type": "React.KeyboardEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onAbort",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onAbortCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onCanPlay",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onCanPlayCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onCanPlayThrough",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onCanPlayThroughCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDurationChange",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDurationChangeCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onEmptied",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onEmptiedCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onEncrypted",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onEncryptedCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onEnded",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onEndedCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onLoadedData",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onLoadedDataCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onLoadedMetadata",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onLoadedMetadataCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onLoadStart",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onLoadStartCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPause",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPauseCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPlay",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPlayCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPlaying",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPlayingCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onProgress",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onProgressCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onRateChange",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onRateChangeCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onSeeked",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onSeekedCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onSeeking",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onSeekingCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onStalled",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onStalledCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onSuspend",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onSuspendCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTimeUpdate",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTimeUpdateCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onVolumeChange",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onVolumeChangeCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onWaiting",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onWaitingCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onAuxClick",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onAuxClickCapture",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onClick",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onClickCapture",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onContextMenu",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onContextMenuCapture",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDoubleClick",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDoubleClickCapture",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDrag",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDragCapture",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDragEnd",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDragEndCapture",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDragEnter",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDragEnterCapture",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDragExit",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDragExitCapture",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDragLeave",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDragLeaveCapture",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDragOver",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDragOverCapture",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDragStart",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDragStartCapture",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDrop",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onDropCapture",
+      "required": false,
+      "type": "React.DragEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onMouseDown",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onMouseDownCapture",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onMouseEnter",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onMouseLeave",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onMouseMove",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onMouseMoveCapture",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onMouseOut",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onMouseOutCapture",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onMouseOver",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onMouseOverCapture",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onMouseUp",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onMouseUpCapture",
+      "required": false,
+      "type": "React.MouseEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onSelect",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onSelectCapture",
+      "required": false,
+      "type": "React.ReactEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTouchCancel",
+      "required": false,
+      "type": "React.TouchEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTouchCancelCapture",
+      "required": false,
+      "type": "React.TouchEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTouchEnd",
+      "required": false,
+      "type": "React.TouchEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTouchEndCapture",
+      "required": false,
+      "type": "React.TouchEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTouchMove",
+      "required": false,
+      "type": "React.TouchEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTouchMoveCapture",
+      "required": false,
+      "type": "React.TouchEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTouchStart",
+      "required": false,
+      "type": "React.TouchEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTouchStartCapture",
+      "required": false,
+      "type": "React.TouchEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPointerDown",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPointerDownCapture",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPointerMove",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPointerMoveCapture",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPointerUp",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPointerUpCapture",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPointerCancel",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPointerCancelCapture",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPointerEnter",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPointerLeave",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPointerOver",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPointerOverCapture",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPointerOut",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onPointerOutCapture",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onGotPointerCapture",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onGotPointerCaptureCapture",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onLostPointerCapture",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onLostPointerCaptureCapture",
+      "required": false,
+      "type": "React.PointerEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onScroll",
+      "required": false,
+      "type": "React.UIEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onScrollCapture",
+      "required": false,
+      "type": "React.UIEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onScrollEnd",
+      "required": false,
+      "type": "React.UIEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onScrollEndCapture",
+      "required": false,
+      "type": "React.UIEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onWheel",
+      "required": false,
+      "type": "React.WheelEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onWheelCapture",
+      "required": false,
+      "type": "React.WheelEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onAnimationStart",
+      "required": false,
+      "type": "React.AnimationEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onAnimationStartCapture",
+      "required": false,
+      "type": "React.AnimationEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onAnimationEnd",
+      "required": false,
+      "type": "React.AnimationEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onAnimationEndCapture",
+      "required": false,
+      "type": "React.AnimationEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onAnimationIteration",
+      "required": false,
+      "type": "React.AnimationEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onAnimationIterationCapture",
+      "required": false,
+      "type": "React.AnimationEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onToggle",
+      "required": false,
+      "type": "React.ToggleEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onBeforeToggle",
+      "required": false,
+      "type": "React.ToggleEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTransitionCancel",
+      "required": false,
+      "type": "React.TransitionEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTransitionCancelCapture",
+      "required": false,
+      "type": "React.TransitionEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTransitionEnd",
+      "required": false,
+      "type": "React.TransitionEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTransitionEndCapture",
+      "required": false,
+      "type": "React.TransitionEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTransitionRun",
+      "required": false,
+      "type": "React.TransitionEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTransitionRunCapture",
+      "required": false,
+      "type": "React.TransitionEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTransitionStart",
+      "required": false,
+      "type": "React.TransitionEventHandler<HTMLElement> | undefined"
+    },
+    {
+      "name": "onTransitionStartCapture",
+      "required": false,
+      "type": "React.TransitionEventHandler<HTMLElement> | undefined"
+    }
+  ],
+  "contract": "registry/releases/block.sushi-conveyor/1.0.0/contract.json",
+  "recipe": "registry/releases/block.sushi-conveyor/1.0.0/integration.md",
+  "documentation": "registry/releases/block.sushi-conveyor/1.0.0/README.md",
+  "provenance": {
+    "original": "workspace-owner-supplied",
+    "canonical": "Codex-adapted",
+    "contract": "TypeScript compiler",
+    "instance": "deterministic copy"
+  }
+}

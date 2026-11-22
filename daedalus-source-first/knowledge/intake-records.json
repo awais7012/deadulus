@@ -75,5 +75,24 @@
     ],
     "verification": "tests/test_intake.py compiles a valid binding and rejects an invented export and a wrong union member.",
     "provenance": "experimentally-verified"
+  },
+  {
+    "id": "K-CHART-TOKENS",
+    "kind": "theme-tokens",
+    "title": "Supply the chart colour palette in the token layer for chart-* blocks",
+    "body": "Blocks ported from a shadcn v4 registry reference --chart-1..5 directly.",
+    "applicability": "An imported block styles data series (plate tiers, chart strokes, bars) with Tailwind chart-N utilities.",
+    "symptoms": "Tier rings, chart strokes and bars render transparent or unstyled, while the rest of the block is correct.",
+    "cause": "The foundation had no chart palette, so the chart-N utilities resolved to undefined custom properties.",
+    "diagnosis": "Inspect getComputedStyle for --color-chart-1 on the block root, then grep the block for chart- utilities.",
+    "implementation": "Add --chart-1..5 to :root and .dark and --color-chart-1..5 to @theme inline in the token layer, never in the frozen primitives.",
+    "example": "--chart-1: oklch(0.60 0.16 250); /* ... */ --color-chart-1: var(--chart-1);",
+    "source": "foundation/web/src/styles.css",
+    "related": [
+      "block.sushi-conveyor",
+      "K-INTAKE-BIND"
+    ],
+    "verification": "The conveyor tier rings resolved and rendered in Chromium only after the tokens were added; other blocks were unaffected.",
+    "provenance": "experimentally-verified"
   }
 ]

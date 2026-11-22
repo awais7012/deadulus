@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ProductDetail, type DetailItem } from "@/components/blocks/product-detail/product-detail";
 import { toDetailItem } from "@/components/blocks/product-detail/adapter";
+import { SushiConveyorMenu } from "@/components/blocks/sushi-conveyor/sushi-conveyor-menu";
+import { toConveyorDishes } from "@/components/blocks/sushi-conveyor/adapter";
 import { SendMessageDemo } from "./SendMessageDemo";
 import { AnalyticsMetrics } from "@/components/blocks/analytics-metrics";
 import { ChatThread } from "@/components/blocks/chat-thread";
@@ -14,9 +16,14 @@ import { toast } from "sonner";
 
 export function Lab() {
   const [detail, setDetail] = useState<DetailItem | null>(null);
+  const [plates, setPlates] = useState(0);
   const catalogue = useProductCatalogue();
   const analytics = useAnalyticsMetrics();
   const chat = useChatThread();
+  const dishes = useMemo(
+    () => (catalogue.status === "ready" ? toConveyorDishes(catalogue.items) : []),
+    [catalogue.status, catalogue.items],
+  );
 
   return (
     <div className="space-y-12">
@@ -104,6 +111,32 @@ export function Lab() {
             Explore components
           </WebShotButton>
         </div>
+      </section>
+
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xl font-semibold tracking-tight">Sushi conveyor</h2>
+          <span data-order-count className="rounded-full border border-border px-3 py-1 text-sm tabular-nums text-muted-foreground">
+            {plates} {plates === 1 ? "plate" : "plates"} ordered
+          </span>
+        </div>
+        {catalogue.status === "error" ? (
+          <p role="alert" className="text-sm text-destructive">{catalogue.error}</p>
+        ) : catalogue.status === "loading" ? (
+          <Skeleton className="h-[22rem] w-full" />
+        ) : (
+          <SushiConveyorMenu
+            items={dishes}
+            eyebrow="Kaiten · Live belt"
+            heading="A sushi belt that keeps turning, right on the page."
+            caption="Hover to stop the belt, flick to spin it, pick a plate to order."
+            autoplay
+            onAdd={(dish) => {
+              setPlates((count) => count + 1);
+              toast.success(`Added ${dish.name}`);
+            }}
+          />
+        )}
       </section>
     </div>
   );
