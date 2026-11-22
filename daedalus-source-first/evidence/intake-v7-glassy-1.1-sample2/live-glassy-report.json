@@ -1,0 +1,85 @@
+{
+  "mode": "live",
+  "browser": "156.0.8078.4",
+  "checks": [
+    {
+      "name": "dashboard renders (Command Center)",
+      "passed": true,
+      "note": "Command Center"
+    },
+    {
+      "name": "local backdrop asset loads",
+      "passed": true,
+      "note": "{\"src\": \"http://127.0.0.1:4451/media/hero-dining.svg\", \"loaded\": true}"
+    },
+    {
+      "name": "dock navigation switches views + hash",
+      "passed": true,
+      "note": "Trends / #trends"
+    },
+    {
+      "name": "period switch re-prices the dashboard",
+      "passed": true,
+      "note": "$46,975\n$47,200 -> $126,100\n$126,100"
+    },
+    {
+      "name": "search dialog opens",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "notifications dialog opens",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "theme toggle switches to dark",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "CSV export downloads",
+      "passed": true,
+      "note": "atlas-trends-90-days.csv"
+    },
+    {
+      "name": "no horizontal overflow at 375/768/1280",
+      "passed": true,
+      "note": "{\"375\": false, \"768\": false, \"1280\": false}"
+    },
+    {
+      "name": "reduced motion disables the prompt animation, views still switch",
+      "passed": true,
+      "note": "animationDuration=1e-05s view=Metrics"
+    },
+    {
+      "name": "no console errors on the normal path",
+      "passed": true,
+      "note": "[]"
+    }
+  ],
+  "screenshots": [
+    "live-glassy-dashboard-375.png",
+    "live-glassy-dashboard-768.png",
+    "live-glassy-dashboard-1280.png"
+  ],
+  "requirements": {
+    "renders": true,
+    "backdrop": true,
+    "dock_nav": true,
+    "period": true,
+    "search_dialog": true,
+    "notifications": true,
+    "theme_toggle": true,
+    "csv_export": true,
+    "reduced_motion": true,
+    "no_overflow": true,
+    "console": true
+  },
+  "requirementCoverage": "11/11",
+  "canonicalFiles": {
+    "foundation/web/src/components/blocks/glassy-dashboard/glassy-dashboard.tsx": "12a0b6caa14d6b3a666a192b9aedc2c072db72763f8c76c6fb46358b8d3e76b7"
+  },
+  "databaseVerified": false,
+  "errors": []
+}

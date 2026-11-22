@@ -49,3 +49,21 @@ CSV export writes a Blob locally (`saveCsv`), naming the active period; it is no
 
 - With `prefers-reduced-motion: reduce` all CSS animations/transitions collapse and the GSAP timeline
   sets final values; the dock indicator and charts still appear in their end states.
+
+## Data-driven usage (v1.1.0)
+
+```tsx
+import { GlassyDashboard, type DashboardData } from "@/components/blocks/glassy-dashboard/glassy-dashboard";
+
+<GlassyDashboard data={data} workspaceName="Foundry" />
+```
+
+- Build `DashboardData` in the controller from a real API. The reference adapter is
+  `src/lib/dashboard-data.ts` (`buildDashboardData(metrics, products, records)`), and
+  `src/pages/Analytics.tsx` owns loading / empty / error / retry.
+- Only supply numbers you actually have. Mark absent metrics with `supported: false` (renders `—`).
+  Do not substitute zeros for missing data.
+- Keep `series` and `comparison` aligned; omit `comparison` when there is no second series, and omit
+  `devices` when there is no device breakdown — each has an explicit empty state.
+- `seriesLabel` names the primary series for the CSV header and the snapshot.
+- CSV in data mode exports exactly the displayed values.

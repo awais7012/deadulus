@@ -1,0 +1,123 @@
+{
+  "compiler": "5.8.3",
+  "symbol": "GlassyDashboard",
+  "importPath": "@/components/blocks/glassy-dashboard/glassy-dashboard",
+  "signatures": [
+    {
+      "signature": "({ backgroundImage, backgroundCredit, workspaceName, panelFrost, initialTheme, data, }?: GlassyDashboardProps): import(\"@types/react/jsx-runtime\").JSX.Element",
+      "props": [
+        {
+          "name": "backgroundImage",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "backgroundCredit",
+          "required": false,
+          "type": "{ label: string; href: string; } | undefined"
+        },
+        {
+          "name": "workspaceName",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "panelFrost",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "initialTheme",
+          "required": false,
+          "type": "\"light\" | \"dark\" | undefined"
+        },
+        {
+          "name": "data",
+          "required": false,
+          "type": "DashboardData | undefined"
+        }
+      ]
+    }
+  ],
+  "declarations": {
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardMetricFormat": "export type DashboardMetricFormat = \"number\" | \"usd\" | \"compact\" | \"percent\";",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardMetricKey": "export type DashboardMetricKey =\n  | \"revenue\" | \"orders\" | \"visitors\" | \"refunds\" | \"automation\" | \"subscribers\" | \"churn\" | \"openTickets\";",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardMetric": "export interface DashboardMetric {\n  value: number;\n  label?: string;\n  format?: DashboardMetricFormat;\n  delta?: string;\n  detail?: string;\n  supported?: boolean;\n}",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardPoint": "export interface DashboardPoint { label: string; value: number }",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardActivityRow": "export interface DashboardActivityRow { id: string; event: string; source: string; status: string; time: string }",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardPeriod": "export interface DashboardPeriod {\n  label: string;\n  /** Name of the primary series, used by the CSV header and the snapshot. Defaults to the revenue label. */\n  seriesLabel?: string;\n  metrics: Partial<Record<DashboardMetricKey, DashboardMetric>>;\n  /** Primary series (x labels + values). Fewer than two points renders an explicit empty state. */\n  series?: DashboardPoint[];\n  /** Optional comparison series aligned with `series`. */\n  comparison?: DashboardPoint[];\n  /** Percentages for the primary series (used by the “by device” stacked view). */\n  desktop?: number[];\n  /** Desktop / mobile / tablet visitor percentages. Omit when the source has no device data. */\n  devices?: number[];\n  streams?: { label: string; value: number }[];\n  automation?: { label: string; complete: number; review: number }[];\n  activity?: DashboardActivityRow[];\n}",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardData": "export interface DashboardData {\n  periods: DashboardPeriod[];\n  defaultPeriod?: string;\n  work?: WorkItem[];\n  operations?: { revenueAtWork?: DashboardMetric; capacity?: { used: number; limit: number } };\n  titles?: Partial<Record<\"balance\" | \"automationPanel\" | \"trendPanel\" | \"metricsPanel\" | \"devicePanel\" | \"activityPanel\" | \"workPanel\" | \"snapshot\", string>>;\n  /** Reusable, documented list of capabilities this data source cannot provide. */\n  unsupported?: string[];\n}",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#GlassyDashboardProps": "export interface GlassyDashboardProps {\n  backgroundImage?: string;\n  backgroundCredit?: { label: string; href: string };\n  workspaceName?: string;\n  panelFrost?: number;\n  initialTheme?: \"light\" | \"dark\";\n  /** Typed dashboard data. When omitted, the original sample workspace is rendered unchanged. */\n  data?: DashboardData;\n}",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#WorkStatus": "type WorkStatus = \"Needs review\" | \"Scheduled\" | \"Running\" | \"Exceptions\";",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#WorkItem": "type WorkItem = {\n  id: string;\n  name: string;\n  description: string;\n  tool: string;\n  owner: string;\n  status: WorkStatus;\n  timestamp: string;\n};",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#Stats": "type Stats = {\n  revenue: number; orders: number; visitors: number; refunds: number; automation: number; subscribers: number;\n  revenueChange: string; orderChange: string; visitorChange: string; refundChange: string;\n  axis: string[]; collected: number[]; costs: number[]; desktop: number[]; devices: number[];\n  metrics: DashboardPeriod[\"metrics\"];\n  activity: DashboardActivityRow[];\n  automationRows: { label: string; complete: number; review: number }[];\n  streams?: { label: string; value: number }[];\n  seriesLabel?: string;\n};",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#ChartTone": "type ChartTone = \"coral\" | \"ink\" | \"teal\" | \"ochre\";",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#CountFormat": "type CountFormat = \"number\" | \"usd\" | \"compact\" | \"percent\";",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#Stack": "type Stack = { label: string; lower: number; upper: number };",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#Point": "type Point = [number, number];",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#View": "type View = \"command\" | \"trends\" | \"metrics\" | \"operations\";",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#MetricProps": "type MetricProps = {\n  title: string;\n  icon: ReactNode;\n  value: number;\n  format?: CountFormat;\n  change?: string;\n  detail?: string;\n  tone?: \"teal\" | \"coral\";\n  supported?: boolean;\n};",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#Modal": "type Modal = \"search\" | \"notifications\" | { itemId: string } | null;"
+  },
+  "modules": {
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx": {
+      "exports": [
+        "DashboardActivityRow",
+        "DashboardData",
+        "DashboardMetric",
+        "DashboardMetricFormat",
+        "DashboardMetricKey",
+        "DashboardPeriod",
+        "DashboardPoint",
+        "GlassyDashboard",
+        "GlassyDashboardProps",
+        "default"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "lucide-react",
+          "package": "lucide-react"
+        },
+        {
+          "name": "@gsap/react",
+          "package": "@gsap/react"
+        },
+        {
+          "name": "gsap",
+          "package": "gsap"
+        },
+        {
+          "name": "@fontsource-variable/manrope",
+          "package": "@fontsource-variable/manrope"
+        }
+      ],
+      "sha256": "12a0b6caa14d6b3a666a192b9aedc2c072db72763f8c76c6fb46358b8d3e76b7"
+    }
+  },
+  "dependencies": [
+    {
+      "package": "@fontsource-variable/manrope",
+      "version": "5.3.0"
+    },
+    {
+      "package": "@gsap/react",
+      "version": "2.1.2"
+    },
+    {
+      "package": "gsap",
+      "version": "3.15.1"
+    },
+    {
+      "package": "lucide-react",
+      "version": "0.575.0"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    }
+  ]
+}

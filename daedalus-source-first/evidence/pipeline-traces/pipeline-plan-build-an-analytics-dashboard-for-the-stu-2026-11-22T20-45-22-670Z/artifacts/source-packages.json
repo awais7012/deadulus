@@ -1,0 +1,47 @@
+[
+  {
+    "id": "block.glassy-dashboard",
+    "version": "1.1.0",
+    "sourceKind": "release",
+    "canonicalSha256": "12a0b6caa14d6b3a666a192b9aedc2c072db72763f8c76c6fb46358b8d3e76b7",
+    "budgetTokens": 450,
+    "usedTokens": 346,
+    "included": [
+      {
+        "key": "import",
+        "text": "import { GlassyDashboard } from \"@/components/blocks/glassy-dashboard/glassy-dashboard\";",
+        "tokens": 30
+      },
+      {
+        "key": "props",
+        "text": "backgroundImage?: string | undefined\nbackgroundCredit?: { label: string; href: string; } | undefined\nworkspaceName?: string | undefined\npanelFrost?: number | undefined\ninitialTheme?: \"light\" | \"dark\" | undefined\ndata?: DashboardData | undefined",
+        "tokens": 61
+      },
+      {
+        "key": "deps",
+        "text": "@fontsource-variable/manrope@5.3.0, @gsap/react@2.1.2, gsap@3.15.1, lucide-react@0.575.0, react@19.2.0",
+        "tokens": 20
+      },
+      {
+        "key": "capabilities",
+        "text": "command-search-dialog, configurable-metrics-and-labels, configurable-panel-titles, csv-export, csv-from-displayed-data, donut-chart, filterable-activity-table, four-view-dashboard, glass-panels, light-and-dark-palette, line-chart-with-tooltip, live-rest-api-data, loading-empty-error-states, notifications-dialog, operations-board, reduced-motion-aware, stacked-bar-chart, typed-data-contract, unsupported-state-marking",
+        "tokens": 25
+      },
+      {
+        "key": "limitations",
+        "text": "Self-contained palette: 123 var(--gd-*) references; it does not consume the foundation --color-* token layer. Without a `data` prop it renders the original sample workspace (unchanged values, copy and CSV scaling). With `data`, only supplied values are shown; absent or `supported: false` metrics render an explicit em dash and 'not available in this source'. Series shorter than two points, a missin",
+        "tokens": 60
+      },
+      {
+        "key": "example",
+        "text": "import { GlassyDashboard } from \"@/components/blocks/glassy-dashboard/glassy-dashboard\";\n\nexport const Example = () => (\n  <GlassyDashboard workspaceName=\"ATLAS\" panelFrost={12} initialTheme=\"light\" />\n);\n",
+        "tokens": 150
+      }
+    ],
+    "omitted": [
+      "declarations"
+    ],
+    "text": "# import\nimport { GlassyDashboard } from \"@/components/blocks/glassy-dashboard/glassy-dashboard\";\n\n# props\nbackgroundImage?: string | undefined\nbackgroundCredit?: { label: string; href: string; } | undefined\nworkspaceName?: string | undefined\npanelFrost?: number | undefined\ninitialTheme?: \"light\" | \"dark\" | undefined\ndata?: DashboardData | undefined\n\n# deps\n@fontsource-variable/manrope@5.3.0, @gsap/react@2.1.2, gsap@3.15.1, lucide-react@0.575.0, react@19.2.0\n\n# capabilities\ncommand-search-dialog, configurable-metrics-and-labels, configurable-panel-titles, csv-export, csv-from-displayed-data, donut-chart, filterable-activity-table, four-view-dashboard, glass-panels, light-and-dark-palette, line-chart-with-tooltip, live-rest-api-data, loading-empty-error-states, notifications-dialog, operations-board, reduced-motion-aware, stacked-bar-chart, typed-data-contract, unsupported-state-marking\n\n# limitations\nSelf-contained palette: 123 var(--gd-*) references; it does not consume the foundation --color-* token layer. Without a `data` prop it renders the original sample workspace (unchanged values, copy and CSV scaling). With `data`, only supplied values are shown; absent or `supported: false` metrics render an explicit em dash and 'not available in this source'. Series shorter than two points, a missin\n\n# example\nimport { GlassyDashboard } from \"@/components/blocks/glassy-dashboard/glassy-dashboard\";\n\nexport const Example = () => (\n  <GlassyDashboard workspaceName=\"ATLAS\" panelFrost={12} initialTheme=\"light\" />\n);\n",
+    "safeCustomization": "props and slots only; never edit the canonical source, never wrap it in a container that changes its width/spacing"
+  }
+]

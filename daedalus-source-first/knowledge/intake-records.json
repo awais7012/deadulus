@@ -132,5 +132,24 @@
     ],
     "verification": "The adapted canonical compiled and passed 11/11 Chromium checks; the diff against the original is exactly three hunks.",
     "provenance": "experimentally-verified"
+  },
+  {
+    "id": "K-DASH-DATA",
+    "kind": "component-data-contract",
+    "title": "Give a visual block a typed data contract instead of rewriting it per domain",
+    "body": "A dashboard component hard-coded sample data; the fix is an optional typed payload with explicit unsupported states.",
+    "applicability": "A verified visual component must serve several domains without forking its source.",
+    "symptoms": "The block only shows its demo numbers, or forks are made per application.",
+    "cause": "Data, labels and panel titles live as module constants inside the presentation component.",
+    "diagnosis": "Grep the canonical for module-level data constants and for literals rendered outside props.",
+    "implementation": "Add an optional data prop; default to the sample as data (parity); map API rows in the controller; render explicit unavailable/empty states and export exactly the displayed values.",
+    "example": "const source = data ?? SAMPLE_DATA; <Metric supported={metric.supported !== false} ... />",
+    "source": "foundation/web/src/components/blocks/glassy-dashboard/glassy-dashboard.tsx",
+    "related": [
+      "block.glassy-dashboard",
+      "K-CHART-TOKENS"
+    ],
+    "verification": "Sample path 11/11 Chromium checks unchanged; live path 17/17 against /api/metrics, /api/products and /api/records, with unsupported metrics showing an em dash.",
+    "provenance": "experimentally-verified"
   }
 ]

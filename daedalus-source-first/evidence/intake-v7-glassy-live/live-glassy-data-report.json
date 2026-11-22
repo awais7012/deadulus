@@ -1,0 +1,140 @@
+{
+  "mode": "live-data",
+  "browser": "156.0.8078.4",
+  "checks": [
+    {
+      "name": "dashboard renders from the live source",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "footer identifies the live source",
+      "passed": true,
+      "note": "Live data \u00b7 Express + MySQL"
+    },
+    {
+      "name": "balance shows the real catalogue value",
+      "passed": true,
+      "note": "$301 vs $301"
+    },
+    {
+      "name": "commerce metrics render explicit unavailable states",
+      "passed": true,
+      "note": "4 cards"
+    },
+    {
+      "name": "trends view plots the real category series",
+      "passed": true,
+      "note": "Records by category, paths=1"
+    },
+    {
+      "name": "device panel marks the missing capability",
+      "passed": true,
+      "note": "Device breakdown\n\nDevice breakdown not available in this sou"
+    },
+    {
+      "name": "CSV equals the displayed series",
+      "passed": true,
+      "note": "[['Period ending', 'Records'], ['Commissions', '1'], ['Research', '1'], ['Workshop', '1']] vs [['Period ending', 'Records'], ['Commissions', '1'], ['Research', '1'], ['Workshop', '1']]"
+    },
+    {
+      "name": "products card matches /api/metrics",
+      "passed": true,
+      "note": "{\"value\": \"6\", \"unsupported\": false}"
+    },
+    {
+      "name": "categories card matches /api/metrics",
+      "passed": true,
+      "note": "{\"value\": \"3\", \"unsupported\": false}"
+    },
+    {
+      "name": "refunds card is explicitly unsupported",
+      "passed": true,
+      "note": "{\"value\": \"\\u2014\", \"unsupported\": true}"
+    },
+    {
+      "name": "operations view marks unsupported capabilities",
+      "passed": true,
+      "note": "Operations board\n\nTrack queued actions, approvals, and conne"
+    },
+    {
+      "name": "no horizontal overflow at 375/768/1280",
+      "passed": true,
+      "note": "{\"375\": false, \"768\": false, \"1280\": false}"
+    },
+    {
+      "name": "reduced motion: animation collapsed, views still switch",
+      "passed": true,
+      "note": "1e-05s / Trends"
+    },
+    {
+      "name": "loading state is explicit",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "error state shows an alert and Retry",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "retry recovers the dashboard",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "empty source renders an explicit empty state",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "no console errors on the live path",
+      "passed": true,
+      "note": "[]"
+    }
+  ],
+  "screenshots": [
+    "live-glassy-data-375.png",
+    "live-glassy-data-768.png",
+    "live-glassy-data-1280.png"
+  ],
+  "requirements": {
+    "ready": true,
+    "live_footer": true,
+    "catalogue_value": true,
+    "unsupported_cards": true,
+    "trend_series": true,
+    "device_unsupported": true,
+    "csv_matches": true,
+    "products_card": true,
+    "categories_card": true,
+    "refunds_unsupported": true,
+    "work_unsupported": true,
+    "no_overflow": true,
+    "reduced_motion": true,
+    "loading": true,
+    "error_retry": true,
+    "empty": true,
+    "console": true
+  },
+  "requirementCoverage": "17/17",
+  "databaseVerified": true,
+  "source": {
+    "/api/metrics": "records/products/categories aggregates",
+    "/api/records": "record rows",
+    "/api/products": "catalogue value"
+  },
+  "unsupported": [
+    "orders",
+    "visitors",
+    "refunds",
+    "automation",
+    "subscribers",
+    "churn",
+    "open-tickets",
+    "device-mix",
+    "revenue-history",
+    "automation-capacity",
+    "work-board"
+  ]
+}

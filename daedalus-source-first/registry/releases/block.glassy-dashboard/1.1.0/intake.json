@@ -1,0 +1,66 @@
+{
+  "version": "1.1.0",
+  "symbol": "GlassyDashboard",
+  "entry": "glassy-dashboard.tsx",
+  "sourceEntry": "glassy-dashboard.tsx",
+  "name": "Glassy Dashboard",
+  "category": "dashboard",
+  "summary": "A spatial analytics workspace on layered glass panels with a typed, reusable data contract: four views, charts, an activity table, search/notification dialogs, an operations board and CSV export. Renders the original sample workspace when no data is supplied, and real Express/MySQL aggregates when data is provided.",
+  "design": [
+    "glassmorphism",
+    "dashboard",
+    "data-visualisation",
+    "editorial-density",
+    "reduced-motion-aware"
+  ],
+  "license": "Workspace owner supplied via the continuation bundle for local research. Upstream redistribution rights unconfirmed.",
+  "permittedUse": "local-research",
+  "attribution": "v1.0.0 recovered from the user-supplied continuation bundle (component sha256 e961ffbe\u2026, paste b5470076\u2026). v1.1.0 adds the data contract to the same source; v1.0.0's release directory is untouched.",
+  "sourceApp": "user-supplied-continuation-bundle",
+  "capabilities": [
+    "command-search-dialog",
+    "configurable-metrics-and-labels",
+    "configurable-panel-titles",
+    "csv-export",
+    "csv-from-displayed-data",
+    "donut-chart",
+    "filterable-activity-table",
+    "four-view-dashboard",
+    "glass-panels",
+    "light-and-dark-palette",
+    "line-chart-with-tooltip",
+    "live-rest-api-data",
+    "loading-empty-error-states",
+    "notifications-dialog",
+    "operations-board",
+    "reduced-motion-aware",
+    "stacked-bar-chart",
+    "typed-data-contract",
+    "unsupported-state-marking"
+  ],
+  "suitableFor": [
+    "analytics dashboards",
+    "admin and operations workspaces",
+    "workspace shells with sidebar/dock navigation"
+  ],
+  "unsuitableFor": [
+    "marketing landing pages",
+    "long-form article pages",
+    "mobile-only content sites"
+  ],
+  "primitives": [],
+  "themeTokens": [],
+  "apis": [],
+  "adapters": [],
+  "events": [],
+  "limitations": [
+    "Self-contained palette: 123 var(--gd-*) references; it does not consume the foundation --color-* token layer.",
+    "Without a `data` prop it renders the original sample workspace (unchanged values, copy and CSV scaling).",
+    "With `data`, only supplied values are shown; absent or `supported: false` metrics render an explicit em dash and 'not available in this source'.",
+    "Series shorter than two points, a missing comparison series or a missing device mix render explicit empty states instead of fabricated charts.",
+    "The reference integration (/analytics) maps real records/products counts and the catalogue value; orders, visitors, refunds, automation, subscribers, churn, tickets, device mix, revenue history, automation capacity and the work board are declared unsupported because the schema has no such data.",
+    "The nav description/prompt copy is still the sample copy; titles/metric labels are configurable but view descriptions are not yet.",
+    "Requires gsap + @gsap/react and @fontsource-variable/manrope; the font import is a package side effect.",
+    "Minimum block-size is 100svh with a position:fixed backdrop inside .gd-app (full-page surface)."
+  ]
+}

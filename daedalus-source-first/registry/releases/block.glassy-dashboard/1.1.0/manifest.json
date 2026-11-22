@@ -1,0 +1,151 @@
+{
+  "version": "1.1.0",
+  "symbol": "GlassyDashboard",
+  "entry": "glassy-dashboard.tsx",
+  "sourceEntry": "glassy-dashboard.tsx",
+  "name": "Glassy Dashboard",
+  "category": "dashboard",
+  "summary": "A spatial analytics workspace on layered glass panels with a typed, reusable data contract: four views, charts, an activity table, search/notification dialogs, an operations board and CSV export. Renders the original sample workspace when no data is supplied, and real Express/MySQL aggregates when data is provided.",
+  "design": [
+    "glassmorphism",
+    "dashboard",
+    "data-visualisation",
+    "editorial-density",
+    "reduced-motion-aware"
+  ],
+  "license": "Workspace owner supplied via the continuation bundle for local research. Upstream redistribution rights unconfirmed.",
+  "permittedUse": "local-research",
+  "attribution": "v1.0.0 recovered from the user-supplied continuation bundle (component sha256 e961ffbe…, paste b5470076…). v1.1.0 adds the data contract to the same source; v1.0.0's release directory is untouched.",
+  "sourceApp": "user-supplied-continuation-bundle",
+  "capabilities": [
+    "command-search-dialog",
+    "configurable-metrics-and-labels",
+    "configurable-panel-titles",
+    "csv-export",
+    "csv-from-displayed-data",
+    "donut-chart",
+    "filterable-activity-table",
+    "four-view-dashboard",
+    "glass-panels",
+    "light-and-dark-palette",
+    "line-chart-with-tooltip",
+    "live-rest-api-data",
+    "loading-empty-error-states",
+    "notifications-dialog",
+    "operations-board",
+    "reduced-motion-aware",
+    "stacked-bar-chart",
+    "typed-data-contract",
+    "unsupported-state-marking"
+  ],
+  "suitableFor": [
+    "analytics dashboards",
+    "admin and operations workspaces",
+    "workspace shells with sidebar/dock navigation"
+  ],
+  "unsuitableFor": [
+    "marketing landing pages",
+    "long-form article pages",
+    "mobile-only content sites"
+  ],
+  "primitives": [],
+  "themeTokens": [],
+  "apis": [],
+  "adapters": [],
+  "events": [],
+  "limitations": [
+    "Self-contained palette: 123 var(--gd-*) references; it does not consume the foundation --color-* token layer.",
+    "Without a `data` prop it renders the original sample workspace (unchanged values, copy and CSV scaling).",
+    "With `data`, only supplied values are shown; absent or `supported: false` metrics render an explicit em dash and 'not available in this source'.",
+    "Series shorter than two points, a missing comparison series or a missing device mix render explicit empty states instead of fabricated charts.",
+    "The reference integration (/analytics) maps real records/products counts and the catalogue value; orders, visitors, refunds, automation, subscribers, churn, tickets, device mix, revenue history, automation capacity and the work board are declared unsupported because the schema has no such data.",
+    "The nav description/prompt copy is still the sample copy; titles/metric labels are configurable but view descriptions are not yet.",
+    "Requires gsap + @gsap/react and @fontsource-variable/manrope; the font import is a package side effect.",
+    "Minimum block-size is 100svh with a position:fixed backdrop inside .gd-app (full-page surface)."
+  ],
+  "id": "block.glassy-dashboard",
+  "status": "pending-verification",
+  "sourcePath": "registry/releases/block.glassy-dashboard/1.1.0/original/glassy-dashboard.tsx",
+  "canonicalPath": "registry/releases/block.glassy-dashboard/1.1.0/canonical/glassy-dashboard.tsx",
+  "runtimePath": "foundation/web/src/components/blocks/glassy-dashboard/glassy-dashboard.tsx",
+  "files": [
+    {
+      "role": "source",
+      "path": "registry/releases/block.glassy-dashboard/1.1.0/original/demo.tsx",
+      "sha256": "79215fc0be89c14bcc00c33ed72bc018b385e6b872589ffbdb3c30ea72f17f7d"
+    },
+    {
+      "role": "source",
+      "path": "registry/releases/block.glassy-dashboard/1.1.0/original/glassy-dashboard.tsx",
+      "sha256": "e961ffbe7defd2f978a6b7237f2de26bcc5cda1c70f7aaf6e36c0d4c0d42e8ce"
+    },
+    {
+      "role": "canonical",
+      "path": "registry/releases/block.glassy-dashboard/1.1.0/canonical/glassy-dashboard.tsx",
+      "sha256": "12a0b6caa14d6b3a666a192b9aedc2c072db72763f8c76c6fb46358b8d3e76b7"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "@fontsource-variable/manrope",
+      "version": "5.3.0"
+    },
+    {
+      "package": "@gsap/react",
+      "version": "2.1.2"
+    },
+    {
+      "package": "gsap",
+      "version": "3.15.1"
+    },
+    {
+      "package": "lucide-react",
+      "version": "0.575.0"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    }
+  ],
+  "props": [
+    {
+      "name": "backgroundImage",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "backgroundCredit",
+      "required": false,
+      "type": "{ label: string; href: string; } | undefined"
+    },
+    {
+      "name": "workspaceName",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "panelFrost",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "initialTheme",
+      "required": false,
+      "type": "\"light\" | \"dark\" | undefined"
+    },
+    {
+      "name": "data",
+      "required": false,
+      "type": "DashboardData | undefined"
+    }
+  ],
+  "contract": "registry/releases/block.glassy-dashboard/1.1.0/contract.json",
+  "recipe": "registry/releases/block.glassy-dashboard/1.1.0/integration.md",
+  "documentation": "registry/releases/block.glassy-dashboard/1.1.0/README.md",
+  "provenance": {
+    "original": "workspace-owner-supplied",
+    "canonical": "Codex-adapted",
+    "contract": "TypeScript compiler",
+    "instance": "deterministic copy"
+  }
+}

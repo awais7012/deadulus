@@ -1,0 +1,55 @@
+{
+  "request": "Build an analytics dashboard for the studio records with real MySQL data, category breakdowns and CSV export.",
+  "appType": "dashboard",
+  "pages": [
+    "dashboard"
+  ],
+  "features": [
+    "kpi cards",
+    "charts",
+    "activity table",
+    "csv export"
+  ],
+  "backend": [
+    "aggregate read API"
+  ],
+  "dataModels": [
+    "records"
+  ],
+  "visual": [
+    "responsive 375/768/1280",
+    "token-based palette",
+    "one h1 per page"
+  ],
+  "capabilities": [
+    {
+      "type": "nav",
+      "label": "site navigation",
+      "severity": "required"
+    },
+    {
+      "type": "hero",
+      "label": "hero section",
+      "severity": "required"
+    },
+    {
+      "type": "dashboard",
+      "label": "analytics dashboard",
+      "severity": "required"
+    },
+    {
+      "type": "footer",
+      "label": "site footer",
+      "severity": "required"
+    }
+  ],
+  "missing": [
+    "nav",
+    "hero",
+    "footer"
+  ],
+  "sources": {
+    "appType": "deterministic",
+    "capabilityTypes": "deterministic"
+  }
+}

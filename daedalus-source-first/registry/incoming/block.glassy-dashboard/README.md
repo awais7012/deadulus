@@ -48,3 +48,36 @@ Exports: `GlassyDashboard` (named) and the default export; type `GlassyDashboard
 Recovered from the user-supplied continuation bundle for local research. Component hash
 `e961ffbe…`, paste hash `b5470076…`, both recorded in `intake.json`. The original remote background
 photo and its Unsplash credit were replaced with the repository’s local `hero-dining.svg`.
+
+## Data contract (v1.1.0)
+
+`GlassyDashboard` accepts an optional `data?: DashboardData`. Without it the original sample
+workspace renders unchanged. With it, every displayed value comes from the payload.
+
+```ts
+type DashboardMetric = { value: number; label?: string; format?: "number"|"usd"|"compact"|"percent";
+                         delta?: string; detail?: string; supported?: boolean };
+type DashboardPoint = { label: string; value: number };
+type DashboardPeriod = {
+  label: string; seriesLabel?: string;
+  metrics: Partial<Record<"revenue"|"orders"|"visitors"|"refunds"|"automation"|"subscribers"|"churn"|"openTickets", DashboardMetric>>;
+  series?: DashboardPoint[]; comparison?: DashboardPoint[]; desktop?: number[]; devices?: number[];
+  streams?: { label: string; value: number }[];
+  automation?: { label: string; complete: number; review: number }[];
+  activity?: { id: string; event: string; source: string; status: string; time: string }[];
+};
+type DashboardData = { periods: DashboardPeriod[]; defaultPeriod?: string; work?: WorkItem[];
+  operations?: { revenueAtWork?: DashboardMetric; capacity?: { used: number; limit: number } };
+  titles?: Partial<Record<"balance"|"automationPanel"|"trendPanel"|"metricsPanel"|"devicePanel"|"activityPanel"|"workPanel"|"snapshot", string>>;
+  unsupported?: string[] };
+```
+
+Explicit unavailable states: a metric with `supported: false` (or absent) renders `—` and
+“not available in this source”; a series with fewer than two points, a missing comparison series, a
+missing device mix or an empty work board each render their own message. CSV exports the values on
+screen (no scaling) in data mode; the sample workspace keeps its historical `$k` scaling.
+
+Reference mapping (`/analytics`, controller-owned): `/api/metrics` + `/api/products` + `/api/records`
+→ “Catalogue value”, “Products”, “Categories”, records-by-category series and a recent-records table.
+Orders, visitors, refunds, automation, subscribers, churn, tickets, device mix, revenue history,
+automation capacity and the work board are declared **unsupported** — the schema has no such data.

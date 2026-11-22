@@ -1,5 +1,5 @@
 
-import { useId, useState, type CSSProperties, type ReactNode, useEffect, useRef, type MouseEvent } from "react";
+import { useId, useMemo, useState, type CSSProperties, type ReactNode, useEffect, useRef, type MouseEvent } from "react";
 
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Box, CircleDollarSign, Clock3, Download, Ellipsis, Eye, Filter, ListChecks, Search, ShieldCheck, ShoppingBag, TriangleAlert, Users, Zap, ArrowDownToLine, BarChart3, Bell, BriefcaseBusiness, ChevronRight, Command, LayoutDashboard, Moon, Sun, TrendingUp, X } from "lucide-react";
 
@@ -17,12 +17,59 @@ import "@fontsource-variable/manrope";
 
  * for the main glass and initialTheme for the initial palette. All data stays in the browser. */
 
+export type DashboardMetricFormat = "number" | "usd" | "compact" | "percent";
+export type DashboardMetricKey =
+  | "revenue" | "orders" | "visitors" | "refunds" | "automation" | "subscribers" | "churn" | "openTickets";
+
+/** One card value. `supported: false` renders an explicit unavailable state instead of a number. */
+export interface DashboardMetric {
+  value: number;
+  label?: string;
+  format?: DashboardMetricFormat;
+  delta?: string;
+  detail?: string;
+  supported?: boolean;
+}
+
+export interface DashboardPoint { label: string; value: number }
+export interface DashboardActivityRow { id: string; event: string; source: string; status: string; time: string }
+
+export interface DashboardPeriod {
+  label: string;
+  /** Name of the primary series, used by the CSV header and the snapshot. Defaults to the revenue label. */
+  seriesLabel?: string;
+  metrics: Partial<Record<DashboardMetricKey, DashboardMetric>>;
+  /** Primary series (x labels + values). Fewer than two points renders an explicit empty state. */
+  series?: DashboardPoint[];
+  /** Optional comparison series aligned with `series`. */
+  comparison?: DashboardPoint[];
+  /** Percentages for the primary series (used by the “by device” stacked view). */
+  desktop?: number[];
+  /** Desktop / mobile / tablet visitor percentages. Omit when the source has no device data. */
+  devices?: number[];
+  streams?: { label: string; value: number }[];
+  automation?: { label: string; complete: number; review: number }[];
+  activity?: DashboardActivityRow[];
+}
+
+export interface DashboardData {
+  periods: DashboardPeriod[];
+  defaultPeriod?: string;
+  work?: WorkItem[];
+  operations?: { revenueAtWork?: DashboardMetric; capacity?: { used: number; limit: number } };
+  titles?: Partial<Record<"balance" | "automationPanel" | "trendPanel" | "metricsPanel" | "devicePanel" | "activityPanel" | "workPanel" | "snapshot", string>>;
+  /** Reusable, documented list of capabilities this data source cannot provide. */
+  unsupported?: string[];
+}
+
 export interface GlassyDashboardProps {
   backgroundImage?: string;
   backgroundCredit?: { label: string; href: string };
   workspaceName?: string;
   panelFrost?: number;
   initialTheme?: "light" | "dark";
+  /** Typed dashboard data. When omitted, the original sample workspace is rendered unchanged. */
+  data?: DashboardData;
 }
 
 const studioPhoto = "/media/hero-dining.svg";
@@ -572,10 +619,9 @@ const dashboardStyles = `
 }
 `;
 
-const periods = ["7 days", "30 days", "90 days"] as const;
-type Period = typeof periods[number];
+const SAMPLE_PERIODS = ["7 days", "30 days", "90 days"] as const;
 
-const analytics = {
+const SAMPLE_ANALYTICS = {
   "7 days": {
     revenue: 11600, orders: 319, visitors: 2184, refunds: 14, automation: 304, subscribers: 1847,
     revenueChange: "+4.7%", orderChange: "+7.4%", visitorChange: "+5.2%", refundChange: "−8.0%",
@@ -603,7 +649,7 @@ const analytics = {
     desktop: [64, 62, 59, 53, 56, 63, 57],
     devices: [58, 33, 9],
   },
-} satisfies Record< Period, {
+} satisfies Record< string, {
   revenue: number; orders: number; visitors: number; refunds: number; automation: number; subscribers: number;
   revenueChange: string; orderChange: string; visitorChange: string; refundChange: string;
   axis: string[]; collected: number[]; costs: number[]; desktop: number[]; devices: number[];
@@ -650,6 +696,87 @@ const recentActivity = [
   { id: "ACT-105", event: "Support digest delivered", source: "Reports", status: "Complete", time: "09:51" },
   { id: "ACT-104", event: "Account match paused", source: "Salesforce", status: "Exceptions", time: "09:06" },
 ] as const;
+
+const SAMPLE_DATA: DashboardData = {
+  defaultPeriod: "30 days",
+  periods: SAMPLE_PERIODS.map((label) => {
+    const s = SAMPLE_ANALYTICS[label];
+    return {
+      label,
+      seriesLabel: "Revenue",
+      metrics: {
+        revenue: { value: s.revenue, delta: s.revenueChange },
+        orders: { value: s.orders, delta: s.orderChange },
+        visitors: { value: s.visitors, delta: s.visitorChange },
+        refunds: { value: s.refunds, delta: s.refundChange },
+        automation: { value: s.automation, delta: "+9.6%" },
+        subscribers: { value: s.subscribers, delta: "+124", detail: "this month" },
+        churn: { value: 4.2, format: "percent", delta: "+0.6%" },
+        openTickets: { value: 12, detail: "9 resolved today" },
+      },
+      series: s.axis.map((axis, i) => ({ label: axis, value: s.collected[i] })),
+      comparison: s.axis.map((axis, i) => ({ label: axis, value: s.costs[i] })),
+      desktop: s.desktop,
+      devices: s.devices,
+      automation: automationActivity,
+      activity: recentActivity.map((row) => ({ ...row })),
+      streams: [
+        { label: "Subscriptions", value: Math.round(s.revenue * .686) },
+        { label: "Services", value: Math.round(s.revenue * .208) },
+        { label: "Add-ons", value: Math.round(s.revenue * .106) },
+      ],
+    } satisfies DashboardPeriod;
+  }),
+  work: initialWork,
+  operations: {
+    revenueAtWork: { value: 126100, format: "compact", detail: "last 90 days" },
+    capacity: { used: 1284, limit: 2200 },
+  },
+};
+
+type Stats = {
+  revenue: number; orders: number; visitors: number; refunds: number; automation: number; subscribers: number;
+  revenueChange: string; orderChange: string; visitorChange: string; refundChange: string;
+  axis: string[]; collected: number[]; costs: number[]; desktop: number[]; devices: number[];
+  metrics: DashboardPeriod["metrics"];
+  activity: DashboardActivityRow[];
+  automationRows: { label: string; complete: number; review: number }[];
+  streams?: { label: string; value: number }[];
+  seriesLabel?: string;
+};
+
+function toStats(period: DashboardPeriod): Stats {
+  const m = period.metrics;
+  return {
+    revenue: m.revenue?.value ?? 0,
+    orders: m.orders?.value ?? 0,
+    visitors: m.visitors?.value ?? 0,
+    refunds: m.refunds?.value ?? 0,
+    automation: m.automation?.value ?? 0,
+    subscribers: m.subscribers?.value ?? 0,
+    revenueChange: m.revenue?.delta ?? "",
+    orderChange: m.orders?.delta ?? "",
+    visitorChange: m.visitors?.delta ?? "",
+    refundChange: m.refunds?.delta ?? "",
+    axis: (period.series ?? []).map((point) => point.label),
+    collected: (period.series ?? []).map((point) => point.value),
+    costs: (period.comparison ?? []).map((point) => point.value),
+    desktop: period.desktop ?? [],
+    devices: period.devices ?? [],
+    metrics: m,
+    activity: period.activity ?? [],
+    automationRows: period.automation ?? [],
+    streams: period.streams,
+    seriesLabel: period.seriesLabel,
+  };
+}
+
+const EMPTY_STATS: Stats = {
+  revenue: 0, orders: 0, visitors: 0, refunds: 0, automation: 0, subscribers: 0,
+  revenueChange: "", orderChange: "", visitorChange: "", refundChange: "",
+  axis: [], collected: [], costs: [], desktop: [], devices: [],
+  metrics: {}, activity: [], automationRows: [],
+};
 
 const number = new Intl.NumberFormat("en-US");
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format;
@@ -728,22 +855,23 @@ function curve(points: Point[]) {
   }, "");
 }
 
-function RevenueChart({ labels, revenue, costs }: { labels: string[]; revenue: number[]; costs: number[] }) {
+function RevenueChart({ labels, revenue, costs, terms = { primary: "Value", comparison: "Comparison" } }: { labels: string[]; revenue: number[]; costs?: number[]; terms?: { primary: string; comparison: string } }) {
   const fillId = `revenue-fill-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const [active, setActive] = useState< number | null>(null);
   const plotHeight = 204;
   const width = 600;
-  const max = Math.ceil(Math.max(...revenue, ...costs) * 1.14 / 2.5) * 2.5;
+  const hasCosts = Array.isArray(costs) && costs.length === revenue.length;
+  const max = Math.ceil(Math.max(...revenue, ...(hasCosts ? costs : []), 0) * 1.14 / 2.5) * 2.5;
   const points = (values: number[]): Point[] => values.map((value, index) => [
     index * width / Math.max(1, values.length - 1),
     plotHeight - value / max * plotHeight,
   ]);
   const revenuePoints = points(revenue);
-  const costPoints = points(costs);
+  const costPoints = hasCosts ? points(costs) : [];
   const revenueLine = curve(revenuePoints);
   const last = (revenuePoints.length - 1) * width / Math.max(1, revenuePoints.length - 1);
   const point = active === null ? undefined : revenuePoints[active];
-  const costPoint = active === null ? undefined : costPoints[active];
+  const costPoint = hasCosts && active !== null ? costPoints[active] : undefined;
   const ticks = [max, max * .75, max * .5, max * .25, 0];
 
   return <figure className="gd-revenue-chart" aria-label="Revenue and operating costs by date">
@@ -761,7 +889,7 @@ function RevenueChart({ labels, revenue, costs }: { labels: string[]; revenue: n
           <g className="gd-line-reveal">
             <path d={`${revenueLine} L ${last} ${plotHeight} H 0 Z`} fill={`url(#${fillId})`} />
             <path className="gd-chart-path" data-tone="coral" d={revenueLine} />
-            <path className="gd-chart-path" data-tone="ink" d={curve(costPoints)} />
+            {hasCosts && <path className="gd-chart-path" data-tone="ink" d={curve(costPoints)} />}
           </g>
           {point && costPoint && <g>
             <line className="gd-line-cursor" x1={point[0]} x2={point[0]} y1="0" y2={plotHeight} />
@@ -771,15 +899,15 @@ function RevenueChart({ labels, revenue, costs }: { labels: string[]; revenue: n
         </svg>
         <div className="gd-chart-zones">
           {labels.map((label, index) => <button type="button" key={label}
-            aria-label={`${label}, revenue ${usd(revenue[index] * 1000)}, operating costs ${usd(costs[index] * 1000)}`}
+            aria-label={`${label}, ${terms.primary.toLowerCase()} ${usd(revenue[index] * 1000)}${hasCosts && costs ? `, ${terms.comparison.toLowerCase()} ${usd(costs[index] * 1000)}` : ""}`}
             aria-pressed={active === index}
             onFocus={() => setActive(index)} onBlur={() => setActive(null)}
             onMouseEnter={() => setActive(index)} onClick={() => setActive(index)} />)}
         </div>
-        {active !== null && <div className="gd-line-tooltip" style={{ "--gd-tooltip-x": `${active / (labels.length - 1) * 100}%` } as CSSProperties}>
+        {active !== null && <div className="gd-line-tooltip" style={{ "--gd-tooltip-x": `${active / Math.max(1, labels.length - 1) * 100}%` } as CSSProperties}>
           <strong>{labels[active]}</strong>
-          <span>Revenue <b>{usd(revenue[active] * 1000)}</b></span>
-          <span>Costs <b>{usd(costs[active] * 1000)}</b></span>
+          <span>{terms.primary} <b>{usd(revenue[active] * 1000)}</b></span>
+          {hasCosts && <span>{terms.comparison} <b>{usd(costs[active] * 1000)}</b></span>}
         </div>}
       </div>
     </div>
@@ -856,17 +984,20 @@ type MetricProps = {
   change?: string;
   detail?: string;
   tone?: "teal" | "coral";
+  supported?: boolean;
 };
 
-function Metric({ title, icon, value, format, change, detail, tone }: MetricProps) {
-  return <article className="gd-metric" data-tone={tone} data-gd-enter>
+function Metric({ title, icon, value, format, change, detail, tone, supported = true }: MetricProps) {
+  return <article className="gd-metric" data-tone={tone} data-gd-enter data-supported={supported}>
     <div className="gd-metric-head"><span>{title}</span><span className="gd-metric-icon" aria-hidden="true">{icon}</span></div>
-    <strong className="gd-metric-value"><Counter value={value} format={format} /></strong>
+    <strong className="gd-metric-value" data-unsupported={supported ? undefined : "true"}>
+      {supported ? <Counter value={value} format={format} /> : "—"}
+    </strong>
     <div className="gd-metric-caption">
-      {change && <span className="gd-delta" data-attention={tone === "coral"}>
+      {supported && change && <span className="gd-delta" data-attention={tone === "coral"}>
         {change.startsWith("−") ? <ArrowDownRight aria-hidden="true" /> : <ArrowUpRight aria-hidden="true" />}{change}
       </span>}
-      <span>{detail ?? "vs prior period"}</span>
+      <span>{supported ? (detail ?? "vs prior period") : "not available in this source"}</span>
     </div>
   </article>;
 }
@@ -877,13 +1008,13 @@ function Badge({ status }: { status: string }) {
   return <span className="gd-status" data-state={color}><i aria-hidden="true" />{status}</span>;
 }
 
-function Activity() {
+function Activity({ items, title }: { items: DashboardActivityRow[]; title?: string }) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("All statuses");
-  const show = recentActivity.filter(item => [item.event, item.source, item.status].join(" ").toLowerCase().includes(query.trim().toLowerCase())
+  const show = items.filter(item => [item.event, item.source, item.status].join(" ").toLowerCase().includes(query.trim().toLowerCase())
     && (status === "All statuses" || item.status === status));
 
-  return <Panel title="Recent activity" className="gd-activity" action={
+  return <Panel title={title ?? "Recent activity"} className="gd-activity" action={
     <div className="gd-table-tools">
       <label className="gd-search"><Search aria-hidden="true" /><input type="search" placeholder="Search activity" aria-label="Search activity" value={query} onChange={event => setQuery(event.target.value)} /></label>
       <label className="gd-filter"><Filter aria-hidden="true" /><select aria-label="Filter activity" value={status} onChange={event => setStatus(event.target.value)}>
@@ -896,102 +1027,149 @@ function Activity() {
         <tbody>{show.map(item => <tr key={item.id}><td>{item.event}</td><td>{item.source}</td><td><Badge status={item.status} /></td><td>{item.time}</td></tr>)}</tbody>
       </table>
     </div>
-    {show.length === 0 && <p className="gd-empty" role="status">No matching activity.</p>}
+    {items.length === 0 && <p className="gd-empty" role="status">No activity in this source.</p>}
+    {items.length > 0 && show.length === 0 && <p className="gd-empty" role="status">No matching activity.</p>}
   </Panel>;
 }
 
-function CommandView({ period, open }: { period: Period; open: (view: View) => void }) {
-  const stats = analytics[period];
-  const streams = [{ label: "Subscriptions", ratio: .686 }, { label: "Services", ratio: .208 }, { label: "Add-ons", ratio: .106 }];
-  const sources = streams.map(({ label, ratio }) => ({ label, value: Math.round(stats.revenue * ratio) }));
+function CommandView({ open, stats, sample, titles }: {
+  open: (view: View) => void;
+  stats: Stats;
+  sample: boolean;
+  titles: DashboardData["titles"];
+}) {
+  const revenue = stats.metrics.revenue;
+  const revenueSupported = !!revenue && revenue.supported !== false;
+  const automation = stats.metrics.automation;
+  const subscribers = stats.metrics.subscribers;
+  const churn = stats.metrics.churn;
+  const tickets = stats.metrics.openTickets;
   return <div className="gd-command-grid">
-    <Panel title="Total revenue" className="gd-balance" action={<span className="gd-unit">USD</span>}>
-      <div className="gd-balance-number"><Counter value={stats.revenue} format="usd" /></div>
-      <div className="gd-balance-change"><span className="gd-delta"><ArrowUpRight aria-hidden="true" />{stats.revenueChange}</span><span>vs prior period</span></div>
+    <Panel title={titles?.balance ?? "Total revenue"} className="gd-balance" action={<span className="gd-unit">{revenueSupported ? "USD" : "—"}</span>}>
+      <div className="gd-balance-number" data-unsupported={revenueSupported ? undefined : "true"}>
+        {revenueSupported ? <Counter value={stats.revenue} format={revenue?.format === "compact" ? "compact" : "usd"} /> : "—"}
+      </div>
+      <div className="gd-balance-change">
+        {revenueSupported && stats.revenueChange && <span className="gd-delta"><ArrowUpRight aria-hidden="true" />{stats.revenueChange}</span>}
+        <span>{revenueSupported ? "vs prior period" : "not available in this source"}</span>
+      </div>
       <div className="gd-balance-actions">
         <button type="button" className="gd-primary" onClick={() => open("trends")}>View trends <ArrowUpRight aria-hidden="true" /></button>
         <button type="button" className="gd-secondary" onClick={() => open("metrics")}>View metrics <ArrowRight aria-hidden="true" /></button>
       </div>
-      <div className="gd-streams" aria-label="Revenue sources">{sources.map(item => (
+      {stats.streams && stats.streams.length > 0 && <div className="gd-streams" aria-label="Revenue sources">{stats.streams.map(item => (
         <div key={item.label}><span>{item.label}</span><strong>{usd(item.value)}</strong></div>
-      ))}</div>
+      ))}</div>}
     </Panel>
     <div className="gd-summary">
-      <Metric title="Automations run" icon={<Zap />} value={stats.automation} change="+9.6%" tone="teal" />
-      <Metric title="Subscribers" icon={<Users />} value={stats.subscribers} change="+124" detail="this month" />
-      <Metric title="Churn rate" icon={<ArrowDownRight />} value={4.2} format="percent" change="+0.6%" tone="coral" />
-      <Metric title="Open tickets" icon={<ListChecks />} value={12} detail="9 resolved today" />
+      <Metric title={automation?.label ?? "Automations run"} icon={<Zap />} value={stats.automation}
+        change={automation?.delta} tone="teal" supported={!!automation && automation.supported !== false} />
+      <Metric title={subscribers?.label ?? "Subscribers"} icon={<Users />} value={stats.subscribers}
+        change={subscribers?.delta} detail={subscribers?.detail ?? "this month"} supported={!!subscribers && subscribers.supported !== false} />
+      <Metric title={churn?.label ?? "Churn rate"} icon={<ArrowDownRight />} value={churn?.value ?? 0}
+        format={churn?.format ?? "percent"} change={churn?.delta} tone="coral" supported={!!churn && churn.supported !== false} />
+      <Metric title={tickets?.label ?? "Open tickets"} icon={<ListChecks />} value={tickets?.value ?? 0}
+        detail={tickets?.detail ?? "9 resolved today"} supported={!!tickets && tickets.supported !== false} />
     </div>
-    <Panel title="Automation activity" subtitle="Completed and sent to review · last 7 days" className="gd-command-chart">
-      <StackChart items={automationActivity.map(item => ({ label: item.label, lower: item.complete, upper: item.review }))}
-        labels={["Complete", "Review"]} tones={["ink", "teal"]} format={number.format} title="Automation runs by day" />
+    <Panel title={titles?.automationPanel ?? "Automation activity"} subtitle="Completed and sent to review · last 7 days" className="gd-command-chart">
+      {stats.automationRows.length > 0
+        ? <StackChart items={stats.automationRows.map(item => ({ label: item.label, lower: item.complete, upper: item.review }))}
+            labels={["Complete", "Review"]} tones={["ink", "teal"]} format={number.format} title="Automation runs by day" />
+        : <p className="gd-empty" role="status">No automation series in this source.</p>}
     </Panel>
     <div className="gd-command-side">
       <Panel title="Automation capacity" className="gd-capacity">
-        <div className="gd-capacity-track" role="meter" aria-label="Monthly automation capacity" aria-valuenow={1284} aria-valuemin={0} aria-valuemax={2200}>
-          <span className="gd-fill" style={{ width: `${1284 / 2200 * 100}%` }} />
-        </div>
-        <div className="gd-capacity-label"><span><strong>1,284</strong> used</span><span>2,200 monthly runs</span></div>
+        {sample
+          ? <>
+              <div className="gd-capacity-track" role="meter" aria-label="Monthly automation capacity" aria-valuenow={1284} aria-valuemin={0} aria-valuemax={2200}>
+                <span className="gd-fill" style={{ width: `${1284 / 2200 * 100}%` }} />
+              </div>
+              <div className="gd-capacity-label"><span><strong>1,284</strong> used</span><span>2,200 monthly runs</span></div>
+            </>
+          : <p className="gd-empty" role="status">Not available in this source.</p>}
       </Panel>
-      <Panel title="Approvals" subtitle="Decisions that need an owner" className="gd-approvals">
+      {sample && <Panel title="Approvals" subtitle="Decisions that need an owner" className="gd-approvals">
         <div className="gd-approval-content"><span className="gd-list-icon"><ShieldCheck aria-hidden="true" /></span>
           <div><strong>Owner review</strong><small>Refunds and renewal campaigns</small></div>
           <button type="button" className="gd-icon-button" aria-label="Open Premium Operations" onClick={() => open("operations")}><ArrowUpRight aria-hidden="true" /></button></div>
-      </Panel>
+      </Panel>}
     </div>
-    <Activity />
+    <Activity items={stats.activity} title={titles?.activityPanel} />
   </div>;
 }
 
-function AnalyticsMetrics({ period, trend }: { period: Period; trend?: boolean }) {
-  const stats = analytics[period];
-  const costTotal = Math.round(stats.costs.reduce((total, cost) => total + cost, 0) * 1000);
-  const margin = (stats.revenue - costTotal) / stats.revenue * 100;
+function AnalyticsMetrics({ stats, trend }: { stats: Stats; trend?: boolean }) {
+  const revenue = stats.metrics.revenue;
+  const orders = stats.metrics.orders;
+  const visitors = stats.metrics.visitors;
+  const refunds = stats.metrics.refunds;
+  const hasCosts = stats.costs.length >= 2 && stats.costs.length === stats.collected.length;
+  const costTotal = hasCosts ? Math.round(stats.costs.reduce((total, cost) => total + cost, 0) * 1000) : 0;
+  const margin = hasCosts && stats.revenue > 0 ? (stats.revenue - costTotal) / stats.revenue * 100 : 0;
   return <div className="gd-metric-grid">
-    <Metric title="Revenue" icon={<CircleDollarSign />} value={stats.revenue} format="compact" change={stats.revenueChange} tone="teal" />
+    <Metric title={revenue?.label ?? "Revenue"} icon={<CircleDollarSign />} value={stats.revenue} format={revenue?.format ?? "compact"}
+      change={revenue?.delta} tone="teal" supported={!!revenue && revenue.supported !== false} />
     {trend ? <>
-      <Metric title="Operating costs" icon={<ArrowDownRight />} value={costTotal} format="compact" detail="in this period" />
-      <Metric title="Net revenue" icon={<Box />} value={stats.revenue - costTotal} format="compact" detail="after operating costs" />
-      <Metric title="Operating margin" icon={<CircleDollarSign />} value={margin} format="percent" detail="of revenue" />
+      <Metric title="Operating costs" icon={<ArrowDownRight />} value={costTotal} format="compact" detail="in this period" supported={hasCosts} />
+      <Metric title="Net revenue" icon={<Box />} value={stats.revenue - costTotal} format="compact" detail="after operating costs" supported={hasCosts} />
+      <Metric title="Operating margin" icon={<CircleDollarSign />} value={margin} format="percent" detail="of revenue" supported={hasCosts} />
     </> : <>
-      <Metric title="Orders" icon={<ShoppingBag />} value={stats.orders} change={stats.orderChange} />
-      <Metric title="Visitors" icon={<Eye />} value={stats.visitors} change={stats.visitorChange} />
-      <Metric title="Refunds" icon={<ArrowDownRight />} value={stats.refunds} change={stats.refundChange} />
+      <Metric title={orders?.label ?? "Orders"} icon={<ShoppingBag />} value={stats.orders} change={orders?.delta} supported={!!orders && orders.supported !== false} />
+      <Metric title={visitors?.label ?? "Visitors"} icon={<Eye />} value={stats.visitors} change={visitors?.delta} supported={!!visitors && visitors.supported !== false} />
+      <Metric title={refunds?.label ?? "Refunds"} icon={<ArrowDownRight />} value={stats.refunds} change={refunds?.delta} supported={!!refunds && refunds.supported !== false} />
     </>}
   </div>;
 }
 
-function AnalyticsView({ period, type, download }: {
-  period: Period;
+function AnalyticsView({ period, type, download, stats, titles, sample }: {
+  period: string;
   type: "trends" | "metrics";
   download: () => void;
+  stats: Stats;
+  titles: DashboardData["titles"];
+  sample: boolean;
 }) {
-  const stats = analytics[period];
   const trend = type === "trends";
+  const terms = sample ? { primary: "Revenue", comparison: "Costs" } : { primary: "Value", comparison: "Comparison" };
+  const hasSeries = stats.axis.length >= 2 && stats.collected.length === stats.axis.length;
+  const hasCosts = hasSeries && stats.costs.length === stats.axis.length;
+  const hasDeviceSeries = hasSeries && stats.desktop.length === stats.axis.length;
+  const hasDevices = stats.devices.length >= 2;
   return <div className="gd-analytics">
-    <AnalyticsMetrics period={period} trend={trend} />
+    <AnalyticsMetrics stats={stats} trend={trend} />
     <div className="gd-analytics-grid">
-      <Panel title={trend ? "Revenue vs operating costs" : "Revenue by device"}
-        subtitle={trend ? "Compare revenue and costs across the selected period" : "Desktop and mobile revenue across the selected period"}
-        action={trend && <Legend entries={[{ label: "Revenue", tone: "coral" }, { label: "Costs", tone: "ink" }]} />}>
-        {trend ? <RevenueChart labels={stats.axis} revenue={stats.collected} costs={stats.costs} />
-          : <StackChart title="Revenue by device and date" labels={["Desktop", "Mobile"]} tones={["ink", "coral"]} format={usd}
-            items={stats.axis.map((label, index) => {
-              const sum = stats.collected[index] * 1000;
-              const lower = Math.round(sum * stats.desktop[index] / 100);
-              return { label, lower, upper: sum - lower };
-            })} />}
+      <Panel title={trend ? (titles?.trendPanel ?? "Revenue vs operating costs") : (titles?.metricsPanel ?? "Revenue by device")}
+        subtitle={trend ? (sample ? "Compare revenue and costs across the selected period" : "Compare the primary and comparison series over the selected period") : (sample ? "Desktop and mobile revenue across the selected period" : "Primary series split by desktop and mobile")}
+        action={trend && hasCosts ? <Legend entries={[{ label: terms.primary, tone: "coral" }, { label: terms.comparison, tone: "ink" }]} /> : undefined}>
+        {trend
+          ? (hasSeries
+            ? <RevenueChart labels={stats.axis} revenue={stats.collected} costs={hasCosts ? stats.costs : undefined} terms={terms} />
+            : <p className="gd-empty" role="status">No time-series data in this source.</p>)
+          : (hasDeviceSeries
+            ? <StackChart title="Primary series by device and date" labels={["Desktop", "Mobile"]} tones={["ink", "coral"]} format={usd}
+                items={stats.axis.map((label, index) => {
+                  const sum = stats.collected[index] * 1000;
+                  const lower = Math.round(sum * stats.desktop[index] / 100);
+                  return { label, lower, upper: sum - lower };
+                })} />
+            : <p className="gd-empty" role="status">No per-device series in this source.</p>)}
       </Panel>
-      <Panel title="Traffic by device" className="gd-device-panel">
-        <DeviceChart mix={stats.devices} visitors={stats.visitors} />
+      <Panel title={titles?.devicePanel ?? "Traffic by device"} className="gd-device-panel">
+        {hasDevices
+          ? <DeviceChart mix={stats.devices} visitors={stats.visitors} />
+          : <p className="gd-empty" role="status">Device breakdown not available in this source.</p>}
       </Panel>
     </div>
-    {trend ? <Panel title="Reporting snapshot" className="gd-statement">
-      <div className="gd-approval-content"><span className="gd-list-icon"><Clock3 aria-hidden="true" /></span>
-        <div><strong>Revenue and operating costs</strong><small>{period} · {stats.axis[0]} to {stats.axis.at(-1)}</small></div>
-        <button type="button" className="gd-icon-button" aria-label="Download revenue and expense CSV" onClick={download}><Download aria-hidden="true" /></button>
-      </div>
-    </Panel> : <Activity />}
+    {trend
+      ? (hasSeries
+        ? <Panel title={titles?.snapshot ?? "Reporting snapshot"} className="gd-statement">
+            <div className="gd-approval-content"><span className="gd-list-icon"><Clock3 aria-hidden="true" /></span>
+              <div><strong>{sample ? "Revenue and operating costs" : (stats.metrics.revenue?.label ?? "Series summary")}</strong><small>{period} · {stats.axis[0]} to {stats.axis[stats.axis.length - 1]}</small></div>
+              <button type="button" className="gd-icon-button" aria-label="Download the displayed series as CSV" onClick={download}><Download aria-hidden="true" /></button>
+            </div>
+          </Panel>
+        : <Panel title={titles?.snapshot ?? "Reporting snapshot"} className="gd-statement"><p className="gd-empty" role="status">No snapshot in this source.</p></Panel>)
+      : <Activity items={stats.activity} title={titles?.activityPanel} />}
   </div>;
 }
 
@@ -1002,37 +1180,48 @@ const statusStyle: Record< WorkStatus, { icon: ReactNode; tone: "teal" | "coral"
   "Exceptions": { icon: <TriangleAlert />, tone: "ink" },
 };
 
-function OperationsView({ work, inspect }: { work: WorkItem[]; inspect: (item: WorkItem) => void }) {
+function OperationsView({ work, inspect, titles, sample, operations }: {
+  work: WorkItem[];
+  inspect: (item: WorkItem) => void;
+  titles: DashboardData["titles"];
+  sample: boolean;
+  operations?: DashboardData["operations"];
+}) {
   const [filter, setFilter] = useState< WorkStatus | "All lanes">("All lanes");
   const review = work.filter(item => item.status === "Needs review").length;
   const tools = new Set(work.map(item => item.tool)).size;
   const lanes = filter === "All lanes" ? workStatuses : [filter];
+  const revenueAtWork = operations?.revenueAtWork;
   return <div className="gd-analytics">
     <div className="gd-metric-grid">
-      <Metric title="Revenue at work" icon={<CircleDollarSign />} value={126100} format="compact" detail="last 90 days" tone="teal" />
+      <Metric title={revenueAtWork?.label ?? "Revenue at work"} icon={<CircleDollarSign />} value={revenueAtWork?.value ?? 0}
+        format={revenueAtWork?.format ?? "compact"} detail={revenueAtWork?.detail ?? "last 90 days"} tone="teal"
+        supported={!!revenueAtWork && revenueAtWork.supported !== false} />
       <Metric title="Active work items" icon={<Zap />} value={work.length} detail="in the operations queue" />
       <Metric title="Needs approval" icon={<ListChecks />} value={review} detail="waiting for an owner" />
       <Metric title="Connected systems" icon={<ShieldCheck />} value={tools} detail="represented in the queue" />
     </div>
-    <Panel title="Active work board" subtitle="Track queued actions, approvals, and connector exceptions."
-      className="gd-board" action={<label className="gd-filter"><Filter aria-hidden="true" />
+    <Panel title={titles?.workPanel ?? "Active work board"} subtitle="Track queued actions, approvals, and connector exceptions."
+      className="gd-board" action={work.length > 0 && <label className="gd-filter"><Filter aria-hidden="true" />
         <select aria-label="Filter operations lanes" value={filter} onChange={event => setFilter(event.target.value as WorkStatus | "All lanes")}>
           {["All lanes", ...workStatuses].map(status => <option key={status}>{status}</option>)}
         </select></label>}>
-      <div className="gd-lanes" data-filtered={filter !== "All lanes"}>
-        {lanes.map(lane => {
-          const items = work.filter(item => item.status === lane);
-          return <section className="gd-lane" key={lane} aria-label={lane}>
-            <header><i data-tone={statusStyle[lane].tone} aria-hidden="true">{statusStyle[lane].icon}</i><h3>{lane}</h3><span>{items.length}</span></header>
-            {items.map(item => <button className="gd-work-item" type="button" onClick={() => inspect(item)} key={item.id}>
-              <span className="gd-work-titlerow"><strong>{item.name}</strong><Ellipsis aria-hidden="true" /></span>
-              <span className="gd-work-detail">{item.description}</span>
-              <span className="gd-work-meta"><span>{item.tool}</span><span>{item.timestamp}</span></span>
-            </button>)}
-            {items.length === 0 && <p className="gd-empty">Queue clear.</p>}
-          </section>;
-        })}
-      </div>
+      {work.length === 0 && !sample
+        ? <p className="gd-empty" role="status">Work board not available in this source.</p>
+        : <div className="gd-lanes" data-filtered={filter !== "All lanes"}>
+            {lanes.map(lane => {
+              const items = work.filter(item => item.status === lane);
+              return <section className="gd-lane" key={lane} aria-label={lane}>
+                <header><i data-tone={statusStyle[lane].tone} aria-hidden="true">{statusStyle[lane].icon}</i><h3>{lane}</h3><span>{items.length}</span></header>
+                {items.map(item => <button className="gd-work-item" type="button" onClick={() => inspect(item)} key={item.id}>
+                  <span className="gd-work-titlerow"><strong>{item.name}</strong><Ellipsis aria-hidden="true" /></span>
+                  <span className="gd-work-detail">{item.description}</span>
+                  <span className="gd-work-meta"><span>{item.tool}</span><span>{item.timestamp}</span></span>
+                </button>)}
+                {items.length === 0 && <p className="gd-empty">Queue clear.</p>}
+              </section>;
+            })}
+          </div>}
     </Panel>
   </div>;
 }
@@ -1168,14 +1357,24 @@ function GlassyDashboard({
   workspaceName = "ATLAS",
   panelFrost = 12,
   initialTheme = "light",
+  data,
 }: GlassyDashboardProps = {}) {
+  const sample = data === undefined;
+  const source = data ?? SAMPLE_DATA;
+  const statsMap = useMemo(() => Object.fromEntries(source.periods.map((entry) => [entry.label, toStats(entry)])), [source]);
+  const periodLabels = source.periods.map((entry) => entry.label);
   const [view, setView] = useState< View>(routeFromHash);
   const [active, setActive] = useState(view);
-  const [period, setPeriod] = useState< Period>("30 days");
+  const [period, setPeriod] = useState< string>(source.defaultPeriod ?? source.periods[0]?.label ?? "");
   const [theme, setTheme] = useState(initialTheme);
   useEffect(() => setTheme(initialTheme), [initialTheme]);
   const [modal, setModal] = useState< Modal>(null);
-  const [work, setWork] = useState(initialWork);
+  const [work, setWork] = useState<WorkItem[]>(source.work ?? []);
+  useEffect(() => {
+    setWork(source.work ?? []);
+    setPeriod((current) => (source.periods.some((entry) => entry.label === current) ? current : (source.defaultPeriod ?? source.periods[0]?.label ?? "")));
+  }, [source]);
+  const stats: Stats = statsMap[period] ?? statsMap[periodLabels[0]] ?? EMPTY_STATS;
   const [readNotices, setReadNotices] = useState(false);
   const root = useRef< HTMLDivElement>(null);
   const scrollArea = useRef< HTMLDivElement>(null);
@@ -1256,11 +1455,22 @@ function GlassyDashboard({
   const close = () => setModal(null);
   const inspect = (item: WorkItem) => setModal({ itemId: item.id });
   const downloadReport = () => {
-    const stats = analytics[period];
-    saveCsv(`atlas-trends-${period.replace(" ", "-")}.csv`, [
-      ["Period ending", "Revenue (USD)", "Operating costs (USD)"],
-      ...stats.axis.map((label, index) => [label, Math.round(stats.collected[index] * 1000), Math.round(stats.costs[index] * 1000)]),
-    ]);
+    if (sample) {
+      saveCsv(`atlas-trends-${period.replace(/\s+/g, "-").toLowerCase()}.csv`, [
+        ["Period ending", "Revenue (USD)", "Operating costs (USD)"],
+        ...stats.axis.map((axis, index) => [axis, Math.round(stats.collected[index] * 1000), Math.round(stats.costs[index] * 1000)]),
+      ]);
+      return;
+    }
+    const label = stats.seriesLabel ?? stats.metrics.revenue?.label ?? "Value";
+    const hasCosts = stats.costs.length === stats.axis.length && stats.costs.length > 0;
+    const header = hasCosts ? ["Period ending", label, "Comparison"] : ["Period ending", label];
+    // Data mode exports exactly the displayed values; the sample workspace keeps its historical $k scaling.
+    const scale = sample ? 1000 : 1;
+    const rows = stats.axis.map((axis, index) => hasCosts
+      ? [axis, Math.round(stats.collected[index] * scale), Math.round(stats.costs[index] * scale)]
+      : [axis, Math.round(stats.collected[index] * scale)]);
+    saveCsv(`atlas-${label}-${period.replace(/\s+/g, "-").toLowerCase()}.csv`, [header, ...rows]);
   };
   const downloadWork = () => saveCsv("atlas-operations.csv", [
     ["ID", "Workflow", "System", "Owner", "Status", "Time"],
@@ -1298,8 +1508,8 @@ function GlassyDashboard({
                 <p>{current.description}</p>
               </div>
               <div className="gd-view-actions">
-                {view !== "operations" && <div className="gd-period" role="group" aria-label="Reporting period">
-                  {periods.map(item => <button type="button" key={item} aria-pressed={item === period} onClick={() => setPeriod(item)}>{item}</button>)}
+                {view !== "operations" && periodLabels.length > 1 && <div className="gd-period" role="group" aria-label="Reporting period">
+                  {periodLabels.map(item => <button type="button" key={item} aria-pressed={item === period} onClick={() => setPeriod(item)}>{item}</button>)}
                 </div>}
                 {(view === "operations" || view === "trends") && <button type="button" className="gd-primary gd-export" onClick={view === "operations" ? downloadWork : downloadReport}>
                   <ArrowDownToLine aria-hidden="true" />Export CSV
@@ -1307,15 +1517,15 @@ function GlassyDashboard({
               </div>
             </header>
             <div className="gd-content" ref={content} key={view} data-view={view}>
-              {view === "command" && <CommandView period={period} open={selectView} />}
-              {(view === "trends" || view === "metrics") && <AnalyticsView period={period} type={view} download={downloadReport} />}
-              {view === "operations" && <OperationsView work={work} inspect={inspect} />}
+              {view === "command" && <CommandView open={selectView} stats={stats} sample={sample} titles={source.titles} />}
+              {(view === "trends" || view === "metrics") && <AnalyticsView period={period} type={view} download={downloadReport} stats={stats} titles={source.titles} sample={sample} />}
+              {view === "operations" && <OperationsView work={work} inspect={inspect} titles={source.titles} sample={sample} operations={source.operations} />}
             </div>
           </div>
         </main>
         <Dock active={active} select={selectView} />
       </div>
-      <footer className="gd-footer"><span>Sample workspace</span>{backgroundCredit &&
+      <footer className="gd-footer"><span>{sample ? "Sample workspace" : "Live data · Express + MySQL"}</span>{backgroundCredit &&
         <a href={backgroundCredit.href} target="_blank" rel="noreferrer">{backgroundCredit.label}<ArrowUpRight aria-hidden="true" /></a>}
       </footer>
     </div>

@@ -49,6 +49,7 @@ const CAPABILITY_SUPPORT = {
   cta: ["block.magnetic-button", "block.web-shot-button", "block.send-button"],
   gallery: ["block.dish-orbit-carousel"],
   metrics: ["block.analytics-metrics"],
+  dashboard: ["block.glassy-dashboard"],
   thread: ["block.chat-thread"],
 };
 const CAPABILITY_QUERY = {
@@ -56,7 +57,8 @@ const CAPABILITY_QUERY = {
   detail: "product detail dialog for one item with price and add to cart",
   cta: "animated call to action button",
   gallery: "image gallery showcase carousel of items",
-  metrics: "analytics dashboard metrics and charts",
+  metrics: "analytics metrics widgets and charts",
+  dashboard: "analytics dashboard workspace with charts activity table operations board and csv export",
   thread: "conversation message thread chat history",
   feed: "feed of posts with comments and votes",
   votes: "upvote downvote score control",
@@ -72,13 +74,14 @@ const CAPABILITY_QUERY = {
 const DOMAINS = [
   { appType: "restaurant", test: /restaurant|menu|dish|food|sushi|cafe|bistro|kitchen/i, caps: ["nav", "hero", "catalog", "detail", "cta", "footer"], pages: ["home", "menu", "dish detail"], features: ["hero", "menu browsing", "dish detail", "call to action"], backend: ["catalogue read API"], models: ["products"] },
   { appType: "shop", test: /shop|store|storefront|boutique|catalogue|ecommerce|pottery|merch|product/i, caps: ["nav", "hero", "catalog", "detail", "cta", "footer"], pages: ["home", "collection", "product detail"], features: ["hero", "collection grid", "product detail", "add to basket"], backend: ["catalogue read API"], models: ["products"] },
+  { appType: "dashboard", test: /dashboard|analytics|reporting|operations board/i, caps: ["nav", "hero", "dashboard", "footer"], pages: ["dashboard"], features: ["kpi cards", "charts", "activity table", "csv export"], backend: ["aggregate read API"], models: ["records"] },
   { appType: "community", test: /community|reddit|forum|posts?|comments?|votes?|moderation|threaded/i, caps: ["nav", "hero", "feed", "thread", "votes", "auth", "moderation", "footer"], pages: ["home feed", "post page", "community page"], features: ["feed", "threaded comments", "voting", "authentication", "moderation"], backend: ["posts/comments/votes write API", "pagination", "users and roles"], models: ["users", "posts", "comments", "votes", "communities"] },
   { appType: "publishing", test: /publish|blog|article|editor|cms|draft/i, caps: ["nav", "hero", "articles", "editor", "auth", "footer"], pages: ["home", "article", "editor"], features: ["article list", "article reading", "draft editor", "publish flow"], backend: ["articles/drafts CRUD", "media handling", "users and roles"], models: ["users", "articles", "drafts", "revisions"] },
   { appType: "messaging", test: /messaging|chat|whatsapp|conversation|inbox/i, caps: ["nav", "conversation", "thread", "auth", "footer"], pages: ["inbox", "conversation"], features: ["conversation list", "message thread", "send message"], backend: ["messages persistence", "realtime or polling", "users"], models: ["users", "conversations", "messages"] },
 ];
 const LABELS = {
   nav: "site navigation", hero: "hero section", catalog: "product collection", detail: "product detail", cta: "animated call to action",
-  gallery: "image gallery", metrics: "analytics metrics", thread: "message thread", feed: "post feed", votes: "voting control",
+  gallery: "image gallery", metrics: "analytics metrics", dashboard: "analytics dashboard", thread: "message thread", feed: "post feed", votes: "voting control",
   editor: "content editor", articles: "article list/detail", conversation: "conversation list", auth: "authentication",
   moderation: "moderation tools", footer: "site footer",
 };
@@ -98,7 +101,7 @@ function deterministicPlan(request) {
   };
 }
 
-const PLAN_SCHEMA = `{"appType":"restaurant|shop|community|publishing|messaging|other","pages":[string],"features":[string],"backend":[string],"dataModels":[string],"visual":[string],"capabilities":[{"type":"nav|hero|catalog|detail|cta|gallery|footer|feed|thread|votes|editor|articles|conversation|auth|moderation|metrics","label":string}],"missing":[string]}`;
+const PLAN_SCHEMA = `{"appType":"restaurant|shop|community|publishing|messaging|dashboard|other","pages":[string],"features":[string],"backend":[string],"dataModels":[string],"visual":[string],"capabilities":[{"type":"nav|hero|catalog|detail|cta|gallery|footer|feed|thread|votes|editor|articles|conversation|auth|moderation|metrics","label":string}],"missing":[string]}`;
 
 async function ollama(prompt, { numPredict = 900, temperature = 0, seed = 1 } = {}) {
   const started = Date.now();
@@ -127,7 +130,7 @@ function extractJson(text) {
 
 function validatePlan(plan) {
   const problems = [];
-  const allowed = new Set(["restaurant", "shop", "community", "publishing", "messaging", "other"]);
+  const allowed = new Set(["restaurant", "shop", "community", "publishing", "messaging", "dashboard", "other"]);
   if (!plan || typeof plan !== "object") return ["not an object"];
   if (!allowed.has(plan.appType)) problems.push("invalid appType");
   for (const key of ["pages", "features", "backend", "dataModels", "visual", "missing"]) {
@@ -185,7 +188,7 @@ function resolveRelease(id) {
   return null;
 }
 
-function sourcePackage(id, budgetTokens = 450) {
+function sourcePackage(id, budgetTokens = 900) {
   const resolved = resolveRelease(id);
   if (!resolved) throw new Error(`no compiler contract found for ${id}`);
   const { dir: release, version, kind } = resolved;
@@ -194,15 +197,34 @@ function sourcePackage(id, budgetTokens = 450) {
   const manifest = existsSync(join(release, "manifest.json")) ? JSON.parse(readFileSync(join(release, "manifest.json"), "utf8")) : { version, files: [] };
   const example = readFileSync(join(release, "example.tsx"), "utf8");
   const props = contract.signatures[0].props.map((p) => `${p.name}${p.required ? "" : "?"}: ${p.type}`);
-  const declarations = Object.entries(contract.declarations).map(([k, v]) => `${k}\n${v}`).join("\n").slice(0, 700);
+  // Only the declarations the exposed props reference (keeps the package task-specific and small).
+  const propText = props.join(" ");
+  const referenced = new Set((propText.match(/[A-Z][A-Za-z0-9]+/g) ?? []));
+  // Transitive closure: pull in declarations referenced by already-included declarations.
+  const wanted = new Set(referenced);
+  let picked = [];
+  for (let pass = 0; pass < 4; pass += 1) {
+    picked = Object.entries(contract.declarations).filter(([key, text]) => {
+      const name = key.split("#")[1] ?? key;
+      return wanted.has(name) || propText.includes(name);
+    });
+    let grew = false;
+    for (const [, text] of picked) {
+      for (const name of text.match(/[A-Z][A-Za-z0-9]+/g) ?? []) {
+        if (!wanted.has(name)) { wanted.add(name); grew = true; }
+      }
+    }
+    if (!grew) break;
+  }
+  const declarations = picked.map(([key, text]) => `${key}\n${text}`).join("\n\n");
   const parts = [
     { key: "import", text: `import { ${contract.symbol} } from "${contract.importPath}";`, tokens: 30 },
     { key: "props", text: props.join("\n"), tokens: Math.ceil(props.join("\n").length / 4) },
+    { key: "declarations", text: declarations, tokens: Math.ceil(declarations.length / 4) },
     { key: "deps", text: contract.dependencies.map((d) => `${d.package}@${d.version}`).join(", "), tokens: 20 },
     { key: "capabilities", text: (intake.capabilities ?? []).join(", "), tokens: 25 },
     { key: "limitations", text: (intake.limitations ?? []).join(" ").slice(0, 400), tokens: 60 },
     { key: "example", text: example.slice(0, 600), tokens: 150 },
-    { key: "declarations", text: declarations, tokens: 175 },
   ];
   const included = []; const omitted = []; let used = 0;
   for (const part of parts) {
