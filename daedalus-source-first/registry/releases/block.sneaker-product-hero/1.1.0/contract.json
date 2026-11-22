@@ -1,0 +1,190 @@
+{
+  "compiler": "5.8.3",
+  "symbol": "SneakerProductHero",
+  "importPath": "@/components/blocks/sneaker-product-hero/sneaker-product-hero",
+  "signatures": [
+    {
+      "signature": "({ variants, defaultVariant, eyebrow, title, description, sizes, price, rating, reviews, currency, lowStock, toast, likeColor, onAddToCart, onLikeChange, height, className, style, }: SneakerProductHeroProps): import(\"@types/react/jsx-runtime\").JSX.Element",
+      "props": [
+        {
+          "name": "variants",
+          "required": true,
+          "type": "SneakerVariant[]"
+        },
+        {
+          "name": "defaultVariant",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "eyebrow",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "sizes",
+          "required": false,
+          "type": "SneakerSize[] | undefined"
+        },
+        {
+          "name": "price",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "rating",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "reviews",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "lowStock",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "toast",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "likeColor",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "onAddToCart",
+          "required": false,
+          "type": "((info: { variant: SneakerVariant; size: string; price: number; }) => void) | undefined"
+        },
+        {
+          "name": "onLikeChange",
+          "required": false,
+          "type": "((liked: boolean) => void) | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "string | number | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "style",
+          "required": false,
+          "type": "React.CSSProperties | undefined"
+        }
+      ]
+    }
+  ],
+  "declarations": {
+    "src/components/blocks/sneaker-product-hero/adapter.ts#SneakerUnsupported": "export type SneakerUnsupported = (typeof SNEAKER_UNSUPPORTED)[number];",
+    "src/components/blocks/sneaker-product-hero/adapter.ts#SneakerBinding": "export interface SneakerBinding {\n  compatible: true;\n  props: SneakerProductHeroProps;\n  unsupported: SneakerUnsupported[];\n  notes: string[];\n  source: { rows: { id: string | number; name: string; category?: string }[]; testData: boolean };\n}",
+    "src/components/blocks/sneaker-product-hero/adapter.ts#SneakerRejection": "export interface SneakerRejection {\n  compatible: false;\n  reason: string;\n  rejected: { id: string | number; name: string; category?: string };\n}",
+    "src/components/blocks/sneaker-product-hero/adapter.ts#SneakerResult": "export type SneakerResult = SneakerBinding | SneakerRejection;",
+    "src/components/blocks/sneaker-product-hero/adapter.ts#SneakerBindOptions": "export interface SneakerBindOptions {\n  imageFallback?: string;\n  swatch?: string;\n  onAddToCart?: SneakerProductHeroProps[\"onAddToCart\"];\n  onLikeChange?: SneakerProductHeroProps[\"onLikeChange\"];\n  height?: number | string;\n}",
+    "src/lib/contracts/products.ts#Product": "export interface Product {\n  id: number | string;\n  name: string;\n  description?: string;\n  category?: string;\n  price: number;\n  currency?: string;\n  imageUrl?: string | null;\n}",
+    "src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#StockBySize": "export type StockBySize = { [size: string]: number }",
+    "src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerView": "export type SneakerView = {\n  src: string\n  /** Shown in the gallery, e.g. \"Heel\". */\n  label?: string\n  /** Point to zoom on, as fractions of the image (0–1). Default the centre. */\n  focus?: [number, number]\n  /** 1 shows the whole image. Default 1. */\n  zoom?: number\n  /** Mirror it, for the other side of the shoe. */\n  mirror?: boolean\n}",
+    "src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerVariant": "export type SneakerVariant = {\n  /** Colour name: the swatch label, the alt text and the word behind the shoe. */\n  name: string\n  /** Any CSS colour for the swatch. */\n  swatch: string\n  /** The backdrop's tint for this colourway. Defaults to `swatch`. */\n  tint?: string\n  /** The shoe in side profile, toe to the left, on a transparent background. */\n  src: string\n  /**\n   * Every photo of this colourway. The first three are the thumbnails, the rest\n   * are counted on the \"+N\" chip. Defaults to seven framings of `src`.\n   */\n  gallery?: SneakerView[]\n  /** Size labels this colourway is sold out in. */\n  soldOut?: string[]\n  /** Stock per size label for this colourway; overrides the size's own. */\n  stock?: StockBySize\n}",
+    "src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerSize": "export type SneakerSize = {\n  label: string\n  soldOut?: boolean\n  /** Price in this size. Defaults to the `price` prop. */\n  price?: number\n  /** Stars out of five, fractions allowed. Defaults to the `rating` prop. */\n  rating?: number\n  /** Number of reviews. Defaults to the `reviews` prop. */\n  reviews?: number\n  /** Pairs left. 0 means sold out. */\n  stock?: number\n}",
+    "src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerProductHeroProps": "export type SneakerProductHeroProps = {\n  variants: SneakerVariant[]\n  /** Index of the colourway shown first. */\n  defaultVariant?: number\n  eyebrow?: string\n  title?: string\n  description?: string\n  sizes?: SneakerSize[]\n  price?: number\n  rating?: number\n  reviews?: number\n  /** Put before the price. */\n  currency?: string\n  /** At or below this many pairs, the stock line warns \"Only N left\". */\n  lowStock?: number\n  toast?: string\n  /** Colour of a liked heart and its burst. */\n  likeColor?: string\n  onAddToCart?: (info: { variant: SneakerVariant; size: string; price: number }) => void\n  onLikeChange?: (liked: boolean) => void\n  /** Any CSS length. The section is at least this tall. Default 100svh. */\n  height?: number | string\n  className?: string\n  style?: React.CSSProperties\n}"
+  },
+  "modules": {
+    "src/components/blocks/sneaker-product-hero/adapter.ts": {
+      "exports": [
+        "NEUTRAL_SHOE",
+        "NEUTRAL_SHOE_ALT",
+        "SNEAKER_ACCEPTS",
+        "SNEAKER_DOMAIN_ASSUMPTIONS",
+        "SNEAKER_FIXTURE",
+        "SNEAKER_UNSUPPORTED",
+        "SneakerBindOptions",
+        "SneakerBinding",
+        "SneakerRejection",
+        "SneakerResult",
+        "SneakerUnsupported",
+        "isSneakerCompatible",
+        "toSneakerHero",
+        "toSneakerHeroFromCatalogue"
+      ],
+      "imports": [
+        {
+          "name": "@/lib/contracts/products",
+          "path": "src/lib/contracts/products.ts"
+        },
+        {
+          "name": "./sneaker-product-hero",
+          "path": "src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx"
+        }
+      ],
+      "sha256": "6b6a9341bc6d5dae4184f00eceee00156af81e79e8abd9735a13804af8bbf2c2"
+    },
+    "src/lib/contracts/products.ts": {
+      "exports": [
+        "AdapterError",
+        "Product",
+        "parseProducts"
+      ],
+      "imports": [],
+      "sha256": "1eaa2b3e7a0ff369c2bad534f55093a7c1c83fea72a3b86ef1696f7437cecb27"
+    },
+    "src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx": {
+      "exports": [
+        "SneakerProductHero",
+        "SneakerProductHeroProps",
+        "SneakerSize",
+        "SneakerVariant",
+        "SneakerView",
+        "StockBySize",
+        "availability",
+        "default",
+        "focusPosition",
+        "sizeStats"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "gsap",
+          "package": "gsap"
+        }
+      ],
+      "sha256": "a04878c1ae0fb6189b500be8a122ea97bb47fbf8f4fbb7a838e06f7fa2c5d49f"
+    }
+  },
+  "dependencies": [
+    {
+      "package": "gsap",
+      "version": "3.15.1"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    }
+  ]
+}

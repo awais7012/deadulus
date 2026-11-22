@@ -98,6 +98,12 @@ async function migrate() {
       [REGISTRY_DB],
     );
     if (attribution[0]?.kind === "varchar") await pool.query("ALTER TABLE components MODIFY COLUMN attribution TEXT NOT NULL");
+    // A long summary must not be truncated: the registry rejects an insert with ER_DATA_TOO_LONG otherwise.
+    const [summary] = await pool.execute(
+      "SELECT DATA_TYPE AS kind FROM information_schema.columns WHERE table_schema = ? AND table_name = 'components' AND column_name = 'summary'",
+      [REGISTRY_DB],
+    );
+    if (summary[0]?.kind === "varchar") await pool.query("ALTER TABLE components MODIFY COLUMN summary TEXT NOT NULL");
     console.log("registry schema applied");
   } finally {
     await pool.end();

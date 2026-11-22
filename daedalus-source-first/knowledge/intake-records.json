@@ -191,5 +191,25 @@
     ],
     "verification": "18 props and 9 declarations extracted; geometry/computed-style comparison against the untouched original: 4/4 checks, 0 differences, identical 27,893-character stylesheet.",
     "provenance": "experimentally-verified"
+  },
+  {
+    "id": "K-SNEAKER-GATE",
+    "kind": "component-data-adapter",
+    "title": "Gate a domain-specific component instead of binding an incompatible row",
+    "body": "A footwear hero was bound to a pottery catalogue row and rendered a shoe with tableware copy; the fix is an explicit compatibility gate that rejects the row.",
+    "applicability": "A component carries domain assumptions (footwear sizes, colourways) but the catalogue is heterogeneous.",
+    "symptoms": "A product page shows a product that cannot exist in that component's domain.",
+    "cause": "The binding adapter takes the first row instead of checking the row's category against the component's assumptions.",
+    "diagnosis": "List the component's domain assumptions in the registry and test each candidate row against a category pattern before mounting.",
+    "implementation": "Export isSneakerCompatible()/SNEAKER_DOMAIN_ASSUMPTIONS, return a discriminated union (compatible | rejection with a reason), render a rejection state and never mount the component for an incompatible row; record unsuitableFor and dataCompatibility in the release metadata.",
+    "example": "const binding = toSneakerHeroFromCatalogue(products); binding.compatible ? <Hero {...binding.props}/> : <Rejected reason={binding.reason}/>",
+    "source": "foundation/web/src/components/blocks/sneaker-product-hero/adapter.ts",
+    "related": [
+      "block.sneaker-product-hero",
+      "K-SNEAKER-BIND",
+      "K-SNEAKER-CONTRACT"
+    ],
+    "verification": "Live Chromium path 22/22: the footwear row binds, the second row supplies the swapped colourway, and /sneaker?product=1 (Stoneware mug) renders the rejection state with the hero absent.",
+    "provenance": "experimentally-verified"
   }
 ]

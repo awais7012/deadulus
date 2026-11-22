@@ -93,3 +93,13 @@ open http://127.0.0.1:4470/generated-dashboard
 - The run is not promoted into the registry; it is an application composition, not a new component.
 
 No model change, no registry expansion, no backend rewrite, no push.
+
+---
+
+## Update (later commit): the catalogue grew by two test rows
+
+`foundation/api/scripts/seed-footwear-test-data.mjs` added two clearly-marked footwear rows (#7, #8)
+for the Sneaker Product Hero, so the council value and product count on this dashboard changed from
+`$301` / 6 to `$816` / 8. The pottery rows are unchanged, and the live dashboard path was re-verified
+against the new data: **19/19** (`evidence/intake-v7-glassy-live-regression/`). The numbers quoted
+earlier in this document describe the data set at the time of commit `0fe43fd` and are kept as history.

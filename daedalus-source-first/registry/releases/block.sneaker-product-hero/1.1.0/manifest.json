@@ -1,0 +1,280 @@
+{
+  "version": "1.1.0",
+  "symbol": "SneakerProductHero",
+  "entry": "sneaker-product-hero.tsx",
+  "sourceEntry": "sneaker-product-hero.tsx",
+  "name": "Sneaker Product Hero",
+  "category": "product-hero",
+  "summary": "An oversized product-detail hero for one shoe in several colourways: name and copy left, the shoe floating and tilting over a glossy reflection in the middle, and a buy column right with sizes, rating, price, colour swatches, add-to-cart and a like button. A swatch swaps the colourway with a tilt-and-rise, a size re-prices with rolling numbers, the thumbnails open a gallery, and holding the pointer opens a magnifying loupe. v1.1.0 adds a domain gate: only footwear/apparel rows are bound (an incompatible row is rejected with a reason), and each compatible row becomes one colourway.",
+  "design": [
+    "oversized-typography",
+    "floating-product-imagery",
+    "editorial",
+    "full-viewport",
+    "product-detail",
+    "gsap-driven",
+    "reduced-motion-aware",
+    "token-driven"
+  ],
+  "license": "Workspace owner supplied the 21st.dev component by chat paste for local research. The paste carried no license text, so upstream redistribution rights are unconfirmed.",
+  "permittedUse": "local-research",
+  "attribution": "21st.dev 'Sneaker Product Hero', supplied by the workspace owner as a chat paste. Component source sha256 937b3df1884289815a39c1f93f6e00788121cd1432c25164cfca726a6f95edd8 — byte-identical across two independent pastes in the same session (messages 697 and 1218). Only the compact TypeScript shape was recoverable for the demo: its second half (inline CLOUD/COBALT/ONYX WebP images and remaining body) never arrived. v1.1.0 keeps the component source byte-identical (sha256 a04878c1ae0fb6189b500be8a122ea97bb47fbf8f4fbb7a838e06f7fa2c5d49f, unchanged from 1.0.0) and changes only the controller-owned adapter/metadata; 1.0.0's release directory is untouched.",
+  "sourceApp": "21st.dev-sneaker-product-hero",
+  "capabilities": [
+    "oversized-hero-typography",
+    "floating-product-stage",
+    "colourway-swap-animation",
+    "per-size-stock-and-sold-out",
+    "thumbnail-strip-and-gallery-viewer",
+    "gallery-zoom",
+    "hold-to-loupe",
+    "pointer-tilt-and-sheen",
+    "idle-float",
+    "like-burst-and-pill",
+    "add-to-cart-busy-done-states",
+    "toast-with-colour-and-size",
+    "reduced-motion-aware",
+    "typed-callbacks",
+    "per-option-repricing-count-up"
+  ],
+  "suitableFor": [
+    "single-product storefront heroes",
+    "premium footwear or apparel launches",
+    "merchandise detail sections driven by an API",
+    "catalogue spotlights with variants"
+  ],
+  "unsuitableFor": [
+    "dense product listings",
+    "long-form editorial articles",
+    "pages that must work without JavaScript",
+    "non-footwear catalogue rows (e.g. tableware) unless a separately verified adaptation is made"
+  ],
+  "primitives": [],
+  "themeTokens": [
+    "--color-foreground",
+    "--color-background",
+    "--color-muted-foreground"
+  ],
+  "apis": [],
+  "adapters": [
+    "toSneakerHero",
+    "toSneakerHeroFromCatalogue",
+    "isSneakerCompatible",
+    "SNEAKER_FIXTURE"
+  ],
+  "events": [
+    "onAddToCart",
+    "onLikeChange"
+  ],
+  "unsupported": [
+    "colourways",
+    "image-gallery",
+    "sizes",
+    "per-size-price",
+    "per-size-stock",
+    "inventory",
+    "ratings",
+    "reviews",
+    "cart-persistence"
+  ],
+  "limitations": [
+    "Self-contained styling: the block ships its own <style> and reads only --color-foreground, --color-background and --color-muted-foreground.",
+    "`variants` is required and models one product line; a non-footwear row is rejected by isSneakerCompatible() rather than rendered as a shoe.",
+    "Sizes, per-size prices, stock, ratings and reviews have no columns in the schema: the live page passes none of them and the add-to-cart button correctly stays disabled.",
+    "Colourways come from separate products rows, not a variant table; the rows are exposed one-swatch-per-row as a recorded convention.",
+    "onAddToCart is a callback only — the schema has no cart table, so nothing is persisted.",
+    "The component's own default `sizes`/rating/reviews are sample content, used only by the labelled fixture harness.",
+    "Live footwear rows are clearly-marked test data inserted by scripts/seed-footwear-test-data.mjs; the catalogue's pottery records are unchanged and no stock/rating/order is invented."
+  ],
+  "dependencies": [
+    {
+      "package": "gsap",
+      "version": "3.15.1"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    }
+  ],
+  "reusableCapabilities": [
+    "oversized-hero-typography",
+    "floating-product-stage",
+    "colourway-swap-animation",
+    "per-size-stock-and-sold-out",
+    "thumbnail-strip-and-gallery-viewer",
+    "gallery-zoom",
+    "hold-to-loupe",
+    "pointer-tilt-and-sheen",
+    "idle-float",
+    "like-burst-and-pill",
+    "add-to-cart-busy-done-states",
+    "toast-with-colour-and-size",
+    "reduced-motion-aware",
+    "typed-callbacks",
+    "per-option-repricing-count-up"
+  ],
+  "domainAssumptions": [
+    "shows one product line in colourways, not a product list",
+    "size labels are footwear/apparel sizes",
+    "the giant word behind the shoe is a colourway name",
+    "copy reads as a single-product detail page"
+  ],
+  "dataCompatibility": {
+    "gate": "isSneakerCompatible",
+    "accepts": "category matching /footwear|shoe|sneaker|trainer|apparel|garment/i",
+    "rejects": "any other category (e.g. Tableware) is rejected with a reason and the hero is not mounted",
+    "requiresSeparatelyVerifiedAdaptation": [
+      "pottery/tableware rows",
+      "any non-apparel catalogue"
+    ],
+    "rowToColourway": "each compatible row is exposed as one colourway (recorded convention; the schema has no variant column)"
+  },
+  "id": "block.sneaker-product-hero",
+  "status": "pending-verification",
+  "sourcePath": "registry/releases/block.sneaker-product-hero/1.1.0/original/sneaker-product-hero.tsx",
+  "canonicalPath": "registry/releases/block.sneaker-product-hero/1.1.0/canonical/sneaker-product-hero.tsx",
+  "runtimePath": "foundation/web/src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx",
+  "files": [
+    {
+      "role": "source",
+      "path": "registry/releases/block.sneaker-product-hero/1.1.0/original/PASTE-PROVENANCE.md",
+      "sha256": "8864d84211d89b2d4cfb3cc35f716509921c5c36380c57a6103e72b7cbdb6e59"
+    },
+    {
+      "role": "source",
+      "path": "registry/releases/block.sneaker-product-hero/1.1.0/original/demo.tsx",
+      "sha256": "b1806e6df3c11d01d534291df11d0786708585936d83eaf4fcc47935da9702a0"
+    },
+    {
+      "role": "source",
+      "path": "registry/releases/block.sneaker-product-hero/1.1.0/original/original-intake.json",
+      "sha256": "a535bdf549209d758b0faa6b1efa11139195a5df82612f62953b43f20400e557"
+    },
+    {
+      "role": "source",
+      "path": "registry/releases/block.sneaker-product-hero/1.1.0/original/original-paste-turn1.txt",
+      "sha256": "5eb796200bdabb5ac3a0fd4a39ab279464fac349238ce1dd1735dc04bddf05ce"
+    },
+    {
+      "role": "source",
+      "path": "registry/releases/block.sneaker-product-hero/1.1.0/original/original-paste-turn9.txt",
+      "sha256": "2db6135835b613a6c96836b98de0c6547706cf3df0ff9d2574f0546b7855899c"
+    },
+    {
+      "role": "source",
+      "path": "registry/releases/block.sneaker-product-hero/1.1.0/original/sneaker-product-hero.tsx",
+      "sha256": "937b3df1884289815a39c1f93f6e00788121cd1432c25164cfca726a6f95edd8"
+    },
+    {
+      "role": "canonical",
+      "path": "registry/releases/block.sneaker-product-hero/1.1.0/canonical/adapter.ts",
+      "sha256": "6b6a9341bc6d5dae4184f00eceee00156af81e79e8abd9735a13804af8bbf2c2"
+    },
+    {
+      "role": "canonical",
+      "path": "registry/releases/block.sneaker-product-hero/1.1.0/canonical/sneaker-product-hero.tsx",
+      "sha256": "a04878c1ae0fb6189b500be8a122ea97bb47fbf8f4fbb7a838e06f7fa2c5d49f"
+    }
+  ],
+  "props": [
+    {
+      "name": "variants",
+      "required": true,
+      "type": "SneakerVariant[]"
+    },
+    {
+      "name": "defaultVariant",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "eyebrow",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "title",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "sizes",
+      "required": false,
+      "type": "SneakerSize[] | undefined"
+    },
+    {
+      "name": "price",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "rating",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "reviews",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "currency",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "lowStock",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "toast",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "likeColor",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "onAddToCart",
+      "required": false,
+      "type": "((info: { variant: SneakerVariant; size: string; price: number; }) => void) | undefined"
+    },
+    {
+      "name": "onLikeChange",
+      "required": false,
+      "type": "((liked: boolean) => void) | undefined"
+    },
+    {
+      "name": "height",
+      "required": false,
+      "type": "string | number | undefined"
+    },
+    {
+      "name": "className",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "style",
+      "required": false,
+      "type": "React.CSSProperties | undefined"
+    }
+  ],
+  "contract": "registry/releases/block.sneaker-product-hero/1.1.0/contract.json",
+  "recipe": "registry/releases/block.sneaker-product-hero/1.1.0/integration.md",
+  "documentation": "registry/releases/block.sneaker-product-hero/1.1.0/README.md",
+  "provenance": {
+    "original": "workspace-owner-supplied",
+    "canonical": "Codex-adapted",
+    "contract": "TypeScript compiler",
+    "instance": "deterministic copy"
+  }
+}

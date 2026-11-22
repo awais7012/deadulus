@@ -1,4 +1,4 @@
-# Sneaker Product Hero (`block.sneaker-product-hero` 1.0.0)
+# Sneaker Product Hero (`block.sneaker-product-hero` 1.1.0)
 
 An oversized single-product hero for one shoe in several colourways: copy on the left, the shoe
 floating and tilting over a glossy reflection in the middle, and a buy column on the right with
@@ -43,17 +43,33 @@ is untouched. The 55 frozen `components/ui` primitives are not involved.
 Exported helpers and types: `StockBySize`, `SneakerView`, `SneakerVariant`, `SneakerSize`,
 `SneakerProductHeroProps`, `focusPosition`, `sizeStats`, `availability`.
 
+## Domain gate (1.1.0)
+
+The hero is a footwear/apparel section. `isSneakerCompatible()` accepts a row whose category matches
+`/footwear|shoe|sneaker|trainer|apparel|garment/i` and **rejects every other row with a reason** — the
+hero is simply not mounted, because rendering a tableware row as a shoe would be a lie rather than a
+degradation. A non-apparel product needs a separately verified adaptation.
+
 ## Data binding
 
 `adapter.ts` owns the translation from the real Express/MySQL catalogue:
 
-- `toSneakerHero(product, options)` — one real row → one colourway (name from the row's category,
-  `src` from `image_url` or a bundled neutral silhouette), real `title`/`description`/`price`/`currency`,
-  an empty `sizes` list and zeroed rating/reviews.
+- `toSneakerHero(product, options)` — one real row (gated) → one colourway with real
+  `title`/`description`/`price`/`currency`, an empty `sizes` list and zeroed rating/reviews.
+- `toSneakerHeroFromCatalogue(products, options)` — every compatible row becomes one colourway, the
+  first supplies the copy and price; returns a typed rejection when the catalogue has no apparel rows.
+- `isSneakerCompatible(product)` — the domain gate used by both.
 - `SNEAKER_FIXTURE` — the component's own documented sample content, used **only** by the labelled
   verification harness.
 - `SNEAKER_UNSUPPORTED` — `colourways`, `image-gallery`, `sizes`, `per-size-price`, `per-size-stock`,
   `inventory`, `ratings`, `reviews`, `cart-persistence`.
+
+## Test data
+
+`foundation/api/scripts/seed-footwear-test-data.mjs` (idempotent, marker `footwear-test-data` in the
+`setup` table) inserts two clearly-marked footwear rows (#7, #8) with locally authored SVG imagery so the
+live binding exercises a real product. The pottery rows (#1–#6) are untouched, and no sizes, stock,
+ratings, reviews or orders are invented.
 
 ## Limits
 

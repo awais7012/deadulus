@@ -10,14 +10,21 @@ Copy `canonical/` to `foundation/web/src/components/blocks/sneaker-product-hero/
 
 ```tsx
 import SneakerProductHero from "@/components/blocks/sneaker-product-hero/sneaker-product-hero";
-import { toSneakerHero } from "@/components/blocks/sneaker-product-hero/adapter";
+import { toSneakerHeroFromCatalogue } from "@/components/blocks/sneaker-product-hero/adapter";
 
-const binding = toSneakerHero(products[0], { onAddToCart });
-<SneakerProductHero {...binding.props} />
+const binding = toSneakerHeroFromCatalogue(products, { onAddToCart });
+if (binding.compatible) <SneakerProductHero {...binding.props} />;
+else renderIncompatibleNotice(binding.reason);
 ```
 
 The section is `100svh` by default and positions its own layers absolutely; do not wrap it in a width
 or padding container — give it the full block width, as the controller page does.
+
+## 2b. Respect the domain gate
+
+`toSneakerHero`/`toSneakerHeroFromCatalogue` return a discriminated union. When `compatible === false`
+the reason names the offending row and category: mount nothing and show the notice. Do not render the
+hero with a non-apparel row.
 
 ## 3. Bind real data
 

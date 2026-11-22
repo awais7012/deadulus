@@ -158,21 +158,33 @@ def main():
             req["add_to_cart_resets"] = page.locator(".snp-cta").get_attribute("data-state") == "idle"
             ok("add-to-cart returns to idle", req["add_to_cart_resets"])
         else:
-            live = page.evaluate("""async () => {
-                 const rows = await (await fetch('/api/products', { headers: { 'x-site-request': '1' } })).json();
-                 return rows[0] ? { name: rows[0].name, price: rows[0].price, currency: rows[0].currency, image_url: rows[0].image_url, category: rows[0].category } : null;
-               }""")
+            rows = page.evaluate("""async () => await (await fetch('/api/products', { headers: { 'x-site-request': '1' } })).json()""")
+            footwear = [row for row in rows if row["category"] == "Footwear"]
+            primary = footwear[0] if footwear else None
             price = page.locator(".snp-price").inner_text().strip()
-            shoe_src = page.locator(".snp-shoe").first.get_attribute("src") or ""
             eyebrow = page.locator(".snp-eyebrow").inner_text().strip()
-            req["real_name"] = live is not None and title == live["name"]
-            ok("title is the real catalogue row name", req["real_name"], f"{title!r} vs {live and live['name']!r}")
-            req["real_price"] = price == "$" + str(live["price"])
-            ok("price is the real catalogue price", req["real_price"], f"{price} for {live and live['price']}")
-            req["real_category"] = eyebrow == (live["category"] or "Catalogue")
-            ok("eyebrow carries the real category", req["real_category"], eyebrow)
-            req["bundled_image"] = "sneaker-silhouette" in shoe_src and live["image_url"] is None
-            ok("image_url is NULL, so the bundled silhouette is shown", req["bundled_image"], shoe_src)
+            req["binds_footwear_row"] = bool(primary) and title == primary["name"]
+            ok("live binding uses a footwear row, not a pottery row", req["binds_footwear_row"], f"{title!r} vs {primary and primary['name']!r}")
+            req["real_price"] = bool(primary) and price == "$" + str(primary["price"])
+            ok("price is the bound row's real price", req["real_price"], price)
+            req["real_category"] = eyebrow == "Footwear"
+            ok("eyebrow carries the bound row's real category", req["real_category"], eyebrow)
+
+            swatches = page.locator(".snp-swatch").count()
+            req["row_colourways"] = swatches == len(footwear) and swatches >= 2
+            ok("each compatible row becomes one swatch", req["row_colourways"], f"{swatches} swatches for {len(footwear)} footwear rows")
+            page.locator(".snp-swatch").nth(1).click()
+            page.wait_for_timeout(1200)
+            stage_src = page.evaluate("""() => [...document.querySelectorAll('.snp-float .snp-shoe')]
+                 .filter(el => getComputedStyle(el).visibility === 'visible').map(el => el.getAttribute('src')).join()""")
+            req["colourway_from_second_row"] = "sneaker-silhouette-b" in stage_src
+            ok("swapping reads the second row's real image", req["colourway_from_second_row"], stage_src)
+
+            req["test_data_marked"] = page.locator("[data-sneaker-test-data]").count() == 1
+            ok("test data is clearly labelled on the page", req["test_data_marked"])
+            source_line = page.locator("[data-sneaker-source]").first.inner_text()
+            req["rows_named"] = bool(footwear) and all(f"#{row['id']}" in source_line for row in footwear)
+            ok("the bound row ids are named", req["rows_named"], source_line.split("\n")[0][:100])
 
             unsupported = page.locator("[data-sneaker-unsupported]").inner_text()
             needed = ["colourways", "image-gallery", "sizes", "per-size-price", "per-size-stock", "inventory", "ratings", "reviews", "cart-persistence"]
@@ -180,14 +192,18 @@ def main():
             ok("every unsupported capability is named on the page", req["unsupported_listed"], unsupported[:120])
 
             req["no_sizes"] = page.locator(".snp-size").count() == 0 and page.locator(".snp-cta").is_disabled()
-            ok("no sizes in the schema -> add-to-cart disabled", req["no_sizes"])
-
-            notes = page.locator("[data-sneaker-note]").first.inner_text()
-            req["image_note"] = "image_url is NULL" in notes
-            ok("the NULL image is explained", req["image_note"], notes[:100])
-
-            req["no_cart_write"] = "no cart table" in page.locator("[data-cart-events]").inner_text()
+            ok("no size or stock columns -> add-to-cart stays disabled", req["no_sizes"])
+            cart_note = page.locator("[data-cart-events]").inner_text()
+            req["no_cart_write"] = "no cart table" in cart_note and "nothing is persisted" in cart_note
             ok("cart is described as local-only (not a backend feature)", req["no_cart_write"])
+
+            reject_page = browser.new_page(viewport={"width": 1280, "height": 900})
+            reject_page.goto(args.base_url + "/sneaker?product=1")
+            reject_page.wait_for_selector("[data-state='incompatible']", timeout=9000)
+            reason = reject_page.locator("[data-sneaker-reason]").inner_text()
+            req["rejects_pottery"] = reject_page.locator(".snp-root").count() == 0 and "cannot represent" in reason and "Tableware" in reason
+            ok("an incompatible (pottery) row is rejected instead of rendered as a shoe", req["rejects_pottery"], reason[:150])
+            reject_page.close()
 
         overflow_map = {}
         for width in (375, 768, 1280):

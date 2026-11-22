@@ -1,0 +1,139 @@
+{
+  "mode": "fixture",
+  "component": "sneaker-product-hero",
+  "browser": "156.0.8078.4",
+  "url": "http://127.0.0.1:4470/sneaker?mode=fixture",
+  "checks": [
+    {
+      "name": "hero section mounts exactly once",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "section fills the viewport (100svh)",
+      "passed": true,
+      "note": "900"
+    },
+    {
+      "name": "title uses oversized typography",
+      "passed": true,
+      "note": "30.72px"
+    },
+    {
+      "name": "product image is large and centred",
+      "passed": true,
+      "note": "[500, 281]"
+    },
+    {
+      "name": "shoe idles on a live float animation",
+      "passed": true,
+      "note": "matrix(1, 0, 0, 1, 0, -6.648 -> matrix(1, 0, 0, 1, 0, -10.70"
+    },
+    {
+      "name": "fixture copy is the component's documented sample",
+      "passed": true,
+      "note": "Kestrel Vapor Pace 3"
+    },
+    {
+      "name": "sizes render, one sold out, first free size priced",
+      "passed": true,
+      "note": "n=4 disabled=1 price=$240"
+    },
+    {
+      "name": "choosing a size re-prices and warns on low stock",
+      "passed": true,
+      "note": "$250 / Only 3 left in size 37"
+    },
+    {
+      "name": "swatch swaps the colourway (word + image)",
+      "passed": true,
+      "note": "Terracotta / /media/sneaker-silhouette-b.svg,"
+    },
+    {
+      "name": "gallery opens, steps, zooms and closes",
+      "passed": true,
+      "note": "2 / 7 zoom=true closed=True"
+    },
+    {
+      "name": "holding the pointer opens the magnifying loupe",
+      "passed": true,
+      "note": "{'v': 'visible', 'o': '1'} then hidden"
+    },
+    {
+      "name": "like toggles, animates the pill and calls onLikeChange",
+      "passed": true,
+      "note": "true '\u2665 Saved to favourites' aside=liked"
+    },
+    {
+      "name": "add-to-cart runs busy->done, toasts and fires the typed callback",
+      "passed": true,
+      "note": "busy->done 'Shopping Cart Updated\\n\u00b7 Terracotta \u00b7 size 37' events=1"
+    },
+    {
+      "name": "add-to-cart returns to idle",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "no horizontal overflow at 375/768/1280",
+      "passed": true,
+      "note": "{\"375\": false, \"768\": false, \"1280\": false}"
+    },
+    {
+      "name": "mobile stacks copy, then stage, then buy column",
+      "passed": true,
+      "note": "[65, 95, 129, 362]"
+    },
+    {
+      "name": "reduced motion: no float, changes still apply",
+      "passed": true,
+      "note": "float_equal=True word=Terracotta cta=done"
+    },
+    {
+      "name": "no console errors",
+      "passed": true,
+      "note": "[]"
+    }
+  ],
+  "requirements": {
+    "renders": true,
+    "full_viewport": true,
+    "oversized_typography": true,
+    "floating_product": true,
+    "idle_float": true,
+    "size_selection": true,
+    "size_repricing": true,
+    "colourway_swap": true,
+    "gallery": true,
+    "loupe": true,
+    "like": true,
+    "add_to_cart": true,
+    "add_to_cart_resets": true,
+    "no_overflow": true,
+    "mobile_stack": true,
+    "reduced_motion": true,
+    "console": true
+  },
+  "requirementCoverage": "17/17",
+  "screenshots": [
+    "fixture-sneaker-product-hero-375.png",
+    "fixture-sneaker-product-hero-768.png",
+    "fixture-sneaker-product-hero-1280.png"
+  ],
+  "canonicalFiles": {
+    "foundation/web/src/components/blocks/sneaker-product-hero/adapter.ts": "6b6a9341bc6d5dae4184f00eceee00156af81e79e8abd9735a13804af8bbf2c2",
+    "foundation/web/src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx": "a04878c1ae0fb6189b500be8a122ea97bb47fbf8f4fbb7a838e06f7fa2c5d49f"
+  },
+  "databaseVerified": false,
+  "unsupported": [
+    "colourways",
+    "image-gallery",
+    "sizes",
+    "per-size-price",
+    "per-size-stock",
+    "inventory",
+    "ratings",
+    "reviews",
+    "cart-persistence"
+  ]
+}

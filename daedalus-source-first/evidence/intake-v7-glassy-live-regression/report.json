@@ -1,0 +1,204 @@
+{
+  "mode": "generated-dashboard",
+  "browser": "156.0.8078.4",
+  "checks": [
+    {
+      "name": "generated dashboard renders from the live source",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "page issued the real API requests",
+      "passed": true,
+      "note": "['metrics', 'products', 'records', 'session']"
+    },
+    {
+      "name": "footer identifies the live source",
+      "passed": true,
+      "note": "Live data \u00b7 Express + MySQL"
+    },
+    {
+      "name": "geometry/class fidelity vs /analytics",
+      "passed": true,
+      "note": "{\"reference\": {\"app\": {\"width\": 1280, \"height\": 900, \"cls\": \"gd-app\"}, \"surround\": 1180, \"docks\": 2, \"panels\": 4, \"balance\": \"$816\", \"ancestors\": [{\"tag\": \"div\", \"width\": 1280, \"cls\": \"\"}, {\"tag\": \"div\", \"width\": 1280, \"cls\": \"\"}, {\"tag\": \"body\", \"width\": 1280, \"cls\": \"\"}]}, \"generated\": {\"app\": {\"width\": 1280, \"height\": 900, \"cls\": \"gd-app\"}, \"surround\": 1180, \"docks\": 2, \"panels\": 4, \"balance\": "
+    },
+    {
+      "name": "balance shows the real catalogue value",
+      "passed": true,
+      "note": "$816 vs $816"
+    },
+    {
+      "name": "revenue-like labels are only used for unsupported metrics",
+      "passed": true,
+      "note": "[{\"title\": \"Subscribers\", \"unsupported\": true}]"
+    },
+    {
+      "name": "commerce metrics render explicit unavailable states",
+      "passed": true,
+      "note": "4"
+    },
+    {
+      "name": "trends view plots the real series",
+      "passed": true,
+      "note": "paths=1"
+    },
+    {
+      "name": "device panel marks the missing capability",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "CSV equals the displayed series",
+      "passed": true,
+      "note": "[['Period ending', 'Records'], ['Commissions', '1'], ['Research', '1'], ['Workshop', '1']]"
+    },
+    {
+      "name": "products card matches /api/metrics",
+      "passed": true,
+      "note": "{\"value\": \"8\", \"unsupported\": false}"
+    },
+    {
+      "name": "categories card matches /api/metrics",
+      "passed": true,
+      "note": "{\"value\": \"3\", \"unsupported\": false}"
+    },
+    {
+      "name": "operations view marks unsupported capabilities",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "no horizontal overflow at 375/768/1280",
+      "passed": true,
+      "note": "{\"375\": false, \"768\": false, \"1280\": false}"
+    },
+    {
+      "name": "reduced motion: animation collapsed, views still switch",
+      "passed": true,
+      "note": "1e-05s / Trends"
+    },
+    {
+      "name": "loading state is explicit",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "error state shows an alert and Retry",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "retry recovers the dashboard",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "empty source renders an explicit empty state",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "no console errors on the live path",
+      "passed": true,
+      "note": "[]"
+    }
+  ],
+  "screenshots": [
+    "live-generated-dashboard-375.png",
+    "live-generated-dashboard-768.png",
+    "live-generated-dashboard-1280.png"
+  ],
+  "requirements": {
+    "ready": true,
+    "live_footer": true,
+    "api_requests": true,
+    "catalogue_value": true,
+    "unsupported_cards": true,
+    "trend_series": true,
+    "device_unsupported": true,
+    "csv_matches": true,
+    "products_card": true,
+    "categories_card": true,
+    "work_unsupported": true,
+    "no_overflow": true,
+    "reduced_motion": true,
+    "loading": true,
+    "error_retry": true,
+    "empty": true,
+    "fidelity": true,
+    "honest_labels": true,
+    "console": true
+  },
+  "requirementCoverage": "19/19",
+  "fidelity": {
+    "reference": {
+      "app": {
+        "width": 1280,
+        "height": 900,
+        "cls": "gd-app"
+      },
+      "surround": 1180,
+      "docks": 2,
+      "panels": 4,
+      "balance": "$816",
+      "ancestors": [
+        {
+          "tag": "div",
+          "width": 1280,
+          "cls": ""
+        },
+        {
+          "tag": "div",
+          "width": 1280,
+          "cls": ""
+        },
+        {
+          "tag": "body",
+          "width": 1280,
+          "cls": ""
+        }
+      ]
+    },
+    "generated": {
+      "app": {
+        "width": 1280,
+        "height": 900,
+        "cls": "gd-app"
+      },
+      "surround": 1180,
+      "docks": 2,
+      "panels": 4,
+      "balance": "$816",
+      "ancestors": [
+        {
+          "tag": "div",
+          "width": 1280,
+          "cls": ""
+        },
+        {
+          "tag": "div",
+          "width": 1280,
+          "cls": ""
+        },
+        {
+          "tag": "body",
+          "width": 1280,
+          "cls": ""
+        }
+      ]
+    },
+    "app_width_equal": true,
+    "surround_delta": 0,
+    "docks_equal": true,
+    "panels_equal": true,
+    "class_equal": true,
+    "narrow_ancestors": []
+  },
+  "databaseVerified": true,
+  "apiRequests": [
+    "metrics",
+    "products",
+    "records",
+    "session"
+  ]
+}

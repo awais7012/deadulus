@@ -1,11 +1,11 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "symbol": "SneakerProductHero",
   "entry": "sneaker-product-hero.tsx",
   "sourceEntry": "sneaker-product-hero.tsx",
   "name": "Sneaker Product Hero",
   "category": "product-hero",
-  "summary": "An oversized product-detail hero for one shoe in several colourways: name and copy left, the shoe floating and tilting over a glossy reflection in the middle, and a buy column right with sizes, rating, price, colour swatches, add-to-cart and a like button. A swatch swaps the colourway with a tilt-and-rise, a size re-prices with rolling numbers, the thumbnails open a gallery, and holding the pointer opens a magnifying loupe.",
+  "summary": "An oversized product-detail hero for one shoe in several colourways: name and copy left, the shoe floating and tilting over a glossy reflection in the middle, and a buy column right with sizes, rating, price, colour swatches, add-to-cart and a like button. A swatch swaps the colourway with a tilt-and-rise, a size re-prices with rolling numbers, the thumbnails open a gallery, and holding the pointer opens a magnifying loupe. v1.1.0 adds a domain gate: only footwear/apparel rows are bound (an incompatible row is rejected with a reason), and each compatible row becomes one colourway.",
   "design": [
     "oversized-typography",
     "floating-product-imagery",
@@ -18,13 +18,12 @@
   ],
   "license": "Workspace owner supplied the 21st.dev component by chat paste for local research. The paste carried no license text, so upstream redistribution rights are unconfirmed.",
   "permittedUse": "local-research",
-  "attribution": "21st.dev 'Sneaker Product Hero', supplied by the workspace owner as a chat paste. Component source sha256 937b3df1884289815a39c1f93f6e00788121cd1432c25164cfca726a6f95edd8 — byte-identical across two independent pastes in the same session (messages 697 and 1218). Only the compact TypeScript shape was recoverable for the demo: its second half (inline CLOUD/COBALT/ONYX WebP images and remaining body) never arrived.",
+  "attribution": "21st.dev 'Sneaker Product Hero', supplied by the workspace owner as a chat paste. Component source sha256 937b3df1884289815a39c1f93f6e00788121cd1432c25164cfca726a6f95edd8 — byte-identical across two independent pastes in the same session (messages 697 and 1218). Only the compact TypeScript shape was recoverable for the demo: its second half (inline CLOUD/COBALT/ONYX WebP images and remaining body) never arrived. v1.1.0 keeps the component source byte-identical (sha256 a04878c1ae0fb6189b500be8a122ea97bb47fbf8f4fbb7a838e06f7fa2c5d49f, unchanged from 1.0.0) and changes only the controller-owned adapter/metadata; 1.0.0's release directory is untouched.",
   "sourceApp": "21st.dev-sneaker-product-hero",
   "capabilities": [
     "oversized-hero-typography",
     "floating-product-stage",
     "colourway-swap-animation",
-    "per-size-repricing-count-up",
     "per-size-stock-and-sold-out",
     "thumbnail-strip-and-gallery-viewer",
     "gallery-zoom",
@@ -35,7 +34,8 @@
     "add-to-cart-busy-done-states",
     "toast-with-colour-and-size",
     "reduced-motion-aware",
-    "typed-callbacks"
+    "typed-callbacks",
+    "per-option-repricing-count-up"
   ],
   "suitableFor": [
     "single-product storefront heroes",
@@ -46,7 +46,8 @@
   "unsuitableFor": [
     "dense product listings",
     "long-form editorial articles",
-    "pages that must work without JavaScript"
+    "pages that must work without JavaScript",
+    "non-footwear catalogue rows (e.g. tableware) unless a separately verified adaptation is made"
   ],
   "primitives": [],
   "themeTokens": [
@@ -57,6 +58,8 @@
   "apis": [],
   "adapters": [
     "toSneakerHero",
+    "toSneakerHeroFromCatalogue",
+    "isSneakerCompatible",
     "SNEAKER_FIXTURE"
   ],
   "events": [
@@ -75,14 +78,49 @@
     "cart-persistence"
   ],
   "limitations": [
-    "Self-contained styling: the block ships its own <style> and reads only --color-foreground, --color-background and --color-muted-foreground, so it is theme-aware but does not consume the wider token layer.",
-    "`variants` is required and must contain at least one entry: the hero shows one shoe, not a product list.",
-    "Sizes, per-size prices, stock, ratings and reviews are per-size/per-colourway props; the Express/MySQL catalogue has no such columns, so the live page passes none of them and the add-to-cart button correctly stays disabled.",
+    "Self-contained styling: the block ships its own <style> and reads only --color-foreground, --color-background and --color-muted-foreground.",
+    "`variants` is required and models one product line; a non-footwear row is rejected by isSneakerCompatible() rather than rendered as a shoe.",
+    "Sizes, per-size prices, stock, ratings and reviews have no columns in the schema: the live page passes none of them and the add-to-cart button correctly stays disabled.",
+    "Colourways come from separate products rows, not a variant table; the rows are exposed one-swatch-per-row as a recorded convention.",
     "onAddToCart is a callback only — the schema has no cart table, so nothing is persisted.",
-    "The component's own default `sizes`/rating/reviews are sample content; they are used only by the labelled fixture harness, never on a live-data route."
+    "The component's own default `sizes`/rating/reviews are sample content, used only by the labelled fixture harness.",
+    "Live footwear rows are clearly-marked test data inserted by scripts/seed-footwear-test-data.mjs; the catalogue's pottery records are unchanged and no stock/rating/order is invented."
   ],
   "dependencies": [
     "react",
     "gsap"
-  ]
+  ],
+  "reusableCapabilities": [
+    "oversized-hero-typography",
+    "floating-product-stage",
+    "colourway-swap-animation",
+    "per-size-stock-and-sold-out",
+    "thumbnail-strip-and-gallery-viewer",
+    "gallery-zoom",
+    "hold-to-loupe",
+    "pointer-tilt-and-sheen",
+    "idle-float",
+    "like-burst-and-pill",
+    "add-to-cart-busy-done-states",
+    "toast-with-colour-and-size",
+    "reduced-motion-aware",
+    "typed-callbacks",
+    "per-option-repricing-count-up"
+  ],
+  "domainAssumptions": [
+    "shows one product line in colourways, not a product list",
+    "size labels are footwear/apparel sizes",
+    "the giant word behind the shoe is a colourway name",
+    "copy reads as a single-product detail page"
+  ],
+  "dataCompatibility": {
+    "gate": "isSneakerCompatible",
+    "accepts": "category matching /footwear|shoe|sneaker|trainer|apparel|garment/i",
+    "rejects": "any other category (e.g. Tableware) is rejected with a reason and the hero is not mounted",
+    "requiresSeparatelyVerifiedAdaptation": [
+      "pottery/tableware rows",
+      "any non-apparel catalogue"
+    ],
+    "rowToColourway": "each compatible row is exposed as one colourway (recorded convention; the schema has no variant column)"
+  }
 }

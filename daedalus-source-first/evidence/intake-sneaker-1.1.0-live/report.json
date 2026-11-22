@@ -1,0 +1,169 @@
+{
+  "mode": "live",
+  "component": "sneaker-product-hero",
+  "browser": "156.0.8078.4",
+  "url": "http://127.0.0.1:4470/sneaker",
+  "checks": [
+    {
+      "name": "hero section mounts exactly once",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "section fills the viewport (100svh)",
+      "passed": true,
+      "note": "900"
+    },
+    {
+      "name": "title uses oversized typography",
+      "passed": true,
+      "note": "30.72px"
+    },
+    {
+      "name": "product image is large and centred",
+      "passed": true,
+      "note": "[500, 281]"
+    },
+    {
+      "name": "shoe idles on a live float animation",
+      "passed": true,
+      "note": "matrix(1, 0, 0, 1, 0, -6.496 -> matrix(1, 0, 0, 1, 0, -10.57"
+    },
+    {
+      "name": "live binding uses a footwear row, not a pottery row",
+      "passed": true,
+      "note": "'Kestrel Vapor Pace 3' vs 'Kestrel Vapor Pace 3'"
+    },
+    {
+      "name": "price is the bound row's real price",
+      "passed": true,
+      "note": "$250"
+    },
+    {
+      "name": "eyebrow carries the bound row's real category",
+      "passed": true,
+      "note": "Footwear"
+    },
+    {
+      "name": "each compatible row becomes one swatch",
+      "passed": true,
+      "note": "2 swatches for 2 footwear rows"
+    },
+    {
+      "name": "swapping reads the second row's real image",
+      "passed": true,
+      "note": "/media/sneaker-silhouette-b.svg,"
+    },
+    {
+      "name": "test data is clearly labelled on the page",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "the bound row ids are named",
+      "passed": true,
+      "note": "Source: Express + MySQL catalogue \u2014 row(s) #7, #8"
+    },
+    {
+      "name": "every unsupported capability is named on the page",
+      "passed": true,
+      "note": "Not available in this source: colourways, image-gallery, sizes, per-size-price, per-size-stock, inventory, ratings, revi"
+    },
+    {
+      "name": "no size or stock columns -> add-to-cart stays disabled",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "cart is described as local-only (not a backend feature)",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "an incompatible (pottery) row is rejected instead of rendered as a shoe",
+      "passed": true,
+      "note": "\"Stoneware mug\" is filed under Tableware, which the Sneaker Product Hero cannot represent: it assumes footwear/apparel (footwear|shoe|sneaker|trainer|"
+    },
+    {
+      "name": "no horizontal overflow at 375/768/1280",
+      "passed": true,
+      "note": "{\"375\": false, \"768\": false, \"1280\": false}"
+    },
+    {
+      "name": "mobile stacks copy, then stage, then buy column",
+      "passed": true,
+      "note": "[73, 103, 137, 370]"
+    },
+    {
+      "name": "loading state is explicit",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "error state shows an alert and Retry",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "retry recovers the hero",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "empty catalogue renders an explicit empty state",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "no console errors",
+      "passed": true,
+      "note": "[]"
+    }
+  ],
+  "requirements": {
+    "renders": true,
+    "full_viewport": true,
+    "oversized_typography": true,
+    "floating_product": true,
+    "idle_float": true,
+    "binds_footwear_row": true,
+    "real_price": true,
+    "real_category": true,
+    "row_colourways": true,
+    "colourway_from_second_row": true,
+    "test_data_marked": true,
+    "rows_named": true,
+    "unsupported_listed": true,
+    "no_sizes": true,
+    "no_cart_write": true,
+    "rejects_pottery": true,
+    "no_overflow": true,
+    "mobile_stack": true,
+    "loading": true,
+    "error_retry": true,
+    "empty": true,
+    "console": true
+  },
+  "requirementCoverage": "22/22",
+  "screenshots": [
+    "live-sneaker-product-hero-375.png",
+    "live-sneaker-product-hero-768.png",
+    "live-sneaker-product-hero-1280.png"
+  ],
+  "canonicalFiles": {
+    "foundation/web/src/components/blocks/sneaker-product-hero/adapter.ts": "6b6a9341bc6d5dae4184f00eceee00156af81e79e8abd9735a13804af8bbf2c2",
+    "foundation/web/src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx": "a04878c1ae0fb6189b500be8a122ea97bb47fbf8f4fbb7a838e06f7fa2c5d49f"
+  },
+  "databaseVerified": true,
+  "unsupported": [
+    "colourways",
+    "image-gallery",
+    "sizes",
+    "per-size-price",
+    "per-size-stock",
+    "inventory",
+    "ratings",
+    "reviews",
+    "cart-persistence"
+  ]
+}

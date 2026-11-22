@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS components (
   version VARCHAR(20) NOT NULL,
   name VARCHAR(120) NOT NULL,
   category VARCHAR(60) NOT NULL,
-  summary VARCHAR(500) NOT NULL,
+  summary TEXT NOT NULL,
   status ENUM('verified', 'pending-verification', 'rejected') NOT NULL DEFAULT 'pending-verification',
   license VARCHAR(200) NOT NULL,
   attribution TEXT NOT NULL,
