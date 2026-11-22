@@ -1,0 +1,16 @@
+{
+  "appType": "community",
+  "pages": ["home", "feed", "post", "comments", "profile", "settings"],
+  "features": ["voting", "threading", "authentication", "moderation"],
+  "backend": "serverless",
+  "dataModels": ["user", "post", "comment", "vote"],
+  "visual": "clean, modern, minimalist",
+  "capabilities": [
+    {"type": "feed", "label": "Post feed"},
+    {"type": "thread", "label": "Comment thread"},
+    {"type": "votes", "label": "Voting system"},
+    {"type": "auth", "label": "User authentication"},
+    {"type": "moderation", "label": "Community moderation tools"}
+  ],
+  "missing": ["real-time notifications", "AI moderation"]
+}

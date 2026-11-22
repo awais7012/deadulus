@@ -1,0 +1,14 @@
+{
+  "appType": "publishing|messaging",
+  "pages": ["dashboard", "inbox", "articles", "conversations"],
+  "features": ["drafts", "editor", "inbox", "conversations"],
+  "backend": "serverless",
+  "dataModels": ["user", "article", "message"],
+  "visual": "minimalist",
+  "capabilities": [
+    {"type": "editor", "label": "Article Editor"},
+    {"type": "articles", "label": "Article Drafts"},
+    {"type": "conversation", "label": "Inbox and Conversations"}
+  ],
+  "missing": ["auth", "moderation", "metrics"]
+}

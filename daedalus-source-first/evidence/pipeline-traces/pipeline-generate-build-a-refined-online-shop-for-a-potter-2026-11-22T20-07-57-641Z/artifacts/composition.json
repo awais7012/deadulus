@@ -1,0 +1,57 @@
+{
+  "sections": [
+    {
+      "section": "nav",
+      "owner": "model slot"
+    },
+    {
+      "section": "hero",
+      "owner": "model slot"
+    },
+    {
+      "section": "catalogue",
+      "owner": "controller mount + model framing"
+    },
+    {
+      "section": "story",
+      "owner": "model slot"
+    },
+    {
+      "section": "footer",
+      "owner": "model slot"
+    }
+  ],
+  "mounts": [
+    {
+      "type": "catalog",
+      "id": "block.product-catalogue",
+      "mount": "catalogueElement",
+      "layout": "full-width inside `container-shell`; no second max-width wrapper; grid handles its own responsive columns"
+    },
+    {
+      "type": "detail",
+      "id": "block.product-detail",
+      "mount": "detailElement",
+      "layout": "rendered once outside the sections (dialog); never wrapped"
+    },
+    {
+      "type": "cta",
+      "id": "block.magnetic-button",
+      "mount": "ctaElement",
+      "layout": "placed inside the hero on a token surface; contrast checked in the browser"
+    }
+  ],
+  "modelAuthoredSlots": [
+    "NAV",
+    "HERO",
+    "CATALOGUE",
+    "STORY",
+    "FOOTER"
+  ],
+  "unsupportedCapabilities": [
+    "nav",
+    "hero",
+    "footer"
+  ],
+  "rule": "verified components are mounted by the controller with their content props; the model writes only section framing/copy around the mounts"
+}

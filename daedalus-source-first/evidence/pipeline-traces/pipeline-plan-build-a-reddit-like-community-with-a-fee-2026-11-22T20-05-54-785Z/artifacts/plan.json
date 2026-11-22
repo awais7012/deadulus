@@ -1,0 +1,88 @@
+{
+  "request": "Build a Reddit-like community with a feed of posts, threaded comments, voting, authentication and moderation.",
+  "appType": "community",
+  "pages": [
+    "home feed",
+    "post page",
+    "community page"
+  ],
+  "features": [
+    "feed",
+    "threaded comments",
+    "voting",
+    "authentication",
+    "moderation"
+  ],
+  "backend": [
+    "posts/comments/votes write API",
+    "pagination",
+    "users and roles"
+  ],
+  "dataModels": [
+    "users",
+    "posts",
+    "comments",
+    "votes",
+    "communities"
+  ],
+  "visual": [
+    "responsive 375/768/1280",
+    "token-based palette",
+    "one h1 per page"
+  ],
+  "capabilities": [
+    {
+      "type": "nav",
+      "label": "site navigation",
+      "severity": "required"
+    },
+    {
+      "type": "hero",
+      "label": "hero section",
+      "severity": "required"
+    },
+    {
+      "type": "feed",
+      "label": "post feed",
+      "severity": "required"
+    },
+    {
+      "type": "thread",
+      "label": "message thread",
+      "severity": "required"
+    },
+    {
+      "type": "votes",
+      "label": "voting control",
+      "severity": "required"
+    },
+    {
+      "type": "auth",
+      "label": "authentication",
+      "severity": "required"
+    },
+    {
+      "type": "moderation",
+      "label": "moderation tools",
+      "severity": "required"
+    },
+    {
+      "type": "footer",
+      "label": "site footer",
+      "severity": "required"
+    }
+  ],
+  "missing": [
+    "nav",
+    "hero",
+    "feed",
+    "votes",
+    "auth",
+    "moderation",
+    "footer"
+  ],
+  "sources": {
+    "appType": "deterministic",
+    "capabilityTypes": "deterministic"
+  }
+}

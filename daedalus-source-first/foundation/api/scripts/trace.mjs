@@ -126,6 +126,23 @@ export class Trace {
       "",
     ];
     writeFileSync(join(this.dir, "summary.md"), lines.join("\n"));
+
+    // Human-readable timeline (Phase 7): stages with timings, attributes, model calls and artifacts.
+    const rows = this.events.map((event, index) => {
+      const detail = event.name === "model.inference"
+        ? `<div><b>model</b> ${event.model} · ${event.model_digest?.slice(0, 12)}… · ${event.usage?.eval_count ?? "?"} tokens · ${event.usage?.seconds ?? "?"}s</div>
+           <details><summary>prompt (${event.prompt_sha256?.slice(0, 10)}…)</summary><pre>${escapeHtml(event.prompt ?? "")}</pre></details>
+           <details><summary>response (${event.response_sha256?.slice(0, 10)}…)</summary><pre>${escapeHtml(event.response ?? "")}</pre></details>`
+        : `<details><summary>input/output</summary><pre>${escapeHtml(JSON.stringify({ input: event.input, output: event.output, attributes: event.attributes }))}</pre></details>`;
+      return `<tr class="${event.status}"><td>${index + 1}</td><td><b>${event.name}</b><div class="impl">${escapeHtml(event.implementation ?? "")}</div></td><td>${event.parent_span_id ?? "—"}</td><td>${event.duration_ms ?? 0} ms</td><td>${event.status}${event.error ? `<div class="err">${escapeHtml(event.error.message)}</div>` : ""}</td><td>${detail}</td></tr>`;
+    }).join("\n");
+    writeFileSync(join(this.dir, "timeline.html"), `<!doctype html><meta charset="utf-8"><title>Trace ${this.runId}</title>
+<style>body{font:13px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;margin:24px;color:#111}h1{font-size:18px}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #e5e5e5;padding:6px 8px;vertical-align:top;text-align:left}th{background:#fafafa;position:sticky;top:0}.impl{color:#666;font-family:ui-monospace,monospace;font-size:11px}.err{color:#b00020;font-family:ui-monospace,monospace;font-size:11px}tr.error td{background:#fff4f4}pre{white-space:pre-wrap;max-height:320px;overflow:auto;background:#f7f7f7;padding:8px;border-radius:6px;font-size:11px}details{margin-top:4px}.meta{color:#666;margin-bottom:12px}</style>
+<h1>Pipeline trace ${this.runId}</h1><div class="meta">trace_id ${this.traceId} · ${this.events.length} spans · started ${this.startedAt}</div>
+<table><thead><tr><th>#</th><th>stage</th><th>parent</th><th>duration</th><th>status</th><th>detail</th></tr></thead><tbody>${rows}</tbody></table>`);
+    function escapeHtml(value) {
+      return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
     writeFileSync(join(this.dir, "summary.json"), JSON.stringify({ run_id: this.runId, trace_id: this.traceId, stages, ...summary }, null, 2) + "\n");
     return this.dir;
   }

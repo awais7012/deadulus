@@ -1,0 +1,47 @@
+[
+  {
+    "id": "block.chat-thread",
+    "version": "gate-c",
+    "sourceKind": "contract",
+    "canonicalSha256": null,
+    "budgetTokens": 450,
+    "usedTokens": 329,
+    "included": [
+      {
+        "key": "import",
+        "text": "import { ChatThread } from \"@/components/blocks/chat-thread\";",
+        "tokens": 30
+      },
+      {
+        "key": "props",
+        "text": "messages: ChatThreadMessage[]\npending: boolean\nerror?: string | null | undefined\nonSend: (text: string) => void\nplaceholder?: string | undefined\nemptyLabel?: string | undefined",
+        "tokens": 44
+      },
+      {
+        "key": "deps",
+        "text": "@radix-ui/react-slot@1.2.4, class-variance-authority@0.7.1, clsx@2.1.1, framer-motion@14.14.0, lucide-react@0.575.0, react@19.2.0, tailwind-merge@3.5.0",
+        "tokens": 20
+      },
+      {
+        "key": "capabilities",
+        "text": "",
+        "tokens": 25
+      },
+      {
+        "key": "limitations",
+        "text": "",
+        "tokens": 60
+      },
+      {
+        "key": "example",
+        "text": "import { ChatThread } from \"@/components/blocks/chat-thread\";\nimport type { ChatThreadMessage } from \"@/components/blocks/chat-thread\";\nexport function Conversation({ rows, send }: { rows: ChatThreadMessage[]; send: (text: string) => void }) {\n  return <ChatThread messages={rows} pending={false} onSend={send} />;\n}\n",
+        "tokens": 150
+      }
+    ],
+    "omitted": [
+      "declarations"
+    ],
+    "text": "# import\nimport { ChatThread } from \"@/components/blocks/chat-thread\";\n\n# props\nmessages: ChatThreadMessage[]\npending: boolean\nerror?: string | null | undefined\nonSend: (text: string) => void\nplaceholder?: string | undefined\nemptyLabel?: string | undefined\n\n# deps\n@radix-ui/react-slot@1.2.4, class-variance-authority@0.7.1, clsx@2.1.1, framer-motion@14.14.0, lucide-react@0.575.0, react@19.2.0, tailwind-merge@3.5.0\n\n# capabilities\n\n\n# limitations\n\n\n# example\nimport { ChatThread } from \"@/components/blocks/chat-thread\";\nimport type { ChatThreadMessage } from \"@/components/blocks/chat-thread\";\nexport function Conversation({ rows, send }: { rows: ChatThreadMessage[]; send: (text: string) => void }) {\n  return <ChatThread messages={rows} pending={false} onSend={send} />;\n}\n",
+    "safeCustomization": "props and slots only; never edit the canonical source, never wrap it in a container that changes its width/spacing"
+  }
+]

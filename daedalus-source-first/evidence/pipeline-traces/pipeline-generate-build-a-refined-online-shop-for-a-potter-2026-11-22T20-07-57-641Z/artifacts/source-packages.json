@@ -1,0 +1,137 @@
+[
+  {
+    "id": "block.product-catalogue",
+    "version": "gate-c",
+    "sourceKind": "contract",
+    "canonicalSha256": null,
+    "budgetTokens": 450,
+    "usedTokens": 351,
+    "included": [
+      {
+        "key": "import",
+        "text": "import { ProductCatalogue } from \"@/components/blocks/product-catalogue\";",
+        "tokens": 30
+      },
+      {
+        "key": "props",
+        "text": "items: Product[]\nstatus: \"loading\" | \"ready\" | \"error\"\nerror?: string | null | undefined\nonAdd?: ((item: CatalogueItem) => void) | undefined\nonSelect?: ((item: CatalogueItem) => void) | undefined\nonRetry?: (() => void) | undefined\nemptyLabel?: string | undefined",
+        "tokens": 66
+      },
+      {
+        "key": "deps",
+        "text": "@radix-ui/react-slot@1.2.4, class-variance-authority@0.7.1, clsx@2.1.1, framer-motion@14.14.0, react@19.2.0, tailwind-merge@3.5.0",
+        "tokens": 20
+      },
+      {
+        "key": "capabilities",
+        "text": "",
+        "tokens": 25
+      },
+      {
+        "key": "limitations",
+        "text": "",
+        "tokens": 60
+      },
+      {
+        "key": "example",
+        "text": "import { ProductCatalogue } from \"@/components/blocks/product-catalogue\";\nimport type { Product } from \"@/lib/contracts/products\";\nexport function Menu({ products }: { products: Product[] }) {\n  return <ProductCatalogue items={products} status=\"ready\" emptyLabel=\"The menu is being updated.\" />;\n}\n",
+        "tokens": 150
+      }
+    ],
+    "omitted": [
+      "declarations"
+    ],
+    "text": "# import\nimport { ProductCatalogue } from \"@/components/blocks/product-catalogue\";\n\n# props\nitems: Product[]\nstatus: \"loading\" | \"ready\" | \"error\"\nerror?: string | null | undefined\nonAdd?: ((item: CatalogueItem) => void) | undefined\nonSelect?: ((item: CatalogueItem) => void) | undefined\nonRetry?: (() => void) | undefined\nemptyLabel?: string | undefined\n\n# deps\n@radix-ui/react-slot@1.2.4, class-variance-authority@0.7.1, clsx@2.1.1, framer-motion@14.14.0, react@19.2.0, tailwind-merge@3.5.0\n\n# capabilities\n\n\n# limitations\n\n\n# example\nimport { ProductCatalogue } from \"@/components/blocks/product-catalogue\";\nimport type { Product } from \"@/lib/contracts/products\";\nexport function Menu({ products }: { products: Product[] }) {\n  return <ProductCatalogue items={products} status=\"ready\" emptyLabel=\"The menu is being updated.\" />;\n}\n",
+    "safeCustomization": "props and slots only; never edit the canonical source, never wrap it in a container that changes its width/spacing"
+  },
+  {
+    "id": "block.product-detail",
+    "version": "1.0.0",
+    "sourceKind": "release",
+    "canonicalSha256": "c3274a13ba944c737e0a6dbfc8d9a1ee0b27238fd1306d244072ae89fcf4f811",
+    "budgetTokens": 450,
+    "usedTokens": 317,
+    "included": [
+      {
+        "key": "import",
+        "text": "import { ProductDetail } from \"@/components/blocks/product-detail/product-detail\";",
+        "tokens": 30
+      },
+      {
+        "key": "props",
+        "text": "item: DetailItem | null\nonDismiss: () => void\naction?: { label: string; onActivate: (item: DetailItem) => void; } | undefined",
+        "tokens": 32
+      },
+      {
+        "key": "deps",
+        "text": "@radix-ui/react-dialog@1.1.15, @radix-ui/react-slot@1.2.4, class-variance-authority@0.7.1, clsx@2.1.1, lucide-react@0.575.0, react@19.2.0, tailwind-merge@3.5.0",
+        "tokens": 20
+      },
+      {
+        "key": "capabilities",
+        "text": "product-quick-view, inspect-catalogue-item, product-details",
+        "tokens": 25
+      },
+      {
+        "key": "limitations",
+        "text": "Read-only reference integration. Rendering a caller action does not persist a cart.",
+        "tokens": 60
+      },
+      {
+        "key": "example",
+        "text": "import { ProductDetail } from \"@/components/blocks/product-detail/product-detail\";\nimport { toDetailItem } from \"@/components/blocks/product-detail/adapter\";\nimport type { Product } from \"@/lib/contracts/products\";\n\nexport function QuickView({ product, close }: { product: Product | null; close: () => void }) {\n  return <ProductDetail item={product && toDetailItem(product)} onDismiss={close} />;\n}\n",
+        "tokens": 150
+      }
+    ],
+    "omitted": [
+      "declarations"
+    ],
+    "text": "# import\nimport { ProductDetail } from \"@/components/blocks/product-detail/product-detail\";\n\n# props\nitem: DetailItem | null\nonDismiss: () => void\naction?: { label: string; onActivate: (item: DetailItem) => void; } | undefined\n\n# deps\n@radix-ui/react-dialog@1.1.15, @radix-ui/react-slot@1.2.4, class-variance-authority@0.7.1, clsx@2.1.1, lucide-react@0.575.0, react@19.2.0, tailwind-merge@3.5.0\n\n# capabilities\nproduct-quick-view, inspect-catalogue-item, product-details\n\n# limitations\nRead-only reference integration. Rendering a caller action does not persist a cart.\n\n# example\nimport { ProductDetail } from \"@/components/blocks/product-detail/product-detail\";\nimport { toDetailItem } from \"@/components/blocks/product-detail/adapter\";\nimport type { Product } from \"@/lib/contracts/products\";\n\nexport function QuickView({ product, close }: { product: Product | null; close: () => void }) {\n  return <ProductDetail item={product && toDetailItem(product)} onDismiss={close} />;\n}\n",
+    "safeCustomization": "props and slots only; never edit the canonical source, never wrap it in a container that changes its width/spacing"
+  },
+  {
+    "id": "block.magnetic-button",
+    "version": "gate-c",
+    "sourceKind": "contract",
+    "canonicalSha256": null,
+    "budgetTokens": 450,
+    "usedTokens": 330,
+    "included": [
+      {
+        "key": "import",
+        "text": "import { MagneticButton } from \"@/components/blocks/magnetic-button\";",
+        "tokens": 30
+      },
+      {
+        "key": "props",
+        "text": "children: ReactNode\nstrength?: number | undefined\nmaxDistance?: number | undefined\nclassName?: string | undefined\nonClick?: (() => void) | undefined\ndisabled?: boolean | undefined",
+        "tokens": 45
+      },
+      {
+        "key": "deps",
+        "text": "clsx@2.1.1, framer-motion@14.14.0, react@19.2.0, tailwind-merge@3.5.0",
+        "tokens": 20
+      },
+      {
+        "key": "capabilities",
+        "text": "",
+        "tokens": 25
+      },
+      {
+        "key": "limitations",
+        "text": "",
+        "tokens": 60
+      },
+      {
+        "key": "example",
+        "text": "import { MagneticButton } from \"@/components/blocks/magnetic-button\";\nexport function CallToAction({ open }: { open: () => void }) {\n  return <MagneticButton maxDistance={24} strength={0.6} onClick={open}>Explore the collection</MagneticButton>;\n}\n",
+        "tokens": 150
+      }
+    ],
+    "omitted": [
+      "declarations"
+    ],
+    "text": "# import\nimport { MagneticButton } from \"@/components/blocks/magnetic-button\";\n\n# props\nchildren: ReactNode\nstrength?: number | undefined\nmaxDistance?: number | undefined\nclassName?: string | undefined\nonClick?: (() => void) | undefined\ndisabled?: boolean | undefined\n\n# deps\nclsx@2.1.1, framer-motion@14.14.0, react@19.2.0, tailwind-merge@3.5.0\n\n# capabilities\n\n\n# limitations\n\n\n# example\nimport { MagneticButton } from \"@/components/blocks/magnetic-button\";\nexport function CallToAction({ open }: { open: () => void }) {\n  return <MagneticButton maxDistance={24} strength={0.6} onClick={open}>Explore the collection</MagneticButton>;\n}\n",
+    "safeCustomization": "props and slots only; never edit the canonical source, never wrap it in a container that changes its width/spacing"
+  }
+]

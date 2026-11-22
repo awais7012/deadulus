@@ -1,0 +1,81 @@
+{
+  "mode": "generated-shop",
+  "browser": "156.0.8078.4",
+  "checks": [
+    {
+      "name": "navigation has visible links",
+      "passed": true,
+      "note": "2"
+    },
+    {
+      "name": "hero headline",
+      "passed": false,
+      "note": "'Kiln & Co.' 30px"
+    },
+    {
+      "name": "animated CTA moves toward the pointer",
+      "passed": true,
+      "note": "none -> matrix(1.06, 0, 0, 1.06, 54.8108, -1.11963) (pointer)"
+    },
+    {
+      "name": "catalogue equals /api/products",
+      "passed": true,
+      "note": "6 vs 6"
+    },
+    {
+      "name": "product detail opens with the chosen product",
+      "passed": true,
+      "note": "'Stoneware mug'"
+    },
+    {
+      "name": "story section has a heading",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "footer has content",
+      "passed": true,
+      "note": "\u00a9 2026 Kiln & Co.. All rights reserved."
+    },
+    {
+      "name": "no horizontal overflow at 375/768/1280",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "content is not flush to the edge",
+      "passed": true,
+      "note": "{\"375\": 16, \"768\": 24, \"1280\": 96}"
+    },
+    {
+      "name": "no failed images",
+      "passed": true,
+      "note": "[]"
+    },
+    {
+      "name": "no console errors",
+      "passed": true,
+      "note": "[]"
+    }
+  ],
+  "screenshots": [
+    "shop-375.png",
+    "shop-768.png",
+    "shop-1280.png"
+  ],
+  "requirements": {
+    "nav": true,
+    "hero": false,
+    "cta": true,
+    "catalogue_live": true,
+    "detail_flow": true,
+    "story": true,
+    "footer": true,
+    "gutters": true,
+    "overflow": true,
+    "images": true,
+    "console": true
+  },
+  "requirementCoverage": "10/11",
+  "consoleErrors": []
+}

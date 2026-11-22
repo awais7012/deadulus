@@ -1,6 +1,7 @@
 import { NavLink, Route, Routes } from "react-router-dom";
 import Generated from "@/components/generated/Generated";
 import RestaurantGenerated from "@/components/generated/RestaurantGenerated";
+import ShopGenerated from "@/components/generated/ShopGenerated";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
@@ -104,6 +105,7 @@ export function App() {
     <SessionProvider>
       <Routes>
         <Route path="/restaurant" element={<RestaurantGenerated />} />
+        <Route path="/shop" element={<ShopGenerated />} />
         <Route path="/fixture" element={<Fixture />} />
         <Route path="*" element={<AppShell />} />
       </Routes>

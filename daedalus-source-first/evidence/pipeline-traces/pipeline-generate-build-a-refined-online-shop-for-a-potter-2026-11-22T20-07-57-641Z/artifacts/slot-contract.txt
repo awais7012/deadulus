@@ -1,0 +1,109 @@
+Build a refined online shop for a pottery studio: a hero, a collection of handmade pieces, product details and a clear call to action.
+
+You are writing five JSX section blocks for a verified-component page. The controller owns the shell,
+the imports, the data and three mounted components (ctaElement, catalogueElement, detailElement).
+Return exactly five labelled blocks in this order, each as JSX CHILDREN for the controller's element:
+NAV: contents of the top <header>. HERO: contents of the hero <section> (must contain {ctaElement}).
+CATALOGUE: intro framing for the collection (must contain no catalogue element; the shell adds it below).
+STORY: contents of #story. FOOTER: contents of the <footer>.
+No <main>, no <header>/<section>/<footer> tags, no imports, no fences, no prose outside the blocks.
+
+Bindings: shop = { name, status, error, reload, items, detail, select, closeDetail, add, addDetail, added, compatibility, goToCatalogue, links }
+shop.links: { label, href }[]; shop.items: products from MySQL (usable for counts/copy).
+
+Design requirements: wrap each block's content in <div className="container-shell"> (padding/centring);
+desktop nav row visible from md up (hidden md:flex) AND a mobile link row; exactly ONE <h1> (in HERO);
+theme tokens only (bg-background/text-foreground/bg-card/border-border/text-muted-foreground);
+no raw palette classes; no h-screen; headings text-3xl+, body text-sm+; generous py-16 spacing.
+
+Verified components already mounted by the controller (do not re-implement or re-mount them):
+- block.product-catalogue → mount {catalogueElement}; full-width inside `container-shell`; no second max-width wrapper; grid handles its own responsive columns
+- block.product-detail → mount {detailElement}; rendered once outside the sections (dialog); never wrapped
+- block.magnetic-button → mount {ctaElement}; placed inside the hero on a token surface; contrast checked in the browser
+
+Compiler-extracted source package for the selected components:
+--- block.product-catalogue@gate-c ---
+# import
+import { ProductCatalogue } from "@/components/blocks/product-catalogue";
+
+# props
+items: Product[]
+status: "loading" | "ready" | "error"
+error?: string | null | undefined
+onAdd?: ((item: CatalogueItem) => void) | undefined
+onSelect?: ((item: CatalogueItem) => void) | undefined
+onRetry?: (() => void) | undefined
+emptyLabel?: string | undefined
+
+# deps
+@radix-ui/react-slot@1.2.4, class-variance-authority@0.7.1, clsx@2.1.1, framer-motion@14.14.0, react@19.2.0, tailwind-merge@3.5.0
+
+# capabilities
+
+
+# limitations
+
+
+# example
+import { ProductCatalogue } from "@/components/blocks/product-catalogue";
+import type { Product } from "@/lib/contracts/products";
+export function Menu({ products }: { products: Product[] }) {
+  return <ProductCatalogue items={products} status="ready" emptyLabel="The menu is being updated." />;
+}
+
+--- block.product-detail@1.0.0 ---
+# import
+import { ProductDetail } from "@/components/blocks/product-detail/product-detail";
+
+# props
+item: DetailItem | null
+onDismiss: () => void
+action?: { label: string; onActivate: (item: DetailItem) => void; } | undefined
+
+# deps
+@radix-ui/react-dialog@1.1.15, @radix-ui/react-slot@1.2.4, class-variance-authority@0.7.1, clsx@2.1.1, lucide-react@0.575.0, react@19.2.0, tailwind-merge@3.5.0
+
+# capabilities
+product-quick-view, inspect-catalogue-item, product-details
+
+# limitations
+Read-only reference integration. Rendering a caller action does not persist a cart.
+
+# example
+import { ProductDetail } from "@/components/blocks/product-detail/product-detail";
+import { toDetailItem } from "@/components/blocks/product-detail/adapter";
+import type { Product } from "@/lib/contracts/products";
+
+export function QuickView({ product, close }: { product: Product | null; close: () => void }) {
+  return <ProductDetail item={product && toDetailItem(product)} onDismiss={close} />;
+}
+
+--- block.magnetic-button@gate-c ---
+# import
+import { MagneticButton } from "@/components/blocks/magnetic-button";
+
+# props
+children: ReactNode
+strength?: number | undefined
+maxDistance?: number | undefined
+className?: string | undefined
+onClick?: (() => void) | undefined
+disabled?: boolean | undefined
+
+# deps
+clsx@2.1.1, framer-motion@14.14.0, react@19.2.0, tailwind-merge@3.5.0
+
+# capabilities
+
+
+# limitations
+
+
+# example
+import { MagneticButton } from "@/components/blocks/magnetic-button";
+export function CallToAction({ open }: { open: () => void }) {
+  return <MagneticButton maxDistance={24} strength={0.6} onClick={open}>Explore the collection</MagneticButton>;
+}
+
+
+Return the five labelled blocks only.

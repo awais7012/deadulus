@@ -1,0 +1,7 @@
+{
+  "NAV": "<div className=\"container-shell\">\n  <nav className=\"flex justify-between items-center py-4\">\n    <div className=\"hidden md:flex\">\n      {shop.links.map((link, index) => (\n        <a key={index} href={link.href} className=\"text-foreground hover:text-muted-foreground px-4\">\n          {link.label}\n        </a>\n      ))}\n    </div>\n    <div className=\"md:hidden\">\n      <button className=\"text-foreground hover:text-muted-foreground px-4\">Menu</button>\n    </div>\n  </nav>\n</div>",
+  "HERO": "<div className=\"container-shell\">\n  <section className=\"bg-background py-16 text-center\">\n    <h1 className=\"text-3xl text-foreground\">Welcome to {shop.name}</h1>\n    {ctaElement}\n  </section>\n</div>",
+  "CATALOGUE": "<div className=\"container-shell\">\n  <div className=\"py-16\">\n    <h2 className=\"text-3xl text-foreground\">Explore Our Collection</h2>\n  </div>\n</div>",
+  "STORY": "<div className=\"container-shell\">\n  <div id=\"story\" className=\"py-16\">\n    <p className=\"text-sm text-muted-foreground\">Discover the beauty of our handmade pottery pieces. Each piece is a work of art, crafted with love and care.</p>\n  </div>\n</div>",
+  "FOOTER": "<div className=\"container-shell\">\n  <footer className=\"bg-background py-16 text-center\">\n    <p className=\"text-sm text-muted-foreground\">© {new Date().getFullYear()} {shop.name}. All rights reserved.</p>\n  </footer>\n</div>"
+}

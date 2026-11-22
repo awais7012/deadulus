@@ -1,0 +1,75 @@
+{
+  "request": "Build a publishing and messaging application with article drafts, an editor, an inbox and conversations.",
+  "appType": "publishing",
+  "pages": [
+    "home",
+    "article",
+    "editor"
+  ],
+  "features": [
+    "article list",
+    "article reading",
+    "draft editor",
+    "publish flow"
+  ],
+  "backend": [
+    "articles/drafts CRUD",
+    "media handling",
+    "users and roles"
+  ],
+  "dataModels": [
+    "users",
+    "articles",
+    "drafts",
+    "revisions"
+  ],
+  "visual": [
+    "responsive 375/768/1280",
+    "token-based palette",
+    "one h1 per page"
+  ],
+  "capabilities": [
+    {
+      "type": "nav",
+      "label": "site navigation",
+      "severity": "required"
+    },
+    {
+      "type": "hero",
+      "label": "hero section",
+      "severity": "required"
+    },
+    {
+      "type": "articles",
+      "label": "article list/detail",
+      "severity": "required"
+    },
+    {
+      "type": "editor",
+      "label": "content editor",
+      "severity": "required"
+    },
+    {
+      "type": "auth",
+      "label": "authentication",
+      "severity": "required"
+    },
+    {
+      "type": "footer",
+      "label": "site footer",
+      "severity": "required"
+    }
+  ],
+  "missing": [
+    "nav",
+    "hero",
+    "articles",
+    "editor",
+    "auth",
+    "footer"
+  ],
+  "sources": {
+    "appType": "deterministic",
+    "capabilityTypes": "deterministic"
+  }
+}

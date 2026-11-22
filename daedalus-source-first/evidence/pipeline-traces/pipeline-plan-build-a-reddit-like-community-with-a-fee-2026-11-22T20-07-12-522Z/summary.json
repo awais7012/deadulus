@@ -1,0 +1,314 @@
+{
+  "run_id": "pipeline-plan-build-a-reddit-like-community-with-a-fee-2026-11-22T20-07-12-522Z",
+  "trace_id": "d4e8c82b92b8f7e5",
+  "stages": [
+    {
+      "name": "request.ingest",
+      "implementation": "pipeline.mjs (deterministic)",
+      "parent": null,
+      "duration_ms": 0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "name": "plan.deterministic",
+      "implementation": "deterministicPlan()",
+      "parent": null,
+      "duration_ms": 0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "name": "model.inference",
+      "implementation": "ollama /api/generate (raw ChatML)",
+      "parent": "f3d5223a-ac0a-41",
+      "duration_ms": 0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "name": "plan.model",
+      "implementation": "ollama /api/generate (bounded JSON plan, validated)",
+      "parent": null,
+      "duration_ms": 14161,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "name": "plan.merge",
+      "implementation": "deterministic + validated model plan (union)",
+      "parent": null,
+      "duration_ms": 1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "name": "retrieval.capabilities",
+      "implementation": "registry.mjs retrieve (MySQL) + calibrated CAPABILITY_SUPPORT policy",
+      "parent": null,
+      "duration_ms": 862,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "name": "source.packages",
+      "implementation": "sourcePackage() over compiler contracts (token-budgeted)",
+      "parent": null,
+      "duration_ms": 0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "name": "knowledge.retrieve",
+      "implementation": "knowledge.mjs retrieve (MySQL FULLTEXT over knowledge_nodes)",
+      "parent": null,
+      "duration_ms": 224,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "name": "composition.plan",
+      "implementation": "compose() — deterministic source-preserving mounts",
+      "parent": null,
+      "duration_ms": 0,
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "request": "Build a Reddit-like community with a feed of posts, threaded comments, voting, authentication and moderation.",
+  "mode": "plan",
+  "plan": {
+    "request": "Build a Reddit-like community with a feed of posts, threaded comments, voting, authentication and moderation.",
+    "appType": "community",
+    "pages": [
+      "home feed",
+      "post page",
+      "community page"
+    ],
+    "features": [
+      "feed",
+      "threaded comments",
+      "voting",
+      "authentication",
+      "moderation"
+    ],
+    "backend": [
+      "posts/comments/votes write API",
+      "pagination",
+      "users and roles"
+    ],
+    "dataModels": [
+      "users",
+      "posts",
+      "comments",
+      "votes",
+      "communities"
+    ],
+    "visual": [
+      "responsive 375/768/1280",
+      "token-based palette",
+      "one h1 per page"
+    ],
+    "capabilities": [
+      {
+        "type": "nav",
+        "label": "site navigation",
+        "severity": "required"
+      },
+      {
+        "type": "hero",
+        "label": "hero section",
+        "severity": "required"
+      },
+      {
+        "type": "feed",
+        "label": "post feed",
+        "severity": "required"
+      },
+      {
+        "type": "thread",
+        "label": "message thread",
+        "severity": "required"
+      },
+      {
+        "type": "votes",
+        "label": "voting control",
+        "severity": "required"
+      },
+      {
+        "type": "auth",
+        "label": "authentication",
+        "severity": "required"
+      },
+      {
+        "type": "moderation",
+        "label": "moderation tools",
+        "severity": "required"
+      },
+      {
+        "type": "footer",
+        "label": "site footer",
+        "severity": "required"
+      }
+    ],
+    "missing": [
+      "nav",
+      "hero",
+      "feed",
+      "votes",
+      "auth",
+      "moderation",
+      "footer"
+    ],
+    "sources": {
+      "appType": "deterministic",
+      "capabilityTypes": "deterministic"
+    }
+  },
+  "supported": [
+    {
+      "type": "thread",
+      "id": "block.chat-thread",
+      "score": 21.62016260623932,
+      "importPath": "@/components/blocks/chat-thread"
+    }
+  ],
+  "noMatch": [
+    {
+      "type": "nav",
+      "rejected": [
+        {
+          "id": "block.analytics-metrics",
+          "score": 4.065164051949978,
+          "reason": "no component in the registry declares \"nav\""
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "rejected": [
+        {
+          "id": "block.dish-orbit-carousel",
+          "score": 2.3624762296676636,
+          "reason": "no component in the registry declares \"hero\""
+        },
+        {
+          "id": "block.web-shot-button",
+          "score": 2.181238114833832,
+          "reason": "no component in the registry declares \"hero\""
+        },
+        {
+          "id": "block.magnetic-button",
+          "score": 2,
+          "reason": "no component in the registry declares \"hero\""
+        }
+      ]
+    },
+    {
+      "type": "feed",
+      "rejected": [
+        {
+          "id": "block.dish-orbit-carousel",
+          "score": 0.3624762296676636,
+          "reason": "no component in the registry declares \"feed\""
+        },
+        {
+          "id": "block.product-catalogue",
+          "score": 0.2718571722507477,
+          "reason": "no component in the registry declares \"feed\""
+        },
+        {
+          "id": "block.sushi-conveyor",
+          "score": 0.2718571722507477,
+          "reason": "no component in the registry declares \"feed\""
+        }
+      ]
+    },
+    {
+      "type": "votes",
+      "rejected": [
+        {
+          "id": "block.magnetic-button",
+          "score": 3,
+          "reason": "no component in the registry declares \"votes\""
+        },
+        {
+          "id": "block.send-button",
+          "score": 1.9105787873268127,
+          "reason": "no component in the registry declares \"votes\""
+        }
+      ]
+    },
+    {
+      "type": "auth",
+      "rejected": [
+        {
+          "id": "block.dish-orbit-carousel",
+          "score": 2.3624762296676636,
+          "reason": "no component in the registry declares \"auth\""
+        },
+        {
+          "id": "block.product-catalogue",
+          "score": 0.2718571722507477,
+          "reason": "no component in the registry declares \"auth\""
+        },
+        {
+          "id": "block.sushi-conveyor",
+          "score": 0.2718571722507477,
+          "reason": "no component in the registry declares \"auth\""
+        }
+      ]
+    },
+    {
+      "type": "moderation",
+      "rejected": [
+        {
+          "id": "block.dish-orbit-carousel",
+          "score": 0.3624762296676636,
+          "reason": "no component in the registry declares \"moderation\""
+        },
+        {
+          "id": "block.product-catalogue",
+          "score": 0.2718571722507477,
+          "reason": "no component in the registry declares \"moderation\""
+        },
+        {
+          "id": "block.sushi-conveyor",
+          "score": 0.2718571722507477,
+          "reason": "no component in the registry declares \"moderation\""
+        }
+      ]
+    },
+    {
+      "type": "footer",
+      "rejected": [
+        {
+          "id": "block.dish-orbit-carousel",
+          "score": 0.3624762296676636,
+          "reason": "no component in the registry declares \"footer\""
+        },
+        {
+          "id": "block.product-catalogue",
+          "score": 0.2718571722507477,
+          "reason": "no component in the registry declares \"footer\""
+        },
+        {
+          "id": "block.sushi-conveyor",
+          "score": 0.2718571722507477,
+          "reason": "no component in the registry declares \"footer\""
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "id": "block.chat-thread",
+      "version": "gate-c",
+      "tokens": 329,
+      "omitted": [
+        "declarations"
+      ]
+    }
+  ],
+  "note": "plan/retrieval only; no generation"
+}

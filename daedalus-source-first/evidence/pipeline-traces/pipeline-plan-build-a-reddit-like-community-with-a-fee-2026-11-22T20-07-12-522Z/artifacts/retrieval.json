@@ -1,0 +1,523 @@
+[
+  {
+    "type": "nav",
+    "query": "site navigation bar with links",
+    "status": "NO_MATCH",
+    "chosen": null,
+    "alternatives": [],
+    "rejected": [
+      {
+        "id": "block.analytics-metrics",
+        "score": 4.065164051949978,
+        "reason": "no component in the registry declares \"nav\""
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.analytics-metrics",
+        "score": 4.065164051949978
+      }
+    ]
+  },
+  {
+    "type": "hero",
+    "query": "hero section with headline copy and imagery",
+    "status": "NO_MATCH",
+    "chosen": null,
+    "alternatives": [],
+    "rejected": [
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 2.3624762296676636,
+        "reason": "no component in the registry declares \"hero\""
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 2.181238114833832,
+        "reason": "no component in the registry declares \"hero\""
+      },
+      {
+        "id": "block.magnetic-button",
+        "score": 2,
+        "reason": "no component in the registry declares \"hero\""
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 0.2718571722507477,
+        "reason": "no component in the registry declares \"hero\""
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 0.2718571722507477,
+        "reason": "no component in the registry declares \"hero\""
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.1812381148338318,
+        "reason": "no component in the registry declares \"hero\""
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"hero\""
+      },
+      {
+        "id": "block.product-detail",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"hero\""
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"hero\""
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 2.3624762296676636
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 2.181238114833832
+      },
+      {
+        "id": "block.magnetic-button",
+        "score": 2
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 0.2718571722507477
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 0.2718571722507477
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.1812381148338318
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.0906190574169159
+      },
+      {
+        "id": "block.product-detail",
+        "score": 0.0906190574169159
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.0906190574169159
+      }
+    ]
+  },
+  {
+    "type": "feed",
+    "query": "feed of posts with comments and votes",
+    "status": "NO_MATCH",
+    "chosen": null,
+    "alternatives": [],
+    "rejected": [
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 0.3624762296676636,
+        "reason": "no component in the registry declares \"feed\""
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 0.2718571722507477,
+        "reason": "no component in the registry declares \"feed\""
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 0.2718571722507477,
+        "reason": "no component in the registry declares \"feed\""
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.1812381148338318,
+        "reason": "no component in the registry declares \"feed\""
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 0.1812381148338318,
+        "reason": "no component in the registry declares \"feed\""
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"feed\""
+      },
+      {
+        "id": "block.product-detail",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"feed\""
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"feed\""
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 0.3624762296676636
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 0.2718571722507477
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 0.2718571722507477
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.1812381148338318
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 0.1812381148338318
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.0906190574169159
+      },
+      {
+        "id": "block.product-detail",
+        "score": 0.0906190574169159
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.0906190574169159
+      }
+    ]
+  },
+  {
+    "type": "thread",
+    "query": "conversation message thread chat history",
+    "status": "supported",
+    "chosen": {
+      "id": "block.chat-thread",
+      "score": 21.62016260623932,
+      "reasons": [
+        "IMPLEMENTS capability:persistent-message-thread (message, thread)",
+        "SUITABLE_FOR usecase:assistant conversation (conversation)",
+        "SUITABLE_FOR usecase:comment thread (thread)",
+        "SUITABLE_FOR usecase:message history (message, history)",
+        "SUITABLE_FOR usecase:support chat (chat)",
+        "name/summary (chat, thread, conversation, thread, message)",
+        "MySQL full-text match"
+      ],
+      "contract": {
+        "symbol": "ChatThread",
+        "importPath": "@/components/blocks/chat-thread",
+        "props": [
+          "messages: ChatThreadMessage[]",
+          "pending: boolean",
+          "error?: string | null | undefined",
+          "onSend: (text: string) => void",
+          "placeholder?: string | undefined",
+          "emptyLabel?: string | undefined"
+        ]
+      }
+    },
+    "alternatives": [],
+    "rejected": [
+      {
+        "id": "block.send-button",
+        "score": 5,
+        "reason": "declares no \"thread\" capability"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.chat-thread",
+        "score": 21.62016260623932
+      },
+      {
+        "id": "block.send-button",
+        "score": 5
+      }
+    ]
+  },
+  {
+    "type": "votes",
+    "query": "upvote downvote score control",
+    "status": "NO_MATCH",
+    "chosen": null,
+    "alternatives": [],
+    "rejected": [
+      {
+        "id": "block.magnetic-button",
+        "score": 3,
+        "reason": "no component in the registry declares \"votes\""
+      },
+      {
+        "id": "block.send-button",
+        "score": 1.9105787873268127,
+        "reason": "no component in the registry declares \"votes\""
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.magnetic-button",
+        "score": 3
+      },
+      {
+        "id": "block.send-button",
+        "score": 1.9105787873268127
+      }
+    ]
+  },
+  {
+    "type": "auth",
+    "query": "login and signup pages with forms",
+    "status": "NO_MATCH",
+    "chosen": null,
+    "alternatives": [],
+    "rejected": [
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 2.3624762296676636,
+        "reason": "no component in the registry declares \"auth\""
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 0.2718571722507477,
+        "reason": "no component in the registry declares \"auth\""
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 0.2718571722507477,
+        "reason": "no component in the registry declares \"auth\""
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.1812381148338318,
+        "reason": "no component in the registry declares \"auth\""
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 0.1812381148338318,
+        "reason": "no component in the registry declares \"auth\""
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"auth\""
+      },
+      {
+        "id": "block.product-detail",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"auth\""
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"auth\""
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 2.3624762296676636
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 0.2718571722507477
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 0.2718571722507477
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.1812381148338318
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 0.1812381148338318
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.0906190574169159
+      },
+      {
+        "id": "block.product-detail",
+        "score": 0.0906190574169159
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.0906190574169159
+      }
+    ]
+  },
+  {
+    "type": "moderation",
+    "query": "moderation queue and reported content",
+    "status": "NO_MATCH",
+    "chosen": null,
+    "alternatives": [],
+    "rejected": [
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 0.3624762296676636,
+        "reason": "no component in the registry declares \"moderation\""
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 0.2718571722507477,
+        "reason": "no component in the registry declares \"moderation\""
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 0.2718571722507477,
+        "reason": "no component in the registry declares \"moderation\""
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.1812381148338318,
+        "reason": "no component in the registry declares \"moderation\""
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 0.1812381148338318,
+        "reason": "no component in the registry declares \"moderation\""
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"moderation\""
+      },
+      {
+        "id": "block.product-detail",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"moderation\""
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"moderation\""
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 0.3624762296676636
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 0.2718571722507477
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 0.2718571722507477
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.1812381148338318
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 0.1812381148338318
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.0906190574169159
+      },
+      {
+        "id": "block.product-detail",
+        "score": 0.0906190574169159
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.0906190574169159
+      }
+    ]
+  },
+  {
+    "type": "footer",
+    "query": "site footer with columns links and legal",
+    "status": "NO_MATCH",
+    "chosen": null,
+    "alternatives": [],
+    "rejected": [
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 0.3624762296676636,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 0.2718571722507477,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 0.2718571722507477,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.1812381148338318,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 0.1812381148338318,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.product-detail",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.0906190574169159,
+        "reason": "no component in the registry declares \"footer\""
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 0.3624762296676636
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 0.2718571722507477
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 0.2718571722507477
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.1812381148338318
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 0.1812381148338318
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.0906190574169159
+      },
+      {
+        "id": "block.product-detail",
+        "score": 0.0906190574169159
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.0906190574169159
+      }
+    ]
+  }
+]
