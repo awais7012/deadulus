@@ -1,0 +1,157 @@
+<|im_start|>system
+You are a senior React engineer. Return only the requested JSX children.
+<|im_end|>
+<|im_start|>user
+Build a premium, modern restaurant website with beautiful typography, responsive navigation, a visually impressive hero section, animated calls to action, an interactive food menu, detailed product information, and real products loaded from a database. The overall design should feel coherent, elegant and professionally finished on both desktop and mobile.
+
+You are composing a COMPLETE restaurant website. The controller already owns the shell: this
+file has all the imports, `export default function Generated()`, and `const site = useRestaurantSite();`
+and returns `<div className="min-h-svh bg-background text-foreground antialiased"> ... </div>`.
+
+Return ONLY the JSX children that belong inside that existing <div>. Do not output <main>, a root
+wrapper <div>, imports, exports, Markdown fences, comments about the code, or any prose.
+Use only the components and bindings listed below. Use Tailwind utility classes for all styling.
+
+You MUST compose, in this order:
+1. A responsive navigation bar: the restaurant name/identity, and the site.links as in-page
+   <a> anchors; include a mobile menu button (useState) that toggles the links on small screens.
+2. A hero: a large <h1> headline, a supporting paragraph, and the REQUIRED animated CTA
+   <MagneticButton onClick={site.goToMenu}>Explore the menu</MagneticButton>.
+3. A menu <section id="menu"> that binds the REQUIRED components: render
+   <SushiConveyorMenu items={site.dishes} onAdd={(dish) => site.inspect(dish)} eyebrow=... heading=... caption=... autoplay />
+   and, when a dish is open, <ProductDetail item={site.detail} onDismiss={site.closeDetail} action={site.detailAction} />.
+4. A supporting section <section id="story"> with a heading and short copy (a few Cards or text).
+5. A footer <footer id="visit"> with the restaurant name and the site.links, plus a small note.
+
+Exact TypeScript bindings (use ONLY these; anything else is unsupported):
+- site: { status: "loading" | "ready" | "error"; error: string | null; reload: () => void;
+    dishes: ConveyorDish[]; detail: DetailItem | null;
+    inspect: (dish: ConveyorDish) => void; closeDetail: () => void;
+    detailAction: { label: string; onActivate: (item: DetailItem) => void };
+    ordered: number; goToMenu: () => void; links: SiteLink[] }
+- SiteLink: { label: string; href: string }
+- ConveyorDish: { id: string; name: string; description?: string; price: string; tier?: 1|2|3|4|5; image: string; details?: string[] }
+- DetailItem: { id: string | number; title: string; description?: string; category?: string; image?: string; priceLabel: string }
+
+States you MUST handle in the menu section: while site.status === "loading" show <Skeleton /> placeholders; if site.status === "error" show <Alert variant="destructive"> with site.error and a <Button onClick={site.reload}>Retry</Button>; if site.dishes.length === 0 (and ready) show an empty message such as <p>Our menu is being prepared.</p>.
+
+Exact component prop types (use ONLY these):
+- SushiConveyorMenu: items: ConveyorDish[]; eyebrow?: string; heading?: string; caption?: string; action?: React.ReactNode; autoplay?: boolean; onAdd?: (dish: ConveyorDish) => void; className?: string
+- ProductDetail: item: DetailItem | null; onDismiss: () => void; action?: { label: string; onActivate: (item: DetailItem) => void }
+- MagneticButton: children: React.ReactNode; onClick?: () => void; disabled?: boolean; className?: string
+- Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter (divs; HTML div attributes only)
+- Button: variant "default"|"destructive"|"outline"|"secondary"|"ghost"|"link"; size "default"|"sm"|"lg"|"icon"; onClick; disabled; type
+- Badge: variant "default"|"secondary"|"destructive"|"outline"
+- Separator: className, orientation
+- Skeleton: className only
+- Alert: variant "default"|"destructive"; AlertTitle; AlertDescription
+- Link: to: string; className
+
+Return the JSX children only.
+
+The previous attempt failed:
+TypeScript errors:
+src/components/generated/RestaurantGenerated.tsx(20,53): error TS2339: Property 'name' does not exist on type 'RestaurantSite'.
+src/components/generated/RestaurantGenerated.tsx(26,48): error TS2304: Cannot find name 'setShowMobileMenu'.
+src/components/generated/RestaurantGenerated.tsx(26,67): error TS2304: Cannot find name 'showMobileMenu'.
+src/components/generated/RestaurantGenerated.tsx(27,6): error TS2304: Cannot find name 'showMobileMenu'.
+src/components/generated/RestaurantGenerated.tsx(29,4): error TS2304: Cannot find name 'showMobileMenu'.
+src/components/generated/RestaurantGenerated.tsx(39,60): error TS2339: Property 'name' does not exist on type 'RestaurantSite'.
+src/components/generated/RestaurantGenerated.tsx(102,12): error TS2339: Property 'name' does not exist on type 'RestaurantSite'.
+src/components/generated/RestaurantGenerated.tsx(108,61): error TS2339: Property 'name' does not exist on type 'RestaurantSite'.
+
+Return the corrected JSX children only.
+
+Previous children (truncated):
+<nav className="bg-background p-4 flex justify-between items-center">
+  <Link to="/" className="text-2xl font-bold">{site.name}</Link>
+  <div className="hidden md:flex space-x-4">
+    {site.links.map(link => (
+      <a key={link.href} href={link.href} className="text-foreground hover:text-primary">{link.label}</a>
+    ))}
+  </div>
+  <button className="md:hidden" onClick={() => setShowMobileMenu(!showMobileMenu)}>
+    {showMobileMenu ? 'Close' : 'Menu'}
+  </button>
+  {showMobileMenu && (
+    <div className="md:hidden absolute top-16 left-0 bg-background p-4 w-full">
+      {site.links.map(link => (
+        <a key={link.href} href={link.href} className="block text-foreground hover:text-primary mb-2">{link.label}</a>
+      ))}
+    </div>
+  )}
+</nav>
+
+<section className="bg-background py-16 text-center">
+  <h1 className="text-4xl font-bold mb-4">Welcome to {site.name}</h1>
+  <p className="text-lg mb-8">Experience the best cuisine in town.</p>
+  <MagneticButton onClick={site.goToMenu}>Explore the menu</MagneticButton>
+</section>
+
+<section id="menu" className="bg-background py-16">
+  {site.status === "loading" && <Skeleton className="h-40" />}
+  {site.status === "error" && (
+    <Alert variant="destructive">
+      <AlertTitle>Error</AlertTitle>
+      <AlertDescription>{site.error}</AlertDescription>
+      <Button onClick={site.reload}>Retry</Button>
+    </Alert>
+  )}
+  {site.status === "ready" && site.dishes.length === 0 && (
+    <p className="text-center">Our menu is being prepared.</p>
+  )}
+  {site.status === "ready" && site.dishes.length > 0 && (
+    <SushiConveyorMenu
+      items={site.dishes}
+      onAdd={(dish) => site.inspect(dish)}
+      eyebrow="Fresh and delicious"
+      heading="Our Menu"
+      caption="Explore our carefully curated dishes."
+      autoplay
+    />
+  )}
+  {site.detail && (
+    <ProductDetail
+      item={site.detail}
+      onDismiss={site.closeDetail}
+      action={site.detailAction}
+    />
+  )}
+</section>
+
+<section id="story" className="bg-background py-16">
+  <h2 className="text-3xl font-bold mb-4">Our Story</h2>
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <Card>
+      <CardHeader>
+        <CardTitle>Our Mission</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p>To provide the best dining experience in town.</p>
+      </CardContent>
+    </Card>
+    <Card>
+      <CardHeader>
+        <CardTitle>Our Values</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <ul>
+          <li>Quality</li>
+          <li>Service</li>
+          <li>Community</li>
+        </ul>
+      </CardContent>
+    </Card>
+  </div>
+</section>
+
+<footer id="visit" className="bg-background py-4 text-center">
+  <p>{site.name}</p>
+  <div className="flex justify-center space-x-4">
+    {site.links.map(link => (
+      <a key={link.href} href={link.href} className="text-foreground hover:text-primary">{link.label}</a>
+    ))}
+  </div>
+  <p className="text-sm">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+</footer><|im_end|>
+<|im_start|>assistant

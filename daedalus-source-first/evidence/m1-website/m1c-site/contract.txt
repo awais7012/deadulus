@@ -1,0 +1,40 @@
+Build a premium, modern restaurant website with beautiful typography, responsive navigation, a visually impressive hero section, animated calls to action, an interactive food menu, detailed product information, and real products loaded from a database. The overall design should feel coherent, elegant and professionally finished on both desktop and mobile.
+
+You are composing a COMPLETE restaurant website. The controller owns the shell: the file already
+has all imports and declares `site = useRestaurantSite()` plus three pre-built elements you must
+place: `ctaElement` (the animated hero CTA), `menuElement` (the live menu with all states) and
+`detailElement` (the dish panel). The shell provides five empty sections with these labels:
+NAV, HERO, MENU, STORY, FOOTER.
+
+Return exactly FIVE labelled blocks, in this order, each introduced by its label and a colon:
+NAV: the contents of the top navigation <header>.
+HERO: the contents of the hero <section> (a large <h1> headline, a supporting <p>, and {ctaElement}).
+MENU: the contents of the menu <section> (a heading/intro, then {menuElement}).
+STORY: the contents of the supporting <section> (a heading and a few cards or short copy).
+FOOTER: the contents of the <footer> (the restaurant identity via site.name, the site.links, and a small note).
+
+Each block is JSX CHILDREN for an existing element. Do NOT output the <header>/<section>/<footer>
+tags themselves, do NOT output <main>, imports, exports, Markdown fences, or any prose outside the
+blocks. The HERO block MUST contain {ctaElement}; the MENU block MUST contain {menuElement}.
+There is no need to render the dish panel yourself: the shell already renders {detailElement}.
+
+Exact bindings (use ONLY these):
+- site: { name: string; status: "loading" | "ready" | "error"; error: string | null; reload: () => void;
+    dishes: ConveyorDish[]; detail: DetailItem | null; inspect: (dish: ConveyorDish) => void;
+    closeDetail: () => void; detailAction: { label: string; onActivate: (item: DetailItem) => void };
+    ordered: number; goToMenu: () => void; links: SiteLink[]; menuOpen: boolean; toggleMenu: () => void }
+- SiteLink: { label: string; href: string }
+- ctaElement / menuElement / detailElement: React.ReactNode (already built - just place them)
+
+Exact component prop types (use ONLY these):
+- Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter (divs; HTML div attributes only)
+- Button: variant "default"|"destructive"|"outline"|"secondary"|"ghost"|"link"; size "default"|"sm"|"lg"|"icon"; onClick; disabled; type
+- Badge: variant "default"|"secondary"|"destructive"|"outline"
+- Separator: className, orientation
+- Skeleton: className only
+- Alert: variant "default"|"destructive"; AlertTitle; AlertDescription
+- Link: to: string; className
+
+Design notes: use Tailwind utility classes; keep one coherent palette and generous spacing; make
+the hero visually dominant; ensure the nav collapses on small screens using site.menuOpen and
+site.toggleMenu. Return the five labelled blocks only.

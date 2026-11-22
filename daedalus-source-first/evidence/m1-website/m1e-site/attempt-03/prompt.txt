@@ -1,0 +1,152 @@
+<|im_start|>system
+You are a senior React engineer. Return only the five requested labelled JSX blocks.
+<|im_end|>
+<|im_start|>user
+Build a premium, modern restaurant website with beautiful typography, responsive navigation, a visually impressive hero section, animated calls to action, an interactive food menu, detailed product information, and real products loaded from a database. The overall design should feel coherent, elegant and professionally finished on both desktop and mobile.
+
+You are composing a COMPLETE restaurant website. The controller owns the shell: the file already
+has all imports and declares `site = useRestaurantSite()` plus three pre-built elements you must
+place: `ctaElement` (the animated hero CTA), `menuElement` (the live menu with all states) and
+`detailElement` (the dish panel). The shell provides five empty sections with these labels:
+NAV, HERO, MENU, STORY, FOOTER.
+
+Return exactly FIVE labelled blocks, in this order, each introduced by its label and a colon:
+NAV: the contents of the top navigation <header>.
+HERO: the contents of the hero <section> (a large <h1> headline, a supporting <p>, and {ctaElement}).
+MENU: the contents of the menu <section> (a heading/intro, then {menuElement}).
+STORY: the contents of the supporting <section> (a heading and a few cards or short copy).
+FOOTER: the contents of the <footer> (the restaurant identity via site.name, the site.links, and a small note).
+
+Each block is JSX CHILDREN for an existing element. Do NOT output the <header>/<section>/<footer>
+tags themselves, do NOT output <main>, imports, exports, Markdown fences, or any prose outside the
+blocks. The HERO block MUST contain {ctaElement}; the MENU block MUST contain {menuElement}.
+There is no need to render the dish panel yourself: the shell already renders {detailElement}.
+
+Exact bindings (use ONLY these):
+- site: { name: string; status: "loading" | "ready" | "error"; error: string | null; reload: () => void;
+    dishes: ConveyorDish[]; detail: DetailItem | null; inspect: (dish: ConveyorDish) => void;
+    closeDetail: () => void; detailAction: { label: string; onActivate: (item: DetailItem) => void };
+    ordered: number; goToMenu: () => void; links: SiteLink[]; menuOpen: boolean; toggleMenu: () => void }
+- SiteLink: { label: string; href: string }
+- ctaElement / menuElement / detailElement: React.ReactNode (already built - just place them)
+
+Exact component prop types (use ONLY these):
+- Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter (divs; HTML div attributes only)
+- Button: variant "default"|"destructive"|"outline"|"secondary"|"ghost"|"link"; size "default"|"sm"|"lg"|"icon"; onClick; disabled; type
+- Badge: variant "default"|"secondary"|"destructive"|"outline"
+- Separator: className, orientation
+- Skeleton: className only
+- Alert: variant "default"|"destructive"; AlertTitle; AlertDescription
+- Link: to: string; className
+
+Design notes: use Tailwind utility classes; keep one coherent palette and generous spacing; make
+the hero visually dominant; ensure the nav collapses on small screens using site.menuOpen and
+site.toggleMenu. Return the five labelled blocks only.
+
+DESIGN RULES (REQUIRED - a violation fails the attempt):
+1. Use ONLY the theme tokens for colour: bg-background, text-foreground, text-muted-foreground,
+   bg-card, text-card-foreground, border-border, bg-primary, text-primary-foreground,
+   bg-secondary, bg-accent, bg-muted. NEVER use raw palette classes (bg-white, text-white,
+   bg-black, text-black, bg-gray-*, text-gray-*, bg-slate-*, text-slate-*, bg-zinc-*, bg-neutral-*).
+2. Do NOT use h-screen, bg-cover, bg-center or any background-image utility. The hero must be a
+   token background with readable contrast: either <section className="bg-background text-foreground">
+   or a coloured band <div className="bg-primary text-primary-foreground">.
+3. The hero <h1> must use text-4xl or larger and its text must contrast with its own background.
+4. The mobile navigation must actually reveal the links: render
+   {site.menuOpen && (<div className="md:hidden ...">{site.links.map(link => <Link .../>)}</div>)}
+   so the toggle is not a dead control at small widths.
+5. The footer must render each link as its own element inside a flex row with gap (e.g.
+   <ul className="flex gap-4">), never several links concatenated inside a single <p>.
+6. Body text must be at least text-sm; headings text-2xl or larger.
+
+The previous attempt failed:
+The rendered page did not satisfy: heroContrast (coverage 13/14). Failing checks: hero text contrast >= 3.0. Keep the same five labelled blocks and fix only these.
+
+Return the five corrected labelled blocks only.
+
+Previous blocks (truncated):
+NAV:
+<div className="bg-background text-foreground p-4">
+  <div className="container flex justify-between items-center">
+    <h1 className="text-primary-foreground text-2xl font-bold">{site.name}</h1>
+    <button onClick={site.toggleMenu} className="md:hidden">
+      {site.menuOpen ? 'Close Menu' : 'Open Menu'}
+    </button>
+    {site.menuOpen && (
+      <div className="md:hidden flex gap-4">
+        {site.links.map(link => (
+          <Link key={link.href} to={link.href} className="text-primary-foreground hover:text-primary">
+            {link.label}
+          </Link>
+        ))}
+      </div>
+    )}
+  </div>
+</div>
+
+HERO:
+<div className="bg-primary text-primary-foreground text-center py-16">
+  <div className="container">
+    <h1 className="text-6xl font-bold mb-4">Welcome to {site.name}</h1>
+    <p className="text-xl mb-8">Experience the best cuisine in town.</p>
+    {ctaElement}
+  </div>
+</div>
+
+MENU:
+<div className="bg-background text-foreground py-16">
+  <div className="container">
+    <h2 className="text-4xl font-bold mb-8">Our Menu</h2>
+    {menuElement}
+  </div>
+</div>
+
+STORY:
+<div className="bg-background text-foreground py-16">
+  <div className="container">
+    <h2 className="text-4xl font-bold mb-8">Our Story</h2>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <Card>
+        <CardHeader>
+          <CardTitle>Our Mission</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p>To serve the freshest, most delicious food in a welcoming atmosphere.</p>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Our History</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p>Opened in 2010, we've been serving our community with love and care.</p>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Our Team</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p>Our chefs and staff are passionate about what they do and make every meal a special experience.</p>
+        </CardContent>
+      </Card>
+    </div>
+  </div>
+</div>
+
+FOOTER:
+<div className="bg-background text-foreground py-4">
+  <div className="container flex justify-between items-center">
+    <p className="text-muted-foreground">© {new Date().getFullYear()} {site.name}</p>
+    <ul className="flex gap-4">
+      {site.links.map(link => (
+        <li key={link.href}>
+          <Link to={link.href} className="text-muted-foreground hover:text-primary">
+            {link.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div><|im_end|>
+<|im_start|>assistant

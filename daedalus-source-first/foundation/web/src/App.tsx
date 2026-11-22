@@ -1,5 +1,6 @@
 import { NavLink, Route, Routes } from "react-router-dom";
 import Generated from "@/components/generated/Generated";
+import RestaurantGenerated from "@/components/generated/RestaurantGenerated";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
@@ -38,6 +39,9 @@ function SiteHeader() {
           <NavLink to="/generated" className={navClass}>
             Site
           </NavLink>
+          <NavLink to="/restaurant" className={navClass}>
+            Restaurant
+          </NavLink>
           <NavLink to="/lab" className={navClass}>
             Lab
           </NavLink>
@@ -71,26 +75,36 @@ function SiteHeader() {
   );
 }
 
+// The application shell for every route except the restaurant site, which renders full-bleed.
+function AppShell() {
+  return (
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+        <Routes>
+          <Route path="/" element={<Browse />} />
+          <Route path="/records/:id" element={<Detail />} />
+          <Route path="/generated" element={<Generated />} />
+          <Route path="/lab" element={<Lab />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="*" element={<p className="text-muted-foreground">Page not found.</p>} />
+        </Routes>
+      </main>
+      <footer className="border-t py-6 text-center text-xs text-muted-foreground">
+        Daedalus source-first reference · React + Express + MySQL
+      </footer>
+    </div>
+  );
+}
+
 export function App() {
   return (
     <SessionProvider>
-      <div className="flex min-h-screen flex-col">
-        <SiteHeader />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
-          <Routes>
-            <Route path="/" element={<Browse />} />
-            <Route path="/records/:id" element={<Detail />} />
-            <Route path="/generated" element={<Generated />} />
-            <Route path="/lab" element={<Lab />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/admin" element={<Admin />} />
-            <Route path="*" element={<p className="text-muted-foreground">Page not found.</p>} />
-          </Routes>
-        </main>
-        <footer className="border-t py-6 text-center text-xs text-muted-foreground">
-          Daedalus source-first reference · React + Express + MySQL
-        </footer>
-      </div>
+      <Routes>
+        <Route path="/restaurant" element={<RestaurantGenerated />} />
+        <Route path="*" element={<AppShell />} />
+      </Routes>
     </SessionProvider>
   );
 }

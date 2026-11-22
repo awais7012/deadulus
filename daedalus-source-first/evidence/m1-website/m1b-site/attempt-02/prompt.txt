@@ -1,0 +1,152 @@
+<|im_start|>system
+You are a senior React engineer. Return only the requested JSX children.
+<|im_end|>
+<|im_start|>user
+Build a premium, modern restaurant website with beautiful typography, responsive navigation, a visually impressive hero section, animated calls to action, an interactive food menu, detailed product information, and real products loaded from a database. The overall design should feel coherent, elegant and professionally finished on both desktop and mobile.
+
+You are composing a COMPLETE restaurant website. The controller already owns the shell: this
+file has all the imports, `export default function Generated()`, and `const site = useRestaurantSite();`
+and returns `<div className="min-h-svh bg-background text-foreground antialiased"> ... </div>`.
+
+Return ONLY the JSX children that belong inside that existing <div>. Do not output <main>, a root
+wrapper <div>, imports, exports, Markdown fences, comments about the code, or any prose.
+Use only the components and bindings listed below. Use Tailwind utility classes for all styling.
+
+You MUST compose, in this order:
+1. A responsive navigation bar: use site.name as the restaurant identity text, and the site.links as in-page
+   <a> anchors; include a mobile menu button wired to site.menuOpen and site.toggleMenu (the
+   controller owns that state - do not declare your own state or read any other site.* field).
+2. A hero: a large <h1> headline, a supporting paragraph, and the REQUIRED animated CTA
+   <MagneticButton onClick={site.goToMenu}>Explore the menu</MagneticButton>.
+3. A menu <section id="menu"> that binds the REQUIRED components: render
+   <SushiConveyorMenu items={site.dishes} onAdd={(dish) => site.inspect(dish)} eyebrow=... heading=... caption=... autoplay />
+   and, when a dish is open, <ProductDetail item={site.detail} onDismiss={site.closeDetail} action={site.detailAction} />.
+4. A supporting section <section id="story"> with a heading and short copy (a few Cards or text).
+5. A footer <footer id="visit"> with site.name and the site.links, plus a small note.
+
+Exact TypeScript bindings (use ONLY these; anything else is unsupported):
+- site: { name: string; status: "loading" | "ready" | "error"; error: string | null; reload: () => void;
+    dishes: ConveyorDish[]; detail: DetailItem | null;
+    inspect: (dish: ConveyorDish) => void; closeDetail: () => void;
+    detailAction: { label: string; onActivate: (item: DetailItem) => void };
+    ordered: number; goToMenu: () => void; links: SiteLink[]; menuOpen: boolean; toggleMenu: () => void }
+- SiteLink: { label: string; href: string }
+- ConveyorDish: { id: string; name: string; description?: string; price: string; tier?: 1|2|3|4|5; image: string; details?: string[] }
+- DetailItem: { id: string | number; title: string; description?: string; category?: string; image?: string; priceLabel: string }
+
+States you MUST handle in the menu section: while site.status === "loading" show <Skeleton /> placeholders; if site.status === "error" show <Alert variant="destructive"> with site.error and a <Button onClick={site.reload}>Retry</Button>; if site.dishes.length === 0 (and ready) show an empty message such as <p>Our menu is being prepared.</p>.
+
+Exact component prop types (use ONLY these):
+- SushiConveyorMenu: items: ConveyorDish[]; eyebrow?: string; heading?: string; caption?: string; action?: React.ReactNode; autoplay?: boolean; onAdd?: (dish: ConveyorDish) => void; className?: string
+- ProductDetail: item: DetailItem | null; onDismiss: () => void; action?: { label: string; onActivate: (item: DetailItem) => void }
+- MagneticButton: children: React.ReactNode; onClick?: () => void; disabled?: boolean; className?: string
+- Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter (divs; HTML div attributes only)
+- Button: variant "default"|"destructive"|"outline"|"secondary"|"ghost"|"link"; size "default"|"sm"|"lg"|"icon"; onClick; disabled; type
+- Badge: variant "default"|"secondary"|"destructive"|"outline"
+- Separator: className, orientation
+- Skeleton: className only
+- Alert: variant "default"|"destructive"; AlertTitle; AlertDescription
+- Link: to: string; className
+
+Return the JSX children only.
+
+The previous attempt failed:
+Your JSX must bind these components exactly once: MagneticButton. Use <SushiConveyorMenu .../> for the menu, <ProductDetail .../> for the dish panel, and <MagneticButton .../> for the hero CTA.
+
+Return the corrected JSX children only.
+
+Previous children (truncated):
+<nav className="bg-background p-4 flex justify-between items-center">
+  <div className="text-2xl font-bold">{site.name}</div>
+  <button
+    className="md:hidden"
+    onClick={site.toggleMenu}
+    aria-label="Toggle menu"
+  >
+    {site.menuOpen ? 'Close' : 'Menu'}
+  </button>
+  <div className="hidden md:flex space-x-4">
+    {site.links.map(link => (
+      <a
+        key={link.href}
+        href={link.href}
+        className="text-foreground hover:text-primary"
+      >
+        {link.label}
+      </a>
+    ))}
+  </div>
+</nav>
+
+{site.status === 'loading' && <Skeleton className="h-40" />}
+{site.status === 'error' && (
+  <Alert variant="destructive">
+    <AlertTitle>Error</AlertTitle>
+    <AlertDescription>{site.error}</AlertDescription>
+    <Button onClick={site.reload} size="sm">
+      Retry
+    </Button>
+  </Alert>
+)}
+
+{site.status === 'ready' && site.dishes.length === 0 && (
+  <p className="text-center p-8">Our menu is being prepared.</p>
+)}
+
+{site.status === 'ready' && site.dishes.length > 0 && (
+  <section id="menu" className="py-8">
+    <SushiConveyorMenu
+      items={site.dishes}
+      onAdd={site.inspect}
+      eyebrow="Freshly Prepared"
+      heading="Explore Our Menu"
+      caption="Taste the best sushi in town!"
+      autoplay
+    />
+    {site.detail && (
+      <ProductDetail
+        item={site.detail}
+        onDismiss={site.closeDetail}
+        action={site.detailAction}
+      />
+    )}
+  </section>
+)}
+
+<section id="story" className="py-8">
+  <h2 className="text-2xl font-bold mb-4">Our Story</h2>
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <Card>
+      <CardHeader>
+        <CardTitle>Our Mission</CardTitle>
+        <CardDescription>To serve the freshest sushi in town.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        We believe in quality and freshness. Every dish is made with the finest ingredients.
+      </CardContent>
+    </Card>
+    <Card>
+      <CardHeader>
+        <CardTitle>Our Location</CardTitle>
+        <CardDescription>123 Sushi Street, City, Country</CardDescription>
+      </CardHeader>
+      <CardContent>
+        Come visit us and enjoy the best sushi in town.
+      </CardContent>
+    </Card>
+  </div>
+</section>
+
+<footer id="visit" className="bg-background p-4 text-center">
+  <div className="text-foreground">
+    {site.name} | {site.links.map(link => (
+      <Link key={link.href} to={link.href} className="text-foreground hover:text-primary">
+        {link.label}
+      </Link>
+    ))}
+  </div>
+  <div className="text-sm text-muted-foreground">
+    © {new Date().getFullYear()} {site.name}. All rights reserved.
+  </div>
+</footer><|im_end|>
+<|im_start|>assistant

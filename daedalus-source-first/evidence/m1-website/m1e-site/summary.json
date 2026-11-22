@@ -1,0 +1,101 @@
+{
+  "milestone": "M1",
+  "arm": "m1e",
+  "output": "m1e-site",
+  "commit": "323b95fea3760354b6150a2fac68e79b682d47fd",
+  "preRegistrationSha256": "ed441e26592a173c21d6d0397628d4542a15864667bfe71e2fc7636cc021fb70",
+  "contractSha256": "6aba30b2df71cad350cc611c33291810b843d6305ad4ef63b9d56a4ae9b5afb6",
+  "model": "qwen2.5-coder:7b",
+  "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "request": "Build a premium, modern restaurant website with beautiful typography, responsive navigation, a visually impressive hero section, animated calls to action, an interactive food menu, detailed product information, and real products loaded from a database. The overall design should feel coherent, elegant and professionally finished on both desktop and mobile.",
+  "preflight": {
+    "imported": 23,
+    "advertised": 4
+  },
+  "componentSelection": {
+    "required": [
+      "block.sushi-conveyor",
+      "block.product-detail",
+      "block.magnetic-button"
+    ],
+    "binding": "structural: controller mounts ctaElement/menuElement/detailElement; the model places them",
+    "optionalOmitted": [
+      "block.dish-orbit-carousel",
+      "block.web-shot-button"
+    ]
+  },
+  "modelCalls": 3,
+  "outputTokens": 2058,
+  "seconds": 225,
+  "repairsUsed": 2,
+  "firstAttempt": {
+    "call": 1,
+    "temperature": 0,
+    "seed": 1,
+    "outputTokens": 702,
+    "seconds": 75,
+    "doneReason": "stop",
+    "bodySha": "a4b61d9b3186654068143c2c0889eb070961d0f4032881f8a19197b77985e66d",
+    "bytes": 2591,
+    "slotBytes": {
+      "NAV": 624,
+      "HERO": 286,
+      "MENU": 183,
+      "STORY": 1015,
+      "FOOTER": 479
+    },
+    "build": "failed",
+    "accepted": false,
+    "requirements": {},
+    "reason": "structural problems: NAV contains its own <header> tag; HERO contains its own <section> tag; MENU contains its own <section> tag; STORY contains its own <section> tag; FOOTER contains its own <footer> tag",
+    "problems": [
+      "NAV contains its own <header> tag",
+      "HERO contains its own <section> tag",
+      "MENU contains its own <section> tag",
+      "STORY contains its own <section> tag",
+      "FOOTER contains its own <footer> tag"
+    ]
+  },
+  "final": {
+    "call": 3,
+    "temperature": 0.4,
+    "seed": 4,
+    "outputTokens": 678,
+    "seconds": 69,
+    "doneReason": "stop",
+    "bodySha": "ce97ae268448b53b3829b0a44dad67fff304ce5bb10a67388f006f208afb1fd7",
+    "bytes": 2555,
+    "slotBytes": {
+      "NAV": 618,
+      "HERO": 278,
+      "MENU": 175,
+      "STORY": 1007,
+      "FOOTER": 473
+    },
+    "build": "failed",
+    "accepted": false,
+    "requirements": {},
+    "reason": "repeated identical output (stopping)",
+    "problems": []
+  },
+  "accepted": false,
+  "provenance": {
+    "immutableFoundation": "foundation/web/src/components/ui/**, tokens, App.tsx",
+    "canonicalComponents": [
+      "sushi-conveyor",
+      "product-detail",
+      "magnetic-button"
+    ],
+    "controllerGenerated": [
+      "src/lib/restaurant.ts",
+      "App route + link",
+      "scaffold-m1.mjs (shell + structural mounts)",
+      "verify_site.py",
+      "prelude/tail"
+    ],
+    "qwenGeneratedTsx": [
+      "src/components/generated/RestaurantGenerated.tsx (five labelled section blocks)"
+    ],
+    "repairs": "attempt-3"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "arm": "m1c",
+  "status": "INVALID — harness defect, not a model failure",
+  "reason": "structuralViolations() banned any <nav> inside the NAV slot and any <footer> inside the FOOTER slot. The controller wraps NAV in <header> and FOOTER in <footer>; a <nav> nested in a <header> is valid HTML and idiomatic, so attempt-01 was rejected before compilation for a harmless reason.",
+  "evidence": {
+    "attempt01_problems": ["NAV contains its own <nav> tag", "FOOTER contains its own <footer> tag"],
+    "attempt03_problems": ["NAV contains its own <nav> tag"]
+  },
+  "salvaged_findings": [
+    "The sampling fix worked: with temperature 0.4 on repairs, attempt-01 and attempt-03 bodies differ (fbb818f3… vs 121ac558…). M1/M1b at temperature 0 were byte-identical.",
+    "The model placed {ctaElement} in HERO and {menuElement} in MENU correctly in every attempt (no placement problems reported).",
+    "The model authored all five sections (NAV 631B, HERO 266B, MENU 174B, STORY 931B, FOOTER 404B on attempt-01)."
+  ],
+  "fix": "structuralViolations now forbids only the controller's own wrapper tag per slot (<header> in NAV, <section> in HERO/MENU/STORY, <footer> in FOOTER) plus <main>. Re-run recorded as m1d with the same frozen contract and model configuration.",
+  "reRun": "evidence/m1-website/m1d-site",
+  "modelCalls": 3,
+  "outputTokens": 2086
+}

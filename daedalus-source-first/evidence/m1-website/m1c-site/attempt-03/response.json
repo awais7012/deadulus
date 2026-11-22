@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "created_at": "2026-11-22T18:17:42.734119Z",
+  "response": "NAV:\n<div className=\"bg-white shadow-md\">\n  <nav className=\"container mx-auto px-4 py-3 flex justify-between items-center\">\n    <div className=\"flex items-center\">\n      <Link to=\"/\" className=\"text-2xl font-bold\">{site.name}</Link>\n    </div>\n    <div className=\"md:flex space-x-4 hidden\" style={{ display: site.menuOpen ? 'flex' : 'none' }}>\n      {site.links.map(link => (\n        <Link key={link.href} to={link.href} className=\"text-gray-600 hover:text-gray-800\">{link.label}</Link>\n      ))}\n    </div>\n    <button onClick={site.toggleMenu} className=\"md:hidden text-gray-600 hover:text-gray-800\">\n      {site.menuOpen ? 'Close Menu' : 'Open Menu'}\n    </button>\n  </nav>\n</div>\n\nHERO:\n<div className=\"bg-cover bg-center h-screen flex flex-col justify-center items-center text-white\">\n  <h1 className=\"text-5xl font-bold mb-4\">Welcome to {site.name}</h1>\n  <p className=\"text-xl mb-8\">Experience the best food in town.</p>\n  {ctaElement}\n</div>\n\nMENU:\n<div className=\"bg-white py-8\">\n  <div className=\"container mx-auto px-4\">\n    <h2 className=\"text-3xl font-bold mb-6\">Our Menu</h2>\n    {menuElement}\n  </div>\n</div>\n\nSTORY:\n<div className=\"bg-gray-100 py-8\">\n  <div className=\"container mx-auto px-4\">\n    <h2 className=\"text-3xl font-bold mb-6\">Our Story</h2>\n    <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4\">\n      <Card>\n        <CardHeader>\n          <CardTitle>Our Mission</CardTitle>\n        </CardHeader>\n        <CardContent>\n          <p>We strive to provide the freshest, most delicious food in town.</p>\n        </CardContent>\n      </Card>\n      <Card>\n        <CardHeader>\n          <CardTitle>Our Team</CardTitle>\n        </CardHeader>\n        <CardContent>\n          <p>Our team is passionate about cooking and serving delicious food.</p>\n        </CardContent>\n      </Card>\n      <Card>\n        <CardHeader>\n          <CardTitle>Our Location</CardTitle>\n        </CardHeader>\n        <CardContent>\n          <p>123 Main St, Town, Country</p>\n        </CardContent>\n      </Card>\n    </div>\n  </div>\n</div>\n\nFOOTER:\n<div className=\"bg-gray-800 text-white py-4\">\n  <div className=\"container mx-auto px-4 flex justify-between items-center\">\n    <div>\n      <p>{site.name}</p>\n      <p>{site.links.map(link => <a key={link.href} href={link.href} className=\"text-gray-400 hover:text-white\">{link.label}</a>)}</p>\n    </div>\n    <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>\n  </div>\n</div>",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 75510700209,
+  "load_duration": 13930792,
+  "prompt_eval_count": 1484,
+  "prompt_eval_cached_count": 755,
+  "prompt_eval_duration": 7952583000,
+  "eval_count": 698,
+  "eval_duration": 67480755000
+}

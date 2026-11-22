@@ -1,0 +1,75 @@
+{
+  "milestone": "M1",
+  "output": "m1-site",
+  "commit": "323b95fea3760354b6150a2fac68e79b682d47fd",
+  "preRegistrationSha256": "81fbad714caf10b14903d8d3b096e2a78f81cc5895e38c720e8253f378af360e",
+  "model": "qwen2.5-coder:7b",
+  "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "request": "Build a premium, modern restaurant website with beautiful typography, responsive navigation, a visually impressive hero section, animated calls to action, an interactive food menu, detailed product information, and real products loaded from a database. The overall design should feel coherent, elegant and professionally finished on both desktop and mobile.",
+  "preflight": {
+    "imported": 24,
+    "advertised": 24
+  },
+  "componentSelection": {
+    "required": [
+      "block.sushi-conveyor",
+      "block.product-detail",
+      "block.magnetic-button"
+    ],
+    "rationale": "Menu needs an interactive, DB-driven list; detail needs the verified dish panel; hero needs an animated CTA. Dish Orbit Carousel omitted to avoid duplicating the menu.",
+    "optionalOmitted": [
+      "block.dish-orbit-carousel",
+      "block.web-shot-button"
+    ]
+  },
+  "modelCalls": 2,
+  "outputTokens": 1630,
+  "seconds": 172,
+  "repairsUsed": 1,
+  "firstAttempt": {
+    "call": 1,
+    "outputTokens": 815,
+    "seconds": 88,
+    "doneReason": "stop",
+    "bodySha": "a92f4fd881043bcfbc8b9c3bfda3e85b95016889215bed24ca38aa3bcabed6b9",
+    "bytes": 2999,
+    "build": "failed",
+    "accepted": false,
+    "requirements": {},
+    "reason": "type error",
+    "missingBindings": []
+  },
+  "final": {
+    "call": 2,
+    "outputTokens": 815,
+    "seconds": 84,
+    "doneReason": "stop",
+    "bodySha": "a92f4fd881043bcfbc8b9c3bfda3e85b95016889215bed24ca38aa3bcabed6b9",
+    "bytes": 2999,
+    "build": "failed",
+    "accepted": false,
+    "requirements": {},
+    "reason": "repeated identical output (stopping)",
+    "missingBindings": []
+  },
+  "accepted": false,
+  "provenance": {
+    "immutableFoundation": "foundation/web/src/components/ui/**, tokens, App.tsx",
+    "canonicalComponents": [
+      "sushi-conveyor",
+      "product-detail",
+      "magnetic-button"
+    ],
+    "controllerGenerated": [
+      "src/lib/restaurant.ts",
+      "App route + link",
+      "scaffold-m1.mjs",
+      "verify_site.py",
+      "prelude/tail of the wrapper"
+    ],
+    "qwenGeneratedTsx": [
+      "src/components/generated/RestaurantGenerated.tsx"
+    ],
+    "repairs": "attempt-2"
+  }
+}

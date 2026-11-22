@@ -1,0 +1,47 @@
+Build a premium, modern restaurant website with beautiful typography, responsive navigation, a visually impressive hero section, animated calls to action, an interactive food menu, detailed product information, and real products loaded from a database. The overall design should feel coherent, elegant and professionally finished on both desktop and mobile.
+
+You are composing a COMPLETE restaurant website. The controller already owns the shell: this
+file has all the imports, `export default function Generated()`, and `const site = useRestaurantSite();`
+and returns `<div className="min-h-svh bg-background text-foreground antialiased"> ... </div>`.
+
+Return ONLY the JSX children that belong inside that existing <div>. Do not output <main>, a root
+wrapper <div>, imports, exports, Markdown fences, comments about the code, or any prose.
+Use only the components and bindings listed below. Use Tailwind utility classes for all styling.
+
+You MUST compose, in this order:
+1. A responsive navigation bar: use site.name as the restaurant identity text, and the site.links as in-page
+   <a> anchors; include a mobile menu button wired to site.menuOpen and site.toggleMenu (the
+   controller owns that state - do not declare your own state or read any other site.* field).
+2. A hero: a large <h1> headline, a supporting paragraph, and the REQUIRED animated CTA
+   <MagneticButton onClick={site.goToMenu}>Explore the menu</MagneticButton>.
+3. A menu <section id="menu"> that binds the REQUIRED components: render
+   <SushiConveyorMenu items={site.dishes} onAdd={(dish) => site.inspect(dish)} eyebrow=... heading=... caption=... autoplay />
+   and, when a dish is open, <ProductDetail item={site.detail} onDismiss={site.closeDetail} action={site.detailAction} />.
+4. A supporting section <section id="story"> with a heading and short copy (a few Cards or text).
+5. A footer <footer id="visit"> with site.name and the site.links, plus a small note.
+
+Exact TypeScript bindings (use ONLY these; anything else is unsupported):
+- site: { name: string; status: "loading" | "ready" | "error"; error: string | null; reload: () => void;
+    dishes: ConveyorDish[]; detail: DetailItem | null;
+    inspect: (dish: ConveyorDish) => void; closeDetail: () => void;
+    detailAction: { label: string; onActivate: (item: DetailItem) => void };
+    ordered: number; goToMenu: () => void; links: SiteLink[]; menuOpen: boolean; toggleMenu: () => void }
+- SiteLink: { label: string; href: string }
+- ConveyorDish: { id: string; name: string; description?: string; price: string; tier?: 1|2|3|4|5; image: string; details?: string[] }
+- DetailItem: { id: string | number; title: string; description?: string; category?: string; image?: string; priceLabel: string }
+
+States you MUST handle in the menu section: while site.status === "loading" show <Skeleton /> placeholders; if site.status === "error" show <Alert variant="destructive"> with site.error and a <Button onClick={site.reload}>Retry</Button>; if site.dishes.length === 0 (and ready) show an empty message such as <p>Our menu is being prepared.</p>.
+
+Exact component prop types (use ONLY these):
+- SushiConveyorMenu: items: ConveyorDish[]; eyebrow?: string; heading?: string; caption?: string; action?: React.ReactNode; autoplay?: boolean; onAdd?: (dish: ConveyorDish) => void; className?: string
+- ProductDetail: item: DetailItem | null; onDismiss: () => void; action?: { label: string; onActivate: (item: DetailItem) => void }
+- MagneticButton: children: React.ReactNode; onClick?: () => void; disabled?: boolean; className?: string
+- Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter (divs; HTML div attributes only)
+- Button: variant "default"|"destructive"|"outline"|"secondary"|"ghost"|"link"; size "default"|"sm"|"lg"|"icon"; onClick; disabled; type
+- Badge: variant "default"|"secondary"|"destructive"|"outline"
+- Separator: className, orientation
+- Skeleton: className only
+- Alert: variant "default"|"destructive"; AlertTitle; AlertDescription
+- Link: to: string; className
+
+Return the JSX children only.

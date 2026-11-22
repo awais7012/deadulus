@@ -1,0 +1,127 @@
+<|im_start|>system
+You are a senior React engineer. Return only the five requested labelled JSX blocks.
+<|im_end|>
+<|im_start|>user
+Build a premium, modern restaurant website with beautiful typography, responsive navigation, a visually impressive hero section, animated calls to action, an interactive food menu, detailed product information, and real products loaded from a database. The overall design should feel coherent, elegant and professionally finished on both desktop and mobile.
+
+You are composing a COMPLETE restaurant website. The controller owns the shell: the file already
+has all imports and declares `site = useRestaurantSite()` plus three pre-built elements you must
+place: `ctaElement` (the animated hero CTA), `menuElement` (the live menu with all states) and
+`detailElement` (the dish panel). The shell provides five empty sections with these labels:
+NAV, HERO, MENU, STORY, FOOTER.
+
+Return exactly FIVE labelled blocks, in this order, each introduced by its label and a colon:
+NAV: the contents of the top navigation <header>.
+HERO: the contents of the hero <section> (a large <h1> headline, a supporting <p>, and {ctaElement}).
+MENU: the contents of the menu <section> (a heading/intro, then {menuElement}).
+STORY: the contents of the supporting <section> (a heading and a few cards or short copy).
+FOOTER: the contents of the <footer> (the restaurant identity via site.name, the site.links, and a small note).
+
+Each block is JSX CHILDREN for an existing element. Do NOT output the <header>/<section>/<footer>
+tags themselves, do NOT output <main>, imports, exports, Markdown fences, or any prose outside the
+blocks. The HERO block MUST contain {ctaElement}; the MENU block MUST contain {menuElement}.
+There is no need to render the dish panel yourself: the shell already renders {detailElement}.
+
+Exact bindings (use ONLY these):
+- site: { name: string; status: "loading" | "ready" | "error"; error: string | null; reload: () => void;
+    dishes: ConveyorDish[]; detail: DetailItem | null; inspect: (dish: ConveyorDish) => void;
+    closeDetail: () => void; detailAction: { label: string; onActivate: (item: DetailItem) => void };
+    ordered: number; goToMenu: () => void; links: SiteLink[]; menuOpen: boolean; toggleMenu: () => void }
+- SiteLink: { label: string; href: string }
+- ctaElement / menuElement / detailElement: React.ReactNode (already built - just place them)
+
+Exact component prop types (use ONLY these):
+- Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter (divs; HTML div attributes only)
+- Button: variant "default"|"destructive"|"outline"|"secondary"|"ghost"|"link"; size "default"|"sm"|"lg"|"icon"; onClick; disabled; type
+- Badge: variant "default"|"secondary"|"destructive"|"outline"
+- Separator: className, orientation
+- Skeleton: className only
+- Alert: variant "default"|"destructive"; AlertTitle; AlertDescription
+- Link: to: string; className
+
+Design notes: use Tailwind utility classes; keep one coherent palette and generous spacing; make
+the hero visually dominant; ensure the nav collapses on small screens using site.menuOpen and
+site.toggleMenu. Return the five labelled blocks only.
+
+The previous attempt failed:
+The blocks had these problems: NAV contains its own <nav> tag; FOOTER contains its own <footer> tag. Each block must contain only JSX children for its own element; HERO must contain {ctaElement} and MENU must contain {menuElement}.
+
+Return the five corrected labelled blocks only.
+
+Previous blocks (truncated):
+NAV:
+<header className="bg-white shadow-md">
+  <nav className="container mx-auto px-4 py-3 flex justify-between items-center">
+    <div className="flex items-center">
+      <Link to="/" className="text-2xl font-bold">{site.name}</Link>
+    </div>
+    <div className="md:flex space-x-4 hidden">
+      {site.links.map(link => (
+        <Link key={link.href} to={link.href} className="text-gray-600 hover:text-gray-800">{link.label}</Link>
+      ))}
+    </div>
+    <button onClick={site.toggleMenu} className="md:hidden text-gray-600 hover:text-gray-800">
+      {site.menuOpen ? 'Close Menu' : 'Open Menu'}
+    </button>
+  </nav>
+</header>
+
+HERO:
+<section className="bg-cover bg-center h-screen flex flex-col justify-center items-center text-white">
+  <h1 className="text-5xl font-bold mb-4">Welcome to {site.name}</h1>
+  <p className="text-xl mb-8">Experience the best food in town.</p>
+  {ctaElement}
+</section>
+
+MENU:
+<section className="bg-white py-8">
+  <div className="container mx-auto px-4">
+    <h2 className="text-3xl font-bold mb-6">Our Menu</h2>
+    {menuElement}
+  </div>
+</section>
+
+STORY:
+<section className="bg-gray-100 py-8">
+  <div className="container mx-auto px-4">
+    <h2 className="text-3xl font-bold mb-6">Our Story</h2>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <Card>
+        <CardHeader>
+          <CardTitle>Our Mission</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p>We strive to provide the freshest, most delicious food in town.</p>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Our Team</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p>Our team is passionate about cooking and serving delicious food.</p>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Our Location</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p>123 Main St, Town, Country</p>
+        </CardContent>
+      </Card>
+    </div>
+  </div>
+</section>
+
+FOOTER:
+<footer className="bg-gray-800 text-white py-4">
+  <div className="container mx-auto px-4 flex justify-between items-center">
+    <div>
+      <p>{site.name}</p>
+      <p>{site.links.map(link => <a key={link.href} href={link.href} className="text-gray-400 hover:text-white">{link.label}</a>)}</p>
+    </div>
+    <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+  </div>
+</footer><|im_end|>
+<|im_start|>assistant
