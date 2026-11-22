@@ -1,0 +1,60 @@
+<|im_start|>system
+You are a senior React engineer. Return only the two requested labelled JSX blocks.
+<|im_end|>
+<|im_start|>user
+Build a premium responsive restaurant website with a beautiful product menu, animated call-to-action, clean navigation, product descriptions and a working MySQL-backed catalogue API.
+
+The controller owns the page shell: the file has the imports, `export default function Generated()`, and a
+<main> containing two sections: `<section data-slot="hero">` and `<section data-slot="catalogue">`.
+`const catalogue = useProductCatalogue();` is already declared.
+
+Return exactly TWO fenced tsx blocks, in this order, each preceded by its label:
+HERO: then a ```tsx block with the children for the existing hero section - an <h1> heading, a short paragraph, and a call-to-action.
+CATALOGUE: then a ```tsx block with the children for the existing catalogue section - render catalogue.items with loading, error and empty handling.
+Do not output <main> or <section> elements, placeholder tags, imports, exports, or any text outside the two blocks.
+
+Bindings: catalogue {items,status,error,reload}; Product {id,name,description,category,price,currency,imageUrl}; toast(message)
+
+Exact component prop contracts - use ONLY these props:
+- Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle (divs; no count)
+- Button variant default|destructive|outline|secondary|ghost|link size default|sm|lg|icon (no color; no contained)
+- Badge variant default|secondary|destructive|outline
+- Input (an <input>; no variant)
+- Skeleton (a div; className only; no count)
+- Alert variant default|destructive; AlertTitle; AlertDescription (no severity)
+- Link to className
+
+Recommended implementations (optional, preferred):
+- Catalogue slot: <ProductCatalogue items={catalogue.items} status={catalogue.status} error={catalogue.error} onAdd={(product) => ...} onSelect={(product) => ...} onRetry={catalogue.reload} emptyLabel="..." /> (props exactly: items, status, error, onAdd, onSelect, onRetry, emptyLabel)
+- Hero call-to-action: <MagneticButton onClick={...}>...</MagneticButton> (props: children, onClick, disabled, className, strength, maxDistance; animates toward the pointer and respects prefers-reduced-motion)
+
+Return the two labelled blocks only.
+
+The previous attempt failed:
+src/components/generated/Generated.tsx(21,95): error TS2322: Type 'string' is not assignable to type 'number'.
+src/components/generated/Generated.tsx(21,113): error TS2322: Type 'string' is not assignable to type 'number'.
+
+Return the two corrected labelled blocks only.
+
+Previous blocks:
+```tsx
+HERO:
+<div className="hero">
+  <h1>Welcome to Our Restaurant</h1>
+  <p>Experience the best food in town with our delicious menu.</p>
+  <MagneticButton onClick={() => toast('Order now!')} disabled={false} className="cta-button" strength="medium" maxDistance="100px">
+    Order Now
+  </MagneticButton>
+</div>
+CATALOGUE:
+<ProductCatalogue 
+  items={catalogue.items} 
+  status={catalogue.status} 
+  error={catalogue.error} 
+  onAdd={(product) => toast(`Added ${product.name} to cart!`)} 
+  onSelect={(product) => toast(`Selected ${product.name}`)} 
+  onRetry={catalogue.reload} 
+  emptyLabel="No products available."
+/>
+```<|im_end|>
+<|im_start|>assistant

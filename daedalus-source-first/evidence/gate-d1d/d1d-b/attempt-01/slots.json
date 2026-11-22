@@ -1,0 +1,4 @@
+{
+  "hero": "<div className=\"hero\">\n  <h1>Welcome to Our Restaurant</h1>\n  <p>Experience the best food in town with our delicious menu.</p>\n  <MagneticButton onClick={() => toast('Order now!')} disabled={false} className=\"cta-button\" strength=\"medium\" maxDistance=\"100px\">\n    Order Now\n  </MagneticButton>\n</div>",
+  "catalogue": "<ProductCatalogue \n  items={catalogue.items} \n  status={catalogue.status} \n  error={catalogue.error} \n  onAdd={(product) => toast(`Added ${product.name} to cart!`)} \n  onSelect={(product) => toast(`Selected ${product.name}`)} \n  onRetry={catalogue.reload} \n  emptyLabel=\"No products available.\"\n/>"
+}

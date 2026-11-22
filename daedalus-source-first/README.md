@@ -39,6 +39,10 @@ SHA-256 in `docs/isolation-check.txt`.
   0 repairs; NEITHER used the verified blocks (retrieval did not change behavior); 4/5 requirements
   each (no hero/animated CTA).** Post hoc replay shows both D1b bodies were valid apart from the
   controller import. See `docs/GATE-D1C-REPORT.md` and `experiments/gate-d1c/PRE_REGISTRATION.md`.
+- **Gate D.1d — structured page composition (hero + catalogue slots): NEGATIVE (0/2 built).** D1d-B
+  composed a real hero with `MagneticButton` and used `ProductCatalogue` with exact props, but failed
+  on `strength`/`maxDistance` string-vs-number types; repairs were unproductive. D1d-A failed on
+  model type errors. See `docs/GATE-D1D-REPORT.md`.
 
 ## Layout
 

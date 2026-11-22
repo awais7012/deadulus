@@ -68,7 +68,7 @@ export function allowedImports(arm) {
   }
   imports[alias(HOOK_MODULE)] = ["useProductCatalogue"];
   Object.assign(imports, EXTRA_IMPORTS);
-  if (arm === "d1c-b" || arm === "d1b-b") {
+  if (arm === "d1c-b" || arm === "d1b-b" || arm === "d1d-b") {
     imports[alias(BLOCK_MODULES["block.product-catalogue"])] = ["ProductCatalogue"];
     imports[alias(BLOCK_MODULES["block.magnetic-button"])] = ["MagneticButton"];
   }
@@ -170,6 +170,53 @@ export function preflight(assembled, advertised) {
   const dupes = [...counts].filter(([, n]) => n > 1).map(([name]) => name);
   if (dupes.length) throw new Error(`preflight: symbols imported more than once: ${dupes.join(", ")}`);
   return { imported: imported.size, advertised: advertised.length };
+}
+
+// ---- Structured page composition (Gate D.1d): two generic required slots ----
+export function assembleSlots(arm, { hero, catalogue }) {
+  return `${prelude(arm)}      <section data-slot="hero" aria-label="Hero">
+${hero}
+      </section>
+      <section data-slot="catalogue" aria-label="Catalogue">
+${catalogue}
+      </section>
+${tail()}`;
+}
+
+export function contractSlots(arm, request) {
+  const lines = [
+    request,
+    "",
+    'The controller owns the page shell: the file has the imports, `export default function Generated()`, and a',
+    '<main> containing two sections: `<section data-slot="hero">` and `<section data-slot="catalogue">`.',
+    "`const catalogue = useProductCatalogue();` is already declared.",
+    "",
+    "Return exactly TWO fenced tsx blocks, in this order, each preceded by its label:",
+    "HERO: then a ```tsx block with the children for the existing hero section - an <h1> heading, a short paragraph, and a call-to-action.",
+    "CATALOGUE: then a ```tsx block with the children for the existing catalogue section - render catalogue.items with loading, error and empty handling.",
+    "Do not output <main> or <section> elements, placeholder tags, imports, exports, or any text outside the two blocks.",
+    "",
+    "Bindings: catalogue {items,status,error,reload}; Product {id,name,description,category,price,currency,imageUrl}; toast(message)",
+    "",
+    "Exact component prop contracts - use ONLY these props:",
+    "- Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle (divs; no count)",
+    "- Button variant default|destructive|outline|secondary|ghost|link size default|sm|lg|icon (no color; no contained)",
+    "- Badge variant default|secondary|destructive|outline",
+    "- Input (an <input>; no variant)",
+    "- Skeleton (a div; className only; no count)",
+    "- Alert variant default|destructive; AlertTitle; AlertDescription (no severity)",
+    "- Link to className",
+  ];
+  if (arm === "d1d-b") {
+    lines.push(
+      "",
+      "Recommended implementations (optional, preferred):",
+      '- Catalogue slot: <ProductCatalogue items={catalogue.items} status={catalogue.status} error={catalogue.error} onAdd={(product) => ...} onSelect={(product) => ...} onRetry={catalogue.reload} emptyLabel="..." /> (props exactly: items, status, error, onAdd, onSelect, onRetry, emptyLabel)',
+      "- Hero call-to-action: <MagneticButton onClick={...}>...</MagneticButton> (props: children, onClick, disabled, className, strength, maxDistance; animates toward the pointer and respects prefers-reduced-motion)",
+    );
+  }
+  lines.push("", "Return the two labelled blocks only.");
+  return lines.join("\n");
 }
 
 // For tests: expose the raw export lists.

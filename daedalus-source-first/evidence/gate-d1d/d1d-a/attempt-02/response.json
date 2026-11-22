@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "created_at": "2026-11-22T15:15:39.503218Z",
+  "response": "HERO:\n```tsx\n<div className=\"hero min-h-screen bg-base-200\">\n  <div className=\"hero-content text-center\">\n    <h1 className=\"text-5xl font-bold\">Welcome to Our Restaurant</h1>\n    <p className=\"py-6\">Experience the best food in town with our delicious menu.</p>\n    <Button variant=\"default\" size=\"lg\" onClick={() => toast('Order now!')}>\n      Order Now\n    </Button>\n  </div>\n</div>\n```\nCATALOGUE:\n```tsx\n{catalogue.status === 'loading' && (\n  <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4\">\n    {Array.from({ length: 12 }).map((_, i) => (\n      <Skeleton key={i} className=\"rounded-lg\" />\n    ))}\n  </div>\n)}\n{catalogue.status === 'error' && (\n  <Alert variant=\"destructive\">\n    <AlertTitle>Error</AlertTitle>\n    <AlertDescription>{catalogue.error}</AlertDescription>\n  </Alert>\n)}\n{catalogue.status === 'success' && catalogue.items.length === 0 && (\n  <Alert variant=\"default\">\n    <AlertTitle>No products found</AlertTitle>\n    <AlertDescription>There are no products available at the moment.</AlertDescription>\n  </Alert>\n)}\n{catalogue.status === 'success' && catalogue.items.length > 0 && (\n  <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4\">\n    {catalogue.items.map((product) => (\n      <Card key={product.id} className=\"bg-base-100 shadow-xl\">\n        <CardHeader>\n          <CardTitle>{product.name}</CardTitle>\n          <CardDescription>{product.description}</CardDescription>\n        </CardHeader>\n        <CardContent>\n          <img src={product.imageUrl} alt={product.name} className=\"w-full h-48 object-cover\" />\n          <div className=\"flex justify-between items-center\">\n            <p className=\"text-lg font-semibold\">\n              {product.currency} {product.price}\n            </p>\n            <Button variant=\"secondary\" size=\"sm\" onClick={() => toast('Added to cart!')}>\n              Add to Cart\n            </Button>\n          </div>\n        </CardContent>\n      </Card>\n    ))}\n  </div>\n)}\n```",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 47034260375,
+  "load_duration": 10800291,
+  "prompt_eval_count": 1152,
+  "prompt_eval_cached_count": 378,
+  "prompt_eval_duration": 6355364000,
+  "eval_count": 512,
+  "eval_duration": 40649432000
+}

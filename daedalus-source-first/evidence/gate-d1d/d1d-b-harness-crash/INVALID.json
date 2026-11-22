@@ -1,0 +1,8 @@
+{
+  "status": "INVALID",
+  "arm": "d1d-b",
+  "reason": "harness defect (null slot in repair-feedback construction)",
+  "detail": "Attempt-01 produced valid two-block output and used both ProductCatalogue and MagneticButton with the exact props; tsc failed only on strength=\"medium\"/maxDistance=\"100px\" (strings, not numbers). While building the attempt-02 repair prompt the driver called slots.hero.slice() when the extracted slot was null and crashed. This is a harness robustness defect, not a model failure.",
+  "evidence": ["attempt-01/response.json","attempt-01/slots.json","attempt-01/tsc.log"],
+  "disposition": "Preserved. d1d-b was re-executed after the null guard was fixed; the corrected run is reported separately. Generation is deterministic (temperature 0, seed 1), so attempt-01 is reproducible."
+}

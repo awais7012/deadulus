@@ -1,0 +1,57 @@
+{
+  "gate": "D1d",
+  "arm": "d1d-a",
+  "commit": "ef1ac9cf141c1e6b88db93f3f9e2699e65bb47c1",
+  "preRegistrationSha256": "b52a53f913f5a9443e1bbdd75609b9cb2093d82d5fb48481338ffb54708a8fcb",
+  "model": "qwen2.5-coder:7b",
+  "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "prompt": "Build a premium responsive restaurant website with a beautiful product menu, animated call-to-action, clean navigation, product descriptions and a working MySQL-backed catalogue API.",
+  "retrievedRecommended": [],
+  "allowedFile": "src/components/generated/Generated.tsx",
+  "modelCalls": 3,
+  "outputTokens": 1537,
+  "seconds": 150,
+  "repairsUsed": 2,
+  "firstAttempt": {
+    "call": 1,
+    "outputTokens": 513,
+    "seconds": 54,
+    "bodySha": "21967bc3013fab6ceec099fca53de2d43e9ea76304463657fbebc91e0dc67c50",
+    "usedProductCatalogue": true,
+    "usedMagneticButton": false,
+    "build": "failed",
+    "accepted": false,
+    "requirements": null,
+    "reason": "syntax error"
+  },
+  "final": {
+    "call": 3,
+    "outputTokens": 512,
+    "seconds": 49,
+    "bodySha": "fdb344bc7fd5dabfe5dcf8ae99ac8ead9cfa3a826b5fc9f098816be7320ca964",
+    "usedProductCatalogue": true,
+    "usedMagneticButton": false,
+    "build": "failed",
+    "accepted": false,
+    "requirements": null,
+    "reason": "repeated identical output (stopping)"
+  },
+  "provenance": {
+    "controllerSupplied": [
+      "shell",
+      "routing",
+      "imports",
+      "data hook",
+      "hero/catalogue slot wrappers"
+    ],
+    "qwenAuthoredComposition": [
+      "hero slot children",
+      "catalogue slot children"
+    ],
+    "reusedComponentsUsed": {
+      "ProductCatalogue": true,
+      "MagneticButton": false
+    },
+    "codingAgentIntervention": "none"
+  }
+}
