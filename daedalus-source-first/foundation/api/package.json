@@ -1,0 +1,26 @@
+{
+  "name": "daedalus-source-first-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-migrations.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node --env-file=../../.env dist/server.js",
+    "migrate": "npm run build && node --env-file=../../.env dist/db/migrate.js",
+    "test": "npm run build && node --env-file=../../.env --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "mysql2": "3.15.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}

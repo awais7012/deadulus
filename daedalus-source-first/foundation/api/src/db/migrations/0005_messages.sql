@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS messages (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  role ENUM('user', 'assistant') NOT NULL,
+  content VARCHAR(4000) NOT NULL,
+  created_at BIGINT NOT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

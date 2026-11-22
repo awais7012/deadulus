@@ -1,0 +1,49 @@
+# Daedalus Source-First
+
+Source-first, knowledge-grounded React website generation: a verified, reusable engineering
+environment where a local 7B model (Qwen2.5-Coder) **composes and customizes** full-stack React
+websites from frozen primitives, a verified component registry and real backend APIs — instead of
+regenerating foundational code.
+
+This directory is the isolated home of the new architecture (branch `feature/daedalus-source-first`,
+created from `feature/daedalus-2-architecture` @ `088979d`). Historical Daedalus work (D3–D6,
+`source-aware`, `research`, `runner/serve_domain.py`) is preserved and untouched — verified by
+SHA-256 in `docs/isolation-check.txt`.
+
+## Decisions (locked)
+
+- **Hybrid foundation** — reuse D6's proven Python infrastructure (controller, Qwen interface,
+  repository graph, source validation, run tracking, browser eval, bounded repair); rebuild the
+  frontend as React 19 + TypeScript/TSX + Vite + Tailwind + shadcn/ui (~55 immutable primitives);
+  move persistence to **MySQL 8.4 InnoDB** as the single engine.
+- **MySQL 8.4 only** — knowledge graph, registry metadata, experiment metadata and generated-app data
+  all in MySQL, with per-app isolated databases and restricted credentials.
+- **Isolation** — new dir + new branch; nothing historical is modified.
+
+## Status
+
+- **Gate A — repository audit: complete.** See `docs/GATE-A-AUDIT.md`.
+- **Gate B — frozen foundation + MySQL backend + reference app: complete and verified.** See
+  `docs/GATE-B-REPORT.md`. Run `bash scripts/gateB.sh`.
+- **Gate C — advanced component registry + knowledge graph + dynamic data: complete and verified.**
+  See `docs/GATE-C-REPORT.md`. Run `bash scripts/gateC.sh`.
+- **Gate D — first Qwen TSX composition: driver implemented, not yet run.** See
+  `docs/GATE-D-HANDOFF.md` for the exact command.
+
+## Layout
+
+```
+foundation/{web,api,db}      React/TS/Tailwind/shadcn web · Express+TS+MySQL api · mysql:8.4 db
+registry/                    incoming/ originals/ ui/ blocks/ pages/ features/ themes/ manifests/
+knowledge/                   ingestion/ concepts/ errors/ procedures/ design/ sources/ retrieval/
+controller/                  requirements/ planner/ retrieval/ repository-graph/ composer/
+                             generator/ validator/ evaluator/ diagnostics/ repair/ provenance/
+tests/ experiments/ generated-projects/ evidence/ docs/ scripts/
+```
+
+## Research integrity
+
+Lantern Kiln (D6) had Qwen author **only `site.json`**; all React/Express/SQLite source was
+Daedalus-authored. It is evidence of *constrained-spec generation*, **not** of Qwen TSX composition.
+The first TSX-composition test is Gate C/D, and it reports model-authored lines, reused code, static
+validity, UI quality and functional behavior as five separate dimensions.

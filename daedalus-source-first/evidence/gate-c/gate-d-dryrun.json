@@ -1,0 +1,20 @@
+{
+  "mode": "dry-run",
+  "model": "qwen2.5-coder:7b",
+  "retrieved": [
+    {
+      "id": "block.product-catalogue",
+      "score": 22
+    },
+    {
+      "id": "block.magnetic-button",
+      "score": 6
+    },
+    {
+      "id": "block.analytics-metrics",
+      "score": 2
+    }
+  ],
+  "allowedFile": "src/components/generated/Generated.tsx",
+  "prompt": "SYSTEM:\nYou are a senior React engineer. Compose ONE TypeScript React page from the verified blocks listed by the user. Use only the given imports. Do not invent files, packages or APIs.\n\nUSER:\nRequest: Build a premium responsive restaurant website with an interactive animated menu, a clean navigation system, product descriptions and a working catalogue API.\n\nVerified blocks available (use the ones that fit the request):\n- block.product-catalogue  (import from '@/components/blocks/product-catalogue')\n  purpose: Product catalogue — Responsive product grid with animated hover cards, category badges, price formatting and loading, empty and error states.\n  capabilities: add-to-collection, catalogue-grid, interactive-product-showcase\n  contract: error: string | null; items: CatalogueItem[]; onAdd: (item: CatalogueItem) => void; onRetry: () => void; onSelect: (item: CatalogueItem) => void; status: \"loading\" | \"ready\" | \"error\"\n  uses API: GET /api/products\n  uses adapter: toCatalogue\n- block.magnetic-button  (import from '@/components/blocks/magnetic-button')\n  purpose: Magnetic button — Primary action button that leans toward the pointer with a spring, plus an inner layer that trails at a quarter strength.\n  capabilities: animated-call-to-action, pointer-reacting-control\n  contract: children: ReactNode; disabled: boolean; maxDistance: number; onClick: () => void; strength: number\n- block.analytics-metrics  (import from '@/components/blocks/analytics-metrics')\n  purpose: Analytics metrics — Metric tiles plus a recharts bar chart, composed on the frozen shadcn chart primitive and driven by aggregated MySQL data.\n  capabilities: categorical-bar-chart, metrics-dashboard\n  contract: description: string; metrics: Metric[]; series: MetricPoint[]; seriesLabel: string; title: string\n  uses API: GET /api/metrics\n  uses adapter: toMetrics\n\nIntegration helpers you may import:\n- `@/lib/blocks/hooks` → useProductCatalogue(), useAnalyticsMetrics(), useChatThread()\n- `@/lib/api` → the typed API client\n\nOutput exactly one file: src/components/generated/Generated.tsx\nIt must `export default function Generated()` and render a responsive page (mobile-first, no horizontal overflow at 375px).\nReturn the file contents inside a single ```tsx code fence, and nothing else."
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "query": "Build a premium cosmetics store with animated product selection.",
+    "expectedSuitable": ["block.product-catalogue", "block.magnetic-button"],
+    "expectedUnsuitable": ["block.analytics-metrics"]
+  },
+  {
+    "query": "Add an analytics dashboard summarising records by category.",
+    "expectedSuitable": ["block.analytics-metrics"],
+    "expectedUnsuitable": ["block.product-catalogue", "block.chat-thread"]
+  },
+  {
+    "query": "A support chat with a persistent message history.",
+    "expectedSuitable": ["block.chat-thread"],
+    "expectedUnsuitable": ["block.analytics-metrics"]
+  },
+  {
+    "query": "An animated call-to-action button for a landing page hero.",
+    "expectedSuitable": ["block.magnetic-button"],
+    "expectedUnsuitable": ["block.analytics-metrics"]
+  },
+  {
+    "query": "Build a sushi conveyor menu with an interactive item showcase.",
+    "expectedSuitable": ["block.product-catalogue"],
+    "expectedUnsuitable": ["block.analytics-metrics"],
+    "note": "No component is named sushi or conveyor. Capability matching must still choose the interactive showcase."
+  },
+  {
+    "query": "Build a dashboard that tracks chat volume and category totals.",
+    "expectedSuitable": ["block.analytics-metrics"],
+    "expectedUnsuitable": ["block.chat-thread", "block.product-catalogue"],
+    "note": "Keyword matching is pulled toward 'chat'; capability matching must choose the metrics dashboard."
+  }
+]

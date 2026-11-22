@@ -1,0 +1,48 @@
+{
+  "id": "block.product-catalogue",
+  "version": "1.0.0",
+  "name": "Product catalogue",
+  "category": "data-viz-and-catalogue",
+  "summary": "Responsive product grid with animated hover cards, category badges, price formatting and loading, empty and error states.",
+  "status": "verified",
+  "license": "Supplied by the workspace owner (research use)",
+  "attribution": "ai-project-db78324f/src/components/ProductGrid.tsx, ProductCard.tsx",
+  "sourceApp": "ai-project-db78324f",
+  "sourcePath": "registry/incoming/block.product-catalogue/source/ProductGrid.tsx",
+  "canonicalPath": "foundation/web/src/components/blocks/product-catalogue.tsx",
+  "design": ["catalogue", "responsive", "animated", "token-driven"],
+  "suitableFor": [
+    "interactive product showcase",
+    "cosmetics or food catalogue",
+    "book or merchandise listing",
+    "featured collection grid"
+  ],
+  "unsuitableFor": [
+    "chat conversations",
+    "numeric analytics dashboards",
+    "single-record detail pages"
+  ],
+  "capabilities": ["interactive-product-showcase", "catalogue-grid", "add-to-collection"],
+  "props": [
+    { "name": "items", "type": "CatalogueItem[]", "required": true },
+    { "name": "status", "type": "\"loading\" | \"ready\" | \"error\"", "required": true },
+    { "name": "onAdd", "type": "(item: CatalogueItem) => void", "required": false },
+    { "name": "onSelect", "type": "(item: CatalogueItem) => void", "required": false },
+    { "name": "onRetry", "type": "() => void", "required": false },
+    { "name": "error", "type": "string | null", "required": false }
+  ],
+  "events": [
+    { "name": "onAdd", "payload": "CatalogueItem" },
+    { "name": "onSelect", "payload": "CatalogueItem" }
+  ],
+  "dependencies": [{ "package": "framer-motion", "version": "14.14.0" }],
+  "primitives": ["Card", "Badge", "Button", "Skeleton", "Alert"],
+  "apis": ["GET /api/products"],
+  "adapters": ["toCatalogue"],
+  "themeTokens": ["--card", "--muted", "--primary", "--border"],
+  "conflicts": [],
+  "limitations": [
+    "Read-only display; adding to a collection is delegated through onAdd.",
+    "Falls back to a letter placeholder when image_url is missing."
+  ]
+}

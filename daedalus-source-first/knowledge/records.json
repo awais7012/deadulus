@@ -1,0 +1,149 @@
+[
+  {
+    "id": "K-REACT-001", "kind": "react-composition",
+    "title": "Compose pages from verified blocks; do not regenerate foundations",
+    "body": "Prefer composing verified registry blocks and frozen primitives over writing new foundational code. Pattern: the page owns state, blocks are presentational, adapters map data. Example: <ProductCatalogue items status onAdd /> fed by useProductCatalogue(). Verify: the page builds and the block renders with live data.",
+    "source": "https://react.dev/learn/thinking-in-react", "provenance": "source-backed",
+    "related": ["K-ADAPTER-001", "K-VERIFY-001"]
+  },
+  {
+    "id": "K-REACT-002", "kind": "react-hooks",
+    "title": "Load async data with an abort guard to avoid stale updates",
+    "body": "Guard async effects so a superseded request cannot set state. Pattern: `let active = true; (async()=>{...if(active) set...})(); return ()=>{active=false};`. Verify: unmounting or changing the key does not warn or update after unmount.",
+    "source": "https://react.dev/reference/react/useEffect", "provenance": "source-backed",
+    "related": ["K-RECOVERY-001"]
+  },
+  {
+    "id": "K-REACT-003", "kind": "react-render-error",
+    "title": "Null access on first render (collection lookup before data loads)",
+    "body": "Symptom: 'Cannot read properties of null/undefined (reading map/find/filter)'. Cause: a collection lookup runs before the async result arrives. Fix: default to []/null and render a loading or empty state; never call .map on undefined.",
+    "source": "https://react.dev/reference/react", "provenance": "source-backed",
+    "related": ["K-REACT-002"]
+  },
+  {
+    "id": "K-TS-001", "kind": "typescript-imports",
+    "title": "Unresolved or missing exports fail the build",
+    "body": "Symptom: 'does not provide an export named' or failed to resolve import. Cause: a wrong path, a renamed symbol, or an import outside the allowed set. Fix: import only documented symbols; keep the '@/' alias pointing at src; run the import-resolution check.",
+    "source": "https://www.typescriptlang.org/docs/handbook/2/modules.html", "provenance": "source-backed",
+    "related": ["K-REACT-001"]
+  },
+  {
+    "id": "K-ADAPTER-001", "kind": "component-data-adapter",
+    "title": "Adapters validate the API response and never substitute demo data",
+    "body": "An adapter maps a domain API response to a block's expected type and throws on an invalid shape. Pattern: toCatalogue(value) checks array-ness, id, name and numeric price; on failure it throws an AdapterError so the UI shows an error state. Never replace a failed production request with hardcoded demo data.",
+    "source": "authored for daedalus-source-first", "provenance": "authored",
+    "related": ["K-RECOVERY-001", "K-EXPRESS-001"]
+  },
+  {
+    "id": "K-EXPRESS-001", "kind": "express-api-contract",
+    "title": "Return structured JSON errors with the correct status code",
+    "body": "API responses are JSON: success returns the resource; failure returns {\"error\": message} with 400/401/403/404/409/500. The client surfaces the message and status. Verify: an unauthorized write returns 401 {\"error\": ...}, a stale update returns 409.",
+    "source": "https://expressjs.com/en/guide/error-handling.html", "provenance": "source-backed",
+    "related": ["K-ERR-001", "K-VALID-001"]
+  },
+  {
+    "id": "K-MYSQL-001", "kind": "mysql-crud",
+    "title": "Optimistic revision guards detect concurrent edits",
+    "body": "Store a revision counter per row; UPDATE/DELETE with `WHERE id=? AND revision=?` and treat affectedRows===0 as a 409 conflict. This prevents lost updates without locking reads. Verify: two updates from the same revision — the second returns 409.",
+    "source": "https://dev.mysql.com/doc/refman/8.4/en/update.html", "provenance": "source-backed",
+    "related": ["K-EXPRESS-001"]
+  },
+  {
+    "id": "K-SEC-001", "kind": "authentication",
+    "title": "Password hashing and token sessions",
+    "body": "Hash passwords with scrypt and a per-user salt; compare with a timing-safe equality. Store only a hash of the session token server-side and send the raw token in an httpOnly, sameSite=strict cookie. Verify: a wrong password returns 401 and no session row is created.",
+    "source": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html", "provenance": "source-backed",
+    "related": ["K-SEC-002", "K-EXPRESS-001"]
+  },
+  {
+    "id": "K-SEC-002", "kind": "authorization",
+    "title": "Deny by default; guard every privileged route",
+    "body": "Authentication is not authorization. Apply an admin/ownership guard per route (not globally) so unknown routes still 404. Verify: anonymous write → 401; member write to an admin route → 403.",
+    "source": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html", "provenance": "source-backed",
+    "related": ["K-SEC-001"]
+  },
+  {
+    "id": "K-VALID-001", "kind": "input-validation",
+    "title": "Validate request bodies at the boundary with a strict schema",
+    "body": "Parse req.body with a schema at the edge and reject unknown fields. Return 400 with a specific message. Verify: an unknown key or a missing required field is rejected before touching the database.",
+    "source": "https://zod.dev/", "provenance": "source-backed",
+    "related": ["K-EXPRESS-001", "K-MYSQL-002"]
+  },
+  {
+    "id": "K-MYSQL-002", "kind": "parameterized-sql",
+    "title": "Never concatenate values into SQL",
+    "body": "Use placeholders (`?`) exclusively; the driver escapes them. Identifiers that must vary are chosen from an allow-list, never interpolated from input. Verify: an input containing quotes is stored literally and executes no extra statement.",
+    "source": "https://dev.mysql.com/doc/refman/8.4/en/sql-injection.html", "provenance": "source-backed",
+    "related": ["K-VALID-001"]
+  },
+  {
+    "id": "K-ERR-001", "kind": "error-handling",
+    "title": "Centralize error mapping; never leak internals",
+    "body": "One error middleware maps typed errors to statuses and logs the rest as 500 with a generic message. Express 5 forwards rejected async handlers automatically. Verify: an unexpected failure returns 500 {\"error\": \"The server could not complete this request.\"} without a stack trace.",
+    "source": "https://expressjs.com/en/guide/error-handling.html", "provenance": "source-backed",
+    "related": ["K-EXPRESS-001"]
+  },
+  {
+    "id": "K-RESP-001", "kind": "responsive-design",
+    "title": "Layouts must not scroll horizontally at 375px",
+    "body": "Test every page at 375/768/1280. Common causes: a fixed-width grid, a wide nav row, or a non-wrapping flex line. Fix with responsive grid columns, wrapping navs and hidden low-priority badges. Verify: documentElement.scrollWidth <= innerWidth+1 at each width.",
+    "source": "https://web.dev/articles/responsive-web-design-basics", "provenance": "source-backed",
+    "related": ["K-THEME-001"]
+  },
+  {
+    "id": "K-THEME-001", "kind": "theme-consistency",
+    "title": "Use design tokens, not hardcoded colours",
+    "body": "Reference semantic tokens (bg-card, text-muted-foreground, --primary) instead of literal hex/white/gray so a theme change restyles everything consistently. Keep one visual style per application. Verify: switching the token block restyles the whole page with no hardcoded remnant.",
+    "source": "https://ui.shadcn.com/docs/theming", "provenance": "source-backed",
+    "related": ["K-RESP-001"]
+  },
+  {
+    "id": "K-RECOVERY-001", "kind": "api-failure-recovery",
+    "title": "Show a real error state with retry; never fake success",
+    "body": "On a failed request, render an error state derived from the actual status/message and offer retry. Do not fall back to demo data, which hides genuine failures. Verify: aborting the request shows the error state and retry recovers once the endpoint is back.",
+    "source": "authored for daedalus-source-first", "provenance": "authored",
+    "related": ["K-ADAPTER-001", "K-EXPRESS-001"]
+  },
+  {
+    "id": "K-CONFLICT-001", "kind": "component-dependency-conflict",
+    "title": "Pin versions and keep one React instance",
+    "body": "Advanced blocks may demand peer ranges the foundation's bundler rejects (observed: framer-motion 12 with motion-dom under Vite 8/rolldown). Resolve by aligning the library version family, not by mixing copies of React. Verify: a clean install builds and only one react/react-dom resolves.",
+    "source": "authored for daedalus-source-first", "provenance": "experimentally-verified",
+    "related": ["K-TS-001"]
+  },
+  {
+    "id": "K-VERIFY-001", "kind": "verification-method",
+    "title": "Verify through the real runtime, not a surrogate",
+    "body": "Check components through the actual pipeline: build, then a real browser at 375/768/1280, then database assertions. An HTTP 200 can still be a blank page. Verify: the built app loads the exact URL a user would open and logs no console errors.",
+    "source": "authored for daedalus-source-first", "provenance": "experimentally-verified",
+    "related": ["K-RESP-001"]
+  },
+  {
+    "id": "KI-001", "kind": "integration-recipe",
+    "title": "Integration: magnetic button receives an action, emits onClick",
+    "body": "block.magnetic-button is presentational: pass children and onClick. It has no data contract and no adapter. Use it for one emphasised action per view; do not place it inside dense toolbars. Verified in the component lab at 375/768/1280 and under reduced motion.",
+    "source": "component lab (evidence/gate-c)", "provenance": "experimentally-verified",
+    "related": ["K-REACT-001"]
+  },
+  {
+    "id": "KI-002", "kind": "integration-recipe",
+    "title": "Integration: chat thread owns no transport; the adapter persists",
+    "body": "block.chat-thread takes messages/pending/onSend and renders bubbles + typing. Wire onSend to a chat adapter that POSTs to /api/chat, which stores the user and assistant rows in MySQL and returns the full thread. Verified: both messages persisted (2 rows per send).",
+    "source": "component lab (evidence/gate-c)", "provenance": "experimentally-verified",
+    "related": ["K-ADAPTER-001", "K-EXPRESS-001"]
+  },
+  {
+    "id": "KI-003", "kind": "integration-recipe",
+    "title": "Integration: product catalogue is fed by the toCatalogue adapter",
+    "body": "block.product-catalogue takes items/status/onAdd/onSelect. useProductCatalogue() GETs /api/products and maps rows with toCatalogue(), which validates id, name and numeric price. Missing image_url falls back to a letter tile. Loading, empty and error states are all rendered. Verified end-to-end.",
+    "source": "component lab (evidence/gate-c)", "provenance": "experimentally-verified",
+    "related": ["K-ADAPTER-001", "K-RECOVERY-001"]
+  },
+  {
+    "id": "KI-004", "kind": "integration-recipe",
+    "title": "Integration: analytics metrics are fed by a MySQL aggregation",
+    "body": "block.analytics-metrics takes metrics[] and series[] and renders tiles plus a recharts bar chart on the frozen chart primitive. useAnalyticsMetrics() maps GET /api/metrics, which groups records by category. Verified with live aggregation.",
+    "source": "component lab (evidence/gate-c)", "provenance": "experimentally-verified",
+    "related": ["K-ADAPTER-001", "K-MYSQL-001"]
+  }
+]

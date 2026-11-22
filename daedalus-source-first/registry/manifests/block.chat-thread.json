@@ -1,0 +1,41 @@
+{
+  "id": "block.chat-thread",
+  "version": "1.0.0",
+  "name": "Chat thread",
+  "category": "interaction",
+  "summary": "Scrollable conversation thread with animated message bubbles, a typing indicator and a composer that emits onSend.",
+  "status": "verified",
+  "license": "Supplied by the workspace owner (research use)",
+  "attribution": "bard-s-forge/src/components/ChatMessage.tsx, TypingIndicator.tsx",
+  "sourceApp": "bard-s-forge",
+  "sourcePath": "registry/incoming/block.chat-thread/source/ChatMessage.tsx",
+  "canonicalPath": "foundation/web/src/components/blocks/chat-thread.tsx",
+  "design": ["conversational", "animated", "muted surfaces"],
+  "suitableFor": ["support chat", "assistant conversation", "message history", "comment thread"],
+  "unsuitableFor": ["product catalogue grids", "pricing tables", "numeric dashboards"],
+  "capabilities": ["persistent-message-thread", "conversational-ui"],
+  "props": [
+    { "name": "messages", "type": "ChatThreadMessage[]", "required": true },
+    { "name": "pending", "type": "boolean", "required": true },
+    { "name": "onSend", "type": "(text: string) => void", "required": true },
+    { "name": "error", "type": "string | null", "required": false },
+    { "name": "placeholder", "type": "string", "required": false },
+    { "name": "emptyLabel", "type": "string", "required": false }
+  ],
+  "events": [
+    { "name": "onSend", "payload": "text: string" }
+  ],
+  "dependencies": [
+    { "package": "framer-motion", "version": "14.14.0" },
+    { "package": "lucide-react", "version": "0.575.0" }
+  ],
+  "primitives": ["Button", "Input"],
+  "apis": ["GET /api/chat", "POST /api/chat"],
+  "adapters": ["toChatMessages"],
+  "themeTokens": ["--primary", "--secondary", "--card", "--muted"],
+  "conflicts": [],
+  "limitations": [
+    "Presentational: it does not own transport; the adapter drives persistence.",
+    "Composer is single-line."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "block.magnetic-button",
+  "version": "1.0.0",
+  "name": "Magnetic button",
+  "category": "animation",
+  "summary": "Primary action button that leans toward the pointer with a spring, plus an inner layer that trails at a quarter strength.",
+  "status": "verified",
+  "license": "Supplied by the workspace owner (research use)",
+  "attribution": "cozy-coffee-corner/src/components/ui/magnetic-button.tsx",
+  "sourceApp": "cozy-coffee-corner",
+  "sourcePath": "registry/incoming/block.magnetic-button/source/magnetic-button.tsx",
+  "canonicalPath": "foundation/web/src/components/blocks/magnetic-button.tsx",
+  "design": ["playful", "animated", "high-contrast"],
+  "suitableFor": ["landing hero call to action", "animated primary action", "marketing button with emphasis"],
+  "unsuitableFor": ["dense data tables", "destructive confirmations", "forms with many inline actions"],
+  "capabilities": ["animated-call-to-action", "pointer-reacting-control"],
+  "props": [
+    { "name": "children", "type": "ReactNode", "required": true },
+    { "name": "strength", "type": "number", "required": false },
+    { "name": "maxDistance", "type": "number", "required": false },
+    { "name": "onClick", "type": "() => void", "required": false },
+    { "name": "disabled", "type": "boolean", "required": false }
+  ],
+  "events": [{ "name": "onClick", "payload": "void" }],
+  "dependencies": [{ "package": "framer-motion", "version": "14.14.0" }],
+  "primitives": [],
+  "apis": [],
+  "adapters": [],
+  "themeTokens": ["--primary", "--primary-foreground", "--ring"],
+  "conflicts": [],
+  "limitations": ["Purely presentational; the caller owns the action.", "Magnetic transform is disabled under prefers-reduced-motion."]
+}

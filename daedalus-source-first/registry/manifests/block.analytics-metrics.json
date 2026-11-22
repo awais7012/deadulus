@@ -1,0 +1,35 @@
+{
+  "id": "block.analytics-metrics",
+  "version": "1.0.0",
+  "name": "Analytics metrics",
+  "category": "data-viz-and-catalogue",
+  "summary": "Metric tiles plus a recharts bar chart, composed on the frozen shadcn chart primitive and driven by aggregated MySQL data.",
+  "status": "verified",
+  "license": "Authored by Daedalus (trusted infrastructure); reuses MIT-licensed shadcn + recharts",
+  "attribution": "Daedalus-authored on frozen `chart` primitive (substitutes the missing 'Analytics Bento' / 'Glassy Dashboard' sources)",
+  "sourceApp": "daedalus-source-first",
+  "sourcePath": "foundation/web/src/components/blocks/analytics-metrics.tsx",
+  "canonicalPath": "foundation/web/src/components/blocks/analytics-metrics.tsx",
+  "design": ["data-visualisation", "dashboard", "token-driven"],
+  "suitableFor": ["analytics dashboard", "metrics overview", "records-by-category chart", "admin summary"],
+  "unsuitableFor": ["product catalogue grids", "chat conversations", "marketing hero"],
+  "capabilities": ["metrics-dashboard", "categorical-bar-chart"],
+  "props": [
+    { "name": "title", "type": "string", "required": true },
+    { "name": "metrics", "type": "Metric[]", "required": true },
+    { "name": "series", "type": "MetricPoint[]", "required": true },
+    { "name": "description", "type": "string", "required": false },
+    { "name": "seriesLabel", "type": "string", "required": false }
+  ],
+  "events": [],
+  "dependencies": [{ "package": "recharts", "version": "2.15.4" }],
+  "primitives": ["Card", "chart"],
+  "apis": ["GET /api/metrics"],
+  "adapters": ["toMetrics"],
+  "themeTokens": ["--primary", "--card", "--muted-foreground"],
+  "conflicts": [],
+  "limitations": [
+    "Authored (not imported from an external source): no suitable chart source was supplied.",
+    "Single categorical bar chart; no time series."
+  ]
+}
