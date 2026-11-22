@@ -7,7 +7,8 @@ import {
   toSneakerHeroFromCatalogue,
   type SneakerResult,
 } from "@/components/blocks/sneaker-product-hero/adapter";
-import { content, ProductStory } from "@/components/generated/ProductContent";
+import { content as authored, ProductStory } from "@/components/generated/ProductContent";
+import { reviewCopy, reviewDetails } from "@/lib/customer-copy";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
@@ -16,6 +17,15 @@ import "@/components/generated/product-page.css";
 type Phase = "loading" | "ready" | "incompatible" | "empty" | "error";
 
 export function GeneratedProductPage() {
+  const inspect = new URLSearchParams(window.location.search).has("inspect");
+  const brand = reviewCopy(authored.brand);
+  const eyebrow = reviewCopy(authored.eyebrow);
+  const heading = reviewCopy(authored.heading);
+  const intro = reviewCopy(authored.intro);
+  const note = reviewCopy(authored.note);
+  const details = reviewDetails(authored.details);
+  const withheld = [authored.brand, authored.eyebrow, authored.heading, authored.intro, authored.note]
+    .filter((value) => reviewCopy(value).withheld);
   const [phase, setPhase] = useState<Phase>("loading");
   const [result, setResult] = useState<SneakerResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -91,7 +101,7 @@ export function GeneratedProductPage() {
     <div data-state="ready" data-generated="product">
       <header className="border-b border-border bg-background">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-          <span className="text-sm font-semibold tracking-wide uppercase">{content.brand}</span>
+          <span className="text-sm font-semibold tracking-wide uppercase">{brand.text || "Studio"}</span>
           <nav aria-label="Page sections" className="flex gap-6 text-sm text-muted-foreground">
             <a href="#product">Product</a>
             <a href="#story">Story</a>
@@ -102,9 +112,9 @@ export function GeneratedProductPage() {
 
       <section id="product" className="border-b border-border">
         <div className="mx-auto w-full max-w-6xl px-6 pt-12">
-          <p data-generated-eyebrow="true" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{content.eyebrow}</p>
-          <h1 className="text-4xl font-semibold tracking-tight">{content.heading}</h1>
-          <p data-generated-intro="true" className="max-w-2xl pt-4 text-sm text-muted-foreground">{content.intro}</p>
+          <p data-generated-eyebrow="true" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{eyebrow.text || "Product"}</p>
+          <h1 className="text-4xl font-semibold tracking-tight">{heading.text || "Product"}</h1>
+          <p data-generated-intro="true" className="max-w-2xl pt-4 text-sm text-muted-foreground">{intro.text}</p>
         </div>
         <SneakerProductHero {...result.props} className="snp-inventory-unknown" />
       </section>
@@ -114,7 +124,7 @@ export function GeneratedProductPage() {
       <section id="details" className="mx-auto w-full max-w-6xl px-6 pb-16">
         <h2 className="text-3xl font-semibold">Details</h2>
         <dl data-generated-details="true" className="grid gap-x-12 gap-y-3 pt-6 sm:grid-cols-2">
-          {content.details.map((row) => (
+          {details.kept.map((row) => (
             <div key={row.label} className="flex justify-between gap-6 border-b border-border pb-2 text-sm">
               <dt className="text-muted-foreground">{row.label}</dt>
               <dd className="text-right">{row.value}</dd>
@@ -125,25 +135,26 @@ export function GeneratedProductPage() {
 
       <footer className="border-t border-border bg-background">
         <div className="mx-auto w-full max-w-6xl space-y-2 px-6 py-8 text-sm text-muted-foreground">
-          <p data-generated-note="true" className="font-medium text-foreground">{content.note}</p>
-          <p data-purchase-note="true">
-            Purchase is unavailable: the catalogue has no size or inventory columns, so the hero shows neither a
-            confirmed stock state nor a sold-out state. Inventory is unknown, not zero.
+          {note.text && <p data-generated-note="true" className="font-medium text-foreground">{note.text}</p>}
+          <p data-purchase-note="true">Online purchase isn’t available yet.</p>
+          <p data-withheld-note="true">
+            Availability, pricing and colourways come from our catalogue; sizes and stock are not shown.
           </p>
-          <p data-backed-by="true">
-            Source: Express + MySQL catalogue — row(s) {result.source.rows.map((row) => `#${row.id}`).join(", ")}
-            {result.source.testData ? " · clearly-marked test data; the pottery records are untouched" : ""}
-          </p>
-          <p data-unsupported="true">Not available in this source: {SNEAKER_UNSUPPORTED.join(", ")}.</p>
-          <p data-cart-events={cartEvents.length}>
-            Add to cart is local-only — no cart table exists, so nothing is persisted. Events fired:{" "}
-            {cartEvents.length === 0 ? "none" : cartEvents.join(" | ")}
-          </p>
-          <p data-component="true">
-            Hero: verified block.sneaker-product-hero (component source unmodified; two derived status nodes hidden by a
-            scoped controller stylesheet). Imagery: bundled neutral silhouettes — the original demo's inline WebP
-            colourway images were never delivered, so no pixel equivalence with them is claimed.
-          </p>
+          {inspect && (
+            <div data-inspector="true" className="space-y-1 border-t border-border pt-3 font-mono text-xs">
+              <p>INSPECTOR (development only) — hidden from customers</p>
+              <p data-unsupported="true">Unsupported in this source: {SNEAKER_UNSUPPORTED.join(", ")}.</p>
+              <p data-backed-by="true">
+                Rows: {result.source.rows.map((row) => `#${row.id}`).join(", ")}
+                {result.source.testData ? " (clearly-marked test data; the pottery records are untouched)" : ""}
+              </p>
+              <p data-cart-events={cartEvents.length}>Cart: local-only, no cart table. Events: {cartEvents.length}</p>
+              <p data-component="true">Hero: block.sneaker-product-hero, component source unmodified; two derived status nodes hidden by a scoped controller stylesheet.</p>
+              <p data-assets="true">Imagery: bundled neutral silhouettes; the original demo’s inline WebP colourway images were never delivered, so no pixel equivalence is claimed.</p>
+              {withheld.length > 0 && <p data-withheld="true">Withheld model copy ({withheld.length}): {withheld.join(" | ").slice(0, 300)}</p>}
+              {details.withheld.length > 0 && <p data-withheld-details="true">Withheld detail rows: {details.withheld.map((row) => row.label).join(", ")}</p>}
+            </div>
+          )}
         </div>
       </footer>
     </div>

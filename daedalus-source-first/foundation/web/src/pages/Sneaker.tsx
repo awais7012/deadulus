@@ -23,6 +23,7 @@ export function SneakerPage() {
   const params = new URLSearchParams(window.location.search);
   const fixture = params.get("mode") === "fixture";
   const forced = params.get("product");
+  const inspect = params.has("inspect");
   const [phase, setPhase] = useState<Phase>("loading");
   const [result, setResult] = useState<SneakerResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -164,15 +165,20 @@ export function SneakerPage() {
             Clearly-marked test data (seed-footwear-test-data.mjs); the catalogue’s pottery records are untouched.
           </p>
         )}
-        {(binding?.notes ?? ["Verification harness: the component’s documented sample content."]).map((note) => (
-          <p key={note} data-sneaker-note="true">{note}</p>
-        ))}
-        {!fixture && <p data-sneaker-unsupported="true">Not available in this source: {SNEAKER_UNSUPPORTED.join(", ")}.</p>}
-        <p data-cart-events={cartEvents.length}>
-          Add to cart is local-only — the schema has no cart table, so nothing is persisted. Events fired:{" "}
-          {cartEvents.length === 0 ? "none" : cartEvents.join(" | ")}
-        </p>
-        <p data-like-state={liked ? "liked" : "idle"}>Like callback: {liked ? "saved" : "idle"}</p>
+        <p>Online purchase isn’t available yet.</p>
+        {inspect && (
+          <div data-inspector="true" className="space-y-1 font-mono text-xs">
+            {binding?.source.testData && (
+              <p data-sneaker-test-data="true">Clearly-marked test data (seed-footwear-test-data.mjs); the pottery records are untouched.</p>
+            )}
+            {(binding?.notes ?? ["Verification harness: the component’s documented sample content."]).map((note) => (
+              <p key={note} data-sneaker-note="true">{note}</p>
+            ))}
+            {!fixture && <p data-sneaker-unsupported="true">Unsupported in this source: {SNEAKER_UNSUPPORTED.join(", ")}.</p>}
+            <p data-cart-events={cartEvents.length}>Cart: local-only, no cart table. Events: {cartEvents.length}</p>
+            <p data-like-state={liked ? "liked" : "idle"}>Like callback: {liked ? "saved" : "idle"}</p>
+          </div>
+        )}
       </aside>
     </div>
   );

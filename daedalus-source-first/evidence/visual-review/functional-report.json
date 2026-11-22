@@ -1,0 +1,191 @@
+{
+  "mode": "generated-product",
+  "browser": "156.0.8078.4",
+  "url": "http://127.0.0.1:4470/generated-product",
+  "checks": [
+    {
+      "name": "verified hero is mounted exactly once",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "customer view exposes no internal diagnostics",
+      "passed": true,
+      "note": "[]"
+    },
+    {
+      "name": "page read the real catalogue",
+      "passed": true,
+      "note": "['products', 'session']"
+    },
+    {
+      "name": "hero shows the real footwear row (name + price)",
+      "passed": true,
+      "note": "'Kestrel Vapor Pace 3' $250"
+    },
+    {
+      "name": "colourway selection swaps the real second-row image",
+      "passed": true,
+      "note": "2 swatches / /media/sneaker-silhouette-b.svg,"
+    },
+    {
+      "name": "model-authored content module is rendered",
+      "passed": true,
+      "note": "story=595ch details=1 h1='Elevate Your Style'"
+    },
+    {
+      "name": "unknown stock is not presented as SOLD OUT and purchase is disabled",
+      "passed": true,
+      "note": "stock=hidden cta=\"UNAVAILABLE\" fits=True disabled=True"
+    },
+    {
+      "name": "no invented rating or review count",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "development inspector carries the diagnostics and any withheld copy",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "every unsupported capability is named",
+      "passed": true,
+      "note": "Unsupported in this source: colourways, image-gallery, sizes, per-size-price, per-size-stock, inventory, ratin"
+    },
+    {
+      "name": "component geometry matches the same binding without the override",
+      "passed": true,
+      "note": "{\"reference\": {\"root\": [0, 0, 1280, 900], \"title\": [93, 269, 218, 72], \"stage\": [388, 214, 521, 471], \"rootClass\": \"snp-root\", \"swatches\": 2}, \"generated\": {\"root\": [0, 213, 1280, 900], \"title\": [93, 482, 218, 72], \"stage\": [388, 427, 521, 471], \"rootClass\": \""
+    },
+    {
+      "name": "mounted component source is byte-identical to the active release",
+      "passed": true,
+      "note": "a04878c1ae0fb618"
+    },
+    {
+      "name": "no horizontal overflow at 375/768/1280",
+      "passed": true,
+      "note": "{\"375\": false, \"768\": false, \"1280\": false}"
+    },
+    {
+      "name": "reduced motion: no float, colourway still switches",
+      "passed": true,
+      "note": "True / Terracotta"
+    },
+    {
+      "name": "loading state is explicit",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "error state shows an alert and Retry",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "retry recovers the page",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "empty catalogue renders an explicit empty state",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "no console errors",
+      "passed": true,
+      "note": "[]"
+    }
+  ],
+  "requirements": {
+    "hero_mounted": true,
+    "no_diagnostics_leak": true,
+    "api_requests": true,
+    "real_product": true,
+    "colourway_selection": true,
+    "model_authored_content": true,
+    "inventory_unknown": true,
+    "no_fabricated_numbers": true,
+    "inspector_available": true,
+    "unsupported_listed": true,
+    "source_fidelity": true,
+    "component_unmodified": true,
+    "responsive": true,
+    "reduced_motion": true,
+    "loading": true,
+    "error_retry": true,
+    "empty": true,
+    "console": true
+  },
+  "requirementCoverage": "18/18",
+  "screenshots": [
+    "generated-product-375.png",
+    "generated-product-768.png",
+    "generated-product-1280.png"
+  ],
+  "fidelity": {
+    "reference": {
+      "root": [
+        0,
+        0,
+        1280,
+        900
+      ],
+      "title": [
+        93,
+        269,
+        218,
+        72
+      ],
+      "stage": [
+        388,
+        214,
+        521,
+        471
+      ],
+      "rootClass": "snp-root",
+      "swatches": 2
+    },
+    "generated": {
+      "root": [
+        0,
+        213,
+        1280,
+        900
+      ],
+      "title": [
+        93,
+        482,
+        218,
+        72
+      ],
+      "stage": [
+        388,
+        427,
+        521,
+        471
+      ],
+      "rootClass": "snp-root snp-inventory-unknown",
+      "swatches": 2
+    },
+    "root_size_equal": true,
+    "title_relative_delta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stage_relative_delta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "swatches_equal": true,
+    "override_applied": true
+  },
+  "assetDisclosure": "The component's original demo inlined three WebP colourway images that were never delivered; bundled neutral silhouettes are used and no pixel equivalence with those assets is claimed.",
+  "databaseVerified": true
+}

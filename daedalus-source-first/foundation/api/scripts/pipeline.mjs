@@ -12,6 +12,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Trace, sha } from "./trace.mjs";
 import { loadCompositionRoles, resolveChrome, resolveMounts } from "./composition-roles.mjs";
+import { loadVisualContracts, visualReadiness, compositionProblems } from "./visual-contract.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const API = join(here, "..");
@@ -130,6 +131,25 @@ function extractJson(text) {
     if (fenced[i] === "}") { depth -= 1; if (depth === 0) { try { return JSON.parse(fenced.slice(start, i + 1)); } catch { return null; } } }
   }
   return null;
+}
+
+/** Tolerant shape repair: models often return a string where a string[] is required. */
+function normalisePlanShape(raw) {
+  if (!raw || typeof raw !== "object") return raw;
+  const out = { ...raw };
+  for (const key of ["pages", "features", "backend", "dataModels", "visual", "missing"]) {
+    const value = out[key];
+    if (typeof value === "string") out[key] = value.trim() ? [value.trim()] : [];
+    else if (!Array.isArray(value)) out[key] = value === undefined || value === null ? [] : [String(value)];
+  }
+  if (Array.isArray(out.capabilities)) {
+    out.capabilities = out.capabilities.map((cap) => {
+      if (typeof cap === "string") return { type: cap.replace(/[^a-z]/gi, "").toLowerCase(), label: cap };
+      const type = typeof cap?.type === "string" ? cap.type.trim().toLowerCase().replace(/[^a-z]/g, "") : "";
+      return { ...cap, type, label: typeof cap?.label === "string" ? cap.label : type };
+    });
+  }
+  return out;
 }
 
 function validatePlan(plan) {
@@ -556,7 +576,7 @@ function productModuleProblems(authored) {
   return problems;
 }
 
-async function generateProductPage({ trace, packages, mounts }) {
+async function generateProductPage({ trace, packages, mounts, visualReadiness }) {
   const mount = mounts[0];
   const file = join(WEB, mount.contentFile);
   const placeholder = readFileSync(file, "utf8");
@@ -573,6 +593,8 @@ async function generateProductPage({ trace, packages, mounts }) {
     'export const content: ProductPageContent = { brand: string, eyebrow: string, heading: string, intro: string, details: { label: string; value: string }[] (3-5 rows about the product or the craft), note: string };',
     'export function ProductStory() { return (<section data-generated-story="true" className="mx-auto w-full max-w-3xl px-6 py-16">...</section>); }',
     "",
+    `The mounted component's visual-composition contract (respect it: ${JSON.stringify(visualReadiness.evaluated.find((entry) => entry.id === mount.id)?.reasons ?? [])}):`,
+    JSON.stringify(loadVisualContracts(ROOT).components[mount.id] ?? {}, null, 1),
     "Rules: theme tokens only (bg-background, text-foreground, text-muted-foreground, border-border);",
     "headings text-2xl or larger, body text-sm or larger; no images, no external URLs; never invent numbers,",
     "stock, ratings, reviews or availability; the copy must suit a premium footwear product page.",
@@ -660,8 +682,22 @@ async function generateProductPage({ trace, packages, mounts }) {
     if (attempt.accepted) break;
   }
 
+  let visual = null;
+  if (result.accepted) {
+    visual = await trace.stage("visual.acceptance", "scripts/visual_review.py (independent visual gate)", { url: `http://127.0.0.1:${PORT}${mount.route}` }, async () => {
+      const server = spawn("node", ["dist/server.js"], { cwd: API, env: { ...process.env, WEB_DIST: join(WEB, "dist"), API_PORT: String(PORT) }, stdio: "ignore" });
+      for (let i = 0; i < 40; i += 1) { try { const r = await fetch(`http://127.0.0.1:${PORT}/api/health`); if (r.ok) break; } catch { /* retry */ } await new Promise((r) => setTimeout(r, 500)); }
+      run(PY, [join(ROOT, "scripts", "visual_review.py"), "--base-url", `http://127.0.0.1:${PORT}`, "--route", mount.route, "--evidence", trace.dir], ROOT);
+      server.kill();
+      const file = join(trace.dir, "visual-report.json");
+      return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { verdict: "not-run" };
+    });
+    if (visual?.verdict !== "PASSED") console.log(`visual acceptance ${visual?.verdict}: ${(visual?.issues ?? []).slice(0, 3).join("; ")}`);
+  }
+  // Functional failures restore the placeholder; a functional pass with a failed VISUAL gate keeps the
+  // artifact so the reviewer can see exactly what the system produced.
   if (!result.accepted) writeFileSync(file, placeholder);
-  return { calls, tokens, repairsUsed: Math.max(0, result.call - 1), firstAttempt, final: result, mount: { id: mount.id, route: mount.route, page: mount.page, contentFile: mount.contentFile }, accepted: result.accepted };
+  return { calls, tokens, repairsUsed: Math.max(0, result.call - 1), firstAttempt, final: result, visual, accepted: result.accepted, mount: { id: mount.id, route: mount.route, page: mount.page, contentFile: mount.contentFile } };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -674,20 +710,34 @@ trace.artifact("plan-deterministic.json", det);
 
 let modelPlan = null;
 let modelPlanRaw = null;
-await trace.stage("plan.model", "ollama /api/generate (bounded JSON plan, validated)", { schema: PLAN_SCHEMA }, async () => {
-  const prompt = chatml(
-    "You are a product planner. Reply with ONE compact JSON object only, no prose, no markdown.",
-    `Request: ${REQUEST}\n\nReturn JSON with this exact shape:\n${PLAN_SCHEMA}`,
-  );
-  const { body, seconds } = await ollama(prompt, { numPredict: 700 });
-  modelPlanRaw = body.response ?? "";
-  trace.modelCall(MODEL, DIGEST, { num_ctx: 6144, num_predict: 700, temperature: 0, seed: 1 }, prompt, modelPlanRaw, { eval_count: body.eval_count ?? null, seconds, done_reason: body.done_reason ?? null });
-  const parsed = extractJson(modelPlanRaw);
-  const problems = validatePlan(parsed);
-  trace.artifact("plan-model-raw.txt", modelPlanRaw);
-  if (problems.length) return { accepted: false, problems, fallback: "deterministic" };
-  modelPlan = parsed;
-  return { accepted: true, appType: parsed.appType, capabilities: parsed.capabilities.map((c) => c.type) };
+await trace.stage("plan.model", "ollama /api/generate (bounded JSON plan, normalised + repaired)", { schema: PLAN_SCHEMA, maxAttempts: 2 }, async (span) => {
+  const attempts = [];
+  let feedback = "";
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    const prompt = chatml(
+      "You are a product planner. Reply with ONE compact JSON object only, no prose, no markdown.",
+      `Request: ${REQUEST}\n\nReturn JSON with this exact shape:\n${PLAN_SCHEMA}` +
+        (feedback ? `\n\nYour previous reply was rejected by the schema validator:\n${feedback}\nReturn a corrected JSON object with every list field as an array.` : ""),
+    );
+    const { body, seconds } = await ollama(prompt, { numPredict: 700, temperature: attempt === 1 ? 0 : 0.4, seed: attempt });
+    const raw = body.response ?? "";
+    modelPlanRaw = raw;
+    trace.modelCall(MODEL, DIGEST, { num_ctx: 6144, num_predict: 700, temperature: attempt === 1 ? 0 : 0.4, seed: attempt }, prompt, raw, { eval_count: body.eval_count ?? null, seconds, done_reason: body.done_reason ?? null });
+    trace.artifact(`plan-model-attempt-0${attempt}-raw.txt`, raw);
+    const parsed = normalisePlanShape(extractJson(raw));
+    const problems = validatePlan(parsed);
+    attempts.push({ attempt, problems, accepted: problems.length === 0, eval_count: body.eval_count ?? null });
+    if (!problems.length) {
+      modelPlan = parsed;
+      span.attributes.attempts = attempts;
+      trace.artifact("plan-model-validation.json", { attempts, accepted: true });
+      return { accepted: true, appType: parsed.appType, capabilities: parsed.capabilities.map((c) => c.type), attempts };
+    }
+    feedback = problems.slice(0, 6).join("\n");
+  }
+  span.attributes.attempts = attempts;
+  trace.artifact("plan-model-validation.json", { attempts, accepted: false, fallback: "deterministic" });
+  return { accepted: false, problems: attempts.at(-1).problems, fallback: "deterministic", attempts };
 });
 
 const plan = await trace.stage("plan.merge", "deterministic + validated model plan (union)", { deterministic: det, model: modelPlan }, async () => {
@@ -760,6 +810,24 @@ const mounts = await trace.stage("composition.mounts", "resolveMounts() — page
   return recipes;
 });
 
+const visualReadinessReport = await trace.stage("visual.readiness", "visual-composition contracts — domain + asset readiness of every mount", { contracts: "registry/visual-composition.json" }, async () => {
+  const contracts = loadVisualContracts(ROOT);
+  const evaluated = mounts.map((mount) => {
+    const contract = contracts.components[mount.id];
+    if (!contract) return { ...mount, state: "incompatible", reasons: ["no visual-composition contract declared for this component"] };
+    const readiness = visualReadiness(contract, { request: REQUEST, assets: mount.assets ?? "none" });
+    return { ...mount, state: readiness.state, reasons: readiness.reasons, role: contract.role, requiredAssets: contract.requiredAssets.length };
+  });
+  const kept = evaluated.filter((entry) => entry.state !== "incompatible");
+  const rejected = evaluated.filter((entry) => entry.state === "incompatible").map((entry) => ({ id: entry.id, reasons: entry.reasons }));
+  const summary = { evaluated, kept: kept.map((k) => k.id), rejected, degraded: kept.filter((k) => k.state === "degraded").map((k) => ({ id: k.id, reasons: k.reasons })) };
+  trace.artifact("visual-readiness.json", summary);
+  if (rejected.length) console.log(`visual contract rejected ${rejected.map((r) => r.id).join(", ")}: ${rejected[0].reasons[0]}`);
+  if (summary.degraded.length) console.log(`visual fidelity degraded for ${summary.degraded.map((d) => d.id).join(", ")}: ${summary.degraded[0].reasons[0]}`);
+  return summary;
+});
+
+
 const summary = {
   request: REQUEST, mode: MODE, plan,
   supported: retrieval.filter((r) => r.status === "supported").map((r) => ({ type: r.type, id: r.chosen.id, score: r.chosen.score, importPath: r.chosen.contract?.importPath })),
@@ -785,13 +853,22 @@ if (plan.appType === "dashboard") {
   process.exit(generation.accepted ? 0 : 1);
 }
 
-if (mounts.length) {
-  const generation = await generateProductPage({ trace, packages, mounts });
+const readyMounts = mounts.filter((mount) => visualReadinessReport.evaluated.find((entry) => entry.id === mount.id && entry.state !== "incompatible"));
+if (mounts.length && !readyMounts.length) {
+  const dir = trace.finish({ ...summary, mounts, visualReadiness: visualReadinessReport, note: "no mount survived the visual-composition contract; a full-bleed product hero would have been composed for an incompatible product domain" });
+  console.log(JSON.stringify({ trace: relative(ROOT, dir), accepted: false, mounts: mounts.map((m) => m.id), rejected: visualReadinessReport.rejected, note: "rejected by visual-composition contract" }, null, 2));
+  process.exit(1);
+}
+
+if (readyMounts.length) {
+  const generation = await generateProductPage({ trace, packages, mounts: readyMounts, visualReadiness: visualReadinessReport });
   const dir = trace.finish({
     ...summary,
-    mounts,
+    mounts: readyMounts,
+    visualReadiness: visualReadinessReport,
     generation,
-    note: generation.accepted ? "product-page generation accepted" : "product-page generation failed; placeholder restored",
+    verdicts: { functional: generation.final.requirements, visual: generation.visual?.verdict ?? "not-run", sourceFidelity: generation.visual?.sourceFidelity ?? "component hash checked in the browser stage" },
+    note: generation.accepted ? "product-page generation accepted (functional)" : "product-page generation failed, or passed functionally with visual acceptance separate",
   });
   console.log(JSON.stringify({ trace: relative(ROOT, dir), accepted: generation.accepted, coverage: generation.final.requirementCoverage, calls: generation.calls, mounts: mounts.map((entry) => entry.id), reason: generation.final.reason }, null, 2));
   process.exit(generation.accepted ? 0 : 1);

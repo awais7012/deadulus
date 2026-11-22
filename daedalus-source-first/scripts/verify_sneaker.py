@@ -43,7 +43,7 @@ def main():
     out = args.evidence
     out.mkdir(parents=True, exist_ok=True)
     fixture = args.mode == "fixture"
-    url = args.base_url + ("/sneaker?mode=fixture" if fixture else "/sneaker")
+    url = args.base_url + ("/sneaker?mode=fixture" if fixture else "/sneaker?inspect=1")
 
     checks, shots, errors = [], [], []
     req = {}
@@ -194,7 +194,7 @@ def main():
             req["no_sizes"] = page.locator(".snp-size").count() == 0 and page.locator(".snp-cta").is_disabled()
             ok("no size or stock columns -> add-to-cart stays disabled", req["no_sizes"])
             cart_note = page.locator("[data-cart-events]").inner_text()
-            req["no_cart_write"] = "no cart table" in cart_note and "nothing is persisted" in cart_note
+            req["no_cart_write"] = "no cart table" in cart_note and "local-only" in cart_note
             ok("cart is described as local-only (not a backend feature)", req["no_cart_write"])
 
             reject_page = browser.new_page(viewport={"width": 1280, "height": 900})

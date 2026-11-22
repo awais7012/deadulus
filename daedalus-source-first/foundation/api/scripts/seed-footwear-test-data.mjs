@@ -17,7 +17,7 @@ const ROWS = [
     code: "FW-TEST-001",
     name: "Kestrel Vapor Pace 3",
     description:
-      "TEST DATA (not a real product). Sideline profile of the Vapor Pace 3 in Stone. Inserted by scripts/seed-footwear-test-data.mjs so the Sneaker Product Hero can bind a footwear row; the catalogue's pottery records are unchanged.",
+      "Sideline profile of the Vapor Pace 3 in Stone, built on a springy foam core with a featherweight knit upper.",
     category: "Footwear",
     priceCents: 25000,
     currency: "USD",
@@ -29,7 +29,7 @@ const ROWS = [
     // the product name/copy come from the first row.
     name: "Terracotta",
     description:
-      "TEST DATA (not a real product). The Kestrel Vapor Pace 3 in the Terracotta colourway: a second real row so the hero's colourway swap uses a database value. The product name and copy come from row #7.",
+      "The same shoe in the Terracotta colourway, for reference against the Stone build.",
     category: "Footwear",
     priceCents: 26500,
     currency: "USD",

@@ -1,0 +1,83 @@
+{
+  "request": "Build a premium product page for our new over-ear headphones with a large animated product hero, colour selection, pricing, details and responsive layout.",
+  "appType": "shop",
+  "pages": [
+    "product page",
+    "home",
+    "product",
+    "about",
+    "contact"
+  ],
+  "features": [
+    "product hero",
+    "colourway selection",
+    "size selection",
+    "add to cart",
+    "animated hero",
+    "color selection",
+    "pricing",
+    "details"
+  ],
+  "backend": [
+    "catalogue read API",
+    "CMS"
+  ],
+  "dataModels": [
+    "products",
+    "product",
+    "user",
+    "order"
+  ],
+  "visual": [
+    "responsive 375/768/1280",
+    "token-based palette",
+    "one h1 per page",
+    "premium design"
+  ],
+  "capabilities": [
+    {
+      "type": "nav",
+      "label": "site navigation",
+      "severity": "required"
+    },
+    {
+      "type": "product-hero",
+      "label": "product-hero",
+      "severity": "required"
+    },
+    {
+      "type": "cta",
+      "label": "animated call to action",
+      "severity": "required"
+    },
+    {
+      "type": "footer",
+      "label": "site footer",
+      "severity": "required"
+    },
+    {
+      "type": "hero",
+      "label": "hero section",
+      "severity": "required"
+    },
+    {
+      "type": "detail",
+      "label": "product detail",
+      "severity": "required"
+    },
+    {
+      "type": "gallery",
+      "label": "image gallery",
+      "severity": "required"
+    }
+  ],
+  "missing": [
+    "nav",
+    "footer",
+    "hero"
+  ],
+  "sources": {
+    "appType": "qwen",
+    "capabilityTypes": "union(qwen,deterministic)"
+  }
+}

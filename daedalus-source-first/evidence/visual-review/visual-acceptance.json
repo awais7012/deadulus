@@ -1,0 +1,26 @@
+{
+  "subject": "generated product website (sneaker request)",
+  "run": "evidence/pipeline-traces/pipeline-generate-build-a-premium-sneaker-product-website-2026-11-22T21-42-40-278Z",
+  "commit": "4922519",
+  "functional": { "verdict": "PASSED", "evidence": "16/16 browser requirements in artifacts/product-attempt-01/report.json" },
+  "sourceFidelity": { "verdict": "PASSED", "evidence": "component source hash equals the active release; hero-relative title/stage deltas [0,0,0,0]" },
+  "visualAcceptance": {
+    "verdict": "FAILED",
+    "reviewer": "workspace owner (explicit) + measured rubric below",
+    "whyAFunctionalPassIsNotAVisualPass": "The fidelity check compares the component's own bounding boxes, so a hero that is correctly sized inside an unstyled page still scores 0 px. Visual acceptance is judged on the whole rendered page: assets, colour, typography, hierarchy, section rhythm, responsive composition and content accuracy.",
+    "rubric": {
+      "imageryQuality": { "score": 0, "of": 5, "measured": "7 placeholder silhouettes, 0 photographs" },
+      "colourHarmony": { "score": 1, "of": 5, "measured": "monochrome page: body oklch(0.99 0.002 250), hero oklab(0.9588 …) — hero washes out to near-white; no brand palette" },
+      "typography": { "score": 1, "of": 5, "measured": "system sans only; page h1 36px larger than the product title 30.72px; minimum text 10.88px" },
+      "layoutHierarchy": { "score": 1, "of": 5, "measured": "hero 900px = 45% of a 2001px page; competing h1 above the product; unstyled intro block pushes the hero 213px down" },
+      "sectionTransitions": { "score": 1, "of": 5, "measured": "five hard white blocks (header 53 / product 1061 / story 428 / details 194 / footer 265) with no rhythm, only hairline borders" },
+      "responsiveComposition": { "score": 3, "of": 5, "measured": "no horizontal overflow at 375/768/1280; component stacks correctly, surrounding sections are single-column defaults" },
+      "customerContentAccuracy": { "score": 0, "of": 5, "measured": "model copy asserts 'available in select sizes', 'free shipping', 'order now' while the same page states purchase is unavailable; 10 internal diagnostics rendered in the customer UI" }
+    },
+    "total": 7,
+    "of": 35,
+    "diagnosticsLeakedToCustomerUI": ["block.sneaker", "component source", "express", "mysql", "inventory is unknown", "not available in this source", "pottery", "scoped controller stylesheet", "seed-footwear", "test data"],
+    "unbackedClaims": ["available in", "free shipping", "order now"],
+    "note": "Kept separate from the functional and fidelity verdicts; the run is not reported as a successful website generation."
+  }
+}

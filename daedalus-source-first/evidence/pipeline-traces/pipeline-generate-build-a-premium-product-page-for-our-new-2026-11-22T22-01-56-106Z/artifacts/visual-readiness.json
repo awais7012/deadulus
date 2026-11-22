@@ -1,0 +1,37 @@
+{
+  "evaluated": [
+    {
+      "id": "block.sneaker-product-hero",
+      "capability": "product-hero",
+      "score": 38.87530994415283,
+      "role": "page-section",
+      "component": "@/components/blocks/sneaker-product-hero/sneaker-product-hero",
+      "symbol": "SneakerProductHero",
+      "adapter": "toSneakerHeroFromCatalogue",
+      "adapterImport": "@/components/blocks/sneaker-product-hero/adapter",
+      "content": "@/components/generated/ProductContent",
+      "contentType": "@/lib/product-page#ProductPageContent",
+      "contentFile": "src/components/generated/ProductContent.tsx",
+      "page": "src/pages/GeneratedProduct.tsx",
+      "route": "/generated-product",
+      "stylesheet": "src/components/generated/product-page.css",
+      "inventory": "unknown",
+      "note": "The controller mounts this page-section itself with the typed adapter; the model authors only the surrounding content module.",
+      "state": "incompatible",
+      "reasons": [
+        "request does not match this component's domain (footwear, apparel)"
+      ],
+      "requiredAssets": 1
+    }
+  ],
+  "kept": [],
+  "rejected": [
+    {
+      "id": "block.sneaker-product-hero",
+      "reasons": [
+        "request does not match this component's domain (footwear, apparel)"
+      ]
+    }
+  ],
+  "degraded": []
+}

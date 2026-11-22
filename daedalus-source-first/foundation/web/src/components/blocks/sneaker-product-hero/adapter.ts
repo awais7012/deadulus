@@ -7,6 +7,7 @@
 //     schema, so colourways are separate rows, sizes/stock/ratings/reviews stay unsupported and the
 //     add-to-cart callback is local-only (no cart table).
 import type { Product } from "@/lib/contracts/products";
+import { isTestDataCategory } from "@/lib/catalogue-provenance";
 import type { SneakerProductHeroProps, SneakerVariant } from "./sneaker-product-hero";
 
 /** Capabilities the current MySQL schema cannot back for this component. */
@@ -127,7 +128,7 @@ function binding(rows: Product[], primary: Product, options: SneakerBindOptions,
   };
 }
 
-const isTestData = (product: Product) => /test data/i.test(product.description ?? "");
+const isTestData = (product: Product) => isTestDataCategory(product.category);
 
 /** Bind one specific row (used when a caller/pipeline names a product id). Rejected unless footwear-like. */
 export function toSneakerHero(product: Product, options: SneakerBindOptions = {}): SneakerResult {

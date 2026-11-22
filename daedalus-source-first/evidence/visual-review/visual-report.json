@@ -1,0 +1,64 @@
+{
+  "visualAcceptance": "FAILED",
+  "verdict": "FAILED",
+  "total": 19,
+  "of": 35,
+  "rubric": {
+    "imagery": {
+      "score": 0,
+      "of": 5
+    },
+    "colourHarmony": {
+      "score": 3,
+      "of": 5
+    },
+    "typography": {
+      "score": 3,
+      "of": 5
+    },
+    "hierarchy": {
+      "score": 3,
+      "of": 5
+    },
+    "sectionRhythm": {
+      "score": 3,
+      "of": 5
+    },
+    "responsive": {
+      "score": 5,
+      "of": 5
+    },
+    "contentAccuracy": {
+      "score": 2,
+      "of": 5
+    }
+  },
+  "issues": [
+    "imagery: 0 photographs, 7 placeholder assets on the customer page",
+    "colour: only 3 distinct surface colours",
+    "typography: h1 36px vs product title 30.72px, min text 11px",
+    "hierarchy: hero is 50% of a 1808px page",
+    "rhythm: 7 sections, 2 distinct paddings",
+    "content: unbacked claims (order now)"
+  ],
+  "screenshots": [
+    "visual-acceptance-375.png",
+    "visual-acceptance-768.png",
+    "visual-acceptance-1280.png"
+  ],
+  "measurements": {
+    "pageH": 1808,
+    "heroH": 900,
+    "titlePx": 30.72,
+    "h1Px": 36,
+    "minText": 11,
+    "fonts": [
+      "-apple-system",
+      "ui-sans-serif"
+    ],
+    "photos": 0,
+    "placeholders": 7,
+    "chromatic": 3
+  },
+  "thresholds": "PASSED requires imagery>=3, contentAccuracy>=4, responsive>=3 and total>=22"
+}

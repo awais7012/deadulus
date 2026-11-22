@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "note": "Typed visual-composition contract per component: what the component needs to look right, what a parent may not do to it, and which domains it may be composed for. Consumed by retrieval/planning and by the visual acceptance gate.",
+  "components": {
+    "block.sneaker-product-hero": {
+      "role": "page-section",
+      "layout": { "fillsViewport": true, "minHeightCss": "100svh", "fullBleed": true, "ownsOwnGrid": true, "anchorOfPage": true },
+      "constraints": {
+        "mustNotBeWrappedIn": ["max-w-*", "container", "container-shell", "mx-auto", "grid place-items-center", "overflow-hidden"],
+        "mustNotBeScaledBelow": 1,
+        "mustNotBeRestyledBy": ["snp-*"]
+      },
+      "requiredAssets": [
+        { "slot": "variants[].src", "kind": "product-photography", "aspectRatio": "16/9", "transparentBackground": true, "count": "one per colourway", "degradedIfMissing": true }
+      ],
+      "optionalAssets": [
+        { "slot": "variants[].gallery[]", "kind": "product-photography", "count": "3-7 framings", "degradedIfMissing": false }
+      ],
+      "typography": { "anchor": "display", "pageHeadingMustNotExceedProductTitle": true, "productTitleMinPx": 22, "minTextPx": 11 },
+      "colour": { "tokens": ["--color-foreground", "--color-background", "--color-muted-foreground"], "selfTintedBackdrop": true, "requiresPageChroma": true },
+      "customization": {
+        "allowed": ["copy props", "colourway rows", "price and currency"],
+        "forbidden": ["the snp-* class namespace", "structural wrappers", "invented sizes, stock, ratings or reviews", "hiding or relabelling component nodes"]
+      },
+      "responsive": { "containerQueries": true, "stackBelowPx": 760, "mobileOrder": ["eyebrow", "title", "stage", "buy", "description", "thumbs"] },
+      "interactions": ["colourway-swap", "per-option-repricing", "gallery", "loupe", "like", "add-to-cart-callback"],
+      "domainAssumptions": { "categories": ["footwear", "apparel"], "requestPattern": "footwear|shoe|sneaker|trainer|runner|apparel|garment", "productLine": "one product in colourways" },
+      "composition": { "adjacentTo": ["text-intro", "story", "details", "footer"], "notPreferredWith": ["product-grid", "card-grid"], "prefers": "few sections, generous space, no competing page heading" }
+    },
+    "block.product-detail": {
+      "role": "widget",
+      "layout": { "fillsViewport": false, "fullBleed": false, "ownsOwnGrid": true, "anchorOfPage": false },
+      "constraints": { "mustNotBeWrappedIn": ["overflow-hidden"], "mustNotBeScaledBelow": 1, "mustNotBeRestyledBy": [] },
+      "requiredAssets": [],
+      "optionalAssets": [{ "slot": "item.image", "kind": "product-photography", "degradedIfMissing": false }],
+      "typography": { "anchor": "section", "productTitleMinPx": 16, "minTextPx": 12 },
+      "colour": { "tokens": ["--background", "--foreground", "--border"], "selfTintedBackdrop": false, "requiresPageChroma": false },
+      "customization": { "allowed": ["item", "action"], "forbidden": ["invented prices", "unwired checkout"] },
+      "responsive": { "containerQueries": false, "stackBelowPx": 640, "mobileOrder": ["image", "title", "price", "action"] },
+      "interactions": ["open", "dismiss", "caller-action"],
+      "domainAssumptions": { "categories": ["any"], "requestPattern": ".", "productLine": "single item quick view" },
+      "composition": { "adjacentTo": ["product-grid", "catalogue"], "notPreferredWith": ["full-bleed-hero"] }
+    }
+  }
+}

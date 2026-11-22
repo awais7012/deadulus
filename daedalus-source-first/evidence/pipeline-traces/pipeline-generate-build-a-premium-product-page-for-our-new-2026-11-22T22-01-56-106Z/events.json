@@ -1,0 +1,1779 @@
+{
+  "run_id": "pipeline-generate-build-a-premium-product-page-for-our-new-2026-11-22T22-01-56-106Z",
+  "trace_id": "9b1439c8d8b0bc3f",
+  "started_at": "2026-11-22T22:01:56.107Z",
+  "events": [
+    {
+      "trace_id": "9b1439c8d8b0bc3f",
+      "span_id": "99515338-a168-4b",
+      "parent_span_id": null,
+      "name": "request.ingest",
+      "implementation": "pipeline.mjs (deterministic)",
+      "start": "2026-11-22T22:01:56.108Z",
+      "input": {
+        "request": "Build a premium product page for our new over-ear headphones with a large animated product hero, colour selection, pricing, details and responsive layout.",
+        "mode": "generate"
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "request": "Build a premium product page for our new over-ear headphones with a large animated product hero, colour selection, pricing, details and responsive layout.",
+        "sha256": "07fb3a6de6cbb3a4da6e0fc357f3294c6d60564d8ff82c015bb4bbee4d7ba76b",
+        "mode": "generate"
+      },
+      "end": "2026-11-22T22:01:56.109Z",
+      "duration_ms": 1
+    },
+    {
+      "trace_id": "9b1439c8d8b0bc3f",
+      "span_id": "800bc63c-8dd6-48",
+      "parent_span_id": null,
+      "name": "plan.deterministic",
+      "implementation": "deterministicPlan()",
+      "start": "2026-11-22T22:01:56.109Z",
+      "input": {
+        "request": "Build a premium product page for our new over-ear headphones with a large animated product hero, colour selection, pricing, details and responsive layout."
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "appType": "shop",
+        "pages": [
+          "product page"
+        ],
+        "features": [
+          "product hero",
+          "colourway selection",
+          "size selection",
+          "add to cart"
+        ],
+        "backend": [
+          "catalogue read API"
+        ],
+        "dataModels": [
+          "products"
+        ],
+        "visual": [
+          "responsive 375/768/1280",
+          "token-based palette",
+          "one h1 per page"
+        ],
+        "capabilities": [
+          {
+            "type": "nav",
+            "label": "site navigation",
+            "severity": "required"
+          },
+          {
+            "type": "product-hero",
+            "label": "product-hero",
+            "severity": "required"
+          },
+          {
+            "type": "cta",
+            "label": "animated call to action",
+            "severity": "required"
+          },
+          {
+            "type": "footer",
+            "label": "site footer",
+            "severity": "required"
+          }
+        ],
+        "missing": [
+          "nav",
+          "footer"
+        ]
+      },
+      "end": "2026-11-22T22:01:56.109Z",
+      "duration_ms": 0
+    },
+    {
+      "trace_id": "9b1439c8d8b0bc3f",
+      "span_id": "6f750048-7b29-4f",
+      "parent_span_id": "e14d8cff-16c1-40",
+      "name": "model.inference",
+      "implementation": "ollama /api/generate (raw ChatML)",
+      "model": "qwen2.5-coder:7b",
+      "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "parameters": {
+        "num_ctx": 6144,
+        "num_predict": 700,
+        "temperature": 0,
+        "seed": 1
+      },
+      "prompt_sha256": "83e0573aa63cec5bf0829167e4ac0a80572f7a9d3ce917f135bf668cf74e24a4",
+      "prompt": "<|im_start|>system\nYou are a product planner. Reply with ONE compact JSON object only, no prose, no markdown.\n<|im_end|>\n<|im_start|>user\nRequest: Build a premium product page for our new over-ear headphones with a large animated product hero, colour selection, pricing, details and responsive layout.\n\nReturn JSON with this exact shape:\n{\"appType\":\"restaurant|shop|community|publishing|messaging|dashboard|other\",\"pages\":[string],\"features\":[string],\"backend\":[string],\"dataModels\":[string],\"visual\":[string],\"capabilities\":[{\"type\":\"nav|hero|catalog|detail|cta|gallery|footer|feed|thread|votes|editor|articles|conversation|auth|moderation|metrics\",\"label\":string}],\"missing\":[string]}<|im_end|>\n<|im_start|>assistant\n",
+      "response_sha256": "030b79789cf1c5360f68571f38417a9f2f73fdcb6f01e7efbc7f2b9ae7d43e81",
+      "response": "{\n  \"appType\": \"shop\",\n  \"pages\": [\"home\", \"product\", \"about\", \"contact\"],\n  \"features\": [\"animated hero\", \"color selection\", \"pricing\", \"details\"],\n  \"backend\": \"CMS\",\n  \"dataModels\": [\"product\", \"user\", \"order\"],\n  \"visual\": \"premium design\",\n  \"capabilities\": [\n    {\"type\": \"hero\", \"label\": \"large animated product hero\"},\n    {\"type\": \"detail\", \"label\": \"product details and specifications\"},\n    {\"type\": \"gallery\", \"label\": \"color selection gallery\"},\n    {\"type\": \"cta\", \"label\": \"buy now button\"}\n  ],\n  \"missing\": []\n}",
+      "usage": {
+        "eval_count": 148,
+        "seconds": 21,
+        "done_reason": "stop"
+      },
+      "start": "2026-11-22T22:02:17.599Z",
+      "end": "2026-11-22T22:02:17.601Z",
+      "duration_ms": 0,
+      "status": "ok"
+    },
+    {
+      "trace_id": "9b1439c8d8b0bc3f",
+      "span_id": "e14d8cff-16c1-40",
+      "parent_span_id": null,
+      "name": "plan.model",
+      "implementation": "ollama /api/generate (bounded JSON plan, normalised + repaired)",
+      "start": "2026-11-22T22:01:56.109Z",
+      "input": {
+        "schema": "{\"appType\":\"restaurant|shop|community|publishing|messaging|dashboard|other\",\"pages\":[string],\"features\":[string],\"backend\":[string],\"dataModels\":[string],\"visual\":[string],\"capabilities\":[{\"type\":\"nav|hero|catalog|detail|cta|gallery|footer|feed|thread|votes|editor|articles|conversation|auth|moderation|metrics\",\"label\":string}],\"missing\":[string]}",
+        "maxAttempts": 2
+      },
+      "attributes": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "problems": [],
+            "accepted": true,
+            "eval_count": 148
+          }
+        ]
+      },
+      "error": null,
+      "status": "ok",
+      "output": {
+        "accepted": true,
+        "appType": "shop",
+        "capabilities": [
+          "hero",
+          "detail",
+          "gallery",
+          "cta"
+        ],
+        "attempts": [
+          {
+            "attempt": 1,
+            "problems": [],
+            "accepted": true,
+            "eval_count": 148
+          }
+        ]
+      },
+      "end": "2026-11-22T22:02:17.611Z",
+      "duration_ms": 21502
+    },
+    {
+      "trace_id": "9b1439c8d8b0bc3f",
+      "span_id": "851cb278-23f1-4b",
+      "parent_span_id": null,
+      "name": "plan.merge",
+      "implementation": "deterministic + validated model plan (union)",
+      "start": "2026-11-22T22:02:17.611Z",
+      "input": {
+        "deterministic": {
+          "appType": "shop",
+          "pages": [
+            "product page"
+          ],
+          "features": [
+            "product hero",
+            "colourway selection",
+            "size selection",
+            "add to cart"
+          ],
+          "backend": [
+            "catalogue read API"
+          ],
+          "dataModels": [
+            "products"
+          ],
+          "visual": [
+            "responsive 375/768/1280",
+            "token-based palette",
+            "one h1 per page"
+          ],
+          "capabilities": [
+            {
+              "type": "nav",
+              "label": "site navigation",
+              "severity": "required"
+            },
+            {
+              "type": "product-hero",
+              "label": "product-hero",
+              "severity": "required"
+            },
+            {
+              "type": "cta",
+              "label": "animated call to action",
+              "severity": "required"
+            },
+            {
+              "type": "footer",
+              "label": "site footer",
+              "severity": "required"
+            }
+          ],
+          "missing": [
+            "nav",
+            "footer"
+          ]
+        },
+        "model": {
+          "appType": "shop",
+          "pages": [
+            "home",
+            "product",
+            "about",
+            "contact"
+          ],
+          "features": [
+            "animated hero",
+            "color selection",
+            "pricing",
+            "details"
+          ],
+          "backend": [
+            "CMS"
+          ],
+          "dataModels": [
+            "product",
+            "user",
+            "order"
+          ],
+          "visual": [
+            "premium design"
+          ],
+          "capabilities": [
+            {
+              "type": "hero",
+              "label": "large animated product hero"
+            },
+            {
+              "type": "detail",
+              "label": "product details and specifications"
+            },
+            {
+              "type": "gallery",
+              "label": "color selection gallery"
+            },
+            {
+              "type": "cta",
+              "label": "buy now button"
+            }
+          ],
+          "missing": []
+        }
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "request": "Build a premium product page for our new over-ear headphones with a large animated product hero, colour selection, pricing, details and responsive layout.",
+        "appType": "shop",
+        "pages": [
+          "product page",
+          "home",
+          "product",
+          "about",
+          "contact"
+        ],
+        "features": [
+          "product hero",
+          "colourway selection",
+          "size selection",
+          "add to cart",
+          "animated hero",
+          "color selection",
+          "pricing",
+          "details"
+        ],
+        "backend": [
+          "catalogue read API",
+          "CMS"
+        ],
+        "dataModels": [
+          "products",
+          "product",
+          "user",
+          "order"
+        ],
+        "visual": [
+          "responsive 375/768/1280",
+          "token-based palette",
+          "one h1 per page",
+          "premium design"
+        ],
+        "capabilities": [
+          {
+            "type": "nav",
+            "label": "site navigation",
+            "severity": "required"
+          },
+          {
+            "type": "product-hero",
+            "label": "product-hero",
+            "severity": "required"
+          },
+          {
+            "type": "cta",
+            "label": "animated call to action",
+            "severity": "required"
+          },
+          {
+            "type": "footer",
+            "label": "site footer",
+            "severity": "required"
+          },
+          {
+            "type": "hero",
+            "label": "hero section",
+            "severity": "required"
+          },
+          {
+            "type": "detail",
+            "label": "product detail",
+            "severity": "required"
+          },
+          {
+            "type": "gallery",
+            "label": "image gallery",
+            "severity": "required"
+          }
+        ],
+        "missing": [
+          "nav",
+          "footer",
+          "hero"
+        ],
+        "sources": {
+          "appType": "qwen",
+          "capabilityTypes": "union(qwen,deterministic)"
+        }
+      },
+      "end": "2026-11-22T22:02:17.612Z",
+      "duration_ms": 1
+    },
+    {
+      "trace_id": "9b1439c8d8b0bc3f",
+      "span_id": "9b527f1a-9e2d-4c",
+      "parent_span_id": null,
+      "name": "retrieval.capabilities",
+      "implementation": "registry.mjs retrieve (MySQL) + calibrated CAPABILITY_SUPPORT policy",
+      "start": "2026-11-22T22:02:17.612Z",
+      "input": {
+        "capabilities": [
+          "nav",
+          "product-hero",
+          "cta",
+          "footer",
+          "hero",
+          "detail",
+          "gallery"
+        ],
+        "threshold": 2
+      },
+      "attributes": {
+        "capability.nav": {
+          "status": "NO_MATCH",
+          "chosen": null,
+          "candidates": 2,
+          "rejected": 2
+        },
+        "capability.product-hero": {
+          "status": "supported",
+          "chosen": "block.sneaker-product-hero",
+          "candidates": 11,
+          "rejected": 10
+        },
+        "capability.cta": {
+          "status": "supported",
+          "chosen": "block.magnetic-button",
+          "candidates": 8,
+          "rejected": 5
+        },
+        "capability.footer": {
+          "status": "NO_MATCH",
+          "chosen": null,
+          "candidates": 10,
+          "rejected": 10
+        },
+        "capability.hero": {
+          "status": "NO_MATCH",
+          "chosen": null,
+          "candidates": 11,
+          "rejected": 11
+        },
+        "capability.detail": {
+          "status": "supported",
+          "chosen": "block.product-detail",
+          "candidates": 10,
+          "rejected": 9
+        },
+        "capability.gallery": {
+          "status": "supported",
+          "chosen": "block.dish-orbit-carousel",
+          "candidates": 5,
+          "rejected": 4
+        }
+      },
+      "error": null,
+      "status": "ok",
+      "output": [
+        {
+          "type": "nav",
+          "query": "site navigation bar with links",
+          "status": "NO_MATCH",
+          "chosen": null,
+          "alternatives": [],
+          "rejected": [
+            {
+              "id": "block.glassy-dashboard",
+              "score": 5,
+              "reason": "no component in the registry declares \"nav\""
+            },
+            {
+              "id": "block.analytics-metrics",
+              "score": 4.54813688993454,
+              "reason": "no component in the registry declares \"nav\""
+            }
+          ],
+          "candidates": [
+            {
+              "id": "block.glassy-dashboard",
+              "score": 5
+            },
+            {
+              "id": "block.analytics-metrics",
+              "score": 4.54813688993454
+            }
+          ]
+        },
+        {
+          "type": "product-hero",
+          "query": "oversized product hero for one item with colourways size selection price and add to cart",
+          "status": "supported",
+          "chosen": {
+            "id": "block.sneaker-product-hero",
+            "score": 38.87530994415283,
+            "reasons": [
+              "IMPLEMENTS capability:add-to-cart-busy-done-states (cart)",
+              "IMPLEMENTS capability:floating-product-stage (product)",
+              "IMPLEMENTS capability:oversized-hero-typography (oversized, hero)",
+              "IMPLEMENTS capability:per-size-stock-and-sold-out (size)",
+              "IMPLEMENTS capability:toast-with-colour-and-size (size)",
+              "SUITABLE_FOR usecase:single-product storefront heroes (product)",
+              "name/summary (product, hero, oversized, product, hero, one, colourways, price, cart, size, one, product, hero)",
+              "MySQL full-text match"
+            ],
+            "contract": {
+              "symbol": "SneakerProductHero",
+              "importPath": "@/components/blocks/sneaker-product-hero/sneaker-product-hero",
+              "props": [
+                "variants: SneakerVariant[]",
+                "defaultVariant?: number | undefined",
+                "eyebrow?: string | undefined",
+                "title?: string | undefined",
+                "description?: string | undefined",
+                "sizes?: SneakerSize[] | undefined",
+                "price?: number | undefined",
+                "rating?: number | undefined",
+                "reviews?: number | undefined",
+                "currency?: string | undefined",
+                "lowStock?: number | undefined",
+                "toast?: string | undefined",
+                "likeColor?: string | undefined",
+                "onAddToCart?: ((info: { variant: SneakerVariant; size: string; price: number; }) => void) | undefined",
+                "onLikeChange?: ((liked: boolean) => void) | undefined",
+                "height?: string | number | undefined",
+                "className?: string | undefined",
+                "style?: React.CSSProperties | undefined"
+              ]
+            }
+          },
+          "alternatives": [],
+          "rejected": [
+            {
+              "id": "block.product-detail",
+              "score": 16.275299698114395,
+              "reason": "declares no \"product-hero\" capability"
+            },
+            {
+              "id": "block.product-catalogue",
+              "score": 8.410122752189636,
+              "reason": "declares no \"product-hero\" capability"
+            },
+            {
+              "id": "block.sushi-conveyor",
+              "score": 2.3952478170394897,
+              "reason": "declares no \"product-hero\" capability"
+            },
+            {
+              "id": "block.dish-orbit-carousel",
+              "score": 2.2696461379528046,
+              "reason": "declares no \"product-hero\" capability"
+            },
+            {
+              "id": "block.web-shot-button",
+              "score": 2.1348230689764023,
+              "reason": "declares no \"product-hero\" capability"
+            },
+            {
+              "id": "block.magnetic-button",
+              "score": 2,
+              "reason": "declares no \"product-hero\" capability"
+            },
+            {
+              "id": "block.analytics-metrics",
+              "score": 0.13482306897640228,
+              "reason": "declares no \"product-hero\" capability"
+            },
+            {
+              "id": "block.glassy-dashboard",
+              "score": 0.13482306897640228,
+              "reason": "declares no \"product-hero\" capability"
+            },
+            {
+              "id": "block.chat-thread",
+              "score": 0.06741153448820114,
+              "reason": "declares no \"product-hero\" capability"
+            },
+            {
+              "id": "block.send-button",
+              "score": 0.06741153448820114,
+              "reason": "declares no \"product-hero\" capability"
+            }
+          ],
+          "candidates": [
+            {
+              "id": "block.sneaker-product-hero",
+              "score": 38.87530994415283
+            },
+            {
+              "id": "block.product-detail",
+              "score": 16.275299698114395
+            },
+            {
+              "id": "block.product-catalogue",
+              "score": 8.410122752189636
+            },
+            {
+              "id": "block.sushi-conveyor",
+              "score": 2.3952478170394897
+            },
+            {
+              "id": "block.dish-orbit-carousel",
+              "score": 2.2696461379528046
+            },
+            {
+              "id": "block.web-shot-button",
+              "score": 2.1348230689764023
+            },
+            {
+              "id": "block.magnetic-button",
+              "score": 2
+            },
+            {
+              "id": "block.analytics-metrics",
+              "score": 0.13482306897640228
+            },
+            {
+              "id": "block.glassy-dashboard",
+              "score": 0.13482306897640228
+            },
+            {
+              "id": "block.chat-thread",
+              "score": 0.06741153448820114
+            },
+            {
+              "id": "block.send-button",
+              "score": 0.06741153448820114
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "query": "animated call to action button",
+          "status": "supported",
+          "chosen": {
+            "id": "block.magnetic-button",
+            "score": 22.10755132883787,
+            "reasons": [
+              "IMPLEMENTS capability:animated-call-to-action (animated, call, action)",
+              "SUITABLE_FOR usecase:animated primary action (animated, action)",
+              "SUITABLE_FOR usecase:landing hero call to action (call, action)",
+              "SUITABLE_FOR usecase:marketing button with emphasis (button)",
+              "name/summary (button, action, button)",
+              "MySQL full-text match"
+            ],
+            "contract": {
+              "symbol": "MagneticButton",
+              "importPath": "@/components/blocks/magnetic-button",
+              "props": [
+                "children: ReactNode",
+                "strength?: number | undefined",
+                "maxDistance?: number | undefined",
+                "className?: string | undefined",
+                "onClick?: (() => void) | undefined",
+                "disabled?: boolean | undefined"
+              ]
+            }
+          },
+          "alternatives": [
+            {
+              "id": "block.web-shot-button",
+              "score": 15.019127637147903,
+              "reasons": [
+                "IMPLEMENTS capability:animated-cta (animated)",
+                "IMPLEMENTS capability:glass-button (button)",
+                "SUITABLE_FOR usecase:glassmorphism interface action (action)",
+                "SUITABLE_FOR usecase:hero call to action (call, action)",
+                "SUITABLE_FOR usecase:waitlist or early-access button (button)",
+                "name/summary (button)",
+                "MySQL full-text match"
+              ],
+              "contract": {
+                "symbol": "WebShotButton",
+                "importPath": "@/components/blocks/web-shot-button/web-shot-button",
+                "props": [
+                  "size?: \"md\" | \"lg\" | undefined",
+                  "color?: string | undefined",
+                  "reach?: number | undefined",
+                  "threads?: number | undefined",
+                  "disabled?: boolean | undefined",
+                  "form?: string | undefined",
+                  "formAction?: string | ((formData: FormData) => void | Promise<void>) | undefined",
+                  "formEncType?: string | undefined",
+                  "formMethod?: string | undefined",
+                  "formNoValidate?: boolean | undefined",
+                  "formTarget?: string | undefined",
+                  "name?: string | undefined",
+                  "type?: \"reset\" | \"submit\" | \"button\" | undefined",
+                  "value?: string | number | readonly string[] | undefined",
+                  "defaultChecked?: boolean | undefined",
+                  "defaultValue?: string | number | readonly string[] | undefined",
+                  "suppressContentEditableWarning?: boolean | undefined",
+                  "suppressHydrationWarning?: boolean | undefined",
+                  "accessKey?: string | undefined",
+                  "autoCapitalize?: (string & {}) | \"none\" | \"off\" | \"on\" | \"sentences\" | \"words\" | \"characters\" | undefined",
+                  "autoFocus?: boolean | undefined",
+                  "className?: string | undefined",
+                  "contentEditable?: (boolean | \"true\" | \"false\") | \"inherit\" | \"plaintext-only\" | undefined",
+                  "contextMenu?: string | undefined",
+                  "dir?: string | undefined",
+                  "draggable?: (boolean | \"true\" | \"false\") | undefined",
+                  "enterKeyHint?: \"search\" | \"next\" | \"enter\" | \"done\" | \"go\" | \"previous\" | \"send\" | undefined",
+                  "hidden?: boolean | undefined",
+                  "id?: string | undefined",
+                  "lang?: string | undefined",
+                  "nonce?: string | undefined",
+                  "slot?: string | undefined",
+                  "spellCheck?: (boolean | \"true\" | \"false\") | undefined",
+                  "style?: React.CSSProperties | undefined",
+                  "tabIndex?: number | undefined",
+                  "title?: string | undefined",
+                  "translate?: \"yes\" | \"no\" | undefined",
+                  "radioGroup?: string | undefined",
+                  "role?: React.AriaRole | undefined",
+                  "about?: string | undefined",
+                  "content?: string | undefined",
+                  "datatype?: string | undefined",
+                  "inlist?: any",
+                  "prefix?: string | undefined",
+                  "property?: string | undefined",
+                  "rel?: string | undefined",
+                  "resource?: string | undefined",
+                  "rev?: string | undefined",
+                  "typeof?: string | undefined",
+                  "vocab?: string | undefined"
+                ]
+              }
+            },
+            {
+              "id": "block.send-button",
+              "score": 6.157719746232033,
+              "reasons": [
+                "IMPLEMENTS capability:animated-submit (animated)",
+                "name/summary (animated, button, animated)",
+                "MySQL full-text match"
+              ],
+              "contract": {
+                "symbol": "SendButton",
+                "importPath": "@/components/blocks/send-button/send-button",
+                "props": [
+                  "state: SendState",
+                  "disabled?: boolean | undefined",
+                  "labels?: Partial<Record<SendState, string>> | undefined"
+                ]
+              }
+            }
+          ],
+          "rejected": [
+            {
+              "id": "block.sushi-conveyor",
+              "score": 4.069296054542065,
+              "reason": "declares no \"cta\" capability"
+            },
+            {
+              "id": "block.chat-thread",
+              "score": 1.0692960545420647,
+              "reason": "declares no \"cta\" capability"
+            },
+            {
+              "id": "block.product-catalogue",
+              "score": 1.0692960545420647,
+              "reason": "declares no \"cta\" capability"
+            },
+            {
+              "id": "block.product-detail",
+              "score": 1.0692960545420647,
+              "reason": "declares no \"cta\" capability"
+            },
+            {
+              "id": "block.sneaker-product-hero",
+              "score": 1.0191276371479034,
+              "reason": "declares no \"cta\" capability"
+            }
+          ],
+          "candidates": [
+            {
+              "id": "block.magnetic-button",
+              "score": 22.10755132883787
+            },
+            {
+              "id": "block.web-shot-button",
+              "score": 15.019127637147903
+            },
+            {
+              "id": "block.send-button",
+              "score": 6.157719746232033
+            },
+            {
+              "id": "block.sushi-conveyor",
+              "score": 4.069296054542065
+            },
+            {
+              "id": "block.chat-thread",
+              "score": 1.0692960545420647
+            },
+            {
+              "id": "block.product-catalogue",
+              "score": 1.0692960545420647
+            },
+            {
+              "id": "block.product-detail",
+              "score": 1.0692960545420647
+            },
+            {
+              "id": "block.sneaker-product-hero",
+              "score": 1.0191276371479034
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "query": "site footer with columns links and legal",
+          "status": "NO_MATCH",
+          "chosen": null,
+          "alternatives": [],
+          "rejected": [
+            {
+              "id": "block.sneaker-product-hero",
+              "score": 0.4718807339668274,
+              "reason": "no component in the registry declares \"footer\""
+            },
+            {
+              "id": "block.dish-orbit-carousel",
+              "score": 0.26964613795280457,
+              "reason": "no component in the registry declares \"footer\""
+            },
+            {
+              "id": "block.product-catalogue",
+              "score": 0.20223459601402283,
+              "reason": "no component in the registry declares \"footer\""
+            },
+            {
+              "id": "block.sushi-conveyor",
+              "score": 0.20223459601402283,
+              "reason": "no component in the registry declares \"footer\""
+            },
+            {
+              "id": "block.analytics-metrics",
+              "score": 0.13482306897640228,
+              "reason": "no component in the registry declares \"footer\""
+            },
+            {
+              "id": "block.glassy-dashboard",
+              "score": 0.13482306897640228,
+              "reason": "no component in the registry declares \"footer\""
+            },
+            {
+              "id": "block.web-shot-button",
+              "score": 0.13482306897640228,
+              "reason": "no component in the registry declares \"footer\""
+            },
+            {
+              "id": "block.chat-thread",
+              "score": 0.06741153448820114,
+              "reason": "no component in the registry declares \"footer\""
+            },
+            {
+              "id": "block.product-detail",
+              "score": 0.06741153448820114,
+              "reason": "no component in the registry declares \"footer\""
+            },
+            {
+              "id": "block.send-button",
+              "score": 0.06741153448820114,
+              "reason": "no component in the registry declares \"footer\""
+            }
+          ],
+          "candidates": [
+            {
+              "id": "block.sneaker-product-hero",
+              "score": 0.4718807339668274
+            },
+            {
+              "id": "block.dish-orbit-carousel",
+              "score": 0.26964613795280457
+            },
+            {
+              "id": "block.product-catalogue",
+              "score": 0.20223459601402283
+            },
+            {
+              "id": "block.sushi-conveyor",
+              "score": 0.20223459601402283
+            },
+            {
+              "id": "block.analytics-metrics",
+              "score": 0.13482306897640228
+            },
+            {
+              "id": "block.glassy-dashboard",
+              "score": 0.13482306897640228
+            },
+            {
+              "id": "block.web-shot-button",
+              "score": 0.13482306897640228
+            },
+            {
+              "id": "block.chat-thread",
+              "score": 0.06741153448820114
+            },
+            {
+              "id": "block.product-detail",
+              "score": 0.06741153448820114
+            },
+            {
+              "id": "block.send-button",
+              "score": 0.06741153448820114
+            }
+          ]
+        },
+        {
+          "type": "hero",
+          "query": "hero section with headline copy and imagery",
+          "status": "NO_MATCH",
+          "chosen": null,
+          "alternatives": [],
+          "rejected": [
+            {
+              "id": "block.sneaker-product-hero",
+              "score": 9.664428234100342,
+              "reason": "no component in the registry declares \"hero\""
+            },
+            {
+              "id": "block.dish-orbit-carousel",
+              "score": 2.2696461379528046,
+              "reason": "no component in the registry declares \"hero\""
+            },
+            {
+              "id": "block.web-shot-button",
+              "score": 2.1348230689764023,
+              "reason": "no component in the registry declares \"hero\""
+            },
+            {
+              "id": "block.magnetic-button",
+              "score": 2,
+              "reason": "no component in the registry declares \"hero\""
+            },
+            {
+              "id": "block.product-catalogue",
+              "score": 0.20223459601402283,
+              "reason": "no component in the registry declares \"hero\""
+            },
+            {
+              "id": "block.sushi-conveyor",
+              "score": 0.20223459601402283,
+              "reason": "no component in the registry declares \"hero\""
+            },
+            {
+              "id": "block.analytics-metrics",
+              "score": 0.13482306897640228,
+              "reason": "no component in the registry declares \"hero\""
+            },
+            {
+              "id": "block.glassy-dashboard",
+              "score": 0.13482306897640228,
+              "reason": "no component in the registry declares \"hero\""
+            },
+            {
+              "id": "block.chat-thread",
+              "score": 0.06741153448820114,
+              "reason": "no component in the registry declares \"hero\""
+            },
+            {
+              "id": "block.product-detail",
+              "score": 0.06741153448820114,
+              "reason": "no component in the registry declares \"hero\""
+            },
+            {
+              "id": "block.send-button",
+              "score": 0.06741153448820114,
+              "reason": "no component in the registry declares \"hero\""
+            }
+          ],
+          "candidates": [
+            {
+              "id": "block.sneaker-product-hero",
+              "score": 9.664428234100342
+            },
+            {
+              "id": "block.dish-orbit-carousel",
+              "score": 2.2696461379528046
+            },
+            {
+              "id": "block.web-shot-button",
+              "score": 2.1348230689764023
+            },
+            {
+              "id": "block.magnetic-button",
+              "score": 2
+            },
+            {
+              "id": "block.product-catalogue",
+              "score": 0.20223459601402283
+            },
+            {
+              "id": "block.sushi-conveyor",
+              "score": 0.20223459601402283
+            },
+            {
+              "id": "block.analytics-metrics",
+              "score": 0.13482306897640228
+            },
+            {
+              "id": "block.glassy-dashboard",
+              "score": 0.13482306897640228
+            },
+            {
+              "id": "block.chat-thread",
+              "score": 0.06741153448820114
+            },
+            {
+              "id": "block.product-detail",
+              "score": 0.06741153448820114
+            },
+            {
+              "id": "block.send-button",
+              "score": 0.06741153448820114
+            }
+          ]
+        },
+        {
+          "type": "detail",
+          "query": "product detail dialog for one item with price and add to cart",
+          "status": "supported",
+          "chosen": {
+            "id": "block.product-detail",
+            "score": 18.661326110363007,
+            "reasons": [
+              "IMPLEMENTS capability:inspect-catalogue-item (item)",
+              "IMPLEMENTS capability:product-details (product)",
+              "IMPLEMENTS capability:product-quick-view (product)",
+              "SUITABLE_FOR usecase:cosmetics product details (product)",
+              "SUITABLE_FOR usecase:restaurant menu item (item)",
+              "name/summary (product, detail, dialog, product, price)",
+              "MySQL full-text match"
+            ],
+            "contract": {
+              "symbol": "ProductDetail",
+              "importPath": "@/components/blocks/product-detail/product-detail",
+              "props": [
+                "item: DetailItem | null",
+                "onDismiss: () => void",
+                "action?: { label: string; onActivate: (item: DetailItem) => void; } | undefined"
+              ]
+            }
+          },
+          "alternatives": [],
+          "rejected": [
+            {
+              "id": "block.sneaker-product-hero",
+              "score": 20.779502153396606,
+              "reason": "declares no \"detail\" capability"
+            },
+            {
+              "id": "block.product-catalogue",
+              "score": 8.410122752189636,
+              "reason": "declares no \"detail\" capability"
+            },
+            {
+              "id": "block.sushi-conveyor",
+              "score": 6.588261008262634,
+              "reason": "declares no \"detail\" capability"
+            },
+            {
+              "id": "block.glassy-dashboard",
+              "score": 6.134823068976402,
+              "reason": "declares no \"detail\" capability"
+            },
+            {
+              "id": "block.dish-orbit-carousel",
+              "score": 3.2696461379528046,
+              "reason": "declares no \"detail\" capability"
+            },
+            {
+              "id": "block.analytics-metrics",
+              "score": 0.13482306897640228,
+              "reason": "declares no \"detail\" capability"
+            },
+            {
+              "id": "block.web-shot-button",
+              "score": 0.13482306897640228,
+              "reason": "declares no \"detail\" capability"
+            },
+            {
+              "id": "block.chat-thread",
+              "score": 0.06741153448820114,
+              "reason": "declares no \"detail\" capability"
+            },
+            {
+              "id": "block.send-button",
+              "score": 0.06741153448820114,
+              "reason": "declares no \"detail\" capability"
+            }
+          ],
+          "candidates": [
+            {
+              "id": "block.sneaker-product-hero",
+              "score": 20.779502153396606
+            },
+            {
+              "id": "block.product-detail",
+              "score": 18.661326110363007
+            },
+            {
+              "id": "block.product-catalogue",
+              "score": 8.410122752189636
+            },
+            {
+              "id": "block.sushi-conveyor",
+              "score": 6.588261008262634
+            },
+            {
+              "id": "block.glassy-dashboard",
+              "score": 6.134823068976402
+            },
+            {
+              "id": "block.dish-orbit-carousel",
+              "score": 3.2696461379528046
+            },
+            {
+              "id": "block.analytics-metrics",
+              "score": 0.13482306897640228
+            },
+            {
+              "id": "block.web-shot-button",
+              "score": 0.13482306897640228
+            },
+            {
+              "id": "block.chat-thread",
+              "score": 0.06741153448820114
+            },
+            {
+              "id": "block.send-button",
+              "score": 0.06741153448820114
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "query": "image gallery showcase carousel of items",
+          "status": "supported",
+          "chosen": {
+            "id": "block.dish-orbit-carousel",
+            "score": 2.386026442050934,
+            "reasons": [
+              "name/summary (carousel, carousel)",
+              "MySQL full-text match"
+            ],
+            "contract": {
+              "symbol": "DishOrbitCarousel",
+              "importPath": "@/components/blocks/dish-orbit-carousel/dish-orbit-carousel",
+              "props": [
+                "dishes: Dish[]",
+                "height?: string | undefined",
+                "backdrop?: string | undefined",
+                "loop?: boolean | undefined",
+                "fontSrc?: string | null | undefined",
+                "onPlay?: ((dish: Dish, index: number) => void) | undefined",
+                "onOrder?: ((dish: Dish, index: number) => void) | undefined",
+                "onChange?: ((index: number) => void) | undefined",
+                "className?: string | undefined"
+              ]
+            }
+          },
+          "alternatives": [],
+          "rejected": [
+            {
+              "id": "block.sneaker-product-hero",
+              "score": 7.54813688993454,
+              "reason": "declares no \"gallery\" capability"
+            },
+            {
+              "id": "block.product-catalogue",
+              "score": 5,
+              "reason": "declares no \"gallery\" capability"
+            },
+            {
+              "id": "block.sushi-conveyor",
+              "score": 3.193013221025467,
+              "reason": "declares no \"gallery\" capability"
+            },
+            {
+              "id": "block.product-detail",
+              "score": 1.5481368899345398,
+              "reason": "declares no \"gallery\" capability"
+            }
+          ],
+          "candidates": [
+            {
+              "id": "block.sneaker-product-hero",
+              "score": 7.54813688993454
+            },
+            {
+              "id": "block.product-catalogue",
+              "score": 5
+            },
+            {
+              "id": "block.sushi-conveyor",
+              "score": 3.193013221025467
+            },
+            {
+              "id": "block.dish-orbit-carousel",
+              "score": 2.386026442050934
+            },
+            {
+              "id": "block.product-detail",
+              "score": 1.5481368899345398
+            }
+          ]
+        }
+      ],
+      "end": "2026-11-22T22:02:18.536Z",
+      "duration_ms": 924
+    },
+    {
+      "trace_id": "9b1439c8d8b0bc3f",
+      "span_id": "c589ccfa-4729-4b",
+      "parent_span_id": null,
+      "name": "composition.roles",
+      "implementation": "composition-roles.mjs (typed role contract, registry-driven)",
+      "start": "2026-11-22T22:02:18.536Z",
+      "input": {
+        "active": "registry/active"
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "roles": {
+          "block.analytics-metrics": {
+            "role": "widget",
+            "fillsViewport": false
+          },
+          "block.chat-thread": {
+            "role": "widget",
+            "fillsViewport": false
+          },
+          "block.dish-orbit-carousel": {
+            "role": "page-section",
+            "fillsViewport": true,
+            "note": "Pins the document scroll and fills a viewport."
+          },
+          "block.glassy-dashboard": {
+            "role": "application-shell",
+            "fillsViewport": true,
+            "note": "Owns the full-page frame (toolbar, docks, stage). It does not need page chrome such as a hero, nav bar or footer."
+          },
+          "block.magnetic-button": {
+            "role": "widget",
+            "fillsViewport": false
+          },
+          "block.product-catalogue": {
+            "role": "widget",
+            "fillsViewport": false
+          },
+          "block.product-detail": {
+            "role": "widget",
+            "fillsViewport": false
+          },
+          "block.send-button": {
+            "role": "widget",
+            "fillsViewport": false
+          },
+          "block.sneaker-product-hero": {
+            "role": "page-section",
+            "fillsViewport": true,
+            "note": "A 100svh product-detail hero that owns its own full-height layout; it needs a page around it but no extra chrome.",
+            "mount": {
+              "capability": "product-hero",
+              "role": "page-section",
+              "component": "@/components/blocks/sneaker-product-hero/sneaker-product-hero",
+              "symbol": "SneakerProductHero",
+              "adapter": "toSneakerHeroFromCatalogue",
+              "adapterImport": "@/components/blocks/sneaker-product-hero/adapter",
+              "content": "@/components/generated/ProductContent",
+              "contentType": "@/lib/product-page#ProductPageContent",
+              "contentFile": "src/components/generated/ProductContent.tsx",
+              "page": "src/pages/GeneratedProduct.tsx",
+              "route": "/generated-product",
+              "stylesheet": "src/components/generated/product-page.css",
+              "inventory": "unknown",
+              "note": "The controller mounts this page-section itself with the typed adapter; the model authors only the surrounding content module."
+            }
+          },
+          "block.sushi-conveyor": {
+            "role": "page-section",
+            "fillsViewport": false
+          },
+          "block.web-shot-button": {
+            "role": "widget",
+            "fillsViewport": false
+          }
+        },
+        "selectedRoles": [
+          {
+            "id": "block.sneaker-product-hero",
+            "role": "page-section",
+            "fillsViewport": true
+          },
+          {
+            "id": "block.magnetic-button",
+            "role": "widget",
+            "fillsViewport": false
+          },
+          {
+            "id": "block.product-detail",
+            "role": "widget",
+            "fillsViewport": false
+          },
+          {
+            "id": "block.dish-orbit-carousel",
+            "role": "page-section",
+            "fillsViewport": true
+          }
+        ],
+        "shells": [],
+        "suppressedChrome": []
+      },
+      "end": "2026-11-22T22:02:18.537Z",
+      "duration_ms": 1
+    },
+    {
+      "trace_id": "9b1439c8d8b0bc3f",
+      "span_id": "bcbaf6ae-9a2e-42",
+      "parent_span_id": null,
+      "name": "source.packages",
+      "implementation": "sourcePackage() over compiler contracts (token-budgeted)",
+      "start": "2026-11-22T22:02:18.537Z",
+      "input": {
+        "selected": [
+          "block.sneaker-product-hero",
+          "block.magnetic-button",
+          "block.product-detail",
+          "block.dish-orbit-carousel"
+        ]
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": [
+        {
+          "id": "block.sneaker-product-hero",
+          "version": "1.1.0",
+          "sourceKind": "release",
+          "canonicalSha256": "6b6a9341bc6d5dae4184f00eceee00156af81e79e8abd9735a13804af8bbf2c2",
+          "budgetTokens": "[redacted]",
+          "usedTokens": "[redacted]",
+          "included": [
+            {
+              "key": "import",
+              "text": "import { SneakerProductHero } from \"@/components/blocks/sneaker-product-hero/sneaker-product-hero\";",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "props",
+              "text": "variants: SneakerVariant[]\ndefaultVariant?: number | undefined\neyebrow?: string | undefined\ntitle?: string | undefined\ndescription?: string | undefined\nsizes?: SneakerSize[] | undefined\nprice?: number | undefined\nrating?: number | undefined\nreviews?: number | undefined\ncurrency?: string | undefined\nlowStock?: number | undefined\ntoast?: string | undefined\nlikeColor?: string | undefined\nonAddToCart?: ((info: { variant: SneakerVariant; size: string; price: number; }) => void) | undefined\nonLikeChange?: ((liked: boolean) => void) | undefined\nheight?: string | number | undefined\nclassName?: string | undefined\nstyle?: React.CSSProperties | undefined",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "declarations",
+              "text": "src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#StockBySize\nexport type StockBySize = { [size: string]: number }\n\nsrc/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerView\nexport type SneakerView = {\n  src: string\n  /** Shown in the gallery, e.g. \"Heel\". */\n  label?: string\n  /** Point to zoom on, as fractions of the image (0–1). Default the centre. */\n  focus?: [number, number]\n  /** 1 shows the whole image. Default 1. */\n  zoom?: number\n  /** Mirror it, for the other side of the shoe. */\n  mirror?: boolean\n}\n\nsrc/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerVariant\nexport type SneakerVariant = {\n  /** Colour name: the swatch label, the alt text and the word behind the shoe. */\n  name: string\n  /** Any CSS colour for the swatch. */\n  swatch: string\n  /** The backdrop's tint for this colourway. Defaults to `swatch`. */\n  tint?: string\n  /** The shoe in side profile, toe to the left, on a transparent background. */\n  src: string\n  /**\n   * Every photo of this colourway. The first three are the thumbnails, the rest\n   * are counted on the \"+N\" chip. Defaults to seven framings of `src`.\n   */\n  gallery?: SneakerView[]\n  /** Size labels this colourway is sold out in. */\n  soldOut?: string[]\n  /** Stock per size label for this colourway; overrides the size's own. */\n  stock?: StockBySize\n}\n\nsrc/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerSize\nexport type SneakerSize = {\n  label: string\n  soldOut?: boolean\n  /** Price in this size. Defaults to the `price` prop. */\n  price?: number\n  /** Stars out of five, fractions allowed. Defaults to the `rating` prop. */\n  rating?: number\n  /** Number of reviews. Defaults to the `reviews` prop. */\n  reviews?: number\n  /** Pairs left. 0 means sold out. */\n  stock?: number\n}",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "deps",
+              "text": "gsap@3.15.1, react@19.2.0",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "capabilities",
+              "text": "oversized-hero-typography, floating-product-stage, colourway-swap-animation, per-size-stock-and-sold-out, thumbnail-strip-and-gallery-viewer, gallery-zoom, hold-to-loupe, pointer-tilt-and-sheen, idle-float, like-burst-and-pill, add-to-cart-busy-done-states, toast-with-colour-and-size, reduced-motion-aware, typed-callbacks, per-option-repricing-count-up",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "limitations",
+              "text": "Self-contained styling: the block ships its own <style> and reads only --color-foreground, --color-background and --color-muted-foreground. `variants` is required and models one product line; a non-footwear row is rejected by isSneakerCompatible() rather than rendered as a shoe. Sizes, per-size prices, stock, ratings and reviews have no columns in the schema: the live page passes none of them and ",
+              "tokens": "[redacted]"
+            }
+          ],
+          "omitted": [
+            "example"
+          ],
+          "text": "# import\nimport { SneakerProductHero } from \"@/components/blocks/sneaker-product-hero/sneaker-product-hero\";\n\n# props\nvariants: SneakerVariant[]\ndefaultVariant?: number | undefined\neyebrow?: string | undefined\ntitle?: string | undefined\ndescription?: string | undefined\nsizes?: SneakerSize[] | undefined\nprice?: number | undefined\nrating?: number | undefined\nreviews?: number | undefined\ncurrency?: string | undefined\nlowStock?: number | undefined\ntoast?: string | undefined\nlikeColor?: string | undefined\nonAddToCart?: ((info: { variant: SneakerVariant; size: string; price: number; }) => void) | undefined\nonLikeChange?: ((liked: boolean) => void) | undefined\nheight?: string | number | undefined\nclassName?: string | undefined\nstyle?: React.CSSProperties | undefined\n\n# declarations\nsrc/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#StockBySize\nexport type StockBySize = { [size: string]: number }\n\nsrc/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerView\nexport type SneakerView = {\n  src: string\n  /** Shown in the gallery, e.g. \"Heel\". */\n  label?: string\n  /** Point to zoom on, as fractions of the image (0–1). Default the centre. */\n  focus?: [number, number]\n  /** 1 shows the whole image. Default 1. */\n  zoom?: number\n  /** Mirror it, for the other side of the shoe. */\n  mirror?: boolean\n}\n\nsrc/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerVariant\nexport type SneakerVariant = {\n  /** Colour name: the swatch label, the alt text and the word behind the shoe. */\n  name: string\n  /** Any CSS colour for the swatch. */\n  swatch: string\n  /** The backdrop's tint for this colourway. Defaults to `swatch`. */\n  tint?: string\n  /** The shoe in side profile, toe to the left, on a transparent background. */\n  src: string\n  /**\n   * Every photo of this colourway. The first three are the thumbnails, the rest\n   * are counted on the \"+N\" chip. Defaults to seven framings of `src`.\n   */\n  gallery?: SneakerView[]\n  /** Size labels this colourway is sold out in. */\n  soldOut?: string[]\n  /** Stock per size label for this colourway; overrides the size's own. */\n  stock?: StockBySize\n}\n\nsrc/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerSize\nexport type SneakerSize = {\n  label: string\n  soldOut?: boolean\n  /** Price in this size. Defaults to the `price` prop. */\n  price?: number\n  /** Stars out of five, fractions allowed. Defaults to the `rating` prop. */\n  rating?: number\n  /** Number of reviews. Defaults to the `reviews` prop. */\n  reviews?: number\n  /** Pairs left. 0 means sold out. */\n  stock?: number\n}\n\n# deps\ngsap@3.15.1, react@19.2.0\n\n# capabilities\noversized-hero-typography, floating-product-stage, colourway-swap-animation, per-size-stock-and-sold-out, thumbnail-strip-and-gallery-viewer, gallery-zoom, hold-to-loupe, pointer-tilt-and-sheen, idle-float, like-burst-and-pill, add-to-cart-busy-done-states, toast-with-colour-and-size, reduced-motion-aware, typed-callbacks, per-option-repricing-count-up\n\n# limitations\nSelf-contained styling: the block ships its own <style> and reads only --color-foreground, --color-background and --color-muted-foreground. `variants` is required and models one product line; a non-footwear row is rejected by isSneakerCompatible() rather than rendered as a shoe. Sizes, per-size prices, stock, ratings and reviews have no columns in the schema: the live page passes none of them and ",
+          "safeCustomization": "props and slots only; never edit the canonical source, never wrap it in a container that changes its width/spacing"
+        },
+        {
+          "id": "block.magnetic-button",
+          "version": "gate-c",
+          "sourceKind": "contract",
+          "canonicalSha256": null,
+          "budgetTokens": "[redacted]",
+          "usedTokens": "[redacted]",
+          "included": [
+            {
+              "key": "import",
+              "text": "import { MagneticButton } from \"@/components/blocks/magnetic-button\";",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "props",
+              "text": "children: ReactNode\nstrength?: number | undefined\nmaxDistance?: number | undefined\nclassName?: string | undefined\nonClick?: (() => void) | undefined\ndisabled?: boolean | undefined",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "declarations",
+              "text": "",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "deps",
+              "text": "clsx@2.1.1, framer-motion@14.14.0, react@19.2.0, tailwind-merge@3.5.0",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "capabilities",
+              "text": "",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "limitations",
+              "text": "",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "example",
+              "text": "import { MagneticButton } from \"@/components/blocks/magnetic-button\";\nexport function CallToAction({ open }: { open: () => void }) {\n  return <MagneticButton maxDistance={24} strength={0.6} onClick={open}>Explore the collection</MagneticButton>;\n}\n",
+              "tokens": "[redacted]"
+            }
+          ],
+          "omitted": [],
+          "text": "# import\nimport { MagneticButton } from \"@/components/blocks/magnetic-button\";\n\n# props\nchildren: ReactNode\nstrength?: number | undefined\nmaxDistance?: number | undefined\nclassName?: string | undefined\nonClick?: (() => void) | undefined\ndisabled?: boolean | undefined\n\n# declarations\n\n\n# deps\nclsx@2.1.1, framer-motion@14.14.0, react@19.2.0, tailwind-merge@3.5.0\n\n# capabilities\n\n\n# limitations\n\n\n# example\nimport { MagneticButton } from \"@/components/blocks/magnetic-button\";\nexport function CallToAction({ open }: { open: () => void }) {\n  return <MagneticButton maxDistance={24} strength={0.6} onClick={open}>Explore the collection</MagneticButton>;\n}\n",
+          "safeCustomization": "props and slots only; never edit the canonical source, never wrap it in a container that changes its width/spacing"
+        },
+        {
+          "id": "block.product-detail",
+          "version": "1.0.0",
+          "sourceKind": "release",
+          "canonicalSha256": "c3274a13ba944c737e0a6dbfc8d9a1ee0b27238fd1306d244072ae89fcf4f811",
+          "budgetTokens": "[redacted]",
+          "usedTokens": "[redacted]",
+          "included": [
+            {
+              "key": "import",
+              "text": "import { ProductDetail } from \"@/components/blocks/product-detail/product-detail\";",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "props",
+              "text": "item: DetailItem | null\nonDismiss: () => void\naction?: { label: string; onActivate: (item: DetailItem) => void; } | undefined",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "declarations",
+              "text": "src/components/blocks/product-detail/product-detail.tsx#DetailItem\nexport interface DetailItem {\n  id: string | number;\n  title: string;\n  description?: string;\n  category?: string;\n  image?: string;\n  priceLabel: string;\n}",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "deps",
+              "text": "@radix-ui/react-dialog@1.1.15, @radix-ui/react-slot@1.2.4, class-variance-authority@0.7.1, clsx@2.1.1, lucide-react@0.575.0, react@19.2.0, tailwind-merge@3.5.0",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "capabilities",
+              "text": "product-quick-view, inspect-catalogue-item, product-details",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "limitations",
+              "text": "Read-only reference integration. Rendering a caller action does not persist a cart.",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "example",
+              "text": "import { ProductDetail } from \"@/components/blocks/product-detail/product-detail\";\nimport { toDetailItem } from \"@/components/blocks/product-detail/adapter\";\nimport type { Product } from \"@/lib/contracts/products\";\n\nexport function QuickView({ product, close }: { product: Product | null; close: () => void }) {\n  return <ProductDetail item={product && toDetailItem(product)} onDismiss={close} />;\n}\n",
+              "tokens": "[redacted]"
+            }
+          ],
+          "omitted": [],
+          "text": "# import\nimport { ProductDetail } from \"@/components/blocks/product-detail/product-detail\";\n\n# props\nitem: DetailItem | null\nonDismiss: () => void\naction?: { label: string; onActivate: (item: DetailItem) => void; } | undefined\n\n# declarations\nsrc/components/blocks/product-detail/product-detail.tsx#DetailItem\nexport interface DetailItem {\n  id: string | number;\n  title: string;\n  description?: string;\n  category?: string;\n  image?: string;\n  priceLabel: string;\n}\n\n# deps\n@radix-ui/react-dialog@1.1.15, @radix-ui/react-slot@1.2.4, class-variance-authority@0.7.1, clsx@2.1.1, lucide-react@0.575.0, react@19.2.0, tailwind-merge@3.5.0\n\n# capabilities\nproduct-quick-view, inspect-catalogue-item, product-details\n\n# limitations\nRead-only reference integration. Rendering a caller action does not persist a cart.\n\n# example\nimport { ProductDetail } from \"@/components/blocks/product-detail/product-detail\";\nimport { toDetailItem } from \"@/components/blocks/product-detail/adapter\";\nimport type { Product } from \"@/lib/contracts/products\";\n\nexport function QuickView({ product, close }: { product: Product | null; close: () => void }) {\n  return <ProductDetail item={product && toDetailItem(product)} onDismiss={close} />;\n}\n",
+          "safeCustomization": "props and slots only; never edit the canonical source, never wrap it in a container that changes its width/spacing"
+        },
+        {
+          "id": "block.dish-orbit-carousel",
+          "version": "1.0.0",
+          "sourceKind": "release",
+          "canonicalSha256": "32d577e4adb1bb898ecf1e6d241cb341f7551b752f9a3db4ae08ef6d30c0ab97",
+          "budgetTokens": "[redacted]",
+          "usedTokens": "[redacted]",
+          "included": [
+            {
+              "key": "import",
+              "text": "import { DishOrbitCarousel } from \"@/components/blocks/dish-orbit-carousel/dish-orbit-carousel\";",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "props",
+              "text": "dishes: Dish[]\nheight?: string | undefined\nbackdrop?: string | undefined\nloop?: boolean | undefined\nfontSrc?: string | null | undefined\nonPlay?: ((dish: Dish, index: number) => void) | undefined\nonOrder?: ((dish: Dish, index: number) => void) | undefined\nonChange?: ((index: number) => void) | undefined\nclassName?: string | undefined",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "declarations",
+              "text": "src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx#Dish\nexport type Dish = {\n  /** The thin first title line, e.g. \"Char grill\". */\n  title: string\n  /** The heavy second title line, e.g. \"Ribeye\". */\n  subtitle: string\n  /** Plate photo, ideally a top-down cut-out (transparent PNG/WebP), square. */\n  image: string\n  alt?: string\n  /** Small line above the title. Defaults to \"#n Most loved dish\". */\n  eyebrow?: string\n  /** Two-line label under the thumbnail. Defaults to title + subtitle. */\n  label?: string\n  rating: number\n  chef: string\n  /** Kitchen or restaurant, under the chef's name. */\n  kitchen?: string\n  description: string\n  likes: number\n  ingredients?: string[]\n  /** Badge and band colour: hex or rgb(), so the band can morph between dishes. */\n  accent: string\n}",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "deps",
+              "text": "gsap@3.15.1, react@19.2.0",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "capabilities",
+              "text": "scroll-pinned-stage, orbit-plate-swap, two-weight-title-wipe, morphing-arc-band, thumbnail-strip, side-pager, keyboard-and-swipe-nav, tabbed-detail-card, reduced-motion-aware",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "limitations",
+              "text": "Requires gsap and its ScrollTrigger plugin (loaded by dynamic import); nothing renders until they resolve. Pins to the page's document scroll, so the host page must scroll the window — not an inner scroll container. height must be a definite length; percentages collapse. It is one full viewport tall and reserves scroll = height * (1 + steps * 0.7). Ships an embedded Outfit variable font by default",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "example",
+              "text": "import { DishOrbitCarousel, type Dish } from \"@/components/blocks/dish-orbit-carousel/dish-orbit-carousel\";\n\nconst dishes: Dish[] = [\n  {\n    title: \"Char grill\",\n    subtitle: \"Ribeye\",\n    image: \"/sushi-plate.svg\",\n    rating: 4.9,\n    chef: \"Chef Mara Lind\",\n    kitchen: \"Ember Counter\",\n    description: \"Dry-aged for 28 days, seared over charcoal and rested in brown butter.\",\n    likes: 96,\n    ingredients: [\"Ribeye\", \"Fries\", \"Broccoli\"],\n    accent: \"#f6a37c\",\n  },\n  {\n    title: \"Garden\",\n    subtitle: \"Salmon\",\n    image: \"/sushi-plate.svg\",\n    rating: 4.3,\n    chef: \"Chef Teo Ashe\",",
+              "tokens": "[redacted]"
+            }
+          ],
+          "omitted": [],
+          "text": "# import\nimport { DishOrbitCarousel } from \"@/components/blocks/dish-orbit-carousel/dish-orbit-carousel\";\n\n# props\ndishes: Dish[]\nheight?: string | undefined\nbackdrop?: string | undefined\nloop?: boolean | undefined\nfontSrc?: string | null | undefined\nonPlay?: ((dish: Dish, index: number) => void) | undefined\nonOrder?: ((dish: Dish, index: number) => void) | undefined\nonChange?: ((index: number) => void) | undefined\nclassName?: string | undefined\n\n# declarations\nsrc/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx#Dish\nexport type Dish = {\n  /** The thin first title line, e.g. \"Char grill\". */\n  title: string\n  /** The heavy second title line, e.g. \"Ribeye\". */\n  subtitle: string\n  /** Plate photo, ideally a top-down cut-out (transparent PNG/WebP), square. */\n  image: string\n  alt?: string\n  /** Small line above the title. Defaults to \"#n Most loved dish\". */\n  eyebrow?: string\n  /** Two-line label under the thumbnail. Defaults to title + subtitle. */\n  label?: string\n  rating: number\n  chef: string\n  /** Kitchen or restaurant, under the chef's name. */\n  kitchen?: string\n  description: string\n  likes: number\n  ingredients?: string[]\n  /** Badge and band colour: hex or rgb(), so the band can morph between dishes. */\n  accent: string\n}\n\n# deps\ngsap@3.15.1, react@19.2.0\n\n# capabilities\nscroll-pinned-stage, orbit-plate-swap, two-weight-title-wipe, morphing-arc-band, thumbnail-strip, side-pager, keyboard-and-swipe-nav, tabbed-detail-card, reduced-motion-aware\n\n# limitations\nRequires gsap and its ScrollTrigger plugin (loaded by dynamic import); nothing renders until they resolve. Pins to the page's document scroll, so the host page must scroll the window — not an inner scroll container. height must be a definite length; percentages collapse. It is one full viewport tall and reserves scroll = height * (1 + steps * 0.7). Ships an embedded Outfit variable font by default\n\n# example\nimport { DishOrbitCarousel, type Dish } from \"@/components/blocks/dish-orbit-carousel/dish-orbit-carousel\";\n\nconst dishes: Dish[] = [\n  {\n    title: \"Char grill\",\n    subtitle: \"Ribeye\",\n    image: \"/sushi-plate.svg\",\n    rating: 4.9,\n    chef: \"Chef Mara Lind\",\n    kitchen: \"Ember Counter\",\n    description: \"Dry-aged for 28 days, seared over charcoal and rested in brown butter.\",\n    likes: 96,\n    ingredients: [\"Ribeye\", \"Fries\", \"Broccoli\"],\n    accent: \"#f6a37c\",\n  },\n  {\n    title: \"Garden\",\n    subtitle: \"Salmon\",\n    image: \"/sushi-plate.svg\",\n    rating: 4.3,\n    chef: \"Chef Teo Ashe\",",
+          "safeCustomization": "props and slots only; never edit the canonical source, never wrap it in a container that changes its width/spacing"
+        }
+      ],
+      "end": "2026-11-22T22:02:18.538Z",
+      "duration_ms": 1
+    },
+    {
+      "trace_id": "9b1439c8d8b0bc3f",
+      "span_id": "57c77f95-9473-45",
+      "parent_span_id": null,
+      "name": "knowledge.retrieve",
+      "implementation": "knowledge.mjs retrieve (MySQL FULLTEXT over knowledge_nodes)",
+      "start": "2026-11-22T22:02:18.539Z",
+      "input": {
+        "topics": [
+          "component composition layout",
+          "reduced motion accessibility"
+        ]
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "component composition layout": [
+          {
+            "id": "K-SNEAKER-CONTRACT",
+            "title": "Recover a 21st.dev component's exact contract from a chat paste before adapting it",
+            "method": "fulltext",
+            "score": 0.03266643360257149
+          },
+          {
+            "id": "K-SNEAKER-GATE",
+            "title": "Gate a domain-specific component instead of binding an incompatible row",
+            "method": "fulltext",
+            "score": 0.03266643360257149
+          },
+          {
+            "id": "K-SNEAKER-BIND",
+            "title": "Bind one real catalogue row to a single-product hero without inventing variants",
+            "method": "fulltext",
+            "score": 0.021777622401714325
+          },
+          {
+            "id": "K-DASH-DATA",
+            "title": "Give a visual block a typed data contract instead of rewriting it per domain",
+            "method": "fulltext",
+            "score": 0.010888811200857162
+          },
+          {
+            "id": "K-INTAKE-BIND",
+            "title": "Compile the selected component import inside the target project",
+            "method": "fulltext",
+            "score": 0.010888811200857162
+          }
+        ],
+        "reduced motion accessibility": [
+          {
+            "id": "K-DETAIL-MOTION",
+            "title": "Override the dialog state selector within the block",
+            "method": "fulltext",
+            "score": 0.4955573081970215
+          },
+          {
+            "id": "KI-001",
+            "title": "Integration: magnetic button receives an action, emits onClick",
+            "method": "fulltext",
+            "score": 0.12388932704925536
+          },
+          {
+            "id": "K-CONFLICT-001",
+            "title": "Pin versions and keep one React instance",
+            "method": "fulltext",
+            "score": 0.03121937625110149
+          }
+        ],
+        "contract types registry": [
+          {
+            "id": "K-SNEAKER-CONTRACT",
+            "title": "Recover a 21st.dev component's exact contract from a chat paste before adapting it",
+            "method": "fulltext",
+            "score": 0.7491664886474609
+          },
+          {
+            "id": "K-INTAKE-BIND",
+            "title": "Compile the selected component import inside the target project",
+            "method": "fulltext",
+            "score": 0.7249524593353271
+          },
+          {
+            "id": "K-REACT-001",
+            "title": "Compose pages from verified blocks; do not regenerate foundations",
+            "method": "fulltext",
+            "score": 0.25517651438713074
+          },
+          {
+            "id": "K-SNEAKER-GATE",
+            "title": "Gate a domain-specific component instead of binding an incompatible row",
+            "method": "fulltext",
+            "score": 0.25517651438713074
+          },
+          {
+            "id": "K-DASH-DATA",
+            "title": "Give a visual block a typed data contract instead of rewriting it per domain",
+            "method": "fulltext",
+            "score": 0.12889675796031952
+          }
+        ]
+      },
+      "end": "2026-11-22T22:02:18.774Z",
+      "duration_ms": 235
+    },
+    {
+      "trace_id": "9b1439c8d8b0bc3f",
+      "span_id": "87324457-cc0f-42",
+      "parent_span_id": null,
+      "name": "composition.plan",
+      "implementation": "compose() — deterministic source-preserving mounts",
+      "start": "2026-11-22T22:02:18.774Z",
+      "input": {
+        "mounts": 4
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "sections": [
+          {
+            "section": "nav",
+            "owner": "model slot"
+          },
+          {
+            "section": "hero",
+            "owner": "model slot"
+          },
+          {
+            "section": "catalogue",
+            "owner": "controller mount + model framing"
+          },
+          {
+            "section": "story",
+            "owner": "model slot"
+          },
+          {
+            "section": "footer",
+            "owner": "model slot"
+          }
+        ],
+        "mounts": [
+          {
+            "type": "product-hero",
+            "id": "block.sneaker-product-hero",
+            "mount": "unknown",
+            "layout": "unverified"
+          },
+          {
+            "type": "cta",
+            "id": "block.magnetic-button",
+            "mount": "ctaElement",
+            "layout": "placed inside the hero on a token surface; contrast checked in the browser"
+          },
+          {
+            "type": "detail",
+            "id": "block.product-detail",
+            "mount": "detailElement",
+            "layout": "rendered once outside the sections (dialog); never wrapped"
+          },
+          {
+            "type": "gallery",
+            "id": "block.dish-orbit-carousel",
+            "mount": "galleryElement",
+            "layout": "pins the document scroll; give it its own section and height"
+          }
+        ],
+        "modelAuthoredSlots": [
+          "NAV",
+          "HERO",
+          "CATALOGUE",
+          "STORY",
+          "FOOTER"
+        ],
+        "unsupportedCapabilities": [
+          "nav",
+          "footer",
+          "hero"
+        ],
+        "rule": "verified components are mounted by the controller with their content props; the model writes only section framing/copy around the mounts"
+      },
+      "end": "2026-11-22T22:02:18.774Z",
+      "duration_ms": 0
+    },
+    {
+      "trace_id": "9b1439c8d8b0bc3f",
+      "span_id": "fabdc6eb-9544-41",
+      "parent_span_id": null,
+      "name": "composition.mounts",
+      "implementation": "resolveMounts() — page-section mount recipes from registry metadata",
+      "start": "2026-11-22T22:02:18.774Z",
+      "input": {
+        "requested": [
+          "nav",
+          "product-hero",
+          "cta",
+          "footer",
+          "hero",
+          "detail",
+          "gallery"
+        ]
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": [
+        {
+          "id": "block.sneaker-product-hero",
+          "capability": "product-hero",
+          "score": 38.87530994415283,
+          "role": "page-section",
+          "component": "@/components/blocks/sneaker-product-hero/sneaker-product-hero",
+          "symbol": "SneakerProductHero",
+          "adapter": "toSneakerHeroFromCatalogue",
+          "adapterImport": "@/components/blocks/sneaker-product-hero/adapter",
+          "content": "@/components/generated/ProductContent",
+          "contentType": "@/lib/product-page#ProductPageContent",
+          "contentFile": "src/components/generated/ProductContent.tsx",
+          "page": "src/pages/GeneratedProduct.tsx",
+          "route": "/generated-product",
+          "stylesheet": "src/components/generated/product-page.css",
+          "inventory": "unknown",
+          "note": "The controller mounts this page-section itself with the typed adapter; the model authors only the surrounding content module."
+        }
+      ],
+      "end": "2026-11-22T22:02:18.775Z",
+      "duration_ms": 1
+    },
+    {
+      "trace_id": "9b1439c8d8b0bc3f",
+      "span_id": "5bd3b2bc-76d5-40",
+      "parent_span_id": null,
+      "name": "visual.readiness",
+      "implementation": "visual-composition contracts — domain + asset readiness of every mount",
+      "start": "2026-11-22T22:02:18.775Z",
+      "input": {
+        "contracts": "registry/visual-composition.json"
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "evaluated": [
+          {
+            "id": "block.sneaker-product-hero",
+            "capability": "product-hero",
+            "score": 38.87530994415283,
+            "role": "page-section",
+            "component": "@/components/blocks/sneaker-product-hero/sneaker-product-hero",
+            "symbol": "SneakerProductHero",
+            "adapter": "toSneakerHeroFromCatalogue",
+            "adapterImport": "@/components/blocks/sneaker-product-hero/adapter",
+            "content": "@/components/generated/ProductContent",
+            "contentType": "@/lib/product-page#ProductPageContent",
+            "contentFile": "src/components/generated/ProductContent.tsx",
+            "page": "src/pages/GeneratedProduct.tsx",
+            "route": "/generated-product",
+            "stylesheet": "src/components/generated/product-page.css",
+            "inventory": "unknown",
+            "note": "The controller mounts this page-section itself with the typed adapter; the model authors only the surrounding content module.",
+            "state": "incompatible",
+            "reasons": [
+              "request does not match this component's domain (footwear, apparel)"
+            ],
+            "requiredAssets": 1
+          }
+        ],
+        "kept": [],
+        "rejected": [
+          {
+            "id": "block.sneaker-product-hero",
+            "reasons": [
+              "request does not match this component's domain (footwear, apparel)"
+            ]
+          }
+        ],
+        "degraded": []
+      },
+      "end": "2026-11-22T22:02:18.776Z",
+      "duration_ms": 1
+    }
+  ]
+}

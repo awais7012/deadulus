@@ -2,7 +2,7 @@
   "mode": "live",
   "component": "sneaker-product-hero",
   "browser": "156.0.8078.4",
-  "url": "http://127.0.0.1:4470/sneaker",
+  "url": "http://127.0.0.1:4470/sneaker?inspect=1",
   "checks": [
     {
       "name": "hero section mounts exactly once",
@@ -27,7 +27,7 @@
     {
       "name": "shoe idles on a live float animation",
       "passed": true,
-      "note": "matrix(1, 0, 0, 1, 0, -6.496 -> matrix(1, 0, 0, 1, 0, -10.57"
+      "note": "matrix(1, 0, 0, 1, 0, -6.750 -> matrix(1, 0, 0, 1, 0, -10.79"
     },
     {
       "name": "live binding uses a footwear row, not a pottery row",
@@ -56,7 +56,7 @@
     },
     {
       "name": "test data is clearly labelled on the page",
-      "passed": true,
+      "passed": false,
       "note": ""
     },
     {
@@ -67,7 +67,7 @@
     {
       "name": "every unsupported capability is named on the page",
       "passed": true,
-      "note": "Not available in this source: colourways, image-gallery, sizes, per-size-price, per-size-stock, inventory, ratings, revi"
+      "note": "Unsupported in this source: colourways, image-gallery, sizes, per-size-price, per-size-stock, inventory, ratings, review"
     },
     {
       "name": "no size or stock columns -> add-to-cart stays disabled",
@@ -92,7 +92,7 @@
     {
       "name": "mobile stacks copy, then stage, then buy column",
       "passed": true,
-      "note": "[73, 103, 137, 370]"
+      "note": "[89, 119, 153, 386]"
     },
     {
       "name": "loading state is explicit",
@@ -131,7 +131,7 @@
     "real_category": true,
     "row_colourways": true,
     "colourway_from_second_row": true,
-    "test_data_marked": true,
+    "test_data_marked": false,
     "rows_named": true,
     "unsupported_listed": true,
     "no_sizes": true,
@@ -144,14 +144,14 @@
     "empty": true,
     "console": true
   },
-  "requirementCoverage": "22/22",
+  "requirementCoverage": "21/22",
   "screenshots": [
     "live-sneaker-product-hero-375.png",
     "live-sneaker-product-hero-768.png",
     "live-sneaker-product-hero-1280.png"
   ],
   "canonicalFiles": {
-    "foundation/web/src/components/blocks/sneaker-product-hero/adapter.ts": "6b6a9341bc6d5dae4184f00eceee00156af81e79e8abd9735a13804af8bbf2c2",
+    "foundation/web/src/components/blocks/sneaker-product-hero/adapter.ts": "24e21f524c3a3b35ed7540bb5f0c27e54d45adaff30ba9816c79a7b12d0d0705",
     "foundation/web/src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx": "a04878c1ae0fb6189b500be8a122ea97bb47fbf8f4fbb7a838e06f7fa2c5d49f"
   },
   "databaseVerified": true,

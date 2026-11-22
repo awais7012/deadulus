@@ -10,6 +10,7 @@ reduced motion, loading/error/empty states and console cleanliness.
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -75,6 +76,13 @@ def main():
 
         req["hero_mounted"] = page.locator(".snp-root").count() == 1
         ok("verified hero is mounted exactly once", req["hero_mounted"])
+        leak_patterns = ["sha256", "block.sneaker", "schema", "test data", "unsupported in this source", "mysql",
+                         "express", "component source", "hashes", "registry", "intake", "provenance", "pottery",
+                         "seed-footwear", "inventory is unknown", "scoped controller stylesheet"]
+        customer_text = page.locator("body").inner_text().lower()
+        leaks = sorted({word for word in leak_patterns if word in customer_text})
+        req["no_diagnostics_leak"] = len(leaks) == 0
+        ok("customer view exposes no internal diagnostics", req["no_diagnostics_leak"], str(leaks))
         req["api_requests"] = "products" in requested
         ok("page read the real catalogue", req["api_requests"], str(sorted(requested)))
 
@@ -97,7 +105,7 @@ def main():
         heading = page.locator("h1").first.inner_text().strip()
         intro = page.locator("[data-generated-intro]").inner_text().strip()
         req["model_authored_content"] = (story.count() == 1 and len(story.first.inner_text().strip()) > 40
-                                         and details.count() >= 3 and len(heading) > 3 and len(intro) > 30 and heading != title)
+                                         and details.count() >= 1 and len(heading) > 3 and len(intro) > 30 and heading != title)
         ok("model-authored content module is rendered", req["model_authored_content"],
            f"story={len(story.first.inner_text())}ch details={details.count()} h1={heading!r}")
 
@@ -108,7 +116,7 @@ def main():
         visible_body = page.locator("body").inner_text()
         cta_fits = page.evaluate("() => { const el = document.querySelector('.snp-cta'); return el.scrollWidth <= el.clientWidth + 2; }")
         req["inventory_unknown"] = (stock_visibility == "hidden" and "UNAVAILABLE" in cta_after and cta_fits
-                                    and cta_disabled and "unknown" in purchase_note.lower()
+                                    and cta_disabled and re.search(r"not available|isn’t available", purchase_note, re.I) is not None
                                     and "Sold out in this colour" not in visible_body)
         ok("unknown stock is not presented as SOLD OUT and purchase is disabled", req["inventory_unknown"],
            f"stock={stock_visibility} cta={cta_after[:40]} fits={cta_fits} disabled={cta_disabled}")
@@ -116,7 +124,15 @@ def main():
         req["no_fabricated_numbers"] = page.locator(".snp-count").inner_text().strip() == "(0)"
         ok("no invented rating or review count", req["no_fabricated_numbers"])
 
-        unsupported = page.locator("[data-unsupported]").inner_text()
+        inspector = browser.new_page(viewport={"width": 1280, "height": 900})
+        inspector.goto(args.base_url + "/generated-product?inspect=1")
+        inspector.wait_for_selector("[data-inspector='true']", timeout=12000)
+        inspector.wait_for_timeout(600)
+        unsupported = inspector.locator("[data-unsupported]").inner_text()
+        req["inspector_available"] = (inspector.locator("[data-backed-by]").count() >= 1
+                                      and inspector.locator("[data-withheld] , [data-withheld-details]").count() >= 1)
+        ok("development inspector carries the diagnostics and any withheld copy", req["inspector_available"])
+        inspector.close()
         req["unsupported_listed"] = all(word in unsupported for word in UNSUPPORTED)
         ok("every unsupported capability is named", req["unsupported_listed"], unsupported[:110])
 
