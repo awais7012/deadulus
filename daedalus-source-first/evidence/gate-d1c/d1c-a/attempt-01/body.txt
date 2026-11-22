@@ -1,0 +1,41 @@
+{catalogue.status === "loading" ? (
+  <div className="flex justify-center items-center h-full">
+    <Skeleton className="w-1/2 h-1/2" />
+  </div>
+) : catalogue.status === "error" ? (
+  <Alert variant="destructive">
+    <AlertTitle>Error</AlertTitle>
+    <AlertDescription>{catalogue.error}</AlertDescription>
+  </Alert>
+) : (
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    {catalogue.items.map((product) => (
+      <Card key={product.id}>
+        <CardHeader>
+          <CardTitle>{product.name}</CardTitle>
+          <CardDescription>{product.description}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <img
+            src={product.imageUrl || "https://via.placeholder.com/300"}
+            alt={product.name}
+            className="w-full h-auto"
+          />
+          <div className="flex justify-between items-center mt-4">
+            <div>
+              <Badge variant="secondary">{product.category}</Badge>
+            </div>
+            <div>
+              {product.currency}{product.price}
+            </div>
+          </div>
+        </CardContent>
+        <CardFooter>
+          <Button variant="default" onClick={() => toast(`Added ${product.name} to cart`)}>
+            Add to Cart
+          </Button>
+        </CardFooter>
+      </Card>
+    ))}
+  </div>
+)}

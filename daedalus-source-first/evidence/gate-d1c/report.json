@@ -1,0 +1,358 @@
+{
+  "gate": "D1c",
+  "note": "Exploratory paired experiment on the corrected harness. Do not pool with D.1b or claim retrieval superiority from one comparison.",
+  "commit": "b7ed05777dbf8f2d0d9095ce8468d31b7555834d",
+  "preRegistrationSha256": "f99ff18e1ee42f56b9b2a818138892095b895f89a2d8274a00722dfd5a5a261f",
+  "model": "qwen2.5-coder:7b",
+  "prompt": "Build a premium responsive restaurant website with a beautiful product menu, animated call-to-action, clean navigation, product descriptions and a working MySQL-backed catalogue API.",
+  "arms": {
+    "d1c-a": {
+      "gate": "D1c",
+      "arm": "d1c-a",
+      "commit": "b7ed05777dbf8f2d0d9095ce8468d31b7555834d",
+      "preRegistrationSha256": "f99ff18e1ee42f56b9b2a818138892095b895f89a2d8274a00722dfd5a5a261f",
+      "model": "qwen2.5-coder:7b",
+      "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "prompt": "Build a premium responsive restaurant website with a beautiful product menu, animated call-to-action, clean navigation, product descriptions and a working MySQL-backed catalogue API.",
+      "retrieved": [],
+      "advertisedSymbols": [
+        "Alert",
+        "AlertDescription",
+        "AlertTitle",
+        "Badge",
+        "BadgeProps",
+        "badgeVariants",
+        "Button",
+        "ButtonProps",
+        "buttonVariants",
+        "Card",
+        "CardContent",
+        "CardDescription",
+        "CardFooter",
+        "CardHeader",
+        "CardTitle",
+        "Input",
+        "Skeleton",
+        "useProductCatalogue",
+        "Link",
+        "toast"
+      ],
+      "allowedFile": "src/components/generated/Generated.tsx",
+      "modelCalls": 1,
+      "outputTokens": 322,
+      "seconds": 38,
+      "repairsUsed": 0,
+      "firstAttempt": {
+        "call": 1,
+        "outputTokens": 322,
+        "seconds": 38,
+        "bodySha": "1b283e155ea10225e54dfdd44f8b39de6eaef4debf5c84979c0ec18533effddf",
+        "build": "passed",
+        "accepted": true,
+        "coverage": {
+          "passed": 9,
+          "total": 9
+        },
+        "reason": "accepted",
+        "checks": [
+          {
+            "name": "page renders content",
+            "passed": true
+          },
+          {
+            "name": "catalogue API used (GET /api/products 2xx)",
+            "passed": true
+          },
+          {
+            "name": "product menu shows catalogue items",
+            "passed": true
+          },
+          {
+            "name": "navigation present (2+ links)",
+            "passed": true
+          },
+          {
+            "name": "call-to-action button present",
+            "passed": true
+          },
+          {
+            "name": "product descriptions present",
+            "passed": true
+          },
+          {
+            "name": "no horizontal overflow at 375px",
+            "passed": true
+          },
+          {
+            "name": "no horizontal overflow at 768px",
+            "passed": true
+          },
+          {
+            "name": "no horizontal overflow at 1280px",
+            "passed": true
+          }
+        ]
+      },
+      "final": {
+        "call": 1,
+        "outputTokens": 322,
+        "seconds": 38,
+        "bodySha": "1b283e155ea10225e54dfdd44f8b39de6eaef4debf5c84979c0ec18533effddf",
+        "build": "passed",
+        "accepted": true,
+        "coverage": {
+          "passed": 9,
+          "total": 9
+        },
+        "reason": "accepted",
+        "checks": [
+          {
+            "name": "page renders content",
+            "passed": true
+          },
+          {
+            "name": "catalogue API used (GET /api/products 2xx)",
+            "passed": true
+          },
+          {
+            "name": "product menu shows catalogue items",
+            "passed": true
+          },
+          {
+            "name": "navigation present (2+ links)",
+            "passed": true
+          },
+          {
+            "name": "call-to-action button present",
+            "passed": true
+          },
+          {
+            "name": "product descriptions present",
+            "passed": true
+          },
+          {
+            "name": "no horizontal overflow at 375px",
+            "passed": true
+          },
+          {
+            "name": "no horizontal overflow at 768px",
+            "passed": true
+          },
+          {
+            "name": "no horizontal overflow at 1280px",
+            "passed": true
+          }
+        ]
+      },
+      "provenance": {
+        "modelAuthored": [
+          "src/components/generated/Generated.tsx children"
+        ],
+        "sharedScaffolding": [
+          "generated imports from component-manifest.json",
+          "wrapper",
+          "export",
+          "route"
+        ],
+        "deterministicGeneration": [
+          "assembly",
+          "validated API contract",
+          "preflight"
+        ],
+        "codingAgentIntervention": "none"
+      }
+    },
+    "d1c-b": {
+      "gate": "D1c",
+      "arm": "d1c-b",
+      "commit": "b7ed05777dbf8f2d0d9095ce8468d31b7555834d",
+      "preRegistrationSha256": "f99ff18e1ee42f56b9b2a818138892095b895f89a2d8274a00722dfd5a5a261f",
+      "model": "qwen2.5-coder:7b",
+      "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "prompt": "Build a premium responsive restaurant website with a beautiful product menu, animated call-to-action, clean navigation, product descriptions and a working MySQL-backed catalogue API.",
+      "retrieved": [
+        "block.product-catalogue",
+        "block.magnetic-button"
+      ],
+      "advertisedSymbols": [
+        "Alert",
+        "AlertDescription",
+        "AlertTitle",
+        "Badge",
+        "BadgeProps",
+        "badgeVariants",
+        "Button",
+        "ButtonProps",
+        "buttonVariants",
+        "Card",
+        "CardContent",
+        "CardDescription",
+        "CardFooter",
+        "CardHeader",
+        "CardTitle",
+        "Input",
+        "Skeleton",
+        "useProductCatalogue",
+        "Link",
+        "toast",
+        "ProductCatalogue",
+        "MagneticButton"
+      ],
+      "allowedFile": "src/components/generated/Generated.tsx",
+      "modelCalls": 1,
+      "outputTokens": 288,
+      "seconds": 31,
+      "repairsUsed": 0,
+      "firstAttempt": {
+        "call": 1,
+        "outputTokens": 288,
+        "seconds": 31,
+        "bodySha": "de08582346b4c8ba81460e32f285ad478787df0d66da0c5d1f5d78611d93c1af",
+        "build": "passed",
+        "accepted": true,
+        "coverage": {
+          "passed": 9,
+          "total": 9
+        },
+        "reason": "accepted",
+        "checks": [
+          {
+            "name": "page renders content",
+            "passed": true
+          },
+          {
+            "name": "catalogue API used (GET /api/products 2xx)",
+            "passed": true
+          },
+          {
+            "name": "product menu shows catalogue items",
+            "passed": true
+          },
+          {
+            "name": "navigation present (2+ links)",
+            "passed": true
+          },
+          {
+            "name": "call-to-action button present",
+            "passed": true
+          },
+          {
+            "name": "product descriptions present",
+            "passed": true
+          },
+          {
+            "name": "no horizontal overflow at 375px",
+            "passed": true
+          },
+          {
+            "name": "no horizontal overflow at 768px",
+            "passed": true
+          },
+          {
+            "name": "no horizontal overflow at 1280px",
+            "passed": true
+          }
+        ]
+      },
+      "final": {
+        "call": 1,
+        "outputTokens": 288,
+        "seconds": 31,
+        "bodySha": "de08582346b4c8ba81460e32f285ad478787df0d66da0c5d1f5d78611d93c1af",
+        "build": "passed",
+        "accepted": true,
+        "coverage": {
+          "passed": 9,
+          "total": 9
+        },
+        "reason": "accepted",
+        "checks": [
+          {
+            "name": "page renders content",
+            "passed": true
+          },
+          {
+            "name": "catalogue API used (GET /api/products 2xx)",
+            "passed": true
+          },
+          {
+            "name": "product menu shows catalogue items",
+            "passed": true
+          },
+          {
+            "name": "navigation present (2+ links)",
+            "passed": true
+          },
+          {
+            "name": "call-to-action button present",
+            "passed": true
+          },
+          {
+            "name": "product descriptions present",
+            "passed": true
+          },
+          {
+            "name": "no horizontal overflow at 375px",
+            "passed": true
+          },
+          {
+            "name": "no horizontal overflow at 768px",
+            "passed": true
+          },
+          {
+            "name": "no horizontal overflow at 1280px",
+            "passed": true
+          }
+        ]
+      },
+      "provenance": {
+        "modelAuthored": [
+          "src/components/generated/Generated.tsx children"
+        ],
+        "sharedScaffolding": [
+          "generated imports from component-manifest.json",
+          "wrapper",
+          "export",
+          "route"
+        ],
+        "deterministicGeneration": [
+          "assembly",
+          "validated API contract",
+          "preflight"
+        ],
+        "codingAgentIntervention": "none"
+      }
+    }
+  },
+  "componentUsage": {
+    "d1c-a": {
+      "ProductCatalogue": false,
+      "MagneticButton": false,
+      "composedWithPrimitives": true
+    },
+    "d1c-b": {
+      "ProductCatalogue": false,
+      "MagneticButton": false,
+      "composedWithPrimitives": true
+    }
+  },
+  "requirementCoverage": {
+    "d1c-a": {
+      "productMenu": true,
+      "animatedCta": false,
+      "navigation": true,
+      "productDescriptions": true,
+      "catalogueApi": true,
+      "score": "4/5"
+    },
+    "d1c-b": {
+      "productMenu": true,
+      "animatedCta": false,
+      "navigation": true,
+      "productDescriptions": true,
+      "catalogueApi": true,
+      "score": "4/5"
+    }
+  },
+  "headline": "Both arms built and passed 9/9 structural checks on the first attempt (0 repairs). Neither used the verified blocks; both are catalogue grids without a hero/CTA. Retrieval did not change component usage or completeness in this single comparison."
+}
