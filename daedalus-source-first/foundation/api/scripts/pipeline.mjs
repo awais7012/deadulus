@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Trace, sha } from "./trace.mjs";
-import { loadCompositionRoles, resolveChrome } from "./composition-roles.mjs";
+import { loadCompositionRoles, resolveChrome, resolveMounts } from "./composition-roles.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const API = join(here, "..");
@@ -536,6 +536,134 @@ async function generateDashboard({ trace, packages }) {
   return { calls, tokens, repairsUsed: Math.max(0, result.call - 1), firstAttempt, final: result, generatedFile: DASHBOARD_FILE, accepted: result.accepted };
 }
 
+
+// ---------------------------------------------------------------------------------------------
+// Product page generation: the controller owns the page, the route, the data binding and the mount of
+// the verified page-section component; the model authors only the surrounding content module.
+// ---------------------------------------------------------------------------------------------
+function productModuleProblems(authored) {
+  const problems = [];
+  if (!/export const content\s*:\s*ProductPageContent\b/.test(authored)) problems.push("missing typed `export const content: ProductPageContent`");
+  if (!/export function ProductStory\b/.test(authored)) problems.push("missing `export function ProductStory`");
+  if (/snp-/.test(authored)) problems.push("touches the mounted component's own class names");
+  if (/<\s*(img|picture|canvas|svg|video)\b/i.test(authored)) problems.push("contains media elements");
+  if (/https?:\/\//.test(authored)) problems.push("external URL");
+  if (/export default/.test(authored)) problems.push("no default export allowed");
+  if (/\b(stock|inventory|sold out|sold-out|in stock|availability|available in|in selected sizes)\b/i.test(authored)) problems.push("claims a stock, inventory or availability state");
+  if (/\b(free shipping|order now|buy now|add to cart|checkout|delivery|ships? (in|within))\b/i.test(authored)) problems.push("promises fulfilment or purchase behaviour");
+  if (/\bsizes?\b/i.test(authored)) problems.push("mentions sizes, which the catalogue does not model");
+  if (/\b(rating|reviews?)\b\s*[:=]/i.test(authored)) problems.push("claims ratings or reviews");
+  return problems;
+}
+
+async function generateProductPage({ trace, packages, mounts }) {
+  const mount = mounts[0];
+  const file = join(WEB, mount.contentFile);
+  const placeholder = readFileSync(file, "utf8");
+  const pkg = packages.map((entry) => `--- ${entry.id}@${entry.version} ---\n${entry.text}`).join("\n\n");
+  const contract = [
+    REQUEST, "",
+    `You are writing ONE project-specific content module for a product page. The controller owns the page`,
+    `(${mount.page}), the route (${mount.route}), the data binding and the mount of the verified component`,
+    `${mount.symbol} from ${mount.component}. Do NOT recreate, restyle, wrap or re-implement it.`,
+    `Never use its class names (anything starting with "snp-") and never render product imagery, sizes,`,
+    `stock, colourways or prices yourself — the controller supplies all of that from MySQL.`,
+    "",
+    "Return ONLY this TSX module (two exports), no prose, no fences, no imports (the controller supplies the type import):",
+    'export const content: ProductPageContent = { brand: string, eyebrow: string, heading: string, intro: string, details: { label: string; value: string }[] (3-5 rows about the product or the craft), note: string };',
+    'export function ProductStory() { return (<section data-generated-story="true" className="mx-auto w-full max-w-3xl px-6 py-16">...</section>); }',
+    "",
+    "Rules: theme tokens only (bg-background, text-foreground, text-muted-foreground, border-border);",
+    "headings text-2xl or larger, body text-sm or larger; no images, no external URLs; never invent numbers,",
+    "stock, ratings, reviews or availability; the copy must suit a premium footwear product page.",
+    "",
+    "The verified component's compiler contract (already mounted by the controller — reference only):",
+    pkg,
+    "",
+    "Return only the two exports.",
+  ].join("\n");
+  trace.artifact("product-contract.txt", contract);
+
+  let feedback = "";
+  const seen = new Set();
+  let result = { call: 0, build: "failed", accepted: false, requirements: {}, reason: "no attempt" };
+  let firstAttempt = null;
+  let calls = 0;
+  let tokens = 0;
+
+  for (let call = 1; call <= 1 + MAX_REPAIRS; call += 1) {
+    const attemptDir = join(trace.dir, "artifacts", `product-attempt-${String(call).padStart(2, "0")}`);
+    mkdirSync(attemptDir, { recursive: true });
+    const prompt = chatml("You are a senior React engineer. Return only the requested TSX module.", feedback ? `${contract}\n\nThe previous attempt failed: ${feedback}\n\nReturn the corrected module only.` : contract);
+    writeFileSync(join(attemptDir, "prompt.txt"), prompt);
+    const { body, seconds } = await ollama(prompt, { numPredict: 1400, temperature: call === 1 ? 0 : 0.4, seed: call === 1 ? 1 : 1 + call });
+    calls += 1;
+    tokens += body.eval_count ?? 0;
+    writeFileSync(join(attemptDir, "response.json"), JSON.stringify(body, null, 2));
+    trace.modelCall(MODEL, DIGEST,
+      { num_ctx: 6144, num_predict: 1400, temperature: call === 1 ? 0 : 0.4, seed: call === 1 ? 1 : 1 + call },
+      prompt, body.response ?? "", { eval_count: body.eval_count ?? null, seconds, done_reason: body.done_reason ?? null });
+
+    const authored = extractModule(body.response ?? "");
+    writeFileSync(join(attemptDir, "authored.tsx"), authored);
+    const problems = productModuleProblems(authored);
+    const attempt = { call, tokens: body.eval_count ?? 0, doneReason: body.done_reason ?? null, problems, build: "failed", accepted: false, requirements: {}, reason: "" };
+
+    if (problems.length) {
+      attempt.reason = `static: ${problems.join("; ")}`;
+      feedback = attempt.reason;
+    } else if (seen.has(sha(authored))) {
+      attempt.reason = "repeated identical output";
+      result = attempt;
+      if (call === 1) firstAttempt = attempt;
+      break;
+    } else {
+      seen.add(sha(authored));
+      writeFileSync(file, `import type { ProductPageContent } from "@/lib/product-page";\n\n${authored}\n`);
+      const tsc = run(join(WEB, "node_modules", ".bin", "tsc"), ["-p", "tsconfig.json", "--noEmit"], WEB);
+      writeFileSync(join(attemptDir, "tsc.log"), `${tsc.stdout}\n${tsc.stderr}`);
+      if (tsc.status !== 0) {
+        attempt.reason = "type error";
+        feedback = `${tsc.stdout}${tsc.stderr}`.split("\n").filter((line) => /error TS\d+/.test(line)).slice(0, 8).join("\n");
+      } else {
+        const vite = run(join(WEB, "node_modules", ".bin", "vite"), ["build"], WEB);
+        writeFileSync(join(attemptDir, "build.log"), `${vite.stdout}\n${vite.stderr}`);
+        if (vite.status !== 0) {
+          attempt.reason = "build failed";
+          feedback = (vite.stdout + vite.stderr).slice(-1200);
+        } else {
+          attempt.build = "passed";
+          const server = spawn("node", ["dist/server.js"], { cwd: API, env: { ...process.env, WEB_DIST: join(WEB, "dist"), API_PORT: String(PORT) }, stdio: "ignore" });
+          await trace.stage("serve.eval", "dist/server.js", { port: PORT }, async () => {
+            for (let i = 0; i < 40; i += 1) {
+              try { const r = await fetch(`http://127.0.0.1:${PORT}/api/health`); if (r.ok) return { healthy: true }; } catch { /* retry */ }
+              await new Promise((r) => setTimeout(r, 500));
+            }
+            throw new Error("eval server did not start");
+          });
+          const report = await trace.stage("browser.evaluate", "scripts/verify_generated_product.py (Chromium)", { url: `http://127.0.0.1:${PORT}${mount.route}` }, async () => {
+            run(PY, [join(ROOT, "scripts", "verify_generated_product.py"), "--base-url", `http://127.0.0.1:${PORT}`, "--evidence", attemptDir], ROOT);
+            return existsSync(join(attemptDir, "report.json")) ? JSON.parse(readFileSync(join(attemptDir, "report.json"), "utf8")) : { requirements: {}, checks: [], error: "no report" };
+          });
+          server.kill();
+          attempt.requirements = report.requirements ?? {};
+          attempt.requirementCoverage = report.requirementCoverage;
+          attempt.accepted = Object.keys(attempt.requirements).length > 0 && Object.values(attempt.requirements).every(Boolean);
+          attempt.reason = attempt.accepted ? "accepted" : `requirements unmet: ${Object.entries(attempt.requirements).filter(([, value]) => !value).map(([key]) => key).join(", ") || "browser checks"}`;
+          if (!attempt.accepted) feedback = attempt.reason;
+        }
+      }
+    }
+
+    if (call === 1) firstAttempt = attempt;
+    result = attempt;
+    if (attempt.accepted) break;
+  }
+
+  if (!result.accepted) writeFileSync(file, placeholder);
+  return { calls, tokens, repairsUsed: Math.max(0, result.call - 1), firstAttempt, final: result, mount: { id: mount.id, route: mount.route, page: mount.page, contentFile: mount.contentFile }, accepted: result.accepted };
+}
+
 // ---------------------------------------------------------------------------------------------
 // Execution
 // ---------------------------------------------------------------------------------------------
@@ -626,6 +754,12 @@ const composition = await trace.stage("composition.plan", "compose() — determi
   return result;
 });
 
+const mounts = await trace.stage("composition.mounts", "resolveMounts() — page-section mount recipes from registry metadata", { requested: plan.capabilities.map((c) => c.type) }, async () => {
+  const recipes = resolveMounts(retrieval, loadCompositionRoles(ROOT), plan);
+  trace.artifact("composition-mounts.json", recipes);
+  return recipes;
+});
+
 const summary = {
   request: REQUEST, mode: MODE, plan,
   supported: retrieval.filter((r) => r.status === "supported").map((r) => ({ type: r.type, id: r.chosen.id, score: r.chosen.score, importPath: r.chosen.contract?.importPath })),
@@ -648,6 +782,18 @@ if (plan.appType === "dashboard") {
     note: generation.accepted ? "dashboard generation accepted" : "dashboard generation failed; placeholder restored",
   });
   console.log(JSON.stringify({ trace: relative(ROOT, dir), accepted: generation.accepted, coverage: generation.final.requirementCoverage, calls: generation.calls, reason: generation.final.reason }, null, 2));
+  process.exit(generation.accepted ? 0 : 1);
+}
+
+if (mounts.length) {
+  const generation = await generateProductPage({ trace, packages, mounts });
+  const dir = trace.finish({
+    ...summary,
+    mounts,
+    generation,
+    note: generation.accepted ? "product-page generation accepted" : "product-page generation failed; placeholder restored",
+  });
+  console.log(JSON.stringify({ trace: relative(ROOT, dir), accepted: generation.accepted, coverage: generation.final.requirementCoverage, calls: generation.calls, mounts: mounts.map((entry) => entry.id), reason: generation.final.reason }, null, 2));
   process.exit(generation.accepted ? 0 : 1);
 }
 

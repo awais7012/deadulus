@@ -13,6 +13,7 @@ import { Admin } from "@/pages/Admin";
 import { AnalyticsPage } from "@/pages/Analytics";
 import { GeneratedDashboard } from "@/pages/GeneratedDashboard";
 import { SneakerPage } from "@/pages/Sneaker";
+import { GeneratedProductPage } from "@/pages/GeneratedProduct";
 import { Browse } from "@/pages/Browse";
 import { Fixture } from "@/pages/Fixture";
 import { Detail } from "@/pages/Detail";
@@ -114,6 +115,7 @@ export function App() {
         <Route path="/analytics" element={<AnalyticsPage />} />
         <Route path="/generated-dashboard" element={<GeneratedDashboard />} />
         <Route path="/sneaker" element={<SneakerPage />} />
+        <Route path="/generated-product" element={<GeneratedProductPage />} />
         <Route path="/fixture" element={<Fixture />} />
         <Route path="*" element={<AppShell />} />
       </Routes>

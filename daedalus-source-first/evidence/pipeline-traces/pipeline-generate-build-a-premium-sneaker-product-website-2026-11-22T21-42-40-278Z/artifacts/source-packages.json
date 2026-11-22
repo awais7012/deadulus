@@ -1,0 +1,95 @@
+[
+  {
+    "id": "block.sneaker-product-hero",
+    "version": "1.1.0",
+    "sourceKind": "release",
+    "canonicalSha256": "6b6a9341bc6d5dae4184f00eceee00156af81e79e8abd9735a13804af8bbf2c2",
+    "budgetTokens": 900,
+    "usedTokens": 755,
+    "included": [
+      {
+        "key": "import",
+        "text": "import { SneakerProductHero } from \"@/components/blocks/sneaker-product-hero/sneaker-product-hero\";",
+        "tokens": 30
+      },
+      {
+        "key": "props",
+        "text": "variants: SneakerVariant[]\ndefaultVariant?: number | undefined\neyebrow?: string | undefined\ntitle?: string | undefined\ndescription?: string | undefined\nsizes?: SneakerSize[] | undefined\nprice?: number | undefined\nrating?: number | undefined\nreviews?: number | undefined\ncurrency?: string | undefined\nlowStock?: number | undefined\ntoast?: string | undefined\nlikeColor?: string | undefined\nonAddToCart?: ((info: { variant: SneakerVariant; size: string; price: number; }) => void) | undefined\nonLikeChange?: ((liked: boolean) => void) | undefined\nheight?: string | number | undefined\nclassName?: string | undefined\nstyle?: React.CSSProperties | undefined",
+        "tokens": 163
+      },
+      {
+        "key": "declarations",
+        "text": "src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#StockBySize\nexport type StockBySize = { [size: string]: number }\n\nsrc/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerView\nexport type SneakerView = {\n  src: string\n  /** Shown in the gallery, e.g. \"Heel\". */\n  label?: string\n  /** Point to zoom on, as fractions of the image (0–1). Default the centre. */\n  focus?: [number, number]\n  /** 1 shows the whole image. Default 1. */\n  zoom?: number\n  /** Mirror it, for the other side of the shoe. */\n  mirror?: boolean\n}\n\nsrc/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerVariant\nexport type SneakerVariant = {\n  /** Colour name: the swatch label, the alt text and the word behind the shoe. */\n  name: string\n  /** Any CSS colour for the swatch. */\n  swatch: string\n  /** The backdrop's tint for this colourway. Defaults to `swatch`. */\n  tint?: string\n  /** The shoe in side profile, toe to the left, on a transparent background. */\n  src: string\n  /**\n   * Every photo of this colourway. The first three are the thumbnails, the rest\n   * are counted on the \"+N\" chip. Defaults to seven framings of `src`.\n   */\n  gallery?: SneakerView[]\n  /** Size labels this colourway is sold out in. */\n  soldOut?: string[]\n  /** Stock per size label for this colourway; overrides the size's own. */\n  stock?: StockBySize\n}\n\nsrc/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerSize\nexport type SneakerSize = {\n  label: string\n  soldOut?: boolean\n  /** Price in this size. Defaults to the `price` prop. */\n  price?: number\n  /** Stars out of five, fractions allowed. Defaults to the `rating` prop. */\n  rating?: number\n  /** Number of reviews. Defaults to the `reviews` prop. */\n  reviews?: number\n  /** Pairs left. 0 means sold out. */\n  stock?: number\n}",
+        "tokens": 457
+      },
+      {
+        "key": "deps",
+        "text": "gsap@3.15.1, react@19.2.0",
+        "tokens": 20
+      },
+      {
+        "key": "capabilities",
+        "text": "oversized-hero-typography, floating-product-stage, colourway-swap-animation, per-size-stock-and-sold-out, thumbnail-strip-and-gallery-viewer, gallery-zoom, hold-to-loupe, pointer-tilt-and-sheen, idle-float, like-burst-and-pill, add-to-cart-busy-done-states, toast-with-colour-and-size, reduced-motion-aware, typed-callbacks, per-option-repricing-count-up",
+        "tokens": 25
+      },
+      {
+        "key": "limitations",
+        "text": "Self-contained styling: the block ships its own <style> and reads only --color-foreground, --color-background and --color-muted-foreground. `variants` is required and models one product line; a non-footwear row is rejected by isSneakerCompatible() rather than rendered as a shoe. Sizes, per-size prices, stock, ratings and reviews have no columns in the schema: the live page passes none of them and ",
+        "tokens": 60
+      }
+    ],
+    "omitted": [
+      "example"
+    ],
+    "text": "# import\nimport { SneakerProductHero } from \"@/components/blocks/sneaker-product-hero/sneaker-product-hero\";\n\n# props\nvariants: SneakerVariant[]\ndefaultVariant?: number | undefined\neyebrow?: string | undefined\ntitle?: string | undefined\ndescription?: string | undefined\nsizes?: SneakerSize[] | undefined\nprice?: number | undefined\nrating?: number | undefined\nreviews?: number | undefined\ncurrency?: string | undefined\nlowStock?: number | undefined\ntoast?: string | undefined\nlikeColor?: string | undefined\nonAddToCart?: ((info: { variant: SneakerVariant; size: string; price: number; }) => void) | undefined\nonLikeChange?: ((liked: boolean) => void) | undefined\nheight?: string | number | undefined\nclassName?: string | undefined\nstyle?: React.CSSProperties | undefined\n\n# declarations\nsrc/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#StockBySize\nexport type StockBySize = { [size: string]: number }\n\nsrc/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerView\nexport type SneakerView = {\n  src: string\n  /** Shown in the gallery, e.g. \"Heel\". */\n  label?: string\n  /** Point to zoom on, as fractions of the image (0–1). Default the centre. */\n  focus?: [number, number]\n  /** 1 shows the whole image. Default 1. */\n  zoom?: number\n  /** Mirror it, for the other side of the shoe. */\n  mirror?: boolean\n}\n\nsrc/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerVariant\nexport type SneakerVariant = {\n  /** Colour name: the swatch label, the alt text and the word behind the shoe. */\n  name: string\n  /** Any CSS colour for the swatch. */\n  swatch: string\n  /** The backdrop's tint for this colourway. Defaults to `swatch`. */\n  tint?: string\n  /** The shoe in side profile, toe to the left, on a transparent background. */\n  src: string\n  /**\n   * Every photo of this colourway. The first three are the thumbnails, the rest\n   * are counted on the \"+N\" chip. Defaults to seven framings of `src`.\n   */\n  gallery?: SneakerView[]\n  /** Size labels this colourway is sold out in. */\n  soldOut?: string[]\n  /** Stock per size label for this colourway; overrides the size's own. */\n  stock?: StockBySize\n}\n\nsrc/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerSize\nexport type SneakerSize = {\n  label: string\n  soldOut?: boolean\n  /** Price in this size. Defaults to the `price` prop. */\n  price?: number\n  /** Stars out of five, fractions allowed. Defaults to the `rating` prop. */\n  rating?: number\n  /** Number of reviews. Defaults to the `reviews` prop. */\n  reviews?: number\n  /** Pairs left. 0 means sold out. */\n  stock?: number\n}\n\n# deps\ngsap@3.15.1, react@19.2.0\n\n# capabilities\noversized-hero-typography, floating-product-stage, colourway-swap-animation, per-size-stock-and-sold-out, thumbnail-strip-and-gallery-viewer, gallery-zoom, hold-to-loupe, pointer-tilt-and-sheen, idle-float, like-burst-and-pill, add-to-cart-busy-done-states, toast-with-colour-and-size, reduced-motion-aware, typed-callbacks, per-option-repricing-count-up\n\n# limitations\nSelf-contained styling: the block ships its own <style> and reads only --color-foreground, --color-background and --color-muted-foreground. `variants` is required and models one product line; a non-footwear row is rejected by isSneakerCompatible() rather than rendered as a shoe. Sizes, per-size prices, stock, ratings and reviews have no columns in the schema: the live page passes none of them and ",
+    "safeCustomization": "props and slots only; never edit the canonical source, never wrap it in a container that changes its width/spacing"
+  },
+  {
+    "id": "block.magnetic-button",
+    "version": "gate-c",
+    "sourceKind": "contract",
+    "canonicalSha256": null,
+    "budgetTokens": 900,
+    "usedTokens": 330,
+    "included": [
+      {
+        "key": "import",
+        "text": "import { MagneticButton } from \"@/components/blocks/magnetic-button\";",
+        "tokens": 30
+      },
+      {
+        "key": "props",
+        "text": "children: ReactNode\nstrength?: number | undefined\nmaxDistance?: number | undefined\nclassName?: string | undefined\nonClick?: (() => void) | undefined\ndisabled?: boolean | undefined",
+        "tokens": 45
+      },
+      {
+        "key": "declarations",
+        "text": "",
+        "tokens": 0
+      },
+      {
+        "key": "deps",
+        "text": "clsx@2.1.1, framer-motion@14.14.0, react@19.2.0, tailwind-merge@3.5.0",
+        "tokens": 20
+      },
+      {
+        "key": "capabilities",
+        "text": "",
+        "tokens": 25
+      },
+      {
+        "key": "limitations",
+        "text": "",
+        "tokens": 60
+      },
+      {
+        "key": "example",
+        "text": "import { MagneticButton } from \"@/components/blocks/magnetic-button\";\nexport function CallToAction({ open }: { open: () => void }) {\n  return <MagneticButton maxDistance={24} strength={0.6} onClick={open}>Explore the collection</MagneticButton>;\n}\n",
+        "tokens": 150
+      }
+    ],
+    "omitted": [],
+    "text": "# import\nimport { MagneticButton } from \"@/components/blocks/magnetic-button\";\n\n# props\nchildren: ReactNode\nstrength?: number | undefined\nmaxDistance?: number | undefined\nclassName?: string | undefined\nonClick?: (() => void) | undefined\ndisabled?: boolean | undefined\n\n# declarations\n\n\n# deps\nclsx@2.1.1, framer-motion@14.14.0, react@19.2.0, tailwind-merge@3.5.0\n\n# capabilities\n\n\n# limitations\n\n\n# example\nimport { MagneticButton } from \"@/components/blocks/magnetic-button\";\nexport function CallToAction({ open }: { open: () => void }) {\n  return <MagneticButton maxDistance={24} strength={0.6} onClick={open}>Explore the collection</MagneticButton>;\n}\n",
+    "safeCustomization": "props and slots only; never edit the canonical source, never wrap it in a container that changes its width/spacing"
+  }
+]

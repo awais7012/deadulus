@@ -44,7 +44,23 @@
     "block.sneaker-product-hero": {
       "role": "page-section",
       "fillsViewport": true,
-      "note": "A 100svh product-detail hero that owns its own full-height layout; it needs a page around it but no extra chrome."
+      "note": "A 100svh product-detail hero that owns its own full-height layout; it needs a page around it but no extra chrome.",
+      "mount": {
+        "capability": "product-hero",
+        "role": "page-section",
+        "component": "@/components/blocks/sneaker-product-hero/sneaker-product-hero",
+        "symbol": "SneakerProductHero",
+        "adapter": "toSneakerHeroFromCatalogue",
+        "adapterImport": "@/components/blocks/sneaker-product-hero/adapter",
+        "content": "@/components/generated/ProductContent",
+        "contentType": "@/lib/product-page#ProductPageContent",
+        "contentFile": "src/components/generated/ProductContent.tsx",
+        "page": "src/pages/GeneratedProduct.tsx",
+        "route": "/generated-product",
+        "stylesheet": "src/components/generated/product-page.css",
+        "inventory": "unknown",
+        "note": "The controller mounts this page-section itself with the typed adapter; the model authors only the surrounding content module."
+      }
     },
     "block.sushi-conveyor": {
       "role": "page-section",
@@ -54,5 +70,8 @@
       "role": "widget",
       "fillsViewport": false
     }
-  }
+  },
+  "mountRoles": [
+    "page-section"
+  ]
 }

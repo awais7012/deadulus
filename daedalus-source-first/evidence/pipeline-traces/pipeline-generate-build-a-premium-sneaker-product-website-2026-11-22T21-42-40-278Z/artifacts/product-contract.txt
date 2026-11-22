@@ -1,0 +1,134 @@
+Build a premium sneaker product website with a large animated product hero, product colourway selection, pricing, details and responsive layout.
+
+You are writing ONE project-specific content module for a product page. The controller owns the page
+(src/pages/GeneratedProduct.tsx), the route (/generated-product), the data binding and the mount of the verified component
+SneakerProductHero from @/components/blocks/sneaker-product-hero/sneaker-product-hero. Do NOT recreate, restyle, wrap or re-implement it.
+Never use its class names (anything starting with "snp-") and never render product imagery, sizes,
+stock, colourways or prices yourself — the controller supplies all of that from MySQL.
+
+Return ONLY this TSX module (two exports), no prose, no fences, no imports (the controller supplies the type import):
+export const content: ProductPageContent = { brand: string, eyebrow: string, heading: string, intro: string, details: { label: string; value: string }[] (3-5 rows about the product or the craft), note: string };
+export function ProductStory() { return (<section data-generated-story="true" className="mx-auto w-full max-w-3xl px-6 py-16">...</section>); }
+
+Rules: theme tokens only (bg-background, text-foreground, text-muted-foreground, border-border);
+headings text-2xl or larger, body text-sm or larger; no images, no external URLs; never invent numbers,
+stock, ratings, reviews or availability; the copy must suit a premium footwear product page.
+
+The verified component's compiler contract (already mounted by the controller — reference only):
+--- block.sneaker-product-hero@1.1.0 ---
+# import
+import { SneakerProductHero } from "@/components/blocks/sneaker-product-hero/sneaker-product-hero";
+
+# props
+variants: SneakerVariant[]
+defaultVariant?: number | undefined
+eyebrow?: string | undefined
+title?: string | undefined
+description?: string | undefined
+sizes?: SneakerSize[] | undefined
+price?: number | undefined
+rating?: number | undefined
+reviews?: number | undefined
+currency?: string | undefined
+lowStock?: number | undefined
+toast?: string | undefined
+likeColor?: string | undefined
+onAddToCart?: ((info: { variant: SneakerVariant; size: string; price: number; }) => void) | undefined
+onLikeChange?: ((liked: boolean) => void) | undefined
+height?: string | number | undefined
+className?: string | undefined
+style?: React.CSSProperties | undefined
+
+# declarations
+src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#StockBySize
+export type StockBySize = { [size: string]: number }
+
+src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerView
+export type SneakerView = {
+  src: string
+  /** Shown in the gallery, e.g. "Heel". */
+  label?: string
+  /** Point to zoom on, as fractions of the image (0–1). Default the centre. */
+  focus?: [number, number]
+  /** 1 shows the whole image. Default 1. */
+  zoom?: number
+  /** Mirror it, for the other side of the shoe. */
+  mirror?: boolean
+}
+
+src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerVariant
+export type SneakerVariant = {
+  /** Colour name: the swatch label, the alt text and the word behind the shoe. */
+  name: string
+  /** Any CSS colour for the swatch. */
+  swatch: string
+  /** The backdrop's tint for this colourway. Defaults to `swatch`. */
+  tint?: string
+  /** The shoe in side profile, toe to the left, on a transparent background. */
+  src: string
+  /**
+   * Every photo of this colourway. The first three are the thumbnails, the rest
+   * are counted on the "+N" chip. Defaults to seven framings of `src`.
+   */
+  gallery?: SneakerView[]
+  /** Size labels this colourway is sold out in. */
+  soldOut?: string[]
+  /** Stock per size label for this colourway; overrides the size's own. */
+  stock?: StockBySize
+}
+
+src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx#SneakerSize
+export type SneakerSize = {
+  label: string
+  soldOut?: boolean
+  /** Price in this size. Defaults to the `price` prop. */
+  price?: number
+  /** Stars out of five, fractions allowed. Defaults to the `rating` prop. */
+  rating?: number
+  /** Number of reviews. Defaults to the `reviews` prop. */
+  reviews?: number
+  /** Pairs left. 0 means sold out. */
+  stock?: number
+}
+
+# deps
+gsap@3.15.1, react@19.2.0
+
+# capabilities
+oversized-hero-typography, floating-product-stage, colourway-swap-animation, per-size-stock-and-sold-out, thumbnail-strip-and-gallery-viewer, gallery-zoom, hold-to-loupe, pointer-tilt-and-sheen, idle-float, like-burst-and-pill, add-to-cart-busy-done-states, toast-with-colour-and-size, reduced-motion-aware, typed-callbacks, per-option-repricing-count-up
+
+# limitations
+Self-contained styling: the block ships its own <style> and reads only --color-foreground, --color-background and --color-muted-foreground. `variants` is required and models one product line; a non-footwear row is rejected by isSneakerCompatible() rather than rendered as a shoe. Sizes, per-size prices, stock, ratings and reviews have no columns in the schema: the live page passes none of them and 
+
+--- block.magnetic-button@gate-c ---
+# import
+import { MagneticButton } from "@/components/blocks/magnetic-button";
+
+# props
+children: ReactNode
+strength?: number | undefined
+maxDistance?: number | undefined
+className?: string | undefined
+onClick?: (() => void) | undefined
+disabled?: boolean | undefined
+
+# declarations
+
+
+# deps
+clsx@2.1.1, framer-motion@14.14.0, react@19.2.0, tailwind-merge@3.5.0
+
+# capabilities
+
+
+# limitations
+
+
+# example
+import { MagneticButton } from "@/components/blocks/magnetic-button";
+export function CallToAction({ open }: { open: () => void }) {
+  return <MagneticButton maxDistance={24} strength={0.6} onClick={open}>Explore the collection</MagneticButton>;
+}
+
+
+Return only the two exports.
