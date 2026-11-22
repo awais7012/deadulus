@@ -1,0 +1,8 @@
+{
+  "status": "INVALID",
+  "arm": "d1b-a",
+  "reason": "harness/scaffold defect",
+  "detail": "The frozen contract advertised <CardDescription> as an available binding, but the controller prelude imported Card, CardContent, CardFooter, CardHeader and CardTitle and omitted CardDescription. The model's body used <CardDescription> (correct and consistent with the contract); tsc failed only with TS2552 'Cannot find name CardDescription'. The model output was otherwise valid JSX using the exact contracts given. This is a configuration defect of the harness, not evidence about the model.",
+  "evidence": ["attempt-01/tsc.log", "attempt-01/body.txt", "attempt-01/assembled.tsx"],
+  "disposition": "Excluded from the D.1b result. A corrected baseline requires regeneration under a new pre-registration (gate-d1c); it was not re-run under gate-d1b."
+}

@@ -1,0 +1,74 @@
+<|im_start|>system
+You are a senior React engineer. Return only the requested JSX children.
+<|im_end|>
+<|im_start|>user
+Build a premium responsive restaurant website with a beautiful product menu, animated call-to-action, clean navigation, product descriptions and a working MySQL-backed catalogue API.
+
+The controller already owns the page shell: the file has the imports and an
+`export default function Generated()` that returns
+`<main className="mx-auto w-full max-w-6xl px-4 py-10"> ... </main>`,
+and `const catalogue = useProductCatalogue();` is already declared.
+
+Return ONLY the JSX children that belong inside the existing main element.
+Do not output a main element, placeholder tags, imports, exports, Markdown fences or explanatory text.
+
+Bindings:
+- catalogue: { items: Product[]; status: "loading" | "ready" | "error"; error: string | null; reload: () => void }
+- Product: { id: number; name: string; description: string; category: string; price: number; currency: string; imageUrl: string | null }
+- toast(message: string): void
+
+Exact component prop contracts - use ONLY these props; anything not listed is unsupported:
+- <Button variant="default"|"destructive"|"outline"|"secondary"|"ghost"|"link" size="default"|"sm"|"lg"|"icon" onClick disabled type className>...</Button>
+  (no `color`; no `variant="contained"`)
+- <Badge variant="default"|"secondary"|"destructive"|"outline">...</Badge>
+- <Card className> <CardHeader className> <CardTitle className> <CardDescription className> <CardContent className> <CardFooter className>
+  (these are divs: only HTML div attributes; no `count`; no custom props)
+- <Input type value onChange placeholder disabled className />  (an <input>; no `variant`)
+- <Skeleton className="h-40 w-full" />  (a div; no `count`; no `variant`; set size with className)
+- <Alert variant="default"|"destructive"> <AlertTitle>...</AlertTitle> <AlertDescription>...</AlertDescription> </Alert>  (no `severity`)
+- <Link to="/path" className>...</Link>
+
+Return the JSX children only.
+
+The previous attempt failed:
+src/components/generated/Generated.tsx(28,12): error TS2552: Cannot find name 'CardDescription'. Did you mean 'AlertDescription'?
+src/components/generated/Generated.tsx(28,51): error TS2552: Cannot find name 'CardDescription'. Did you mean 'AlertDescription'?
+
+Return the corrected JSX children only.
+
+Previous output:
+{catalogue.status === "loading" ? (
+  <Skeleton className="h-40 w-full" />
+) : catalogue.status === "error" ? (
+  <Alert variant="destructive">
+    <AlertTitle>Error</AlertTitle>
+    <AlertDescription>{catalogue.error}</AlertDescription>
+  </Alert>
+) : (
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    {catalogue.items.map((product) => (
+      <Card key={product.id} className="shadow-md">
+        <CardHeader className="flex flex-col items-center">
+          <CardTitle>{product.name}</CardTitle>
+          <CardDescription>{product.description}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <img
+            src={product.imageUrl || "/placeholder.jpg"}
+            alt={product.name}
+            className="w-full h-40 object-cover"
+          />
+          <div className="flex justify-between items-center mt-4">
+            <div className="text-xl font-bold">
+              {product.currency} {product.price}
+            </div>
+            <Button variant="default" onClick={() => toast("Added to cart")}>
+              Add to Cart
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    ))}
+  </div>
+)}<|im_end|>
+<|im_start|>assistant

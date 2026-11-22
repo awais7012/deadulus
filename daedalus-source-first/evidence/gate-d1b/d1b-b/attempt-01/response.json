@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "created_at": "2026-11-22T14:36:08.006562Z",
+  "response": "```jsx\n{catalogue.status === \"loading\" ? (\n  <Skeleton className=\"h-40 w-full\" />\n) : catalogue.status === \"error\" ? (\n  <Alert variant=\"destructive\">\n    <AlertTitle>Error</AlertTitle>\n    <AlertDescription>{catalogue.error}</AlertDescription>\n  </Alert>\n) : (\n  <ProductCatalogue\n    items={catalogue.items}\n    status={catalogue.status}\n    error={catalogue.error}\n    onAdd={(product) => toast(`Added ${product.name} to cart`)}\n    onSelect={(product) => toast(`Selected ${product.name}`)}\n    onRetry={catalogue.reload}\n    emptyLabel=\"No products available\"\n  />\n)}\n```",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 14192906708,
+  "load_duration": 4846708,
+  "prompt_eval_count": 571,
+  "prompt_eval_cached_count": 470,
+  "prompt_eval_duration": 975789000,
+  "eval_count": 152,
+  "eval_duration": 13184735000
+}

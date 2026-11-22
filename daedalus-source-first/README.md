@@ -32,6 +32,9 @@ SHA-256 in `docs/isolation-check.txt`.
 - **Gate D.1 — constrained composition: run complete — negative on the frozen criterion (0/2 built),
   but D1-B composed the verified components correctly.** See `docs/GATE-D1-REPORT.md` and
   `experiments/gate-d1/PRE_REGISTRATION.md`. Reproduce with `bash scripts/gateD1.sh`.
+- **Gate D.1b — interface fixed: D1b-B SUCCESS (build passed, browser 9/9, catalogue from MySQL;
+  4/5 requirements, animated CTA missing); D1b-A INVALID (harness defect).** See
+  `docs/GATE-D1B-REPORT.md` and `experiments/gate-d1b/PRE_REGISTRATION.md`.
 
 ## Layout
 

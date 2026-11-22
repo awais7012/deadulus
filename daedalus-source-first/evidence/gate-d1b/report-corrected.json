@@ -1,0 +1,28 @@
+{
+  "gate": "D1b",
+  "note": "Corrected evaluation. The original per-arm summary.json files and the original report.json are preserved unchanged; this file records the corrected disposition after two instrument defects were fixed and the saved artifact re-measured without regeneration.",
+  "model": "qwen2.5-coder:7b",
+  "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "prompt": "Build a premium responsive restaurant website with a beautiful product menu, animated call-to-action, clean navigation, product descriptions and a working MySQL-backed catalogue API.",
+  "arms": {
+    "d1b-a": {
+      "status": "INVALID",
+      "reason": "harness/scaffold defect (CardDescription advertised in the contract but omitted from the prelude import)",
+      "firstAttemptBuild": "failed (TS2552 only, harness-caused)",
+      "excluded": true
+    },
+    "d1b-b": {
+      "status": "SUCCESS",
+      "firstAttemptBuild": "passed",
+      "browserChecks": { "passed": 9, "total": 9 },
+      "mysqlDataLoading": "passed (6 products shown)",
+      "correctComponentUsage": "ProductCatalogue with items, status, error, onAdd, onSelect, onRetry, emptyLabel; loading/error/ready states handled",
+      "animatedCtaUsed": false,
+      "requirementCoverage": "4/5 (product menu, navigation, product descriptions, catalogue API; animated call-to-action missing)",
+      "modelCalls": 2,
+      "outputTokens": 304,
+      "repairsUsed": 1,
+      "evidence": "d1b-b/attempt-01-reeval/"
+    }
+  }
+}

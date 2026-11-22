@@ -62,7 +62,8 @@ def main() -> int:
     env = load_env(ENV_PATH)
     evidence = args.evidence
     evidence.mkdir(parents=True, exist_ok=True)
-    dist = args.project / "dist"
+    project = args.project.resolve()
+    dist = project / "dist"
     if not (dist / "index.html").is_file():
         print(f"no build at {dist}", file=sys.stderr)
         return 2
@@ -76,17 +77,19 @@ def main() -> int:
         "WEB_DIST": str(dist),
     }
     node(API / "scripts" / "reset-db.mjs", test_env)
-    products = json.loads(node(API / "scripts" / "db-query.mjs", test_env, "products"))
-    product_names = [row["name"] for row in products]
 
     log = (evidence / "server.log").open("w")
     server = subprocess.Popen(
         ["node", str(API / "dist" / "server.js")], cwd=API, env=test_env, stdout=log, stderr=subprocess.STDOUT
     )
     base = f"http://127.0.0.1:{args.port}"
-    report = {"checks": [], "errors": [], "apiRequests": [], "productNames": product_names}
+    report = {"checks": [], "errors": [], "apiRequests": []}
     try:
         wait_health(base)
+        # Query the catalogue only after the server has migrated and seeded the table.
+        products = json.loads(node(API / "scripts" / "db-query.mjs", test_env, "products"))
+        product_names = [row["name"] for row in products]
+        report["productNames"] = product_names
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(args=["--single-process", "--in-process-gpu", "--disable-gpu"])
             context = browser.new_context(viewport={"width": 1280, "height": 900})

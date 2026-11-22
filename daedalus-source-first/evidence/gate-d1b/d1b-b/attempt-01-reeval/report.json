@@ -1,0 +1,59 @@
+{
+  "checks": [
+    {
+      "name": "page renders content",
+      "passed": true
+    },
+    {
+      "name": "catalogue API used (GET /api/products 2xx)",
+      "passed": true
+    },
+    {
+      "name": "product menu shows catalogue items",
+      "passed": true
+    },
+    {
+      "name": "navigation present (2+ links)",
+      "passed": true
+    },
+    {
+      "name": "call-to-action button present",
+      "passed": true
+    },
+    {
+      "name": "product descriptions present",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow at 375px",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow at 768px",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow at 1280px",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "apiRequests": [
+    {
+      "url": "http://127.0.0.1:4352/api/products",
+      "status": 200
+    }
+  ],
+  "productNames": [
+    "Stoneware mug",
+    "Wide serving bowl",
+    "Studio apron",
+    "Clay sampler",
+    "Rib tool set",
+    "Trimming wheel head"
+  ],
+  "coverage": {
+    "passed": 9,
+    "total": 9
+  }
+}

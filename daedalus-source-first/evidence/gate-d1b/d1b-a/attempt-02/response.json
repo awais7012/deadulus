@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "created_at": "2026-11-22T14:35:00.3107Z",
+  "response": "```jsx\n{catalogue.status === \"loading\" ? (\n  <Skeleton className=\"h-40 w-full\" />\n) : catalogue.status === \"error\" ? (\n  <Alert variant=\"destructive\">\n    <AlertTitle>Error</AlertTitle>\n    <AlertDescription>{catalogue.error}</AlertDescription>\n  </Alert>\n) : (\n  <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4\">\n    {catalogue.items.map((product) => (\n      <Card key={product.id} className=\"shadow-md\">\n        <CardHeader className=\"flex flex-col items-center\">\n          <CardTitle>{product.name}</CardTitle>\n          <CardDescription>{product.description}</CardDescription>\n        </CardHeader>\n        <CardContent>\n          <img\n            src={product.imageUrl || \"/placeholder.jpg\"}\n            alt={product.name}\n            className=\"w-full h-40 object-cover\"\n          />\n          <div className=\"flex justify-between items-center mt-4\">\n            <div className=\"text-xl font-bold\">\n              {product.currency} {product.price}\n            </div>\n            <Button variant=\"default\" onClick={() => toast(\"Added to cart\")}>\n              Add to Cart\n            </Button>\n          </div>\n        </CardContent>\n      </Card>\n    ))}\n  </div>\n)}\n```",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 26579545708,
+  "load_duration": 8572167,
+  "prompt_eval_count": 847,
+  "prompt_eval_cached_count": 476,
+  "prompt_eval_duration": 3085891000,
+  "eval_count": 283,
+  "eval_duration": 23474058000
+}
