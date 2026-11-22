@@ -1,0 +1,18 @@
+{catalogue.status === "loading" ? (
+  <Skeleton className="h-40 w-full" />
+) : catalogue.status === "error" ? (
+  <Alert variant="destructive">
+    <AlertTitle>Error</AlertTitle>
+    <AlertDescription>{catalogue.error}</AlertDescription>
+  </Alert>
+) : (
+  <ProductCatalogue
+    items={catalogue.items}
+    status={catalogue.status}
+    error={catalogue.error}
+    onAdd={(product) => toast(`Added ${product.name} to cart`)}
+    onSelect={(product) => toast(`Selected ${product.name}`)}
+    onRetry={catalogue.reload}
+    emptyLabel="No products available"
+  />
+)}
