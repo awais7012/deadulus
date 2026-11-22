@@ -1,0 +1,104 @@
+{
+  "compiler": "5.8.3",
+  "symbol": "GlassyDashboard",
+  "importPath": "@/components/blocks/glassy-dashboard/glassy-dashboard",
+  "signatures": [
+    {
+      "signature": "({ backgroundImage, backgroundCredit, workspaceName, panelFrost, initialTheme, }?: GlassyDashboardProps): import(\"@types/react/jsx-runtime\").JSX.Element",
+      "props": [
+        {
+          "name": "backgroundImage",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "backgroundCredit",
+          "required": false,
+          "type": "{ label: string; href: string; } | undefined"
+        },
+        {
+          "name": "workspaceName",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "panelFrost",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "initialTheme",
+          "required": false,
+          "type": "\"light\" | \"dark\" | undefined"
+        }
+      ]
+    }
+  ],
+  "declarations": {
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#GlassyDashboardProps": "export interface GlassyDashboardProps {\n  backgroundImage?: string;\n  backgroundCredit?: { label: string; href: string };\n  workspaceName?: string;\n  panelFrost?: number;\n  initialTheme?: \"light\" | \"dark\";\n}",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#Period": "type Period = typeof periods[number];",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#WorkStatus": "type WorkStatus = \"Needs review\" | \"Scheduled\" | \"Running\" | \"Exceptions\";",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#WorkItem": "type WorkItem = {\n  id: string;\n  name: string;\n  description: string;\n  tool: string;\n  owner: string;\n  status: WorkStatus;\n  timestamp: string;\n};",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#ChartTone": "type ChartTone = \"coral\" | \"ink\" | \"teal\" | \"ochre\";",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#CountFormat": "type CountFormat = \"number\" | \"usd\" | \"compact\" | \"percent\";",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#Stack": "type Stack = { label: string; lower: number; upper: number };",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#Point": "type Point = [number, number];",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#View": "type View = \"command\" | \"trends\" | \"metrics\" | \"operations\";",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#MetricProps": "type MetricProps = {\n  title: string;\n  icon: ReactNode;\n  value: number;\n  format?: CountFormat;\n  change?: string;\n  detail?: string;\n  tone?: \"teal\" | \"coral\";\n};",
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#Modal": "type Modal = \"search\" | \"notifications\" | { itemId: string } | null;"
+  },
+  "modules": {
+    "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx": {
+      "exports": [
+        "GlassyDashboard",
+        "GlassyDashboardProps",
+        "default"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "lucide-react",
+          "package": "lucide-react"
+        },
+        {
+          "name": "@gsap/react",
+          "package": "@gsap/react"
+        },
+        {
+          "name": "gsap",
+          "package": "gsap"
+        },
+        {
+          "name": "@fontsource-variable/manrope",
+          "package": "@fontsource-variable/manrope"
+        }
+      ],
+      "sha256": "5a89336b83188e012269c7e5946ab3598a06174e7eab02987c6e3a89104b5313"
+    }
+  },
+  "dependencies": [
+    {
+      "package": "@fontsource-variable/manrope",
+      "version": "5.3.0"
+    },
+    {
+      "package": "@gsap/react",
+      "version": "2.1.2"
+    },
+    {
+      "package": "gsap",
+      "version": "3.15.1"
+    },
+    {
+      "package": "lucide-react",
+      "version": "0.575.0"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    }
+  ]
+}

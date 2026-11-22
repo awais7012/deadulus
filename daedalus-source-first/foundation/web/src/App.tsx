@@ -2,6 +2,7 @@ import { NavLink, Route, Routes } from "react-router-dom";
 import Generated from "@/components/generated/Generated";
 import RestaurantGenerated from "@/components/generated/RestaurantGenerated";
 import ShopGenerated from "@/components/generated/ShopGenerated";
+import GlassyDashboard from "@/components/blocks/glassy-dashboard/glassy-dashboard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
@@ -106,6 +107,7 @@ export function App() {
       <Routes>
         <Route path="/restaurant" element={<RestaurantGenerated />} />
         <Route path="/shop" element={<ShopGenerated />} />
+        <Route path="/glassy" element={<GlassyDashboard />} />
         <Route path="/fixture" element={<Fixture />} />
         <Route path="*" element={<AppShell />} />
       </Routes>

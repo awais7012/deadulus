@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS components (
   summary VARCHAR(500) NOT NULL,
   status ENUM('verified', 'pending-verification', 'rejected') NOT NULL DEFAULT 'pending-verification',
   license VARCHAR(200) NOT NULL,
-  attribution VARCHAR(300) NOT NULL,
+  attribution TEXT NOT NULL,
   source_app VARCHAR(200) NOT NULL,
   source_path VARCHAR(300) NOT NULL,
   source_sha256 CHAR(64) NOT NULL,

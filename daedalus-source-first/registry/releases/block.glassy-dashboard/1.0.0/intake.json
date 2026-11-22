@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "symbol": "GlassyDashboard",
+  "entry": "glassy-dashboard.tsx",
+  "sourceEntry": "glassy-dashboard.tsx",
+  "name": "Glassy Dashboard",
+  "category": "dashboard",
+  "summary": "A spatial analytics workspace on layered glass panels: four views (Command Center, Trends, Metrics, Premium Operations), stacked/line/donut charts, a filterable activity table, search and notification dialogs, an operations board and a client-side CSV export, in light and dark palettes.",
+  "design": ["glassmorphism", "dashboard", "data-visualisation", "editorial-density", "reduced-motion-aware"],
+  "license": "Workspace owner supplied via the continuation bundle for local research. Upstream redistribution rights unconfirmed.",
+  "permittedUse": "local-research",
+  "attribution": "Recovered from the user-supplied continuation bundle (daedalus_codex_resume_2026-11-22/incoming/user-supplied/glassy-dashboard). Component sha256 e961ffbe7defd2f978a6b7237f2de26bcc5cda1c70f7aaf6e36c0d4c0d42e8ce (1353 lines, ends with `export default GlassyDashboard;`); preserved paste sha256 b5470076584a93ddb161d19f3ada0ca9f7c5861b6cf1587b6ff2d06c04e5386f.",
+  "sourceApp": "user-supplied-continuation-bundle",
+  "capabilities": [
+    "four-view-dashboard",
+    "glass-panels",
+    "stacked-bar-chart",
+    "line-chart-with-tooltip",
+    "donut-chart",
+    "filterable-activity-table",
+    "operations-board",
+    "command-search-dialog",
+    "notifications-dialog",
+    "csv-export",
+    "light-and-dark-palette",
+    "reduced-motion-aware"
+  ],
+  "suitableFor": [
+    "analytics dashboards",
+    "admin and operations workspaces",
+    "workspace shells with sidebar/dock navigation"
+  ],
+  "unsuitableFor": ["marketing landing pages", "long-form article pages", "mobile-only content sites"],
+  "primitives": [],
+  "themeTokens": [],
+  "apis": [],
+  "adapters": [],
+  "events": [],
+  "limitations": [
+    "Self-contained palette: 123 var(--gd-*) references; it does not consume the foundation --color-* token layer, so it keeps its own light/dark look.",
+    "All data is sample data defined in the component (analytics, initialWork, recentActivity); there is no data prop or API binding. Feeding live data requires editing those constants (documented in integration.md).",
+    "The original remote background photo (cdn.21st.dev) and its Unsplash credit were replaced with the local, provenance-recorded /media/hero-dining.svg; backgroundCredit now defaults to undefined.",
+    "Requires gsap + @gsap/react (useGSAP) and @fontsource-variable/manrope; the font import is a package side effect.",
+    "Minimum block-size is 100svh with a position:fixed backdrop inside .gd-app, so it is intended as a full-page surface, not a small inline widget.",
+    "CSV export is client-side (Blob download); no server round-trip."
+  ]
+}

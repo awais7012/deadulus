@@ -113,5 +113,24 @@
     ],
     "verification": "Vite emitted gsap and ScrollTrigger as separate chunks, and the Chromium run waited on the drawn arc path before asserting the dish changed.",
     "provenance": "experimentally-verified"
+  },
+  {
+    "id": "K-SOURCE-ARTIFACT",
+    "kind": "source-integrity",
+    "title": "Verify a recovered component by hash and compile before adapting it",
+    "body": "Chat-delivered source can contain escape artifacts that no longer compile.",
+    "applicability": "A component is recovered from a chat paste or continuation bundle rather than a repository.",
+    "symptoms": "The file looks complete and the expected line count matches, but tsc reports an unterminated string literal.",
+    "cause": "The chat renderer expands escape sequences such as \\r\\n into real line breaks inside string literals.",
+    "diagnosis": "Hash the recovered file against the recorded sha256, compile it, and diff against the preserved paste before adapting.",
+    "implementation": "Preserve the original verbatim, repair only the artifact in the adapted canonical, and record the defect and the exact hunks.",
+    "example": ").join(\"\\r\n\");   // original artifact ->  ).join(\"\\r\\n\");",
+    "source": "registry/incoming/block.glassy-dashboard/SOURCE-NOTES.md",
+    "related": [
+      "block.glassy-dashboard",
+      "K-INTAKE-BIND"
+    ],
+    "verification": "The adapted canonical compiled and passed 11/11 Chromium checks; the diff against the original is exactly three hunks.",
+    "provenance": "experimentally-verified"
   }
 ]

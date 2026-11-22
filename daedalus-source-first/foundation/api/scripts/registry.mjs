@@ -78,6 +78,12 @@ async function migrate() {
       [REGISTRY_DB],
     );
     if (columns[0]?.kind === "varchar") await pool.query("ALTER TABLE component_props MODIFY COLUMN type TEXT NOT NULL");
+    // Provenance strings (hashes, source notes) legitimately exceed 300 chars; keep them intact.
+    const [attribution] = await pool.execute(
+      "SELECT DATA_TYPE AS kind FROM information_schema.columns WHERE table_schema = ? AND table_name = 'components' AND column_name = 'attribution'",
+      [REGISTRY_DB],
+    );
+    if (attribution[0]?.kind === "varchar") await pool.query("ALTER TABLE components MODIFY COLUMN attribution TEXT NOT NULL");
     console.log("registry schema applied");
   } finally {
     await pool.end();
