@@ -32,23 +32,33 @@ async function migrate() {
 }
 
 async function seed() {
-  const records = JSON.parse(readFileSync(join(KNOWLEDGE, "records.json"), "utf8"));
+  const records = ["records.json", "intake-records.json"].flatMap(file =>
+    JSON.parse(readFileSync(join(KNOWLEDGE, file), "utf8")));
+  if (new Set(records.map(record => record.id)).size !== records.length) throw Error("Duplicate knowledge id");
   const db = pool();
+  let connection;
   try {
+    connection = await db.getConnection();
+    await connection.beginTransaction();
     for (const record of records) {
-      await db.query("DELETE FROM knowledge_nodes WHERE id = ?", [record.id]);
-      await db.query("DELETE FROM knowledge_edges WHERE src = ?", [record.id]);
-      await db.query(
+      await connection.query("DELETE FROM knowledge_nodes WHERE id = ?", [record.id]);
+      await connection.query("DELETE FROM knowledge_edges WHERE src = ?", [record.id]);
+      await connection.query(
         `INSERT INTO knowledge_nodes (id, kind, title, body, source, provenance, related, created_at)
          VALUES (?,?,?,?,?,?,?,?)`,
-        [record.id, record.kind, record.title, record.body, record.source, record.provenance, JSON.stringify(record.related ?? []), Date.now()],
+        [record.id, record.kind, record.title, record.verification ? [record.applicability, record.symptoms, record.cause, record.diagnosis, record.implementation, record.example, record.verification].join("\n") : record.body, record.source, record.provenance, JSON.stringify(record.related ?? []), Date.now()],
       );
       for (const related of record.related ?? []) {
-        await db.query("INSERT INTO knowledge_edges VALUES (?,?,?)", [record.id, "RELATED_TO", related]);
+        await connection.query("INSERT INTO knowledge_edges VALUES (?,?,?)", [record.id, "RELATED_TO", related]);
       }
     }
+    await connection.commit();
     console.log(`seeded ${records.length} knowledge records into ${DB}`);
+  } catch (error) {
+    if (connection) await connection.rollback();
+    throw error;
   } finally {
+    connection?.release();
     await db.end();
   }
 }

@@ -6,6 +6,7 @@ import { AnalyticsMetrics } from "@/components/blocks/analytics-metrics";
 import { ChatThread } from "@/components/blocks/chat-thread";
 import { MagneticButton } from "@/components/blocks/magnetic-button";
 import { ProductCatalogue } from "@/components/blocks/product-catalogue";
+import { WebShotButton } from "@/components/blocks/web-shot-button/web-shot-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAnalyticsMetrics, useChatThread, useProductCatalogue } from "@/lib/blocks/hooks";
@@ -22,7 +23,7 @@ export function Lab() {
       <header className="space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight">Component lab</h1>
         <p className="max-w-2xl text-muted-foreground">
-          Verified advanced components rendered against live MySQL data through their adapters.
+          Browse product details, explore collection metrics and send a message to the reference assistant.
         </p>
       </header>
 
@@ -41,7 +42,11 @@ export function Lab() {
         />
       </section>
 
-      <ProductDetail item={detail} onDismiss={() => setDetail(null)} />
+      <ProductDetail
+        item={detail}
+        onDismiss={() => setDetail(null)}
+        action={{ label: "Add to cart", onActivate: (item) => toast.success(`Added ${item.title}`) }}
+      />
       <section className="space-y-4">
         <h2 className="text-xl font-semibold tracking-tight">Analytics</h2>
         {analytics.status === "error" ? (
@@ -89,6 +94,15 @@ export function Lab() {
           <MagneticButton onClick={() => toast("Magnetic button clicked")}>
             Magnetic button
           </MagneticButton>
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold tracking-tight">Web shot button</h2>
+        <div className="grid place-items-center overflow-hidden rounded-lg border border-dashed py-16">
+          <WebShotButton onClick={() => toast("Web shot button clicked")}>
+            Explore components
+          </WebShotButton>
         </div>
       </section>
     </div>

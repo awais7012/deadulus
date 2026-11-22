@@ -1,0 +1,188 @@
+/* Apply the profile to <html> so Radix portals inherit the same tokens as their opener. */
+
+:root[data-design-profile="minimal"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #182026;
+  --card: #ffffff;
+  --primary: #20282c;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f4f4;
+  --muted-foreground: #526068;
+  --border: #d8dddf;
+  --radius: 0.35rem;
+  --spacing: 0.25rem;
+  --ds-heading-font: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --shadow-lg: 0 4px 16px #1820260f;
+  --ds-motion-duration: 140ms;
+}
+
+:root[data-design-profile="editorial"] {
+  color-scheme: light;
+  --background: #faf7ef;
+  --foreground: #29251e;
+  --card: #fffdf8;
+  --primary: #6e302c;
+  --primary-foreground: #ffffff;
+  --secondary: #eee6d6;
+  --muted-foreground: #645b4e;
+  --border: #d8ccba;
+  --radius: 0.12rem;
+  --spacing: 0.28rem;
+  --ds-heading-font: ui-serif, Georgia, serif;
+  --shadow-lg: 0 3px 16px #39271514;
+  --ds-motion-duration: 180ms;
+}
+
+:root[data-design-profile="luxury"] {
+  color-scheme: dark;
+  --background: #161a19;
+  --foreground: #f1ebdb;
+  --card: #202725;
+  --primary: #e9d7ab;
+  --primary-foreground: #161a19;
+  --secondary: #2e3734;
+  --muted-foreground: #c1bbaa;
+  --border: #47504b;
+  --radius: 0.25rem;
+  --spacing: 0.29rem;
+  --ds-heading-font: ui-serif, Georgia, serif;
+  --shadow-lg: 0 12px 36px #090c0a66;
+  --ds-motion-duration: 220ms;
+}
+
+:root[data-design-profile="modern-saas"] {
+  color-scheme: light;
+  --background: #f6f8fe;
+  --foreground: #172442;
+  --card: #ffffff;
+  --primary: #3348aa;
+  --primary-foreground: #ffffff;
+  --secondary: #e9edff;
+  --muted-foreground: #4e5b78;
+  --border: #cdd6ef;
+  --radius: 0.75rem;
+  --spacing: 0.25rem;
+  --ds-heading-font: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --shadow-lg: 0 8px 24px #27377318;
+  --ds-motion-duration: 150ms;
+}
+
+:root[data-design-profile="glassmorphism"] {
+  color-scheme: light;
+  --background: #e9f1f5;
+  --foreground: #152d38;
+  --card: #f3f8fc;
+  --primary: #185269;
+  --primary-foreground: #ffffff;
+  --secondary: #d8e8ef;
+  --muted-foreground: #415c69;
+  --border: #b2c9d3;
+  --radius: 1.1rem;
+  --spacing: 0.26rem;
+  --ds-heading-font: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --shadow-lg: 0 12px 36px #1c506329;
+  --ds-motion-duration: 190ms;
+}
+
+:root[data-design-profile="dark-technical"] {
+  color-scheme: dark;
+  --background: #0c131b;
+  --foreground: #deebf3;
+  --card: #141f2b;
+  --primary: #83dbb7;
+  --primary-foreground: #0c131b;
+  --secondary: #203142;
+  --muted-foreground: #a6b9c8;
+  --border: #35495b;
+  --radius: 0.25rem;
+  --spacing: 0.23rem;
+  --ds-heading-font: ui-monospace, Menlo, Consolas, monospace;
+  --shadow-lg: 0 3px 14px #00000042;
+  --ds-motion-duration: 100ms;
+}
+
+:root[data-design-profile="warm-consumer"] {
+  color-scheme: light;
+  --background: #fbf4e7;
+  --foreground: #34271e;
+  --card: #fffaf0;
+  --primary: #8e3c22;
+  --primary-foreground: #ffffff;
+  --secondary: #f2e3ca;
+  --muted-foreground: #6d594b;
+  --border: #dbc8ad;
+  --radius: 0.95rem;
+  --spacing: 0.27rem;
+  --ds-heading-font: ui-serif, Georgia, serif;
+  --shadow-lg: 0 6px 22px #6e43201c;
+  --ds-motion-duration: 190ms;
+}
+
+:root[data-design-profile="educational"] {
+  color-scheme: light;
+  --background: #f5faf5;
+  --foreground: #20352e;
+  --card: #ffffff;
+  --primary: #23674e;
+  --primary-foreground: #ffffff;
+  --secondary: #dceee1;
+  --muted-foreground: #4c6559;
+  --border: #c5d9cc;
+  --radius: 0.8rem;
+  --spacing: 0.28rem;
+  --ds-heading-font: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --shadow-lg: 0 5px 20px #204c3015;
+  --ds-motion-duration: 160ms;
+}
+
+:root[data-design-profile="corporate"] {
+  color-scheme: light;
+  --background: #f3f6f9;
+  --foreground: #1a2d44;
+  --card: #ffffff;
+  --primary: #214a73;
+  --primary-foreground: #ffffff;
+  --secondary: #e1e9f2;
+  --muted-foreground: #4f6073;
+  --border: #c6d2df;
+  --radius: 0.3rem;
+  --spacing: 0.25rem;
+  --ds-heading-font: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --shadow-lg: 0 4px 18px #213b5714;
+  --ds-motion-duration: 130ms;
+}
+
+:root[data-design-profile] {
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
+  --input: var(--border);
+  --ring: var(--primary);
+  --destructive: #a02d34;
+  --destructive-foreground: #ffffff;
+}
+
+:root[data-design-profile] :is(h1, h2, h3) { font-family: var(--ds-heading-font); }
+
+[data-design-profile] .design-surface {
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  transition: box-shadow var(--ds-motion-duration) ease;
+}
+
+[data-design-profile="glassmorphism"] .design-surface {
+  background: color-mix(in srgb, var(--card) 84%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-design-profile] { --ds-motion-duration: 0ms; }
+}

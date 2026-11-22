@@ -1,0 +1,79 @@
+[
+  {
+    "id": "K-DETAIL-FOCUS",
+    "kind": "interaction",
+    "title": "Restore keyboard focus after a programmatic quick view",
+    "body": "Capture the active opener at open autofocus and return focus to it on close if it is still connected.",
+    "applicability": "Product detail is opened from an ordinary catalogue button outside a Radix trigger.",
+    "symptoms": "Escape closes the panel but focus can land on the document.",
+    "cause": "A controlled dialog has no registered trigger to receive focus on close.",
+    "diagnosis": "Focus a product card, press Enter, then Escape. Inspect document.activeElement.",
+    "implementation": "Capture the active opener at open autofocus and return focus to it on close if it is still connected.",
+    "example": "if (opener.current?.isConnected) { event.preventDefault(); opener.current.focus(); }",
+    "source": "foundation/web/src/components/blocks/product-detail/product-detail.tsx",
+    "related": [
+      "K-REACT-001",
+      "block.product-detail"
+    ],
+    "verification": "Chromium keyboard checks at 375, 768 and 1280 pixels.",
+    "provenance": "experimentally-verified"
+  },
+  {
+    "id": "K-DETAIL-MOTION",
+    "kind": "accessibility",
+    "title": "Override the dialog state selector within the block",
+    "body": "Apply an explicit scoped media rule to the panel and its adjacent overlay.",
+    "applicability": "A frozen primitive has state-specific entrance animation.",
+    "symptoms": "With reduced motion active the detail panel still animates.",
+    "cause": "The default state variant wins against an ordinary reduced-motion utility.",
+    "diagnosis": "Emulate prefers-reduced-motion and inspect computed animationName on the opened panel.",
+    "implementation": "Apply an explicit scoped media rule to the panel and its adjacent overlay.",
+    "example": "@media (prefers-reduced-motion: reduce) { .ds-product-detail[data-state] { animation: none !important; } }",
+    "source": "foundation/web/src/components/blocks/product-detail/motion.css",
+    "related": [
+      "block.product-detail",
+      "K-DETAIL-FOCUS"
+    ],
+    "verification": "The intake browser test failed on the utility-only implementation and passed after the scoped rule.",
+    "provenance": "experimentally-verified"
+  },
+  {
+    "id": "K-SEND-CONFIRM",
+    "kind": "component-data-adapter",
+    "title": "Derive send feedback from the mutation response",
+    "body": "Let the form own pending state. Validate returned history. Clear input after confirmation and retain it on errors.",
+    "applicability": "A form presents feedback while a public reference chat mutation is in flight.",
+    "symptoms": "An animation may show success too early or erase input after failure.",
+    "cause": "Visual timing and persistence have separate owners.",
+    "diagnosis": "Delay the HTTP response, inject a rejection, then retry with the same text.",
+    "implementation": "Let the form own pending state. Validate returned history. Clear input after confirmation and retain it on errors.",
+    "example": "const messages = toChatMessages(await api.sendChat(text.trim()));",
+    "source": "foundation/web/src/pages/SendMessageDemo.tsx",
+    "related": [
+      "block.send-button",
+      "K-ADAPTER-001"
+    ],
+    "verification": "Chromium fixture exercised delayed success, error and retry. Live persistence is a separate check.",
+    "provenance": "experimentally-verified"
+  },
+  {
+    "id": "K-INTAKE-BIND",
+    "kind": "typescript-contract",
+    "title": "Compile the selected component import inside the target project",
+    "body": "Generate a checked import statement and include only its exact types, example and integration recipe.",
+    "applicability": "A small model composes an installed project-specific component.",
+    "symptoms": "A named import or prop type fails after the scaffold has advertised it.",
+    "cause": "Types can exist in the library without being in scope in generated TSX.",
+    "diagnosis": "Compile the selected release example with the target tsconfig and module resolution.",
+    "implementation": "Generate a checked import statement and include only its exact types, example and integration recipe.",
+    "example": "import { SendButton, type SendState } from \"@/components/blocks/send-button/send-button\";",
+    "source": "foundation/web/tools/check-intake-binding.mjs",
+    "related": [
+      "K-REACT-001",
+      "block.send-button",
+      "block.product-detail"
+    ],
+    "verification": "tests/test_intake.py compiles a valid binding and rejects an invented export and a wrong union member.",
+    "provenance": "experimentally-verified"
+  }
+]

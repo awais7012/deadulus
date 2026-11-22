@@ -1,0 +1,216 @@
+{
+  "compiler": "5.8.3",
+  "symbol": "ProductDetail",
+  "importPath": "@/components/blocks/product-detail/product-detail",
+  "signatures": [
+    {
+      "signature": "({ item, onDismiss, action }: ProductDetailProps): import(\"@types/react/jsx-runtime\").JSX.Element",
+      "props": [
+        {
+          "name": "item",
+          "required": true,
+          "type": "DetailItem | null"
+        },
+        {
+          "name": "onDismiss",
+          "required": true,
+          "type": "() => void"
+        },
+        {
+          "name": "action",
+          "required": false,
+          "type": "{ label: string; onActivate: (item: DetailItem) => void; } | undefined"
+        }
+      ]
+    }
+  ],
+  "declarations": {
+    "src/lib/contracts/products.ts#Product": "export interface Product {\n  id: number | string;\n  name: string;\n  description?: string;\n  category?: string;\n  price: number;\n  currency?: string;\n  imageUrl?: string | null;\n}",
+    "src/components/blocks/product-detail/product-detail.tsx#DetailItem": "export interface DetailItem {\n  id: string | number;\n  title: string;\n  description?: string;\n  category?: string;\n  image?: string;\n  priceLabel: string;\n}",
+    "src/components/blocks/product-detail/product-detail.tsx#ProductDetailProps": "export interface ProductDetailProps {\n  item: DetailItem | null;\n  onDismiss: () => void;\n  action?: { label: string; onActivate: (item: DetailItem) => void };\n}"
+  },
+  "modules": {
+    "src/components/blocks/product-detail/adapter.ts": {
+      "exports": [
+        "toDetailItem"
+      ],
+      "imports": [
+        {
+          "name": "@/lib/contracts/products",
+          "path": "src/lib/contracts/products.ts"
+        },
+        {
+          "name": "./product-detail",
+          "path": "src/components/blocks/product-detail/product-detail.tsx"
+        }
+      ],
+      "sha256": "c3274a13ba944c737e0a6dbfc8d9a1ee0b27238fd1306d244072ae89fcf4f811"
+    },
+    "src/lib/contracts/products.ts": {
+      "exports": [
+        "AdapterError",
+        "Product",
+        "parseProducts"
+      ],
+      "imports": [],
+      "sha256": "1eaa2b3e7a0ff369c2bad534f55093a7c1c83fea72a3b86ef1696f7437cecb27"
+    },
+    "src/components/blocks/product-detail/product-detail.tsx": {
+      "exports": [
+        "DetailItem",
+        "ProductDetail",
+        "ProductDetailProps"
+      ],
+      "imports": [
+        {
+          "name": "./motion.css",
+          "path": "src/components/blocks/product-detail/motion.css"
+        },
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "@/components/ui/badge",
+          "path": "src/components/ui/badge.tsx"
+        },
+        {
+          "name": "@/components/ui/button",
+          "path": "src/components/ui/button.tsx"
+        },
+        {
+          "name": "@/components/ui/dialog",
+          "path": "src/components/ui/dialog.tsx"
+        }
+      ],
+      "sha256": "6b641cf708ea46ed2d775bdceef21928f03169c2fe71b6008826a07a0bb9dd80"
+    },
+    "src/components/ui/badge.tsx": {
+      "exports": [
+        "Badge",
+        "BadgeProps",
+        "badgeVariants"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "class-variance-authority",
+          "package": "class-variance-authority"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "6519775252fe729f21c60b92c7c9feefd1fe7d0a8c2cf16d6f1c2fa7e153fe75"
+    },
+    "src/lib/utils.ts": {
+      "exports": [
+        "cn"
+      ],
+      "imports": [
+        {
+          "name": "clsx",
+          "package": "clsx"
+        },
+        {
+          "name": "tailwind-merge",
+          "package": "tailwind-merge"
+        }
+      ],
+      "sha256": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27"
+    },
+    "src/components/ui/button.tsx": {
+      "exports": [
+        "Button",
+        "ButtonProps",
+        "buttonVariants"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "@radix-ui/react-slot",
+          "package": "@radix-ui/react-slot"
+        },
+        {
+          "name": "class-variance-authority",
+          "package": "class-variance-authority"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "e39813b666ba434660ec088356a0349246b6803a4e99961295d0c82bab1ab862"
+    },
+    "src/components/ui/dialog.tsx": {
+      "exports": [
+        "Dialog",
+        "DialogClose",
+        "DialogContent",
+        "DialogDescription",
+        "DialogFooter",
+        "DialogHeader",
+        "DialogOverlay",
+        "DialogPortal",
+        "DialogTitle",
+        "DialogTrigger"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "@radix-ui/react-dialog",
+          "package": "@radix-ui/react-dialog"
+        },
+        {
+          "name": "lucide-react",
+          "package": "lucide-react"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "e3a6de153fb15597ea95be9c4549211a297c060267787915599e3d680d476bd9"
+    }
+  },
+  "dependencies": [
+    {
+      "package": "@radix-ui/react-dialog",
+      "version": "1.1.15"
+    },
+    {
+      "package": "@radix-ui/react-slot",
+      "version": "1.2.4"
+    },
+    {
+      "package": "class-variance-authority",
+      "version": "0.7.1"
+    },
+    {
+      "package": "clsx",
+      "version": "2.1.1"
+    },
+    {
+      "package": "lucide-react",
+      "version": "0.575.0"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    },
+    {
+      "package": "tailwind-merge",
+      "version": "3.5.0"
+    }
+  ]
+}

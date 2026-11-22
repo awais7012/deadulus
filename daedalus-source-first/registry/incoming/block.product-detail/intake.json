@@ -1,0 +1,64 @@
+{
+  "version": "1.0.0",
+  "symbol": "ProductDetail",
+  "entry": "product-detail.tsx",
+  "sourceEntry": "ProductDetailModal.tsx",
+  "name": "Product detail dialog",
+  "category": "catalogue",
+  "summary": "Focused product quick view with a category badge, optional image, localized price and a caller-owned action.",
+  "design": [
+    "modal",
+    "responsive",
+    "token-driven"
+  ],
+  "license": "Workspace owner supplied for local research. Separate upstream redistribution rights unconfirmed.",
+  "permittedUse": "local-research",
+  "attribution": "ai-project-db78324f src/components/ProductDetailModal.tsx, src/components/ui/Button.tsx, src/lib/utils.ts, src/index.css and tailwind.config.js",
+  "sourceApp": "ai-project-db78324f",
+  "capabilities": [
+    "product-quick-view",
+    "inspect-catalogue-item",
+    "product-details"
+  ],
+  "suitableFor": [
+    "cosmetics product details",
+    "restaurant menu item",
+    "merchandise quick view"
+  ],
+  "unsuitableFor": [
+    "paginated enterprise table",
+    "checkout payment"
+  ],
+  "primitives": [
+    "Dialog",
+    "Button",
+    "Badge"
+  ],
+  "themeTokens": [
+    "--background",
+    "--foreground",
+    "--border",
+    "--muted-foreground",
+    "--secondary"
+  ],
+  "apis": [
+    "GET /api/products"
+  ],
+  "adapters": [
+    "toDetailItem",
+    "useProductCatalogue"
+  ],
+  "events": [
+    {
+      "name": "onDismiss",
+      "payload": "void"
+    },
+    {
+      "name": "action.onActivate",
+      "payload": "DetailItem"
+    }
+  ],
+  "limitations": [
+    "Read-only reference integration. Rendering a caller action does not persist a cart."
+  ]
+}

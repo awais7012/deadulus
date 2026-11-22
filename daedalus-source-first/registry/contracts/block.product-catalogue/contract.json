@@ -1,0 +1,251 @@
+{
+  "compiler": "5.8.3",
+  "symbol": "ProductCatalogue",
+  "importPath": "@/components/blocks/product-catalogue",
+  "signatures": [
+    {
+      "signature": "({ items, status, error, onAdd, onSelect, onRetry, emptyLabel, }: ProductCatalogueProps): import(\"@types/react/jsx-runtime\").JSX.Element",
+      "props": [
+        {
+          "name": "items",
+          "required": true,
+          "type": "Product[]"
+        },
+        {
+          "name": "status",
+          "required": true,
+          "type": "\"loading\" | \"ready\" | \"error\""
+        },
+        {
+          "name": "error",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "onAdd",
+          "required": false,
+          "type": "((item: CatalogueItem) => void) | undefined"
+        },
+        {
+          "name": "onSelect",
+          "required": false,
+          "type": "((item: CatalogueItem) => void) | undefined"
+        },
+        {
+          "name": "onRetry",
+          "required": false,
+          "type": "(() => void) | undefined"
+        },
+        {
+          "name": "emptyLabel",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ]
+    }
+  ],
+  "declarations": {
+    "src/components/blocks/product-catalogue.tsx#CatalogueItem": "export type CatalogueItem = Product;",
+    "src/components/blocks/product-catalogue.tsx#ProductCatalogueProps": "export interface ProductCatalogueProps {\n  items: CatalogueItem[];\n  status: \"loading\" | \"ready\" | \"error\";\n  error?: string | null;\n  onAdd?: (item: CatalogueItem) => void;\n  onSelect?: (item: CatalogueItem) => void;\n  onRetry?: () => void;\n  emptyLabel?: string;\n}",
+    "src/lib/contracts/products.ts#Product": "export interface Product {\n  id: number | string;\n  name: string;\n  description?: string;\n  category?: string;\n  price: number;\n  currency?: string;\n  imageUrl?: string | null;\n}"
+  },
+  "modules": {
+    "src/components/blocks/product-catalogue.tsx": {
+      "exports": [
+        "CatalogueItem",
+        "ProductCard",
+        "ProductCatalogue",
+        "ProductCatalogueProps"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "framer-motion",
+          "package": "framer-motion"
+        },
+        {
+          "name": "@/components/ui/alert",
+          "path": "src/components/ui/alert.tsx"
+        },
+        {
+          "name": "@/components/ui/badge",
+          "path": "src/components/ui/badge.tsx"
+        },
+        {
+          "name": "@/components/ui/button",
+          "path": "src/components/ui/button.tsx"
+        },
+        {
+          "name": "@/components/ui/card",
+          "path": "src/components/ui/card.tsx"
+        },
+        {
+          "name": "@/components/ui/skeleton",
+          "path": "src/components/ui/skeleton.tsx"
+        },
+        {
+          "name": "@/lib/contracts/products",
+          "path": "src/lib/contracts/products.ts"
+        }
+      ],
+      "sha256": "9e3cd3d8c7556fdf793483579092ab249ae84cc3f45e78a1d46e9f553eab8e43"
+    },
+    "src/components/ui/alert.tsx": {
+      "exports": [
+        "Alert",
+        "AlertDescription",
+        "AlertTitle"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "class-variance-authority",
+          "package": "class-variance-authority"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "e7f4c2e6f78c59270905b4152b7d3ef4d5c6b9e3b2d370daa7b301aa7cbd27b3"
+    },
+    "src/lib/utils.ts": {
+      "exports": [
+        "cn"
+      ],
+      "imports": [
+        {
+          "name": "clsx",
+          "package": "clsx"
+        },
+        {
+          "name": "tailwind-merge",
+          "package": "tailwind-merge"
+        }
+      ],
+      "sha256": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27"
+    },
+    "src/components/ui/badge.tsx": {
+      "exports": [
+        "Badge",
+        "BadgeProps",
+        "badgeVariants"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "class-variance-authority",
+          "package": "class-variance-authority"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "6519775252fe729f21c60b92c7c9feefd1fe7d0a8c2cf16d6f1c2fa7e153fe75"
+    },
+    "src/components/ui/button.tsx": {
+      "exports": [
+        "Button",
+        "ButtonProps",
+        "buttonVariants"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "@radix-ui/react-slot",
+          "package": "@radix-ui/react-slot"
+        },
+        {
+          "name": "class-variance-authority",
+          "package": "class-variance-authority"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "e39813b666ba434660ec088356a0349246b6803a4e99961295d0c82bab1ab862"
+    },
+    "src/components/ui/card.tsx": {
+      "exports": [
+        "Card",
+        "CardContent",
+        "CardDescription",
+        "CardFooter",
+        "CardHeader",
+        "CardTitle"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "f13878a0078a5ef9f3e92af29259fc1e93ea56ea80cb992e0c4dea4e35396459"
+    },
+    "src/components/ui/skeleton.tsx": {
+      "exports": [
+        "Skeleton"
+      ],
+      "imports": [
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "f4c42257d73925b0b856a3500e2cbdd918fe6744fcd6be87ef28bb88e7eb7366"
+    },
+    "src/lib/contracts/products.ts": {
+      "exports": [
+        "AdapterError",
+        "Product",
+        "parseProducts"
+      ],
+      "imports": [],
+      "sha256": "1eaa2b3e7a0ff369c2bad534f55093a7c1c83fea72a3b86ef1696f7437cecb27"
+    }
+  },
+  "dependencies": [
+    {
+      "package": "@radix-ui/react-slot",
+      "version": "1.2.4"
+    },
+    {
+      "package": "class-variance-authority",
+      "version": "0.7.1"
+    },
+    {
+      "package": "clsx",
+      "version": "2.1.1"
+    },
+    {
+      "package": "framer-motion",
+      "version": "14.14.0"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    },
+    {
+      "package": "tailwind-merge",
+      "version": "3.5.0"
+    }
+  ]
+}

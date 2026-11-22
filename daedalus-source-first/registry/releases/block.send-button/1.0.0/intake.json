@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "symbol": "SendButton",
+  "entry": "send-button.tsx",
+  "sourceEntry": "SendButton.tsx",
+  "name": "Animated send button",
+  "category": "interaction",
+  "summary": "Animated submit control with an envelope launch, waiting spinner and confirmation checkmark. The owning form supplies request state.",
+  "design": [
+    "animated",
+    "pill",
+    "token-driven"
+  ],
+  "license": "Workspace owner supplied for local research. Separate upstream redistribution rights unconfirmed.",
+  "permittedUse": "local-research",
+  "attribution": "cozy-coffee-corner src/components/site/SendButton.tsx and src/styles.css",
+  "sourceApp": "cozy-coffee-corner",
+  "capabilities": [
+    "animated-submit",
+    "submission-feedback",
+    "retry-failed-message"
+  ],
+  "suitableFor": [
+    "support chat composer",
+    "contact form",
+    "feedback submission"
+  ],
+  "unsuitableFor": [
+    "navigation link",
+    "bulk background jobs"
+  ],
+  "primitives": [],
+  "themeTokens": [
+    "--primary",
+    "--primary-foreground",
+    "--destructive",
+    "--destructive-foreground"
+  ],
+  "apis": [
+    "POST /api/chat"
+  ],
+  "adapters": [
+    "toChatMessages"
+  ],
+  "events": [
+    {
+      "name": "submit",
+      "payload": "Native form submit"
+    }
+  ],
+  "limitations": [
+    "Single submission at a time. The parent owns network calls and success criteria."
+  ]
+}

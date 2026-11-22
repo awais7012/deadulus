@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS component_files (
 CREATE TABLE IF NOT EXISTS component_props (
   component_id VARCHAR(80) NOT NULL,
   prop VARCHAR(80) NOT NULL,
-  type VARCHAR(160) NOT NULL,
+  type TEXT NOT NULL,
   required TINYINT(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (component_id, prop),
   CONSTRAINT component_props_fk FOREIGN KEY (component_id) REFERENCES components (id) ON DELETE CASCADE

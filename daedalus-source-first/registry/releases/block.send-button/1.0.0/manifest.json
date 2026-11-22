@@ -1,0 +1,117 @@
+{
+  "version": "1.0.0",
+  "symbol": "SendButton",
+  "entry": "send-button.tsx",
+  "sourceEntry": "SendButton.tsx",
+  "name": "Animated send button",
+  "category": "interaction",
+  "summary": "Animated submit control with an envelope launch, waiting spinner and confirmation checkmark. The owning form supplies request state.",
+  "design": [
+    "animated",
+    "pill",
+    "token-driven"
+  ],
+  "license": "Workspace owner supplied for local research. Separate upstream redistribution rights unconfirmed.",
+  "permittedUse": "local-research",
+  "attribution": "cozy-coffee-corner src/components/site/SendButton.tsx and src/styles.css",
+  "sourceApp": "cozy-coffee-corner",
+  "capabilities": [
+    "animated-submit",
+    "submission-feedback",
+    "retry-failed-message"
+  ],
+  "suitableFor": [
+    "support chat composer",
+    "contact form",
+    "feedback submission"
+  ],
+  "unsuitableFor": [
+    "navigation link",
+    "bulk background jobs"
+  ],
+  "primitives": [],
+  "themeTokens": [
+    "--primary",
+    "--primary-foreground",
+    "--destructive",
+    "--destructive-foreground"
+  ],
+  "apis": [
+    "POST /api/chat"
+  ],
+  "adapters": [
+    "toChatMessages"
+  ],
+  "events": [
+    {
+      "name": "submit",
+      "payload": "Native form submit"
+    }
+  ],
+  "limitations": [
+    "Single submission at a time. The parent owns network calls and success criteria."
+  ],
+  "id": "block.send-button",
+  "status": "pending-verification",
+  "sourcePath": "registry/releases/block.send-button/1.0.0/original/SendButton.tsx",
+  "canonicalPath": "registry/releases/block.send-button/1.0.0/canonical/send-button.tsx",
+  "runtimePath": "foundation/web/src/components/blocks/send-button/send-button.tsx",
+  "files": [
+    {
+      "role": "source",
+      "path": "registry/releases/block.send-button/1.0.0/original/SendButton.tsx",
+      "sha256": "89da050148cc50d48a37e726e5403bc2ffd5e4feabd5461864433128fab480bc"
+    },
+    {
+      "role": "source",
+      "path": "registry/releases/block.send-button/1.0.0/original/styles.css",
+      "sha256": "4dde3b77bcd321aadc8ac6badb6eeee1c118a4c98f8639221401215a8f2b6724"
+    },
+    {
+      "role": "canonical",
+      "path": "registry/releases/block.send-button/1.0.0/canonical/motion.css",
+      "sha256": "4d6d65c5b7f598d42b0f76a7635930335b56cda7b112d6292b40a4537e754d8d"
+    },
+    {
+      "role": "canonical",
+      "path": "registry/releases/block.send-button/1.0.0/canonical/send-button.tsx",
+      "sha256": "97b78872927999eaa194e00d3371b2a1270ef9fbc2f8a2672c493015482bbd46"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "lucide-react",
+      "version": "0.575.0"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    }
+  ],
+  "props": [
+    {
+      "name": "state",
+      "required": true,
+      "type": "SendState"
+    },
+    {
+      "name": "disabled",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<Record<SendState, string>> | undefined"
+    }
+  ],
+  "contract": "registry/releases/block.send-button/1.0.0/contract.json",
+  "recipe": "registry/releases/block.send-button/1.0.0/integration.md",
+  "documentation": "registry/releases/block.send-button/1.0.0/README.md",
+  "provenance": {
+    "original": "workspace-owner-supplied",
+    "canonical": "Codex-adapted",
+    "contract": "TypeScript compiler",
+    "instance": "deterministic copy"
+  }
+}

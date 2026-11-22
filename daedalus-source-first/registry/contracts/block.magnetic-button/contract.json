@@ -1,0 +1,103 @@
+{
+  "compiler": "5.8.3",
+  "symbol": "MagneticButton",
+  "importPath": "@/components/blocks/magnetic-button",
+  "signatures": [
+    {
+      "signature": "({ children, strength, maxDistance, className, onClick, disabled, }: MagneticButtonProps): import(\"@types/react/jsx-runtime\").JSX.Element",
+      "props": [
+        {
+          "name": "children",
+          "required": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "strength",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "maxDistance",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "onClick",
+          "required": false,
+          "type": "(() => void) | undefined"
+        },
+        {
+          "name": "disabled",
+          "required": false,
+          "type": "boolean | undefined"
+        }
+      ]
+    }
+  ],
+  "declarations": {
+    "src/components/blocks/magnetic-button.tsx#MagneticButtonProps": "export interface MagneticButtonProps {\n  children: ReactNode;\n  strength?: number;\n  maxDistance?: number;\n  className?: string;\n  onClick?: () => void;\n  disabled?: boolean;\n}"
+  },
+  "modules": {
+    "src/components/blocks/magnetic-button.tsx": {
+      "exports": [
+        "MagneticButton",
+        "MagneticButtonProps",
+        "default"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "framer-motion",
+          "package": "framer-motion"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "afff71f61e2c100166c427756fc85af889d6a5748defdce77534893756f8d7df"
+    },
+    "src/lib/utils.ts": {
+      "exports": [
+        "cn"
+      ],
+      "imports": [
+        {
+          "name": "clsx",
+          "package": "clsx"
+        },
+        {
+          "name": "tailwind-merge",
+          "package": "tailwind-merge"
+        }
+      ],
+      "sha256": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27"
+    }
+  },
+  "dependencies": [
+    {
+      "package": "clsx",
+      "version": "2.1.1"
+    },
+    {
+      "package": "framer-motion",
+      "version": "14.14.0"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    },
+    {
+      "package": "tailwind-merge",
+      "version": "3.5.0"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "version": "1.0.0",
+  "symbol": "ProductDetail",
+  "entry": "product-detail.tsx",
+  "sourceEntry": "ProductDetailModal.tsx",
+  "name": "Product detail dialog",
+  "category": "catalogue",
+  "summary": "Focused product quick view with a category badge, optional image, localized price and a caller-owned action.",
+  "design": [
+    "modal",
+    "responsive",
+    "token-driven"
+  ],
+  "license": "Workspace owner supplied for local research. Separate upstream redistribution rights unconfirmed.",
+  "permittedUse": "local-research",
+  "attribution": "ai-project-db78324f src/components/ProductDetailModal.tsx, src/components/ui/Button.tsx, src/lib/utils.ts, src/index.css and tailwind.config.js",
+  "sourceApp": "ai-project-db78324f",
+  "capabilities": [
+    "product-quick-view",
+    "inspect-catalogue-item",
+    "product-details"
+  ],
+  "suitableFor": [
+    "cosmetics product details",
+    "restaurant menu item",
+    "merchandise quick view"
+  ],
+  "unsuitableFor": [
+    "paginated enterprise table",
+    "checkout payment"
+  ],
+  "primitives": [
+    "Dialog",
+    "Button",
+    "Badge"
+  ],
+  "themeTokens": [
+    "--background",
+    "--foreground",
+    "--border",
+    "--muted-foreground",
+    "--secondary"
+  ],
+  "apis": [
+    "GET /api/products"
+  ],
+  "adapters": [
+    "toDetailItem",
+    "useProductCatalogue"
+  ],
+  "events": [
+    {
+      "name": "onDismiss",
+      "payload": "void"
+    },
+    {
+      "name": "action.onActivate",
+      "payload": "DetailItem"
+    }
+  ],
+  "limitations": [
+    "Read-only reference integration. Rendering a caller action does not persist a cart."
+  ],
+  "id": "block.product-detail",
+  "status": "pending-verification",
+  "sourcePath": "registry/releases/block.product-detail/1.0.0/original/ProductDetailModal.tsx",
+  "canonicalPath": "registry/releases/block.product-detail/1.0.0/canonical/product-detail.tsx",
+  "runtimePath": "foundation/web/src/components/blocks/product-detail/product-detail.tsx",
+  "files": [
+    {
+      "role": "source",
+      "path": "registry/releases/block.product-detail/1.0.0/original/ProductDetailModal.tsx",
+      "sha256": "b45dabcead6e41a9275a1dbfc67ffd412968d00e36cd8dfd453944f30e83a172"
+    },
+    {
+      "role": "source",
+      "path": "registry/releases/block.product-detail/1.0.0/original/components/ui/Button.tsx",
+      "sha256": "357c2d5e05d814ff400fe17a36825394399ab392fc053e56ca1c0686d3e16d1b"
+    },
+    {
+      "role": "source",
+      "path": "registry/releases/block.product-detail/1.0.0/original/index.css",
+      "sha256": "650be4c9e0590f5f8a873d46acdda449a7bfa6db638740020f7f6c5939394e10"
+    },
+    {
+      "role": "source",
+      "path": "registry/releases/block.product-detail/1.0.0/original/lib/utils.ts",
+      "sha256": "51bbf14cd1f84f49aab2e0dbee420137015d56b6677bb439e83a908cd292cce1"
+    },
+    {
+      "role": "source",
+      "path": "registry/releases/block.product-detail/1.0.0/original/tailwind.config.js",
+      "sha256": "558e6c55b775bee5e380e222986106bcda70391623a9069db3f537efec551d9f"
+    },
+    {
+      "role": "canonical",
+      "path": "registry/releases/block.product-detail/1.0.0/canonical/adapter.ts",
+      "sha256": "c3274a13ba944c737e0a6dbfc8d9a1ee0b27238fd1306d244072ae89fcf4f811"
+    },
+    {
+      "role": "canonical",
+      "path": "registry/releases/block.product-detail/1.0.0/canonical/motion.css",
+      "sha256": "9744f4fb22e54898e8f5cbf5b0bfd90d11032a04e347a2f3ecc9eede26f31802"
+    },
+    {
+      "role": "canonical",
+      "path": "registry/releases/block.product-detail/1.0.0/canonical/product-detail.tsx",
+      "sha256": "6b641cf708ea46ed2d775bdceef21928f03169c2fe71b6008826a07a0bb9dd80"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "@radix-ui/react-dialog",
+      "version": "1.1.15"
+    },
+    {
+      "package": "@radix-ui/react-slot",
+      "version": "1.2.4"
+    },
+    {
+      "package": "class-variance-authority",
+      "version": "0.7.1"
+    },
+    {
+      "package": "clsx",
+      "version": "2.1.1"
+    },
+    {
+      "package": "lucide-react",
+      "version": "0.575.0"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    },
+    {
+      "package": "tailwind-merge",
+      "version": "3.5.0"
+    }
+  ],
+  "props": [
+    {
+      "name": "item",
+      "required": true,
+      "type": "DetailItem | null"
+    },
+    {
+      "name": "onDismiss",
+      "required": true,
+      "type": "() => void"
+    },
+    {
+      "name": "action",
+      "required": false,
+      "type": "{ label: string; onActivate: (item: DetailItem) => void; } | undefined"
+    }
+  ],
+  "contract": "registry/releases/block.product-detail/1.0.0/contract.json",
+  "recipe": "registry/releases/block.product-detail/1.0.0/integration.md",
+  "documentation": "registry/releases/block.product-detail/1.0.0/README.md",
+  "provenance": {
+    "original": "workspace-owner-supplied",
+    "canonical": "Codex-adapted",
+    "contract": "TypeScript compiler",
+    "instance": "deterministic copy"
+  }
+}

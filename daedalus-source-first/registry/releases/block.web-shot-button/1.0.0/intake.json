@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "symbol": "WebShotButton",
+  "entry": "web-shot-button.tsx",
+  "sourceEntry": "web-shot-button.tsx",
+  "name": "Web Shot Button",
+  "category": "animation",
+  "summary": "A glass pill that shoots silk threads at the pointer: threads leave the edge facing the cursor, meet at the pointer and spring back. Reduced motion keeps the glass and drops the threads.",
+  "design": ["glassmorphism", "animated", "pointer-reactive", "pill"],
+  "license": "Workspace owner supplied in chat for local research. Separate upstream redistribution rights unconfirmed.",
+  "permittedUse": "local-research",
+  "attribution": "User-supplied in chat (original filename web-shot-button.tsx). Original source sha256 7522ddf9cb59f48776d64599ce6ea3896a52bd46c35a439661d94c1e0d6ce1d6.",
+  "sourceApp": "user-supplied-chat",
+  "capabilities": ["glass-button", "pointer-following-threads", "animated-cta", "reduced-motion-aware"],
+  "suitableFor": ["hero call to action", "premium landing CTA", "waitlist or early-access button", "glassmorphism interface action"],
+  "unsuitableFor": ["dense data tables", "tiny inline form submit", "high-frequency repeated submission"],
+  "primitives": [],
+  "themeTokens": ["--foreground", "--ring", "--background"],
+  "apis": [],
+  "adapters": [],
+  "events": [
+    { "name": "onClick", "payload": "React.MouseEvent<HTMLButtonElement>" }
+  ],
+  "limitations": [
+    "Renders a canvas decoration inside a positioned inline-flex wrapper; reduced motion drops the threads.",
+    "Supports one pointer at a time; the threads are decorative and are never click targets."
+  ]
+}

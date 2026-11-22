@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { intakeManifests, withFoundationContract } from "./intake-catalogue.mjs";
 import mysql from "mysql2/promise";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -39,10 +40,11 @@ function registryPool() {
 
 function loadManifests() {
   const dir = join(REGISTRY, "manifests");
-  return readdirSync(dir)
+  const legacy = readdirSync(dir)
     .filter((name) => name.endsWith(".json"))
     .sort()
     .map((name) => JSON.parse(readFileSync(join(dir, name), "utf8")));
+  return [...legacy.map(m => withFoundationContract(ROOT, m)), ...intakeManifests(ROOT)];
 }
 
 const edgeValues = (manifest) => {
@@ -53,6 +55,9 @@ const edgeValues = (manifest) => {
   for (const primitive of manifest.primitives) edges.push(["USES_PRIMITIVE", `primitive:${primitive}`]);
   for (const api of manifest.apis ?? []) edges.push(["USES_API", `api:${api}`]);
   for (const adapter of manifest.adapters ?? []) edges.push(["USES_ADAPTER", `adapter:${adapter}`]);
+  if (manifest.recipe) edges.push(["INTEGRATED_BY", manifest.recipe]);
+  if (manifest.contract) edges.push(["HAS_CONTRACT", manifest.contract]);
+  if (manifest.verification?.visualReport) edges.push(["TESTED_BY", manifest.verification.visualReport.path]);
   for (const token of manifest.themeTokens ?? []) edges.push(["SUPPORTS_THEME", `token:${token}`]);
   for (const dep of manifest.dependencies ?? []) edges.push(["DEPENDS_ON", `package:${dep.package}@${dep.version}`]);
   for (const event of manifest.events ?? []) edges.push(["EMITS_EVENT", `event:${event.name}`]);
@@ -68,6 +73,11 @@ async function migrate() {
   const pool = registryPool();
   try {
     await pool.query(sqlText);
+    const [columns] = await pool.execute(
+      "SELECT DATA_TYPE AS kind FROM information_schema.columns WHERE table_schema = ? AND table_name = 'component_props' AND column_name = 'type'",
+      [REGISTRY_DB],
+    );
+    if (columns[0]?.kind === "varchar") await pool.query("ALTER TABLE component_props MODIFY COLUMN type TEXT NOT NULL");
     console.log("registry schema applied");
   } finally {
     await pool.end();
@@ -75,9 +85,14 @@ async function migrate() {
 }
 
 async function seed() {
+  const all = loadManifests();
+  const manifests = argument ? all.filter(m => m.id === argument) : all;
+  if (!manifests.length) throw Error("Unknown component: " + argument);
   const pool = registryPool();
-  const manifests = loadManifests();
+  let connection;
   try {
+    connection = await pool.getConnection();
+    await connection.beginTransaction();
     for (const manifest of manifests) {
       const canonicalAbs = join(ROOT, manifest.canonicalPath);
       const sourceAbs = join(ROOT, manifest.sourcePath);
@@ -86,9 +101,9 @@ async function seed() {
       const canonicalSha = sha256File(canonicalAbs);
       const sourceSha = sha256File(sourceAbs);
 
-      await pool.query("DELETE FROM components WHERE id = ?", [manifest.id]);
-      await pool.query("DELETE FROM graph_edges WHERE src = ?", [manifest.id]);
-      await pool.query(
+      await connection.query("DELETE FROM components WHERE id = ?", [manifest.id]);
+      await connection.query("DELETE FROM graph_edges WHERE src = ?", [manifest.id]);
+      await connection.query(
         `INSERT INTO components
            (id, version, name, category, summary, status, license, attribution, source_app, source_path,
             source_sha256, canonical_path, canonical_sha256, design, suitable_for, unsuitable_for,
@@ -117,19 +132,21 @@ async function seed() {
           Date.now(),
         ],
       );
-      await pool.query("INSERT INTO component_files VALUES (?,?,?,?)", [
-        manifest.id, manifest.sourcePath, "source", sourceSha,
-      ]);
-      await pool.query("INSERT INTO component_files VALUES (?,?,?,?)", [
-        manifest.id, manifest.canonicalPath, "canonical", canonicalSha,
-      ]);
+      const files = manifest.files ?? [
+        {path:manifest.sourcePath, role:"source", sha256:sourceSha},
+        {path:manifest.canonicalPath, role:"canonical", sha256:canonicalSha},
+      ];
+      for (const file of files) {
+        if (sha256File(join(ROOT, file.path)) !== file.sha256) throw Error("File hash mismatch: " + file.path);
+        await connection.query("INSERT INTO component_files VALUES (?,?,?,?)", [manifest.id, file.path, file.role, file.sha256]);
+      }
       for (const prop of manifest.props ?? []) {
-        await pool.query("INSERT INTO component_props VALUES (?,?,?,?)", [
+        await connection.query("INSERT INTO component_props VALUES (?,?,?,?)", [
           manifest.id, prop.name, prop.type, prop.required ? 1 : 0,
         ]);
       }
       for (const event of manifest.events ?? []) {
-        await pool.query("INSERT INTO component_events VALUES (?,?,?)", [manifest.id, event.name, event.payload]);
+        await connection.query("INSERT INTO component_events VALUES (?,?,?)", [manifest.id, event.name, event.payload]);
       }
       const tokens = new Set([
         ...tokenize(manifest.name),
@@ -138,20 +155,28 @@ async function seed() {
         ...manifest.capabilities.flatMap((c) => tokenize(c)),
       ]);
       for (const token of tokens) {
-        await pool.query("INSERT INTO component_tokens VALUES (?,?)", [manifest.id, token]);
+        await connection.query("INSERT INTO component_tokens VALUES (?,?)", [manifest.id, token]);
       }
       for (const [rel, dst] of edgeValues(manifest)) {
-        await pool.query("INSERT INTO graph_edges VALUES (?,?,?)", [manifest.id, rel, dst]);
+        await connection.query("INSERT INTO graph_edges VALUES (?,?,?)", [manifest.id, rel, dst]);
       }
     }
+    await connection.commit();
     console.log(`seeded ${manifests.length} components into ${REGISTRY_DB}`);
+  } catch (error) {
+    if (connection) await connection.rollback();
+    throw error;
   } finally {
+    connection?.release();
     await pool.end();
   }
 }
 
-async function loadGraph(pool) {
-  const [components] = await pool.query("SELECT * FROM components");
+async function loadGraph(pool, query) {
+  const [components] = await pool.execute(
+    "SELECT c.*, MATCH(name, summary, category) AGAINST (? IN NATURAL LANGUAGE MODE) AS text_score FROM components c WHERE status = 'verified'",
+    [query],
+  );
   const [edges] = await pool.query("SELECT * FROM graph_edges");
   const [props] = await pool.query("SELECT * FROM component_props");
   const byId = new Map();
@@ -179,15 +204,20 @@ function scoreComponent(component, queryTokens) {
   const selfHits = selfTokens.filter((token) => queryTokens.has(token));
   score += selfHits.length;
   if (selfHits.length) reasons.push(`name/summary (${selfHits.join(", ")})`);
-  if (component.status === "verified") score += 1;
+  if (component.text_score > 0) {
+    score += Number(component.text_score);
+    reasons.push("MySQL full-text match");
+  }
   return { score, reasons };
 }
 
 async function retrievals(query) {
   const pool = registryPool();
   try {
-    const graph = await loadGraph(pool);
+    const graph = await loadGraph(pool, query);
     const queryTokens = new Set(tokenize(query));
+    const indexed = new Map(graph.map(c => [c.id, c]));
+    let active;
     return graph
       .map((component) => {
         const { score, reasons } = scoreComponent(component, queryTokens);
@@ -200,7 +230,7 @@ async function retrievals(query) {
           score,
           reasons,
           contract: {
-            props: component.props.map((prop) => `${prop.prop}: ${prop.type}`),
+            props: component.props.map((prop) => `${prop.prop}${prop.required ? "" : "?"}: ${prop.type}`),
             capabilities: component.edges.filter((e) => e.rel === "IMPLEMENTS").map((e) => e.dst.replace(/^capability:/, "")),
             apis: component.edges.filter((e) => e.rel === "USES_API").map((e) => e.dst.replace(/^api:/, "")),
             adapters: component.edges.filter((e) => e.rel === "USES_ADAPTER").map((e) => e.dst.replace(/^adapter:/, "")),
@@ -209,7 +239,25 @@ async function retrievals(query) {
         };
       })
       .filter((row) => row.score > 0)
-      .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+      .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
+      .map(row => {
+        const details = indexed.get(row.id).verification;
+        const info = typeof details === "string" ? JSON.parse(details) : details;
+        active ??= new Map(loadManifests().map(entry => [entry.id, entry]));
+        const manifest = active.get(row.id);
+        if (manifest?.contract) {
+          if (manifest.verification.releaseSha256 !== info?.releaseSha256 ||
+              sha256File(join(ROOT, manifest.canonicalPath)) !== indexed.get(row.id).canonical_sha256) {
+            throw Error("Registry version mismatch: " + row.id);
+          }
+          const exact = JSON.parse(readFileSync(join(ROOT, manifest.contract), "utf8"));
+          const example = manifest.example ?? join(dirname(manifest.contract), "example.tsx");
+          row.contract = {...row.contract, symbol:exact.symbol, importPath:exact.importPath, signatures:exact.signatures,
+            props:exact.signatures[0].props.map(p => `${p.name}${p.required ? "" : "?"}: ${p.type}`), declarations:exact.declarations, example:readFileSync(join(ROOT, example), "utf8"),
+            recipe:manifest.recipe, permittedUse:manifest.permittedUse ?? manifest.license};
+        }
+        return row;
+      });
   } finally {
     await pool.end();
   }
@@ -269,11 +317,24 @@ async function audit() {
     const manifests = loadManifests();
     const problems = [];
     for (const manifest of manifests) {
-      const canonicalAbs = join(ROOT, manifest.canonicalPath);
-      if (!existsSync(canonicalAbs)) problems.push(`${manifest.id}: canonical source missing`);
-      else if (sha256File(canonicalAbs) !== sha256File(canonicalAbs)) problems.push(`${manifest.id}: hash unstable`);
-      const [rows] = await pool.query("SELECT COUNT(*) AS n FROM components WHERE id = ?", [manifest.id]);
-      if (rows[0].n !== 1) problems.push(`${manifest.id}: not registered exactly once`);
+      const [rows] = await pool.execute("SELECT canonical_path, canonical_sha256, source_path, source_sha256 FROM components WHERE id = ?", [manifest.id]);
+      if (rows.length !== 1) {
+        problems.push(`${manifest.id}: missing registry row`);
+        continue;
+      }
+      const row = rows[0];
+      for (const [file, sha] of [[manifest.canonicalPath,row.canonical_sha256],[manifest.sourcePath,row.source_sha256]]) {
+        if (!existsSync(join(ROOT,file)) || sha256File(join(ROOT,file)) !== sha) problems.push("Hash mismatch: " + file);
+      }
+      const [files] = await pool.execute("SELECT rel_path, role, sha256 FROM component_files WHERE component_id = ?", [manifest.id]);
+      const expected = manifest.files ?? [{role:"source", path:manifest.sourcePath}, {role:"canonical", path:manifest.canonicalPath}];
+      if (files.length !== expected.length || expected.some(file => !files.some(r => r.rel_path === file.path && r.role === file.role))) {
+        problems.push("File inventory mismatch: " + manifest.id);
+      }
+      for (const file of files) {
+        if (!existsSync(join(ROOT,file.rel_path)) || sha256File(join(ROOT,file.rel_path)) !== file.sha256) problems.push("File hash mismatch: " + file.rel_path);
+      }
+
     }
     const [edges] = await pool.query("SELECT COUNT(*) AS n FROM graph_edges");
     if (problems.length) {
@@ -294,6 +355,9 @@ const actions = {
   seed,
   audit,
   evaluate,
+  catalogue: async () => {
+    console.log(JSON.stringify(loadManifests().filter(m => !argument || m.id === argument), null, 2));
+  },
   retrieve: async () => {
     console.log(JSON.stringify(await retrievals(argument ?? ""), null, 2));
     return true;

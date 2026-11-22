@@ -1,0 +1,79 @@
+@keyframes ds-send-squish {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.12, 0.82); }
+  70% { transform: scale(0.94, 1.06); }
+  100% { transform: scale(1); }
+}
+
+.ds-send.squish:hover { animation: ds-send-squish 0.5s ease; }
+
+@keyframes ds-send-fly {
+  0% { transform: translate(0, 0) rotate(0) scale(1); opacity: 1; }
+  30% { transform: translate(-6px, 4px) rotate(-12deg) scale(1.05); opacity: 1; }
+  100% { transform: translate(140px, -120px) rotate(35deg) scale(0.6); opacity: 0; }
+}
+
+.ds-send .ds-fly, .ds-send.ds-fly { animation: ds-send-fly 0.9s cubic-bezier(0.4, 0, 0.6, 1) forwards; }
+
+@keyframes ds-send-ripple {
+  0% { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+.ds-send .ds-ripple, .ds-send.ds-ripple { animation: ds-send-ripple 0.6s ease-out forwards; }
+
+@keyframes ds-send-confetti {
+  0% { transform: translate(0, 0) scale(1) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--cx), var(--cy)) scale(0) rotate(240deg); opacity: 0; }
+}
+
+.ds-send .ds-confetti, .ds-send.ds-confetti { animation: ds-send-confetti 0.9s ease-out forwards; }
+
+@keyframes ds-send-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ds-send .ds-rise, .ds-send.ds-rise { animation: ds-send-rise 0.7s cubic-bezier(0.32, 0.72, 0, 1) both; }
+
+@keyframes ds-send-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.ds-send .ds-shake, .ds-send.ds-shake { animation: ds-send-shake 0.5s ease-in-out; }
+
+@keyframes ds-send-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.ds-send .ds-blink, .ds-send.ds-blink { animation: ds-send-blink 1s ease-in-out infinite; }
+
+@keyframes ds-send-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.ds-send .ds-draw, .ds-send.ds-draw { animation: ds-send-draw 0.5s ease-out forwards; }
+
+@keyframes ds-send-pop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.ds-send .ds-pop, .ds-send.ds-pop { animation: ds-send-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+
+@keyframes ds-send-speedline {
+  0% { transform: translateX(0) scaleX(1); opacity: 0.9; }
+  100% { transform: translateX(-28px) scaleX(0.2); opacity: 0; }
+}
+
+.ds-send .ds-speedline, .ds-send.ds-speedline { animation: ds-send-speedline 0.5s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-send, .ds-send * { animation: none !important; transition: none !important; transform: none !important; }
+  .ds-send path { stroke-dashoffset: 0; }
+  .ds-send [data-confetti] { visibility: hidden; }
+}

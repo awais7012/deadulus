@@ -1,0 +1,1515 @@
+{
+  "compiler": "5.8.3",
+  "symbol": "WebShotButton",
+  "importPath": "@/components/blocks/web-shot-button/web-shot-button",
+  "signatures": [
+    {
+      "signature": "(props: WebShotButtonProps & React.RefAttributes<HTMLButtonElement>): React.ReactNode",
+      "props": [
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"md\" | \"lg\" | undefined"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "reach",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "threads",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "disabled",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "form",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formAction",
+          "required": false,
+          "type": "string | ((formData: FormData) => void | Promise<void>) | undefined"
+        },
+        {
+          "name": "formEncType",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formMethod",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formNoValidate",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "formTarget",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "name",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "\"reset\" | \"submit\" | \"button\" | undefined"
+        },
+        {
+          "name": "value",
+          "required": false,
+          "type": "string | number | readonly string[] | undefined"
+        },
+        {
+          "name": "defaultChecked",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "defaultValue",
+          "required": false,
+          "type": "string | number | readonly string[] | undefined"
+        },
+        {
+          "name": "suppressContentEditableWarning",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "suppressHydrationWarning",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "accessKey",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "autoCapitalize",
+          "required": false,
+          "type": "(string & {}) | \"none\" | \"off\" | \"on\" | \"sentences\" | \"words\" | \"characters\" | undefined"
+        },
+        {
+          "name": "autoFocus",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "contentEditable",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | \"inherit\" | \"plaintext-only\" | undefined"
+        },
+        {
+          "name": "contextMenu",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "dir",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "draggable",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | undefined"
+        },
+        {
+          "name": "enterKeyHint",
+          "required": false,
+          "type": "\"search\" | \"next\" | \"enter\" | \"done\" | \"go\" | \"previous\" | \"send\" | undefined"
+        },
+        {
+          "name": "hidden",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "lang",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "nonce",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "slot",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "spellCheck",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | undefined"
+        },
+        {
+          "name": "style",
+          "required": false,
+          "type": "React.CSSProperties | undefined"
+        },
+        {
+          "name": "tabIndex",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "translate",
+          "required": false,
+          "type": "\"yes\" | \"no\" | undefined"
+        },
+        {
+          "name": "radioGroup",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "role",
+          "required": false,
+          "type": "React.AriaRole | undefined"
+        },
+        {
+          "name": "about",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "content",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "datatype",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "inlist",
+          "required": false,
+          "type": "any"
+        },
+        {
+          "name": "prefix",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "property",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "rel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "resource",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "rev",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "typeof",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "vocab",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "autoCorrect",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "autoSave",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "itemProp",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "itemScope",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "itemType",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "itemID",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "itemRef",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "results",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "security",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "unselectable",
+          "required": false,
+          "type": "\"off\" | \"on\" | undefined"
+        },
+        {
+          "name": "popover",
+          "required": false,
+          "type": "\"\" | \"auto\" | \"manual\" | \"hint\" | undefined"
+        },
+        {
+          "name": "popoverTargetAction",
+          "required": false,
+          "type": "\"toggle\" | \"hide\" | \"show\" | undefined"
+        },
+        {
+          "name": "popoverTarget",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "inert",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "inputMode",
+          "required": false,
+          "type": "\"search\" | \"text\" | \"none\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | undefined"
+        },
+        {
+          "name": "is",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "exportparts",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "part",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-activedescendant",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-atomic",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | undefined"
+        },
+        {
+          "name": "aria-autocomplete",
+          "required": false,
+          "type": "\"none\" | \"both\" | \"inline\" | \"list\" | undefined"
+        },
+        {
+          "name": "aria-braillelabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-brailleroledescription",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-busy",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | undefined"
+        },
+        {
+          "name": "aria-checked",
+          "required": false,
+          "type": "boolean | \"true\" | \"false\" | \"mixed\" | undefined"
+        },
+        {
+          "name": "aria-colcount",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "aria-colindex",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "aria-colindextext",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-colspan",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "aria-controls",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-current",
+          "required": false,
+          "type": "boolean | \"true\" | \"false\" | \"time\" | \"page\" | \"step\" | \"location\" | \"date\" | undefined"
+        },
+        {
+          "name": "aria-describedby",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-description",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-details",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-disabled",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | undefined"
+        },
+        {
+          "name": "aria-dropeffect",
+          "required": false,
+          "type": "\"link\" | \"copy\" | \"none\" | \"move\" | \"execute\" | \"popup\" | undefined"
+        },
+        {
+          "name": "aria-errormessage",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-expanded",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | undefined"
+        },
+        {
+          "name": "aria-flowto",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-grabbed",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | undefined"
+        },
+        {
+          "name": "aria-haspopup",
+          "required": false,
+          "type": "boolean | \"true\" | \"false\" | \"dialog\" | \"menu\" | \"grid\" | \"listbox\" | \"tree\" | undefined"
+        },
+        {
+          "name": "aria-hidden",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | undefined"
+        },
+        {
+          "name": "aria-invalid",
+          "required": false,
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\" | undefined"
+        },
+        {
+          "name": "aria-keyshortcuts",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-labelledby",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-level",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "aria-live",
+          "required": false,
+          "type": "\"off\" | \"assertive\" | \"polite\" | undefined"
+        },
+        {
+          "name": "aria-modal",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | undefined"
+        },
+        {
+          "name": "aria-multiline",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | undefined"
+        },
+        {
+          "name": "aria-multiselectable",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | undefined"
+        },
+        {
+          "name": "aria-orientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\" | undefined"
+        },
+        {
+          "name": "aria-owns",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-placeholder",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-posinset",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "aria-pressed",
+          "required": false,
+          "type": "boolean | \"true\" | \"false\" | \"mixed\" | undefined"
+        },
+        {
+          "name": "aria-readonly",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | undefined"
+        },
+        {
+          "name": "aria-relevant",
+          "required": false,
+          "type": "\"text\" | \"all\" | \"additions\" | \"additions removals\" | \"additions text\" | \"removals\" | \"removals additions\" | \"removals text\" | \"text additions\" | \"text removals\" | undefined"
+        },
+        {
+          "name": "aria-required",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | undefined"
+        },
+        {
+          "name": "aria-roledescription",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-rowcount",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "aria-rowindex",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "aria-rowindextext",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "aria-rowspan",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "aria-selected",
+          "required": false,
+          "type": "(boolean | \"true\" | \"false\") | undefined"
+        },
+        {
+          "name": "aria-setsize",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "aria-sort",
+          "required": false,
+          "type": "\"none\" | \"ascending\" | \"descending\" | \"other\" | undefined"
+        },
+        {
+          "name": "aria-valuemax",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "aria-valuemin",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "aria-valuenow",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "aria-valuetext",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "children",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "dangerouslySetInnerHTML",
+          "required": false,
+          "type": "{ __html: string | TrustedHTML; } | undefined"
+        },
+        {
+          "name": "onCopy",
+          "required": false,
+          "type": "React.ClipboardEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onCopyCapture",
+          "required": false,
+          "type": "React.ClipboardEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onCut",
+          "required": false,
+          "type": "React.ClipboardEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onCutCapture",
+          "required": false,
+          "type": "React.ClipboardEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPaste",
+          "required": false,
+          "type": "React.ClipboardEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPasteCapture",
+          "required": false,
+          "type": "React.ClipboardEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onCompositionEnd",
+          "required": false,
+          "type": "React.CompositionEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onCompositionEndCapture",
+          "required": false,
+          "type": "React.CompositionEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onCompositionStart",
+          "required": false,
+          "type": "React.CompositionEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onCompositionStartCapture",
+          "required": false,
+          "type": "React.CompositionEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onCompositionUpdate",
+          "required": false,
+          "type": "React.CompositionEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onCompositionUpdateCapture",
+          "required": false,
+          "type": "React.CompositionEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onFocus",
+          "required": false,
+          "type": "React.FocusEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onFocusCapture",
+          "required": false,
+          "type": "React.FocusEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onBlur",
+          "required": false,
+          "type": "React.FocusEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onBlurCapture",
+          "required": false,
+          "type": "React.FocusEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onChange",
+          "required": false,
+          "type": "React.FormEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onChangeCapture",
+          "required": false,
+          "type": "React.FormEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onBeforeInput",
+          "required": false,
+          "type": "React.InputEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onBeforeInputCapture",
+          "required": false,
+          "type": "React.FormEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onInput",
+          "required": false,
+          "type": "React.FormEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onInputCapture",
+          "required": false,
+          "type": "React.FormEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onReset",
+          "required": false,
+          "type": "React.FormEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onResetCapture",
+          "required": false,
+          "type": "React.FormEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onSubmit",
+          "required": false,
+          "type": "React.FormEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onSubmitCapture",
+          "required": false,
+          "type": "React.FormEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onInvalid",
+          "required": false,
+          "type": "React.FormEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onInvalidCapture",
+          "required": false,
+          "type": "React.FormEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onLoad",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onLoadCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onError",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onErrorCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onKeyDown",
+          "required": false,
+          "type": "React.KeyboardEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onKeyDownCapture",
+          "required": false,
+          "type": "React.KeyboardEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onKeyPress",
+          "required": false,
+          "type": "React.KeyboardEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onKeyPressCapture",
+          "required": false,
+          "type": "React.KeyboardEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onKeyUp",
+          "required": false,
+          "type": "React.KeyboardEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onKeyUpCapture",
+          "required": false,
+          "type": "React.KeyboardEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onAbort",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onAbortCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onCanPlay",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onCanPlayCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onCanPlayThrough",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onCanPlayThroughCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDurationChange",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDurationChangeCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onEmptied",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onEmptiedCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onEncrypted",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onEncryptedCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onEnded",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onEndedCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onLoadedData",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onLoadedDataCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onLoadedMetadata",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onLoadedMetadataCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onLoadStart",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onLoadStartCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPause",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPauseCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPlay",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPlayCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPlaying",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPlayingCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onProgress",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onProgressCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onRateChange",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onRateChangeCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onSeeked",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onSeekedCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onSeeking",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onSeekingCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onStalled",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onStalledCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onSuspend",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onSuspendCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTimeUpdate",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTimeUpdateCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onVolumeChange",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onVolumeChangeCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onWaiting",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onWaitingCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onAuxClick",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onAuxClickCapture",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onClick",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onClickCapture",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onContextMenu",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onContextMenuCapture",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDoubleClick",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDoubleClickCapture",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDragCapture",
+          "required": false,
+          "type": "React.DragEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDragEndCapture",
+          "required": false,
+          "type": "React.DragEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDragEnter",
+          "required": false,
+          "type": "React.DragEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDragEnterCapture",
+          "required": false,
+          "type": "React.DragEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDragExit",
+          "required": false,
+          "type": "React.DragEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDragExitCapture",
+          "required": false,
+          "type": "React.DragEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDragLeave",
+          "required": false,
+          "type": "React.DragEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDragLeaveCapture",
+          "required": false,
+          "type": "React.DragEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDragOver",
+          "required": false,
+          "type": "React.DragEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDragOverCapture",
+          "required": false,
+          "type": "React.DragEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDragStartCapture",
+          "required": false,
+          "type": "React.DragEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDrop",
+          "required": false,
+          "type": "React.DragEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onDropCapture",
+          "required": false,
+          "type": "React.DragEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onMouseDown",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onMouseDownCapture",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onMouseEnter",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onMouseLeave",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onMouseMove",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onMouseMoveCapture",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onMouseOut",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onMouseOutCapture",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onMouseOver",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onMouseOverCapture",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onMouseUp",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onMouseUpCapture",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onSelect",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onSelectCapture",
+          "required": false,
+          "type": "React.ReactEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTouchCancel",
+          "required": false,
+          "type": "React.TouchEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTouchCancelCapture",
+          "required": false,
+          "type": "React.TouchEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTouchEnd",
+          "required": false,
+          "type": "React.TouchEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTouchEndCapture",
+          "required": false,
+          "type": "React.TouchEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTouchMove",
+          "required": false,
+          "type": "React.TouchEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTouchMoveCapture",
+          "required": false,
+          "type": "React.TouchEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTouchStart",
+          "required": false,
+          "type": "React.TouchEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTouchStartCapture",
+          "required": false,
+          "type": "React.TouchEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPointerDown",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPointerDownCapture",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPointerMove",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPointerMoveCapture",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPointerUp",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPointerUpCapture",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPointerCancel",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPointerCancelCapture",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPointerEnter",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPointerLeave",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPointerOver",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPointerOverCapture",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPointerOut",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onPointerOutCapture",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onGotPointerCapture",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onGotPointerCaptureCapture",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onLostPointerCapture",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onLostPointerCaptureCapture",
+          "required": false,
+          "type": "React.PointerEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onScroll",
+          "required": false,
+          "type": "React.UIEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onScrollCapture",
+          "required": false,
+          "type": "React.UIEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onScrollEnd",
+          "required": false,
+          "type": "React.UIEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onScrollEndCapture",
+          "required": false,
+          "type": "React.UIEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onWheel",
+          "required": false,
+          "type": "React.WheelEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onWheelCapture",
+          "required": false,
+          "type": "React.WheelEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onAnimationStartCapture",
+          "required": false,
+          "type": "React.AnimationEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onAnimationEndCapture",
+          "required": false,
+          "type": "React.AnimationEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onAnimationIteration",
+          "required": false,
+          "type": "React.AnimationEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onAnimationIterationCapture",
+          "required": false,
+          "type": "React.AnimationEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onToggle",
+          "required": false,
+          "type": "React.ToggleEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onBeforeToggle",
+          "required": false,
+          "type": "React.ToggleEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTransitionCancel",
+          "required": false,
+          "type": "React.TransitionEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTransitionCancelCapture",
+          "required": false,
+          "type": "React.TransitionEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTransitionEnd",
+          "required": false,
+          "type": "React.TransitionEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTransitionEndCapture",
+          "required": false,
+          "type": "React.TransitionEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTransitionRun",
+          "required": false,
+          "type": "React.TransitionEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTransitionRunCapture",
+          "required": false,
+          "type": "React.TransitionEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTransitionStart",
+          "required": false,
+          "type": "React.TransitionEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "onTransitionStartCapture",
+          "required": false,
+          "type": "React.TransitionEventHandler<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "ref",
+          "required": false,
+          "type": "React.Ref<HTMLButtonElement> | undefined"
+        },
+        {
+          "name": "key",
+          "required": false,
+          "type": "React.Key | null | undefined"
+        }
+      ]
+    }
+  ],
+  "declarations": {
+    "src/components/blocks/web-shot-button/web-shot-button.tsx#WebShotButtonProps": "export interface WebShotButtonProps\n  extends Omit<\n    React.ButtonHTMLAttributes<HTMLButtonElement>,\n    \"color\" | \"onDrag\" | \"onDragStart\" | \"onDragEnd\" | \"onAnimationStart\" | \"onAnimationEnd\"\n  > {\n  /** `md` (44px) or `lg` (56px). Default `lg`. */\n  size?: \"md\" | \"lg\";\n  /** A hex or rgb() colour to tint the glass, or `\"clear\"` for untinted glass. Default red. The label turns black on light tints. */\n  color?: string;\n  /** How far from the pill, in pixels, the pointer is noticed. Default 140. */\n  reach?: number;\n  /** Number of threads. Default 5. */\n  threads?: number;\n}",
+    "src/components/blocks/web-shot-button/web-shot-button.tsx#Pt": "type Pt = { x: number; y: number; px: number; py: number };",
+    "src/components/blocks/web-shot-button/web-shot-button.tsx#Thread": "type Thread = { pts: Pt[]; lag: number; ax: number; ay: number; seeded: boolean };"
+  },
+  "modules": {
+    "src/components/blocks/web-shot-button/web-shot-button.tsx": {
+      "exports": [
+        "Component",
+        "WebShotButton",
+        "WebShotButtonProps"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "framer-motion",
+          "package": "framer-motion"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "aee8de8493ed1627e2baaefc6b1fdd8ec7d731f7b3789e18527b10d97aa2286f"
+    },
+    "src/lib/utils.ts": {
+      "exports": [
+        "cn"
+      ],
+      "imports": [
+        {
+          "name": "clsx",
+          "package": "clsx"
+        },
+        {
+          "name": "tailwind-merge",
+          "package": "tailwind-merge"
+        }
+      ],
+      "sha256": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27"
+    }
+  },
+  "dependencies": [
+    {
+      "package": "clsx",
+      "version": "2.1.1"
+    },
+    {
+      "package": "framer-motion",
+      "version": "14.14.0"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    },
+    {
+      "package": "tailwind-merge",
+      "version": "3.5.0"
+    }
+  ]
+}

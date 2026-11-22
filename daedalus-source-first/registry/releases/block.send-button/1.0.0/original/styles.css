@@ -1,0 +1,237 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Ember & Oak design system — "Hand-poured warmth"
+ * Cream paper, espresso ink, terracotta accents. Fraunces display, Nunito body.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Brand palette */
+  --color-cream: var(--cream);
+  --color-milk: var(--milk);
+  --color-espresso: var(--espresso);
+  --color-caramel: var(--caramel);
+  --color-terracotta: var(--terracotta);
+  --color-success: var(--success);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body);
+
+  --shadow-warm: 0 18px 50px -20px color-mix(in oklab, var(--espresso) 45%, transparent);
+  --shadow-glow: 0 10px 30px -8px color-mix(in oklab, var(--terracotta) 55%, transparent);
+
+  --animate-steam: steam 3.4s ease-in-out infinite;
+  --animate-floaty: floaty 5s ease-in-out infinite;
+  --animate-marquee: marquee 22s linear infinite;
+  --animate-blink: blink 1s ease-in-out infinite;
+  --animate-pop: pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-fly: fly 0.9s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  --animate-rise: rise 0.7s cubic-bezier(0.32, 0.72, 0, 1) both;
+  --animate-wobble: wobble 0.6s ease-in-out;
+  --animate-draw: draw 0.5s ease-out forwards;
+  --animate-shake: shake 0.5s ease-in-out;
+  --animate-confetti: confetti 0.9s ease-out forwards;
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-ripple: ripple 0.6s ease-out forwards;
+  --animate-speedline: speedline 0.5s ease-out infinite;
+}
+
+:root {
+  --radius: 1rem;
+
+  --cream: oklch(0.94 0.03 85);
+  --milk: oklch(0.97 0.02 85);
+  --espresso: oklch(0.24 0.04 45);
+  --caramel: oklch(0.68 0.11 65);
+  --terracotta: oklch(0.58 0.16 38);
+  --success: oklch(0.62 0.14 150);
+
+  --background: var(--cream);
+  --foreground: var(--espresso);
+  --card: var(--milk);
+  --card-foreground: var(--espresso);
+  --popover: var(--milk);
+  --popover-foreground: var(--espresso);
+  --primary: var(--terracotta);
+  --primary-foreground: var(--milk);
+  --secondary: var(--espresso);
+  --secondary-foreground: var(--milk);
+  --muted: oklch(0.9 0.03 80);
+  --muted-foreground: oklch(0.45 0.04 45);
+  --accent: var(--caramel);
+  --accent-foreground: var(--espresso);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: var(--milk);
+  --border: oklch(0.24 0.04 45 / 10%);
+  --input: oklch(0.24 0.04 45 / 10%);
+  --ring: var(--terracotta);
+}
+
+@keyframes steam {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  20% { opacity: 0.55; }
+  100% { transform: translateY(-70px) translateX(10px) scale(1.4); opacity: 0; }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-16px) rotate(6deg); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes squish {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.12, 0.82); }
+  70% { transform: scale(0.94, 1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes fly {
+  0% { transform: translate(0, 0) rotate(0) scale(1); opacity: 1; }
+  30% { transform: translate(-6px, 4px) rotate(-12deg) scale(1.05); opacity: 1; }
+  100% { transform: translate(140px, -120px) rotate(35deg) scale(0.6); opacity: 0; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes wobble {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-8deg) scale(1.08); }
+  75% { transform: rotate(8deg) scale(1.08); }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+@keyframes confetti {
+  0% { transform: translate(0, 0) scale(1) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--cx), var(--cy)) scale(0) rotate(240deg); opacity: 0; }
+}
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+@keyframes speedline {
+  0% { transform: translateX(0) scaleX(1); opacity: 0.9; }
+  100% { transform: translateX(-28px) scaleX(0.2); opacity: 0; }
+}
+
+@utility squish {
+  &:hover { animation: squish 0.5s ease; }
+}
+
+@utility card-tilt {
+  transition: transform 0.35s cubic-bezier(0.2, 1.2, 0.4, 1), box-shadow 0.35s ease;
+  &:hover {
+    transform: translateY(-10px) rotate(-1.2deg);
+    box-shadow: var(--shadow-warm);
+  }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.32, 0.72, 0, 1), transform 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility story-link {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 2px;
+    width: 100%;
+    background: var(--terracotta);
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease;
+  }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--terracotta);
+    color: var(--milk);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

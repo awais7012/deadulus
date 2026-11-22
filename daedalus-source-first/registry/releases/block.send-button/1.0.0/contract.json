@@ -1,0 +1,59 @@
+{
+  "compiler": "5.8.3",
+  "symbol": "SendButton",
+  "importPath": "@/components/blocks/send-button/send-button",
+  "signatures": [
+    {
+      "signature": "({ state, disabled, labels, }: { state: SendState; disabled?: boolean; labels?: Partial<Record<SendState, string>>; }): import(\"@types/react/jsx-runtime\").JSX.Element",
+      "props": [
+        {
+          "name": "state",
+          "required": true,
+          "type": "SendState"
+        },
+        {
+          "name": "disabled",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "labels",
+          "required": false,
+          "type": "Partial<Record<SendState, string>> | undefined"
+        }
+      ]
+    }
+  ],
+  "declarations": {
+    "src/components/blocks/send-button/send-button.tsx#SendState": "export type SendState = \"idle\" | \"flying\" | \"sending\" | \"sent\" | \"error\";"
+  },
+  "modules": {
+    "src/components/blocks/send-button/send-button.tsx": {
+      "exports": [
+        "SendButton",
+        "SendState"
+      ],
+      "imports": [
+        {
+          "name": "./motion.css",
+          "path": "src/components/blocks/send-button/motion.css"
+        },
+        {
+          "name": "lucide-react",
+          "package": "lucide-react"
+        }
+      ],
+      "sha256": "97b78872927999eaa194e00d3371b2a1270ef9fbc2f8a2672c493015482bbd46"
+    }
+  },
+  "dependencies": [
+    {
+      "package": "lucide-react",
+      "version": "0.575.0"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    }
+  ]
+}

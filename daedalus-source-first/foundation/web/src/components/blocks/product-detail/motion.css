@@ -1,0 +1,7 @@
+@media (prefers-reduced-motion: reduce) {
+  .ds-product-detail[data-state],
+  [data-state]:has(+ .ds-product-detail) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

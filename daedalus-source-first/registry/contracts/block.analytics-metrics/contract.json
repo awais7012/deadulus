@@ -1,0 +1,157 @@
+{
+  "compiler": "5.8.3",
+  "symbol": "AnalyticsMetrics",
+  "importPath": "@/components/blocks/analytics-metrics",
+  "signatures": [
+    {
+      "signature": "({ title, description, metrics, series, seriesLabel, className, }: AnalyticsMetricsProps): import(\"@types/react/jsx-runtime\").JSX.Element",
+      "props": [
+        {
+          "name": "title",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "metrics",
+          "required": true,
+          "type": "Metric[]"
+        },
+        {
+          "name": "series",
+          "required": true,
+          "type": "MetricPoint[]"
+        },
+        {
+          "name": "seriesLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ]
+    }
+  ],
+  "declarations": {
+    "src/components/blocks/analytics-metrics.tsx#MetricPoint": "export interface MetricPoint {\n  label: string;\n  value: number;\n}",
+    "src/components/blocks/analytics-metrics.tsx#Metric": "export interface Metric {\n  key: string;\n  label: string;\n  value: number;\n  delta?: number;\n  unit?: string;\n}",
+    "src/components/blocks/analytics-metrics.tsx#AnalyticsMetricsProps": "export interface AnalyticsMetricsProps {\n  title: string;\n  description?: string;\n  metrics: Metric[];\n  series: MetricPoint[];\n  seriesLabel?: string;\n  className?: string;\n}"
+  },
+  "modules": {
+    "src/components/blocks/analytics-metrics.tsx": {
+      "exports": [
+        "AnalyticsMetrics",
+        "AnalyticsMetricsProps",
+        "Metric",
+        "MetricPoint"
+      ],
+      "imports": [
+        {
+          "name": "recharts",
+          "package": "recharts"
+        },
+        {
+          "name": "@/components/ui/card",
+          "path": "src/components/ui/card.tsx"
+        },
+        {
+          "name": "@/components/ui/chart",
+          "path": "src/components/ui/chart.tsx"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "ce43244a01a479778bad86e337811a63fa319a185b1404e6aaf50470b4010c52"
+    },
+    "src/components/ui/card.tsx": {
+      "exports": [
+        "Card",
+        "CardContent",
+        "CardDescription",
+        "CardFooter",
+        "CardHeader",
+        "CardTitle"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "f13878a0078a5ef9f3e92af29259fc1e93ea56ea80cb992e0c4dea4e35396459"
+    },
+    "src/lib/utils.ts": {
+      "exports": [
+        "cn"
+      ],
+      "imports": [
+        {
+          "name": "clsx",
+          "package": "clsx"
+        },
+        {
+          "name": "tailwind-merge",
+          "package": "tailwind-merge"
+        }
+      ],
+      "sha256": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27"
+    },
+    "src/components/ui/chart.tsx": {
+      "exports": [
+        "ChartConfig",
+        "ChartContainer",
+        "ChartLegend",
+        "ChartLegendContent",
+        "ChartStyle",
+        "ChartTooltip",
+        "ChartTooltipContent"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "recharts",
+          "package": "recharts"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "81b1f692f9334ba3030213ff37eeaf2dd762b644e5d96e51ada7072109f07430"
+    }
+  },
+  "dependencies": [
+    {
+      "package": "clsx",
+      "version": "2.1.1"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    },
+    {
+      "package": "recharts",
+      "version": "2.15.4"
+    },
+    {
+      "package": "tailwind-merge",
+      "version": "3.5.0"
+    }
+  ]
+}

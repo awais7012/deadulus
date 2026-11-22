@@ -1,0 +1,172 @@
+{
+  "compiler": "5.8.3",
+  "symbol": "ChatThread",
+  "importPath": "@/components/blocks/chat-thread",
+  "signatures": [
+    {
+      "signature": "({ messages, pending, error, onSend, placeholder, emptyLabel, }: ChatThreadProps): import(\"@types/react/jsx-runtime\").JSX.Element",
+      "props": [
+        {
+          "name": "messages",
+          "required": true,
+          "type": "ChatThreadMessage[]"
+        },
+        {
+          "name": "pending",
+          "required": true,
+          "type": "boolean"
+        },
+        {
+          "name": "error",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "onSend",
+          "required": true,
+          "type": "(text: string) => void"
+        },
+        {
+          "name": "placeholder",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyLabel",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ]
+    }
+  ],
+  "declarations": {
+    "src/components/blocks/chat-thread.tsx#ChatThreadMessage": "export interface ChatThreadMessage {\n  id: string | number;\n  role: \"user\" | \"assistant\";\n  content: string;\n}",
+    "src/components/blocks/chat-thread.tsx#ChatThreadProps": "export interface ChatThreadProps {\n  messages: ChatThreadMessage[];\n  pending: boolean;\n  error?: string | null;\n  onSend: (text: string) => void;\n  placeholder?: string;\n  emptyLabel?: string;\n}"
+  },
+  "modules": {
+    "src/components/blocks/chat-thread.tsx": {
+      "exports": [
+        "ChatMessage",
+        "ChatThread",
+        "ChatThreadMessage",
+        "ChatThreadProps",
+        "TypingIndicator"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "framer-motion",
+          "package": "framer-motion"
+        },
+        {
+          "name": "lucide-react",
+          "package": "lucide-react"
+        },
+        {
+          "name": "@/components/ui/button",
+          "path": "src/components/ui/button.tsx"
+        },
+        {
+          "name": "@/components/ui/input",
+          "path": "src/components/ui/input.tsx"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "2ae7590f388d31e7ce439ec83086050b85dd2f3a45fe748c698b65b976117a58"
+    },
+    "src/components/ui/button.tsx": {
+      "exports": [
+        "Button",
+        "ButtonProps",
+        "buttonVariants"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "@radix-ui/react-slot",
+          "package": "@radix-ui/react-slot"
+        },
+        {
+          "name": "class-variance-authority",
+          "package": "class-variance-authority"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "e39813b666ba434660ec088356a0349246b6803a4e99961295d0c82bab1ab862"
+    },
+    "src/lib/utils.ts": {
+      "exports": [
+        "cn"
+      ],
+      "imports": [
+        {
+          "name": "clsx",
+          "package": "clsx"
+        },
+        {
+          "name": "tailwind-merge",
+          "package": "tailwind-merge"
+        }
+      ],
+      "sha256": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27"
+    },
+    "src/components/ui/input.tsx": {
+      "exports": [
+        "Input"
+      ],
+      "imports": [
+        {
+          "name": "react",
+          "package": "react"
+        },
+        {
+          "name": "@/lib/utils",
+          "path": "src/lib/utils.ts"
+        }
+      ],
+      "sha256": "92debb7d6d2d96d9e607a42d5ce8f37b2d63384ae5dd9ffbbf5f047b680ffb85"
+    }
+  },
+  "dependencies": [
+    {
+      "package": "@radix-ui/react-slot",
+      "version": "1.2.4"
+    },
+    {
+      "package": "class-variance-authority",
+      "version": "0.7.1"
+    },
+    {
+      "package": "clsx",
+      "version": "2.1.1"
+    },
+    {
+      "package": "framer-motion",
+      "version": "14.14.0"
+    },
+    {
+      "package": "lucide-react",
+      "version": "0.575.0"
+    },
+    {
+      "package": "react",
+      "version": "19.2.0"
+    },
+    {
+      "package": "tailwind-merge",
+      "version": "3.5.0"
+    }
+  ]
+}
