@@ -1,0 +1,4 @@
+{
+  "hero": "<h1>Welcome to Our Restaurant</h1>\n<p>Discover the best food in town with our delicious menu.</p>\n<MagneticButton onClick={() => toast(\"Order now!\")}>Order Now</MagneticButton>",
+  "catalogue": "<ProductCatalogue items={catalogue.items} status={catalogue.status} error={catalogue.error} onAdd={(product: Product) => toast(`Added ${product.name} to cart!`)} onSelect={(product: Product) => toast(`Selected ${product.name}`)} onRetry={catalogue.reload} emptyLabel=\"No products available.\" />"
+}

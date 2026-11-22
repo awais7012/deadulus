@@ -1,3 +1,7 @@
+import { useState } from "react";
+import { ProductDetail, type DetailItem } from "@/components/blocks/product-detail/product-detail";
+import { toDetailItem } from "@/components/blocks/product-detail/adapter";
+import { SendMessageDemo } from "./SendMessageDemo";
 import { AnalyticsMetrics } from "@/components/blocks/analytics-metrics";
 import { ChatThread } from "@/components/blocks/chat-thread";
 import { MagneticButton } from "@/components/blocks/magnetic-button";
@@ -8,6 +12,7 @@ import { useAnalyticsMetrics, useChatThread, useProductCatalogue } from "@/lib/b
 import { toast } from "sonner";
 
 export function Lab() {
+  const [detail, setDetail] = useState<DetailItem | null>(null);
   const catalogue = useProductCatalogue();
   const analytics = useAnalyticsMetrics();
   const chat = useChatThread();
@@ -29,10 +34,14 @@ export function Lab() {
           error={catalogue.error}
           onRetry={catalogue.reload}
           onAdd={(item) => toast.success(`Added ${item.name}`)}
-          onSelect={(item) => toast(`Selected ${item.name}`)}
+          onSelect={item => {
+            try { setDetail(toDetailItem(item)); }
+            catch (error) { toast.error(error instanceof Error ? error.message : "Invalid product"); }
+          }}
         />
       </section>
 
+      <ProductDetail item={detail} onDismiss={() => setDetail(null)} />
       <section className="space-y-4">
         <h2 className="text-xl font-semibold tracking-tight">Analytics</h2>
         {analytics.status === "error" ? (
@@ -67,6 +76,11 @@ export function Lab() {
             />
           </CardContent>
         </Card>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold tracking-tight">Send a message</h2>
+        <SendMessageDemo />
       </section>
 
       <section className="space-y-4">

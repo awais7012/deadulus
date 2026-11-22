@@ -43,6 +43,10 @@ SHA-256 in `docs/isolation-check.txt`.
   composed a real hero with `MagneticButton` and used `ProductCatalogue` with exact props, but failed
   on `strength`/`maxDistance` string-vs-number types; repairs were unproductive. D1d-A failed on
   model type errors. See `docs/GATE-D1D-REPORT.md`.
+- **Gate D.1e — exact contracts + fence-tolerant parsing: D1e-A (baseline) ACCEPTED** (first-attempt
+  build, hero + six-product MySQL catalogue, 4/5 requirements, no animated CTA); **D1e-B FAILED**
+  (used `MagneticButton` correctly but hit a model `emptyLabel` error and a `Product` type-scope gap).
+  See `docs/GATE-D1E-REPORT.md`.
 
 ## Layout
 

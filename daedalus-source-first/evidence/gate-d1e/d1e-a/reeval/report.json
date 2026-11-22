@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "name": "page renders content",
+      "passed": true
+    },
+    {
+      "name": "hero has a real heading",
+      "passed": true
+    },
+    {
+      "name": "hero has supporting copy",
+      "passed": true
+    },
+    {
+      "name": "hero has a call-to-action",
+      "passed": true
+    },
+    {
+      "name": "animated CTA (motion on pointer move)",
+      "passed": false
+    },
+    {
+      "name": "animated CTA respects reduced motion",
+      "passed": true
+    },
+    {
+      "name": "navigation present (2+ links)",
+      "passed": true
+    },
+    {
+      "name": "catalogue slot shows MySQL products",
+      "passed": true
+    },
+    {
+      "name": "catalogue API used (GET /api/products 2xx)",
+      "passed": true
+    },
+    {
+      "name": "product descriptions present",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow at 375px",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow at 768px",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow at 1280px",
+      "passed": true
+    },
+    {
+      "name": "API failure state renders",
+      "passed": true
+    },
+    {
+      "name": "empty state renders",
+      "passed": false
+    },
+    {
+      "name": "no uncaught browser errors",
+      "passed": false
+    }
+  ],
+  "errors": [
+    "console: Failed to load resource: net::ERR_FAILED"
+  ],
+  "apiRequests": [
+    {
+      "url": "http://127.0.0.1:4393/api/products",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4393/api/products",
+      "status": 200
+    }
+  ],
+  "imageFailures": [],
+  "coverage": {
+    "passed": 13,
+    "total": 16
+  },
+  "productNames": [
+    "Stoneware mug",
+    "Wide serving bowl",
+    "Studio apron",
+    "Clay sampler",
+    "Rib tool set",
+    "Trimming wheel head"
+  ],
+  "requirements": {
+    "hero": true,
+    "animatedCta": false,
+    "navigation": true,
+    "catalogue": true,
+    "catalogueApi": true
+  },
+  "requirementCoverage": "4/5"
+}

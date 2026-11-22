@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "created_at": "2026-11-22T16:05:08.780547Z",
+  "response": "HERO:\n```jsx\n<h1>Welcome to Our Restaurant</h1>\n<p>Discover the best food in town with our delicious menu.</p>\n<MagneticButton onClick={() => toast(\"Order now!\")}>Order Now</MagneticButton>\n```\n\nCATALOGUE:\n```jsx\n{catalogue.status === \"loading\" && <Skeleton className=\"w-full h-48\" />}\n{catalogue.status === \"error\" && <Alert variant=\"destructive\"><AlertTitle>Error</AlertTitle><AlertDescription>{catalogue.error}</AlertDescription></Alert>}\n{catalogue.status === \"ready\" && (\n  <div>\n    {catalogue.items.length > 0 ? (\n      <div>\n        {catalogue.items.map(item => (\n          <Card key={item.id}>\n            <CardHeader>\n              <CardTitle>{item.name}</CardTitle>\n              {item.category && <Badge variant=\"secondary\">{item.category}</Badge>}\n            </CardHeader>\n            <CardContent>\n              {item.description && <CardDescription>{item.description}</CardDescription>}\n              {item.imageUrl && <img src={item.imageUrl} alt={item.name} />}\n              <CardFooter>\n                <span>{item.currency || \"$\"}{item.price}</span>\n                <Button onClick={() => toast(`Added ${item.name} to cart!`)}>Add to Cart</Button>\n              </CardFooter>\n            </CardContent>\n          </Card>\n        ))}\n      </div>\n    ) : (\n      <p>{catalogue.emptyLabel || \"No products available.\"}</p>\n    )}\n  </div>\n)}\n```",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 32887657333,
+  "load_duration": 21016583,
+  "prompt_eval_count": 701,
+  "prompt_eval_cached_count": 483,
+  "prompt_eval_duration": 1789756000,
+  "eval_count": 329,
+  "eval_duration": 31049273000
+}

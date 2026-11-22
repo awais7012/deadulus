@@ -68,7 +68,7 @@ export function allowedImports(arm) {
   }
   imports[alias(HOOK_MODULE)] = ["useProductCatalogue"];
   Object.assign(imports, EXTRA_IMPORTS);
-  if (arm === "d1c-b" || arm === "d1b-b" || arm === "d1d-b") {
+  if (arm === "d1c-b" || arm === "d1b-b" || arm === "d1d-b" || arm === "d1e-b") {
     imports[alias(BLOCK_MODULES["block.product-catalogue"])] = ["ProductCatalogue"];
     imports[alias(BLOCK_MODULES["block.magnetic-button"])] = ["MagneticButton"];
   }
@@ -184,6 +184,7 @@ ${tail()}`;
 }
 
 export function contractSlots(arm, request) {
+  if (arm === "d1e-a" || arm === "d1e-b") return contractSlotsD1e(arm, request);
   const lines = [
     request,
     "",
@@ -217,6 +218,59 @@ export function contractSlots(arm, request) {
   }
   lines.push("", "Return the two labelled blocks only.");
   return lines.join("\n");
+}
+
+// Gate D.1e: exact TypeScript contracts (Fix 1) and fence-tolerant slot parsing (Fix 2).
+function contractSlotsD1e(arm, request) {
+  const lines = [
+    request,
+    "",
+    "The controller owns the shell: the file has the imports, `export default function Generated()`, and a",
+    '<main> containing `<section data-slot="hero">` and `<section data-slot="catalogue">`.',
+    "`const catalogue = useProductCatalogue();` is already declared.",
+    "",
+    "Return exactly TWO labelled blocks, in this order: HERO: then the hero children (an <h1>, a short paragraph, and a call-to-action); CATALOGUE: then the catalogue children (render catalogue.items with loading/error/empty handling). Do not output <main>/<section>, placeholder tags, imports, exports, or any text outside the blocks.",
+    "",
+    "Bindings (exact TypeScript types):",
+    '- catalogue: { items: Product[]; status: "loading" | "ready" | "error"; error: string | null; reload: () => void }',
+    '  Loaded state is `catalogue.status === "ready"` (NOT "success"). `catalogue.error` is a string or null - render it directly; do not read `.message`.',
+    "- Product: { id: number | string; name: string; description?: string; category?: string; price: number; currency?: string; imageUrl?: string | null }",
+    "  imageUrl may be null; guard before using it as an <img src>. toast(message: string): void.",
+    "",
+    "Exact component prop types (use ONLY these):",
+    "- Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter (divs; HTML div attributes; no count)",
+    '- Button: variant "default"|"destructive"|"outline"|"secondary"|"ghost"|"link"; size "default"|"sm"|"lg"|"icon"; onClick; disabled; type (no color; no "contained"; no "primary")',
+    '- Badge: variant "default"|"secondary"|"destructive"|"outline"',
+    "- Input (an <input>; standard input attributes; no variant)",
+    "- Skeleton (a div; className only; no count/variant)",
+    '- Alert: variant "default"|"destructive"; AlertTitle; AlertDescription (no severity)',
+    "- Link: to; className",
+  ];
+  if (arm === "d1e-b") {
+    lines.push(
+      "",
+      "Recommended implementations (optional, preferred):",
+      "- Catalogue slot: <ProductCatalogue items={catalogue.items} status={catalogue.status} error={catalogue.error} onAdd={(product: Product) => void} onSelect={(product: Product) => void} onRetry={() => void} emptyLabel=\"...\" />",
+      "  Exact prop types: items: Product[]; status: \"loading\" | \"ready\" | \"error\"; error?: string | null; onAdd?: (product: Product) => void; onSelect?: (product: Product) => void; onRetry?: () => void; emptyLabel?: string.",
+      "- Hero call-to-action: <MagneticButton onClick={() => void}>...</MagneticButton>",
+      "  Exact prop types: children: React.ReactNode; onClick?: () => void; disabled?: boolean; className?: string; strength?: number; maxDistance?: number. strength and maxDistance are NUMBERS (e.g. strength={0.8} maxDistance={100}), never strings.",
+    );
+  }
+  lines.push("", "Return the two labelled blocks only.");
+  return lines.join("\n");
+}
+
+// Fence-tolerant: a labelled block is parsed whether or not it has opening/closing fences.
+export function extractSlots(text) {
+  const heroIdx = text.search(/HERO\s*:/i);
+  const catIdx = text.search(/CATALOGUE\s*:/i);
+  const clean = (raw) => raw.replace(/^[^:]*:\s*/i, "").replace(/```[a-zA-Z]*/g, "").trim();
+  if (heroIdx >= 0 && catIdx > heroIdx) {
+    return { hero: clean(text.slice(heroIdx, catIdx)), catalogue: clean(text.slice(catIdx)) };
+  }
+  const fences = [...text.matchAll(/```(?:tsx|ts|jsx)?\s*\n?([\s\S]*?)```/g)].map((m) => m[1].trim());
+  if (fences.length >= 2) return { hero: fences[0], catalogue: fences[1] };
+  return { hero: null, catalogue: null };
 }
 
 // For tests: expose the raw export lists.

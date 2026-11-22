@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Behavioural verification of a structured page: hero slot, catalogue slot, motion CTA.
 
-Requirement coverage is measured by what the browser actually does, not by slot names in source.
+Single page/context (stable under --single-process). Requirement coverage is measured by what the
+browser actually does, not by slot names in source.
 """
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -13,7 +15,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 API = ROOT / "foundation" / "api"
@@ -78,7 +80,7 @@ def hero_cta(hero):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, required=True)
-    parser.add_argument("--port", type=int, default=4381)
+    parser.add_argument("--port", type=int, default=4391)
     parser.add_argument("--evidence", type=Path, required=True)
     args = parser.parse_args()
 
@@ -110,32 +112,23 @@ def main():
 
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(args=["--single-process", "--in-process-gpu", "--disable-gpu"])
+            context = browser.new_context(viewport={"width": 1280, "height": 900})
+            page = context.new_page()
+            page.set_default_timeout(7000)
+            page.on("pageerror", lambda e: report["errors"].append(f"pageerror: {e}"))
+            page.on("console", lambda m: report["errors"].append(f"console: {m.text}") if m.type == "error" else None)
+            page.on(
+                "response",
+                lambda r: report["apiRequests"].append({"url": r.url, "status": r.status})
+                if "/api/products" in r.url
+                else (
+                    report["imageFailures"].append({"url": r.url, "status": r.status})
+                    if r.request.resource_type == "image" and r.status >= 400
+                    else None
+                ),
+            )
+            page.on("requestfailed", lambda r: report["imageFailures"].append({"url": r.url, "status": "failed"}) if r.resource_type == "image" else None)
 
-            def new_page(reduced=False):
-                context = browser.new_context(viewport={"width": 1280, "height": 900})
-                page = context.new_page()
-                page.set_default_timeout(7000)
-                if reduced:
-                    page.emulate_media(reduced_motion="reduce")
-                page.on("pageerror", lambda e: report["errors"].append(f"pageerror: {e}"))
-                page.on(
-                    "console",
-                    lambda m: report["errors"].append(f"console: {m.text}") if m.type == "error" else None,
-                )
-                page.on(
-                    "response",
-                    lambda r: report["apiRequests"].append({"url": r.url, "status": r.status})
-                    if "/api/products" in r.url
-                    else (
-                        report["imageFailures"].append({"url": r.url, "status": r.status})
-                        if r.request.resource_type == "image" and r.status >= 400
-                        else None
-                    ),
-                )
-                page.on("requestfailed", lambda r: report["imageFailures"].append({"url": r.url, "status": "failed"}) if r.resource_type == "image" else None)
-                return context, page
-
-            context, page = new_page()
             page.goto(base + "/generated")
             page.wait_for_timeout(1400)
             body = page.inner_text("body")
@@ -143,10 +136,12 @@ def main():
 
             hero = page.locator('[data-slot="hero"]')
             hero_visible = hero.count() > 0
-            heading = hero.locator("h1, h2").first if hero_visible else None
-            heading_text = (heading.inner_text() if heading and heading.count() > 0 else "").strip()
+            heading_text = ""
             hero_copy = ""
             if hero_visible:
+                heading = hero.locator("h1, h2").first
+                if heading.count() > 0:
+                    heading_text = heading.inner_text().strip()
                 paragraphs = hero.locator("p")
                 if paragraphs.count() > 0:
                     hero_copy = paragraphs.first.inner_text().strip()
@@ -155,9 +150,7 @@ def main():
             cta = hero_cta(hero) if hero_visible else None
             check("hero has a call-to-action", cta is not None)
 
-            # Motion-based animated CTA (a static Button does not count)
             animated = False
-            reduced_ok = True
             if cta is not None:
                 try:
                     before, after = measure_motion(page, cta)
@@ -166,20 +159,24 @@ def main():
                     report["errors"].append(f"motion probe: {error}")
             check("animated CTA (motion on pointer move)", animated)
 
+            reduced_ok = True
             if animated:
-                rcontext, rpage = new_page(reduced=True)
-                rpage.goto(base + "/generated")
-                rpage.wait_for_timeout(1000)
-                rhero = rpage.locator('[data-slot="hero"]')
-                rcta = hero_cta(rhero) if rhero.count() > 0 else None
-                if rcta is not None:
-                    try:
-                        rbefore, rafter = measure_motion(rpage, rcta)
+                try:
+                    page.emulate_media(reduced_motion="reduce")
+                    page.reload()
+                    page.wait_for_timeout(900)
+                    rhero = page.locator('[data-slot="hero"]')
+                    rcta = hero_cta(rhero) if rhero.count() > 0 else None
+                    if rcta is not None:
+                        rbefore, rafter = measure_motion(page, rcta)
                         reduced_ok = rbefore == rafter
-                    except Exception as error:  # noqa: BLE001
-                        reduced_ok = False
-                        report["errors"].append(f"reduced-motion probe: {error}")
-                rcontext.close()
+                except Exception as error:  # noqa: BLE001
+                    reduced_ok = False
+                    report["errors"].append(f"reduced-motion probe: {error}")
+                finally:
+                    page.emulate_media(reduced_motion="no-preference")
+                    page.reload()
+                    page.wait_for_timeout(900)
             check("animated CTA respects reduced motion", reduced_ok)
 
             check("navigation present (2+ links)", page.get_by_role("link").count() >= 2)
@@ -196,35 +193,38 @@ def main():
                 overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                 check(f"no horizontal overflow at {width}px", not overflow)
                 page.screenshot(path=str(evidence / f"generated-{width}.png"), full_page=True)
+            page.set_viewport_size({"width": 1280, "height": 900})
 
-            # API failure state
-            fcontext, fpage = new_page()
-            fpage.route("**/api/products", lambda route: route.abort())
-            fpage.goto(base + "/generated")
-            fpage.wait_for_timeout(1200)
-            fcat = fpage.locator('[data-slot="catalogue"]')
-            ftext = fcat.inner_text() if fcat.count() > 0 else fpage.inner_text("body")
-            check("API failure state renders", bool(__import__("re").search(r"error|fail|unavailable|retry|problem|try again", ftext, __import__("re").I)))
-            fcontext.close()
+            # Console errors are judged on the NORMAL phase; the failure/empty probes below
+            # intentionally produce network errors and must not count against the page.
+            normal_errors = list(report["errors"])
+            report["normalPhaseErrors"] = normal_errors
 
-            # Empty state
+            # API failure state (same page; abort then unroute)
+            page.route("**/api/products", lambda route: route.abort())
+            page.goto(base + "/generated")
+            page.wait_for_timeout(1200)
+            fcat = page.locator('[data-slot="catalogue"]')
+            ftext = fcat.inner_text() if fcat.count() > 0 else page.inner_text("body")
+            check("API failure state renders", bool(re.search(r"error|fail|unavailable|retry|problem|try again", ftext, re.I)))
+            page.unroute("**/api/products")
+
+            # Empty state (same page; truncate then reload)
             node(API / "scripts" / "db-exec.mjs", test_env, "truncate-products")
-            econtext, epage = new_page()
-            epage.goto(base + "/generated")
-            epage.wait_for_timeout(1200)
-            ecat = epage.locator('[data-slot="catalogue"]')
+            page.goto(base + "/generated")
+            page.wait_for_timeout(1200)
+            ecat = page.locator('[data-slot="catalogue"]')
             etext = ecat.inner_text() if ecat.count() > 0 else ""
-            empty_ok = bool(__import__("re").search(r"no products|no items|empty|nothing|no results|0 products", etext, __import__("re").I)) or (
+            empty_ok = bool(re.search(r"no products|no items|empty|nothing|no results|0 products", etext, re.I)) or (
                 not any(name in etext for name in product_names) and len(etext.strip()) > 0
             )
             check("empty state renders", empty_ok)
-            epage.screenshot(path=str(evidence / "generated-empty.png"), full_page=True)
-            econtext.close()
+            page.screenshot(path=str(evidence / "generated-empty.png"), full_page=True)
 
             context.close()
             browser.close()
 
-        check("no uncaught browser errors", not report["errors"])
+        check("no uncaught browser errors", not report.get("normalPhaseErrors", report["errors"]))
     finally:
         server.terminate()
         try:
@@ -233,24 +233,21 @@ def main():
             server.kill()
         log.close()
 
-    # Requirement coverage (5) from behavioural checks only.
     by_name = {c["name"]: c["passed"] for c in report["checks"]}
     requirements = {
-        "hero": by_name.get("hero has a real heading") and by_name.get("hero has supporting copy"),
-        "animatedCta": by_name.get("animated CTA (motion on pointer move)"),
-        "navigation": by_name.get("navigation present (2+ links)"),
-        "catalogue": by_name.get("catalogue slot shows MySQL products"),
-        "catalogueApi": by_name.get("catalogue API used (GET /api/products 2xx)"),
+        "hero": bool(by_name.get("hero has a real heading")) and bool(by_name.get("hero has supporting copy")),
+        "animatedCta": bool(by_name.get("animated CTA (motion on pointer move)")),
+        "navigation": bool(by_name.get("navigation present (2+ links)")),
+        "catalogue": bool(by_name.get("catalogue slot shows MySQL products")),
+        "catalogueApi": bool(by_name.get("catalogue API used (GET /api/products 2xx)")),
     }
     report["requirements"] = requirements
     report["requirementCoverage"] = f"{sum(1 for v in requirements.values() if v)}/5"
     report["coverage"] = {"passed": sum(1 for c in report["checks"] if c["passed"]), "total": len(report["checks"])}
     (evidence / "report.json").write_text(json.dumps(report, indent=2) + "\n")
 
-    passed = report["coverage"]["passed"]
-    total = report["coverage"]["total"]
-    print(f"\n{passed}/{total} checks; requirement coverage {report['requirementCoverage']}")
-    return 0 if passed == total else 1
+    print(f"\n{report['coverage']['passed']}/{report['coverage']['total']} checks; requirement coverage {report['requirementCoverage']}")
+    return 0 if report["coverage"]["passed"] == report["coverage"]["total"] else 1
 
 
 if __name__ == "__main__":
