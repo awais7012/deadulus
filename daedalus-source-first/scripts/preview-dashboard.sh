@@ -10,4 +10,6 @@ echo "== building the web app"
 echo "== serving on :$PORT"
 echo "   generated dashboard: http://127.0.0.1:$PORT/generated-dashboard"
 echo "   reference page:      http://127.0.0.1:$PORT/analytics"
+echo "   sneaker hero (live): http://127.0.0.1:$PORT/sneaker"
+echo "   sneaker hero (sample content): http://127.0.0.1:$PORT/sneaker?mode=fixture"
 ( cd "$ROOT/foundation/api" && set -a && . ../../.env && set +a && export WEB_DIST="$ROOT/foundation/web/dist" API_PORT="$PORT" && exec node dist/server.js )

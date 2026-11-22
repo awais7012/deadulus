@@ -1,0 +1,882 @@
+[
+  {
+    "type": "nav",
+    "query": "site navigation bar with links",
+    "status": "NO_MATCH",
+    "chosen": null,
+    "alternatives": [],
+    "rejected": [
+      {
+        "id": "block.glassy-dashboard",
+        "score": 5,
+        "reason": "no component in the registry declares \"nav\""
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 4.158356249332428,
+        "reason": "no component in the registry declares \"nav\""
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.glassy-dashboard",
+        "score": 5
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 4.158356249332428
+      }
+    ]
+  },
+  {
+    "type": "product-hero",
+    "query": "oversized product hero for one item with colourways size selection price and add to cart",
+    "status": "supported",
+    "chosen": {
+      "id": "block.sneaker-product-hero",
+      "score": 44.95582866668701,
+      "reasons": [
+        "IMPLEMENTS capability:add-to-cart-busy-done-states (cart)",
+        "IMPLEMENTS capability:floating-product-stage (product)",
+        "IMPLEMENTS capability:oversized-hero-typography (oversized, hero)",
+        "IMPLEMENTS capability:per-size-repricing-count-up (size)",
+        "IMPLEMENTS capability:per-size-stock-and-sold-out (size)",
+        "IMPLEMENTS capability:toast-with-colour-and-size (size)",
+        "SUITABLE_FOR usecase:single-product storefront heroes (product)",
+        "name/summary (product, hero, oversized, product, hero, one, colourways, price, cart, size, product, hero)",
+        "MySQL full-text match"
+      ],
+      "contract": {
+        "symbol": "SneakerProductHero",
+        "importPath": "@/components/blocks/sneaker-product-hero/sneaker-product-hero",
+        "props": [
+          "variants: SneakerVariant[]",
+          "defaultVariant?: number | undefined",
+          "eyebrow?: string | undefined",
+          "title?: string | undefined",
+          "description?: string | undefined",
+          "sizes?: SneakerSize[] | undefined",
+          "price?: number | undefined",
+          "rating?: number | undefined",
+          "reviews?: number | undefined",
+          "currency?: string | undefined",
+          "lowStock?: number | undefined",
+          "toast?: string | undefined",
+          "likeColor?: string | undefined",
+          "onAddToCart?: ((info: { variant: SneakerVariant; size: string; price: number; }) => void) | undefined",
+          "onLikeChange?: ((liked: boolean) => void) | undefined",
+          "height?: string | number | undefined",
+          "className?: string | undefined",
+          "style?: React.CSSProperties | undefined"
+        ]
+      }
+    },
+    "alternatives": [],
+    "rejected": [
+      {
+        "id": "block.product-detail",
+        "score": 16.31575372815132,
+        "reason": "declares no \"product-hero\" capability"
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 8.934698700904846,
+        "reason": "declares no \"product-hero\" capability"
+      },
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 3.237889885902405,
+        "reason": "declares no \"product-hero\" capability"
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 3.0190365314483643,
+        "reason": "declares no \"product-hero\" capability"
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 2.6189449429512024,
+        "reason": "declares no \"product-hero\" capability"
+      },
+      {
+        "id": "block.magnetic-button",
+        "score": 2,
+        "reason": "declares no \"product-hero\" capability"
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.6189449429512024,
+        "reason": "declares no \"product-hero\" capability"
+      },
+      {
+        "id": "block.glassy-dashboard",
+        "score": 0.6189449429512024,
+        "reason": "declares no \"product-hero\" capability"
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.3094724714756012,
+        "reason": "declares no \"product-hero\" capability"
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.3094724714756012,
+        "reason": "declares no \"product-hero\" capability"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.sneaker-product-hero",
+        "score": 44.95582866668701
+      },
+      {
+        "id": "block.product-detail",
+        "score": 16.31575372815132
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 8.934698700904846
+      },
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 3.237889885902405
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 3.0190365314483643
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 2.6189449429512024
+      },
+      {
+        "id": "block.magnetic-button",
+        "score": 2
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.6189449429512024
+      },
+      {
+        "id": "block.glassy-dashboard",
+        "score": 0.6189449429512024
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.3094724714756012
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.3094724714756012
+      }
+    ]
+  },
+  {
+    "type": "cta",
+    "query": "animated call to action button",
+    "status": "supported",
+    "chosen": {
+      "id": "block.magnetic-button",
+      "score": 22.032235845923424,
+      "reasons": [
+        "IMPLEMENTS capability:animated-call-to-action (animated, call, action)",
+        "SUITABLE_FOR usecase:animated primary action (animated, action)",
+        "SUITABLE_FOR usecase:landing hero call to action (call, action)",
+        "SUITABLE_FOR usecase:marketing button with emphasis (button)",
+        "name/summary (button, action, button)",
+        "MySQL full-text match"
+      ],
+      "contract": {
+        "symbol": "MagneticButton",
+        "importPath": "@/components/blocks/magnetic-button",
+        "props": [
+          "children: ReactNode",
+          "strength?: number | undefined",
+          "maxDistance?: number | undefined",
+          "className?: string | undefined",
+          "onClick?: (() => void) | undefined",
+          "disabled?: boolean | undefined"
+        ]
+      }
+    },
+    "alternatives": [
+      {
+        "id": "block.web-shot-button",
+        "score": 15.012983087450266,
+        "reasons": [
+          "IMPLEMENTS capability:animated-cta (animated)",
+          "IMPLEMENTS capability:glass-button (button)",
+          "SUITABLE_FOR usecase:glassmorphism interface action (action)",
+          "SUITABLE_FOR usecase:hero call to action (call, action)",
+          "SUITABLE_FOR usecase:waitlist or early-access button (button)",
+          "name/summary (button)",
+          "MySQL full-text match"
+        ],
+        "contract": {
+          "symbol": "WebShotButton",
+          "importPath": "@/components/blocks/web-shot-button/web-shot-button",
+          "props": [
+            "size?: \"md\" | \"lg\" | undefined",
+            "color?: string | undefined",
+            "reach?: number | undefined",
+            "threads?: number | undefined",
+            "disabled?: boolean | undefined",
+            "form?: string | undefined",
+            "formAction?: string | ((formData: FormData) => void | Promise<void>) | undefined",
+            "formEncType?: string | undefined",
+            "formMethod?: string | undefined",
+            "formNoValidate?: boolean | undefined",
+            "formTarget?: string | undefined",
+            "name?: string | undefined",
+            "type?: \"reset\" | \"submit\" | \"button\" | undefined",
+            "value?: string | number | readonly string[] | undefined",
+            "defaultChecked?: boolean | undefined",
+            "defaultValue?: string | number | readonly string[] | undefined",
+            "suppressContentEditableWarning?: boolean | undefined",
+            "suppressHydrationWarning?: boolean | undefined",
+            "accessKey?: string | undefined",
+            "autoCapitalize?: (string & {}) | \"none\" | \"off\" | \"on\" | \"sentences\" | \"words\" | \"characters\" | undefined",
+            "autoFocus?: boolean | undefined",
+            "className?: string | undefined",
+            "contentEditable?: (boolean | \"true\" | \"false\") | \"inherit\" | \"plaintext-only\" | undefined",
+            "contextMenu?: string | undefined",
+            "dir?: string | undefined",
+            "draggable?: (boolean | \"true\" | \"false\") | undefined",
+            "enterKeyHint?: \"search\" | \"next\" | \"enter\" | \"done\" | \"go\" | \"previous\" | \"send\" | undefined",
+            "hidden?: boolean | undefined",
+            "id?: string | undefined",
+            "lang?: string | undefined",
+            "nonce?: string | undefined",
+            "slot?: string | undefined",
+            "spellCheck?: (boolean | \"true\" | \"false\") | undefined",
+            "style?: React.CSSProperties | undefined",
+            "tabIndex?: number | undefined",
+            "title?: string | undefined",
+            "translate?: \"yes\" | \"no\" | undefined",
+            "radioGroup?: string | undefined",
+            "role?: React.AriaRole | undefined",
+            "about?: string | undefined",
+            "content?: string | undefined",
+            "datatype?: string | undefined",
+            "inlist?: any",
+            "prefix?: string | undefined",
+            "property?: string | undefined",
+            "rel?: string | undefined",
+            "resource?: string | undefined",
+            "rev?: string | undefined",
+            "typeof?: string | undefined",
+            "vocab?: string | undefined",
+            "autoCorrect?: string | undefined",
+            "autoSave?: string | undefined",
+            "itemProp?: string | undefined",
+            "itemScope?: boolean | undefined",
+            "itemType?: string | undefined",
+            "itemID?: string | undefined",
+            "itemRef?: string | undefined",
+            "results?: number | undefined",
+            "security?: string | undefined",
+            "unselectable?: \"off\" | \"on\" | undefined",
+            "popover?: \"\" | \"auto\" | \"manual\" | \"hint\" | undefined",
+            "popoverTargetAction?: \"toggle\" | \"hide\" | \"show\" | undefined",
+            "popoverTarget?: string | undefined",
+            "inert?: boolean | undefined",
+            "inputMode?: \"search\" | \"text\" | \"none\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | undefined",
+            "is?: string | undefined",
+            "exportparts?: string | undefined",
+            "part?: string | undefined",
+            "aria-activedescendant?: string | undefined",
+            "aria-atomic?: (boolean | \"true\" | \"false\") | undefined",
+            "aria-autocomplete?: \"none\" | \"both\" | \"inline\" | \"list\" | undefined",
+            "aria-braillelabel?: string | undefined",
+            "aria-brailleroledescription?: string | undefined",
+            "aria-busy?: (boolean | \"true\" | \"false\") | undefined",
+            "aria-checked?: boolean | \"true\" | \"false\" | \"mixed\" | undefined",
+            "aria-colcount?: number | undefined",
+            "aria-colindex?: number | undefined",
+            "aria-colindextext?: string | undefined",
+            "aria-colspan?: number | undefined",
+            "aria-controls?: string | undefined",
+            "aria-current?: boolean | \"true\" | \"false\" | \"time\" | \"page\" | \"step\" | \"location\" | \"date\" | undefined",
+            "aria-describedby?: string | undefined",
+            "aria-description?: string | undefined",
+            "aria-details?: string | undefined",
+            "aria-disabled?: (boolean | \"true\" | \"false\") | undefined",
+            "aria-dropeffect?: \"link\" | \"copy\" | \"none\" | \"move\" | \"execute\" | \"popup\" | undefined",
+            "aria-errormessage?: string | undefined",
+            "aria-expanded?: (boolean | \"true\" | \"false\") | undefined",
+            "aria-flowto?: string | undefined",
+            "aria-grabbed?: (boolean | \"true\" | \"false\") | undefined",
+            "aria-haspopup?: boolean | \"true\" | \"false\" | \"dialog\" | \"menu\" | \"grid\" | \"listbox\" | \"tree\" | undefined",
+            "aria-hidden?: (boolean | \"true\" | \"false\") | undefined",
+            "aria-invalid?: boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\" | undefined",
+            "aria-keyshortcuts?: string | undefined",
+            "aria-label?: string | undefined",
+            "aria-labelledby?: string | undefined",
+            "aria-level?: number | undefined",
+            "aria-live?: \"off\" | \"assertive\" | \"polite\" | undefined",
+            "aria-modal?: (boolean | \"true\" | \"false\") | undefined",
+            "aria-multiline?: (boolean | \"true\" | \"false\") | undefined",
+            "aria-multiselectable?: (boolean | \"true\" | \"false\") | undefined",
+            "aria-orientation?: \"horizontal\" | \"vertical\" | undefined",
+            "aria-owns?: string | undefined",
+            "aria-placeholder?: string | undefined",
+            "aria-posinset?: number | undefined",
+            "aria-pressed?: boolean | \"true\" | \"false\" | \"mixed\" | undefined",
+            "aria-readonly?: (boolean | \"true\" | \"false\") | undefined",
+            "aria-relevant?: \"text\" | \"all\" | \"additions\" | \"additions removals\" | \"additions text\" | \"removals\" | \"removals additions\" | \"removals text\" | \"text additions\" | \"text removals\" | undefined",
+            "aria-required?: (boolean | \"true\" | \"false\") | undefined",
+            "aria-roledescription?: string | undefined",
+            "aria-rowcount?: number | undefined",
+            "aria-rowindex?: number | undefined",
+            "aria-rowindextext?: string | undefined",
+            "aria-rowspan?: number | undefined",
+            "aria-selected?: (boolean | \"true\" | \"false\") | undefined",
+            "aria-setsize?: number | undefined",
+            "aria-sort?: \"none\" | \"ascending\" | \"descending\" | \"other\" | undefined",
+            "aria-valuemax?: number | undefined",
+            "aria-valuemin?: number | undefined",
+            "aria-valuenow?: number | undefined",
+            "aria-valuetext?: string | undefined",
+            "children?: React.ReactNode",
+            "dangerouslySetInnerHTML?: { __html: string | TrustedHTML; } | undefined",
+            "onCopy?: React.ClipboardEventHandler<HTMLButtonElement> | undefined",
+            "onCopyCapture?: React.ClipboardEventHandler<HTMLButtonElement> | undefined",
+            "onCut?: React.ClipboardEventHandler<HTMLButtonElement> | undefined",
+            "onCutCapture?: React.ClipboardEventHandler<HTMLButtonElement> | undefined",
+            "onPaste?: React.ClipboardEventHandler<HTMLButtonElement> | undefined",
+            "onPasteCapture?: React.ClipboardEventHandler<HTMLButtonElement> | undefined",
+            "onCompositionEnd?: React.CompositionEventHandler<HTMLButtonElement> | undefined",
+            "onCompositionEndCapture?: React.CompositionEventHandler<HTMLButtonElement> | undefined",
+            "onCompositionStart?: React.CompositionEventHandler<HTMLButtonElement> | undefined",
+            "onCompositionStartCapture?: React.CompositionEventHandler<HTMLButtonElement> | undefined",
+            "onCompositionUpdate?: React.CompositionEventHandler<HTMLButtonElement> | undefined",
+            "onCompositionUpdateCapture?: React.CompositionEventHandler<HTMLButtonElement> | undefined",
+            "onFocus?: React.FocusEventHandler<HTMLButtonElement> | undefined",
+            "onFocusCapture?: React.FocusEventHandler<HTMLButtonElement> | undefined",
+            "onBlur?: React.FocusEventHandler<HTMLButtonElement> | undefined",
+            "onBlurCapture?: React.FocusEventHandler<HTMLButtonElement> | undefined",
+            "onChange?: React.FormEventHandler<HTMLButtonElement> | undefined",
+            "onChangeCapture?: React.FormEventHandler<HTMLButtonElement> | undefined",
+            "onBeforeInput?: React.InputEventHandler<HTMLButtonElement> | undefined",
+            "onBeforeInputCapture?: React.FormEventHandler<HTMLButtonElement> | undefined",
+            "onInput?: React.FormEventHandler<HTMLButtonElement> | undefined",
+            "onInputCapture?: React.FormEventHandler<HTMLButtonElement> | undefined",
+            "onReset?: React.FormEventHandler<HTMLButtonElement> | undefined",
+            "onResetCapture?: React.FormEventHandler<HTMLButtonElement> | undefined",
+            "onSubmit?: React.FormEventHandler<HTMLButtonElement> | undefined",
+            "onSubmitCapture?: React.FormEventHandler<HTMLButtonElement> | undefined",
+            "onInvalid?: React.FormEventHandler<HTMLButtonElement> | undefined",
+            "onInvalidCapture?: React.FormEventHandler<HTMLButtonElement> | undefined",
+            "onLoad?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onLoadCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onError?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onErrorCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onKeyDown?: React.KeyboardEventHandler<HTMLButtonElement> | undefined",
+            "onKeyDownCapture?: React.KeyboardEventHandler<HTMLButtonElement> | undefined",
+            "onKeyPress?: React.KeyboardEventHandler<HTMLButtonElement> | undefined",
+            "onKeyPressCapture?: React.KeyboardEventHandler<HTMLButtonElement> | undefined",
+            "onKeyUp?: React.KeyboardEventHandler<HTMLButtonElement> | undefined",
+            "onKeyUpCapture?: React.KeyboardEventHandler<HTMLButtonElement> | undefined",
+            "onAbort?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onAbortCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onCanPlay?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onCanPlayCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onCanPlayThrough?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onCanPlayThroughCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onDurationChange?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onDurationChangeCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onEmptied?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onEmptiedCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onEncrypted?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onEncryptedCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onEnded?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onEndedCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onLoadedData?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onLoadedDataCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onLoadedMetadata?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onLoadedMetadataCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onLoadStart?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onLoadStartCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onPause?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onPauseCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onPlay?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onPlayCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onPlaying?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onPlayingCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onProgress?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onProgressCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onRateChange?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onRateChangeCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onSeeked?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onSeekedCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onSeeking?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onSeekingCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onStalled?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onStalledCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onSuspend?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onSuspendCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onTimeUpdate?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onTimeUpdateCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onVolumeChange?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onVolumeChangeCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onWaiting?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onWaitingCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onAuxClick?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onAuxClickCapture?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onClick?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onClickCapture?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onContextMenu?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onContextMenuCapture?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onDoubleClick?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onDoubleClickCapture?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onDragCapture?: React.DragEventHandler<HTMLButtonElement> | undefined",
+            "onDragEndCapture?: React.DragEventHandler<HTMLButtonElement> | undefined",
+            "onDragEnter?: React.DragEventHandler<HTMLButtonElement> | undefined",
+            "onDragEnterCapture?: React.DragEventHandler<HTMLButtonElement> | undefined",
+            "onDragExit?: React.DragEventHandler<HTMLButtonElement> | undefined",
+            "onDragExitCapture?: React.DragEventHandler<HTMLButtonElement> | undefined",
+            "onDragLeave?: React.DragEventHandler<HTMLButtonElement> | undefined",
+            "onDragLeaveCapture?: React.DragEventHandler<HTMLButtonElement> | undefined",
+            "onDragOver?: React.DragEventHandler<HTMLButtonElement> | undefined",
+            "onDragOverCapture?: React.DragEventHandler<HTMLButtonElement> | undefined",
+            "onDragStartCapture?: React.DragEventHandler<HTMLButtonElement> | undefined",
+            "onDrop?: React.DragEventHandler<HTMLButtonElement> | undefined",
+            "onDropCapture?: React.DragEventHandler<HTMLButtonElement> | undefined",
+            "onMouseDown?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onMouseDownCapture?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onMouseEnter?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onMouseLeave?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onMouseMove?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onMouseMoveCapture?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onMouseOut?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onMouseOutCapture?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onMouseOver?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onMouseOverCapture?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onMouseUp?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onMouseUpCapture?: React.MouseEventHandler<HTMLButtonElement> | undefined",
+            "onSelect?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onSelectCapture?: React.ReactEventHandler<HTMLButtonElement> | undefined",
+            "onTouchCancel?: React.TouchEventHandler<HTMLButtonElement> | undefined",
+            "onTouchCancelCapture?: React.TouchEventHandler<HTMLButtonElement> | undefined",
+            "onTouchEnd?: React.TouchEventHandler<HTMLButtonElement> | undefined",
+            "onTouchEndCapture?: React.TouchEventHandler<HTMLButtonElement> | undefined",
+            "onTouchMove?: React.TouchEventHandler<HTMLButtonElement> | undefined",
+            "onTouchMoveCapture?: React.TouchEventHandler<HTMLButtonElement> | undefined",
+            "onTouchStart?: React.TouchEventHandler<HTMLButtonElement> | undefined",
+            "onTouchStartCapture?: React.TouchEventHandler<HTMLButtonElement> | undefined",
+            "onPointerDown?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onPointerDownCapture?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onPointerMove?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onPointerMoveCapture?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onPointerUp?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onPointerUpCapture?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onPointerCancel?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onPointerCancelCapture?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onPointerEnter?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onPointerLeave?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onPointerOver?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onPointerOverCapture?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onPointerOut?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onPointerOutCapture?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onGotPointerCapture?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onGotPointerCaptureCapture?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onLostPointerCapture?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onLostPointerCaptureCapture?: React.PointerEventHandler<HTMLButtonElement> | undefined",
+            "onScroll?: React.UIEventHandler<HTMLButtonElement> | undefined",
+            "onScrollCapture?: React.UIEventHandler<HTMLButtonElement> | undefined",
+            "onScrollEnd?: React.UIEventHandler<HTMLButtonElement> | undefined",
+            "onScrollEndCapture?: React.UIEventHandler<HTMLButtonElement> | undefined",
+            "onWheel?: React.WheelEventHandler<HTMLButtonElement> | undefined",
+            "onWheelCapture?: React.WheelEventHandler<HTMLButtonElement> | undefined",
+            "onAnimationStartCapture?: React.AnimationEventHandler<HTMLButtonElement> | undefined",
+            "onAnimationEndCapture?: React.AnimationEventHandler<HTMLButtonElement> | undefined",
+            "onAnimationIteration?: React.AnimationEventHandler<HTMLButtonElement> | undefined",
+            "onAnimationIterationCapture?: React.AnimationEventHandler<HTMLButtonElement> | undefined",
+            "onToggle?: React.ToggleEventHandler<HTMLButtonElement> | undefined",
+            "onBeforeToggle?: React.ToggleEventHandler<HTMLButtonElement> | undefined",
+            "onTransitionCancel?: React.TransitionEventHandler<HTMLButtonElement> | undefined",
+            "onTransitionCancelCapture?: React.TransitionEventHandler<HTMLButtonElement> | undefined",
+            "onTransitionEnd?: React.TransitionEventHandler<HTMLButtonElement> | undefined",
+            "onTransitionEndCapture?: React.TransitionEventHandler<HTMLButtonElement> | undefined",
+            "onTransitionRun?: React.TransitionEventHandler<HTMLButtonElement> | undefined",
+            "onTransitionRunCapture?: React.TransitionEventHandler<HTMLButtonElement> | undefined",
+            "onTransitionStart?: React.TransitionEventHandler<HTMLButtonElement> | undefined",
+            "onTransitionStartCapture?: React.TransitionEventHandler<HTMLButtonElement> | undefined",
+            "ref?: React.Ref<HTMLButtonElement> | undefined",
+            "key?: React.Key | null | undefined"
+          ]
+        }
+      },
+      {
+        "id": "block.send-button",
+        "score": 6.02552242577076,
+        "reasons": [
+          "IMPLEMENTS capability:animated-submit (animated)",
+          "name/summary (animated, button, animated)",
+          "MySQL full-text match"
+        ],
+        "contract": {
+          "symbol": "SendButton",
+          "importPath": "@/components/blocks/send-button/send-button",
+          "props": [
+            "state: SendState",
+            "disabled?: boolean | undefined",
+            "labels?: Partial<Record<SendState, string>> | undefined"
+          ]
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "id": "block.sushi-conveyor",
+        "score": 4.006269669625908,
+        "reason": "declares no \"cta\" capability"
+      },
+      {
+        "id": "block.sneaker-product-hero",
+        "score": 1.0129830874502659,
+        "reason": "declares no \"cta\" capability"
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 1.0062696696259081,
+        "reason": "declares no \"cta\" capability"
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 1.0062696696259081,
+        "reason": "declares no \"cta\" capability"
+      },
+      {
+        "id": "block.product-detail",
+        "score": 1.0062696696259081,
+        "reason": "declares no \"cta\" capability"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.magnetic-button",
+        "score": 22.032235845923424
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 15.012983087450266
+      },
+      {
+        "id": "block.send-button",
+        "score": 6.02552242577076
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 4.006269669625908
+      },
+      {
+        "id": "block.sneaker-product-hero",
+        "score": 1.0129830874502659
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 1.0062696696259081
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 1.0062696696259081
+      },
+      {
+        "id": "block.product-detail",
+        "score": 1.0062696696259081
+      }
+    ]
+  },
+  {
+    "type": "footer",
+    "query": "site footer with columns links and legal",
+    "status": "NO_MATCH",
+    "chosen": null,
+    "alternatives": [],
+    "rejected": [
+      {
+        "id": "block.sneaker-product-hero",
+        "score": 1.856834888458252,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 1.2378898859024048,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 0.928417444229126,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 0.928417444229126,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.6189449429512024,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.glassy-dashboard",
+        "score": 0.6189449429512024,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 0.6189449429512024,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.3094724714756012,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.product-detail",
+        "score": 0.3094724714756012,
+        "reason": "no component in the registry declares \"footer\""
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.3094724714756012,
+        "reason": "no component in the registry declares \"footer\""
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.sneaker-product-hero",
+        "score": 1.856834888458252
+      },
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 1.2378898859024048
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 0.928417444229126
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 0.928417444229126
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.6189449429512024
+      },
+      {
+        "id": "block.glassy-dashboard",
+        "score": 0.6189449429512024
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 0.6189449429512024
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.3094724714756012
+      },
+      {
+        "id": "block.product-detail",
+        "score": 0.3094724714756012
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.3094724714756012
+      }
+    ]
+  },
+  {
+    "type": "detail",
+    "query": "product detail dialog for one item with price and add to cart",
+    "status": "supported",
+    "chosen": {
+      "id": "block.product-detail",
+      "score": 18.415764331817627,
+      "reasons": [
+        "IMPLEMENTS capability:inspect-catalogue-item (item)",
+        "IMPLEMENTS capability:product-details (product)",
+        "IMPLEMENTS capability:product-quick-view (product)",
+        "SUITABLE_FOR usecase:cosmetics product details (product)",
+        "SUITABLE_FOR usecase:restaurant menu item (item)",
+        "name/summary (product, detail, dialog, product, price)",
+        "MySQL full-text match"
+      ],
+      "contract": {
+        "symbol": "ProductDetail",
+        "importPath": "@/components/blocks/product-detail/product-detail",
+        "props": [
+          "item: DetailItem | null",
+          "onDismiss: () => void",
+          "action?: { label: string; onActivate: (item: DetailItem) => void; } | undefined"
+        ]
+      }
+    },
+    "alternatives": [],
+    "rejected": [
+      {
+        "id": "block.sneaker-product-hero",
+        "score": 21.046448230743408,
+        "reason": "declares no \"detail\" capability"
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 8.934698700904846,
+        "reason": "declares no \"detail\" capability"
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 7.028428077697754,
+        "reason": "declares no \"detail\" capability"
+      },
+      {
+        "id": "block.glassy-dashboard",
+        "score": 6.618944942951202,
+        "reason": "declares no \"detail\" capability"
+      },
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 4.237889885902405,
+        "reason": "declares no \"detail\" capability"
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.6189449429512024,
+        "reason": "declares no \"detail\" capability"
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 0.6189449429512024,
+        "reason": "declares no \"detail\" capability"
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.3094724714756012,
+        "reason": "declares no \"detail\" capability"
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.3094724714756012,
+        "reason": "declares no \"detail\" capability"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.sneaker-product-hero",
+        "score": 21.046448230743408
+      },
+      {
+        "id": "block.product-detail",
+        "score": 18.415764331817627
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 8.934698700904846
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 7.028428077697754
+      },
+      {
+        "id": "block.glassy-dashboard",
+        "score": 6.618944942951202
+      },
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 4.237889885902405
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 0.6189449429512024
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 0.6189449429512024
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.3094724714756012
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.3094724714756012
+      }
+    ]
+  },
+  {
+    "type": "gallery",
+    "query": "image gallery showcase carousel of items",
+    "status": "supported",
+    "chosen": {
+      "id": "block.dish-orbit-carousel",
+      "score": 2.018783101812005,
+      "reasons": [
+        "name/summary (carousel, carousel)",
+        "MySQL full-text match"
+      ],
+      "contract": {
+        "symbol": "DishOrbitCarousel",
+        "importPath": "@/components/blocks/dish-orbit-carousel/dish-orbit-carousel",
+        "props": [
+          "dishes: Dish[]",
+          "height?: string | undefined",
+          "backdrop?: string | undefined",
+          "loop?: boolean | undefined",
+          "fontSrc?: string | null | undefined",
+          "onPlay?: ((dish: Dish, index: number) => void) | undefined",
+          "onOrder?: ((dish: Dish, index: number) => void) | undefined",
+          "onChange?: ((index: number) => void) | undefined",
+          "className?: string | undefined"
+        ]
+      }
+    },
+    "alternatives": [],
+    "rejected": [
+      {
+        "id": "block.sneaker-product-hero",
+        "score": 8,
+        "reason": "declares no \"gallery\" capability"
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 5,
+        "reason": "declares no \"gallery\" capability"
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 3.0093915509060025,
+        "reason": "declares no \"gallery\" capability"
+      },
+      {
+        "id": "block.product-detail",
+        "score": 1.158356249332428,
+        "reason": "declares no \"gallery\" capability"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.sneaker-product-hero",
+        "score": 8
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 5
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 3.0093915509060025
+      },
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 2.018783101812005
+      },
+      {
+        "id": "block.product-detail",
+        "score": 1.158356249332428
+      }
+    ]
+  }
+]

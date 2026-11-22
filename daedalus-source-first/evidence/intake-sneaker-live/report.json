@@ -1,0 +1,151 @@
+{
+  "mode": "live",
+  "component": "sneaker-product-hero",
+  "browser": "156.0.8078.4",
+  "url": "http://127.0.0.1:4470/sneaker",
+  "checks": [
+    {
+      "name": "hero section mounts exactly once",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "section fills the viewport (100svh)",
+      "passed": true,
+      "note": "900"
+    },
+    {
+      "name": "title uses oversized typography",
+      "passed": true,
+      "note": "30.72px"
+    },
+    {
+      "name": "product image is large and centred",
+      "passed": true,
+      "note": "[500, 281]"
+    },
+    {
+      "name": "shoe idles on a live float animation",
+      "passed": true,
+      "note": "matrix(1, 0, 0, 1, 0, -7.091 -> matrix(1, 0, 0, 1, 0, -11.08"
+    },
+    {
+      "name": "title is the real catalogue row name",
+      "passed": true,
+      "note": "'Stoneware mug' vs 'Stoneware mug'"
+    },
+    {
+      "name": "price is the real catalogue price",
+      "passed": true,
+      "note": "$28 for 28"
+    },
+    {
+      "name": "eyebrow carries the real category",
+      "passed": true,
+      "note": "Tableware"
+    },
+    {
+      "name": "image_url is NULL, so the bundled silhouette is shown",
+      "passed": true,
+      "note": "/media/sneaker-silhouette-a.svg"
+    },
+    {
+      "name": "every unsupported capability is named on the page",
+      "passed": true,
+      "note": "Not available in this source: colourways, image-gallery, sizes, per-size-price, per-size-stock, inventory, ratings, revi"
+    },
+    {
+      "name": "no sizes in the schema -> add-to-cart disabled",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "the NULL image is explained",
+      "passed": true,
+      "note": "products.image_url is NULL for this row; a bundled neutral silhouette is shown instead"
+    },
+    {
+      "name": "cart is described as local-only (not a backend feature)",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "no horizontal overflow at 375/768/1280",
+      "passed": true,
+      "note": "{\"375\": false, \"768\": false, \"1280\": false}"
+    },
+    {
+      "name": "mobile stacks copy, then stage, then buy column",
+      "passed": true,
+      "note": "[89, 119, 153, 386]"
+    },
+    {
+      "name": "loading state is explicit",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "error state shows an alert and Retry",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "retry recovers the hero",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "empty catalogue renders an explicit empty state",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "no console errors",
+      "passed": true,
+      "note": "[]"
+    }
+  ],
+  "requirements": {
+    "renders": true,
+    "full_viewport": true,
+    "oversized_typography": true,
+    "floating_product": true,
+    "idle_float": true,
+    "real_name": true,
+    "real_price": true,
+    "real_category": true,
+    "bundled_image": true,
+    "unsupported_listed": true,
+    "no_sizes": true,
+    "image_note": true,
+    "no_cart_write": true,
+    "no_overflow": true,
+    "mobile_stack": true,
+    "loading": true,
+    "error_retry": true,
+    "empty": true,
+    "console": true
+  },
+  "requirementCoverage": "19/19",
+  "screenshots": [
+    "live-sneaker-product-hero-375.png",
+    "live-sneaker-product-hero-768.png",
+    "live-sneaker-product-hero-1280.png"
+  ],
+  "canonicalFiles": {
+    "foundation/web/src/components/blocks/sneaker-product-hero/adapter.ts": "d9bc0a533f6ecc6643d9c7f5278a44e851f26f66b85abb71f36c687c5398c798",
+    "foundation/web/src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx": "a04878c1ae0fb6189b500be8a122ea97bb47fbf8f4fbb7a838e06f7fa2c5d49f"
+  },
+  "databaseVerified": true,
+  "unsupported": [
+    "colourways",
+    "image-gallery",
+    "sizes",
+    "per-size-price",
+    "per-size-stock",
+    "inventory",
+    "ratings",
+    "reviews",
+    "cart-persistence"
+  ]
+}

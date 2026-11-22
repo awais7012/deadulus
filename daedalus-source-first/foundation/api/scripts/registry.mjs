@@ -47,6 +47,20 @@ function loadManifests() {
   return [...legacy.map(m => withFoundationContract(ROOT, m)), ...intakeManifests(ROOT)];
 }
 
+/** Events may be declared as a bare callback name or as { name, payload }. */
+function eventName(event) {
+  const name = typeof event === "string" ? event : event?.name;
+  if (typeof name !== "string" || !name) throw Error("Malformed event entry: " + JSON.stringify(event));
+  return name;
+}
+
+/** Payload for the component_events row: the declared one, else the matching prop's TypeScript type. */
+function eventPayload(event, manifest) {
+  if (typeof event !== "string") return String(event?.payload ?? "");
+  const prop = (manifest.props ?? []).find((entry) => entry.name === event);
+  return (prop ? prop.type : "").slice(0, 200);
+}
+
 const edgeValues = (manifest) => {
   const edges = [];
   for (const capability of manifest.capabilities) edges.push(["IMPLEMENTS", `capability:${capability}`]);
@@ -60,7 +74,7 @@ const edgeValues = (manifest) => {
   if (manifest.verification?.visualReport) edges.push(["TESTED_BY", manifest.verification.visualReport.path]);
   for (const token of manifest.themeTokens ?? []) edges.push(["SUPPORTS_THEME", `token:${token}`]);
   for (const dep of manifest.dependencies ?? []) edges.push(["DEPENDS_ON", `package:${dep.package}@${dep.version}`]);
-  for (const event of manifest.events ?? []) edges.push(["EMITS_EVENT", `event:${event.name}`]);
+  for (const event of manifest.events ?? []) edges.push(["EMITS_EVENT", `event:${eventName(event)}`]);
   for (const check of manifest.conflicts ?? []) edges.push(["CONFLICTS_WITH", `component:${check}`]);
   for (const [name, status] of Object.entries(manifest.status === "verified" ? { verified: true } : {})) {
     if (status) edges.push(["VERIFIED_BY", `check:${name}`]);
@@ -152,7 +166,9 @@ async function seed() {
         ]);
       }
       for (const event of manifest.events ?? []) {
-        await connection.query("INSERT INTO component_events VALUES (?,?,?)", [manifest.id, event.name, event.payload]);
+        await connection.query("INSERT INTO component_events VALUES (?,?,?)", [
+          manifest.id, eventName(event), eventPayload(event, manifest),
+        ]);
       }
       const tokens = new Set([
         ...tokenize(manifest.name),

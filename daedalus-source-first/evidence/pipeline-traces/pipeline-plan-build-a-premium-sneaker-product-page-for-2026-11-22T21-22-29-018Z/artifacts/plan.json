@@ -1,0 +1,75 @@
+{
+  "request": "Build a premium sneaker product page for one shoe in three colourways with size selection, real prices from our catalogue and an add to cart button.",
+  "appType": "shop",
+  "pages": [
+    "product page",
+    "product"
+  ],
+  "features": [
+    "product hero",
+    "colourway selection",
+    "size selection",
+    "add to cart",
+    "colorways",
+    "sizeSelection",
+    "realPrices",
+    "addToCart"
+  ],
+  "backend": [
+    "catalogue read API",
+    "catalogueIntegration"
+  ],
+  "dataModels": [
+    "products",
+    "product",
+    "colorway",
+    "size",
+    "price"
+  ],
+  "visual": [
+    "responsive 375/768/1280",
+    "token-based palette",
+    "one h1 per page",
+    "premiumDesign"
+  ],
+  "capabilities": [
+    {
+      "type": "nav",
+      "label": "site navigation",
+      "severity": "required"
+    },
+    {
+      "type": "product-hero",
+      "label": "product-hero",
+      "severity": "required"
+    },
+    {
+      "type": "cta",
+      "label": "animated call to action",
+      "severity": "required"
+    },
+    {
+      "type": "footer",
+      "label": "site footer",
+      "severity": "required"
+    },
+    {
+      "type": "detail",
+      "label": "product detail",
+      "severity": "required"
+    },
+    {
+      "type": "gallery",
+      "label": "image gallery",
+      "severity": "required"
+    }
+  ],
+  "missing": [
+    "nav",
+    "footer"
+  ],
+  "sources": {
+    "appType": "qwen",
+    "capabilityTypes": "union(qwen,deterministic)"
+  }
+}

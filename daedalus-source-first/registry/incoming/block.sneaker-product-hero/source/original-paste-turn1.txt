@@ -1,0 +1,3490 @@
+Continue Daedalus's component-ingestion phase.
+
+The latest reported results confirm that Product Detail, Send Button and Web Shot Button have been adapted and browser-verified, with live database-backed tests where applicable.
+
+**First, preserve the current work.** Audit the working tree and prepare a local checkpoint commit containing only the verified component-intake work. Do not delete unrelated untracked files. Do not push anything.
+
+The user will now begin supplying approximately 50–60 advanced component designs from 21st.dev and other permitted sources, in small batches.
+
+Start with **Sushi Conveyor Menu**, using the actual source files from the continuation bundle.
+
+For each component:
+
+1. Preserve original source and provenance.
+2. Inspect the full implementation, dependencies, CSS, hooks and assets.
+3. Adapt it to the existing React/TypeScript/Tailwind foundation without changing the 55 protected UI primitives.
+4. Preserve its original visual appearance, interactions and animations.
+5. Extract exact TypeScript prop contracts.
+6. Make the component reusable across appropriate domains.
+7. Create detailed usage documentation, customization guidance, design metadata and knowledge-graph relationships.
+8. Add a typed data adapter and real Express/MySQL integration where its functionality needs dynamic data.
+9. Test it in Chromium at 375px, 768px and 1280px.
+10. Verify interactions, reduced motion, accessibility, loading/error states and asset loading.
+11. Register it as verified only after the relevant checks actually pass.
+
+Process components sequentially. Do not bulk-promote unverified source.
+
+**After the first five new advanced components have passed intake, STOP expanding the library and run one integration milestone.**
+
+Using the existing Qwen2.5-Coder 7B architecture, attempt to generate a complete premium restaurant website using the verified components.
+
+The acceptance test must require real navigation, a visually identifiable hero, an animated CTA, product presentation, responsive behavior and working Express/MySQL data integration.
+
+Record which code Qwen authored, which code came from reusable components and which was created by the controller.
+
+Preserve failures. Do not substitute a manually authored website and claim Qwen generated it.
+
+If the application fails, diagnose the integration or model limitation before importing more components.
+
+Do not create another D.1f prompt experiment as a prerequisite.
+
+The priority is now **verifiably beautiful, functional websites**, not growing the component count for its own sake.
+
+I'm providing a new advanced React component for Daedalus.
+
+Process it using our established source-first component ingestion pipeline.
+
+Preserve the original source, adapt it to our frozen React/shadcn foundation without changing `components/ui/`, retain its visual design and animations, extract exact TypeScript contracts, and document its purpose, customization options, suitable use cases, dependencies and known limitations.
+
+Create its registry metadata, knowledge-graph relationships, and frontend/API/MySQL integration recipe where appropriate.
+
+Run build, TypeScript, lint and real Chromium tests at 375px, 768px and 1280px. Compare its appearance against the supplied reference.
+
+Do not mark it verified or promote it to the active registry until the relevant tests pass.
+
+Do not run Qwen website-generation experiments yet.
+
+Here is the component source:
+You are given a task to integrate an existing React component in the codebase
+
+The codebase should support:
+- shadcn project structure  
+- Tailwind CSS
+- Typescript
+
+If it doesn't, provide instructions on how to setup project via shadcn CLI, install Tailwind or Typescript.
+
+Determine the default path for components and styles. 
+If default path for components is not /components/ui, provide instructions on why it's important to create this folder
+Copy-paste this component to /components/ui folder:
+```tsx
+glassy-dashboard.tsx
+"use client";
+
+import { useId, useState, type CSSProperties, type ReactNode, useEffect, useRef, type MouseEvent } from "react";
+
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Box, CircleDollarSign, Clock3, Download, Ellipsis, Eye, Filter, ListChecks, Search, ShieldCheck, ShoppingBag, TriangleAlert, Users, Zap, ArrowDownToLine, BarChart3, Bell, BriefcaseBusiness, ChevronRight, Command, LayoutDashboard, Moon, Sun, TrendingUp, X } from "lucide-react";
+
+import { useGSAP } from "@gsap/react";
+
+import { gsap } from "gsap";
+
+import "@fontsource-variable/manrope";
+
+
+
+/** A spatial analytics workspace with four views, sample records, and local CSV export.
+
+ * Pass a background image and credit to use your own scene. Use panelFrost (0–36px)
+
+ * for the main glass and initialTheme for the initial palette. All data stays in the browser. */
+
+export interface GlassyDashboardProps {
+  backgroundImage?: string;
+  backgroundCredit?: { label: string; href: string };
+  workspaceName?: string;
+  panelFrost?: number;
+  initialTheme?: "light" | "dark";
+}
+
+const studioPhoto = "https://cdn.21st.dev/assets/mirror/ea/ea9270b3b7246283219ac52fa77a1213e9d1efb285d76348d3620609ba6cefa7.jpg";
+
+const dashboardStyles = `
+.gd-app {
+  --gd-ink: #25201e;
+  --gd-muted: #423731;
+  --gd-line: rgb(74 49 33 / 15%);
+  --gd-grid: rgb(74 49 33 / 19%);
+  --gd-rim: rgb(255 253 246 / 51%);
+  --gd-edge-light: rgb(255 254 247 / 84%);
+  --gd-edge-shade: rgb(57 40 28 / 19%);
+  --gd-gloss: rgb(255 251 242 / 45%);
+  --gd-frame: rgb(247 234 219 / 23%);
+  --gd-rail: rgb(241 222 206 / 48%);
+  --gd-card: rgb(250 242 232 / 46%);
+  --gd-card-light: rgb(255 251 245 / 34%);
+  --gd-raised: rgb(255 249 243 / 81%);
+  --gd-inner: rgb(255 250 245 / 37%);
+  --gd-surface: #f6ece2;
+  --gd-track: rgb(81 49 32 / 14%);
+  --gd-primary: #261e1b;
+  --gd-primary-ink: #fffaf5;
+  --gd-pick: #fff9f3;
+  --gd-pick-ink: #241b17;
+  --gd-coral: #a43c27;
+  --gd-teal: #09644f;
+  --gd-ochre: #996300;
+  --gd-graph-ink: #40332d;
+  --gd-focus: #194b48;
+  --gd-dark-shadow: 35 21 14;
+  inline-size: 100%;
+  min-inline-size: 0;
+  flex: 1 1 100%;
+  position: relative;
+  isolation: isolate;
+  min-block-size: 100svh;
+  background: #ab8e76;
+  color: var(--gd-ink);
+  color-scheme: light;
+  font-family: "Manrope Variable", Manrope, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.gd-app[data-theme="dark"] {
+  --gd-ink: #fff6e9;
+  --gd-muted: #e5d5c7;
+  --gd-line: rgb(243 221 198 / 19%);
+  --gd-grid: rgb(243 221 198 / 19%);
+  --gd-rim: rgb(255 236 212 / 31%);
+  --gd-edge-light: rgb(255 242 225 / 49%);
+  --gd-edge-shade: rgb(11 6 5 / 30%);
+  --gd-gloss: rgb(255 237 213 / 13%);
+  --gd-frame: rgb(42 31 29 / 52%);
+  --gd-rail: rgb(45 32 30 / 59%);
+  --gd-card: rgb(47 36 34 / 53%);
+  --gd-card-light: rgb(106 88 81 / 30%);
+  --gd-raised: rgb(80 67 61 / 82%);
+  --gd-inner: rgb(78 61 56 / 49%);
+  --gd-surface: #3b302c;
+  --gd-track: rgb(245 226 212 / 16%);
+  --gd-primary: #f3ddca;
+  --gd-primary-ink: #231a16;
+  --gd-pick: #f9eee0;
+  --gd-pick-ink: #241b17;
+  --gd-coral: #ff9177;
+  --gd-teal: #75dac0;
+  --gd-ochre: #f1be58;
+  --gd-graph-ink: #e7d9cd;
+  --gd-focus: #f9bf9b;
+  --gd-dark-shadow: 10 4 3;
+  background: #40322b;
+  color-scheme: dark;
+}
+
+.gd-app *, .gd-app *::before, .gd-app *::after { box-sizing: border-box; }
+.gd-app :where(button, input, select) { color: inherit; font: inherit; }
+.gd-app :where(button, a, input, select):focus-visible { outline: 2px solid var(--gd-focus); outline-offset: 3px; }
+.gd-app a { color: inherit; text-decoration: none; }
+.gd-app button { cursor: pointer; }
+.gd-app :where(h1, h2, h3, p, figure) { margin: 0; }
+.gd-app svg { flex: none; }
+.gd-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.gd-background, .gd-app::before {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+.gd-background {
+  object-fit: cover;
+  object-position: center 60%;
+  filter: sepia(.22) saturate(.78) brightness(.86);
+}
+.gd-app::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(116deg, rgb(73 48 37 / 35%), transparent 43%, rgb(162 101 63 / 24%) 76%, transparent 100%),
+    linear-gradient(0deg, rgb(53 33 25 / 34%), transparent 58%);
+}
+.gd-app[data-theme="dark"] .gd-background { filter: sepia(.15) saturate(.75) brightness(.61); }
+.gd-surround {
+  inline-size: min(calc(100% - 100px), 1380px);
+  margin-inline: auto;
+  padding-block: 24px 8px;
+}
+.gd-top, .gd-dock {
+  border: 1px solid var(--gd-rim);
+  background: linear-gradient(165deg, var(--gd-gloss), transparent 32% 73%, var(--gd-gloss)), var(--gd-rail);
+  box-shadow: inset 1px 1px 1px var(--gd-edge-light), inset -1px -1px 1px var(--gd-edge-shade),
+    inset 0 -2px 5px var(--gd-gloss), 0 7px 20px rgb(var(--gd-dark-shadow) / 17%);
+  backdrop-filter: blur(15px) saturate(1.35);
+  -webkit-backdrop-filter: blur(15px) saturate(1.35);
+}
+.gd-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 400px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-block-size: 60px;
+  border-radius: 999px;
+  padding: 6px 9px 6px 13px;
+}
+.gd-brand { display: flex; align-items: center; gap: 10px; min-inline-size: 0; padding-inline-start: 3px; }
+.gd-logo {
+  inline-size: 35px; block-size: 35px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--gd-pick); color: var(--gd-pick-ink);
+  box-shadow: inset 0 0 0 1px var(--gd-gloss), 0 2px 7px rgb(var(--gd-dark-shadow) / 12%);
+}
+.gd-logo svg { width: 22px; height: 22px; }
+.gd-brand strong { display: block; font-size: 12px; letter-spacing: .17em; line-height: 1.1; font-weight: 850; }
+.gd-brand small { display: block; margin-block-start: 3px; font-size: 10px; color: var(--gd-muted); }
+.gd-ask {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 43px;
+  max-inline-size: 100%;
+  border: 1px solid var(--gd-line);
+  border-radius: 999px;
+  background: var(--gd-inner);
+  box-shadow: inset 0 1px 0 var(--gd-gloss);
+  padding: 4px 13px 4px 9px;
+  text-align: start;
+}
+.gd-ask:hover, .gd-icon-button:hover { background: var(--gd-raised); }
+.gd-orb {
+  flex: none;
+  inline-size: 25px;
+  block-size: 25px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 32% 24%, #faf7fe 5%, #72ecf1 25%, transparent 58%),
+    radial-gradient(ellipse at 67% 54%, #e1b7f9, #815add 55%, #353467 79%);
+  box-shadow: inset 0 0 0 .75px rgb(246 245 255 / 75%), inset 0 -2px 5px #604db4, 0 0 0 3px rgb(91 70 115 / 13%), 0 2px 8px rgb(71 46 113 / 35%);
+}
+.gd-prompt {
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: 12px; font-weight: 750;
+  animation: gd-prompt-in .74s steps(28, end) both;
+}
+@keyframes gd-prompt-in { from { clip-path: inset(0 100% 0 0); } }
+.gd-ask-search { margin-inline-start: auto; width: 15px; height: 15px; color: var(--gd-muted); }
+.gd-top-actions { display: flex; justify-content: flex-end; gap: 6px; }
+.gd-icon-button {
+  position: relative; min-inline-size: 44px; min-block-size: 44px; display: inline-grid; place-items: center;
+  border-radius: 999px; border: 1px solid var(--gd-line); padding: 0; background: var(--gd-inner);
+}
+.gd-icon-button svg { width: 17px; height: 17px; stroke-width: 1.75; }
+.gd-notices { background: var(--gd-raised); }
+.gd-notices i {
+  position: absolute; block-size: 6px; inline-size: 6px; inset: 9px 9px auto auto; border-radius: 50%;
+  background: var(--gd-coral); box-shadow: 0 0 0 2px var(--gd-surface);
+}
+
+.gd-stage-wrap { position: relative; margin-block: 11px 0; }
+.gd-stage {
+  color: var(--gd-ink);
+  border: 1px solid var(--gd-rim);
+  border-radius: 34px;
+  background:
+    linear-gradient(148deg, var(--gd-gloss), transparent 19% 77%, color-mix(in srgb, var(--gd-gloss) 48%, transparent)),
+    var(--gd-frame);
+  box-shadow: inset 1px 1px 1px var(--gd-edge-light), inset -1px -1px 1px var(--gd-edge-shade),
+    inset 0 0 7px var(--gd-gloss),
+    0 1px 3px rgb(var(--gd-dark-shadow) / 17%), 0 22px 72px rgb(var(--gd-dark-shadow) / 22%);
+  backdrop-filter: blur(var(--gd-panel-frost, 12px)) saturate(1.24);
+  -webkit-backdrop-filter: blur(var(--gd-panel-frost, 12px)) saturate(1.24);
+}
+.gd-stage-scroll {
+  block-size: max(605px, min(865px, calc(100svh - 165px)));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gd-line) transparent;
+  border-radius: inherit;
+  padding: clamp(19px, 2.15vw, 35px) clamp(25px, 3.2vw, 49px) 41px;
+}
+.gd-view-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 22px;
+  margin-block-end: 19px;
+}
+.gd-view-head h1 {
+  font-size: clamp(29px, 3.35vw, 49px);
+  font-weight: 760;
+  line-height: 1.03;
+  letter-spacing: -.062em;
+}
+.gd-view-head p { color: var(--gd-muted); font-size: 13px; margin-block-start: 8px; }
+.gd-view-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.gd-period {
+  display: inline-flex; align-items: center; padding: 3px; border-radius: 999px;
+  border: 1px solid var(--gd-rim); background: var(--gd-inner);
+  box-shadow: inset 0 1px 0 var(--gd-gloss);
+}
+.gd-period button {
+  min-block-size: 35px; min-inline-size: 56px; border: 0; border-radius: 999px; background: transparent;
+  padding: 0 11px; font-size: 11px; font-weight: 750; white-space: nowrap;
+}
+.gd-period button[aria-pressed="true"] { background: var(--gd-primary); color: var(--gd-primary-ink); }
+.gd-period button[aria-pressed="false"]:hover { background: var(--gd-inner); }
+
+.gd-primary, .gd-secondary {
+  display: inline-flex; justify-content: center; align-items: center; gap: 7px;
+  min-block-size: 40px; padding: 7px 12px;
+  font-size: 11.5px; font-weight: 790; line-height: 1.2; border-radius: 999px;
+  border: 1px solid transparent;
+}
+.gd-primary { background: var(--gd-primary); color: var(--gd-primary-ink); }
+.gd-secondary { background: var(--gd-raised); border-color: var(--gd-rim); color: var(--gd-ink); }
+.gd-primary:hover { filter: brightness(1.17); }
+.gd-secondary:hover { background: var(--gd-surface); }
+.gd-primary svg, .gd-secondary svg { width: 14px; height: 14px; }
+.gd-export { white-space: nowrap; }
+.gd-content { min-inline-size: 0; }
+.gd-analytics, .gd-command-grid, .gd-command-side, .gd-summary, .gd-metric-grid, .gd-analytics-grid { display: grid; gap: 12px; }
+.gd-command-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1.05fr); align-items: stretch; }
+.gd-command-side { grid-column: 1; align-content: start; }
+.gd-command-grid > .gd-activity { grid-column: 2 / -1; }
+.gd-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 6px; }
+.gd-analytics-grid { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+.gd-metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.gd-panel, .gd-metric, .gd-summary {
+  min-inline-size: 0;
+  border: 1px solid var(--gd-rim);
+  border-radius: 20px;
+  background: linear-gradient(144deg, var(--gd-card-light), transparent 66%), var(--gd-card);
+  box-shadow: inset 0 1px 1px var(--gd-edge-light), inset 0 -1px 1px var(--gd-edge-shade), 0 6px 18px rgb(var(--gd-dark-shadow) / 9%);
+}
+.gd-summary { border-radius: 20px; background: var(--gd-inner); }
+.gd-summary .gd-metric { border-radius: 15px; }
+.gd-panel { padding: 15px 16px; }
+.gd-panel-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+  gap: 7px 12px; margin-block-end: 12px;
+}
+.gd-panel-head h2 { font-size: 14px; font-weight: 810; letter-spacing: -.024em; }
+.gd-panel-head p { font-size: 11px; color: var(--gd-muted); margin-block-start: 3px; }
+.gd-metric { display: flex; flex-direction: column; justify-content: space-between; min-block-size: 112px; padding: 11px 12px; }
+.gd-metric[data-tone="teal"] {
+  --gd-coral: #ffc8b8;
+  --gd-teal: #b8f1dd;
+  --gd-muted: #e4f5ef;
+  color: #fff;
+  border-color: rgb(196 248 231 / 55%);
+  background: radial-gradient(ellipse at 5% -20%, #3a9381, transparent 68%), linear-gradient(145deg, #1e7461, #08443a);
+  box-shadow: inset 0 1px 2px rgb(214 252 240 / 45%), 0 6px 14px rgb(19 78 64 / 17%);
+}
+.gd-metric-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; min-inline-size: 0; font-size: 11px; font-weight: 740; }
+.gd-metric-icon, .gd-list-icon {
+  display: grid; place-items: center; flex: none; color: inherit;
+  inline-size: 28px; block-size: 28px; border-radius: 10px;
+  background: var(--gd-inner); box-shadow: inset 0 1px 0 var(--gd-gloss);
+}
+.gd-metric-icon svg, .gd-list-icon svg { width: 14px; height: 14px; }
+.gd-metric[data-tone="teal"] .gd-metric-icon { background: rgb(235 255 247 / 16%); }
+.gd-metric-value { display: block; font-size: clamp(22px, 2.35vw, 35px); line-height: 1.05; margin-block: 3px 7px; letter-spacing: -.052em; font-weight: 815; }
+.gd-summary .gd-metric-value { font-size: clamp(20px, 2vw, 31px); }
+.gd-metric-caption, .gd-balance-change { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--gd-muted); font-size: 10px; font-weight: 680; }
+.gd-delta {
+  display: inline-flex; align-items: center; gap: 2px; color: var(--gd-teal); font-weight: 850;
+  border-radius: 6px; padding: 2px 4px;
+  background: color-mix(in srgb, var(--gd-teal) 12%, transparent);
+}
+.gd-delta[data-attention="true"] { color: var(--gd-coral); background: color-mix(in srgb, var(--gd-coral) 11%, transparent); }
+.gd-delta svg { width: 11px; height: 11px; stroke-width: 2.4; }
+
+.gd-balance .gd-panel-head { align-items: center; margin-block-end: 9px; }
+.gd-unit { border-radius: 6px; padding: 4px 6px; background: var(--gd-raised); font-size: 10px; font-weight: 810; }
+.gd-balance-number { font-size: clamp(28px, 3.85vw, 57px); font-weight: 820; letter-spacing: -.077em; line-height: 1.02; }
+.gd-balance-change { margin-block-start: 7px; }
+.gd-balance-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-block: 13px 12px; }
+.gd-streams { display: flex; border-radius: 12px; background: var(--gd-inner); padding: 8px 2px; }
+.gd-streams div { flex: 1; min-inline-size: 0; padding: 0 7px; }
+.gd-streams div + div { border-inline-start: 1px solid var(--gd-line); }
+.gd-streams span, .gd-streams strong { display: block; }
+.gd-streams span { font-size: 9px; color: var(--gd-muted); }
+.gd-streams strong { font-size: 11px; font-weight: 810; margin-block-start: 4px; }
+.gd-capacity .gd-panel-head, .gd-approvals .gd-panel-head { margin-block-end: 10px; }
+.gd-capacity-track, .gd-mix-track { display: block; height: 7px; border-radius: 999px; overflow: hidden; background: var(--gd-track); }
+.gd-capacity-track .gd-fill { display: block; block-size: 100%; border-radius: inherit; background: var(--gd-teal); transform-origin: left center; }
+.gd-capacity-label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; color: var(--gd-muted); font-size: 10px; margin-top: 8px; }
+.gd-capacity-label strong { color: var(--gd-ink); }
+.gd-approval-content { display: flex; align-items: center; gap: 9px; min-inline-size: 0; }
+.gd-approval-content .gd-list-icon { inline-size: 37px; block-size: 37px; color: var(--gd-teal); background: color-mix(in srgb, var(--gd-teal) 12%, var(--gd-inner)); }
+.gd-approval-content div { flex: 1; min-inline-size: 0; }
+.gd-approval-content strong, .gd-approval-content small { display: block; }
+.gd-approval-content strong { font-size: 12px; font-weight: 810; }
+.gd-approval-content small { margin-top: 4px; font-size: 10px; color: var(--gd-muted); }
+.gd-statement .gd-panel-head { margin-block-end: 8px; }
+
+.gd-table-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; max-inline-size: 100%; }
+.gd-search, .gd-filter {
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--gd-line); border-radius: 10px;
+  background: var(--gd-inner); min-block-size: 35px; padding: 0 8px;
+}
+.gd-search svg, .gd-filter svg { width: 13px; height: 13px; color: var(--gd-muted); }
+.gd-search input { width: 105px; flex: 1; min-inline-size: 0; border: 0; background: transparent; min-block-size: 33px; }
+.gd-search input::placeholder { color: var(--gd-muted); opacity: 1; }
+.gd-search input, .gd-filter select { font-size: 11px; }
+.gd-filter select { border: 0; background: transparent; padding: 5px 0; min-inline-size: 0; }
+.gd-filter select option { color: var(--gd-ink); background: var(--gd-surface); }
+.gd-search:focus-within, .gd-filter:focus-within { outline: 2px solid var(--gd-focus); }
+.gd-app .gd-search input:focus-visible, .gd-app .gd-filter select:focus-visible { outline: none; }
+.gd-table-scroll { max-inline-size: 100%; overflow: auto; scrollbar-width: thin; }
+.gd-table-scroll table { inline-size: 100%; border-spacing: 0; text-align: start; }
+.gd-table-scroll th, .gd-table-scroll td { padding: 9px 10px; text-align: start; }
+.gd-table-scroll th { background: var(--gd-inner); font-size: 10px; color: var(--gd-muted); font-weight: 800; }
+.gd-table-scroll th:first-child { border-radius: 8px 0 0 8px; }
+.gd-table-scroll th:last-child { border-radius: 0 8px 8px 0; }
+.gd-table-scroll td { white-space: nowrap; font-size: 11px; }
+.gd-table-scroll td:first-child { font-weight: 750; }
+.gd-table-scroll tr + tr td { border-top: 1px solid var(--gd-line); }
+.gd-status {
+  --gd-status-color: var(--gd-graph-ink);
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 6px; border-radius: 999px; font-size: 10px; font-weight: 790;
+  background: color-mix(in srgb, var(--gd-status-color) 11%, var(--gd-inner));
+  color: var(--gd-status-color); white-space: nowrap;
+}
+.gd-status[data-state="teal"] { --gd-status-color: var(--gd-teal); }
+.gd-status[data-state="coral"] { --gd-status-color: var(--gd-coral); }
+.gd-status i { inline-size: 5px; block-size: 5px; border-radius: 50%; background: currentColor; }
+.gd-empty { padding: 12px 3px; color: var(--gd-muted); font-size: 12px; }
+
+.gd-app [data-tone="ink"] { --gd-series: var(--gd-graph-ink); }
+.gd-app [data-tone="coral"] { --gd-series: var(--gd-coral); }
+.gd-app [data-tone="teal"] { --gd-series: var(--gd-teal); }
+.gd-app [data-tone="ochre"] { --gd-series: var(--gd-ochre); }
+.gd-legend { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--gd-muted); }
+.gd-legend span, .gd-device-list button span:first-child { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 740; }
+.gd-legend i, .gd-device-list button span:first-child i { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--gd-series); }
+.gd-stack-meta { display: flex; justify-content: space-between; align-items: center; height: 20px; gap: 4px; }
+.gd-chart-readout { font-size: 10px; font-weight: 830; white-space: nowrap; }
+.gd-stack-plot { display: grid; grid-template-columns: repeat(var(--gd-series-count), minmax(0, 1fr)); gap: 4px; block-size: 194px; margin-top: 5px; }
+.gd-command-chart .gd-stack-plot { block-size: 141px; }
+.gd-stack-column { display: flex; flex-direction: column; align-items: center; min-inline-size: 0; border: 0; border-radius: 8px; background: transparent; padding: 3px 0 0; }
+.gd-stack-column:is(:focus-visible, :hover, [aria-pressed="true"]) { background: var(--gd-inner); }
+.gd-stack-track { display: flex; justify-content: center; align-items: end; flex: 1; inline-size: 100%; border-bottom: 1px solid var(--gd-line); }
+.gd-stack-bar {
+  display: flex; flex-direction: column; transform-origin: center bottom;
+  inline-size: min(65%, 40px); min-inline-size: 6px; border-radius: 6px 6px 3px 3px; overflow: hidden;
+}
+.gd-stack-bar i { display: block; flex-basis: 0; background: var(--gd-series); min-block-size: 2px; }
+.gd-stack-bar i:first-child { background: repeating-linear-gradient(138deg, var(--gd-series) 0 4px, color-mix(in srgb, var(--gd-series) 76%, white) 4px 6px); }
+.gd-stack-label { font-size: 9px; color: var(--gd-muted); margin-top: 7px; white-space: nowrap; }
+.gd-revenue-main { display: grid; grid-template-columns: 38px minmax(0, 1fr); }
+.gd-chart-y { display: flex; flex-direction: column; justify-content: space-between; padding-block: 0; font-size: 10px; color: var(--gd-muted); }
+.gd-line-plot { position: relative; min-inline-size: 0; block-size: 208px; }
+.gd-line-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.gd-grid-line { stroke: var(--gd-grid); stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.gd-chart-path { fill: none; stroke: var(--gd-series); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.gd-line-cursor { stroke: var(--gd-muted); stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+.gd-chart-zones { position: absolute; inset: 0; display: flex; align-items: stretch; }
+.gd-chart-zones button { flex: 1; min-inline-size: 0; border: 0; background: transparent; padding: 0; border-radius: 2px; }
+.gd-line-tooltip {
+  pointer-events: none; position: absolute; top: 6px; left: clamp(70px, var(--gd-tooltip-x), calc(100% - 70px)); translate: -50% 0;
+  display: grid; gap: 2px; min-inline-size: 132px; padding: 7px 8px; background: var(--gd-surface);
+  border: 1px solid var(--gd-line); border-radius: 9px; font-size: 10px; box-shadow: 0 4px 10px rgb(var(--gd-dark-shadow) / 15%);
+}
+.gd-line-tooltip span { display: flex; justify-content: space-between; gap: 10px; }
+.gd-chart-axis { display: flex; justify-content: space-between; margin: 9px 0 0 38px; font-size: 9px; color: var(--gd-muted); }
+.gd-device { display: grid; gap: 8px; justify-items: stretch; }
+.gd-device-ring { position: relative; inline-size: min(100%, 150px); aspect-ratio: 1; justify-self: center; }
+.gd-device-ring svg { display: block; inline-size: 100%; block-size: 100%; }
+.gd-device-segment { stroke: var(--gd-series); transition: opacity .2s ease; }
+.gd-device-segment[data-muted="true"] { opacity: .29; }
+.gd-device-total { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; pointer-events: none; }
+.gd-device-total strong { font-size: 23px; line-height: 1.05; letter-spacing: -.05em; font-weight: 850; }
+.gd-device-total > span { font-size: 10px; margin-top: 5px; color: var(--gd-muted); }
+.gd-device-list { display: grid; gap: 2px; }
+.gd-device-list button {
+  display: grid; grid-template-columns: 66px minmax(0, 1fr) 34px; gap: 7px; align-items: center;
+  min-block-size: 32px; text-align: start; background: transparent; border: 0; border-radius: 8px; padding: 3px 6px;
+}
+.gd-device-list button:is(:hover, [aria-pressed="true"]) { background: var(--gd-inner); }
+.gd-device-list button strong { text-align: end; font-weight: 850; font-size: 11px; }
+.gd-mix-track { height: 4px; }
+.gd-mix-track .gd-fill { display: block; block-size: 100%; border-radius: inherit; background: var(--gd-series); transform-origin: left center; }
+
+.gd-lanes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.gd-lanes[data-filtered="true"] { grid-template-columns: minmax(0, 1fr); }
+.gd-lane { min-inline-size: 0; border: 1px solid var(--gd-line); background: var(--gd-inner); padding: 7px; border-radius: 14px; }
+.gd-lane header { display: flex; align-items: center; gap: 5px; padding: 3px 4px 8px; }
+.gd-lane header i { display: inline-grid; place-items: center; border-radius: 7px; width: 23px; height: 23px; color: var(--gd-series); background: color-mix(in srgb, var(--gd-series) 13%, transparent); }
+.gd-lane header svg { width: 13px; height: 13px; }
+.gd-lane header h3 { min-inline-size: 0; font-size: 11px; font-weight: 840; }
+.gd-lane header span { margin-inline-start: auto; color: var(--gd-muted); font-size: 10px; }
+.gd-work-item {
+  display: grid; gap: 5px; width: 100%; text-align: start; border-radius: 11px; padding: 9px;
+  border: 1px solid var(--gd-rim); background: var(--gd-card);
+  box-shadow: inset 0 1px 0 var(--gd-gloss);
+}
+.gd-work-item + .gd-work-item { margin-top: 6px; }
+.gd-work-item:hover { background: var(--gd-raised); }
+.gd-work-titlerow, .gd-work-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.gd-work-titlerow strong { font-size: 11.5px; font-weight: 820; }
+.gd-work-titlerow svg { width: 14px; height: 14px; }
+.gd-work-detail { font-size: 10.5px; line-height: 1.42; color: var(--gd-muted); }
+.gd-work-meta { font-size: 9.5px; font-weight: 750; margin-top: 2px; color: var(--gd-muted); }
+
+.gd-dock {
+  position: absolute; z-index: 3;
+  display: flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px;
+}
+.gd-dock-side { flex-direction: column; left: -24px; top: clamp(66px, 16vh, 153px); }
+.gd-dock-bottom { left: 50%; bottom: -24px; translate: -50% 0; }
+.gd-dock a {
+  z-index: 1; position: relative; display: flex; gap: 6px; justify-content: center; align-items: center;
+  min-inline-size: 44px; min-block-size: 44px; padding: 0 13px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+.gd-dock-side a { padding: 0; }
+.gd-dock a svg { width: 16px; height: 16px; stroke-width: 1.9; }
+.gd-dock a[aria-current="page"] { color: var(--gd-pick-ink); }
+.gd-dock a:not([aria-current="page"]):hover { background: var(--gd-inner); }
+.gd-dock-indicator {
+  position: absolute; inset: 0 auto auto 0; pointer-events: none; visibility: hidden;
+  border-radius: 999px; background: var(--gd-pick); box-shadow: inset 0 1px 0 white, 0 2px 7px rgb(var(--gd-dark-shadow) / 16%);
+}
+.gd-dock-indicator[data-ready="true"] { visibility: visible; transition: transform .36s cubic-bezier(.24, .89, .26, 1), width .36s cubic-bezier(.24, .89, .26, 1), height .36s cubic-bezier(.24, .89, .26, 1); }
+.gd-dock-side .gd-dock-text, .gd-dock-short { display: none; }
+.gd-dock-tip {
+  display: none; position: absolute; left: calc(100% + 7px); z-index: 1; pointer-events: none;
+  color: var(--gd-ink); background: var(--gd-surface); padding: 6px 9px; border: 1px solid var(--gd-rim);
+  border-radius: 7px; box-shadow: 0 3px 8px rgb(var(--gd-dark-shadow) / 17%);
+}
+.gd-dock-side a:is(:hover, :focus-visible) .gd-dock-tip { display: inline; }
+.gd-footer { padding: 33px 3px 1px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.gd-footer > * {
+  border-radius: 999px; padding: 5px 8px; color: var(--gd-ink); font-size: 10px; font-weight: 740;
+  background: var(--gd-raised); min-block-size: 24px; display: flex; align-items: center; gap: 4px;
+}
+.gd-footer a:hover { text-decoration: underline; }
+.gd-footer a svg { width: 10px; height: 10px; }
+
+.gd-dialog {
+  max-inline-size: min(calc(100% - 26px), 485px); inline-size: 100%;
+  border-radius: 23px; border: 1px solid var(--gd-rim); color: var(--gd-ink); padding: 0;
+  background: var(--gd-surface); box-shadow: 0 20px 80px rgb(var(--gd-dark-shadow) / 38%);
+}
+.gd-dialog::backdrop { background: rgb(30 21 17 / 43%); backdrop-filter: blur(5px); }
+.gd-dialog-inner { padding: 18px; }
+.gd-dialog-inner > header { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 13px; }
+.gd-dialog-inner h2 { font-size: 24px; font-weight: 830; letter-spacing: -.045em; }
+.gd-command-input { inline-size: 100%; padding-inline: 10px; margin-bottom: 8px; min-block-size: 44px; }
+.gd-command-input input { min-block-size: 42px; font-size: 14px; }
+.gd-quick-list { display: grid; gap: 5px; }
+.gd-quick-list button {
+  display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px;
+  text-align: start; border: 1px solid var(--gd-line); border-radius: 10px; background: var(--gd-inner);
+}
+.gd-quick-list button:hover { background: var(--gd-raised); }
+.gd-quick-list button svg { width: 16px; height: 16px; color: var(--gd-muted); }
+.gd-quick-list button div { flex: 1; }
+.gd-quick-list strong, .gd-quick-list small { display: block; }
+.gd-quick-list small { color: var(--gd-muted); margin-top: 2px; font-size: 11px; }
+.gd-work-dialog-description { margin: 12px 0; }
+.gd-work-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.gd-work-facts div { border: 1px solid var(--gd-line); border-radius: 9px; padding: 8px; }
+.gd-work-facts dt { font-size: 11px; color: var(--gd-muted); }
+.gd-work-facts dd { margin: 4px 0 0; font-weight: 790; }
+
+@media (max-width: 1060px) {
+  .gd-surround { inline-size: calc(100% - 74px); }
+  .gd-stage-scroll { padding-inline: 29px; }
+  .gd-command-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .gd-command-grid > .gd-command-chart { grid-column: 1; }
+  .gd-command-side { grid-column: 2; }
+  .gd-command-grid > .gd-activity { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .gd-surround { padding-top: 11px; padding-bottom: calc(73px + env(safe-area-inset-bottom)); inline-size: calc(100% - 24px); }
+  .gd-top { grid-template-columns: minmax(0, 1fr) auto; padding: 7px 9px; gap: 6px 12px; border-radius: 21px; }
+  .gd-brand { padding-inline-start: 3px; }
+  .gd-ask { grid-area: 2 / 1 / 3 / -1; min-block-size: 41px; }
+  .gd-top-actions { grid-area: 1 / 2; }
+  .gd-top-actions .gd-icon-button { width: 41px; min-inline-size: 41px; min-block-size: 41px; }
+  .gd-stage { border-radius: 23px; }
+  .gd-stage-scroll { block-size: auto; padding: 15px 13px 17px; overflow: visible; }
+  .gd-view-head { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .gd-view-head p { font-size: 12px; margin-top: 6px; }
+  .gd-view-actions { justify-content: flex-start; }
+  .gd-command-grid, .gd-analytics-grid { grid-template-columns: minmax(0, 1fr); }
+  .gd-command-side, .gd-command-grid > .gd-activity { grid-column: 1; }
+  .gd-metric-grid, .gd-lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gd-dock-side { display: none; }
+  .gd-dock-bottom { position: fixed; inset: auto 11px calc(9px + env(safe-area-inset-bottom)); translate: none; justify-content: space-between; }
+  .gd-dock-bottom a { flex: 1; flex-direction: column; gap: 2px; padding: 3px 5px; min-block-size: 47px; line-height: 1.2; font-size: 9.5px; }
+  .gd-dock-bottom a svg { width: 15px; height: 15px; }
+  .gd-dock-bottom .gd-dock-text { display: none; }
+  .gd-dock-bottom .gd-dock-short { display: inline; }
+  .gd-footer { padding-top: 9px; }
+  .gd-period button { min-block-size: 41px; }
+  .gd-primary, .gd-secondary { min-block-size: 44px; }
+}
+@media (max-width: 420px) {
+  .gd-panel { padding: 12px; }
+  .gd-metric { padding: 9px; }
+  .gd-summary { gap: 5px; padding: 5px; }
+  .gd-chart-axis span:nth-child(even) { visibility: hidden; }
+  .gd-chart-y { font-size: 9px; }
+  .gd-stack-label { font-size: 8px; }
+  .gd-lanes { grid-template-columns: 1fr; }
+  .gd-table-scroll table { min-inline-size: 278px; }
+  .gd-table-scroll th, .gd-table-scroll td { padding-inline: 6px; }
+  .gd-table-scroll td { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gd-app *, .gd-app *::before, .gd-app *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .gd-top, .gd-stage, .gd-dock, .gd-panel, .gd-metric, .gd-summary { background: var(--gd-surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .gd-metric[data-tone="teal"] { background: var(--gd-surface); color: var(--gd-ink); --gd-muted: var(--gd-ink); --gd-teal: var(--gd-ink); }
+}
+@media (forced-colors: active) {
+  .gd-app { --gd-ink: CanvasText; --gd-muted: CanvasText; --gd-focus: Highlight; --gd-coral: LinkText; --gd-teal: Highlight; --gd-graph-ink: CanvasText; --gd-surface: Canvas; }
+  .gd-app :is(.gd-metric, .gd-panel, .gd-lane, .gd-dock, button, .gd-stage) { border: 1px solid CanvasText; }
+  .gd-dock a[aria-current="page"] { border: 2px solid Highlight; }
+}
+`;
+
+const periods = ["7 days", "30 days", "90 days"] as const;
+type Period = typeof periods[number];
+
+const analytics = {
+  "7 days": {
+    revenue: 11600, orders: 319, visitors: 2184, refunds: 14, automation: 304, subscribers: 1847,
+    revenueChange: "+4.7%", orderChange: "+7.4%", visitorChange: "+5.2%", refundChange: "−8.0%",
+    axis: ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon"],
+    collected: [1.2, 1.5, 1.35, 1.9, 1.59, 1.72, 2.34],
+    costs: [.8, .92, .72, .85, 1.04, 1.01, .84],
+    desktop: [58, 63, 61, 57, 59, 64, 60],
+    devices: [54, 38, 8],
+  },
+  "30 days": {
+    revenue: 47200, orders: 1328, visitors: 8344, refunds: 56, automation: 1284, subscribers: 1847,
+    revenueChange: "+8.3%", orderChange: "+12.2%", visitorChange: "+9.0%", refundChange: "−3.4%",
+    axis: ["Oct 19", "Oct 24", "Oct 29", "Nov 3", "Nov 8", "Nov 13", "Nov 17"],
+    collected: [5.5, 6.4, 5.2, 7.6, 6.8, 7.1, 8.6],
+    costs: [4.3, 4.85, 4.52, 4.2, 5.85, 5.15, 5.5],
+    desktop: [66, 57, 64, 58, 60, 55, 61],
+    devices: [56, 36, 8],
+  },
+  "90 days": {
+    revenue: 126100, orders: 3728, visitors: 24132, refunds: 162, automation: 3562, subscribers: 1847,
+    revenueChange: "+13.4%", orderChange: "+17.5%", visitorChange: "+11.6%", refundChange: "−5.2%",
+    axis: ["Aug 20", "Sep 4", "Sep 19", "Oct 4", "Oct 19", "Nov 3", "Nov 17"],
+    collected: [13.7, 16.2, 15.4, 16.8, 18.6, 20.4, 25],
+    costs: [10.2, 11.2, 12.1, 11.16, 13.4, 13.1, 14.9],
+    desktop: [64, 62, 59, 53, 56, 63, 57],
+    devices: [58, 33, 9],
+  },
+} satisfies Record< Period, {
+  revenue: number; orders: number; visitors: number; refunds: number; automation: number; subscribers: number;
+  revenueChange: string; orderChange: string; visitorChange: string; refundChange: string;
+  axis: string[]; collected: number[]; costs: number[]; desktop: number[]; devices: number[];
+}>;
+
+const automationActivity = [
+  { label: "Tue", complete: 108, review: 10 },
+  { label: "Wed", complete: 176, review: 11 },
+  { label: "Thu", complete: 138, review: 14 },
+  { label: "Fri", complete: 213, review: 19 },
+  { label: "Sat", complete: 155, review: 12 },
+  { label: "Sun", complete: 161, review: 15 },
+  { label: "Mon", complete: 238, review: 14 },
+];
+
+type WorkStatus = "Needs review" | "Scheduled" | "Running" | "Exceptions";
+const workStatuses: WorkStatus[] = ["Needs review", "Scheduled", "Running", "Exceptions"];
+
+type WorkItem = {
+  id: string;
+  name: string;
+  description: string;
+  tool: string;
+  owner: string;
+  status: WorkStatus;
+  timestamp: string;
+};
+
+const initialWork: WorkItem[] = [
+  { id: "OP-241", name: "Refund approval", description: "A refund exception is ready for the owner to review.", tool: "Stripe", owner: "Finance", status: "Needs review", timestamp: "10:42" },
+  { id: "OP-238", name: "Send cap review", description: "Review the first batch size for the renewal campaign.", tool: "HubSpot", owner: "Marketing", status: "Needs review", timestamp: "10:16" },
+  { id: "OP-235", name: "Inventory check", description: "Review 23 low-stock items for the next supplier order.", tool: "Shopify", owner: "Operations", status: "Scheduled", timestamp: "15:00" },
+  { id: "OP-234", name: "Executive summary", description: "Compile revenue, customer support and campaign performance.", tool: "Reports", owner: "Analytics", status: "Scheduled", timestamp: "Fri 09:00" },
+  { id: "OP-232", name: "Sync 142 orders", description: "Update CRM and fulfillment records with validated orders.", tool: "Shopify", owner: "Operations", status: "Running", timestamp: "09:52" },
+  { id: "OP-229", name: "Lead enrichment", description: "Match recent support requests to the sales pipeline.", tool: "HubSpot", owner: "Sales", status: "Running", timestamp: "09:23" },
+  { id: "OP-227", name: "Duplicate account", description: "Two CRM entries share a billing address. Updates are on hold.", tool: "Salesforce", owner: "Operations", status: "Exceptions", timestamp: "09:06" },
+  { id: "OP-223", name: "Calendar access", description: "The scheduling connector needs an owner to restore write access.", tool: "Google", owner: "Marketing", status: "Exceptions", timestamp: "08:41" },
+];
+
+const recentActivity = [
+  { id: "ACT-108", event: "Order records validated", source: "Shopify", status: "Complete", time: "10:38" },
+  { id: "ACT-107", event: "Refund sent to review", source: "Stripe", status: "Needs review", time: "10:24" },
+  { id: "ACT-106", event: "Renewal sequence scheduled", source: "HubSpot", status: "Scheduled", time: "10:07" },
+  { id: "ACT-105", event: "Support digest delivered", source: "Reports", status: "Complete", time: "09:51" },
+  { id: "ACT-104", event: "Account match paused", source: "Salesforce", status: "Exceptions", time: "09:06" },
+] as const;
+
+const number = new Intl.NumberFormat("en-US");
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format;
+const usdCompact = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }).format;
+
+type ChartTone = "coral" | "ink" | "teal" | "ochre";
+type CountFormat = "number" | "usd" | "compact" | "percent";
+
+const formatCount: Record< CountFormat, (value: number) => string> = {
+  number: value => number.format(Math.round(value)),
+  usd,
+  compact: usdCompact,
+  percent: value => `${value.toFixed(1)}%`,
+};
+
+function Counter({ value, format = "number" }: { value: number; format?: CountFormat }) {
+  const text = formatCount[format](value);
+  return <>
+    <span data-gd-count={value} data-format={format} aria-hidden="true">{text}</span>
+    <span className="gd-sr">{text}</span>
+  </>;
+}
+
+function Legend({ entries }: { entries: { label: string; tone: ChartTone }[] }) {
+  return <div className="gd-legend">{entries.map(({ label, tone }) => (
+    <span key={label}><i data-tone={tone} aria-hidden="true" />{label}</span>
+  ))}</div>;
+}
+
+type Stack = { label: string; lower: number; upper: number };
+
+function StackChart({ items, labels, tones, format, title }: {
+  items: Stack[];
+  labels: [string, string];
+  tones: [ChartTone, ChartTone];
+  format: (value: number) => string;
+  title: string;
+}) {
+  const [active, setActive] = useState< number | null>(null);
+  const max = Math.max(1, ...items.map(item => item.lower + item.upper)) * 1.11;
+  const selected = active === null ? undefined : items[active];
+
+  return <figure className="gd-stack" aria-label={title}>
+    <div className="gd-stack-meta">
+      <Legend entries={labels.map((label, index) => ({ label, tone: tones[index] }))} />
+      {selected && <span className="gd-chart-readout">{selected.label} · {format(selected.lower + selected.upper)}</span>}
+    </div>
+    <div className="gd-stack-plot" style={{ "--gd-series-count": items.length } as CSSProperties} onMouseLeave={() => setActive(null)}>
+      {items.map((item, index) => (
+        <button type="button" className="gd-stack-column" key={item.label}
+          aria-label={`${item.label}: ${format(item.lower)} ${labels[0]}, ${format(item.upper)} ${labels[1]}`}
+          aria-pressed={active === index}
+          onFocus={() => setActive(index)} onBlur={() => setActive(null)}
+          onMouseEnter={() => setActive(index)} onClick={() => setActive(index)}>
+          <span className="gd-stack-track" aria-hidden="true">
+            <span className="gd-stack-bar" style={{ height: `${(item.lower + item.upper) / max * 100}%` }}>
+              <i data-tone={tones[1]} style={{ flexGrow: item.upper }} />
+              <i data-tone={tones[0]} style={{ flexGrow: item.lower }} />
+            </span>
+          </span>
+          <span className="gd-stack-label" aria-hidden="true">{item.label}</span>
+        </button>
+      ))}
+    </div>
+  </figure>;
+}
+
+type Point = [number, number];
+
+function curve(points: Point[]) {
+  return points.reduce((path, [x, y], index) => {
+    if (index === 0) return `M ${x} ${y}`;
+    const [previousX, previousY] = points[index - 1];
+    const midpoint = (x + previousX) / 2;
+    return `${path} C ${midpoint} ${previousY}, ${midpoint} ${y}, ${x} ${y}`;
+  }, "");
+}
+
+function RevenueChart({ labels, revenue, costs }: { labels: string[]; revenue: number[]; costs: number[] }) {
+  const fillId = `revenue-fill-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const [active, setActive] = useState< number | null>(null);
+  const plotHeight = 204;
+  const width = 600;
+  const max = Math.ceil(Math.max(...revenue, ...costs) * 1.14 / 2.5) * 2.5;
+  const points = (values: number[]): Point[] => values.map((value, index) => [
+    index * width / Math.max(1, values.length - 1),
+    plotHeight - value / max * plotHeight,
+  ]);
+  const revenuePoints = points(revenue);
+  const costPoints = points(costs);
+  const revenueLine = curve(revenuePoints);
+  const last = (revenuePoints.length - 1) * width / Math.max(1, revenuePoints.length - 1);
+  const point = active === null ? undefined : revenuePoints[active];
+  const costPoint = active === null ? undefined : costPoints[active];
+  const ticks = [max, max * .75, max * .5, max * .25, 0];
+
+  return <figure className="gd-revenue-chart" aria-label="Revenue and operating costs by date">
+    <div className="gd-revenue-main">
+      <div className="gd-chart-y" aria-hidden="true">{ticks.map(value => <span key={value}>{value === 0 ? "0" : `$${Number(value.toFixed(1))}k`}</span>)}</div>
+      <div className="gd-line-plot" onMouseLeave={() => setActive(null)}>
+        <svg viewBox={`0 0 ${width} ${plotHeight}`} preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id={fillId} x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop offset="0" stopColor="var(--gd-coral)" stopOpacity=".30" />
+              <stop offset="1" stopColor="var(--gd-coral)" stopOpacity=".025" />
+            </linearGradient>
+          </defs>
+          {ticks.map((tick, index) => <line className="gd-grid-line" key={tick} x1="0" x2={width} y1={plotHeight * index / 4} y2={plotHeight * index / 4} />)}
+          <g className="gd-line-reveal">
+            <path d={`${revenueLine} L ${last} ${plotHeight} H 0 Z`} fill={`url(#${fillId})`} />
+            <path className="gd-chart-path" data-tone="coral" d={revenueLine} />
+            <path className="gd-chart-path" data-tone="ink" d={curve(costPoints)} />
+          </g>
+          {point && costPoint && <g>
+            <line className="gd-line-cursor" x1={point[0]} x2={point[0]} y1="0" y2={plotHeight} />
+            <circle cx={point[0]} cy={point[1]} r="4" fill="var(--gd-coral)" />
+            <circle cx={costPoint[0]} cy={costPoint[1]} r="4" fill="var(--gd-graph-ink)" />
+          </g>}
+        </svg>
+        <div className="gd-chart-zones">
+          {labels.map((label, index) => <button type="button" key={label}
+            aria-label={`${label}, revenue ${usd(revenue[index] * 1000)}, operating costs ${usd(costs[index] * 1000)}`}
+            aria-pressed={active === index}
+            onFocus={() => setActive(index)} onBlur={() => setActive(null)}
+            onMouseEnter={() => setActive(index)} onClick={() => setActive(index)} />)}
+        </div>
+        {active !== null && <div className="gd-line-tooltip" style={{ "--gd-tooltip-x": `${active / (labels.length - 1) * 100}%` } as CSSProperties}>
+          <strong>{labels[active]}</strong>
+          <span>Revenue <b>{usd(revenue[active] * 1000)}</b></span>
+          <span>Costs <b>{usd(costs[active] * 1000)}</b></span>
+        </div>}
+      </div>
+    </div>
+    <div className="gd-chart-axis" aria-hidden="true">{labels.map(label => <span key={label}>{label}</span>)}</div>
+  </figure>;
+}
+
+const deviceLabels = ["Desktop", "Mobile", "Tablet"];
+const deviceTones: ChartTone[] = ["coral", "ink", "teal"];
+
+function DeviceChart({ mix, visitors }: { mix: number[]; visitors: number }) {
+  const maskId = `gd-ring-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const [active, setActive] = useState< number | null>(null);
+  return <div className="gd-device" aria-label="Visitors by device">
+    <div className="gd-device-ring">
+      <svg viewBox="0 0 124 124" aria-hidden="true">
+        <defs>
+          <mask id={maskId}>
+            <circle className="gd-donut-draw" cx="62" cy="62" r="47" fill="none" stroke="white" strokeWidth="15"
+              pathLength="100" strokeDasharray="100 0" transform="rotate(-90 62 62)" />
+          </mask>
+        </defs>
+        <circle cx="62" cy="62" r="47" fill="none" stroke="var(--gd-track)" strokeWidth="14" />
+        <g mask={`url(#${maskId})`} transform="rotate(-90 62 62)">
+          {mix.map((ratio, index) => <circle key={deviceLabels[index]} cx="62" cy="62" r="47" pathLength="100"
+            fill="none" strokeWidth="14" data-tone={deviceTones[index]} className="gd-device-segment"
+            data-muted={active !== null && index !== active}
+            strokeDasharray={`${Math.max(0, ratio - 1.1)} 100`}
+            strokeDashoffset={-mix.slice(0, index).reduce((sum, value) => sum + value, 0)} />)}
+        </g>
+      </svg>
+      <div className="gd-device-total">
+        <strong>{active === null ? <Counter value={visitors} /> : number.format(Math.round(visitors * mix[active] / 100))}</strong>
+        <span>{active === null ? "Visitors" : deviceLabels[active]}</span>
+      </div>
+    </div>
+    <div className="gd-device-list">
+      {mix.map((ratio, index) => (
+        <button type="button" key={deviceLabels[index]} aria-pressed={active === index}
+          aria-label={`${deviceLabels[index]}, ${ratio}% of visitors`}
+          onClick={() => setActive(active === index ? null : index)}>
+          <span><i data-tone={deviceTones[index]} aria-hidden="true" />{deviceLabels[index]}</span>
+          <span className="gd-mix-track" aria-hidden="true"><i className="gd-fill" data-tone={deviceTones[index]} style={{ width: `${ratio}%` }} /></span>
+          <strong>{ratio}%</strong>
+        </button>
+      ))}
+    </div>
+  </div>;
+}
+
+function Panel({ title, subtitle, action, className = "", children }: {
+  title: string;
+  subtitle?: string;
+  action?: ReactNode;
+  className?: string;
+  children: ReactNode;
+}) {
+  return <section className={`gd-panel ${className}`} data-gd-enter>
+    <header className="gd-panel-head">
+      <div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>
+      {action}
+    </header>
+    {children}
+  </section>;
+}
+
+type View = "command" | "trends" | "metrics" | "operations";
+
+type MetricProps = {
+  title: string;
+  icon: ReactNode;
+  value: number;
+  format?: CountFormat;
+  change?: string;
+  detail?: string;
+  tone?: "teal" | "coral";
+};
+
+function Metric({ title, icon, value, format, change, detail, tone }: MetricProps) {
+  return <article className="gd-metric" data-tone={tone} data-gd-enter>
+    <div className="gd-metric-head"><span>{title}</span><span className="gd-metric-icon" aria-hidden="true">{icon}</span></div>
+    <strong className="gd-metric-value"><Counter value={value} format={format} /></strong>
+    <div className="gd-metric-caption">
+      {change && <span className="gd-delta" data-attention={tone === "coral"}>
+        {change.startsWith("−") ? <ArrowDownRight aria-hidden="true" /> : <ArrowUpRight aria-hidden="true" />}{change}
+      </span>}
+      <span>{detail ?? "vs prior period"}</span>
+    </div>
+  </article>;
+}
+
+function Badge({ status }: { status: string }) {
+  const color = status === "Complete" || status === "Running" ? "teal"
+    : status === "Needs review" || status === "Exceptions" ? "coral" : "ink";
+  return <span className="gd-status" data-state={color}><i aria-hidden="true" />{status}</span>;
+}
+
+function Activity() {
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState("All statuses");
+  const show = recentActivity.filter(item => [item.event, item.source, item.status].join(" ").toLowerCase().includes(query.trim().toLowerCase())
+    && (status === "All statuses" || item.status === status));
+
+  return <Panel title="Recent activity" className="gd-activity" action={
+    <div className="gd-table-tools">
+      <label className="gd-search"><Search aria-hidden="true" /><input type="search" placeholder="Search activity" aria-label="Search activity" value={query} onChange={event => setQuery(event.target.value)} /></label>
+      <label className="gd-filter"><Filter aria-hidden="true" /><select aria-label="Filter activity" value={status} onChange={event => setStatus(event.target.value)}>
+        {["All statuses", "Complete", "Needs review", "Scheduled", "Exceptions"].map(item => <option key={item}>{item}</option>)}
+      </select></label>
+    </div>
+  }>
+    <div className="gd-table-scroll">
+      <table><thead><tr><th scope="col">Activity</th><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Time</th></tr></thead>
+        <tbody>{show.map(item => <tr key={item.id}><td>{item.event}</td><td>{item.source}</td><td><Badge status={item.status} /></td><td>{item.time}</td></tr>)}</tbody>
+      </table>
+    </div>
+    {show.length === 0 && <p className="gd-empty" role="status">No matching activity.</p>}
+  </Panel>;
+}
+
+function CommandView({ period, open }: { period: Period; open: (view: View) => void }) {
+  const stats = analytics[period];
+  const streams = [{ label: "Subscriptions", ratio: .686 }, { label: "Services", ratio: .208 }, { label: "Add-ons", ratio: .106 }];
+  const sources = streams.map(({ label, ratio }) => ({ label, value: Math.round(stats.revenue * ratio) }));
+  return <div className="gd-command-grid">
+    <Panel title="Total revenue" className="gd-balance" action={<span className="gd-unit">USD</span>}>
+      <div className="gd-balance-number"><Counter value={stats.revenue} format="usd" /></div>
+      <div className="gd-balance-change"><span className="gd-delta"><ArrowUpRight aria-hidden="true" />{stats.revenueChange}</span><span>vs prior period</span></div>
+      <div className="gd-balance-actions">
+        <button type="button" className="gd-primary" onClick={() => open("trends")}>View trends <ArrowUpRight aria-hidden="true" /></button>
+        <button type="button" className="gd-secondary" onClick={() => open("metrics")}>View metrics <ArrowRight aria-hidden="true" /></button>
+      </div>
+      <div className="gd-streams" aria-label="Revenue sources">{sources.map(item => (
+        <div key={item.label}><span>{item.label}</span><strong>{usd(item.value)}</strong></div>
+      ))}</div>
+    </Panel>
+    <div className="gd-summary">
+      <Metric title="Automations run" icon={<Zap />} value={stats.automation} change="+9.6%" tone="teal" />
+      <Metric title="Subscribers" icon={<Users />} value={stats.subscribers} change="+124" detail="this month" />
+      <Metric title="Churn rate" icon={<ArrowDownRight />} value={4.2} format="percent" change="+0.6%" tone="coral" />
+      <Metric title="Open tickets" icon={<ListChecks />} value={12} detail="9 resolved today" />
+    </div>
+    <Panel title="Automation activity" subtitle="Completed and sent to review · last 7 days" className="gd-command-chart">
+      <StackChart items={automationActivity.map(item => ({ label: item.label, lower: item.complete, upper: item.review }))}
+        labels={["Complete", "Review"]} tones={["ink", "teal"]} format={number.format} title="Automation runs by day" />
+    </Panel>
+    <div className="gd-command-side">
+      <Panel title="Automation capacity" className="gd-capacity">
+        <div className="gd-capacity-track" role="meter" aria-label="Monthly automation capacity" aria-valuenow={1284} aria-valuemin={0} aria-valuemax={2200}>
+          <span className="gd-fill" style={{ width: `${1284 / 2200 * 100}%` }} />
+        </div>
+        <div className="gd-capacity-label"><span><strong>1,284</strong> used</span><span>2,200 monthly runs</span></div>
+      </Panel>
+      <Panel title="Approvals" subtitle="Decisions that need an owner" className="gd-approvals">
+        <div className="gd-approval-content"><span className="gd-list-icon"><ShieldCheck aria-hidden="true" /></span>
+          <div><strong>Owner review</strong><small>Refunds and renewal campaigns</small></div>
+          <button type="button" className="gd-icon-button" aria-label="Open Premium Operations" onClick={() => open("operations")}><ArrowUpRight aria-hidden="true" /></button></div>
+      </Panel>
+    </div>
+    <Activity />
+  </div>;
+}
+
+function AnalyticsMetrics({ period, trend }: { period: Period; trend?: boolean }) {
+  const stats = analytics[period];
+  const costTotal = Math.round(stats.costs.reduce((total, cost) => total + cost, 0) * 1000);
+  const margin = (stats.revenue - costTotal) / stats.revenue * 100;
+  return <div className="gd-metric-grid">
+    <Metric title="Revenue" icon={<CircleDollarSign />} value={stats.revenue} format="compact" change={stats.revenueChange} tone="teal" />
+    {trend ? <>
+      <Metric title="Operating costs" icon={<ArrowDownRight />} value={costTotal} format="compact" detail="in this period" />
+      <Metric title="Net revenue" icon={<Box />} value={stats.revenue - costTotal} format="compact" detail="after operating costs" />
+      <Metric title="Operating margin" icon={<CircleDollarSign />} value={margin} format="percent" detail="of revenue" />
+    </> : <>
+      <Metric title="Orders" icon={<ShoppingBag />} value={stats.orders} change={stats.orderChange} />
+      <Metric title="Visitors" icon={<Eye />} value={stats.visitors} change={stats.visitorChange} />
+      <Metric title="Refunds" icon={<ArrowDownRight />} value={stats.refunds} change={stats.refundChange} />
+    </>}
+  </div>;
+}
+
+function AnalyticsView({ period, type, download }: {
+  period: Period;
+  type: "trends" | "metrics";
+  download: () => void;
+}) {
+  const stats = analytics[period];
+  const trend = type === "trends";
+  return <div className="gd-analytics">
+    <AnalyticsMetrics period={period} trend={trend} />
+    <div className="gd-analytics-grid">
+      <Panel title={trend ? "Revenue vs operating costs" : "Revenue by device"}
+        subtitle={trend ? "Compare revenue and costs across the selected period" : "Desktop and mobile revenue across the selected period"}
+        action={trend && <Legend entries={[{ label: "Revenue", tone: "coral" }, { label: "Costs", tone: "ink" }]} />}>
+        {trend ? <RevenueChart labels={stats.axis} revenue={stats.collected} costs={stats.costs} />
+          : <StackChart title="Revenue by device and date" labels={["Desktop", "Mobile"]} tones={["ink", "coral"]} format={usd}
+            items={stats.axis.map((label, index) => {
+              const sum = stats.collected[index] * 1000;
+              const lower = Math.round(sum * stats.desktop[index] / 100);
+              return { label, lower, upper: sum - lower };
+            })} />}
+      </Panel>
+      <Panel title="Traffic by device" className="gd-device-panel">
+        <DeviceChart mix={stats.devices} visitors={stats.visitors} />
+      </Panel>
+    </div>
+    {trend ? <Panel title="Reporting snapshot" className="gd-statement">
+      <div className="gd-approval-content"><span className="gd-list-icon"><Clock3 aria-hidden="true" /></span>
+        <div><strong>Revenue and operating costs</strong><small>{period} · {stats.axis[0]} to {stats.axis.at(-1)}</small></div>
+        <button type="button" className="gd-icon-button" aria-label="Download revenue and expense CSV" onClick={download}><Download aria-hidden="true" /></button>
+      </div>
+    </Panel> : <Activity />}
+  </div>;
+}
+
+const statusStyle: Record< WorkStatus, { icon: ReactNode; tone: "teal" | "coral" | "ochre" | "ink" }> = {
+  "Needs review": { icon: <ListChecks />, tone: "coral" },
+  "Scheduled": { icon: <Clock3 />, tone: "ochre" },
+  "Running": { icon: <Zap />, tone: "teal" },
+  "Exceptions": { icon: <TriangleAlert />, tone: "ink" },
+};
+
+function OperationsView({ work, inspect }: { work: WorkItem[]; inspect: (item: WorkItem) => void }) {
+  const [filter, setFilter] = useState< WorkStatus | "All lanes">("All lanes");
+  const review = work.filter(item => item.status === "Needs review").length;
+  const tools = new Set(work.map(item => item.tool)).size;
+  const lanes = filter === "All lanes" ? workStatuses : [filter];
+  return <div className="gd-analytics">
+    <div className="gd-metric-grid">
+      <Metric title="Revenue at work" icon={<CircleDollarSign />} value={126100} format="compact" detail="last 90 days" tone="teal" />
+      <Metric title="Active work items" icon={<Zap />} value={work.length} detail="in the operations queue" />
+      <Metric title="Needs approval" icon={<ListChecks />} value={review} detail="waiting for an owner" />
+      <Metric title="Connected systems" icon={<ShieldCheck />} value={tools} detail="represented in the queue" />
+    </div>
+    <Panel title="Active work board" subtitle="Track queued actions, approvals, and connector exceptions."
+      className="gd-board" action={<label className="gd-filter"><Filter aria-hidden="true" />
+        <select aria-label="Filter operations lanes" value={filter} onChange={event => setFilter(event.target.value as WorkStatus | "All lanes")}>
+          {["All lanes", ...workStatuses].map(status => <option key={status}>{status}</option>)}
+        </select></label>}>
+      <div className="gd-lanes" data-filtered={filter !== "All lanes"}>
+        {lanes.map(lane => {
+          const items = work.filter(item => item.status === lane);
+          return <section className="gd-lane" key={lane} aria-label={lane}>
+            <header><i data-tone={statusStyle[lane].tone} aria-hidden="true">{statusStyle[lane].icon}</i><h3>{lane}</h3><span>{items.length}</span></header>
+            {items.map(item => <button className="gd-work-item" type="button" onClick={() => inspect(item)} key={item.id}>
+              <span className="gd-work-titlerow"><strong>{item.name}</strong><Ellipsis aria-hidden="true" /></span>
+              <span className="gd-work-detail">{item.description}</span>
+              <span className="gd-work-meta"><span>{item.tool}</span><span>{item.timestamp}</span></span>
+            </button>)}
+            {items.length === 0 && <p className="gd-empty">Queue clear.</p>}
+          </section>;
+        })}
+      </div>
+    </Panel>
+  </div>;
+}
+
+function useNavigationReducedMotion(motion: boolean) {
+  const [reduced, setReduced] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(media.matches);
+    media.addEventListener("change", update);
+    update();
+    return () => media.removeEventListener("change", update);
+  }, []);
+  return reduced || !motion;
+}
+
+gsap.registerPlugin(useGSAP);
+
+const views = [
+  { id: "command", label: "Command Center", short: "Command", icon: LayoutDashboard, description: "Revenue, automations, and what needs your attention.", prompt: "Show me what needs attention." },
+  { id: "trends", label: "Trends", short: "Trends", icon: TrendingUp, description: "Compare operating costs and revenue over time.", prompt: "How is revenue trending this month?" },
+  { id: "metrics", label: "Metrics", short: "Metrics", icon: BarChart3, description: "Track orders, traffic, and device performance.", prompt: "Show me traffic by device." },
+  { id: "operations", label: "Premium Operations", short: "Operations", icon: BriefcaseBusiness, description: "Manage approvals, schedules, and exceptions across systems.", prompt: "Which actions are waiting for review?" },
+] as const;
+
+const routeOrder: View[] = views.map(view => view.id);
+
+function routeFromHash(): View {
+  if (typeof location === "undefined") return "command";
+  const id = location.hash.slice(1);
+  return routeOrder.find(view => view === id) ?? "command";
+}
+
+function saveCsv(filename: string, rows: (string | number)[][]) {
+  const csv = rows.map(row => row.map(cell => `"${String(cell).replaceAll('"', '""')}"`).join(",")).join("\r
+");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+function Dock({ active, side = false, select }: {
+  active: View;
+  side?: boolean;
+  select: (view: View) => void;
+}) {
+  const nav = useRef< HTMLElement>(null);
+  const marker = useRef< HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const container = nav.current;
+    const indicator = marker.current;
+    if (!container || !indicator) return;
+    const adjust = () => {
+      const current = container.querySelector< HTMLElement>('[aria-current="page"]');
+      if (!current) return;
+      indicator.style.width = `${current.offsetWidth}px`;
+      indicator.style.height = `${current.offsetHeight}px`;
+      indicator.style.transform = `translate(${current.offsetLeft}px, ${current.offsetTop}px)`;
+      indicator.dataset.ready = "true";
+    };
+    const observer = new ResizeObserver(adjust);
+    observer.observe(container);
+    container.querySelectorAll("a").forEach(link => observer.observe(link));
+    adjust();
+    return () => observer.disconnect();
+  }, [active]);
+
+  const onSelect = (event: MouseEvent< HTMLAnchorElement>, id: View) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    select(id);
+  };
+
+  return <nav ref={nav} className={side ? "gd-dock gd-dock-side" : "gd-dock gd-dock-bottom"}
+    aria-label={side ? "Workspace shortcuts" : "Workspace views"}>
+    <span ref={marker} className="gd-dock-indicator" aria-hidden="true" />
+    {views.map(({ id, label, short, icon: Icon }) => (
+      <a href={`#${id}`} key={id} aria-label={label} aria-current={active === id ? "page" : undefined} onClick={event => onSelect(event, id)}>
+        <Icon aria-hidden="true" />
+        <span className="gd-dock-text" aria-hidden="true">{label}</span>
+        <span className="gd-dock-short" aria-hidden="true">{short}</span>
+        {side && <span className="gd-dock-tip" aria-hidden="true">{label}</span>}
+      </a>
+    ))}
+  </nav>;
+}
+
+function Dialog({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
+  const ref = useRef< HTMLDialogElement>(null);
+  const label = useId();
+  useEffect(() => {
+    const dialog = ref.current;
+    dialog?.showModal();
+    dialog?.querySelector("input")?.focus();
+  }, []);
+  return <dialog className="gd-dialog" ref={ref} aria-labelledby={label} onClose={close}
+    onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+    <section className="gd-dialog-inner">
+      <header><h2 id={label}>{title}</h2><button type="button" className="gd-icon-button" aria-label="Close dialog" onClick={() => ref.current?.close()}><X aria-hidden="true" /></button></header>
+      {children}
+    </section>
+  </dialog>;
+}
+
+function QuickActions({ workspaceName, select, close }: { workspaceName: string; select: (view: View) => void; close: () => void }) {
+  const [query, setQuery] = useState("");
+  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const results = views.filter(view => terms.every(term =>
+    `${view.label} ${view.description} ${view.prompt}`.toLowerCase().includes(term)));
+  return <Dialog title={"Search " + workspaceName} close={close}>
+    <label className="gd-search gd-command-input"><Search aria-hidden="true" />
+      <input type="search" aria-label="Find a dashboard view" placeholder="Find a view or report" value={query} onChange={event => setQuery(event.target.value)} />
+    </label>
+    <div className="gd-quick-list">
+      {results.map(({ label, id, description, icon: Icon }) => <button key={id} type="button" onClick={() => { close(); select(id); }}>
+        <Icon aria-hidden="true" /><div><strong>{label}</strong><small>{description}</small></div><ChevronRight aria-hidden="true" />
+      </button>)}
+      {results.length === 0 && <p className="gd-empty" role="status">No matching views.</p>}
+    </div>
+  </Dialog>;
+}
+
+type Modal = "search" | "notifications" | { itemId: string } | null;
+
+function GlassyDashboard({
+  backgroundImage = studioPhoto,
+  backgroundCredit = backgroundImage === studioPhoto ? { label: "Photo by GoodLifeConstruction", href: "https://unsplash.com/photos/e0oJLc5FYsg" } : undefined,
+  workspaceName = "ATLAS",
+  panelFrost = 12,
+  initialTheme = "light",
+}: GlassyDashboardProps = {}) {
+  const [view, setView] = useState< View>(routeFromHash);
+  const [active, setActive] = useState(view);
+  const [period, setPeriod] = useState< Period>("30 days");
+  const [theme, setTheme] = useState(initialTheme);
+  useEffect(() => setTheme(initialTheme), [initialTheme]);
+  const [modal, setModal] = useState< Modal>(null);
+  const [work, setWork] = useState(initialWork);
+  const [readNotices, setReadNotices] = useState(false);
+  const root = useRef< HTMLDivElement>(null);
+  const scrollArea = useRef< HTMLDivElement>(null);
+  const content = useRef< HTMLDivElement>(null);
+  const pending = useRef< View>(view);
+  const exit = useRef< gsap.core.Tween | null>(null);
+  const reduced = useNavigationReducedMotion(true);
+  const { contextSafe } = useGSAP({ scope: root });
+
+  const changeView = contextSafe((next: View) => {
+    if (pending.current === next) return;
+    pending.current = next;
+    setActive(next);
+    exit.current?.kill();
+    if (reduced || !content.current) {
+      setView(next);
+      return;
+    }
+    if (next === view) {
+      exit.current = gsap.to(content.current, { opacity: 1, filter: "blur(0px)", duration: .18, clearProps: "opacity,filter" });
+      return;
+    }
+    exit.current = gsap.to(content.current, { opacity: 0, filter: "blur(8px)", duration: .14, ease: "power1.in", onComplete: () => setView(next) });
+  });
+
+  function selectView(next: View) {
+    if (location.hash !== `#${next}`) history.pushState(null, "", `#${next}`);
+    changeView(next);
+  }
+
+  useEffect(() => {
+    const restore = () => changeView(routeFromHash());
+    addEventListener("popstate", restore);
+    addEventListener("hashchange", restore);
+    return () => {
+      removeEventListener("popstate", restore);
+      removeEventListener("hashchange", restore);
+    };
+  }, [changeView]);
+
+  useEffect(() => {
+    scrollArea.current?.scrollTo({ top: 0 });
+    if (root.current && root.current.getBoundingClientRect().top < -20) root.current.scrollIntoView({ block: "start" });
+  }, [view]);
+
+  useGSAP(() => {
+    const layer = content.current;
+    if (!layer) return;
+    const counts = layer.querySelectorAll< HTMLElement>("[data-gd-count]");
+    gsap.set(layer, { clearProps: "opacity,filter" });
+    if (reduced) {
+      counts.forEach(el => { el.textContent = formatCount[el.dataset.format as CountFormat](Number(el.dataset.gdCount)); });
+      return;
+    }
+    const animate = gsap.timeline({ defaults: { ease: "power3.out" } });
+    animate.fromTo(layer, { opacity: .55, filter: "blur(5px)" }, { opacity: 1, filter: "blur(0px)", clearProps: "opacity,filter", duration: .32 }, 0);
+    animate.from("[data-gd-enter]", { y: 18, opacity: 0, stagger: .045, duration: .50, clearProps: "transform,opacity" }, .035);
+    const bars = layer.querySelectorAll(".gd-stack-bar");
+    const line = layer.querySelector(".gd-line-reveal");
+    const ring = layer.querySelector(".gd-donut-draw");
+    const meters = layer.querySelectorAll(".gd-fill");
+    if (bars.length) animate.from(bars, { scaleY: 0, stagger: .034, duration: .46, clearProps: "transform" }, .17);
+    if (line) animate.fromTo(line, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .74, clearProps: "clipPath" }, .14);
+    if (ring) animate.fromTo(ring, { attr: { "stroke-dasharray": "0 100" } },
+      { attr: { "stroke-dasharray": "100 0" }, duration: .76 }, .16);
+    if (meters.length) animate.from(meters, { scaleX: 0, duration: .58, stagger: .045, clearProps: "transform" }, .18);
+    counts.forEach((el, index) => {
+      const value = Number(el.dataset.gdCount);
+      const format = formatCount[el.dataset.format as CountFormat];
+      const counter = { value: 0 };
+      animate.to(counter, { value, duration: .75, onUpdate: () => { el.textContent = format(counter.value); } }, .09 + index * .02);
+    });
+  }, { scope: content, dependencies: [view, period, reduced], revertOnUpdate: true });
+
+  const current = views.find(item => item.id === view)!;
+  const workItem = typeof modal === "object" && modal ? work.find(item => item.id === modal.itemId) : undefined;
+  const reviewCount = work.filter(item => item.status === "Needs review").length;
+  const close = () => setModal(null);
+  const inspect = (item: WorkItem) => setModal({ itemId: item.id });
+  const downloadReport = () => {
+    const stats = analytics[period];
+    saveCsv(`atlas-trends-${period.replace(" ", "-")}.csv`, [
+      ["Period ending", "Revenue (USD)", "Operating costs (USD)"],
+      ...stats.axis.map((label, index) => [label, Math.round(stats.collected[index] * 1000), Math.round(stats.costs[index] * 1000)]),
+    ]);
+  };
+  const downloadWork = () => saveCsv("atlas-operations.csv", [
+    ["ID", "Workflow", "System", "Owner", "Status", "Time"],
+    ...work.map(item => [item.id, item.name, item.tool, item.owner, item.status, item.timestamp]),
+  ]);
+
+  return <div className="gd-app" data-theme={theme} ref={root} style={{ "--gd-panel-frost": Math.max(0, Math.min(36, panelFrost)) + "px" } as CSSProperties}>
+    <style>{dashboardStyles}</style>
+    <img className="gd-background" src={backgroundImage} alt="" aria-hidden="true" fetchPriority="high" />
+    <div className="gd-surround">
+      <header className="gd-top">
+        <div className="gd-brand"><span className="gd-logo" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="m5 22 7.4-16h3.2L23 22h-4l-5-11.4L9 22H5Z" fill="currentColor"/><path d="M10 18h8l1.4 3h-10.8l1.4-3Z" fill="currentColor"/></svg></span>
+          <div><strong>{workspaceName}</strong><small>Workspace</small></div></div>
+        <button type="button" className="gd-ask" aria-label={"Search " + workspaceName + " views"} onClick={() => setModal("search")}>
+          <span className="gd-orb" aria-hidden="true" /><span className="gd-prompt" key={view}>{current.prompt}</span><Search aria-hidden="true" className="gd-ask-search" />
+        </button>
+        <div className="gd-top-actions">
+          <button title={theme === "light" ? "Switch to dark theme" : "Switch to light theme"} type="button" className="gd-icon-button"
+            aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"} onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+            {theme === "light" ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
+          </button>
+          <button type="button" className="gd-icon-button gd-notices" aria-label="Notifications" onClick={() => { setReadNotices(true); setModal("notifications"); }}>
+            <Bell aria-hidden="true" />{!readNotices && reviewCount > 0 && <i aria-hidden="true" />}
+          </button>
+        </div>
+      </header>
+
+      <div className="gd-stage-wrap">
+        <Dock active={active} side select={selectView} />
+        <main className="gd-stage">
+          <div className="gd-stage-scroll" ref={scrollArea}>
+            <header className="gd-view-head">
+              <div>
+                <h1>{current.label}</h1>
+                <p>{current.description}</p>
+              </div>
+              <div className="gd-view-actions">
+                {view !== "operations" && <div className="gd-period" role="group" aria-label="Reporting period">
+                  {periods.map(item => <button type="button" key={item} aria-pressed={item === period} onClick={() => setPeriod(item)}>{item}</button>)}
+                </div>}
+                {(view === "operations" || view === "trends") && <button type="button" className="gd-primary gd-export" onClick={view === "operations" ? downloadWork : downloadReport}>
+                  <ArrowDownToLine aria-hidden="true" />Export CSV
+                </button>}
+              </div>
+            </header>
+            <div className="gd-content" ref={content} key={view} data-view={view}>
+              {view === "command" && <CommandView period={period} open={selectView} />}
+              {(view === "trends" || view === "metrics") && <AnalyticsView period={period} type={view} download={downloadReport} />}
+              {view === "operations" && <OperationsView work={work} inspect={inspect} />}
+            </div>
+          </div>
+        </main>
+        <Dock active={active} select={selectView} />
+      </div>
+      <footer className="gd-footer"><span>Sample workspace</span>{backgroundCredit &&
+        <a href={backgroundCredit.href} target="_blank" rel="noreferrer">{backgroundCredit.label}<ArrowUpRight aria-hidden="true" /></a>}
+      </footer>
+    </div>
+
+    {modal === "search" && <QuickActions workspaceName={workspaceName} select={selectView} close={close} />}
+    {modal === "notifications" && <Dialog title="Notifications" close={close}>
+      <div className="gd-quick-list">
+        {work.filter(item => item.status === "Needs review").map(item => <button type="button" key={item.id}
+          onClick={() => { selectView("operations"); inspect(item); }}>
+          <Bell aria-hidden="true" /><div><strong>{item.name}</strong><small>{item.description}</small></div><ArrowRight aria-hidden="true" />
+        </button>)}
+        {reviewCount === 0 && <p className="gd-empty">You’re all caught up.</p>}
+      </div>
+    </Dialog>}
+    {workItem && <Dialog key={workItem.id} title={workItem.name} close={close}>
+      <Badge status={workItem.status} />
+      <p className="gd-work-dialog-description">{workItem.description}</p>
+      <dl className="gd-work-facts">
+        <div><dt>System</dt><dd>{workItem.tool}</dd></div>
+        <div><dt>Owner</dt><dd>{workItem.owner}</dd></div>
+        <div><dt>Reference</dt><dd>{workItem.id}</dd></div>
+      </dl>
+      {workItem.status === "Needs review" && <button type="button" className="gd-primary" onClick={() => {
+        setWork(items => items.map(item => item.id === workItem.id ? { ...item, status: "Scheduled" } : item));
+        close();
+      }}>Mark reviewed <Command aria-hidden="true" /></button>}
+    </Dialog>}
+  </div>;
+}
+
+export { GlassyDashboard };
+
+export default GlassyDashboard;
+
+
+
+demo.tsx
+"use client";
+import { useEffect, useState } from "react";
+import GlassyDashboard from "@/components/ui/glassy-dashboard";
+
+const settings = { workspaceName: "ATLAS", panelFrost: 12 };
+
+function useWorkspaceTheme() {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const html = document.documentElement;
+    const preferred = matchMedia("(prefers-color-scheme: dark)");
+    const update = () => {
+      if (html.classList.contains("dark") || html.dataset.theme === "dark") setDark(true);
+      else if (html.classList.contains("light") || html.dataset.theme === "light") setDark(false);
+      else setDark(preferred.matches);
+    };
+    const changes = new MutationObserver(update);
+    changes.observe(html, { attributes: true, attributeFilter: ["class", "data-theme"] });
+    preferred.addEventListener("change", update);
+    update();
+    return () => { changes.disconnect(); preferred.removeEventListener("change", update); };
+  }, []);
+  return dark;
+}
+
+export default function GlassyDashboardDemo(props: Partial< typeof settings> = {}) {
+  const s = { ...settings, ...props };
+  const dark = useWorkspaceTheme();
+  return <>
+    <style>{"#root .w-screen:has(.gd-app) { width: 100%; min-width: 0; }"}</style>
+    <GlassyDashboard workspaceName={s.workspaceName} panelFrost={s.panelFrost}
+      initialTheme={dark ? "dark" : "light"} />
+  </>;
+}
+
+```
+
+Install NPM dependencies:
+```bash
+gsap, @gsap/react, lucide-react, @fontsource-variable/manrope
+```
+
+Implementation Guidelines
+ 1. Analyze the component structure and identify all required dependencies
+ 2. Review the component's argumens and state
+ 3. Identify any required context providers or hooks and install them
+ 4. Questions to Ask
+ - What data/props will be passed to this component?
+ - Are there any specific state management requirements?
+ - Are there any required assets (images, icons, etc.)?
+ - What is the expected responsive behavior?
+ - What is the best place to use this component in the app?
+
+Steps to integrate
+ 0. Copy paste all the code above in the correct directories
+ 1. Install external dependencies
+ 2. Fill image assets with Unsplash stock images you know exist
+ 3. Use lucide-react icons for svgs or logos if component requires them
+
+
+
+
+and one more
+
+
+You are given a task to integrate an existing React component in the codebase
+
+The codebase should support:
+- shadcn project structure  
+- Tailwind CSS
+- Typescript
+
+If it doesn't, provide instructions on how to setup project via shadcn CLI, install Tailwind or Typescript.
+
+Determine the default path for components and styles. 
+If default path for components is not /components/ui, provide instructions on why it's important to create this folder
+Copy-paste this component to /components/ui folder:
+```tsx
+analytics-bento.tsx
+"use client";
+
+import * as React from "react";
+
+/* ------------------------------------------------------------------ */
+/*  Analytics Bento: four live cards (revenue, sessions, categories,   */
+/*  seasonality). SVG only, no chart library. Surfaces and text come   */
+/*  from the theme (bg-card, text-foreground…); chart colors are props */
+/* ------------------------------------------------------------------ */
+
+type Point = { label: string; value: number };
+
+export type AnalyticsBentoProps = React.JSX.IntrinsicElements["div"] & {
+  currency?: string;
+  revenue: {
+    label: string;
+    value: number;
+    delta: string;
+    note?: React.ReactNode;
+    caption?: string;
+    series: Point[];
+  };
+  sessions: {
+    label: string;
+    value: number;
+    delta: string;
+    note?: React.ReactNode;
+    /** values per hour; first array is the current period, the rest are prior periods */
+    desktop: number[][];
+    mobile: number[][];
+    labels?: { desktop: string; mobile: string; prior: string; current: string };
+  };
+  categories: {
+    title: string;
+    groups: { id: string; name: string; color: string; ink?: "dark" | "light" }[];
+    periods: { label: string; total: number; delta: string; compare: string }[];
+    /** one value per period, in the same order as `periods` */
+    items: { name: string; group: string; values: number[] }[];
+    table?: { columns: string[]; rows: { label: string; values: string[] }[] };
+  };
+  seasonality: {
+    title: string;
+    axis?: string[];
+    years: {
+      label: string;
+      values: number[];
+      stats: { label: string; value: number; delta: string; note: string }[];
+      rows: { label: string; value: string }[];
+    }[];
+  };
+  /** Chart colors. Each can be any CSS color. */
+  colors?: { revenue?: [string, string]; desktop?: [string, string]; mobile?: [string, string]; radar?: string };
+  fontFamily?: string;
+  monoFamily?: string;
+  /** The "by vasnev.art" badge under the grid. */
+  credit?: boolean;
+};
+
+/* ---------------- helpers ---------------- */
+
+const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
+const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+
+function useReducedMotion() {
+  const [r, setR] = React.useState(false);
+  React.useEffect(() => {
+    const m = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setR(m.matches);
+    const on = () => setR(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return r;
+}
+
+function useSize() {
+  const ref = React.useRef(null as HTMLDivElement | null);
+  const [size, setSize] = React.useState({ w: 0, h: 0 });
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => {
+      const w = Math.round(e.contentRect.width), h = Math.round(e.contentRect.height);
+      setSize((p) => (p.w === w && p.h === h ? p : { w, h }));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, size] as const;
+}
+
+/** smooth path through points (catmull-rom as cubic beziers) */
+function smooth(P: [number, number][]) {
+  const n = P.length;
+  if (n < 2) return "";
+  const g = (i: number) => P[Math.max(0, Math.min(n - 1, i))];
+  let d = `M${P[0][0]},${P[0][1]}`;
+  for (let i = 0; i < n - 1; i++) {
+    const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2), k = 0.18;
+    d += `C${p1[0] + (p2[0] - p0[0]) * k},${p1[1] + (p2[1] - p0[1]) * k} ${p2[0] - (p3[0] - p1[0]) * k},${p2[1] - (p3[1] - p1[1]) * k} ${p2[0]},${p2[1]}`;
+  }
+  return d;
+}
+
+function CountUp({ value, prefix = "", duration = 1100 }: { value: number; prefix?: string; duration?: number }) {
+  const ref = React.useRef(null as HTMLSpanElement | null);
+  const from = React.useRef(0);
+  const reduce = useReducedMotion();
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (reduce) { el.textContent = prefix + fmt(value); from.current = value; return; }
+    const a = from.current, t0 = performance.now();
+    let raf = 0;
+    const f = (now: number) => {
+      const t = Math.min(1, (now - t0) / duration), v = a + (value - a) * ease(t);
+      el.textContent = prefix + fmt(v); from.current = v;
+      if (t < 1) raf = requestAnimationFrame(f);
+    };
+    raf = requestAnimationFrame(f);
+    return () => cancelAnimationFrame(raf);
+  }, [value, prefix, duration, reduce]);
+  return <span ref={ref}>{prefix}0</span>;
+}
+
+/* ---------------- tooltip ---------------- */
+
+type Tip = { title: string; rows: { label: string; value: string; color?: string }[] };
+type TipApi = { show: (x: number, y: number, t: Tip) => void; hide: () => void };
+type TipRef = { current: TipApi | null };
+
+function Tooltip({ mono, api }: { mono: string; api: TipRef }) {
+  const [tip, setTip] = React.useState(null as (Tip & { x: number; y: number }) | null);
+  const [pos, setPos] = React.useState({ l: 0, t: 0 });
+  const box = React.useRef(null as HTMLDivElement | null);
+  React.useEffect(() => {
+    api.current = { show: (x, y, t) => setTip({ ...t, x, y }), hide: () => setTip(null) };
+    return () => { api.current = null; };
+  }, [api]);
+  React.useLayoutEffect(() => {
+    if (!tip || !box.current) return;
+    const r = box.current.getBoundingClientRect();
+    let l = tip.x + 14, t = tip.y - r.height - 12;
+    if (l + r.width > window.innerWidth - 8) l = tip.x - r.width - 14;
+    if (t < 8) t = tip.y + 16;
+    setPos({ l, t });
+  }, [tip]);
+  return (
+    <div
+      ref={box}
+      role="tooltip"
+      className={`pointer-events-none fixed z-50 whitespace-nowrap rounded-xl border border-border bg-popover/95 px-2.5 py-2 text-xs text-popover-foreground shadow-lg backdrop-blur-md transition-opacity duration-150 ${tip ? "opacity-100" : "opacity-0"}`}
+      style={{ left: pos.l, top: pos.t }}
+    >
+      {tip && (
+        <>
+          <div className="mb-1 text-muted-foreground">{tip.title}</div>
+          {tip.rows.map((r) => (
+            <div key={r.label} className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                {r.color && <i className="inline-block size-2 rounded-[2px]" style={{ background: r.color }} />}
+                {r.label}
+              </span>
+              <b className="font-medium" style={{ fontFamily: mono, fontVariantNumeric: "tabular-nums" }}>{r.value}</b>
+            </div>
+          ))}
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ---------------- shared bits ---------------- */
+
+const Arrow = () => (
+  <svg viewBox="0 0 12 12" className="size-[11px]" aria-hidden="true">
+    <path d="M6 10.5V1.5M2 5.5l4-4 4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+const Delta = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
+  <span className={`inline-flex items-center gap-[3px] font-semibold tracking-[-0.02em] text-emerald-600 dark:text-emerald-400 ${className}`}>
+    <Arrow />
+    {children}
+  </span>
+);
+const Card = ({ className = "", children, ...rest }: React.JSX.IntrinsicElements["section"]) => (
+  <section className={`relative min-w-0 overflow-hidden rounded-[28px] border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-6 ${className}`} {...rest}>
+    {children}
+  </section>
+);
+
+function Segmented({ items, value, onChange, label }: { items: string[]; value: number; onChange: (i: number) => void; label: string }) {
+  const refs = React.useRef([] as (HTMLButtonElement | null)[]);
+  const [thumb, setThumb] = React.useState({ x: 0, w: 0 });
+  React.useLayoutEffect(() => {
+    const b = refs.current[value];
+    if (b) setThumb({ x: b.offsetLeft, w: b.offsetWidth });
+  }, [value, items]);
+  return (
+    <div role="tablist" aria-label={label} className="relative inline-grid h-[30px] auto-cols-fr grid-flow-col rounded-[10px] bg-muted p-[2px]">
+      <div
+        className="absolute bottom-[2px] top-[2px] rounded-[8px] bg-background shadow-sm ring-1 ring-border transition-[transform,width] duration-300 [transition-timing-function:cubic-bezier(.2,.9,.25,1)]"
+        style={{ width: thumb.w, transform: `translateX(${thumb.x - 2}px)`, left: 2 }}
+      />
+      {items.map((it, i) => (
+        <button
+          key={it}
+          ref={(el) => { refs.current[i] = el; }}
+          role="tab"
+          type="button"
+          aria-selected={i === value}
+          onClick={() => onChange(i)}
+          className={`relative z-10 rounded-[8px] px-3 text-xs font-medium tracking-[-0.01em] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring ${i === value ? "text-foreground" : "text-muted-foreground"}`}
+        >
+          {it}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* ---------------- A: revenue line ---------------- */
+
+function RevenueChart({ series, caption, prefix, colors, mono, tip }: { series: Point[]; caption?: string; prefix: string; colors: [string, string]; mono: string; tip: TipRef }) {
+  const [ref, { w: W, h: H }] = useSize();
+  const reduce = useReducedMotion();
+  const [drawn, setDrawn] = React.useState(false);
+  const [hover, setHover] = React.useState(null as number | null);
+  const id = React.useId().replace(/:/g, "");
+  React.useEffect(() => { if (!W) return; const r = requestAnimationFrame(() => requestAnimationFrame(() => setDrawn(true))); return () => cancelAnimationFrame(r); }, [W]);
+
+  const vals = series.map((s) => s.value);
+  const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+  const raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) || raw;
+  const mn = lo - span * 0.45, mx = hi + span * 0.08, top = 30, bot = 14;
+  const Y = (v: number) => top + (1 - (v - mn) / (mx - mn)) * (H - top - bot);
+  const ticks: number[] = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) ticks.push(v);
+  const P = vals.map((v, i) => [14 + (i / (vals.length - 1)) * (W - 66), Y(v)] as [number, number]);
+  const d = W ? smooth(P) : "";
+  const last = P[P.length - 1];
+  const compact = (v: number) => (v >= 1000 ? (v / 1000).toFixed(step < 1000 ? 1 : 0) + "K" : String(v));
+
+  const move = (e: React.PointerEvent) => {
+    const r = (e.currentTarget as SVGRectElement).ownerSVGElement!.getBoundingClientRect();
+    const i = Math.max(0, Math.min(vals.length - 1, Math.round(((e.clientX - r.left - 14) / (W - 66)) * (vals.length - 1))));
+    setHover(i);
+    tip.current?.show(r.left + P[i][0], r.top + P[i][1], { title: series[i].label, rows: [{ label: "Revenue", value: prefix + fmt(vals[i]), color: colors[1] }] });
+  };
+
+  return (
+    <div ref={ref} className="relative min-h-[130px] flex-1 overflow-hidden rounded-[18px] border border-border bg-muted/40 dark:bg-muted/30">
+      {caption && <div className="pointer-events-none absolute left-3 top-2.5 text-[11px] tracking-[-0.01em] text-muted-foreground">{caption}</div>}
+      {W > 0 && (
+        <svg width={W} height={H} className="block" role="img" aria-label={`${caption ?? "Revenue"}: from ${prefix}${fmt(vals[0])} to ${prefix}${fmt(vals[vals.length - 1])}`}>
+          <defs>
+            <linearGradient id={`${id}l`} x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" style={{ stopColor: colors[0] }} />
+              <stop offset="1" style={{ stopColor: colors[1] }} />
+            </linearGradient>
+            <linearGradient id={`${id}a`} x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" style={{ stopColor: colors[1], stopOpacity: 0.18 }} />
+              <stop offset="1" style={{ stopColor: colors[1], stopOpacity: 0 }} />
+            </linearGradient>
+            <linearGradient id={`${id}m`} x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stopColor="#fff" stopOpacity="0.2" />
+              <stop offset="1" stopColor="#fff" stopOpacity="1" />
+            </linearGradient>
+            <mask id={`${id}k`}><rect width={W} height={H} fill={`url(#${id}m)`} /></mask>
+          </defs>
+          {ticks.map((v) => (
+            <g key={v}>
+              <line x1={0} x2={W} y1={Y(v)} y2={Y(v)} className="stroke-border" strokeWidth={1} />
+              <text x={W - 10} y={Y(v) - 5} textAnchor="end" fontSize={10} className="fill-muted-foreground" style={{ fontFamily: mono }}>{compact(v)}</text>
+            </g>
+          ))}
+          <path d={`${d}L${last[0]},${H}L${P[0][0]},${H}Z`} fill={`url(#${id}a)`} mask={`url(#${id}k)`} />
+          <path
+            d={d}
+            pathLength={1}
+            fill="none"
+            stroke={`url(#${id}l)`}
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            style={{ strokeDasharray: 1, strokeDashoffset: drawn || reduce ? 0 : 1, transition: reduce ? "none" : "stroke-dashoffset 1.4s cubic-bezier(.3,.8,.2,1) .2s" }}
+          />
+          <circle cx={last[0]} cy={last[1]} r={4.5} style={{ fill: colors[1] }} className="stroke-card" strokeWidth={2} />
+          {hover !== null && (
+            <>
+              <line x1={P[hover][0]} x2={P[hover][0]} y1={0} y2={H} className="stroke-muted-foreground/50" strokeWidth={1} />
+              <circle cx={P[hover][0]} cy={P[hover][1]} r={4.5} style={{ fill: colors[1] }} className="stroke-card" strokeWidth={2} />
+            </>
+          )}
+          <rect width={W} height={H} fill="transparent" onPointerMove={move} onPointerLeave={() => { setHover(null); tip.current?.hide(); }} />
+        </svg>
+      )}
+    </div>
+  );
+}
+
+/* ---------------- B: desktop vs mobile waves ---------------- */
+
+function SessionsChart({ desktop, mobile, labels, colors, tip }: { desktop: number[][]; mobile: number[][]; labels: { desktop: string; mobile: string; current: string }; colors: { desktop: [string, string]; mobile: [string, string] }; tip: TipRef }) {
+  const [ref, { w: W, h: H }] = useSize();
+  const reduce = useReducedMotion();
+  const id = React.useId().replace(/:/g, "");
+  const paths = React.useRef([] as (SVGPathElement | null)[]);
+  const [hover, setHover] = React.useState(null as number | null);
+  const n = desktop[0]?.length ?? 0;
+  const max = Math.max(1, ...desktop.flat(), ...mobile.flat());
+  const pad = 18, mid = H / 2, amp = H / 2 - 14;
+  const X = (i: number) => pad + 6 + (i / (n - 1)) * (W - 2 * pad - 12);
+  const sets = React.useMemo(
+    () => [
+      ...desktop.map((a, k) => ({ a, dir: -1, k, g: "d" })),
+      ...mobile.map((a, k) => ({ a, dir: 1, k, g: "m" })),
+    ],
+    [desktop, mobile],
+  );
+
+  React.useEffect(() => {
+    if (!W || !H) return;
+    let raf = 0;
+    const t0 = performance.now();
+    const frame = (now: number) => {
+      const t = (now - t0) / 1000, grow = reduce ? 1 : ease(Math.min(1, t / 1.3));
+      sets.forEach((s, j) => {
+        const breathe = reduce ? 1 : 1 + Math.sin(t * 1.2 + s.k * 0.9) * 0.035;
+        const P = s.a.map((v, i) => [X(i), mid + s.dir * (3 + (v / max) * amp * grow * breathe)] as [number, number]);
+        paths.current[j]?.setAttribute("d", smooth(P));
+      });
+      if (!reduce) raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [W, H, sets, reduce, max]);
+
+  const move = (e: React.PointerEvent) => {
+    const r = (e.currentTarget as SVGRectElement).ownerSVGElement!.getBoundingClientRect();
+    const i = Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left - pad - 6) / (W - 2 * pad - 12)) * (n - 1))));
+    setHover(i);
+    tip.current?.show(r.left + X(i), r.top + 12, {
+      title: `${String(i % 24).padStart(2, "0")}:00 · ${labels.current}`,
+      rows: [
+        { label: labels.desktop, value: fmt(desktop[0][i]), color: colors.desktop[0] },
+        { label: labels.mobile, value: fmt(mobile[0][i]), color: colors.mobile[1] },
+      ],
+    });
+  };
+
+  return (
+    <div ref={ref} className="relative min-h-[140px] flex-1 overflow-hidden rounded-[18px] border border-border bg-muted/40 dark:bg-muted/30">
+      {W > 0 && (
+        <svg width={W} height={H} className="block" role="img" aria-label={`${labels.desktop} and ${labels.mobile} by hour`}>
+          <defs>
+            <linearGradient id={`${id}d`} x1="0" x2="1" y1="0" y2="0">
+              <stop offset=".1" style={{ stopColor: colors.desktop[0] }} />
+              <stop offset=".9" style={{ stopColor: colors.desktop[1] }} />
+            </linearGradient>
+            <linearGradient id={`${id}m`} x1="0" x2="1" y1="0" y2="0">
+              <stop offset=".15" style={{ stopColor: colors.mobile[0] }} />
+              <stop offset=".85" style={{ stopColor: colors.mobile[1] }} />
+            </linearGradient>
+          </defs>
+          {Array.from({ length: 9 }, (_, i) => 10 + ((H - 20) * i) / 8).map((y) => (
+            <g key={y} className="stroke-muted-foreground/50">
+              <line x1={8} x2={14} y1={y} y2={y} strokeWidth={1} />
+              <line x1={W - 14} x2={W - 8} y1={y} y2={y} strokeWidth={1} />
+            </g>
+          ))}
+          <line x1={pad + 6} x2={W - pad - 6} y1={mid} y2={mid} className="stroke-border" strokeWidth={1} />
+          {sets.map((s, j) => (
+            <path
+              key={`${s.g}${s.k}`}
+              ref={(el) => { paths.current[j] = el; }}
+              fill="none"
+              stroke={`url(#${id}${s.g})`}
+              strokeWidth={s.k === 0 ? 2.5 : 1.6}
+              strokeLinecap="round"
+              opacity={s.k === 0 ? 1 : s.k === 1 ? 0.55 : 0.3}
+            />
+          ))}
+          {hover !== null && <line x1={X(hover)} x2={X(hover)} y1={4} y2={H - 4} className="stroke-muted-foreground/60" strokeWidth={1} />}
+          <rect width={W} height={H} fill="transparent" onPointerMove={move} onPointerLeave={() => { setHover(null); tip.current?.hide(); }} />
+        </svg>
+      )}
+    </div>
+  );
+}
+
+/* ---------------- C: treemap ---------------- */
+
+type Rect = { name: string; group: string; v: number; x: number; y: number; w: number; h: number };
+function squarify(items: { name: string; group: string; v: number }[], x: number, y: number, w: number, h: number): Rect[] {
+  const total = items.reduce((a, b) => a + b.v, 0) || 1, scale = (w * h) / total, out: Rect[] = [];
+  let rest = items.map((i) => ({ ...i, a: i.v * scale }));
+  const worst = (row: typeof rest, len: number) => {
+    const s = row.reduce((a, b) => a + b.a, 0), mx = Math.max(...row.map((r) => r.a)), mn = Math.min(...row.map((r) => r.a));
+    return Math.max((len * len * mx) / (s * s), (s * s) / (len * len * mn));
+  };
+  while (rest.length) {
+    const len = Math.min(w, h);
+    const row = [rest[0]];
+    let i = 1;
+    while (i < rest.length && worst([...row, rest[i]], len) <= worst(row, len)) row.push(rest[i++]);
+    rest = rest.slice(i);
+    const s = row.reduce((a, b) => a + b.a, 0);
+    if (w >= h) { const cw = s / h; let cy = y; for (const r of row) { const rh = r.a / cw; out.push({ ...r, x, y: cy, w: cw, h: rh }); cy += rh; } x += cw; w -= cw; }
+    else { const rh = s / w; let cx = x; for (const r of row) { const rw = r.a / rh; out.push({ ...r, x: cx, y, w: rw, h: rh }); cx += rw; } y += rh; h -= rh; }
+  }
+  return out;
+}
+
+const TileIcon = () => (
+  <svg viewBox="0 0 14 14" className="size-3.5 shrink-0" aria-hidden="true">
+    <rect x="1" y="1" width="12" height="12" rx="4" fill="currentColor" opacity=".9" />
+    <path d="M7 3.6l1 2.4 2.4 1-2.4 1L7 10.4 6 8 3.6 7 6 6z" fill="var(--tile-bg)" />
+  </svg>
+);
+
+function Treemap({ data, period, mono, tip }: { data: AnalyticsBentoProps["categories"]; period: number; mono: string; tip: TipRef }) {
+  const [ref, { w: W, h: H }] = useSize();
+  const [placed, setPlaced] = React.useState(false);
+  React.useEffect(() => { if (W) { const r = requestAnimationFrame(() => requestAnimationFrame(() => setPlaced(true))); return () => cancelAnimationFrame(r); } }, [W]);
+  const G = 6;
+  const items = data.items.map((i) => ({ name: i.name, group: i.group, v: i.values[period] ?? 0 })).sort((a, b) => b.v - a.v);
+  const total = items.reduce((a, b) => a + b.v, 0) || 1;
+  const rects = W ? squarify(items, 0, 0, W + G, H + G) : [];
+  return (
+    <div ref={ref} className="relative mt-1.5 h-[300px] sm:h-[340px]" role="img" aria-label={`${data.title}, ${data.periods[period]?.label}`}>
+      {rects.map((r) => {
+        const g = data.groups.find((x) => x.id === r.group)!;
+        const w = r.w - G, h = r.h - G, share = ((r.v / total) * 100).toFixed(2).replace(/\.?0+$/, "") + "%";
+        const chars = fmt(r.v).length;
+        let fs = Math.min(30, (w - 24 - 58) / (chars * 0.62)), showPct = true;
+        if (fs < 17) { showPct = false; fs = Math.min(30, (w - 24) / (chars * 0.62)); }
+        const tiny = fs < 12 || h < 54 || w < 60, showName = h >= 78 && w >= 96;
+        const ink = g.ink === "light" ? "text-white" : g.ink === "dark" ? "text-neutral-950" : "text-foreground";
+        return (
+          <div
+            key={r.name}
+            className={`absolute flex flex-col justify-between overflow-hidden rounded-[14px] p-3 transition-[left,top,width,height,filter] duration-700 [transition-timing-function:cubic-bezier(.2,.9,.25,1)] hover:brightness-[1.08] motion-reduce:transition-none ${ink}`}
+            style={{
+              left: placed ? r.x : W / 2, top: placed ? r.y : H / 2, width: placed ? w : 0, height: placed ? h : 0,
+              background: g.color, ["--tile-bg" as string]: g.color,
+            }}
+            onPointerMove={(e) => tip.current?.show(e.clientX, e.clientY, { title: `${data.periods[period]?.label} · ${g.name}`, rows: [{ label: r.name, value: fmt(r.v), color: g.color }, { label: "Share", value: share }] })}
+            onPointerLeave={() => tip.current?.hide()}
+          >
+            <div className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.04em]">
+              <TileIcon />
+              {showName && <span className="truncate">{r.name}</span>}
+            </div>
+            {!tiny && (
+              <div className="flex items-end justify-between gap-1.5">
+                <span className="font-medium leading-[.9] tracking-[-0.04em]" style={{ fontFamily: mono, fontSize: fs, fontVariantNumeric: "tabular-nums" }}>
+                  <CountUp value={r.v} duration={900} />
+                </span>
+                {showPct && (
+                  <span className="rounded-md bg-black/80 px-[5px] py-[3px] text-[10px] font-medium tracking-[-0.02em] text-white" style={{ fontFamily: mono }}>{share}</span>
+                )}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ---------------- D: seasonality radar ---------------- */
+
+function Radar({ values, axis, year, color, prefix, mono, tip }: { values: number[]; axis: string[]; year: string; color: string; prefix: string; mono: string; tip: TipRef }) {
+  const [ref, { w }] = useSize();
+  const reduce = useReducedMotion();
+  const line = React.useRef(null as SVGPathElement | null);
+  const cur = React.useRef(null as number[] | null);
+  const [hover, setHover] = React.useState(null as number | null);
+  const N = values.length, S = Math.min(w, 420), R = S / 2 - 34, C = S / 2;
+  const ang = (i: number) => -Math.PI / 2 + (i / N) * Math.PI * 2;
+
+  /* a low-order Fourier fit keeps the lobes round and even */
+  const norm = (v: number[]) => { const lo = Math.min(...v), hi = Math.max(...v); return v.map((x) => 0.42 + ((x - lo) / (hi - lo || 1)) * 0.58); };
+  const fit = (v: number[]) => {
+    const K = Math.min(5, Math.floor(N / 2)), co: [number, number][] = [];
+    for (let k = 0; k <= K; k++) {
+      let a = 0, b = 0;
+      v.forEach((x, i) => { const th = (i / N) * Math.PI * 2; a += x * Math.cos(k * th); b += x * Math.sin(k * th); });
+      co.push([(a * (k ? 2 : 1)) / N, (b * (k ? 2 : 1)) / N]);
+    }
+    return (th: number) => co.reduce((r, [a, b], k) => r + a * Math.cos(k * th) + b * Math.sin(k * th), 0);
+  };
+  const at = (f: (t: number) => number, th: number): [number, number] => {
+    const v = Math.max(0.05, f(th)), a = -Math.PI / 2 + th;
+    return [C + Math.cos(a) * (R * 0.2 + v * R * 0.8), C + Math.sin(a) * (R * 0.2 + v * R * 0.8)];
+  };
+  const shape = (v: number[]) => { const f = fit(norm(v)); let d = ""; for (let j = 0; j <= 180; j++) { const p = at(f, (j / 180) * Math.PI * 2); d += (j ? "L" : "M") + p[0].toFixed(2) + "," + p[1].toFixed(2); } return d + "Z"; };
+  const point = (v: number[], i: number) => at(fit(norm(v)), (i / N) * Math.PI * 2);
+
+  React.useEffect(() => {
+    if (!S) return;
+    const from = cur.current ?? values.map(() => 1), to = values, t0 = performance.now();
+    let raf = 0;
+    const step = (now: number) => {
+      const t = reduce ? 1 : ease(Math.min(1, (now - t0) / 900));
+      cur.current = from.map((v, i) => v + (to[i] - v) * t);
+      line.current?.setAttribute("d", shape(cur.current));
+      if (t < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [values, S, reduce]);
+
+  const move = (e: React.PointerEvent) => {
+    const r = (e.currentTarget as SVGRectElement).ownerSVGElement!.getBoundingClientRect(), x = e.clientX - r.left - C, y = e.clientY - r.top - C;
+    if (Math.hypot(x, y) < R * 0.2) { setHover(null); tip.current?.hide(); return; }
+    let a = Math.atan2(y, x) + Math.PI / 2; if (a < 0) a += Math.PI * 2;
+    const i = Math.round((a / (Math.PI * 2)) * N) % N, p = point(values, i);
+    setHover(i);
+    tip.current?.show(r.left + p[0], r.top + p[1], { title: `${axis[i]} ${year}`, rows: [{ label: "Sales", value: prefix + fmt(values[i]), color }] });
+  };
+  const hp = hover !== null ? point(values, hover) : null;
+
+  return (
+    <div ref={ref} className="mx-auto mt-1.5 w-full max-w-[420px]" style={{ height: S || 300 }}>
+      {S > 0 && (
+        <svg width={S} height={S} className="mx-auto block" role="img" aria-label={`Sales by month, ${year}`}>
+          {[0.33, 0.66, 1].map((k) => <circle key={k} cx={C} cy={C} r={R * k} fill="none" className="stroke-border" strokeWidth={1} />)}
+          {axis.map((m, i) => (
+            <g key={m}>
+              <line x1={C + Math.cos(ang(i)) * R * 0.2} y1={C + Math.sin(ang(i)) * R * 0.2} x2={C + Math.cos(ang(i)) * R} y2={C + Math.sin(ang(i)) * R} className="stroke-border" strokeWidth={1} />
+              <text x={C + Math.cos(ang(i)) * (R + 18)} y={C + Math.sin(ang(i)) * (R + 18)} textAnchor="middle" dominantBaseline="central" fontSize={11} className="fill-muted-foreground" style={{ fontFamily: mono }}>{m}</text>
+            </g>
+          ))}
+          <path ref={line} fill="none" strokeWidth={2.5} strokeLinejoin="round" style={{ stroke: color }} />
+          <circle cx={C} cy={C} r={R * 0.2} className="fill-card stroke-border" strokeWidth={1} />
+          <g transform={`translate(${C - 11} ${C - 11})`} fill="none" className="stroke-muted-foreground" strokeWidth={1.4} strokeLinejoin="round">
+            <path d="M11 1.5l8.5 5v9L11 20.5l-8.5-5v-9z M11 1.5v19 M2.5 6.5L19.5 15.5 M19.5 6.5L2.5 15.5" />
+          </g>
+          {hp && <circle cx={hp[0]} cy={hp[1]} r={4.5} className="stroke-card" strokeWidth={2} style={{ fill: color }} />}
+          <rect width={S} height={S} fill="transparent" onPointerMove={move} onPointerLeave={() => { setHover(null); tip.current?.hide(); }} />
+        </svg>
+      )}
+    </div>
+  );
+}
+
+/* ---------------- vasnev.art badge ---------------- */
+
+const V_ON = new Set(["0,0", "4,0", "1,1", "3,1", "2,2"]);
+function VasnevBadge({ className = "" }: { className?: string }) {
+  return (
+    <a href="https://vasnev.art" target="_blank" rel="noopener" aria-label="Made by vasnev.art" className={`vb-badge ${className}`}>
+      <span className="vb-mark" aria-hidden="true">
+        {Array.from({ length: 15 }, (_, i) => {
+          const x = i % 5, y = Math.floor(i / 5);
+          return <i key={i} className={V_ON.has(`${x},${y}`) ? "on" : undefined} style={{ ["--x" as string]: x }} />;
+        })}
+      </span>
+      <span><span className="vb-by">by</span> vasnev.art</span>
+      <svg className="vb-arr" viewBox="0 0 12 12" aria-hidden="true">
+        <path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <style>{`
+.vb-badge{--vb-bg:#fff;--vb-line:rgba(0,0,0,.08);--vb-fg:#0b0b0c;--vb-mut:rgba(0,0,0,.45);--vb-off:rgba(0,0,0,.14);--vb-on:#3c2cff;
+  display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 12px 0 11px;border-radius:17px;background:var(--vb-bg);border:1px solid var(--vb-line);
+  color:var(--vb-fg);text-decoration:none;font:500 13px/1 Geist,ui-sans-serif,system-ui,-apple-system,sans-serif;letter-spacing:-.02em;
+  box-shadow:0 8px 24px -14px rgba(0,0,0,.25);transition:border-color .25s,transform .25s cubic-bezier(.2,.9,.25,1)}
+.dark .vb-badge{--vb-bg:#111113;--vb-line:rgba(255,255,255,.1);--vb-fg:#fff;--vb-mut:rgba(255,255,255,.5);--vb-off:rgba(255,255,255,.16);--vb-on:#6a5cff;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 8px 24px -12px rgba(0,0,0,.6)}
+.vb-badge:hover{border-color:color-mix(in oklab,var(--vb-on) 45%,transparent)}
+.vb-badge:active{transform:scale(.97)}
+.vb-badge:focus-visible{outline:2px solid var(--vb-on);outline-offset:2px}
+.vb-mark{display:grid;grid-template-columns:repeat(5,3px);grid-template-rows:repeat(3,3px);gap:2px}
+.vb-mark i{width:3px;height:3px;border-radius:50%;background:var(--vb-off);transition:background .3s}
+.vb-mark i.on{background:var(--vb-on)}
+.vb-badge:hover .vb-mark i.on{animation:vb-wave .9s cubic-bezier(.3,1.4,.4,1) calc(var(--x)*60ms) 1}
+.vb-badge:hover .vb-mark i:not(.on){background:color-mix(in oklab,var(--vb-on) 22%,transparent)}
+@keyframes vb-wave{0%,100%{transform:none}40%{transform:translateY(-2px) scale(1.35)}}
+.vb-by{color:var(--vb-mut)}
+.vb-arr{height:12px;width:0;margin-left:-9px;opacity:0;color:var(--vb-mut);transform:translate(-4px,4px);transition:width .3s cubic-bezier(.2,.9,.25,1),opacity .25s,transform .3s cubic-bezier(.2,.9,.25,1),margin .3s}
+.vb-badge:hover .vb-arr{width:12px;margin-left:0;opacity:1;transform:none;color:var(--vb-fg)}
+@media (prefers-reduced-motion: reduce){.vb-badge:hover .vb-mark i.on{animation:none}}
+`}</style>
+    </a>
+  );
+}
+
+/* ---------------- the bento ---------------- */
+
+export function AnalyticsBento({
+  currency = "$",
+  revenue,
+  sessions,
+  categories,
+  seasonality,
+  colors = {},
+  fontFamily = "Geist, ui-sans-serif, system-ui, -apple-system, sans-serif",
+  monoFamily = "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+  credit = true,
+  className = "",
+  style,
+  ...rest
+}: AnalyticsBentoProps) {
+  const tip = React.useRef(null as TipApi | null) as TipRef;
+  const [period, setPeriod] = React.useState(0);
+  const [year, setYear] = React.useState(0);
+  const [shown, setShown] = React.useState(false);
+  React.useEffect(() => { const r = requestAnimationFrame(() => setShown(true)); return () => cancelAnimationFrame(r); }, []);
+
+  const c = {
+    revenue: colors.revenue ?? ["var(--ab-rev-a)", "var(--ab-rev-b)"],
+    desktop: colors.desktop ?? ["#22D3EE", "#3c2cff"],
+    mobile: colors.mobile ?? ["#FFB800", "#FF3DA5"],
+    radar: colors.radar ?? "var(--ab-radar)",
+  } as const;
+  const mono: React.CSSProperties = { fontFamily: monoFamily, fontVariantNumeric: "tabular-nums", letterSpacing: "-0.04em" };
+  const Y = seasonality.years[year];
+  const sl = { desktop: "Desktop", mobile: "Mobile", prior: "Prior weeks", current: "this week", ...sessions.labels };
+  const enter = (i: number) =>
+    `transition-[opacity,transform] duration-1000 [transition-timing-function:cubic-bezier(.2,.9,.25,1)] motion-reduce:transition-none ${shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3.5"} ` +
+    ["", "delay-75", "delay-150", "delay-200"][i];
+
+  return (
+    <div
+      className={`ab-root w-full text-foreground ${className}`}
+      style={{ fontFamily, ...style }}
+      {...rest}
+    >
+      <div className="grid grid-cols-12 gap-4">
+        {/* revenue */}
+        <Card className={`col-span-12 flex flex-col lg:col-span-5 ${enter(0)}`} aria-label={revenue.label}>
+          <div className="flex flex-1 flex-col gap-5 sm:flex-row">
+            <div className="shrink-0">
+              <div className="text-[13px] tracking-[-0.01em] text-muted-foreground">{revenue.label}</div>
+              <div className="mt-2.5 text-[38px] font-medium leading-none sm:text-[44px]" style={mono}>
+                <CountUp value={revenue.value} prefix={currency} />
+                <Delta className="ml-2.5 align-[6px] text-sm">{revenue.delta}</Delta>
+              </div>
+              {revenue.note && <div className="mt-2 text-[13px] tracking-[-0.01em] text-muted-foreground/80">{revenue.note}</div>}
+            </div>
+            <RevenueChart series={revenue.series} caption={revenue.caption} prefix={currency} colors={c.revenue as [string, string]} mono={monoFamily} tip={tip} />
+          </div>
+        </Card>
+
+        {/* sessions */}
+        <Card className={`col-span-12 flex flex-col lg:col-span-7 ${enter(1)}`} aria-label={sessions.label}>
+          <div className="flex flex-1 flex-col gap-5 sm:flex-row">
+            <div className="shrink-0">
+              <div className="text-[13px] tracking-[-0.01em] text-muted-foreground">{sessions.label}</div>
+              <div className="mt-2.5 text-[38px] font-medium leading-none sm:text-[44px]" style={mono}>
+                <CountUp value={sessions.value} />
+                <Delta className="ml-2.5 align-[6px] text-sm">{sessions.delta}</Delta>
+              </div>
+              {sessions.note && <div className="mt-2 text-[13px] tracking-[-0.01em] text-muted-foreground/80">{sessions.note}</div>}
+              <div className="mt-3.5 flex flex-wrap gap-x-3.5 gap-y-1.5 text-xs tracking-[-0.01em] text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5"><i className="h-0.5 w-3.5 rounded-sm" style={{ background: `linear-gradient(90deg,${c.desktop[0]},${c.desktop[1]})` }} />{sl.desktop}</span>
+                <span className="inline-flex items-center gap-1.5"><i className="h-0.5 w-3.5 rounded-sm" style={{ background: `linear-gradient(90deg,${c.mobile[0]},${c.mobile[1]})` }} />{sl.mobile}</span>
+                {(sessions.desktop.length > 1 || sessions.mobile.length > 1) && <span className="inline-flex items-center gap-1.5"><i className="h-0.5 w-3.5 rounded-sm bg-muted-foreground/50" />{sl.prior}</span>}
+              </div>
+            </div>
+            <SessionsChart desktop={sessions.desktop} mobile={sessions.mobile} labels={sl} colors={{ desktop: [...c.desktop] as [string, string], mobile: [...c.mobile] as [string, string] }} tip={tip} />
+          </div>
+        </Card>
+
+        {/* categories */}
+        <Card className={`col-span-12 lg:col-span-7 ${enter(2)}`} aria-label={categories.title}>
+          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+            <h2 className="m-0 text-[17px] font-semibold tracking-[-0.02em]">{categories.title}</h2>
+            <div className="flex flex-wrap gap-x-3.5 gap-y-1.5 text-xs tracking-[-0.01em] text-muted-foreground">
+              {categories.groups.map((g) => (
+                <span key={g.id} className="inline-flex items-center gap-1.5"><i className="size-2 rounded-[2px]" style={{ background: g.color }} />{g.name}</span>
+              ))}
+            </div>
+          </div>
+          <div className="my-[18px] grid grid-cols-3 gap-1.5 sm:gap-3">
+            {categories.periods.map((p, i) => (
+              <button
+                key={p.label}
+                type="button"
+                aria-pressed={i === period}
+                onClick={() => setPeriod(i)}
+                className="-m-2.5 rounded-[14px] p-2.5 text-left outline-none transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <div className="flex items-center gap-1.5 text-[13px] font-semibold tracking-[-0.01em]">
+                  <i className={`size-1.5 rounded-full transition-colors ${i === period ? "bg-emerald-500 dark:bg-emerald-400" : "bg-muted-foreground/60"}`} />
+                  {p.label}
+                </div>
+                <div className="mt-1.5 text-xl font-medium leading-none sm:text-[28px]" style={mono}>
+                  <CountUp value={p.total} prefix={currency} />
+                  <Delta className="ml-1.5 hidden align-[4px] text-xs sm:inline-flex">{p.delta}</Delta>
+                </div>
+                <div className="mt-1.5 hidden text-xs tracking-[-0.01em] text-muted-foreground/80 sm:block">{p.compare}</div>
+              </button>
+            ))}
+          </div>
+          <Treemap data={categories} period={period} mono={monoFamily} tip={tip} />
+          {categories.table && (
+            <table className="mt-[18px] w-full border-collapse text-sm">
+              <thead>
+                <tr>{categories.table.columns.map((h, i) => <th key={h} className={`pb-2 text-xs font-medium tracking-[-0.01em] text-muted-foreground ${i ? "text-right" : "text-left"}`}>{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {categories.table.rows.map((r) => (
+                  <tr key={r.label} className="border-t border-border">
+                    <td className="py-[11px] text-left tracking-[-0.01em] text-muted-foreground">{r.label}</td>
+                    {r.values.map((v, i) => <td key={i} className="py-[11px] text-right" style={mono}>{v}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </Card>
+
+        {/* seasonality */}
+        <Card className={`col-span-12 lg:col-span-5 ${enter(3)}`} aria-label={seasonality.title}>
+          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+            <h2 className="m-0 text-[17px] font-semibold tracking-[-0.02em]">{seasonality.title}</h2>
+            <Segmented label="Year" items={seasonality.years.map((y) => y.label)} value={year} onChange={setYear} />
+          </div>
+          <Radar
+            values={Y.values}
+            axis={seasonality.axis ?? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]}
+            year={Y.label}
+            color={c.radar}
+            prefix={currency}
+            mono={monoFamily}
+            tip={tip}
+          />
+          <div className="mt-2 grid grid-cols-2 gap-3">
+            {Y.stats.map((s) => (
+              <div key={s.label}>
+                <div className="text-[13px] tracking-[-0.01em] text-muted-foreground">{s.label}</div>
+                <div className="mt-1.5 text-[26px] font-medium leading-none sm:text-[30px]" style={mono}><CountUp value={s.value} prefix={currency} /></div>
+                <div className="mt-1.5 text-xs text-muted-foreground/80"><Delta className="mr-1.5">{s.delta}</Delta><span style={mono}>{s.note}</span></div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3.5">
+            {Y.rows.map((r) => (
+              <div key={r.label} className="flex justify-between border-t border-border py-[11px] text-sm">
+                <span className="tracking-[-0.01em] text-muted-foreground">{r.label}</span>
+                <span style={mono}>{r.value}</span>
+              </div>
+            ))}
+          </div>
+        </Card>
+      </div>
+
+      {credit && (
+        <div className="mt-5 flex justify-end">
+          <VasnevBadge />
+        </div>
+      )}
+      <Tooltip api={tip} mono={monoFamily} />
+      <style>{`
+.ab-root{--ab-radar:#12b863;--ab-rev-a:#12b863;--ab-rev-b:#12b863}
+.dark .ab-root{--ab-radar:#3BF08C;--ab-rev-a:#22D3EE;--ab-rev-b:#3BF08C}
+`}</style>
+    </div>
+  );
+}
+
+export default AnalyticsBento;
+
+
+demo.tsx
+"use client";
+
+import * as React from "react";
+import { AnalyticsBento } from "@/components/ui/analytics-bento";
+
+/* Geist + Geist Mono for the demo */
+function useFonts() {
+  React.useEffect(() => {
+    const id = "geist-fonts";
+    if (document.getElementById(id)) return;
+    const l = document.createElement("link");
+    l.id = id;
+    l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap";
+    document.head.appendChild(l);
+  }, []);
+}
+
+const bell = (x: number, m: number, s: number) => Math.exp(-(((x - m) / s) ** 2) / 2);
+const hours = Array.from({ length: 25 }, (_, h) => h);
+const desktop = [0, 1, 2].map((w) => hours.map((h) => Math.round(2400 * (1 - w * 0.16) * (bell(h, 13 - w * 0.6, 3.4) * 0.92 + bell(h, 20, 2.2) * 0.18))));
+const mobile = [0, 1, 2].map((w) => hours.map((h) => Math.round(2600 * (1 - w * 0.18) * (bell(h, 20.5 - w * 0.4, 3) * 0.95 + bell(h, 8, 1.8) * 0.2))));
+
+const revenue = [7420, 7510, 7460, 7380, 7490, 7640, 7720, 7680, 7590, 7560, 7630, 7780, 7900, 7960, 7910, 7850, 7880, 8010, 8140, 8230, 8190, 8120, 8260, 8430, 8560, 8620, 8700, 8890, 9020, 9134];
+
+export default function AnalyticsBentoDemo() {
+  useFonts();
+  return (
+    <div
+      className="min-h-screen w-full bg-background px-4 py-8 sm:px-6 sm:py-10"
+      style={{
+        backgroundImage: "radial-gradient(circle, color-mix(in oklab, var(--color-foreground) 7%, transparent) 0 1px, transparent 1.4px)",
+        backgroundSize: "20px 13px",
+        backgroundPosition: "-6px -1px",
+      }}
+    >
+      <AnalyticsBento
+        className="mx-auto max-w-[1240px]"
+        revenue={{
+          label: "Revenue",
+          value: 9134,
+          delta: "2.5%",
+          note: <>Avg. order <span className="text-foreground/80">$185</span></>,
+          caption: "Last 30 days",
+          series: revenue.map((value, i) => ({ value, label: new Date(2026, 8, 22 + i).toLocaleDateString("en-US", { month: "short", day: "numeric" }) })),
+        }}
+        sessions={{ label: "Sessions", value: 48210, delta: "12.4%", note: "By hour, last 3 weeks", desktop, mobile }}
+        categories={{
+          title: "Sales by category",
+          groups: [
+            { id: "product", name: "Product", color: "#7CFF5B", ink: "dark" },
+            { id: "eng", name: "Engineering", color: "#8B3DFF", ink: "light" },
+            { id: "growth", name: "Growth", color: "#FFB800", ink: "dark" },
+            { id: "brand", name: "Brand", color: "#FF5A1F", ink: "dark" },
+            { id: "ops", name: "Ops", color: "color-mix(in oklab, var(--color-muted-foreground) 45%, var(--color-muted))" },
+          ],
+          periods: [
+            { label: "Weekly", total: 2197, delta: "19.6%", compare: "vs $1,340 last week" },
+            { label: "Monthly", total: 8903, delta: "1.9%", compare: "vs $5,441 last month" },
+            { label: "Yearly", total: 98134, delta: "22%", compare: "vs $76,330 last year" },
+          ],
+          items: [
+            { name: "Design", group: "product", values: [509, 2140, 25600] },
+            { name: "Research", group: "product", values: [353, 1460, 17800] },
+            { name: "Frontend", group: "eng", values: [412, 1880, 22900] },
+            { name: "DevOps", group: "eng", values: [551, 2010, 24100] },
+            { name: "Testing", group: "eng", values: [532, 1720, 19400] },
+            { name: "Backend", group: "eng", values: [498, 2230, 26800] },
+            { name: "SMM", group: "growth", values: [445, 1590, 18100] },
+            { name: "SEO", group: "growth", values: [290, 1310, 16900] },
+            { name: "Content", group: "brand", values: [331, 1240, 13400] },
+            { name: "Support", group: "ops", values: [380, 1120, 12300] },
+            { name: "Legal", group: "ops", values: [118, 520, 6100] },
+          ],
+          table: {
+            columns: ["City", "Weekly", "Monthly", "Yearly"],
+            rows: [
+              { label: "New York", values: ["$20,030", "$50,331", "$270,120"] },
+              { label: "London", values: ["$18,782", "$40,795", "$210,650"] },
+              { label: "Tokyo", values: ["$14,221", "$30,123", "$200,080"] },
+            ],
+          },
+        }}
+        seasonality={{
+          title: "Seasonality",
+          years: [
+            {
+              label: "2026",
+              values: [16120, 20540, 24440, 18460, 28080, 21580, 17160, 25740, 30160, 22880, 32240, 23660],
+              stats: [
+                { label: "Monthly avg", value: 8097, delta: "19.6%", note: "44,214 orders" },
+                { label: "Year total", value: 312134, delta: "2.5%", note: "301,002 orders" },
+              ],
+              rows: [{ label: "New York", value: "201,192" }, { label: "London", value: "192,054" }, { label: "Tokyo", value: "161,300" }],
+            },
+            {
+              label: "2025",
+              values: [13260, 16640, 18720, 22360, 20020, 15860, 14560, 19240, 23920, 26260, 23140, 19760],
+              stats: [
+                { label: "Monthly avg", value: 6772, delta: "8.1%", note: "38,920 orders" },
+                { label: "Year total", value: 304521, delta: "4.4%", note: "287,410 orders" },
+              ],
+              rows: [{ label: "New York", value: "188,340" }, { label: "London", value: "171,215" }, { label: "Tokyo", value: "150,870" }],
+            },
+          ],
+        }}
+      />
+    </div>
+  );
+}
+
+```
+
+Implementation Guidelines
+ 1. Analyze the component structure and identify all required dependencies
+ 2. Review the component's argumens and state
+ 3. Identify any required context providers or hooks and install them
+ 4. Questions to Ask
+ - What data/props will be passed to this component?
+ - Are there any specific state management requirements?
+ - Are there any required assets (images, icons, etc.)?
+ - What is the expected responsive behavior?
+ - What is the best place to use this component in the app?
+
+Steps to integrate
+ 0. Copy paste all the code above in the correct directories
+ 1. Install external dependencies
+ 2. Fill image assets with Unsplash stock images you know exist
+ 3. Use lucide-react icons for svgs or logos if component requires them
+
+
+
+and also
+
+
+
+
+Add the official shadcn/ui repository as an additional upstream source for Daedalus:
+
+https://github.com/shadcn-ui/ui
+
+Inspect its v4 registry, particularly the New York v4 and Radix blocks, examples and complete layouts.
+
+Do not install or overwrite our existing 55 protected primitives.
+
+Identify useful composite components and application features that we do not already have. Prioritize dashboards, authentication layouts, sidebars, charts, advanced forms and complex navigation.
+
+Preserve original source, MIT attribution and upstream commit information.
+
+Adapt selected implementations into our existing source-first registry, including exact TypeScript contracts, reusable feature documentation, API/MySQL integration recipes and Chromium verification.
+
+First produce a deduplicated candidate inventory. Do not bulk-import everything or interrupt the currently active component intake.
+
+
+and here another component
+You are given a task to integrate an existing React component in the codebase
+
+The codebase should support:
+- shadcn project structure  
+- Tailwind CSS
+- Typescript
+
+If it doesn't, provide instructions on how to setup project via shadcn CLI, install Tailwind or Typescript.
+
+Determine the default path for components and styles. 
+If default path for components is not /components/ui, provide instructions on why it's important to create this folder
+Copy-paste this component to /components/ui folder:
+```tsx
+sneaker-product-hero.tsx
+"use client"
+
+import * as React from "react"
+import gsap from "gsap"
+
+/*
+ * Sneaker Product Hero — a product-detail section for one shoe in several
+ * colourways. Name and copy on the left, the shoe floating in the middle, and
+ * the buy column on the right: sizes, rating, price, colour swatches, add to
+ * cart and a like button.
+ *
+ * - A swatch swaps the colourway: the shoe on show tilts up and out through the
+ *   top while the new one rises in from below, the backdrop washes into the
+ *   colourway's tint and its name slides by, huge, behind the shoe.
+ * - A size re-prices the shoe and swaps its rating and review count; the
+ *   numbers roll to their new values.
+ * - The thumbnails and the "+N" chip open a gallery of every view.
+ * - The heart pops, throws a handful of small hearts and says it was saved.
+ * - Add to cart spins, ticks "Added" and drops a toast naming colour and size.
+ * - The shoe tilts towards the pointer over a glossy reflection, a light sweep
+ *   crosses it on every colour change, and holding the pointer on it opens a
+ *   magnifying loupe. Stock is tracked per size and per colour.
+ *
+ * GSAP drives the motion; the shoe idles on a slow float. With reduced motion
+ * everything changes in place and nothing floats, tilts or sweeps.
+ */
+
+// Per-size stock. A mapped type, not Record<>: 21st's tokenizer stalls on runs of generics.
+export type StockBySize = { [size: string]: number }
+
+export type SneakerView = {
+  src: string
+  /** Shown in the gallery, e.g. "Heel". */
+  label?: string
+  /** Point to zoom on, as fractions of the image (0–1). Default the centre. */
+  focus?: [number, number]
+  /** 1 shows the whole image. Default 1. */
+  zoom?: number
+  /** Mirror it, for the other side of the shoe. */
+  mirror?: boolean
+}
+
+export type SneakerVariant = {
+  /** Colour name: the swatch label, the alt text and the word behind the shoe. */
+  name: string
+  /** Any CSS colour for the swatch. */
+  swatch: string
+  /** The backdrop's tint for this colourway. Defaults to `swatch`. */
+  tint?: string
+  /** The shoe in side profile, toe to the left, on a transparent background. */
+  src: string
+  /**
+   * Every photo of this colourway. The first three are the thumbnails, the rest
+   * are counted on the "+N" chip. Defaults to seven framings of `src`.
+   */
+  gallery?: SneakerView[]
+  /** Size labels this colourway is sold out in. */
+  soldOut?: string[]
+  /** Stock per size label for this colourway; overrides the size's own. */
+  stock?: StockBySize
+}
+
+export type SneakerSize = {
+  label: string
+  soldOut?: boolean
+  /** Price in this size. Defaults to the `price` prop. */
+  price?: number
+  /** Stars out of five, fractions allowed. Defaults to the `rating` prop. */
+  rating?: number
+  /** Number of reviews. Defaults to the `reviews` prop. */
+  reviews?: number
+  /** Pairs left. 0 means sold out. */
+  stock?: number
+}
+
+export type SneakerProductHeroProps = {
+  variants: SneakerVariant[]
+  /** Index of the colourway shown first. */
+  defaultVariant?: number
+  eyebrow?: string
+  title?: string
+  description?: string
+  sizes?: SneakerSize[]
+  price?: number
+  rating?: number
+  reviews?: number
+  /** Put before the price. */
+  currency?: string
+  /** At or below this many pairs, the stock line warns "Only N left". */
+  lowStock?: number
+  toast?: string
+  /** Colour of a liked heart and its burst. */
+  likeColor?: string
+  onAddToCart?: (info: { variant: SneakerVariant; size: string; price: number }) => void
+  onLikeChange?: (liked: boolean) => void
+  /** Any CSS length. The section is at least this tall. Default 100svh. */
+  height?: number | string
+  className?: string
+  style?: React.CSSProperties
+}
+
+const STAR = "M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"
+const HEART =
+  "M12 20.3l-1.4-1.3C5.4 14.3 2 11.2 2 7.4 2 4.4 4.4 2 7.4 2c1.7 0 3.4.8 4.6 2.1C13.2 2.8 14.9 2 16.6 2 19.6 2 22 4.4 22 7.4c0 3.8-3.4 6.9-8.6 11.6z"
+
+// Seven framings of one side-profile photo, toe left: the gallery a shoe gets
+// when it has no photos of its own. Focus points sit on that layout.
+const FRAMINGS: Omit<SneakerView, "src">[] = [
+  { label: "Side" },
+  { label: "Inside", mirror: true },
+  { label: "Heel", focus: [0.86, 0.42], zoom: 1.8 },
+  { label: "Toe box", focus: [0.16, 0.6], zoom: 1.8 },
+  { label: "Laces", focus: [0.47, 0.34], zoom: 1.8 },
+  { label: "Midsole", focus: [0.45, 0.74], zoom: 1.7 },
+  { label: "Collar", focus: [0.74, 0.32], zoom: 1.9 },
+]
+
+// #region logic
+/** Background position that puts image point `f` (0–1) mid-box at zoom `z`. */
+export function focusPosition(f: number, z: number) {
+  if (z <= 1) return 50
+  const p = (f * z - 0.5) / (z - 1)
+  return Math.round(Math.min(1, Math.max(0, p)) * 1000) / 10
+}
+
+/** Price, rating and review count for a size, falling back to the defaults. */
+export function sizeStats(
+  size: { price?: number; rating?: number; reviews?: number } | undefined,
+  base: { price: number; rating: number; reviews: number },
+) {
+  return {
+    price: size?.price ?? base.price,
+    rating: Math.min(5, Math.max(0, size?.rating ?? base.rating)),
+    reviews: size?.reviews ?? base.reviews,
+  }
+}
+
+/** Whether a size is sold out in a colourway, and how many pairs are left. */
+export function availability(
+  size: { label: string; soldOut?: boolean; stock?: number } | undefined,
+  variant: { soldOut?: string[]; stock?: StockBySize } | undefined,
+) {
+  if (!size) return { soldOut: true, stock: 0 }
+  const stock = variant?.stock?.[size.label] ?? size.stock
+  const soldOut = !!size.soldOut || !!variant?.soldOut?.includes(size.label) || stock === 0
+  return { soldOut, stock: soldOut ? 0 : stock }
+}
+// #endregion
+
+/** Peak opacity of the floor reflection. */
+const REFLECT = 0.24
+
+const prefersReduced = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+function viewStyle(v: SneakerView): React.CSSProperties {
+  const z = v.zoom ?? 1
+  const [fx, fy] = v.focus ?? [0.5, 0.5]
+  return {
+    backgroundImage: `url("${v.src}")`,
+    backgroundSize: z <= 1 ? "contain" : `${z * 100}% auto`,
+    backgroundPosition: `${focusPosition(fx, z)}% ${focusPosition(fy, z)}%`,
+    transform: v.mirror ? "scaleX(-1)" : undefined,
+  }
+}
+
+function Stars({ value }: { value: number }) {
+  const row = (fill: boolean) =>
+    [0, 1, 2, 3, 4].map((i) => (
+      <svg key={i} viewBox="0 0 20 20" aria-hidden="true">
+        <path d={STAR} fill={fill ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+      </svg>
+    ))
+  return (
+    <span className="snp-stars" role="img" aria-label={`${value.toFixed(1)} out of 5 stars`}>
+      <span className="snp-starrow">{row(false)}</span>
+      <span className="snp-starrow snp-starfill" style={{ clipPath: `inset(0 ${100 - value * 20}% 0 0)` }}>
+        {row(true)}
+      </span>
+    </span>
+  )
+}
+
+export default function SneakerProductHero({
+  variants,
+  defaultVariant = 0,
+  eyebrow = "Women's Racing Shoe",
+  title = "Kestrel Vapor Pace 3",
+  description = "The Vapor Pace 3 pairs a springy foam core with a featherweight knit, so it gives back on race day and still feels kind on an easy Tuesday jog.",
+  sizes = [
+    { label: "36", price: 240, rating: 4.2, reviews: 86, stock: 12 },
+    { label: "37", price: 250, rating: 4.6, reviews: 142, stock: 3 },
+    { label: "38", soldOut: true },
+    { label: "39", price: 265, rating: 4.8, reviews: 59, stock: 8 },
+  ],
+  price = 250,
+  rating = 4.5,
+  reviews = 120,
+  currency = "$",
+  lowStock = 3,
+  toast = "Shopping Cart Updated",
+  likeColor = "#e11d48",
+  onAddToCart,
+  onLikeChange,
+  height = "100svh",
+  className,
+  style,
+}: SneakerProductHeroProps) {
+  const count = variants.length
+  const [active, setActive] = React.useState(() => Math.min(Math.max(defaultVariant, 0), Math.max(count - 1, 0)))
+  const avail = (vi: number, label: string) => availability(sizes.find((s) => s.label === label), variants[vi])
+  const firstFree = (vi: number) => sizes.find((s) => !avail(vi, s.label).soldOut)?.label ?? ""
+  const [size, setSize] = React.useState(() => firstFree(Math.min(Math.max(defaultVariant, 0), Math.max(count - 1, 0))))
+  const [cart, setCart] = React.useState("idle" as "idle" | "busy" | "done")
+  const cartTimers = React.useRef([] as number[])
+  const [vZoom, setVZoom] = React.useState(false)
+  const [hintSeen, setHintSeen] = React.useState(false)
+  const [liked, setLiked] = React.useState(false)
+  const [likeMsg, setLikeMsg] = React.useState("")
+  const [toastNote, setToastNote] = React.useState("")
+  const [viewer, setViewer] = React.useState(null as number | null)
+  const [thumbSet, setThumbSet] = React.useState(active)
+
+  const stats = sizeStats(
+    sizes.find((s) => s.label === size),
+    { price, rating, reviews },
+  )
+
+  const shoeRefs = React.useRef([] as (HTMLImageElement | null)[])
+  const wordRefs = React.useRef([] as (HTMLSpanElement | null)[])
+  const reflectRefs = React.useRef([] as (HTMLImageElement | null)[])
+  const tiltRef = React.useRef(null as HTMLDivElement | null)
+  const sheenRef = React.useRef(null as HTMLSpanElement | null)
+  const shoeStageRef = React.useRef(null as HTMLDivElement | null)
+  const loupeRef = React.useRef(null as HTMLSpanElement | null)
+  const loupeImgRef = React.useRef(null as HTMLSpanElement | null)
+  const holding = React.useRef(false)
+  const lastPointer = React.useRef("mouse")
+  const reflectWrapRef = React.useRef(null as HTMLDivElement | null)
+  const floatRef = React.useRef(null as HTMLDivElement | null)
+  const floorRef = React.useRef(null as HTMLSpanElement | null)
+  const rootRef = React.useRef(null as HTMLElement | null)
+  const thumbsRef = React.useRef(null as HTMLSpanElement | null)
+  const priceRef = React.useRef(null as HTMLSpanElement | null)
+  const countRef = React.useRef(null as HTMLSpanElement | null)
+  const likeRef = React.useRef(null as HTMLButtonElement | null)
+  const burstRef = React.useRef(null as HTMLSpanElement | null)
+  const pillRef = React.useRef(null as HTMLSpanElement | null)
+  const toastRef = React.useRef(null as HTMLDivElement | null)
+  const toastTimer = React.useRef(null as gsap.core.Tween | null)
+  const boxRef = React.useRef(null as HTMLDivElement | null)
+  const closeRef = React.useRef(null as HTMLButtonElement | null)
+  const opener = React.useRef(null as HTMLElement | null)
+  const shown = React.useRef(active)
+  // The numbers are rolled by hand; React renders their first values only.
+  const first = React.useRef(stats)
+
+  // Only the shoe and word on show are visible at first.
+  React.useLayoutEffect(() => {
+    shoeRefs.current.forEach((el, i) => el && gsap.set(el, { yPercent: 0, rotation: 0, autoAlpha: i === shown.current ? 1 : 0 }))
+    wordRefs.current.forEach((el, i) => el && gsap.set(el, { yPercent: 0, autoAlpha: i === shown.current ? 1 : 0 }))
+    reflectRefs.current.forEach((el, i) => el && gsap.set(el, { autoAlpha: i === shown.current ? REFLECT : 0 }))
+  }, [count])
+
+  // A slow float while the section is on screen.
+  React.useEffect(() => {
+    const wrap = floatRef.current
+    const floor = floorRef.current
+    const root = rootRef.current
+    if (!wrap || !floor || !root || prefersReduced()) return
+    const tl = gsap.timeline({ repeat: -1, yoyo: true, defaults: { duration: 2.6, ease: "sine.inOut" } })
+    tl.to(wrap, { y: "-1.1cqw" }, 0).to(floor, { scaleX: 0.88, opacity: 0.65 }, 0)
+    if (reflectWrapRef.current) tl.to(reflectWrapRef.current, { y: "1.1cqw" }, 0)
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? tl.resume() : tl.pause()))
+    io.observe(root)
+    return () => {
+      io.disconnect()
+      tl.kill()
+    }
+  }, [])
+
+  React.useEffect(() => () => {
+    toastTimer.current?.kill()
+    cartTimers.current.forEach(clearTimeout)
+  }, [])
+
+  // The shoe leans towards a fine pointer; the glow and the shadow follow.
+  React.useEffect(() => {
+    const root = rootRef.current
+    const tilt = tiltRef.current
+    const floor = floorRef.current
+    if (!root || !tilt || !floor || prefersReduced() || !window.matchMedia("(pointer: fine)").matches) return
+    gsap.set(tilt, { transformPerspective: 1100 })
+    const ry = gsap.quickTo(tilt, "rotationY", { duration: 0.8, ease: "power3.out" })
+    const rx = gsap.quickTo(tilt, "rotationX", { duration: 0.8, ease: "power3.out" })
+    const fx = gsap.quickTo(floor, "x", { duration: 0.9, ease: "power3.out" })
+    const glow = { x: 0, y: 0 }
+    const drift = (x: number, y: number) =>
+      gsap.to(glow, {
+        x,
+        y,
+        duration: 1,
+        ease: "power3.out",
+        overwrite: true,
+        onUpdate: () => {
+          root.style.setProperty("--mx", glow.x.toFixed(2) + "%")
+          root.style.setProperty("--my", glow.y.toFixed(2) + "%")
+        },
+      })
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return
+      const r = (shoeStageRef.current ?? root).getBoundingClientRect()
+      const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1))
+      const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1))
+      const k = holding.current ? 0 : 1
+      ry(nx * 12 * k)
+      rx(-ny * 7 * k)
+      fx(-nx * 14 * k)
+      drift(nx * 8, ny * 6)
+    }
+    const onLeave = () => {
+      ry(0)
+      rx(0)
+      fx(0)
+      drift(0, 0)
+    }
+    root.addEventListener("pointermove", onMove)
+    root.addEventListener("pointerleave", onLeave)
+    return () => {
+      root.removeEventListener("pointermove", onMove)
+      root.removeEventListener("pointerleave", onLeave)
+      gsap.killTweensOf(glow)
+    }
+  }, [])
+
+  // A band of light crosses the shoe: once on arrival, then on every colour.
+  const sweep = (delay: number) => {
+    const sh = sheenRef.current
+    if (!sh || prefersReduced()) return
+    gsap.fromTo(sh, { backgroundPosition: "130% 0%" }, { backgroundPosition: "-30% 0%", duration: 1.2, ease: "power2.inOut", delay })
+  }
+  React.useEffect(() => sweep(0.6), [])
+
+  // Roll the price and review count when the size changes.
+  const shownStats = React.useRef(stats)
+  React.useEffect(() => {
+    const from = shownStats.current
+    shownStats.current = stats
+    const p = priceRef.current
+    const c = countRef.current
+    if (!p || !c) return
+    const fmt = (n: number) => currency + Math.round(n)
+    if (prefersReduced()) {
+      p.textContent = fmt(stats.price)
+      c.textContent = `(${stats.reviews})`
+      return
+    }
+    const o = { price: from.price, reviews: from.reviews }
+    const tw = gsap.to(o, {
+      price: stats.price,
+      reviews: stats.reviews,
+      duration: 0.6,
+      ease: "power2.out",
+      onUpdate: () => {
+        p.textContent = fmt(o.price)
+        c.textContent = `(${Math.round(o.reviews)})`
+      },
+    })
+    if (from.price !== stats.price) gsap.fromTo(p, { y: stats.price > from.price ? 8 : -8, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" })
+    return () => {
+      tw.kill()
+    }
+  }, [stats.price, stats.reviews, currency])
+
+  const pick = (next: number) => {
+    const prev = shown.current
+    if (next === prev) return
+    setActive(next)
+    shown.current = next
+    if (avail(next, size).soldOut) setSize(firstFree(next))
+    const refl = reflectRefs.current
+    const rm = prefersReduced()
+    refl.forEach((el) => el && gsap.killTweensOf(el))
+    if (refl[prev]) gsap.to(refl[prev], { autoAlpha: 0, duration: rm ? 0 : 0.25 })
+    if (refl[next]) gsap.to(refl[next], { autoAlpha: REFLECT, duration: rm ? 0 : 0.6, delay: rm ? 0 : 0.45 })
+    const reduce = prefersReduced()
+    const shoes = shoeRefs.current
+    const words = wordRefs.current
+    ;[shoes, words].forEach((list) =>
+      list.forEach((el, i) => {
+        if (!el) return
+        gsap.killTweensOf(el)
+        if (i !== prev && i !== next) gsap.set(el, { autoAlpha: 0, yPercent: 0, rotation: 0 })
+      }),
+    )
+    if (reduce) {
+      ;[shoes, words].forEach((list) => {
+        if (list[prev]) gsap.set(list[prev], { autoAlpha: 0, yPercent: 0, rotation: 0 })
+        if (list[next]) gsap.set(list[next], { autoAlpha: 1, yPercent: 0, rotation: 0 })
+      })
+      setThumbSet(next)
+      return
+    }
+    // From the reference: a ~0.4 s swap, the old shoe lifting out the top as
+    // the new one rises from below, about 1.3 shoe-heights of travel.
+    if (shoes[prev]) gsap.to(shoes[prev], { yPercent: -130, rotation: -7, autoAlpha: 0, duration: 0.45, ease: "power2.in" })
+    if (shoes[next])
+      gsap.fromTo(
+        shoes[next],
+        { yPercent: 130, rotation: 9, autoAlpha: 0 },
+        { yPercent: 0, rotation: 0, autoAlpha: 1, duration: 0.7, ease: "back.out(1.3)", delay: 0.06 },
+      )
+    sweep(0.55)
+    if (words[prev]) gsap.to(words[prev], { yPercent: -70, autoAlpha: 0, duration: 0.55, ease: "power2.in" })
+    if (words[next]) gsap.fromTo(words[next], { yPercent: 70, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out", delay: 0.1 })
+    const thumbs = thumbsRef.current
+    if (thumbs)
+      gsap.to(thumbs, {
+        autoAlpha: 0,
+        x: -8,
+        duration: 0.16,
+        ease: "power1.in",
+        onComplete: () => {
+          setThumbSet(next)
+          gsap.fromTo(thumbs, { autoAlpha: 0, x: 8 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "power2.out" })
+        },
+      })
+    else setThumbSet(next)
+  }
+
+  const like = () => {
+    const next = !liked
+    setLiked(next)
+    setLikeMsg(next ? "Saved to favourites" : "Removed from favourites")
+    onLikeChange?.(next)
+    const from = likeRef.current
+    const pill = pillRef.current
+    if (!from || !pill) return
+    gsap.killTweensOf(pill)
+    if (prefersReduced()) {
+      gsap.set(pill, { autoAlpha: 1, y: 0 })
+      gsap.to(pill, { autoAlpha: 0, duration: 0, delay: 1.6 })
+      return
+    }
+    gsap
+      .timeline()
+      .fromTo(pill, { autoAlpha: 0, y: 6, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)" })
+      .to(pill, { autoAlpha: 0, y: -10, duration: 0.4, ease: "power2.in" }, "+=1.1")
+    gsap.fromTo(from.firstElementChild, { scale: next ? 0.5 : 1.2 }, { scale: 1, duration: 0.55, ease: "back.out(3)" })
+    const burst = burstRef.current
+    if (!next || !burst) return
+    Array.from(burst.children).forEach((h, i) => {
+      const a = (-90 + (i - 3) * 26 + gsap.utils.random(-8, 8)) * (Math.PI / 180)
+      const d = gsap.utils.random(26, 46)
+      gsap.fromTo(
+        h,
+        { x: 0, y: 0, scale: 0.4, autoAlpha: 1, rotation: 0 },
+        {
+          x: Math.cos(a) * d,
+          y: Math.sin(a) * d,
+          scale: gsap.utils.random(0.6, 1),
+          rotation: gsap.utils.random(-30, 30),
+          autoAlpha: 0,
+          duration: gsap.utils.random(0.6, 0.9),
+          ease: "power2.out",
+        },
+      )
+    })
+  }
+
+  const addToCart = () => {
+    if (cart !== "idle" || avail(shown.current, size).soldOut) return
+    const reduce = prefersReduced()
+    const later = (ms: number, fn: () => void) => cartTimers.current.push(window.setTimeout(fn, ms))
+    setCart(reduce ? "done" : "busy")
+    later(reduce ? 0 : 650, () => {
+      setCart("done")
+      showToast()
+    })
+    later(reduce ? 1600 : 2100, () => setCart("idle"))
+  }
+
+  const showToast = () => {
+    const variant = variants[shown.current]
+    if (variant) onAddToCart?.({ variant, size, price: stats.price })
+    setToastNote(variant ? `${variant.name} · size ${size}` : "")
+    const t = toastRef.current
+    if (!t) return
+    toastTimer.current?.kill()
+    gsap.killTweensOf(t)
+    if (prefersReduced()) {
+      gsap.set(t, { autoAlpha: 1, y: 0 })
+      toastTimer.current = gsap.delayedCall(3, () => gsap.set(t, { autoAlpha: 0 }))
+      return
+    }
+    gsap.fromTo(t, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" })
+    toastTimer.current = gsap.delayedCall(3, () =>
+      gsap.to(t, { autoAlpha: 0, y: 8, duration: 0.35, ease: "power2.in" }),
+    )
+  }
+
+  // Hold a mouse or pen on the shoe for a loupe; tap it on touch to open the photos.
+  const placeLoupe = (e: React.PointerEvent) => {
+    const stage = shoeStageRef.current
+    const img = shoeRefs.current[shown.current]
+    const lp = loupeRef.current
+    const li = loupeImgRef.current
+    if (!stage || !img || !lp || !li) return
+    const st = stage.getBoundingClientRect()
+    const r = img.getBoundingClientRect()
+    const L = lp.offsetWidth
+    const Z = 2.2
+    gsap.set(lp, { x: e.clientX - st.left - L / 2, y: e.clientY - st.top - L / 2 })
+    li.style.backgroundSize = `${r.width * Z}px ${r.height * Z}px`
+    li.style.backgroundPosition = `${-((e.clientX - r.left) * Z - L / 2)}px ${-((e.clientY - r.top) * Z - L / 2)}px`
+  }
+  const onStageDown = (e: React.PointerEvent) => {
+    lastPointer.current = e.pointerType
+    if (e.pointerType === "touch" || e.button !== 0) return
+    const lp = loupeRef.current
+    const li = loupeImgRef.current
+    const cur = variants[shown.current]
+    if (!lp || !li || !cur) return
+    holding.current = true
+    setHintSeen(true)
+    e.currentTarget.setPointerCapture(e.pointerId)
+    li.style.backgroundImage = `url("${cur.src}")`
+    if (tiltRef.current) gsap.to(tiltRef.current, { rotationX: 0, rotationY: 0, duration: 0.3 })
+    placeLoupe(e)
+    gsap.fromTo(lp, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: prefersReduced() ? 0 : 0.3, ease: "back.out(2)" })
+  }
+  const onStageMove = (e: React.PointerEvent) => {
+    if (holding.current) placeLoupe(e)
+  }
+  const onStageUp = () => {
+    if (!holding.current) return
+    holding.current = false
+    if (loupeRef.current) gsap.to(loupeRef.current, { autoAlpha: 0, scale: 0.7, duration: prefersReduced() ? 0 : 0.2 })
+  }
+
+  const v = variants[thumbSet] ?? variants[0]
+  const views: SneakerView[] = v ? (v.gallery?.length ? v.gallery : FRAMINGS.map((f) => ({ ...f, src: v.src }))) : []
+  const more = Math.max(0, views.length - 3)
+
+  // Gallery: open, step, close, keyboard.
+  const openViewer = (i: number) => {
+    opener.current = document.activeElement as HTMLElement | null
+    setViewer(i)
+  }
+  const closeViewer = React.useCallback(() => {
+    setViewer(null)
+    setVZoom(false)
+    opener.current?.focus()
+  }, [])
+  const step = React.useCallback(
+    (d: number) => {
+      setVZoom(false)
+      setViewer((i) => (i === null ? i : (i + d + views.length) % views.length))
+    },
+    [views.length],
+  )
+  React.useEffect(() => {
+    if (viewer === null) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeViewer()
+      else if (e.key === "ArrowRight") step(1)
+      else if (e.key === "ArrowLeft") step(-1)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [viewer === null, closeViewer, step])
+  const isOpen = viewer !== null
+  React.useLayoutEffect(() => {
+    if (!isOpen) return
+    closeRef.current?.focus()
+    if (!prefersReduced() && boxRef.current)
+      gsap.fromTo(boxRef.current, { autoAlpha: 0, scale: 0.94, y: 16 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.45, ease: "power3.out" })
+  }, [isOpen])
+  const frameRef = React.useRef(null as HTMLDivElement | null)
+  React.useLayoutEffect(() => {
+    if (viewer === null || prefersReduced() || !frameRef.current) return
+    gsap.fromTo(frameRef.current, { autoAlpha: 0.2, scale: 0.985 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power2.out" })
+  }, [viewer])
+
+  const tintOf = (vv: SneakerVariant) => vv.tint ?? vv.swatch
+  const here = avail(active, size)
+  const stockTone = here.soldOut ? "out" : here.stock !== undefined && here.stock <= lowStock ? "low" : "ok"
+  const stockText =
+    stockTone === "out"
+      ? "Sold out in this colour"
+      : stockTone === "low"
+        ? `Only ${here.stock} left in size ${size}`
+        : "In stock · ships in 2 days"
+
+  return (
+    <section
+      ref={rootRef}
+      className={"snp-root" + (className ? " " + className : "")}
+      style={{ minHeight: height, ["--snp-like" as string]: likeColor, ["--snp-tint" as string]: v ? tintOf(variants[active] ?? v) : "transparent", ...style }}
+      aria-label={title}
+    >
+      <style>{`
+.snp-root{position:relative;display:flex;flex-direction:column;width:100%;container-type:inline-size;overflow:hidden;isolation:isolate;
+  color:var(--color-foreground);background:color-mix(in oklab,var(--color-foreground) 4%,var(--color-background));
+  font-family:inherit;-webkit-font-smoothing:antialiased}
+:where(.snp-root) :where(*,*::before,*::after){box-sizing:border-box}
+:where(.snp-root) :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+.snp-root img{max-width:none;display:block}
+.snp-bg{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .8s ease;pointer-events:none;
+  background:radial-gradient(var(--snp-gs,48% 62%) at calc(50% + var(--mx,0%)) calc(var(--snp-gy,52%) + var(--my,0%)),color-mix(in oklab,var(--t) 42%,transparent),transparent 72%),
+    color-mix(in oklab,var(--t) 15%,color-mix(in oklab,var(--color-foreground) 4%,var(--color-background)))}
+.snp-bg[data-on="true"]{opacity:1}
+.snp-body{position:relative;flex:1;display:grid;grid-template-columns:20cqw minmax(0,1fr) 17cqw;column-gap:3cqw;align-items:start;align-content:center;
+  padding:4cqw 9cqw 4cqw 7.3cqw;overflow:hidden}
+.snp-info{align-self:start;position:relative;z-index:1}
+.snp-eyebrow{margin:0;font-size:max(12px,1.5cqw);color:var(--color-muted-foreground)}
+.snp-title{margin:2cqw 0 0;font-size:max(22px,2.4cqw);line-height:1.18;font-weight:600;letter-spacing:-.01em;max-width:17cqw;text-wrap:balance}
+.snp-desc{margin:3.6cqw 0 0;max-width:19cqw;font-size:max(11px,1.05cqw);line-height:1.45;font-style:italic;color:var(--color-muted-foreground)}
+.snp-thumbs{display:flex;align-items:center;gap:2.4cqw;margin-top:9cqw}
+.snp-thumbset{display:flex;align-items:center;gap:inherit}
+.snp-thumb{flex:none;width:4.6cqw;height:3cqw;overflow:hidden;border-radius:4px;outline-offset:3px;transition:transform .25s}
+.snp-thumb:hover{transform:translateY(-2px)}
+.snp-view{display:block;width:100%;height:100%;background-repeat:no-repeat}
+.snp-more{flex:none;width:3cqw;height:3cqw;display:grid;place-items:center;background:var(--color-foreground);color:var(--color-background);
+  font-size:max(10px,1.05cqw);transition:transform .25s}
+.snp-more:hover{transform:scale(1.08)}
+.snp-stage{position:relative;align-self:stretch;max-height:42cqw;min-height:26cqw}
+.snp-word{position:absolute;left:50%;top:0;translate:-50% -14%;font-size:11cqw;line-height:1;font-weight:800;letter-spacing:-.04em;
+  text-transform:uppercase;white-space:nowrap;color:color-mix(in oklab,var(--t) 34%,transparent);pointer-events:none;user-select:none}
+.snp-float{position:absolute;inset:0}
+.snp-tilt{position:absolute;inset:0;transform-style:preserve-3d}
+.snp-reflects{position:absolute;inset:0;pointer-events:none}
+.snp-shoe.snp-reflect{transform:scaleY(-1);transform-origin:50% 88.5%;filter:blur(.6px);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 52%,#000 88%);mask-image:linear-gradient(to bottom,transparent 52%,#000 88%)}
+.snp-shoe.snp-sheen{display:block;pointer-events:none;filter:none;
+  background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) 130% 0/300% 100% no-repeat;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.snp-loupe{position:absolute;left:0;top:0;z-index:3;width:max(130px,15cqw);aspect-ratio:1;border-radius:50%;overflow:hidden;
+  visibility:hidden;opacity:0;pointer-events:none;background:color-mix(in oklab,var(--snp-tint) 18%,var(--color-background));
+  box-shadow:0 0 0 2px var(--color-background),0 18px 44px -12px rgba(0,0,0,.4)}
+.snp-loupe>span{position:absolute;inset:0;background-repeat:no-repeat}
+.snp-hint{position:absolute;left:3%;bottom:4%;transition:opacity .5s;font-size:max(10px,.85cqw);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--color-muted-foreground);pointer-events:none}
+.snp-hint-touch{display:none}
+.snp-hint[data-seen="true"]{opacity:0}
+@media (pointer:fine){.snp-stage{cursor:zoom-in}}
+@media (pointer:coarse){.snp-hint-fine{display:none}.snp-hint-touch{display:inline}}
+.snp-shoe{position:absolute;left:50%;top:50%;width:96%;height:auto;aspect-ratio:16/9;object-fit:contain;translate:-50% -58%;
+  filter:drop-shadow(0 1.6cqw 1.4cqw rgba(0,0,0,.12))}
+.snp-floor{position:absolute;left:18%;right:14%;top:50%;height:4cqw;translate:0 6.6cqw;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);filter:blur(4px)}
+.snp-buy{align-self:start;font-size:max(11px,1.25cqw);position:relative;z-index:1}
+.snp-label{display:block;font-size:max(12px,1.45cqw);color:var(--color-muted-foreground);letter-spacing:.02em}
+.snp-sizes{display:flex;gap:1.6cqw;margin-top:1.5cqw}
+.snp-size{width:max(32px,3.1cqw);height:max(32px,3.1cqw);border-radius:50%;display:grid;place-items:center;
+  border:1.5px solid var(--color-foreground);font-size:max(11px,1.15cqw);font-weight:500;transition:background .25s,color .25s,transform .2s}
+.snp-size:not(:disabled):hover{transform:scale(1.07)}
+.snp-size[aria-pressed="true"]{background:var(--color-foreground);color:var(--color-background)}
+.snp-size:disabled{opacity:.35;cursor:not-allowed;border-width:1px}
+.snp-stock{display:flex;align-items:center;gap:.6cqw;margin-top:1.2cqw;font-size:max(10px,.95cqw);color:var(--color-muted-foreground)}
+.snp-stock::before{content:"";width:max(6px,.55cqw);height:max(6px,.55cqw);border-radius:50%;background:#22c55e}
+.snp-stock[data-tone="low"]{color:#c2410c}
+.snp-stock[data-tone="low"]::before{background:#f97316}
+.snp-stock[data-tone="out"]::before{background:var(--color-muted-foreground)}
+.snp-row{display:flex;align-items:center;justify-content:space-between;margin-top:3cqw}
+.snp-rating{display:flex;align-items:center;gap:.6cqw}
+.snp-stars{position:relative;display:inline-block;color:var(--color-muted-foreground)}
+.snp-starrow{display:flex;gap:.35cqw}
+.snp-starfill{position:absolute;inset:0;color:var(--color-foreground);transition:clip-path .6s cubic-bezier(.2,.8,.2,1)}
+.snp-stars svg{width:max(11px,1.25cqw);height:max(11px,1.25cqw)}
+.snp-count{font-size:max(10px,1cqw);color:var(--color-muted-foreground);font-variant-numeric:tabular-nums}
+.snp-price{display:inline-block;font-weight:600;font-size:max(13px,1.4cqw);font-variant-numeric:tabular-nums}
+.snp-colour{margin-top:3.1cqw}
+.snp-swatches{display:flex;gap:2.4cqw;margin-top:3.2cqw}
+.snp-swatch{width:max(30px,3.1cqw);height:max(30px,3.1cqw);border-radius:50%;background:var(--sw);
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--color-foreground) 22%,transparent);transition:box-shadow .3s,transform .2s}
+.snp-swatch:hover{transform:scale(1.08)}
+.snp-swatch[aria-pressed="true"]{box-shadow:inset 0 0 0 max(3px,.3cqw) var(--sw),inset 0 0 0 max(6px,.65cqw) var(--color-background),
+  inset 0 0 0 20cqw var(--sw)}
+.snp-actions{position:relative;display:flex;align-items:center;gap:3.6cqw;margin-top:4.2cqw}
+.snp-cta{height:max(40px,4.4cqw);padding:0 2cqw;background:var(--color-foreground);color:var(--color-background);
+  font-weight:600;font-size:max(11px,1.15cqw);letter-spacing:.02em;white-space:nowrap;transition:transform .15s}
+.snp-cta:active{transform:scale(.96)}
+.snp-cta{position:relative;display:grid;place-items:center;min-width:max(150px,11.6cqw);overflow:hidden;transition:transform .15s,background .35s}
+.snp-cta>span{grid-area:1/1;display:inline-flex;align-items:center;gap:.6em;transition:opacity .25s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.snp-cta-busy,.snp-cta-done{opacity:0;transform:translateY(70%)}
+.snp-cta[data-state="busy"] .snp-cta-idle,.snp-cta[data-state="done"] .snp-cta-idle{opacity:0;transform:translateY(-70%)}
+.snp-cta[data-state="busy"] .snp-cta-busy,.snp-cta[data-state="done"] .snp-cta-done{opacity:1;transform:none}
+.snp-cta[data-state="done"]{background:#15803d;color:#fff}
+.snp-cta-busy i{width:1.15em;height:1.15em;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:snp-spin .7s linear infinite}
+@keyframes snp-spin{to{transform:rotate(360deg)}}
+.snp-cta-done svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s .12s ease}
+.snp-cta[data-state="done"] .snp-cta-done svg{stroke-dashoffset:0}
+.snp-cta:disabled{opacity:.45;cursor:not-allowed}
+.snp-like{position:relative;width:max(24px,2.4cqw);height:max(24px,2.4cqw);display:grid;place-items:center}
+.snp-like>svg{width:80%;height:80%;overflow:visible}
+.snp-like>svg path{fill:none;stroke:currentColor;stroke-width:1.8;transition:fill .3s,stroke .3s}
+.snp-like[aria-pressed="true"]>svg path{fill:var(--snp-like);stroke:var(--snp-like)}
+.snp-burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.snp-burst svg{position:absolute;left:-6px;top:-6px;width:12px;height:12px;color:var(--snp-like);opacity:0}
+.snp-pill{position:absolute;right:-.4cqw;bottom:calc(100% + 1cqw);padding:.6cqw 1.2cqw;border-radius:999px;white-space:nowrap;
+  background:var(--color-foreground);color:var(--color-background);font-size:max(10px,.95cqw);font-weight:500;
+  visibility:hidden;opacity:0;pointer-events:none}
+.snp-pill b{color:var(--snp-like);font-weight:700}
+.snp-toast{position:absolute;left:50%;bottom:6.6cqw;translate:-50% 0;display:flex;align-items:center;gap:1cqw;padding:1.1cqw 2.2cqw;
+  border-radius:999px;background:var(--color-background);font-size:max(11px,1cqw);font-weight:500;white-space:nowrap;
+  box-shadow:0 6px 24px color-mix(in oklab,var(--color-foreground) 8%,transparent);visibility:hidden;opacity:0;z-index:2}
+.snp-toast i{width:max(9px,1cqw);height:max(9px,1cqw);border-radius:50%;background:#22c55e;
+  box-shadow:0 0 0 3px color-mix(in oklab,#22c55e 25%,transparent)}
+.snp-toast small{font-size:inherit;color:var(--color-muted-foreground);font-weight:400}
+.snp-viewer{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px}
+.snp-scrim{position:absolute;inset:0;background:color-mix(in oklab,var(--color-background) 72%,transparent);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);cursor:zoom-out}
+.snp-box{position:relative;width:min(880px,100%);display:flex;flex-direction:column;gap:14px}
+.snp-frame{position:relative;aspect-ratio:16/10;max-height:72vh;width:100%;border-radius:14px;overflow:hidden;
+  background:radial-gradient(60% 70% at 50% 55%,color-mix(in oklab,var(--snp-tint) 38%,transparent),transparent 75%),
+    color-mix(in oklab,var(--snp-tint) 14%,var(--color-background));
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.35)}
+.snp-frame .snp-view{position:absolute;inset:0;width:auto;height:auto;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.snp-frame{cursor:zoom-in}
+.snp-frame[data-zoom="true"]{cursor:zoom-out}
+.snp-vbar{display:flex;align-items:center;gap:12px;font-size:14px}
+.snp-vbar strong{font-weight:600}
+.snp-vbar span{color:var(--color-muted-foreground);font-variant-numeric:tabular-nums}
+.snp-vbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--color-background);
+  box-shadow:0 0 0 1px color-mix(in oklab,var(--color-foreground) 14%,transparent);transition:transform .2s}
+.snp-vbtn:hover{transform:scale(1.08)}
+.snp-vbtn svg{width:18px;height:18px}
+.snp-nav-l,.snp-nav-r{position:absolute;top:50%;translate:0 -50%}
+.snp-nav-l{left:14px}.snp-nav-r{right:14px}
+.snp-close{margin-left:auto}
+.snp-rail{display:flex;gap:8px;overflow-x:auto;padding:2px}
+.snp-rail button{flex:none;width:76px;height:48px;border-radius:8px;overflow:hidden;opacity:.55;transition:opacity .2s;
+  background:color-mix(in oklab,var(--snp-tint) 12%,var(--color-background))}
+.snp-rail button[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px var(--color-foreground)}
+@container (max-width:760px){
+  .snp-body{grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:24px 20px 72px;row-gap:8px;align-items:start}
+  .snp-desc{max-width:none;margin-top:12px}
+  .snp-thumbs{margin-top:16px;gap:16px}
+  .snp-thumb{width:56px;height:36px}
+  .snp-more{width:36px;height:36px}
+  .snp-stage{order:-1;min-height:60cqw}
+  .snp-word{font-size:20cqw;top:0}
+  .snp-info{display:contents}
+  .snp-eyebrow{order:-3}
+  .snp-title{order:-2;margin-top:4px;max-width:none}
+  .snp-desc,.snp-thumbs{order:2}
+  .snp-floor{height:9cqw;translate:0 15cqw}
+  .snp-buy{order:1}
+  .snp-sizes{gap:10px;margin-top:10px}
+  .snp-row,.snp-colour{margin-top:18px}
+  .snp-rating{gap:6px}
+  .snp-swatches{margin-top:12px;gap:16px}
+  .snp-actions{margin-top:22px;gap:20px}
+  .snp-cta{flex:1}
+  .snp-stock{margin-top:8px;gap:6px}
+  .snp-hint{bottom:2%}
+  .snp-pill{padding:6px 10px;bottom:calc(100% + 8px)}
+  .snp-toast{left:50%;bottom:20px;padding:10px 18px;gap:8px}
+  .snp-viewer{padding:12px}
+  .snp-bg{--snp-gy:22%;--snp-gs:85% 26%}
+  .snp-rail button{width:60px;height:40px}
+  .snp-nav-l{left:8px}.snp-nav-r{right:8px}
+  .snp-vbtn{width:36px;height:36px}
+}
+@media (prefers-reduced-motion: reduce){
+  .snp-root *{transition:none!important;animation:none!important}
+}
+`}</style>
+
+      {variants.map((vv, i) => (
+        <span key={i} className="snp-bg" data-on={i === active} style={{ ["--t" as string]: tintOf(vv) }} aria-hidden="true" />
+      ))}
+
+      <div className="snp-body">
+        <div className="snp-info">
+          <p className="snp-eyebrow">{eyebrow}</p>
+          <h2 className="snp-title">{title}</h2>
+          <p className="snp-desc">{description}</p>
+          <div className="snp-thumbs">
+            <span className="snp-thumbset" ref={thumbsRef}>
+              {views.slice(0, 3).map((vw, i) => (
+                <button key={i} type="button" className="snp-thumb" aria-label={`View ${vw.label ?? `photo ${i + 1}`}`} onClick={() => openViewer(i)}>
+                  <span className="snp-view" style={viewStyle(vw)} />
+                </button>
+              ))}
+            </span>
+            {more > 0 && (
+              <button type="button" className="snp-more" aria-label={`View all ${views.length} photos`} onClick={() => openViewer(3)}>
+                +{more}
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div
+          className="snp-stage"
+          ref={shoeStageRef}
+          onPointerDown={onStageDown}
+          onPointerMove={onStageMove}
+          onPointerUp={onStageUp}
+          onPointerCancel={onStageUp}
+          onClick={() => {
+            if (lastPointer.current === "touch") openViewer(0)
+          }}
+        >
+          {variants.map((vv, i) => (
+            <span
+              key={i}
+              ref={(el) => {
+                wordRefs.current[i] = el
+              }}
+              className="snp-word"
+              style={{ ["--t" as string]: tintOf(vv), visibility: i === active ? "visible" : "hidden" }}
+              aria-hidden="true"
+            >
+              {vv.name}
+            </span>
+          ))}
+          <span className="snp-floor" ref={floorRef} aria-hidden="true" />
+          <div className="snp-reflects" ref={reflectWrapRef} aria-hidden="true">
+            {variants.map((vv, i) => (
+              <img
+                key={i}
+                ref={(el) => {
+                  reflectRefs.current[i] = el
+                }}
+                className="snp-shoe snp-reflect"
+                src={vv.src}
+                alt=""
+                draggable={false}
+                style={{ visibility: i === active ? "visible" : "hidden" }}
+              />
+            ))}
+          </div>
+          <div className="snp-float" ref={floatRef}>
+            <div className="snp-tilt" ref={tiltRef}>
+            {variants.map((vv, i) => (
+              <img
+                key={i}
+                ref={(el) => {
+                  shoeRefs.current[i] = el
+                }}
+                className="snp-shoe"
+                src={vv.src}
+                alt={i === active ? `${title} in ${vv.name}` : ""}
+                aria-hidden={i === active ? undefined : true}
+                draggable={false}
+                style={{ visibility: i === active ? "visible" : "hidden" }}
+              />
+            ))}
+              <span
+                className="snp-shoe snp-sheen"
+                ref={sheenRef}
+                aria-hidden="true"
+                style={{ WebkitMaskImage: `url("${variants[active]?.src}")`, maskImage: `url("${variants[active]?.src}")` }}
+              />
+            </div>
+          </div>
+          <span className="snp-loupe" ref={loupeRef} aria-hidden="true">
+            <span ref={loupeImgRef} />
+          </span>
+          <span className="snp-hint" data-seen={hintSeen} aria-hidden="true">
+            <span className="snp-hint-fine">Hold to zoom</span>
+            <span className="snp-hint-touch">Tap to view</span>
+          </span>
+        </div>
+
+        <div className="snp-buy">
+          <span className="snp-label">SIZE</span>
+          <div className="snp-sizes" role="group" aria-label="Size">
+            {sizes.map((s) => (
+              <button
+                key={s.label}
+                type="button"
+                className="snp-size"
+                aria-pressed={size === s.label}
+                disabled={avail(active, s.label).soldOut}
+                aria-label={avail(active, s.label).soldOut ? `Size ${s.label}, sold out` : `Size ${s.label}`}
+                onClick={() => setSize(s.label)}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+          <span className="snp-stock" data-tone={stockTone} aria-live="polite">
+            {stockText}
+          </span>
+          <div className="snp-row">
+            <span className="snp-label">REVIEWS</span>
+            <span className="snp-rating">
+              <Stars value={stats.rating} />
+              <span className="snp-count" ref={countRef} aria-label="reviews">
+                ({first.current.reviews})
+              </span>
+            </span>
+          </div>
+          <div className="snp-row" aria-live="polite">
+            <span className="snp-label">PRICE</span>
+            <span className="snp-price" ref={priceRef}>
+              {currency + first.current.price}
+            </span>
+          </div>
+          <span className="snp-label snp-colour">COLOUR</span>
+          <div className="snp-swatches" role="group" aria-label="Colour">
+            {variants.map((vv, i) => (
+              <button
+                key={i}
+                type="button"
+                className="snp-swatch"
+                aria-pressed={i === active}
+                aria-label={vv.name}
+                style={{ ["--sw" as string]: vv.swatch }}
+                onClick={() => pick(i)}
+              />
+            ))}
+          </div>
+          <div className="snp-actions">
+            <button type="button" className="snp-cta" data-state={cart} onClick={addToCart} disabled={here.soldOut} aria-live="polite">
+              <span className="snp-cta-idle">{here.soldOut ? "SOLD OUT" : "ADD TO CART"}</span>
+              <span className="snp-cta-busy" aria-hidden="true">
+                <i />
+              </span>
+              <span className="snp-cta-done">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12.5l4.2 4.2L19 7" />
+                </svg>
+                ADDED
+              </span>
+            </button>
+            <button ref={likeRef} type="button" className="snp-like" aria-pressed={liked} aria-label="Save to favourites" onClick={like}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={HEART} />
+              </svg>
+              <span className="snp-burst" ref={burstRef} aria-hidden="true">
+                {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+                  <svg key={i} viewBox="0 0 24 24">
+                    <path d={HEART} fill="currentColor" />
+                  </svg>
+                ))}
+              </span>
+            </button>
+            <span className="snp-pill" ref={pillRef} role="status" aria-live="polite">
+              {liked ? <b>♥ </b> : null}
+              {likeMsg}
+            </span>
+          </div>
+        </div>
+
+        <div className="snp-toast" ref={toastRef} role="status" aria-live="polite">
+          <i aria-hidden="true" />
+          {toast}
+          {toastNote && <small>· {toastNote}</small>}
+        </div>
+      </div>
+
+      {viewer !== null && views[viewer] && (
+        <div className="snp-viewer" role="dialog" aria-modal="true" aria-label={`${title} photos`}>
+          <button type="button" className="snp-scrim" aria-label="Close photos" tabIndex={-1} onClick={closeViewer} />
+          <div className="snp-box" ref={boxRef}>
+            <div className="snp-vbar">
+              <strong>{views[viewer].label ?? "Photo"}</strong>
+              <span>
+                {viewer + 1} / {views.length}
+              </span>
+              <button ref={closeRef} type="button" className="snp-vbtn snp-close" aria-label="Close photos" onClick={closeViewer}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
+            <div
+              className="snp-frame"
+              ref={frameRef}
+              data-zoom={vZoom}
+              onClick={(e) => {
+                if ((e.target as HTMLElement).closest("button")) return
+                setVZoom((z) => !z)
+              }}
+              onPointerMove={(e) => {
+                if (!vZoom) return
+                const r = e.currentTarget.getBoundingClientRect()
+                const el = e.currentTarget.firstElementChild as HTMLElement | null
+                if (el) el.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`
+              }}
+            >
+              <span
+                className="snp-view"
+                style={{
+                  ...viewStyle(views[viewer]),
+                  transform: `${views[viewer].mirror ? "scaleX(-1) " : ""}scale(${vZoom ? 2.2 : 1})`,
+                }}
+                role="img"
+                aria-label={`${v?.name} ${views[viewer].label ?? ""}`}
+              />
+              <button type="button" className="snp-vbtn snp-nav-l" aria-label="Previous photo" onClick={() => step(-1)}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M15 5l-7 7 7 7" />
+                </svg>
+              </button>
+              <button type="button" className="snp-vbtn snp-nav-r" aria-label="Next photo" onClick={() => step(1)}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+            <div className="snp-rail">
+              {views.map((vw, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`Show ${vw.label ?? `photo ${i + 1}`}`}
+                  aria-current={i === viewer}
+                  onClick={() => {
+                    setVZoom(false)
+                    setViewer(i)
+                  }}
+                >
+                  <span className="snp-view" style={viewStyle(vw)} />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}
+
+
+demo.tsx
+"use client"
+
+import SneakerProductHero, { type SneakerVariant, type SneakerView } from "@/components/ui/sneaker-product-hero"
+
+// One unbranded running shoe in three colourways, AI-generated for this demo
+// (side and front three-quarter shots), cut out to transparency and inlined as
+// WebP so nothing is fetched. Onyx's three-quarter shot is recoloured from Cobalt's.
+const CLOUD = "data:image/webp;base64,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
+
+
+
+
+and another one here u go

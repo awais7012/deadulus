@@ -51,6 +51,7 @@ const CAPABILITY_SUPPORT = {
   gallery: ["block.dish-orbit-carousel"],
   metrics: ["block.analytics-metrics"],
   dashboard: ["block.glassy-dashboard"],
+  "product-hero": ["block.sneaker-product-hero"],
   thread: ["block.chat-thread"],
 };
 const CAPABILITY_QUERY = {
@@ -60,6 +61,7 @@ const CAPABILITY_QUERY = {
   gallery: "image gallery showcase carousel of items",
   metrics: "analytics metrics widgets and charts",
   dashboard: "analytics dashboard workspace with charts activity table operations board and csv export",
+  "product-hero": "oversized product hero for one item with colourways size selection price and add to cart",
   thread: "conversation message thread chat history",
   feed: "feed of posts with comments and votes",
   votes: "upvote downvote score control",
@@ -74,6 +76,7 @@ const CAPABILITY_QUERY = {
 };
 const DOMAINS = [
   { appType: "restaurant", test: /restaurant|menu|dish|food|sushi|cafe|bistro|kitchen/i, caps: ["nav", "hero", "catalog", "detail", "cta", "footer"], pages: ["home", "menu", "dish detail"], features: ["hero", "menu browsing", "dish detail", "call to action"], backend: ["catalogue read API"], models: ["products"] },
+  { appType: "shop", test: /product page|product hero|single product|one product|sneaker|shoe|footwear|apparel|trainer/i, caps: ["nav", "product-hero", "cta", "footer"], pages: ["product page"], features: ["product hero", "colourway selection", "size selection", "add to cart"], backend: ["catalogue read API"], models: ["products"] },
   { appType: "shop", test: /shop|store|storefront|boutique|catalogue|ecommerce|pottery|merch|product/i, caps: ["nav", "hero", "catalog", "detail", "cta", "footer"], pages: ["home", "collection", "product detail"], features: ["hero", "collection grid", "product detail", "add to basket"], backend: ["catalogue read API"], models: ["products"] },
   { appType: "dashboard", test: /dashboard|analytics|reporting|operations board/i, caps: ["dashboard"], pages: ["dashboard"], features: ["kpi cards", "charts", "activity table", "csv export"], backend: ["aggregate read API"], models: ["records"] },
   { appType: "community", test: /community|reddit|forum|posts?|comments?|votes?|moderation|threaded/i, caps: ["nav", "hero", "feed", "thread", "votes", "auth", "moderation", "footer"], pages: ["home feed", "post page", "community page"], features: ["feed", "threaded comments", "voting", "authentication", "moderation"], backend: ["posts/comments/votes write API", "pagination", "users and roles"], models: ["users", "posts", "comments", "votes", "communities"] },

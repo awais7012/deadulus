@@ -1,0 +1,2873 @@
+here anoteh comonsnet You are given a task to integrate an existing React component in the codebase
+
+The codebase should support:
+- shadcn project structure  
+- Tailwind CSS
+- Typescript
+
+If it doesn't, provide instructions on how to setup project via shadcn CLI, install Tailwind or Typescript.
+
+Determine the default path for components and styles. 
+If default path for components is not /components/ui, provide instructions on why it's important to create this folder
+Copy-paste this component to /components/ui folder:
+```tsx
+glassy-dashboard.tsx
+"use client";
+
+import { useId, useState, type CSSProperties, type ReactNode, useEffect, useRef, type MouseEvent } from "react";
+
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Box, CircleDollarSign, Clock3, Download, Ellipsis, Eye, Filter, ListChecks, Search, ShieldCheck, ShoppingBag, TriangleAlert, Users, Zap, ArrowDownToLine, BarChart3, Bell, BriefcaseBusiness, ChevronRight, Command, LayoutDashboard, Moon, Sun, TrendingUp, X } from "lucide-react";
+
+import { useGSAP } from "@gsap/react";
+
+import { gsap } from "gsap";
+
+import "@fontsource-variable/manrope";
+
+
+
+/** A spatial analytics workspace with four views, sample records, and local CSV export.
+
+ * Pass a background image and credit to use your own scene. Use panelFrost (0–36px)
+
+ * for the main glass and initialTheme for the initial palette. All data stays in the browser. */
+
+export interface GlassyDashboardProps {
+  backgroundImage?: string;
+  backgroundCredit?: { label: string; href: string };
+  workspaceName?: string;
+  panelFrost?: number;
+  initialTheme?: "light" | "dark";
+}
+
+const studioPhoto = "https://cdn.21st.dev/assets/mirror/ea/ea9270b3b7246283219ac52fa77a1213e9d1efb285d76348d3620609ba6cefa7.jpg";
+
+const dashboardStyles = `
+.gd-app {
+  --gd-ink: #25201e;
+  --gd-muted: #423731;
+  --gd-line: rgb(74 49 33 / 15%);
+  --gd-grid: rgb(74 49 33 / 19%);
+  --gd-rim: rgb(255 253 246 / 51%);
+  --gd-edge-light: rgb(255 254 247 / 84%);
+  --gd-edge-shade: rgb(57 40 28 / 19%);
+  --gd-gloss: rgb(255 251 242 / 45%);
+  --gd-frame: rgb(247 234 219 / 23%);
+  --gd-rail: rgb(241 222 206 / 48%);
+  --gd-card: rgb(250 242 232 / 46%);
+  --gd-card-light: rgb(255 251 245 / 34%);
+  --gd-raised: rgb(255 249 243 / 81%);
+  --gd-inner: rgb(255 250 245 / 37%);
+  --gd-surface: #f6ece2;
+  --gd-track: rgb(81 49 32 / 14%);
+  --gd-primary: #261e1b;
+  --gd-primary-ink: #fffaf5;
+  --gd-pick: #fff9f3;
+  --gd-pick-ink: #241b17;
+  --gd-coral: #a43c27;
+  --gd-teal: #09644f;
+  --gd-ochre: #996300;
+  --gd-graph-ink: #40332d;
+  --gd-focus: #194b48;
+  --gd-dark-shadow: 35 21 14;
+  inline-size: 100%;
+  min-inline-size: 0;
+  flex: 1 1 100%;
+  position: relative;
+  isolation: isolate;
+  min-block-size: 100svh;
+  background: #ab8e76;
+  color: var(--gd-ink);
+  color-scheme: light;
+  font-family: "Manrope Variable", Manrope, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.gd-app[data-theme="dark"] {
+  --gd-ink: #fff6e9;
+  --gd-muted: #e5d5c7;
+  --gd-line: rgb(243 221 198 / 19%);
+  --gd-grid: rgb(243 221 198 / 19%);
+  --gd-rim: rgb(255 236 212 / 31%);
+  --gd-edge-light: rgb(255 242 225 / 49%);
+  --gd-edge-shade: rgb(11 6 5 / 30%);
+  --gd-gloss: rgb(255 237 213 / 13%);
+  --gd-frame: rgb(42 31 29 / 52%);
+  --gd-rail: rgb(45 32 30 / 59%);
+  --gd-card: rgb(47 36 34 / 53%);
+  --gd-card-light: rgb(106 88 81 / 30%);
+  --gd-raised: rgb(80 67 61 / 82%);
+  --gd-inner: rgb(78 61 56 / 49%);
+  --gd-surface: #3b302c;
+  --gd-track: rgb(245 226 212 / 16%);
+  --gd-primary: #f3ddca;
+  --gd-primary-ink: #231a16;
+  --gd-pick: #f9eee0;
+  --gd-pick-ink: #241b17;
+  --gd-coral: #ff9177;
+  --gd-teal: #75dac0;
+  --gd-ochre: #f1be58;
+  --gd-graph-ink: #e7d9cd;
+  --gd-focus: #f9bf9b;
+  --gd-dark-shadow: 10 4 3;
+  background: #40322b;
+  color-scheme: dark;
+}
+
+.gd-app *, .gd-app *::before, .gd-app *::after { box-sizing: border-box; }
+.gd-app :where(button, input, select) { color: inherit; font: inherit; }
+.gd-app :where(button, a, input, select):focus-visible { outline: 2px solid var(--gd-focus); outline-offset: 3px; }
+.gd-app a { color: inherit; text-decoration: none; }
+.gd-app button { cursor: pointer; }
+.gd-app :where(h1, h2, h3, p, figure) { margin: 0; }
+.gd-app svg { flex: none; }
+.gd-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.gd-background, .gd-app::before {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+.gd-background {
+  object-fit: cover;
+  object-position: center 60%;
+  filter: sepia(.22) saturate(.78) brightness(.86);
+}
+.gd-app::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(116deg, rgb(73 48 37 / 35%), transparent 43%, rgb(162 101 63 / 24%) 76%, transparent 100%),
+    linear-gradient(0deg, rgb(53 33 25 / 34%), transparent 58%);
+}
+.gd-app[data-theme="dark"] .gd-background { filter: sepia(.15) saturate(.75) brightness(.61); }
+.gd-surround {
+  inline-size: min(calc(100% - 100px), 1380px);
+  margin-inline: auto;
+  padding-block: 24px 8px;
+}
+.gd-top, .gd-dock {
+  border: 1px solid var(--gd-rim);
+  background: linear-gradient(165deg, var(--gd-gloss), transparent 32% 73%, var(--gd-gloss)), var(--gd-rail);
+  box-shadow: inset 1px 1px 1px var(--gd-edge-light), inset -1px -1px 1px var(--gd-edge-shade),
+    inset 0 -2px 5px var(--gd-gloss), 0 7px 20px rgb(var(--gd-dark-shadow) / 17%);
+  backdrop-filter: blur(15px) saturate(1.35);
+  -webkit-backdrop-filter: blur(15px) saturate(1.35);
+}
+.gd-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 400px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-block-size: 60px;
+  border-radius: 999px;
+  padding: 6px 9px 6px 13px;
+}
+.gd-brand { display: flex; align-items: center; gap: 10px; min-inline-size: 0; padding-inline-start: 3px; }
+.gd-logo {
+  inline-size: 35px; block-size: 35px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--gd-pick); color: var(--gd-pick-ink);
+  box-shadow: inset 0 0 0 1px var(--gd-gloss), 0 2px 7px rgb(var(--gd-dark-shadow) / 12%);
+}
+.gd-logo svg { width: 22px; height: 22px; }
+.gd-brand strong { display: block; font-size: 12px; letter-spacing: .17em; line-height: 1.1; font-weight: 850; }
+.gd-brand small { display: block; margin-block-start: 3px; font-size: 10px; color: var(--gd-muted); }
+.gd-ask {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 43px;
+  max-inline-size: 100%;
+  border: 1px solid var(--gd-line);
+  border-radius: 999px;
+  background: var(--gd-inner);
+  box-shadow: inset 0 1px 0 var(--gd-gloss);
+  padding: 4px 13px 4px 9px;
+  text-align: start;
+}
+.gd-ask:hover, .gd-icon-button:hover { background: var(--gd-raised); }
+.gd-orb {
+  flex: none;
+  inline-size: 25px;
+  block-size: 25px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 32% 24%, #faf7fe 5%, #72ecf1 25%, transparent 58%),
+    radial-gradient(ellipse at 67% 54%, #e1b7f9, #815add 55%, #353467 79%);
+  box-shadow: inset 0 0 0 .75px rgb(246 245 255 / 75%), inset 0 -2px 5px #604db4, 0 0 0 3px rgb(91 70 115 / 13%), 0 2px 8px rgb(71 46 113 / 35%);
+}
+.gd-prompt {
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: 12px; font-weight: 750;
+  animation: gd-prompt-in .74s steps(28, end) both;
+}
+@keyframes gd-prompt-in { from { clip-path: inset(0 100% 0 0); } }
+.gd-ask-search { margin-inline-start: auto; width: 15px; height: 15px; color: var(--gd-muted); }
+.gd-top-actions { display: flex; justify-content: flex-end; gap: 6px; }
+.gd-icon-button {
+  position: relative; min-inline-size: 44px; min-block-size: 44px; display: inline-grid; place-items: center;
+  border-radius: 999px; border: 1px solid var(--gd-line); padding: 0; background: var(--gd-inner);
+}
+.gd-icon-button svg { width: 17px; height: 17px; stroke-width: 1.75; }
+.gd-notices { background: var(--gd-raised); }
+.gd-notices i {
+  position: absolute; block-size: 6px; inline-size: 6px; inset: 9px 9px auto auto; border-radius: 50%;
+  background: var(--gd-coral); box-shadow: 0 0 0 2px var(--gd-surface);
+}
+
+.gd-stage-wrap { position: relative; margin-block: 11px 0; }
+.gd-stage {
+  color: var(--gd-ink);
+  border: 1px solid var(--gd-rim);
+  border-radius: 34px;
+  background:
+    linear-gradient(148deg, var(--gd-gloss), transparent 19% 77%, color-mix(in srgb, var(--gd-gloss) 48%, transparent)),
+    var(--gd-frame);
+  box-shadow: inset 1px 1px 1px var(--gd-edge-light), inset -1px -1px 1px var(--gd-edge-shade),
+    inset 0 0 7px var(--gd-gloss),
+    0 1px 3px rgb(var(--gd-dark-shadow) / 17%), 0 22px 72px rgb(var(--gd-dark-shadow) / 22%);
+  backdrop-filter: blur(var(--gd-panel-frost, 12px)) saturate(1.24);
+  -webkit-backdrop-filter: blur(var(--gd-panel-frost, 12px)) saturate(1.24);
+}
+.gd-stage-scroll {
+  block-size: max(605px, min(865px, calc(100svh - 165px)));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gd-line) transparent;
+  border-radius: inherit;
+  padding: clamp(19px, 2.15vw, 35px) clamp(25px, 3.2vw, 49px) 41px;
+}
+.gd-view-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 22px;
+  margin-block-end: 19px;
+}
+.gd-view-head h1 {
+  font-size: clamp(29px, 3.35vw, 49px);
+  font-weight: 760;
+  line-height: 1.03;
+  letter-spacing: -.062em;
+}
+.gd-view-head p { color: var(--gd-muted); font-size: 13px; margin-block-start: 8px; }
+.gd-view-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.gd-period {
+  display: inline-flex; align-items: center; padding: 3px; border-radius: 999px;
+  border: 1px solid var(--gd-rim); background: var(--gd-inner);
+  box-shadow: inset 0 1px 0 var(--gd-gloss);
+}
+.gd-period button {
+  min-block-size: 35px; min-inline-size: 56px; border: 0; border-radius: 999px; background: transparent;
+  padding: 0 11px; font-size: 11px; font-weight: 750; white-space: nowrap;
+}
+.gd-period button[aria-pressed="true"] { background: var(--gd-primary); color: var(--gd-primary-ink); }
+.gd-period button[aria-pressed="false"]:hover { background: var(--gd-inner); }
+
+.gd-primary, .gd-secondary {
+  display: inline-flex; justify-content: center; align-items: center; gap: 7px;
+  min-block-size: 40px; padding: 7px 12px;
+  font-size: 11.5px; font-weight: 790; line-height: 1.2; border-radius: 999px;
+  border: 1px solid transparent;
+}
+.gd-primary { background: var(--gd-primary); color: var(--gd-primary-ink); }
+.gd-secondary { background: var(--gd-raised); border-color: var(--gd-rim); color: var(--gd-ink); }
+.gd-primary:hover { filter: brightness(1.17); }
+.gd-secondary:hover { background: var(--gd-surface); }
+.gd-primary svg, .gd-secondary svg { width: 14px; height: 14px; }
+.gd-export { white-space: nowrap; }
+.gd-content { min-inline-size: 0; }
+.gd-analytics, .gd-command-grid, .gd-command-side, .gd-summary, .gd-metric-grid, .gd-analytics-grid { display: grid; gap: 12px; }
+.gd-command-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1.05fr); align-items: stretch; }
+.gd-command-side { grid-column: 1; align-content: start; }
+.gd-command-grid > .gd-activity { grid-column: 2 / -1; }
+.gd-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 6px; }
+.gd-analytics-grid { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+.gd-metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.gd-panel, .gd-metric, .gd-summary {
+  min-inline-size: 0;
+  border: 1px solid var(--gd-rim);
+  border-radius: 20px;
+  background: linear-gradient(144deg, var(--gd-card-light), transparent 66%), var(--gd-card);
+  box-shadow: inset 0 1px 1px var(--gd-edge-light), inset 0 -1px 1px var(--gd-edge-shade), 0 6px 18px rgb(var(--gd-dark-shadow) / 9%);
+}
+.gd-summary { border-radius: 20px; background: var(--gd-inner); }
+.gd-summary .gd-metric { border-radius: 15px; }
+.gd-panel { padding: 15px 16px; }
+.gd-panel-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+  gap: 7px 12px; margin-block-end: 12px;
+}
+.gd-panel-head h2 { font-size: 14px; font-weight: 810; letter-spacing: -.024em; }
+.gd-panel-head p { font-size: 11px; color: var(--gd-muted); margin-block-start: 3px; }
+.gd-metric { display: flex; flex-direction: column; justify-content: space-between; min-block-size: 112px; padding: 11px 12px; }
+.gd-metric[data-tone="teal"] {
+  --gd-coral: #ffc8b8;
+  --gd-teal: #b8f1dd;
+  --gd-muted: #e4f5ef;
+  color: #fff;
+  border-color: rgb(196 248 231 / 55%);
+  background: radial-gradient(ellipse at 5% -20%, #3a9381, transparent 68%), linear-gradient(145deg, #1e7461, #08443a);
+  box-shadow: inset 0 1px 2px rgb(214 252 240 / 45%), 0 6px 14px rgb(19 78 64 / 17%);
+}
+.gd-metric-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; min-inline-size: 0; font-size: 11px; font-weight: 740; }
+.gd-metric-icon, .gd-list-icon {
+  display: grid; place-items: center; flex: none; color: inherit;
+  inline-size: 28px; block-size: 28px; border-radius: 10px;
+  background: var(--gd-inner); box-shadow: inset 0 1px 0 var(--gd-gloss);
+}
+.gd-metric-icon svg, .gd-list-icon svg { width: 14px; height: 14px; }
+.gd-metric[data-tone="teal"] .gd-metric-icon { background: rgb(235 255 247 / 16%); }
+.gd-metric-value { display: block; font-size: clamp(22px, 2.35vw, 35px); line-height: 1.05; margin-block: 3px 7px; letter-spacing: -.052em; font-weight: 815; }
+.gd-summary .gd-metric-value { font-size: clamp(20px, 2vw, 31px); }
+.gd-metric-caption, .gd-balance-change { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--gd-muted); font-size: 10px; font-weight: 680; }
+.gd-delta {
+  display: inline-flex; align-items: center; gap: 2px; color: var(--gd-teal); font-weight: 850;
+  border-radius: 6px; padding: 2px 4px;
+  background: color-mix(in srgb, var(--gd-teal) 12%, transparent);
+}
+.gd-delta[data-attention="true"] { color: var(--gd-coral); background: color-mix(in srgb, var(--gd-coral) 11%, transparent); }
+.gd-delta svg { width: 11px; height: 11px; stroke-width: 2.4; }
+
+.gd-balance .gd-panel-head { align-items: center; margin-block-end: 9px; }
+.gd-unit { border-radius: 6px; padding: 4px 6px; background: var(--gd-raised); font-size: 10px; font-weight: 810; }
+.gd-balance-number { font-size: clamp(28px, 3.85vw, 57px); font-weight: 820; letter-spacing: -.077em; line-height: 1.02; }
+.gd-balance-change { margin-block-start: 7px; }
+.gd-balance-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-block: 13px 12px; }
+.gd-streams { display: flex; border-radius: 12px; background: var(--gd-inner); padding: 8px 2px; }
+.gd-streams div { flex: 1; min-inline-size: 0; padding: 0 7px; }
+.gd-streams div + div { border-inline-start: 1px solid var(--gd-line); }
+.gd-streams span, .gd-streams strong { display: block; }
+.gd-streams span { font-size: 9px; color: var(--gd-muted); }
+.gd-streams strong { font-size: 11px; font-weight: 810; margin-block-start: 4px; }
+.gd-capacity .gd-panel-head, .gd-approvals .gd-panel-head { margin-block-end: 10px; }
+.gd-capacity-track, .gd-mix-track { display: block; height: 7px; border-radius: 999px; overflow: hidden; background: var(--gd-track); }
+.gd-capacity-track .gd-fill { display: block; block-size: 100%; border-radius: inherit; background: var(--gd-teal); transform-origin: left center; }
+.gd-capacity-label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; color: var(--gd-muted); font-size: 10px; margin-top: 8px; }
+.gd-capacity-label strong { color: var(--gd-ink); }
+.gd-approval-content { display: flex; align-items: center; gap: 9px; min-inline-size: 0; }
+.gd-approval-content .gd-list-icon { inline-size: 37px; block-size: 37px; color: var(--gd-teal); background: color-mix(in srgb, var(--gd-teal) 12%, var(--gd-inner)); }
+.gd-approval-content div { flex: 1; min-inline-size: 0; }
+.gd-approval-content strong, .gd-approval-content small { display: block; }
+.gd-approval-content strong { font-size: 12px; font-weight: 810; }
+.gd-approval-content small { margin-top: 4px; font-size: 10px; color: var(--gd-muted); }
+.gd-statement .gd-panel-head { margin-block-end: 8px; }
+
+.gd-table-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; max-inline-size: 100%; }
+.gd-search, .gd-filter {
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--gd-line); border-radius: 10px;
+  background: var(--gd-inner); min-block-size: 35px; padding: 0 8px;
+}
+.gd-search svg, .gd-filter svg { width: 13px; height: 13px; color: var(--gd-muted); }
+.gd-search input { width: 105px; flex: 1; min-inline-size: 0; border: 0; background: transparent; min-block-size: 33px; }
+.gd-search input::placeholder { color: var(--gd-muted); opacity: 1; }
+.gd-search input, .gd-filter select { font-size: 11px; }
+.gd-filter select { border: 0; background: transparent; padding: 5px 0; min-inline-size: 0; }
+.gd-filter select option { color: var(--gd-ink); background: var(--gd-surface); }
+.gd-search:focus-within, .gd-filter:focus-within { outline: 2px solid var(--gd-focus); }
+.gd-app .gd-search input:focus-visible, .gd-app .gd-filter select:focus-visible { outline: none; }
+.gd-table-scroll { max-inline-size: 100%; overflow: auto; scrollbar-width: thin; }
+.gd-table-scroll table { inline-size: 100%; border-spacing: 0; text-align: start; }
+.gd-table-scroll th, .gd-table-scroll td { padding: 9px 10px; text-align: start; }
+.gd-table-scroll th { background: var(--gd-inner); font-size: 10px; color: var(--gd-muted); font-weight: 800; }
+.gd-table-scroll th:first-child { border-radius: 8px 0 0 8px; }
+.gd-table-scroll th:last-child { border-radius: 0 8px 8px 0; }
+.gd-table-scroll td { white-space: nowrap; font-size: 11px; }
+.gd-table-scroll td:first-child { font-weight: 750; }
+.gd-table-scroll tr + tr td { border-top: 1px solid var(--gd-line); }
+.gd-status {
+  --gd-status-color: var(--gd-graph-ink);
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 6px; border-radius: 999px; font-size: 10px; font-weight: 790;
+  background: color-mix(in srgb, var(--gd-status-color) 11%, var(--gd-inner));
+  color: var(--gd-status-color); white-space: nowrap;
+}
+.gd-status[data-state="teal"] { --gd-status-color: var(--gd-teal); }
+.gd-status[data-state="coral"] { --gd-status-color: var(--gd-coral); }
+.gd-status i { inline-size: 5px; block-size: 5px; border-radius: 50%; background: currentColor; }
+.gd-empty { padding: 12px 3px; color: var(--gd-muted); font-size: 12px; }
+
+.gd-app [data-tone="ink"] { --gd-series: var(--gd-graph-ink); }
+.gd-app [data-tone="coral"] { --gd-series: var(--gd-coral); }
+.gd-app [data-tone="teal"] { --gd-series: var(--gd-teal); }
+.gd-app [data-tone="ochre"] { --gd-series: var(--gd-ochre); }
+.gd-legend { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--gd-muted); }
+.gd-legend span, .gd-device-list button span:first-child { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 740; }
+.gd-legend i, .gd-device-list button span:first-child i { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--gd-series); }
+.gd-stack-meta { display: flex; justify-content: space-between; align-items: center; height: 20px; gap: 4px; }
+.gd-chart-readout { font-size: 10px; font-weight: 830; white-space: nowrap; }
+.gd-stack-plot { display: grid; grid-template-columns: repeat(var(--gd-series-count), minmax(0, 1fr)); gap: 4px; block-size: 194px; margin-top: 5px; }
+.gd-command-chart .gd-stack-plot { block-size: 141px; }
+.gd-stack-column { display: flex; flex-direction: column; align-items: center; min-inline-size: 0; border: 0; border-radius: 8px; background: transparent; padding: 3px 0 0; }
+.gd-stack-column:is(:focus-visible, :hover, [aria-pressed="true"]) { background: var(--gd-inner); }
+.gd-stack-track { display: flex; justify-content: center; align-items: end; flex: 1; inline-size: 100%; border-bottom: 1px solid var(--gd-line); }
+.gd-stack-bar {
+  display: flex; flex-direction: column; transform-origin: center bottom;
+  inline-size: min(65%, 40px); min-inline-size: 6px; border-radius: 6px 6px 3px 3px; overflow: hidden;
+}
+.gd-stack-bar i { display: block; flex-basis: 0; background: var(--gd-series); min-block-size: 2px; }
+.gd-stack-bar i:first-child { background: repeating-linear-gradient(138deg, var(--gd-series) 0 4px, color-mix(in srgb, var(--gd-series) 76%, white) 4px 6px); }
+.gd-stack-label { font-size: 9px; color: var(--gd-muted); margin-top: 7px; white-space: nowrap; }
+.gd-revenue-main { display: grid; grid-template-columns: 38px minmax(0, 1fr); }
+.gd-chart-y { display: flex; flex-direction: column; justify-content: space-between; padding-block: 0; font-size: 10px; color: var(--gd-muted); }
+.gd-line-plot { position: relative; min-inline-size: 0; block-size: 208px; }
+.gd-line-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.gd-grid-line { stroke: var(--gd-grid); stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.gd-chart-path { fill: none; stroke: var(--gd-series); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.gd-line-cursor { stroke: var(--gd-muted); stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+.gd-chart-zones { position: absolute; inset: 0; display: flex; align-items: stretch; }
+.gd-chart-zones button { flex: 1; min-inline-size: 0; border: 0; background: transparent; padding: 0; border-radius: 2px; }
+.gd-line-tooltip {
+  pointer-events: none; position: absolute; top: 6px; left: clamp(70px, var(--gd-tooltip-x), calc(100% - 70px)); translate: -50% 0;
+  display: grid; gap: 2px; min-inline-size: 132px; padding: 7px 8px; background: var(--gd-surface);
+  border: 1px solid var(--gd-line); border-radius: 9px; font-size: 10px; box-shadow: 0 4px 10px rgb(var(--gd-dark-shadow) / 15%);
+}
+.gd-line-tooltip span { display: flex; justify-content: space-between; gap: 10px; }
+.gd-chart-axis { display: flex; justify-content: space-between; margin: 9px 0 0 38px; font-size: 9px; color: var(--gd-muted); }
+.gd-device { display: grid; gap: 8px; justify-items: stretch; }
+.gd-device-ring { position: relative; inline-size: min(100%, 150px); aspect-ratio: 1; justify-self: center; }
+.gd-device-ring svg { display: block; inline-size: 100%; block-size: 100%; }
+.gd-device-segment { stroke: var(--gd-series); transition: opacity .2s ease; }
+.gd-device-segment[data-muted="true"] { opacity: .29; }
+.gd-device-total { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; pointer-events: none; }
+.gd-device-total strong { font-size: 23px; line-height: 1.05; letter-spacing: -.05em; font-weight: 850; }
+.gd-device-total > span { font-size: 10px; margin-top: 5px; color: var(--gd-muted); }
+.gd-device-list { display: grid; gap: 2px; }
+.gd-device-list button {
+  display: grid; grid-template-columns: 66px minmax(0, 1fr) 34px; gap: 7px; align-items: center;
+  min-block-size: 32px; text-align: start; background: transparent; border: 0; border-radius: 8px; padding: 3px 6px;
+}
+.gd-device-list button:is(:hover, [aria-pressed="true"]) { background: var(--gd-inner); }
+.gd-device-list button strong { text-align: end; font-weight: 850; font-size: 11px; }
+.gd-mix-track { height: 4px; }
+.gd-mix-track .gd-fill { display: block; block-size: 100%; border-radius: inherit; background: var(--gd-series); transform-origin: left center; }
+
+.gd-lanes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.gd-lanes[data-filtered="true"] { grid-template-columns: minmax(0, 1fr); }
+.gd-lane { min-inline-size: 0; border: 1px solid var(--gd-line); background: var(--gd-inner); padding: 7px; border-radius: 14px; }
+.gd-lane header { display: flex; align-items: center; gap: 5px; padding: 3px 4px 8px; }
+.gd-lane header i { display: inline-grid; place-items: center; border-radius: 7px; width: 23px; height: 23px; color: var(--gd-series); background: color-mix(in srgb, var(--gd-series) 13%, transparent); }
+.gd-lane header svg { width: 13px; height: 13px; }
+.gd-lane header h3 { min-inline-size: 0; font-size: 11px; font-weight: 840; }
+.gd-lane header span { margin-inline-start: auto; color: var(--gd-muted); font-size: 10px; }
+.gd-work-item {
+  display: grid; gap: 5px; width: 100%; text-align: start; border-radius: 11px; padding: 9px;
+  border: 1px solid var(--gd-rim); background: var(--gd-card);
+  box-shadow: inset 0 1px 0 var(--gd-gloss);
+}
+.gd-work-item + .gd-work-item { margin-top: 6px; }
+.gd-work-item:hover { background: var(--gd-raised); }
+.gd-work-titlerow, .gd-work-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.gd-work-titlerow strong { font-size: 11.5px; font-weight: 820; }
+.gd-work-titlerow svg { width: 14px; height: 14px; }
+.gd-work-detail { font-size: 10.5px; line-height: 1.42; color: var(--gd-muted); }
+.gd-work-meta { font-size: 9.5px; font-weight: 750; margin-top: 2px; color: var(--gd-muted); }
+
+.gd-dock {
+  position: absolute; z-index: 3;
+  display: flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px;
+}
+.gd-dock-side { flex-direction: column; left: -24px; top: clamp(66px, 16vh, 153px); }
+.gd-dock-bottom { left: 50%; bottom: -24px; translate: -50% 0; }
+.gd-dock a {
+  z-index: 1; position: relative; display: flex; gap: 6px; justify-content: center; align-items: center;
+  min-inline-size: 44px; min-block-size: 44px; padding: 0 13px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+.gd-dock-side a { padding: 0; }
+.gd-dock a svg { width: 16px; height: 16px; stroke-width: 1.9; }
+.gd-dock a[aria-current="page"] { color: var(--gd-pick-ink); }
+.gd-dock a:not([aria-current="page"]):hover { background: var(--gd-inner); }
+.gd-dock-indicator {
+  position: absolute; inset: 0 auto auto 0; pointer-events: none; visibility: hidden;
+  border-radius: 999px; background: var(--gd-pick); box-shadow: inset 0 1px 0 white, 0 2px 7px rgb(var(--gd-dark-shadow) / 16%);
+}
+.gd-dock-indicator[data-ready="true"] { visibility: visible; transition: transform .36s cubic-bezier(.24, .89, .26, 1), width .36s cubic-bezier(.24, .89, .26, 1), height .36s cubic-bezier(.24, .89, .26, 1); }
+.gd-dock-side .gd-dock-text, .gd-dock-short { display: none; }
+.gd-dock-tip {
+  display: none; position: absolute; left: calc(100% + 7px); z-index: 1; pointer-events: none;
+  color: var(--gd-ink); background: var(--gd-surface); padding: 6px 9px; border: 1px solid var(--gd-rim);
+  border-radius: 7px; box-shadow: 0 3px 8px rgb(var(--gd-dark-shadow) / 17%);
+}
+.gd-dock-side a:is(:hover, :focus-visible) .gd-dock-tip { display: inline; }
+.gd-footer { padding: 33px 3px 1px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.gd-footer > * {
+  border-radius: 999px; padding: 5px 8px; color: var(--gd-ink); font-size: 10px; font-weight: 740;
+  background: var(--gd-raised); min-block-size: 24px; display: flex; align-items: center; gap: 4px;
+}
+.gd-footer a:hover { text-decoration: underline; }
+.gd-footer a svg { width: 10px; height: 10px; }
+
+.gd-dialog {
+  max-inline-size: min(calc(100% - 26px), 485px); inline-size: 100%;
+  border-radius: 23px; border: 1px solid var(--gd-rim); color: var(--gd-ink); padding: 0;
+  background: var(--gd-surface); box-shadow: 0 20px 80px rgb(var(--gd-dark-shadow) / 38%);
+}
+.gd-dialog::backdrop { background: rgb(30 21 17 / 43%); backdrop-filter: blur(5px); }
+.gd-dialog-inner { padding: 18px; }
+.gd-dialog-inner > header { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 13px; }
+.gd-dialog-inner h2 { font-size: 24px; font-weight: 830; letter-spacing: -.045em; }
+.gd-command-input { inline-size: 100%; padding-inline: 10px; margin-bottom: 8px; min-block-size: 44px; }
+.gd-command-input input { min-block-size: 42px; font-size: 14px; }
+.gd-quick-list { display: grid; gap: 5px; }
+.gd-quick-list button {
+  display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px;
+  text-align: start; border: 1px solid var(--gd-line); border-radius: 10px; background: var(--gd-inner);
+}
+.gd-quick-list button:hover { background: var(--gd-raised); }
+.gd-quick-list button svg { width: 16px; height: 16px; color: var(--gd-muted); }
+.gd-quick-list button div { flex: 1; }
+.gd-quick-list strong, .gd-quick-list small { display: block; }
+.gd-quick-list small { color: var(--gd-muted); margin-top: 2px; font-size: 11px; }
+.gd-work-dialog-description { margin: 12px 0; }
+.gd-work-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.gd-work-facts div { border: 1px solid var(--gd-line); border-radius: 9px; padding: 8px; }
+.gd-work-facts dt { font-size: 11px; color: var(--gd-muted); }
+.gd-work-facts dd { margin: 4px 0 0; font-weight: 790; }
+
+@media (max-width: 1060px) {
+  .gd-surround { inline-size: calc(100% - 74px); }
+  .gd-stage-scroll { padding-inline: 29px; }
+  .gd-command-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .gd-command-grid > .gd-command-chart { grid-column: 1; }
+  .gd-command-side { grid-column: 2; }
+  .gd-command-grid > .gd-activity { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .gd-surround { padding-top: 11px; padding-bottom: calc(73px + env(safe-area-inset-bottom)); inline-size: calc(100% - 24px); }
+  .gd-top { grid-template-columns: minmax(0, 1fr) auto; padding: 7px 9px; gap: 6px 12px; border-radius: 21px; }
+  .gd-brand { padding-inline-start: 3px; }
+  .gd-ask { grid-area: 2 / 1 / 3 / -1; min-block-size: 41px; }
+  .gd-top-actions { grid-area: 1 / 2; }
+  .gd-top-actions .gd-icon-button { width: 41px; min-inline-size: 41px; min-block-size: 41px; }
+  .gd-stage { border-radius: 23px; }
+  .gd-stage-scroll { block-size: auto; padding: 15px 13px 17px; overflow: visible; }
+  .gd-view-head { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .gd-view-head p { font-size: 12px; margin-top: 6px; }
+  .gd-view-actions { justify-content: flex-start; }
+  .gd-command-grid, .gd-analytics-grid { grid-template-columns: minmax(0, 1fr); }
+  .gd-command-side, .gd-command-grid > .gd-activity { grid-column: 1; }
+  .gd-metric-grid, .gd-lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gd-dock-side { display: none; }
+  .gd-dock-bottom { position: fixed; inset: auto 11px calc(9px + env(safe-area-inset-bottom)); translate: none; justify-content: space-between; }
+  .gd-dock-bottom a { flex: 1; flex-direction: column; gap: 2px; padding: 3px 5px; min-block-size: 47px; line-height: 1.2; font-size: 9.5px; }
+  .gd-dock-bottom a svg { width: 15px; height: 15px; }
+  .gd-dock-bottom .gd-dock-text { display: none; }
+  .gd-dock-bottom .gd-dock-short { display: inline; }
+  .gd-footer { padding-top: 9px; }
+  .gd-period button { min-block-size: 41px; }
+  .gd-primary, .gd-secondary { min-block-size: 44px; }
+}
+@media (max-width: 420px) {
+  .gd-panel { padding: 12px; }
+  .gd-metric { padding: 9px; }
+  .gd-summary { gap: 5px; padding: 5px; }
+  .gd-chart-axis span:nth-child(even) { visibility: hidden; }
+  .gd-chart-y { font-size: 9px; }
+  .gd-stack-label { font-size: 8px; }
+  .gd-lanes { grid-template-columns: 1fr; }
+  .gd-table-scroll table { min-inline-size: 278px; }
+  .gd-table-scroll th, .gd-table-scroll td { padding-inline: 6px; }
+  .gd-table-scroll td { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gd-app *, .gd-app *::before, .gd-app *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .gd-top, .gd-stage, .gd-dock, .gd-panel, .gd-metric, .gd-summary { background: var(--gd-surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .gd-metric[data-tone="teal"] { background: var(--gd-surface); color: var(--gd-ink); --gd-muted: var(--gd-ink); --gd-teal: var(--gd-ink); }
+}
+@media (forced-colors: active) {
+  .gd-app { --gd-ink: CanvasText; --gd-muted: CanvasText; --gd-focus: Highlight; --gd-coral: LinkText; --gd-teal: Highlight; --gd-graph-ink: CanvasText; --gd-surface: Canvas; }
+  .gd-app :is(.gd-metric, .gd-panel, .gd-lane, .gd-dock, button, .gd-stage) { border: 1px solid CanvasText; }
+  .gd-dock a[aria-current="page"] { border: 2px solid Highlight; }
+}
+`;
+
+const periods = ["7 days", "30 days", "90 days"] as const;
+type Period = typeof periods[number];
+
+const analytics = {
+  "7 days": {
+    revenue: 11600, orders: 319, visitors: 2184, refunds: 14, automation: 304, subscribers: 1847,
+    revenueChange: "+4.7%", orderChange: "+7.4%", visitorChange: "+5.2%", refundChange: "−8.0%",
+    axis: ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon"],
+    collected: [1.2, 1.5, 1.35, 1.9, 1.59, 1.72, 2.34],
+    costs: [.8, .92, .72, .85, 1.04, 1.01, .84],
+    desktop: [58, 63, 61, 57, 59, 64, 60],
+    devices: [54, 38, 8],
+  },
+  "30 days": {
+    revenue: 47200, orders: 1328, visitors: 8344, refunds: 56, automation: 1284, subscribers: 1847,
+    revenueChange: "+8.3%", orderChange: "+12.2%", visitorChange: "+9.0%", refundChange: "−3.4%",
+    axis: ["Oct 19", "Oct 24", "Oct 29", "Nov 3", "Nov 8", "Nov 13", "Nov 17"],
+    collected: [5.5, 6.4, 5.2, 7.6, 6.8, 7.1, 8.6],
+    costs: [4.3, 4.85, 4.52, 4.2, 5.85, 5.15, 5.5],
+    desktop: [66, 57, 64, 58, 60, 55, 61],
+    devices: [56, 36, 8],
+  },
+  "90 days": {
+    revenue: 126100, orders: 3728, visitors: 24132, refunds: 162, automation: 3562, subscribers: 1847,
+    revenueChange: "+13.4%", orderChange: "+17.5%", visitorChange: "+11.6%", refundChange: "−5.2%",
+    axis: ["Aug 20", "Sep 4", "Sep 19", "Oct 4", "Oct 19", "Nov 3", "Nov 17"],
+    collected: [13.7, 16.2, 15.4, 16.8, 18.6, 20.4, 25],
+    costs: [10.2, 11.2, 12.1, 11.16, 13.4, 13.1, 14.9],
+    desktop: [64, 62, 59, 53, 56, 63, 57],
+    devices: [58, 33, 9],
+  },
+} satisfies Record< Period, {
+  revenue: number; orders: number; visitors: number; refunds: number; automation: number; subscribers: number;
+  revenueChange: string; orderChange: string; visitorChange: string; refundChange: string;
+  axis: string[]; collected: number[]; costs: number[]; desktop: number[]; devices: number[];
+}>;
+
+const automationActivity = [
+  { label: "Tue", complete: 108, review: 10 },
+  { label: "Wed", complete: 176, review: 11 },
+  { label: "Thu", complete: 138, review: 14 },
+  { label: "Fri", complete: 213, review: 19 },
+  { label: "Sat", complete: 155, review: 12 },
+  { label: "Sun", complete: 161, review: 15 },
+  { label: "Mon", complete: 238, review: 14 },
+];
+
+type WorkStatus = "Needs review" | "Scheduled" | "Running" | "Exceptions";
+const workStatuses: WorkStatus[] = ["Needs review", "Scheduled", "Running", "Exceptions"];
+
+type WorkItem = {
+  id: string;
+  name: string;
+  description: string;
+  tool: string;
+  owner: string;
+  status: WorkStatus;
+  timestamp: string;
+};
+
+const initialWork: WorkItem[] = [
+  { id: "OP-241", name: "Refund approval", description: "A refund exception is ready for the owner to review.", tool: "Stripe", owner: "Finance", status: "Needs review", timestamp: "10:42" },
+  { id: "OP-238", name: "Send cap review", description: "Review the first batch size for the renewal campaign.", tool: "HubSpot", owner: "Marketing", status: "Needs review", timestamp: "10:16" },
+  { id: "OP-235", name: "Inventory check", description: "Review 23 low-stock items for the next supplier order.", tool: "Shopify", owner: "Operations", status: "Scheduled", timestamp: "15:00" },
+  { id: "OP-234", name: "Executive summary", description: "Compile revenue, customer support and campaign performance.", tool: "Reports", owner: "Analytics", status: "Scheduled", timestamp: "Fri 09:00" },
+  { id: "OP-232", name: "Sync 142 orders", description: "Update CRM and fulfillment records with validated orders.", tool: "Shopify", owner: "Operations", status: "Running", timestamp: "09:52" },
+  { id: "OP-229", name: "Lead enrichment", description: "Match recent support requests to the sales pipeline.", tool: "HubSpot", owner: "Sales", status: "Running", timestamp: "09:23" },
+  { id: "OP-227", name: "Duplicate account", description: "Two CRM entries share a billing address. Updates are on hold.", tool: "Salesforce", owner: "Operations", status: "Exceptions", timestamp: "09:06" },
+  { id: "OP-223", name: "Calendar access", description: "The scheduling connector needs an owner to restore write access.", tool: "Google", owner: "Marketing", status: "Exceptions", timestamp: "08:41" },
+];
+
+const recentActivity = [
+  { id: "ACT-108", event: "Order records validated", source: "Shopify", status: "Complete", time: "10:38" },
+  { id: "ACT-107", event: "Refund sent to review", source: "Stripe", status: "Needs review", time: "10:24" },
+  { id: "ACT-106", event: "Renewal sequence scheduled", source: "HubSpot", status: "Scheduled", time: "10:07" },
+  { id: "ACT-105", event: "Support digest delivered", source: "Reports", status: "Complete", time: "09:51" },
+  { id: "ACT-104", event: "Account match paused", source: "Salesforce", status: "Exceptions", time: "09:06" },
+] as const;
+
+const number = new Intl.NumberFormat("en-US");
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format;
+const usdCompact = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }).format;
+
+type ChartTone = "coral" | "ink" | "teal" | "ochre";
+type CountFormat = "number" | "usd" | "compact" | "percent";
+
+const formatCount: Record< CountFormat, (value: number) => string> = {
+  number: value => number.format(Math.round(value)),
+  usd,
+  compact: usdCompact,
+  percent: value => `${value.toFixed(1)}%`,
+};
+
+function Counter({ value, format = "number" }: { value: number; format?: CountFormat }) {
+  const text = formatCount[format](value);
+  return <>
+    <span data-gd-count={value} data-format={format} aria-hidden="true">{text}</span>
+    <span className="gd-sr">{text}</span>
+  </>;
+}
+
+function Legend({ entries }: { entries: { label: string; tone: ChartTone }[] }) {
+  return <div className="gd-legend">{entries.map(({ label, tone }) => (
+    <span key={label}><i data-tone={tone} aria-hidden="true" />{label}</span>
+  ))}</div>;
+}
+
+type Stack = { label: string; lower: number; upper: number };
+
+function StackChart({ items, labels, tones, format, title }: {
+  items: Stack[];
+  labels: [string, string];
+  tones: [ChartTone, ChartTone];
+  format: (value: number) => string;
+  title: string;
+}) {
+  const [active, setActive] = useState< number | null>(null);
+  const max = Math.max(1, ...items.map(item => item.lower + item.upper)) * 1.11;
+  const selected = active === null ? undefined : items[active];
+
+  return <figure className="gd-stack" aria-label={title}>
+    <div className="gd-stack-meta">
+      <Legend entries={labels.map((label, index) => ({ label, tone: tones[index] }))} />
+      {selected && <span className="gd-chart-readout">{selected.label} · {format(selected.lower + selected.upper)}</span>}
+    </div>
+    <div className="gd-stack-plot" style={{ "--gd-series-count": items.length } as CSSProperties} onMouseLeave={() => setActive(null)}>
+      {items.map((item, index) => (
+        <button type="button" className="gd-stack-column" key={item.label}
+          aria-label={`${item.label}: ${format(item.lower)} ${labels[0]}, ${format(item.upper)} ${labels[1]}`}
+          aria-pressed={active === index}
+          onFocus={() => setActive(index)} onBlur={() => setActive(null)}
+          onMouseEnter={() => setActive(index)} onClick={() => setActive(index)}>
+          <span className="gd-stack-track" aria-hidden="true">
+            <span className="gd-stack-bar" style={{ height: `${(item.lower + item.upper) / max * 100}%` }}>
+              <i data-tone={tones[1]} style={{ flexGrow: item.upper }} />
+              <i data-tone={tones[0]} style={{ flexGrow: item.lower }} />
+            </span>
+          </span>
+          <span className="gd-stack-label" aria-hidden="true">{item.label}</span>
+        </button>
+      ))}
+    </div>
+  </figure>;
+}
+
+type Point = [number, number];
+
+function curve(points: Point[]) {
+  return points.reduce((path, [x, y], index) => {
+    if (index === 0) return `M ${x} ${y}`;
+    const [previousX, previousY] = points[index - 1];
+    const midpoint = (x + previousX) / 2;
+    return `${path} C ${midpoint} ${previousY}, ${midpoint} ${y}, ${x} ${y}`;
+  }, "");
+}
+
+function RevenueChart({ labels, revenue, costs }: { labels: string[]; revenue: number[]; costs: number[] }) {
+  const fillId = `revenue-fill-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const [active, setActive] = useState< number | null>(null);
+  const plotHeight = 204;
+  const width = 600;
+  const max = Math.ceil(Math.max(...revenue, ...costs) * 1.14 / 2.5) * 2.5;
+  const points = (values: number[]): Point[] => values.map((value, index) => [
+    index * width / Math.max(1, values.length - 1),
+    plotHeight - value / max * plotHeight,
+  ]);
+  const revenuePoints = points(revenue);
+  const costPoints = points(costs);
+  const revenueLine = curve(revenuePoints);
+  const last = (revenuePoints.length - 1) * width / Math.max(1, revenuePoints.length - 1);
+  const point = active === null ? undefined : revenuePoints[active];
+  const costPoint = active === null ? undefined : costPoints[active];
+  const ticks = [max, max * .75, max * .5, max * .25, 0];
+
+  return <figure className="gd-revenue-chart" aria-label="Revenue and operating costs by date">
+    <div className="gd-revenue-main">
+      <div className="gd-chart-y" aria-hidden="true">{ticks.map(value => <span key={value}>{value === 0 ? "0" : `$${Number(value.toFixed(1))}k`}</span>)}</div>
+      <div className="gd-line-plot" onMouseLeave={() => setActive(null)}>
+        <svg viewBox={`0 0 ${width} ${plotHeight}`} preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id={fillId} x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop offset="0" stopColor="var(--gd-coral)" stopOpacity=".30" />
+              <stop offset="1" stopColor="var(--gd-coral)" stopOpacity=".025" />
+            </linearGradient>
+          </defs>
+          {ticks.map((tick, index) => <line className="gd-grid-line" key={tick} x1="0" x2={width} y1={plotHeight * index / 4} y2={plotHeight * index / 4} />)}
+          <g className="gd-line-reveal">
+            <path d={`${revenueLine} L ${last} ${plotHeight} H 0 Z`} fill={`url(#${fillId})`} />
+            <path className="gd-chart-path" data-tone="coral" d={revenueLine} />
+            <path className="gd-chart-path" data-tone="ink" d={curve(costPoints)} />
+          </g>
+          {point && costPoint && <g>
+            <line className="gd-line-cursor" x1={point[0]} x2={point[0]} y1="0" y2={plotHeight} />
+            <circle cx={point[0]} cy={point[1]} r="4" fill="var(--gd-coral)" />
+            <circle cx={costPoint[0]} cy={costPoint[1]} r="4" fill="var(--gd-graph-ink)" />
+          </g>}
+        </svg>
+        <div className="gd-chart-zones">
+          {labels.map((label, index) => <button type="button" key={label}
+            aria-label={`${label}, revenue ${usd(revenue[index] * 1000)}, operating costs ${usd(costs[index] * 1000)}`}
+            aria-pressed={active === index}
+            onFocus={() => setActive(index)} onBlur={() => setActive(null)}
+            onMouseEnter={() => setActive(index)} onClick={() => setActive(index)} />)}
+        </div>
+        {active !== null && <div className="gd-line-tooltip" style={{ "--gd-tooltip-x": `${active / (labels.length - 1) * 100}%` } as CSSProperties}>
+          <strong>{labels[active]}</strong>
+          <span>Revenue <b>{usd(revenue[active] * 1000)}</b></span>
+          <span>Costs <b>{usd(costs[active] * 1000)}</b></span>
+        </div>}
+      </div>
+    </div>
+    <div className="gd-chart-axis" aria-hidden="true">{labels.map(label => <span key={label}>{label}</span>)}</div>
+  </figure>;
+}
+
+const deviceLabels = ["Desktop", "Mobile", "Tablet"];
+const deviceTones: ChartTone[] = ["coral", "ink", "teal"];
+
+function DeviceChart({ mix, visitors }: { mix: number[]; visitors: number }) {
+  const maskId = `gd-ring-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const [active, setActive] = useState< number | null>(null);
+  return <div className="gd-device" aria-label="Visitors by device">
+    <div className="gd-device-ring">
+      <svg viewBox="0 0 124 124" aria-hidden="true">
+        <defs>
+          <mask id={maskId}>
+            <circle className="gd-donut-draw" cx="62" cy="62" r="47" fill="none" stroke="white" strokeWidth="15"
+              pathLength="100" strokeDasharray="100 0" transform="rotate(-90 62 62)" />
+          </mask>
+        </defs>
+        <circle cx="62" cy="62" r="47" fill="none" stroke="var(--gd-track)" strokeWidth="14" />
+        <g mask={`url(#${maskId})`} transform="rotate(-90 62 62)">
+          {mix.map((ratio, index) => <circle key={deviceLabels[index]} cx="62" cy="62" r="47" pathLength="100"
+            fill="none" strokeWidth="14" data-tone={deviceTones[index]} className="gd-device-segment"
+            data-muted={active !== null && index !== active}
+            strokeDasharray={`${Math.max(0, ratio - 1.1)} 100`}
+            strokeDashoffset={-mix.slice(0, index).reduce((sum, value) => sum + value, 0)} />)}
+        </g>
+      </svg>
+      <div className="gd-device-total">
+        <strong>{active === null ? <Counter value={visitors} /> : number.format(Math.round(visitors * mix[active] / 100))}</strong>
+        <span>{active === null ? "Visitors" : deviceLabels[active]}</span>
+      </div>
+    </div>
+    <div className="gd-device-list">
+      {mix.map((ratio, index) => (
+        <button type="button" key={deviceLabels[index]} aria-pressed={active === index}
+          aria-label={`${deviceLabels[index]}, ${ratio}% of visitors`}
+          onClick={() => setActive(active === index ? null : index)}>
+          <span><i data-tone={deviceTones[index]} aria-hidden="true" />{deviceLabels[index]}</span>
+          <span className="gd-mix-track" aria-hidden="true"><i className="gd-fill" data-tone={deviceTones[index]} style={{ width: `${ratio}%` }} /></span>
+          <strong>{ratio}%</strong>
+        </button>
+      ))}
+    </div>
+  </div>;
+}
+
+function Panel({ title, subtitle, action, className = "", children }: {
+  title: string;
+  subtitle?: string;
+  action?: ReactNode;
+  className?: string;
+  children: ReactNode;
+}) {
+  return <section className={`gd-panel ${className}`} data-gd-enter>
+    <header className="gd-panel-head">
+      <div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>
+      {action}
+    </header>
+    {children}
+  </section>;
+}
+
+type View = "command" | "trends" | "metrics" | "operations";
+
+type MetricProps = {
+  title: string;
+  icon: ReactNode;
+  value: number;
+  format?: CountFormat;
+  change?: string;
+  detail?: string;
+  tone?: "teal" | "coral";
+};
+
+function Metric({ title, icon, value, format, change, detail, tone }: MetricProps) {
+  return <article className="gd-metric" data-tone={tone} data-gd-enter>
+    <div className="gd-metric-head"><span>{title}</span><span className="gd-metric-icon" aria-hidden="true">{icon}</span></div>
+    <strong className="gd-metric-value"><Counter value={value} format={format} /></strong>
+    <div className="gd-metric-caption">
+      {change && <span className="gd-delta" data-attention={tone === "coral"}>
+        {change.startsWith("−") ? <ArrowDownRight aria-hidden="true" /> : <ArrowUpRight aria-hidden="true" />}{change}
+      </span>}
+      <span>{detail ?? "vs prior period"}</span>
+    </div>
+  </article>;
+}
+
+function Badge({ status }: { status: string }) {
+  const color = status === "Complete" || status === "Running" ? "teal"
+    : status === "Needs review" || status === "Exceptions" ? "coral" : "ink";
+  return <span className="gd-status" data-state={color}><i aria-hidden="true" />{status}</span>;
+}
+
+function Activity() {
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState("All statuses");
+  const show = recentActivity.filter(item => [item.event, item.source, item.status].join(" ").toLowerCase().includes(query.trim().toLowerCase())
+    && (status === "All statuses" || item.status === status));
+
+  return <Panel title="Recent activity" className="gd-activity" action={
+    <div className="gd-table-tools">
+      <label className="gd-search"><Search aria-hidden="true" /><input type="search" placeholder="Search activity" aria-label="Search activity" value={query} onChange={event => setQuery(event.target.value)} /></label>
+      <label className="gd-filter"><Filter aria-hidden="true" /><select aria-label="Filter activity" value={status} onChange={event => setStatus(event.target.value)}>
+        {["All statuses", "Complete", "Needs review", "Scheduled", "Exceptions"].map(item => <option key={item}>{item}</option>)}
+      </select></label>
+    </div>
+  }>
+    <div className="gd-table-scroll">
+      <table><thead><tr><th scope="col">Activity</th><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Time</th></tr></thead>
+        <tbody>{show.map(item => <tr key={item.id}><td>{item.event}</td><td>{item.source}</td><td><Badge status={item.status} /></td><td>{item.time}</td></tr>)}</tbody>
+      </table>
+    </div>
+    {show.length === 0 && <p className="gd-empty" role="status">No matching activity.</p>}
+  </Panel>;
+}
+
+function CommandView({ period, open }: { period: Period; open: (view: View) => void }) {
+  const stats = analytics[period];
+  const streams = [{ label: "Subscriptions", ratio: .686 }, { label: "Services", ratio: .208 }, { label: "Add-ons", ratio: .106 }];
+  const sources = streams.map(({ label, ratio }) => ({ label, value: Math.round(stats.revenue * ratio) }));
+  return <div className="gd-command-grid">
+    <Panel title="Total revenue" className="gd-balance" action={<span className="gd-unit">USD</span>}>
+      <div className="gd-balance-number"><Counter value={stats.revenue} format="usd" /></div>
+      <div className="gd-balance-change"><span className="gd-delta"><ArrowUpRight aria-hidden="true" />{stats.revenueChange}</span><span>vs prior period</span></div>
+      <div className="gd-balance-actions">
+        <button type="button" className="gd-primary" onClick={() => open("trends")}>View trends <ArrowUpRight aria-hidden="true" /></button>
+        <button type="button" className="gd-secondary" onClick={() => open("metrics")}>View metrics <ArrowRight aria-hidden="true" /></button>
+      </div>
+      <div className="gd-streams" aria-label="Revenue sources">{sources.map(item => (
+        <div key={item.label}><span>{item.label}</span><strong>{usd(item.value)}</strong></div>
+      ))}</div>
+    </Panel>
+    <div className="gd-summary">
+      <Metric title="Automations run" icon={<Zap />} value={stats.automation} change="+9.6%" tone="teal" />
+      <Metric title="Subscribers" icon={<Users />} value={stats.subscribers} change="+124" detail="this month" />
+      <Metric title="Churn rate" icon={<ArrowDownRight />} value={4.2} format="percent" change="+0.6%" tone="coral" />
+      <Metric title="Open tickets" icon={<ListChecks />} value={12} detail="9 resolved today" />
+    </div>
+    <Panel title="Automation activity" subtitle="Completed and sent to review · last 7 days" className="gd-command-chart">
+      <StackChart items={automationActivity.map(item => ({ label: item.label, lower: item.complete, upper: item.review }))}
+        labels={["Complete", "Review"]} tones={["ink", "teal"]} format={number.format} title="Automation runs by day" />
+    </Panel>
+    <div className="gd-command-side">
+      <Panel title="Automation capacity" className="gd-capacity">
+        <div className="gd-capacity-track" role="meter" aria-label="Monthly automation capacity" aria-valuenow={1284} aria-valuemin={0} aria-valuemax={2200}>
+          <span className="gd-fill" style={{ width: `${1284 / 2200 * 100}%` }} />
+        </div>
+        <div className="gd-capacity-label"><span><strong>1,284</strong> used</span><span>2,200 monthly runs</span></div>
+      </Panel>
+      <Panel title="Approvals" subtitle="Decisions that need an owner" className="gd-approvals">
+        <div className="gd-approval-content"><span className="gd-list-icon"><ShieldCheck aria-hidden="true" /></span>
+          <div><strong>Owner review</strong><small>Refunds and renewal campaigns</small></div>
+          <button type="button" className="gd-icon-button" aria-label="Open Premium Operations" onClick={() => open("operations")}><ArrowUpRight aria-hidden="true" /></button></div>
+      </Panel>
+    </div>
+    <Activity />
+  </div>;
+}
+
+function AnalyticsMetrics({ period, trend }: { period: Period; trend?: boolean }) {
+  const stats = analytics[period];
+  const costTotal = Math.round(stats.costs.reduce((total, cost) => total + cost, 0) * 1000);
+  const margin = (stats.revenue - costTotal) / stats.revenue * 100;
+  return <div className="gd-metric-grid">
+    <Metric title="Revenue" icon={<CircleDollarSign />} value={stats.revenue} format="compact" change={stats.revenueChange} tone="teal" />
+    {trend ? <>
+      <Metric title="Operating costs" icon={<ArrowDownRight />} value={costTotal} format="compact" detail="in this period" />
+      <Metric title="Net revenue" icon={<Box />} value={stats.revenue - costTotal} format="compact" detail="after operating costs" />
+      <Metric title="Operating margin" icon={<CircleDollarSign />} value={margin} format="percent" detail="of revenue" />
+    </> : <>
+      <Metric title="Orders" icon={<ShoppingBag />} value={stats.orders} change={stats.orderChange} />
+      <Metric title="Visitors" icon={<Eye />} value={stats.visitors} change={stats.visitorChange} />
+      <Metric title="Refunds" icon={<ArrowDownRight />} value={stats.refunds} change={stats.refundChange} />
+    </>}
+  </div>;
+}
+
+function AnalyticsView({ period, type, download }: {
+  period: Period;
+  type: "trends" | "metrics";
+  download: () => void;
+}) {
+  const stats = analytics[period];
+  const trend = type === "trends";
+  return <div className="gd-analytics">
+    <AnalyticsMetrics period={period} trend={trend} />
+    <div className="gd-analytics-grid">
+      <Panel title={trend ? "Revenue vs operating costs" : "Revenue by device"}
+        subtitle={trend ? "Compare revenue and costs across the selected period" : "Desktop and mobile revenue across the selected period"}
+        action={trend && <Legend entries={[{ label: "Revenue", tone: "coral" }, { label: "Costs", tone: "ink" }]} />}>
+        {trend ? <RevenueChart labels={stats.axis} revenue={stats.collected} costs={stats.costs} />
+          : <StackChart title="Revenue by device and date" labels={["Desktop", "Mobile"]} tones={["ink", "coral"]} format={usd}
+            items={stats.axis.map((label, index) => {
+              const sum = stats.collected[index] * 1000;
+              const lower = Math.round(sum * stats.desktop[index] / 100);
+              return { label, lower, upper: sum - lower };
+            })} />}
+      </Panel>
+      <Panel title="Traffic by device" className="gd-device-panel">
+        <DeviceChart mix={stats.devices} visitors={stats.visitors} />
+      </Panel>
+    </div>
+    {trend ? <Panel title="Reporting snapshot" className="gd-statement">
+      <div className="gd-approval-content"><span className="gd-list-icon"><Clock3 aria-hidden="true" /></span>
+        <div><strong>Revenue and operating costs</strong><small>{period} · {stats.axis[0]} to {stats.axis.at(-1)}</small></div>
+        <button type="button" className="gd-icon-button" aria-label="Download revenue and expense CSV" onClick={download}><Download aria-hidden="true" /></button>
+      </div>
+    </Panel> : <Activity />}
+  </div>;
+}
+
+const statusStyle: Record< WorkStatus, { icon: ReactNode; tone: "teal" | "coral" | "ochre" | "ink" }> = {
+  "Needs review": { icon: <ListChecks />, tone: "coral" },
+  "Scheduled": { icon: <Clock3 />, tone: "ochre" },
+  "Running": { icon: <Zap />, tone: "teal" },
+  "Exceptions": { icon: <TriangleAlert />, tone: "ink" },
+};
+
+function OperationsView({ work, inspect }: { work: WorkItem[]; inspect: (item: WorkItem) => void }) {
+  const [filter, setFilter] = useState< WorkStatus | "All lanes">("All lanes");
+  const review = work.filter(item => item.status === "Needs review").length;
+  const tools = new Set(work.map(item => item.tool)).size;
+  const lanes = filter === "All lanes" ? workStatuses : [filter];
+  return <div className="gd-analytics">
+    <div className="gd-metric-grid">
+      <Metric title="Revenue at work" icon={<CircleDollarSign />} value={126100} format="compact" detail="last 90 days" tone="teal" />
+      <Metric title="Active work items" icon={<Zap />} value={work.length} detail="in the operations queue" />
+      <Metric title="Needs approval" icon={<ListChecks />} value={review} detail="waiting for an owner" />
+      <Metric title="Connected systems" icon={<ShieldCheck />} value={tools} detail="represented in the queue" />
+    </div>
+    <Panel title="Active work board" subtitle="Track queued actions, approvals, and connector exceptions."
+      className="gd-board" action={<label className="gd-filter"><Filter aria-hidden="true" />
+        <select aria-label="Filter operations lanes" value={filter} onChange={event => setFilter(event.target.value as WorkStatus | "All lanes")}>
+          {["All lanes", ...workStatuses].map(status => <option key={status}>{status}</option>)}
+        </select></label>}>
+      <div className="gd-lanes" data-filtered={filter !== "All lanes"}>
+        {lanes.map(lane => {
+          const items = work.filter(item => item.status === lane);
+          return <section className="gd-lane" key={lane} aria-label={lane}>
+            <header><i data-tone={statusStyle[lane].tone} aria-hidden="true">{statusStyle[lane].icon}</i><h3>{lane}</h3><span>{items.length}</span></header>
+            {items.map(item => <button className="gd-work-item" type="button" onClick={() => inspect(item)} key={item.id}>
+              <span className="gd-work-titlerow"><strong>{item.name}</strong><Ellipsis aria-hidden="true" /></span>
+              <span className="gd-work-detail">{item.description}</span>
+              <span className="gd-work-meta"><span>{item.tool}</span><span>{item.timestamp}</span></span>
+            </button>)}
+            {items.length === 0 && <p className="gd-empty">Queue clear.</p>}
+          </section>;
+        })}
+      </div>
+    </Panel>
+  </div>;
+}
+
+function useNavigationReducedMotion(motion: boolean) {
+  const [reduced, setReduced] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(media.matches);
+    media.addEventListener("change", update);
+    update();
+    return () => media.removeEventListener("change", update);
+  }, []);
+  return reduced || !motion;
+}
+
+gsap.registerPlugin(useGSAP);
+
+const views = [
+  { id: "command", label: "Command Center", short: "Command", icon: LayoutDashboard, description: "Revenue, automations, and what needs your attention.", prompt: "Show me what needs attention." },
+  { id: "trends", label: "Trends", short: "Trends", icon: TrendingUp, description: "Compare operating costs and revenue over time.", prompt: "How is revenue trending this month?" },
+  { id: "metrics", label: "Metrics", short: "Metrics", icon: BarChart3, description: "Track orders, traffic, and device performance.", prompt: "Show me traffic by device." },
+  { id: "operations", label: "Premium Operations", short: "Operations", icon: BriefcaseBusiness, description: "Manage approvals, schedules, and exceptions across systems.", prompt: "Which actions are waiting for review?" },
+] as const;
+
+const routeOrder: View[] = views.map(view => view.id);
+
+function routeFromHash(): View {
+  if (typeof location === "undefined") return "command";
+  const id = location.hash.slice(1);
+  return routeOrder.find(view => view === id) ?? "command";
+}
+
+function saveCsv(filename: string, rows: (string | number)[][]) {
+  const csv = rows.map(row => row.map(cell => `"${String(cell).replaceAll('"', '""')}"`).join(",")).join("\r
+");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+function Dock({ active, side = false, select }: {
+  active: View;
+  side?: boolean;
+  select: (view: View) => void;
+}) {
+  const nav = useRef< HTMLElement>(null);
+  const marker = useRef< HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const container = nav.current;
+    const indicator = marker.current;
+    if (!container || !indicator) return;
+    const adjust = () => {
+      const current = container.querySelector< HTMLElement>('[aria-current="page"]');
+      if (!current) return;
+      indicator.style.width = `${current.offsetWidth}px`;
+      indicator.style.height = `${current.offsetHeight}px`;
+      indicator.style.transform = `translate(${current.offsetLeft}px, ${current.offsetTop}px)`;
+      indicator.dataset.ready = "true";
+    };
+    const observer = new ResizeObserver(adjust);
+    observer.observe(container);
+    container.querySelectorAll("a").forEach(link => observer.observe(link));
+    adjust();
+    return () => observer.disconnect();
+  }, [active]);
+
+  const onSelect = (event: MouseEvent< HTMLAnchorElement>, id: View) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    select(id);
+  };
+
+  return <nav ref={nav} className={side ? "gd-dock gd-dock-side" : "gd-dock gd-dock-bottom"}
+    aria-label={side ? "Workspace shortcuts" : "Workspace views"}>
+    <span ref={marker} className="gd-dock-indicator" aria-hidden="true" />
+    {views.map(({ id, label, short, icon: Icon }) => (
+      <a href={`#${id}`} key={id} aria-label={label} aria-current={active === id ? "page" : undefined} onClick={event => onSelect(event, id)}>
+        <Icon aria-hidden="true" />
+        <span className="gd-dock-text" aria-hidden="true">{label}</span>
+        <span className="gd-dock-short" aria-hidden="true">{short}</span>
+        {side && <span className="gd-dock-tip" aria-hidden="true">{label}</span>}
+      </a>
+    ))}
+  </nav>;
+}
+
+function Dialog({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
+  const ref = useRef< HTMLDialogElement>(null);
+  const label = useId();
+  useEffect(() => {
+    const dialog = ref.current;
+    dialog?.showModal();
+    dialog?.querySelector("input")?.focus();
+  }, []);
+  return <dialog className="gd-dialog" ref={ref} aria-labelledby={label} onClose={close}
+    onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+    <section className="gd-dialog-inner">
+      <header><h2 id={label}>{title}</h2><button type="button" className="gd-icon-button" aria-label="Close dialog" onClick={() => ref.current?.close()}><X aria-hidden="true" /></button></header>
+      {children}
+    </section>
+  </dialog>;
+}
+
+function QuickActions({ workspaceName, select, close }: { workspaceName: string; select: (view: View) => void; close: () => void }) {
+  const [query, setQuery] = useState("");
+  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const results = views.filter(view => terms.every(term =>
+    `${view.label} ${view.description} ${view.prompt}`.toLowerCase().includes(term)));
+  return <Dialog title={"Search " + workspaceName} close={close}>
+    <label className="gd-search gd-command-input"><Search aria-hidden="true" />
+      <input type="search" aria-label="Find a dashboard view" placeholder="Find a view or report" value={query} onChange={event => setQuery(event.target.value)} />
+    </label>
+    <div className="gd-quick-list">
+      {results.map(({ label, id, description, icon: Icon }) => <button key={id} type="button" onClick={() => { close(); select(id); }}>
+        <Icon aria-hidden="true" /><div><strong>{label}</strong><small>{description}</small></div><ChevronRight aria-hidden="true" />
+      </button>)}
+      {results.length === 0 && <p className="gd-empty" role="status">No matching views.</p>}
+    </div>
+  </Dialog>;
+}
+
+type Modal = "search" | "notifications" | { itemId: string } | null;
+
+function GlassyDashboard({
+  backgroundImage = studioPhoto,
+  backgroundCredit = backgroundImage === studioPhoto ? { label: "Photo by GoodLifeConstruction", href: "https://unsplash.com/photos/e0oJLc5FYsg" } : undefined,
+  workspaceName = "ATLAS",
+  panelFrost = 12,
+  initialTheme = "light",
+}: GlassyDashboardProps = {}) {
+  const [view, setView] = useState< View>(routeFromHash);
+  const [active, setActive] = useState(view);
+  const [period, setPeriod] = useState< Period>("30 days");
+  const [theme, setTheme] = useState(initialTheme);
+  useEffect(() => setTheme(initialTheme), [initialTheme]);
+  const [modal, setModal] = useState< Modal>(null);
+  const [work, setWork] = useState(initialWork);
+  const [readNotices, setReadNotices] = useState(false);
+  const root = useRef< HTMLDivElement>(null);
+  const scrollArea = useRef< HTMLDivElement>(null);
+  const content = useRef< HTMLDivElement>(null);
+  const pending = useRef< View>(view);
+  const exit = useRef< gsap.core.Tween | null>(null);
+  const reduced = useNavigationReducedMotion(true);
+  const { contextSafe } = useGSAP({ scope: root });
+
+  const changeView = contextSafe((next: View) => {
+    if (pending.current === next) return;
+    pending.current = ne
+
+
+and another
+You are given a task to integrate an existing React component in the codebase
+
+The codebase should support:
+- shadcn project structure  
+- Tailwind CSS
+- Typescript
+
+If it doesn't, provide instructions on how to setup project via shadcn CLI, install Tailwind or Typescript.
+
+Determine the default path for components and styles. 
+If default path for components is not /components/ui, provide instructions on why it's important to create this folder
+Copy-paste this component to /components/ui folder:
+```tsx
+dish-orbit-carousel.tsx
+"use client"
+
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+
+gsap.registerPlugin(ScrollTrigger)
+
+/*
+ * Dish Orbit Carousel: a smart-kitchen-display menu. The plated dish sits on
+ * the left; changing dish swings it out over the top on a wide orbit while the
+ * next plate swings in from the other side. The two-weight title wipes out and
+ * back in (thin line from the right, heavy line from the left), the chef card
+ * and its coloured rating badge cross-fade, and a pastel arc behind the scene
+ * turns and takes the dish's colour. The page scroll drives it: the section
+ * pins and each stretch of scroll brings the next dish, endlessly both ways.
+ * Arrows, thumbnails, the side pager, arrow keys and swipes jump too.
+ */
+
+export type Dish = {
+  /** The thin first title line, e.g. "Char grill". */
+  title: string
+  /** The heavy second title line, e.g. "Ribeye". */
+  subtitle: string
+  /** Plate photo, ideally a top-down cut-out (transparent PNG/WebP), square. */
+  image: string
+  alt?: string
+  /** Small line above the title. Defaults to "#n Most loved dish". */
+  eyebrow?: string
+  /** Two-line label under the thumbnail. Defaults to title + subtitle. */
+  label?: string
+  rating: number
+  chef: string
+  /** Kitchen or restaurant, under the chef's name. */
+  kitchen?: string
+  description: string
+  likes: number
+  ingredients?: string[]
+  /** Badge and band colour: hex or rgb(), so the band can morph between dishes. */
+  accent: string
+}
+
+export type DishOrbitCarouselProps = {
+  dishes: Dish[]
+  /** Root height. A definite length: percentages collapse on a host page. */
+  height?: string
+  /** Optional photo behind the display, e.g. a kitchen wall. Washed by the theme background. */
+  backdrop?: string
+  /** Scroll on forever: past the last dish comes the first again, and up from the first, the last. */
+  loop?: boolean
+  /** Embedded display face (Outfit, OFL). Pass null to use the host's font. */
+  fontSrc?: string | null
+  onPlay?: (dish: Dish, index: number) => void
+  onOrder?: (dish: Dish, index: number) => void
+  onChange?: (index: number) => void
+  className?: string
+}
+
+// #region carousel
+export function wrapIndex(i: number, n: number): number {
+  if (n <= 0) return 0
+  return ((Math.round(i) % n) + n) % n
+}
+
+/** Which way to swing when jumping from one dish to another: the shorter way round. */
+export function stepDirection(from: number, to: number, n: number): 1 | -1 {
+  if (n <= 0) return 1
+  const fwd = (((to - from) % n) + n) % n
+  return fwd <= n - fwd ? 1 : -1
+}
+
+/** Scroll stretches in the section: one per dish change, plus one back round to the first when looping. */
+export function scrollSteps(n: number, loop: boolean): number {
+  return Math.max(0, loop ? n : n - 1)
+}
+
+/** The scroll stretch for dish `i` nearest the current one (when looping, dish 0 is also the last stretch). */
+export function segmentFor(i: number, current: number, n: number, loop: boolean): number {
+  return loop && i === 0 && current > n / 2 ? n : i
+}
+
+/** First thumbnail shown in the strip window, keeping the current one in view. */
+export function stripStart(index: number, n: number, visible: number): number {
+  if (n <= visible) return 0
+  return Math.max(0, Math.min(index - 1, n - visible))
+}
+
+/** Title font size so a line of `chars` characters fits `width` px at `em` average glyph width. */
+export function fitSize(chars: number, max: number, width: number, em: number): number {
+  return Math.min(max, width / (Math.max(1, chars) * em))
+}
+/**
+ * The pastel band: a thick stroke along the plates' orbit circle, tapering at
+ * both ends. Angles in degrees, screen space (0 = right, 90 = straight down).
+ */
+export function arcPath(a0: number, a1: number, cx: number, cy: number, r: number, w: number, steps = 48): string {
+  const outer: string[] = []
+  const inner: string[] = []
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps
+    const a = ((a0 + (a1 - a0) * t) * Math.PI) / 180
+    const h = (w / 2) * Math.pow(Math.sin(Math.PI * t), 0.45)
+    const c = Math.cos(a)
+    const s = Math.sin(a)
+    outer.push((cx + c * (r + h)).toFixed(1) + " " + (cy + s * (r + h)).toFixed(1))
+    inner.push((cx + c * (r - h)).toFixed(1) + " " + (cy + s * (r - h)).toFixed(1))
+  }
+  return "M" + outer.join("L") + "L" + inner.reverse().join("L") + "Z"
+}
+
+/** Where the band rests for each dish, as [start, end] angles along the orbit. Measured off the reference. */
+export const ARC_REST = [[50, 98], [46, 124], [60, 126], [40, 100]]
+export function arcRest(index: number): number[] {
+  return ARC_REST[((index % ARC_REST.length) + ARC_REST.length) % ARC_REST.length]
+}
+
+/** The band mid-swap: it stretches to trail between the outgoing and incoming plate. */
+export const ARC_SWEEP = [38, 146]
+// #endregion
+
+// The plates' orbit: its pivot sits above the canvas (the .dsh-orbit transform-origin).
+const ORBIT_X = 299
+const ORBIT_Y = -450
+const ORBIT_R = 650
+const SCROLL_PER_DISH = 0.7 // stage heights of scroll per dish
+const SWING = 50 // degrees the plate travels round the orbit's pivot
+const ITEM = 118 // thumbnail pitch in canvas px
+const VISIBLE = 4
+
+const FONT = "dsh-face"
+
+const CSS =
+  ".dsh-trk{position:relative;width:100%}" +
+  ".dsh-root{position:sticky;top:0;overflow:hidden;width:100%;background:var(--color-background);color:var(--color-foreground);" +
+  "font-family:" + FONT + ",ui-sans-serif,system-ui,sans-serif;container-type:inline-size;-webkit-tap-highlight-color:transparent}" +
+  ".dsh-root *{box-sizing:border-box}" +
+  ".dsh-bd{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;pointer-events:none}" +
+  ".dsh-wash{position:absolute;inset:0;background:color-mix(in oklab,var(--color-background) 38%,transparent);pointer-events:none}" +
+  // multiply by the background: a no-op on a light theme, lights-off on a dark one
+  ".dsh-dim{position:absolute;inset:0;background:var(--color-background);mix-blend-mode:multiply;opacity:.72;pointer-events:none}" +
+  ".dsh-root:focus-visible{outline:2px solid var(--color-primary);outline-offset:-4px}" +
+  ".dsh-canvas{position:absolute;left:50%;top:50%;width:960px;height:520px;transform:translate(-50%,-50%) scale(var(--dsh-s,1));transform-origin:50% 50%}" +
+  ".dsh-arc{position:absolute;left:0;top:0;width:960px;height:520px;overflow:visible;pointer-events:none}" +
+  ".dsh-btn{appearance:none;border:0;background:none;color:inherit;font:inherit;padding:0;margin:0;cursor:pointer}" +
+  ".dsh-btn:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:10px}" +
+  ".dsh-ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}" +
+  ".dsh-top{position:absolute;left:800px;top:52px;display:flex;gap:14px}" +
+  ".dsh-top .dsh-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:10px}" +
+  ".dsh-pager{position:absolute;left:76px;top:172px;display:flex;flex-direction:column;align-items:center;gap:7px}" +
+  ".dsh-dot{width:14px;height:10px;display:grid;place-items:center}" +
+  ".dsh-dot i{display:block;width:3px;height:3px;border-radius:3px;background:var(--color-foreground);opacity:.45;transition:height .45s cubic-bezier(.3,.7,.2,1),opacity .3s}" +
+  ".dsh-dot[aria-current] i{height:22px;opacity:.9}" +
+  ".dsh-dot[aria-current]{height:26px}" +
+  ".dsh-dot{transition:height .45s cubic-bezier(.3,.7,.2,1)}" +
+  ".dsh-plates{position:absolute;left:130px;top:82px;width:245px;height:245px;touch-action:pan-y}" +
+  ".dsh-orbit{position:absolute;inset:0;transform-origin:69% -217%;visibility:hidden;will-change:transform}" +
+  ".dsh-orbit>img{display:block;width:245px;height:245px;max-width:none;object-fit:contain;user-select:none;-webkit-user-drag:none;" +
+  "filter:drop-shadow(0 16px 22px rgba(0,0,0,.2)) drop-shadow(0 3px 5px rgba(0,0,0,.12))}" +
+  ".dsh-head{position:absolute;left:388px;top:96px;width:330px;height:150px}" +
+  ".dsh-hd{position:absolute;inset:0;visibility:hidden}" +
+  ".dsh-eye{font-size:12.5px;font-weight:600;letter-spacing:.01em;margin:0 0 4px 2px}" +
+  ".dsh-t1,.dsh-t2{display:block;white-space:nowrap;line-height:1;text-transform:uppercase;margin:0}" +
+  ".dsh-t1{font-weight:200;letter-spacing:-.015em;margin-top:6px}" +
+  ".dsh-t2{font-weight:800;letter-spacing:-.025em;margin-top:6px;color:color-mix(in oklab,var(--color-foreground) 86%,transparent)}" +
+  ".dsh-acts{position:absolute;left:396px;top:280px;display:flex;gap:44px;font-size:12.5px;font-weight:500}" +
+  ".dsh-acts .dsh-btn{display:flex;align-items:center;gap:9px;padding:4px 0}" +
+  ".dsh-acts .dsh-ico{width:13px;height:13px}" +
+  ".dsh-acts .dsh-fill{fill:currentColor;stroke:none}" +
+  ".dsh-card{position:absolute;left:722px;top:137px;width:223px;padding:18px 20px 20px;border-radius:20px;" +
+  "background:color-mix(in oklab,var(--color-background) 72%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);" +
+  "box-shadow:0 1px 0 color-mix(in oklab,var(--color-foreground) 6%,transparent) inset,0 18px 40px -24px rgba(0,0,0,.25)}" +
+  ".dsh-tabs{display:flex;justify-content:space-between;padding:0 6px 0 20px;font-size:12px;margin-bottom:20px}" +
+  ".dsh-tab{color:var(--color-muted-foreground);font-weight:500;padding:3px 0}" +
+  ".dsh-tab[aria-selected=true]{color:var(--color-foreground);font-weight:600}" +
+  ".dsh-bodies{display:grid}" +
+  ".dsh-body{grid-area:1/1;visibility:hidden}" +
+  ".dsh-rate{position:relative;height:62px;margin:0 0 14px 6px}" +
+  ".dsh-badge{position:absolute;left:0;top:0;width:46px;height:62px;border-radius:10px}" +
+  ".dsh-badge svg{position:absolute;left:17px;bottom:9px;width:12px;height:12px;fill:var(--color-foreground);opacity:.8}" +
+  ".dsh-num{position:absolute;left:10px;top:4px;font-size:36px;font-weight:700;letter-spacing:-.04em;line-height:1}" +
+  ".dsh-chef{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:0}" +
+  ".dsh-kit{font-size:10.5px;color:var(--color-muted-foreground);margin:3px 0 12px}" +
+  ".dsh-desc{font-size:12.5px;line-height:1.38;margin:0;min-height:52px}" +
+  ".dsh-ing{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none;min-height:52px}" +
+  ".dsh-ing li{font-size:11px;padding:4px 9px;border-radius:99px;background:color-mix(in oklab,var(--color-foreground) 7%,transparent)}" +
+  ".dsh-react{display:flex;gap:12px;margin-top:20px}" +
+  ".dsh-like{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 10px;border-radius:99px;font-size:10.5px;" +
+  "background:color-mix(in oklab,var(--color-foreground) 6%,transparent);transition:background .25s}" +
+  ".dsh-meh{width:34px;height:34px;display:grid;place-items:center;border-radius:99px;background:color-mix(in oklab,var(--color-foreground) 6%,transparent)}" +
+  ".dsh-react .dsh-ico{width:16px;height:16px}" +
+  ".dsh-react [aria-pressed=true] .dsh-ico{fill:currentColor}" +
+  ".dsh-strip{position:absolute;left:130px;top:362px;width:550px;height:122px;display:flex;align-items:center}" +
+  ".dsh-arrow{width:36px;height:36px;display:grid;place-items:center;flex:none}" +
+  ".dsh-arrow svg{width:12px;height:16px;fill:currentColor}" +
+  ".dsh-win{position:relative;width:" + ITEM * VISIBLE + "px;height:122px;overflow:hidden;flex:none;margin:0 2px;" +
+  "-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}" +
+  ".dsh-track{position:absolute;left:0;top:0;display:flex;transition:transform .6s cubic-bezier(.65,0,.35,1)}" +
+  ".dsh-th{width:" + ITEM + "px;height:122px;display:flex;justify-content:center;padding-top:3px}" +
+  ".dsh-th .dsh-btn{width:80px;height:116px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:9px;transition:background .45s}" +
+  ".dsh-th .dsh-btn[aria-current]{background:color-mix(in oklab,var(--color-background) 62%,transparent);box-shadow:0 10px 24px -16px rgba(0,0,0,.3)}" +
+  ".dsh-th img{width:56px;height:56px;max-width:none;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18));transition:transform .45s}" +
+  ".dsh-th .dsh-btn[aria-current] img{transform:scale(1.06)}" +
+  ".dsh-th span{font-size:10px;line-height:1.25;text-align:center;font-weight:500;color:color-mix(in oklab,var(--color-foreground) 78%,transparent);max-width:78px}" +
+  ".dsh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}" +
+  "@container (max-width:639px){" +
+  ".dsh-canvas{position:relative;left:auto;top:auto;width:100%;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;padding:14px 16px 18px}" +
+  ".dsh-arc{width:200%;height:auto;left:-60%;top:-30px}" +
+  ".dsh-top{position:relative;left:auto;top:auto;align-self:flex-end}" +
+  ".dsh-pager{left:14px;top:150px}" +
+  ".dsh-plates{position:relative;left:auto;top:auto;width:min(52vw,32svh);height:min(52vw,32svh);margin-top:0}" +
+  ".dsh-orbit>img{width:100%;height:100%}" +
+  ".dsh-head{position:relative;left:auto;top:auto;width:100%;height:132px;margin-top:10px}" +
+  ".dsh-hd{text-align:center;transform:scale(.78);transform-origin:50% 0}" +
+  ".dsh-acts{position:relative;left:auto;top:auto;margin-top:4px}" +
+  ".dsh-card{position:relative;left:auto;top:auto;width:100%;max-width:420px;margin-top:12px}" +
+  // phone: the pinned stage has to fit one screen; the pager, swipes and scroll cover the strip
+  ".dsh-strip{display:none}" +
+  "}" +
+  "@media (prefers-reduced-motion:reduce){.dsh-track,.dsh-dot,.dsh-dot i,.dsh-th .dsh-btn,.dsh-th img,.dsh-like{transition:none}}"
+
+const HIDE_1 = "inset(0% 0% 0% 100%)" // thin line: wipes in from the right
+const HIDE_2 = "inset(0% 100% 0% 0%)" // heavy line: wipes in from the left
+const SHOW = "inset(0% 0% 0% 0%)"
+
+const Icon = {
+  search: <svg className="dsh-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>,
+  menu: <svg className="dsh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" /></svg>,
+  play: <svg className="dsh-ico dsh-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" /></svg>,
+  order: <svg className="dsh-ico dsh-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 3 15h18zM3 18h18v2.5H3z" /></svg>,
+  up: <svg className="dsh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H3.5V10zM7 10l4-7c1.6 0 2.6 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 20H7" /></svg>,
+  down: <svg className="dsh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V4h3.5v10zM17 14l-4 7c-1.6 0-2.6-1.2-2.2-2.8l.6-3.2H5a2 2 0 0 1-2-2.3l1.3-7A2 2 0 0 1 6.3 4H17" /></svg>,
+}
+
+export function DishOrbitCarousel({
+  dishes,
+  height = "100svh",
+  backdrop,
+  loop = true,
+  fontSrc = FONT_DATA,
+  onPlay,
+  onOrder,
+  onChange,
+  className,
+}: DishOrbitCarouselProps) {
+  const n = dishes.length
+  const [index, setIndex] = useState(0)
+  const [tab, setTab] = useState("overview")
+  const [liked, setLiked] = useState({} as Record<number, boolean>)
+  const [disliked, setDisliked] = useState({} as Record<number, boolean>)
+
+  const trackRef = useRef(null as HTMLDivElement | null)
+  const rootRef = useRef(null as HTMLDivElement | null)
+  const stRef = useRef(null as ScrollTrigger | null)
+  const segRef = useRef(0)
+  const indexRef = useRef(0)
+  const onChangeRef = useRef(onChange)
+  onChangeRef.current = onChange
+  const orbits = useRef([] as (HTMLDivElement | null)[])
+  const heads = useRef([] as (HTMLDivElement | null)[])
+  const bodies = useRef([] as (HTMLDivElement | null)[])
+  const arcRef = useRef(null as SVGPathElement | null)
+  const arc = useRef({ a0: 0, a1: 0 })
+  const shown = useRef(-1)
+  const dirRef = useRef(1 as 1 | -1)
+  const tlRef = useRef(null as gsap.core.Timeline | null)
+  const reducedRef = useRef(false)
+  const swipe = useRef(null as { x: number; y: number } | null)
+
+  // Fit the 960 x 520 design canvas to the root. Measured on resize only.
+  useLayoutEffect(() => {
+    const el = rootRef.current
+    if (!el) return
+    const fit = () => {
+      const w = el.clientWidth
+      const h = el.clientHeight
+      el.style.setProperty("--dsh-s", String(Math.min(w / 960, h / 520, 1.6)))
+    }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const on = () => (reducedRef.current = mq.matches)
+    on()
+    mq.addEventListener("change", on)
+    return () => mq.removeEventListener("change", on)
+  }, [])
+
+  // The swap. Every dish is in the DOM; GSAP only moves the outgoing and incoming ones.
+  useLayoutEffect(() => {
+    const from = shown.current
+    const to = index
+    const parts = (i: number) => {
+      const head = heads.current[i]
+      return {
+        orbit: orbits.current[i],
+        head,
+        eye: head && head.querySelector(".dsh-eye"),
+        t1: head && head.querySelector(".dsh-t1"),
+        t2: head && head.querySelector(".dsh-t2"),
+        body: bodies.current[i],
+      }
+    }
+    // Writes the band's path only; no layout is read.
+    const drawArc = () => arcRef.current?.setAttribute("d", arcPath(arc.current.a0, arc.current.a1, ORBIT_X, ORBIT_Y, ORBIT_R, 118))
+    const rest = arcRest(to)
+    const tint = dishes[to] ? dishes[to].accent : "transparent"
+    if (tlRef.current) tlRef.current.progress(1).kill()
+    const b = parts(to)
+    if (from === -1 || from === to || reducedRef.current) {
+      for (let i = 0; i < n; i++) if (i !== to) {
+        const p = parts(i)
+        gsap.set([p.orbit, p.head, p.body], { autoAlpha: 0 })
+      }
+      gsap.set([b.orbit, b.head, b.body, b.eye], { autoAlpha: 1, rotation: 0, y: 0 })
+      gsap.set(b.t1, { clipPath: SHOW })
+      gsap.set(b.t2, { clipPath: SHOW })
+      arc.current.a0 = rest[0]
+      arc.current.a1 = rest[1]
+      drawArc()
+      if (arcRef.current) gsap.set(arcRef.current, { fill: tint })
+      shown.current = to
+      return
+    }
+    const a = parts(from)
+    const d = dirRef.current
+    const tl = gsap.timeline({ onComplete: () => { tlRef.current = null } })
+    tlRef.current = tl
+    // plate: out over the top on the orbit, the next one swings in from the far side
+    tl.to(a.orbit, { rotation: SWING * d, duration: 0.62, ease: "power2.in" }, 0)
+      .set(a.orbit, { autoAlpha: 0, rotation: 0 }, 0.62)
+      .fromTo(b.orbit, { autoAlpha: 1, rotation: -SWING * d }, { rotation: 0, duration: 0.95, ease: "power3.out" }, 0.3)
+    // title: thin line clips away to the right, heavy line to the left, then the next wipes in
+    tl.to(a.t1, { clipPath: HIDE_1, duration: 0.42, ease: "power2.in" }, 0)
+      .to(a.t2, { clipPath: HIDE_2, duration: 0.42, ease: "power2.in" }, 0.06)
+      .to(a.eye, { autoAlpha: 0, duration: 0.25 }, 0)
+      .set(a.head, { autoAlpha: 0 }, 0.5)
+      .set(b.head, { autoAlpha: 1 }, 0.5)
+      .fromTo(b.eye, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.55)
+      .fromTo(b.t1, { clipPath: HIDE_1 }, { clipPath: SHOW, duration: 0.7, ease: "power3.out" }, 0.55)
+      .fromTo(b.t2, { clipPath: HIDE_2 }, { clipPath: SHOW, duration: 0.7, ease: "power3.out" }, 0.62)
+    // card: cross-fade, the incoming rows rise in turn
+    tl.to(a.body, { autoAlpha: 0, y: -6, duration: 0.3, ease: "power1.in" }, 0.05)
+      .set(b.body, { autoAlpha: 1, y: 0 }, 0.4)
+    if (b.body) tl.fromTo(b.body.children, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.06, ease: "power2.out" }, 0.4)
+    // the band stretches along the orbit with the plates, then settles into the next dish's span, morphing colour
+    tl.to(arc.current, { a0: ARC_SWEEP[0], a1: ARC_SWEEP[1], duration: 0.6, ease: "power2.inOut", onUpdate: drawArc }, 0)
+      .to(arc.current, { a0: rest[0], a1: rest[1], duration: 0.85, ease: "power3.out", onUpdate: drawArc }, 0.6)
+    if (arcRef.current) tl.to(arcRef.current, { fill: tint, duration: 1.1, ease: "power1.inOut" }, 0.1)
+    shown.current = to
+  }, [index, n, dishes])
+
+  useEffect(() => () => { tlRef.current?.kill() }, [])
+
+  const select = (next: number, dir: 1 | -1) => {
+    if (next === indexRef.current) return
+    dirRef.current = dir
+    indexRef.current = next
+    setIndex(next)
+    onChangeRef.current?.(next)
+  }
+
+  // The page scroll drives the dish: the stage pins, one stretch of scroll per dish, snapping between them.
+  const steps = scrollSteps(n, loop)
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track || steps < 1) return
+    const trigger = ScrollTrigger.create({
+      trigger: track,
+      start: "top top",
+      end: "bottom bottom",
+      snap: { snapTo: 1 / steps, duration: { min: 0.3, max: 0.8 }, delay: 0.08, ease: "power2.inOut" },
+      onUpdate: (self) => {
+        // Looping: the last stretch shows the first dish, so jump back to the top unseen.
+        if (loop && self.progress >= 1 && self.direction > 0) {
+          segRef.current = 0
+          self.scroll(self.start + 1)
+          select(0, 1)
+          return
+        }
+        const seg = Math.round(self.progress * steps)
+        if (seg === segRef.current) return
+        const dir = seg > segRef.current ? 1 : -1
+        segRef.current = seg
+        select(wrapIndex(seg, n), dir)
+      },
+    })
+    // At the very top no scroll is left to fire onUpdate, so scrolling up there wraps round to the last dish.
+    // Deferred a frame so the browser's own wheel scroll has landed first.
+    let raf = 0
+    const onWheel = (e: WheelEvent) => {
+      const y = trigger.scroll()
+      if (!loop || e.deltaY >= 0 || y < trigger.start - 1 || y > trigger.start + 1) return
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        segRef.current = n - 1
+        trigger.scroll(trigger.start + ((trigger.end - trigger.start) * (n - 1)) / steps)
+        select(n - 1, -1)
+      })
+    }
+    window.addEventListener("wheel", onWheel, { passive: true })
+    stRef.current = trigger
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener("wheel", onWheel)
+      trigger.kill()
+      stRef.current = null
+    }
+  }, [steps, loop, n])
+
+  // Buttons, keys and swipes jump to a dish and move the scroll to its stretch, so the two stay in step.
+  const go = (to: number, dir?: 1 | -1) => {
+    if (n < 2) return
+    const next = wrapIndex(to, n)
+    if (next === index) return
+    const st = stRef.current
+    const y = st ? st.scroll() : 0
+    if (st && y >= st.start - 1 && y <= st.end + 1) {
+      const seg = segmentFor(next, segRef.current, n, loop)
+      segRef.current = seg
+      st.scroll(st.start + ((st.end - st.start) * seg) / steps)
+    }
+    select(next, dir ?? stepDirection(index, next, n))
+  }
+  const step = (d: 1 | -1) => go(index + d, d)
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1) }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1) }
+  }
+  const onPointerDown = (e: React.PointerEvent) => { swipe.current = { x: e.clientX, y: e.clientY } }
+  const onPointerUp = (e: React.PointerEvent) => {
+    const s = swipe.current
+    swipe.current = null
+    if (!s) return
+    const dx = e.clientX - s.x
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - s.y) * 1.4) step(dx < 0 ? 1 : -1)
+  }
+
+  const start = stripStart(index, n, VISIBLE)
+  const dish = dishes[index]
+
+  return (
+    <div ref={trackRef} className={"dsh-trk" + (className ? " " + className : "")} style={{ height: "calc(" + height + " * " + (1 + steps * SCROLL_PER_DISH) + ")" }}>
+    <div
+      ref={rootRef}
+      className="dsh-root"
+      style={{ height }}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Dishes"
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+    >
+      <style>
+        {(fontSrc ? "@font-face{font-family:" + FONT + ";src:url(" + fontSrc + ") format('woff2');font-weight:100 900;font-display:swap}" : "") + CSS}
+      </style>
+      {backdrop ? <img className="dsh-bd" src={backdrop} alt="" width={1200} height={900} /> : null}
+      {backdrop ? <div className="dsh-dim" /> : null}
+      {backdrop ? <div className="dsh-wash" /> : null}
+
+      <div className="dsh-canvas">
+        <svg className="dsh-arc" viewBox="0 0 960 520" aria-hidden="true">
+          <path ref={arcRef} style={{ opacity: 0.34 }} />
+        </svg>
+
+        <div className="dsh-top">
+          <button type="button" className="dsh-btn" aria-label="Search">{Icon.search}</button>
+          <button type="button" className="dsh-btn" aria-label="Menu">{Icon.menu}</button>
+        </div>
+
+        <div className="dsh-pager" role="tablist" aria-label="Choose a dish">
+          {dishes.map((d, i) => (
+            <button key={i} type="button" role="tab" className="dsh-btn dsh-dot" aria-selected={i === index}
+              aria-current={i === index ? "true" : undefined} aria-label={d.title + " " + d.subtitle} onClick={() => go(i)}>
+              <i />
+            </button>
+          ))}
+        </div>
+
+        <div className="dsh-plates" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (swipe.current = null)}>
+          {dishes.map((d, i) => (
+            <div key={i} ref={(el) => { orbits.current[i] = el }} className="dsh-orbit" aria-hidden={i !== index}>
+              <img src={d.image} alt={d.alt ?? d.title + " " + d.subtitle} width={245} height={245} draggable={false} />
+            </div>
+          ))}
+        </div>
+
+        <div className="dsh-head" aria-live="polite">
+          {dishes.map((d, i) => (
+            <div key={i} ref={(el) => { heads.current[i] = el }} className="dsh-hd" aria-hidden={i !== index}>
+              <p className="dsh-eye">{d.eyebrow ?? "#" + (i + 1) + " Most loved dish"}</p>
+              <h2 style={{ margin: 0, font: "inherit" }}>
+                <span className="dsh-t1" style={{ fontSize: fitSize(d.title.length, 56, 330, 0.56) + "px" }}>{d.title}</span>
+                <span className="dsh-t2" style={{ fontSize: fitSize(d.subtitle.length, 62, 320, 0.64) + "px" }}>{d.subtitle}</span>
+              </h2>
+            </div>
+          ))}
+        </div>
+
+        <div className="dsh-acts">
+          <button type="button" className="dsh-btn" onClick={() => dish && onPlay?.(dish, index)}>{Icon.play}Play video</button>
+          <button type="button" className="dsh-btn" onClick={() => dish && onOrder?.(dish, index)}>{Icon.order}Order food</button>
+        </div>
+
+        <div className="dsh-card">
+          <div className="dsh-tabs" role="tablist" aria-label="Dish details">
+            {["overview", "ingredients"].map((t) => (
+              <button key={t} type="button" role="tab" className="dsh-btn dsh-tab" aria-selected={tab === t} onClick={() => setTab(t)}>
+                {t === "overview" ? "Overview" : "Ingredients"}
+              </button>
+            ))}
+          </div>
+          <div className="dsh-bodies">
+            {dishes.map((d, i) => (
+              <div key={i} ref={(el) => { bodies.current[i] = el }} className="dsh-body" aria-hidden={i !== index}>
+                <div className="dsh-rate">
+                  <div className="dsh-badge" style={{ background: d.accent }}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
+                  </div>
+                  <span className="dsh-num" aria-label={"Rated " + d.rating.toFixed(1) + " out of 5"}>{d.rating.toFixed(1)}</span>
+                </div>
+                <p className="dsh-chef">{d.chef}</p>
+                <p className="dsh-kit">{d.kitchen ?? " "}</p>
+                {tab === "overview" || !d.ingredients?.length ? (
+                  <p className="dsh-desc">{d.description}</p>
+                ) : (
+                  <ul className="dsh-ing">{d.ingredients.map((x) => <li key={x}>{x}</li>)}</ul>
+                )}
+                <div className="dsh-react">
+                  <button type="button" className="dsh-btn dsh-like" aria-pressed={!!liked[i]} tabIndex={i === index ? 0 : -1}
+                    onClick={() => { setLiked((s) => ({ ...s, [i]: !s[i] })); setDisliked((s) => ({ ...s, [i]: false })) }}>
+                    {Icon.up}{d.likes + (liked[i] ? 1 : 0)} likes
+                  </button>
+                  <button type="button" className="dsh-btn dsh-meh" aria-pressed={!!disliked[i]} aria-label="Not for me" tabIndex={i === index ? 0 : -1}
+                    onClick={() => { setDisliked((s) => ({ ...s, [i]: !s[i] })); setLiked((s) => ({ ...s, [i]: false })) }}>
+                    {Icon.down}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="dsh-strip">
+          <button type="button" className="dsh-btn dsh-arrow" aria-label="Previous dish" onClick={() => step(-1)}>
+            <svg viewBox="0 0 12 16" aria-hidden="true"><path d="M11 0v16L0 8z" /></svg>
+          </button>
+          <div className="dsh-win">
+            <div className="dsh-track" style={{ transform: "translateX(" + -start * ITEM + "px)" }}>
+              {dishes.map((d, i) => (
+                <div key={i} className="dsh-th">
+                  <button type="button" className="dsh-btn" aria-current={i === index ? "true" : undefined} onClick={() => go(i)}>
+                    <img src={d.image} alt="" width={56} height={56} draggable={false} />
+                    <span>{d.label ?? d.title + " " + d.subtitle}</span>
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+          <button type="button" className="dsh-btn dsh-arrow" aria-label="Next dish" onClick={() => step(1)}>
+            <svg viewBox="0 0 12 16" aria-hidden="true"><path d="M1 0v16l11-8z" /></svg>
+          </button>
+        </div>
+
+      </div>
+      <p className="dsh-sr" aria-live="polite">{dish ? "Dish " + (index + 1) + " of " + n + ": " + dish.title + " " + dish.subtitle : ""}</p>
+    </div>
+    </div>
+  )
+}
+
+export default DishOrbitCarousel
+
+// Outfit (c) 2021 The Outfit Project Authors, SIL Open Font License 1.1.
+// Variable weight 100-900, subset to Basic Latin.
+const FONT_DATA = "data:font/woff2;base64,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"
+
+
+demo.tsx
+"use client"
+
+import DishOrbitCarousel, { type Dish } from "@/components/ui/dish-orbit-carousel"
+
+// Plates: free Unsplash photos, cut out and inlined as WebP so the demo
+// fetches nothing off-origin. unsplash.com/photos/ 1659881981676-33ab127152c0,
+// 1667657682263-86e924b34fd9, 1685079258536-06d8253e862c,
+// 1685079244839-f9937fe388a3, 1691480184494-d9f822edd4d1.
+// Wall: 1653971858474-4f2dfa7f4dc1, shrunk with the plain wall extended round it.
+const IMG_STEAK = "data:image/webp;base64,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
+
+
+and another
+You are given a task to integrate an existing React component in the codebase
+
+The codebase should support:
+- shadcn project structure  
+- Tailwind CSS
+- Typescript
+
+If it doesn't, provide instructions on how to setup project via shadcn CLI, install Tailwind or Typescript.
+
+Determine the default path for components and styles. 
+If default path for components is not /components/ui, provide instructions on why it's important to create this folder
+Copy-paste this component to /components/ui folder:
+```tsx
+sneaker-product-hero.tsx
+"use client"
+
+import * as React from "react"
+import gsap from "gsap"
+
+/*
+ * Sneaker Product Hero — a product-detail section for one shoe in several
+ * colourways. Name and copy on the left, the shoe floating in the middle, and
+ * the buy column on the right: sizes, rating, price, colour swatches, add to
+ * cart and a like button.
+ *
+ * - A swatch swaps the colourway: the shoe on show tilts up and out through the
+ *   top while the new one rises in from below, the backdrop washes into the
+ *   colourway's tint and its name slides by, huge, behind the shoe.
+ * - A size re-prices the shoe and swaps its rating and review count; the
+ *   numbers roll to their new values.
+ * - The thumbnails and the "+N" chip open a gallery of every view.
+ * - The heart pops, throws a handful of small hearts and says it was saved.
+ * - Add to cart spins, ticks "Added" and drops a toast naming colour and size.
+ * - The shoe tilts towards the pointer over a glossy reflection, a light sweep
+ *   crosses it on every colour change, and holding the pointer on it opens a
+ *   magnifying loupe. Stock is tracked per size and per colour.
+ *
+ * GSAP drives the motion; the shoe idles on a slow float. With reduced motion
+ * everything changes in place and nothing floats, tilts or sweeps.
+ */
+
+// Per-size stock. A mapped type, not Record<>: 21st's tokenizer stalls on runs of generics.
+export type StockBySize = { [size: string]: number }
+
+export type SneakerView = {
+  src: string
+  /** Shown in the gallery, e.g. "Heel". */
+  label?: string
+  /** Point to zoom on, as fractions of the image (0–1). Default the centre. */
+  focus?: [number, number]
+  /** 1 shows the whole image. Default 1. */
+  zoom?: number
+  /** Mirror it, for the other side of the shoe. */
+  mirror?: boolean
+}
+
+export type SneakerVariant = {
+  /** Colour name: the swatch label, the alt text and the word behind the shoe. */
+  name: string
+  /** Any CSS colour for the swatch. */
+  swatch: string
+  /** The backdrop's tint for this colourway. Defaults to `swatch`. */
+  tint?: string
+  /** The shoe in side profile, toe to the left, on a transparent background. */
+  src: string
+  /**
+   * Every photo of this colourway. The first three are the thumbnails, the rest
+   * are counted on the "+N" chip. Defaults to seven framings of `src`.
+   */
+  gallery?: SneakerView[]
+  /** Size labels this colourway is sold out in. */
+  soldOut?: string[]
+  /** Stock per size label for this colourway; overrides the size's own. */
+  stock?: StockBySize
+}
+
+export type SneakerSize = {
+  label: string
+  soldOut?: boolean
+  /** Price in this size. Defaults to the `price` prop. */
+  price?: number
+  /** Stars out of five, fractions allowed. Defaults to the `rating` prop. */
+  rating?: number
+  /** Number of reviews. Defaults to the `reviews` prop. */
+  reviews?: number
+  /** Pairs left. 0 means sold out. */
+  stock?: number
+}
+
+export type SneakerProductHeroProps = {
+  variants: SneakerVariant[]
+  /** Index of the colourway shown first. */
+  defaultVariant?: number
+  eyebrow?: string
+  title?: string
+  description?: string
+  sizes?: SneakerSize[]
+  price?: number
+  rating?: number
+  reviews?: number
+  /** Put before the price. */
+  currency?: string
+  /** At or below this many pairs, the stock line warns "Only N left". */
+  lowStock?: number
+  toast?: string
+  /** Colour of a liked heart and its burst. */
+  likeColor?: string
+  onAddToCart?: (info: { variant: SneakerVariant; size: string; price: number }) => void
+  onLikeChange?: (liked: boolean) => void
+  /** Any CSS length. The section is at least this tall. Default 100svh. */
+  height?: number | string
+  className?: string
+  style?: React.CSSProperties
+}
+
+const STAR = "M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"
+const HEART =
+  "M12 20.3l-1.4-1.3C5.4 14.3 2 11.2 2 7.4 2 4.4 4.4 2 7.4 2c1.7 0 3.4.8 4.6 2.1C13.2 2.8 14.9 2 16.6 2 19.6 2 22 4.4 22 7.4c0 3.8-3.4 6.9-8.6 11.6z"
+
+// Seven framings of one side-profile photo, toe left: the gallery a shoe gets
+// when it has no photos of its own. Focus points sit on that layout.
+const FRAMINGS: Omit<SneakerView, "src">[] = [
+  { label: "Side" },
+  { label: "Inside", mirror: true },
+  { label: "Heel", focus: [0.86, 0.42], zoom: 1.8 },
+  { label: "Toe box", focus: [0.16, 0.6], zoom: 1.8 },
+  { label: "Laces", focus: [0.47, 0.34], zoom: 1.8 },
+  { label: "Midsole", focus: [0.45, 0.74], zoom: 1.7 },
+  { label: "Collar", focus: [0.74, 0.32], zoom: 1.9 },
+]
+
+// #region logic
+/** Background position that puts image point `f` (0–1) mid-box at zoom `z`. */
+export function focusPosition(f: number, z: number) {
+  if (z <= 1) return 50
+  const p = (f * z - 0.5) / (z - 1)
+  return Math.round(Math.min(1, Math.max(0, p)) * 1000) / 10
+}
+
+/** Price, rating and review count for a size, falling back to the defaults. */
+export function sizeStats(
+  size: { price?: number; rating?: number; reviews?: number } | undefined,
+  base: { price: number; rating: number; reviews: number },
+) {
+  return {
+    price: size?.price ?? base.price,
+    rating: Math.min(5, Math.max(0, size?.rating ?? base.rating)),
+    reviews: size?.reviews ?? base.reviews,
+  }
+}
+
+/** Whether a size is sold out in a colourway, and how many pairs are left. */
+export function availability(
+  size: { label: string; soldOut?: boolean; stock?: number } | undefined,
+  variant: { soldOut?: string[]; stock?: StockBySize } | undefined,
+) {
+  if (!size) return { soldOut: true, stock: 0 }
+  const stock = variant?.stock?.[size.label] ?? size.stock
+  const soldOut = !!size.soldOut || !!variant?.soldOut?.includes(size.label) || stock === 0
+  return { soldOut, stock: soldOut ? 0 : stock }
+}
+// #endregion
+
+/** Peak opacity of the floor reflection. */
+const REFLECT = 0.24
+
+const prefersReduced = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+function viewStyle(v: SneakerView): React.CSSProperties {
+  const z = v.zoom ?? 1
+  const [fx, fy] = v.focus ?? [0.5, 0.5]
+  return {
+    backgroundImage: `url("${v.src}")`,
+    backgroundSize: z <= 1 ? "contain" : `${z * 100}% auto`,
+    backgroundPosition: `${focusPosition(fx, z)}% ${focusPosition(fy, z)}%`,
+    transform: v.mirror ? "scaleX(-1)" : undefined,
+  }
+}
+
+function Stars({ value }: { value: number }) {
+  const row = (fill: boolean) =>
+    [0, 1, 2, 3, 4].map((i) => (
+      <svg key={i} viewBox="0 0 20 20" aria-hidden="true">
+        <path d={STAR} fill={fill ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+      </svg>
+    ))
+  return (
+    <span className="snp-stars" role="img" aria-label={`${value.toFixed(1)} out of 5 stars`}>
+      <span className="snp-starrow">{row(false)}</span>
+      <span className="snp-starrow snp-starfill" style={{ clipPath: `inset(0 ${100 - value * 20}% 0 0)` }}>
+        {row(true)}
+      </span>
+    </span>
+  )
+}
+
+export default function SneakerProductHero({
+  variants,
+  defaultVariant = 0,
+  eyebrow = "Women's Racing Shoe",
+  title = "Kestrel Vapor Pace 3",
+  description = "The Vapor Pace 3 pairs a springy foam core with a featherweight knit, so it gives back on race day and still feels kind on an easy Tuesday jog.",
+  sizes = [
+    { label: "36", price: 240, rating: 4.2, reviews: 86, stock: 12 },
+    { label: "37", price: 250, rating: 4.6, reviews: 142, stock: 3 },
+    { label: "38", soldOut: true },
+    { label: "39", price: 265, rating: 4.8, reviews: 59, stock: 8 },
+  ],
+  price = 250,
+  rating = 4.5,
+  reviews = 120,
+  currency = "$",
+  lowStock = 3,
+  toast = "Shopping Cart Updated",
+  likeColor = "#e11d48",
+  onAddToCart,
+  onLikeChange,
+  height = "100svh",
+  className,
+  style,
+}: SneakerProductHeroProps) {
+  const count = variants.length
+  const [active, setActive] = React.useState(() => Math.min(Math.max(defaultVariant, 0), Math.max(count - 1, 0)))
+  const avail = (vi: number, label: string) => availability(sizes.find((s) => s.label === label), variants[vi])
+  const firstFree = (vi: number) => sizes.find((s) => !avail(vi, s.label).soldOut)?.label ?? ""
+  const [size, setSize] = React.useState(() => firstFree(Math.min(Math.max(defaultVariant, 0), Math.max(count - 1, 0))))
+  const [cart, setCart] = React.useState("idle" as "idle" | "busy" | "done")
+  const cartTimers = React.useRef([] as number[])
+  const [vZoom, setVZoom] = React.useState(false)
+  const [hintSeen, setHintSeen] = React.useState(false)
+  const [liked, setLiked] = React.useState(false)
+  const [likeMsg, setLikeMsg] = React.useState("")
+  const [toastNote, setToastNote] = React.useState("")
+  const [viewer, setViewer] = React.useState(null as number | null)
+  const [thumbSet, setThumbSet] = React.useState(active)
+
+  const stats = sizeStats(
+    sizes.find((s) => s.label === size),
+    { price, rating, reviews },
+  )
+
+  const shoeRefs = React.useRef([] as (HTMLImageElement | null)[])
+  const wordRefs = React.useRef([] as (HTMLSpanElement | null)[])
+  const reflectRefs = React.useRef([] as (HTMLImageElement | null)[])
+  const tiltRef = React.useRef(null as HTMLDivElement | null)
+  const sheenRef = React.useRef(null as HTMLSpanElement | null)
+  const shoeStageRef = React.useRef(null as HTMLDivElement | null)
+  const loupeRef = React.useRef(null as HTMLSpanElement | null)
+  const loupeImgRef = React.useRef(null as HTMLSpanElement | null)
+  const holding = React.useRef(false)
+  const lastPointer = React.useRef("mouse")
+  const reflectWrapRef = React.useRef(null as HTMLDivElement | null)
+  const floatRef = React.useRef(null as HTMLDivElement | null)
+  const floorRef = React.useRef(null as HTMLSpanElement | null)
+  const rootRef = React.useRef(null as HTMLElement | null)
+  const thumbsRef = React.useRef(null as HTMLSpanElement | null)
+  const priceRef = React.useRef(null as HTMLSpanElement | null)
+  const countRef = React.useRef(null as HTMLSpanElement | null)
+  const likeRef = React.useRef(null as HTMLButtonElement | null)
+  const burstRef = React.useRef(null as HTMLSpanElement | null)
+  const pillRef = React.useRef(null as HTMLSpanElement | null)
+  const toastRef = React.useRef(null as HTMLDivElement | null)
+  const toastTimer = React.useRef(null as gsap.core.Tween | null)
+  const boxRef = React.useRef(null as HTMLDivElement | null)
+  const closeRef = React.useRef(null as HTMLButtonElement | null)
+  const opener = React.useRef(null as HTMLElement | null)
+  const shown = React.useRef(active)
+  // The numbers are rolled by hand; React renders their first values only.
+  const first = React.useRef(stats)
+
+  // Only the shoe and word on show are visible at first.
+  React.useLayoutEffect(() => {
+    shoeRefs.current.forEach((el, i) => el && gsap.set(el, { yPercent: 0, rotation: 0, autoAlpha: i === shown.current ? 1 : 0 }))
+    wordRefs.current.forEach((el, i) => el && gsap.set(el, { yPercent: 0, autoAlpha: i === shown.current ? 1 : 0 }))
+    reflectRefs.current.forEach((el, i) => el && gsap.set(el, { autoAlpha: i === shown.current ? REFLECT : 0 }))
+  }, [count])
+
+  // A slow float while the section is on screen.
+  React.useEffect(() => {
+    const wrap = floatRef.current
+    const floor = floorRef.current
+    const root = rootRef.current
+    if (!wrap || !floor || !root || prefersReduced()) return
+    const tl = gsap.timeline({ repeat: -1, yoyo: true, defaults: { duration: 2.6, ease: "sine.inOut" } })
+    tl.to(wrap, { y: "-1.1cqw" }, 0).to(floor, { scaleX: 0.88, opacity: 0.65 }, 0)
+    if (reflectWrapRef.current) tl.to(reflectWrapRef.current, { y: "1.1cqw" }, 0)
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? tl.resume() : tl.pause()))
+    io.observe(root)
+    return () => {
+      io.disconnect()
+      tl.kill()
+    }
+  }, [])
+
+  React.useEffect(() => () => {
+    toastTimer.current?.kill()
+    cartTimers.current.forEach(clearTimeout)
+  }, [])
+
+  // The shoe leans towards a fine pointer; the glow and the shadow follow.
+  React.useEffect(() => {
+    const root = rootRef.current
+    const tilt = tiltRef.current
+    const floor = floorRef.current
+    if (!root || !tilt || !floor || prefersReduced() || !window.matchMedia("(pointer: fine)").matches) return
+    gsap.set(tilt, { transformPerspective: 1100 })
+    const ry = gsap.quickTo(tilt, "rotationY", { duration: 0.8, ease: "power3.out" })
+    const rx = gsap.quickTo(tilt, "rotationX", { duration: 0.8, ease: "power3.out" })
+    const fx = gsap.quickTo(floor, "x", { duration: 0.9, ease: "power3.out" })
+    const glow = { x: 0, y: 0 }
+    const drift = (x: number, y: number) =>
+      gsap.to(glow, {
+        x,
+        y,
+        duration: 1,
+        ease: "power3.out",
+        overwrite: true,
+        onUpdate: () => {
+          root.style.setProperty("--mx", glow.x.toFixed(2) + "%")
+          root.style.setProperty("--my", glow.y.toFixed(2) + "%")
+        },
+      })
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return
+      const r = (shoeStageRef.current ?? root).getBoundingClientRect()
+      const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1))
+      const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1))
+      const k = holding.current ? 0 : 1
+      ry(nx * 12 * k)
+      rx(-ny * 7 * k)
+      fx(-nx * 14 * k)
+      drift(nx * 8, ny * 6)
+    }
+    const onLeave = () => {
+      ry(0)
+      rx(0)
+      fx(0)
+      drift(0, 0)
+    }
+    root.addEventListener("pointermove", onMove)
+    root.addEventListener("pointerleave", onLeave)
+    return () => {
+      root.removeEventListener("pointermove", onMove)
+      root.removeEventListener("pointerleave", onLeave)
+      gsap.killTweensOf(glow)
+    }
+  }, [])
+
+  // A band of light crosses the shoe: once on arrival, then on every colour.
+  const sweep = (delay: number) => {
+    const sh = sheenRef.current
+    if (!sh || prefersReduced()) return
+    gsap.fromTo(sh, { backgroundPosition: "130% 0%" }, { backgroundPosition: "-30% 0%", duration: 1.2, ease: "power2.inOut", delay })
+  }
+  React.useEffect(() => sweep(0.6), [])
+
+  // Roll the price and review count when the size changes.
+  const shownStats = React.useRef(stats)
+  React.useEffect(() => {
+    const from = shownStats.current
+    shownStats.current = stats
+    const p = priceRef.current
+    const c = countRef.current
+    if (!p || !c) return
+    const fmt = (n: number) => currency + Math.round(n)
+    if (prefersReduced()) {
+      p.textContent = fmt(stats.price)
+      c.textContent = `(${stats.reviews})`
+      return
+    }
+    const o = { price: from.price, reviews: from.reviews }
+    const tw = gsap.to(o, {
+      price: stats.price,
+      reviews: stats.reviews,
+      duration: 0.6,
+      ease: "power2.out",
+      onUpdate: () => {
+        p.textContent = fmt(o.price)
+        c.textContent = `(${Math.round(o.reviews)})`
+      },
+    })
+    if (from.price !== stats.price) gsap.fromTo(p, { y: stats.price > from.price ? 8 : -8, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" })
+    return () => {
+      tw.kill()
+    }
+  }, [stats.price, stats.reviews, currency])
+
+  const pick = (next: number) => {
+    const prev = shown.current
+    if (next === prev) return
+    setActive(next)
+    shown.current = next
+    if (avail(next, size).soldOut) setSize(firstFree(next))
+    const refl = reflectRefs.current
+    const rm = prefersReduced()
+    refl.forEach((el) => el && gsap.killTweensOf(el))
+    if (refl[prev]) gsap.to(refl[prev], { autoAlpha: 0, duration: rm ? 0 : 0.25 })
+    if (refl[next]) gsap.to(refl[next], { autoAlpha: REFLECT, duration: rm ? 0 : 0.6, delay: rm ? 0 : 0.45 })
+    const reduce = prefersReduced()
+    const shoes = shoeRefs.current
+    const words = wordRefs.current
+    ;[shoes, words].forEach((list) =>
+      list.forEach((el, i) => {
+        if (!el) return
+        gsap.killTweensOf(el)
+        if (i !== prev && i !== next) gsap.set(el, { autoAlpha: 0, yPercent: 0, rotation: 0 })
+      }),
+    )
+    if (reduce) {
+      ;[shoes, words].forEach((list) => {
+        if (list[prev]) gsap.set(list[prev], { autoAlpha: 0, yPercent: 0, rotation: 0 })
+        if (list[next]) gsap.set(list[next], { autoAlpha: 1, yPercent: 0, rotation: 0 })
+      })
+      setThumbSet(next)
+      return
+    }
+    // From the reference: a ~0.4 s swap, the old shoe lifting out the top as
+    // the new one rises from below, about 1.3 shoe-heights of travel.
+    if (shoes[prev]) gsap.to(shoes[prev], { yPercent: -130, rotation: -7, autoAlpha: 0, duration: 0.45, ease: "power2.in" })
+    if (shoes[next])
+      gsap.fromTo(
+        shoes[next],
+        { yPercent: 130, rotation: 9, autoAlpha: 0 },
+        { yPercent: 0, rotation: 0, autoAlpha: 1, duration: 0.7, ease: "back.out(1.3)", delay: 0.06 },
+      )
+    sweep(0.55)
+    if (words[prev]) gsap.to(words[prev], { yPercent: -70, autoAlpha: 0, duration: 0.55, ease: "power2.in" })
+    if (words[next]) gsap.fromTo(words[next], { yPercent: 70, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out", delay: 0.1 })
+    const thumbs = thumbsRef.current
+    if (thumbs)
+      gsap.to(thumbs, {
+        autoAlpha: 0,
+        x: -8,
+        duration: 0.16,
+        ease: "power1.in",
+        onComplete: () => {
+          setThumbSet(next)
+          gsap.fromTo(thumbs, { autoAlpha: 0, x: 8 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "power2.out" })
+        },
+      })
+    else setThumbSet(next)
+  }
+
+  const like = () => {
+    const next = !liked
+    setLiked(next)
+    setLikeMsg(next ? "Saved to favourites" : "Removed from favourites")
+    onLikeChange?.(next)
+    const from = likeRef.current
+    const pill = pillRef.current
+    if (!from || !pill) return
+    gsap.killTweensOf(pill)
+    if (prefersReduced()) {
+      gsap.set(pill, { autoAlpha: 1, y: 0 })
+      gsap.to(pill, { autoAlpha: 0, duration: 0, delay: 1.6 })
+      return
+    }
+    gsap
+      .timeline()
+      .fromTo(pill, { autoAlpha: 0, y: 6, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)" })
+      .to(pill, { autoAlpha: 0, y: -10, duration: 0.4, ease: "power2.in" }, "+=1.1")
+    gsap.fromTo(from.firstElementChild, { scale: next ? 0.5 : 1.2 }, { scale: 1, duration: 0.55, ease: "back.out(3)" })
+    const burst = burstRef.current
+    if (!next || !burst) return
+    Array.from(burst.children).forEach((h, i) => {
+      const a = (-90 + (i - 3) * 26 + gsap.utils.random(-8, 8)) * (Math.PI / 180)
+      const d = gsap.utils.random(26, 46)
+      gsap.fromTo(
+        h,
+        { x: 0, y: 0, scale: 0.4, autoAlpha: 1, rotation: 0 },
+        {
+          x: Math.cos(a) * d,
+          y: Math.sin(a) * d,
+          scale: gsap.utils.random(0.6, 1),
+          rotation: gsap.utils.random(-30, 30),
+          autoAlpha: 0,
+          duration: gsap.utils.random(0.6, 0.9),
+          ease: "power2.out",
+        },
+      )
+    })
+  }
+
+  const addToCart = () => {
+    if (cart !== "idle" || avail(shown.current, size).soldOut) return
+    const reduce = prefersReduced()
+    const later = (ms: number, fn: () => void) => cartTimers.current.push(window.setTimeout(fn, ms))
+    setCart(reduce ? "done" : "busy")
+    later(reduce ? 0 : 650, () => {
+      setCart("done")
+      showToast()
+    })
+    later(reduce ? 1600 : 2100, () => setCart("idle"))
+  }
+
+  const showToast = () => {
+    const variant = variants[shown.current]
+    if (variant) onAddToCart?.({ variant, size, price: stats.price })
+    setToastNote(variant ? `${variant.name} · size ${size}` : "")
+    const t = toastRef.current
+    if (!t) return
+    toastTimer.current?.kill()
+    gsap.killTweensOf(t)
+    if (prefersReduced()) {
+      gsap.set(t, { autoAlpha: 1, y: 0 })
+      toastTimer.current = gsap.delayedCall(3, () => gsap.set(t, { autoAlpha: 0 }))
+      return
+    }
+    gsap.fromTo(t, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" })
+    toastTimer.current = gsap.delayedCall(3, () =>
+      gsap.to(t, { autoAlpha: 0, y: 8, duration: 0.35, ease: "power2.in" }),
+    )
+  }
+
+  // Hold a mouse or pen on the shoe for a loupe; tap it on touch to open the photos.
+  const placeLoupe = (e: React.PointerEvent) => {
+    const stage = shoeStageRef.current
+    const img = shoeRefs.current[shown.current]
+    const lp = loupeRef.current
+    const li = loupeImgRef.current
+    if (!stage || !img || !lp || !li) return
+    const st = stage.getBoundingClientRect()
+    const r = img.getBoundingClientRect()
+    const L = lp.offsetWidth
+    const Z = 2.2
+    gsap.set(lp, { x: e.clientX - st.left - L / 2, y: e.clientY - st.top - L / 2 })
+    li.style.backgroundSize = `${r.width * Z}px ${r.height * Z}px`
+    li.style.backgroundPosition = `${-((e.clientX - r.left) * Z - L / 2)}px ${-((e.clientY - r.top) * Z - L / 2)}px`
+  }
+  const onStageDown = (e: React.PointerEvent) => {
+    lastPointer.current = e.pointerType
+    if (e.pointerType === "touch" || e.button !== 0) return
+    const lp = loupeRef.current
+    const li = loupeImgRef.current
+    const cur = variants[shown.current]
+    if (!lp || !li || !cur) return
+    holding.current = true
+    setHintSeen(true)
+    e.currentTarget.setPointerCapture(e.pointerId)
+    li.style.backgroundImage = `url("${cur.src}")`
+    if (tiltRef.current) gsap.to(tiltRef.current, { rotationX: 0, rotationY: 0, duration: 0.3 })
+    placeLoupe(e)
+    gsap.fromTo(lp, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: prefersReduced() ? 0 : 0.3, ease: "back.out(2)" })
+  }
+  const onStageMove = (e: React.PointerEvent) => {
+    if (holding.current) placeLoupe(e)
+  }
+  const onStageUp = () => {
+    if (!holding.current) return
+    holding.current = false
+    if (loupeRef.current) gsap.to(loupeRef.current, { autoAlpha: 0, scale: 0.7, duration: prefersReduced() ? 0 : 0.2 })
+  }
+
+  const v = variants[thumbSet] ?? variants[0]
+  const views: SneakerView[] = v ? (v.gallery?.length ? v.gallery : FRAMINGS.map((f) => ({ ...f, src: v.src }))) : []
+  const more = Math.max(0, views.length - 3)
+
+  // Gallery: open, step, close, keyboard.
+  const openViewer = (i: number) => {
+    opener.current = document.activeElement as HTMLElement | null
+    setViewer(i)
+  }
+  const closeViewer = React.useCallback(() => {
+    setViewer(null)
+    setVZoom(false)
+    opener.current?.focus()
+  }, [])
+  const step = React.useCallback(
+    (d: number) => {
+      setVZoom(false)
+      setViewer((i) => (i === null ? i : (i + d + views.length) % views.length))
+    },
+    [views.length],
+  )
+  React.useEffect(() => {
+    if (viewer === null) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeViewer()
+      else if (e.key === "ArrowRight") step(1)
+      else if (e.key === "ArrowLeft") step(-1)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [viewer === null, closeViewer, step])
+  const isOpen = viewer !== null
+  React.useLayoutEffect(() => {
+    if (!isOpen) return
+    closeRef.current?.focus()
+    if (!prefersReduced() && boxRef.current)
+      gsap.fromTo(boxRef.current, { autoAlpha: 0, scale: 0.94, y: 16 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.45, ease: "power3.out" })
+  }, [isOpen])
+  const frameRef = React.useRef(null as HTMLDivElement | null)
+  React.useLayoutEffect(() => {
+    if (viewer === null || prefersReduced() || !frameRef.current) return
+    gsap.fromTo(frameRef.current, { autoAlpha: 0.2, scale: 0.985 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power2.out" })
+  }, [viewer])
+
+  const tintOf = (vv: SneakerVariant) => vv.tint ?? vv.swatch
+  const here = avail(active, size)
+  const stockTone = here.soldOut ? "out" : here.stock !== undefined && here.stock <= lowStock ? "low" : "ok"
+  const stockText =
+    stockTone === "out"
+      ? "Sold out in this colour"
+      : stockTone === "low"
+        ? `Only ${here.stock} left in size ${size}`
+        : "In stock · ships in 2 days"
+
+  return (
+    <section
+      ref={rootRef}
+      className={"snp-root" + (className ? " " + className : "")}
+      style={{ minHeight: height, ["--snp-like" as string]: likeColor, ["--snp-tint" as string]: v ? tintOf(variants[active] ?? v) : "transparent", ...style }}
+      aria-label={title}
+    >
+      <style>{`
+.snp-root{position:relative;display:flex;flex-direction:column;width:100%;container-type:inline-size;overflow:hidden;isolation:isolate;
+  color:var(--color-foreground);background:color-mix(in oklab,var(--color-foreground) 4%,var(--color-background));
+  font-family:inherit;-webkit-font-smoothing:antialiased}
+:where(.snp-root) :where(*,*::before,*::after){box-sizing:border-box}
+:where(.snp-root) :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+.snp-root img{max-width:none;display:block}
+.snp-bg{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .8s ease;pointer-events:none;
+  background:radial-gradient(var(--snp-gs,48% 62%) at calc(50% + var(--mx,0%)) calc(var(--snp-gy,52%) + var(--my,0%)),color-mix(in oklab,var(--t) 42%,transparent),transparent 72%),
+    color-mix(in oklab,var(--t) 15%,color-mix(in oklab,var(--color-foreground) 4%,var(--color-background)))}
+.snp-bg[data-on="true"]{opacity:1}
+.snp-body{position:relative;flex:1;display:grid;grid-template-columns:20cqw minmax(0,1fr) 17cqw;column-gap:3cqw;align-items:start;align-content:center;
+  padding:4cqw 9cqw 4cqw 7.3cqw;overflow:hidden}
+.snp-info{align-self:start;position:relative;z-index:1}
+.snp-eyebrow{margin:0;font-size:max(12px,1.5cqw);color:var(--color-muted-foreground)}
+.snp-title{margin:2cqw 0 0;font-size:max(22px,2.4cqw);line-height:1.18;font-weight:600;letter-spacing:-.01em;max-width:17cqw;text-wrap:balance}
+.snp-desc{margin:3.6cqw 0 0;max-width:19cqw;font-size:max(11px,1.05cqw);line-height:1.45;font-style:italic;color:var(--color-muted-foreground)}
+.snp-thumbs{display:flex;align-items:center;gap:2.4cqw;margin-top:9cqw}
+.snp-thumbset{display:flex;align-items:center;gap:inherit}
+.snp-thumb{flex:none;width:4.6cqw;height:3cqw;overflow:hidden;border-radius:4px;outline-offset:3px;transition:transform .25s}
+.snp-thumb:hover{transform:translateY(-2px)}
+.snp-view{display:block;width:100%;height:100%;background-repeat:no-repeat}
+.snp-more{flex:none;width:3cqw;height:3cqw;display:grid;place-items:center;background:var(--color-foreground);color:var(--color-background);
+  font-size:max(10px,1.05cqw);transition:transform .25s}
+.snp-more:hover{transform:scale(1.08)}
+.snp-stage{position:relative;align-self:stretch;max-height:42cqw;min-height:26cqw}
+.snp-word{position:absolute;left:50%;top:0;translate:-50% -14%;font-size:11cqw;line-height:1;font-weight:800;letter-spacing:-.04em;
+  text-transform:uppercase;white-space:nowrap;color:color-mix(in oklab,var(--t) 34%,transparent);pointer-events:none;user-select:none}
+.snp-float{position:absolute;inset:0}
+.snp-tilt{position:absolute;inset:0;transform-style:preserve-3d}
+.snp-reflects{position:absolute;inset:0;pointer-events:none}
+.snp-shoe.snp-reflect{transform:scaleY(-1);transform-origin:50% 88.5%;filter:blur(.6px);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 52%,#000 88%);mask-image:linear-gradient(to bottom,transparent 52%,#000 88%)}
+.snp-shoe.snp-sheen{display:block;pointer-events:none;filter:none;
+  background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) 130% 0/300% 100% no-repeat;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.snp-loupe{position:absolute;left:0;top:0;z-index:3;width:max(130px,15cqw);aspect-ratio:1;border-radius:50%;overflow:hidden;
+  visibility:hidden;opacity:0;pointer-events:none;background:color-mix(in oklab,var(--snp-tint) 18%,var(--color-background));
+  box-shadow:0 0 0 2px var(--color-background),0 18px 44px -12px rgba(0,0,0,.4)}
+.snp-loupe>span{position:absolute;inset:0;background-repeat:no-repeat}
+.snp-hint{position:absolute;left:3%;bottom:4%;transition:opacity .5s;font-size:max(10px,.85cqw);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--color-muted-foreground);pointer-events:none}
+.snp-hint-touch{display:none}
+.snp-hint[data-seen="true"]{opacity:0}
+@media (pointer:fine){.snp-stage{cursor:zoom-in}}
+@media (pointer:coarse){.snp-hint-fine{display:none}.snp-hint-touch{display:inline}}
+.snp-shoe{position:absolute;left:50%;top:50%;width:96%;height:auto;aspect-ratio:16/9;object-fit:contain;translate:-50% -58%;
+  filter:drop-shadow(0 1.6cqw 1.4cqw rgba(0,0,0,.12))}
+.snp-floor{position:absolute;left:18%;right:14%;top:50%;height:4cqw;translate:0 6.6cqw;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);filter:blur(4px)}
+.snp-buy{align-self:start;font-size:max(11px,1.25cqw);position:relative;z-index:1}
+.snp-label{display:block;font-size:max(12px,1.45cqw);color:var(--color-muted-foreground);letter-spacing:.02em}
+.snp-sizes{display:flex;gap:1.6cqw;margin-top:1.5cqw}
+.snp-size{width:max(32px,3.1cqw);height:max(32px,3.1cqw);border-radius:50%;display:grid;place-items:center;
+  border:1.5px solid var(--color-foreground);font-size:max(11px,1.15cqw);font-weight:500;transition:background .25s,color .25s,transform .2s}
+.snp-size:not(:disabled):hover{transform:scale(1.07)}
+.snp-size[aria-pressed="true"]{background:var(--color-foreground);color:var(--color-background)}
+.snp-size:disabled{opacity:.35;cursor:not-allowed;border-width:1px}
+.snp-stock{display:flex;align-items:center;gap:.6cqw;margin-top:1.2cqw;font-size:max(10px,.95cqw);color:var(--color-muted-foreground)}
+.snp-stock::before{content:"";width:max(6px,.55cqw);height:max(6px,.55cqw);border-radius:50%;background:#22c55e}
+.snp-stock[data-tone="low"]{color:#c2410c}
+.snp-stock[data-tone="low"]::before{background:#f97316}
+.snp-stock[data-tone="out"]::before{background:var(--color-muted-foreground)}
+.snp-row{display:flex;align-items:center;justify-content:space-between;margin-top:3cqw}
+.snp-rating{display:flex;align-items:center;gap:.6cqw}
+.snp-stars{position:relative;display:inline-block;color:var(--color-muted-foreground)}
+.snp-starrow{display:flex;gap:.35cqw}
+.snp-starfill{position:absolute;inset:0;color:var(--color-foreground);transition:clip-path .6s cubic-bezier(.2,.8,.2,1)}
+.snp-stars svg{width:max(11px,1.25cqw);height:max(11px,1.25cqw)}
+.snp-count{font-size:max(10px,1cqw);color:var(--color-muted-foreground);font-variant-numeric:tabular-nums}
+.snp-price{display:inline-block;font-weight:600;font-size:max(13px,1.4cqw);font-variant-numeric:tabular-nums}
+.snp-colour{margin-top:3.1cqw}
+.snp-swatches{display:flex;gap:2.4cqw;margin-top:3.2cqw}
+.snp-swatch{width:max(30px,3.1cqw);height:max(30px,3.1cqw);border-radius:50%;background:var(--sw);
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--color-foreground) 22%,transparent);transition:box-shadow .3s,transform .2s}
+.snp-swatch:hover{transform:scale(1.08)}
+.snp-swatch[aria-pressed="true"]{box-shadow:inset 0 0 0 max(3px,.3cqw) var(--sw),inset 0 0 0 max(6px,.65cqw) var(--color-background),
+  inset 0 0 0 20cqw var(--sw)}
+.snp-actions{position:relative;display:flex;align-items:center;gap:3.6cqw;margin-top:4.2cqw}
+.snp-cta{height:max(40px,4.4cqw);padding:0 2cqw;background:var(--color-foreground);color:var(--color-background);
+  font-weight:600;font-size:max(11px,1.15cqw);letter-spacing:.02em;white-space:nowrap;transition:transform .15s}
+.snp-cta:active{transform:scale(.96)}
+.snp-cta{position:relative;display:grid;place-items:center;min-width:max(150px,11.6cqw);overflow:hidden;transition:transform .15s,background .35s}
+.snp-cta>span{grid-area:1/1;display:inline-flex;align-items:center;gap:.6em;transition:opacity .25s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.snp-cta-busy,.snp-cta-done{opacity:0;transform:translateY(70%)}
+.snp-cta[data-state="busy"] .snp-cta-idle,.snp-cta[data-state="done"] .snp-cta-idle{opacity:0;transform:translateY(-70%)}
+.snp-cta[data-state="busy"] .snp-cta-busy,.snp-cta[data-state="done"] .snp-cta-done{opacity:1;transform:none}
+.snp-cta[data-state="done"]{background:#15803d;color:#fff}
+.snp-cta-busy i{width:1.15em;height:1.15em;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:snp-spin .7s linear infinite}
+@keyframes snp-spin{to{transform:rotate(360deg)}}
+.snp-cta-done svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s .12s ease}
+.snp-cta[data-state="done"] .snp-cta-done svg{stroke-dashoffset:0}
+.snp-cta:disabled{opacity:.45;cursor:not-allowed}
+.snp-like{position:relative;width:max(24px,2.4cqw);height:max(24px,2.4cqw);display:grid;place-items:center}
+.snp-like>svg{width:80%;height:80%;overflow:visible}
+.snp-like>svg path{fill:none;stroke:currentColor;stroke-width:1.8;transition:fill .3s,stroke .3s}
+.snp-like[aria-pressed="true"]>svg path{fill:var(--snp-like);stroke:var(--snp-like)}
+.snp-burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.snp-burst svg{position:absolute;left:-6px;top:-6px;width:12px;height:12px;color:var(--snp-like);opacity:0}
+.snp-pill{position:absolute;right:-.4cqw;bottom:calc(100% + 1cqw);padding:.6cqw 1.2cqw;border-radius:999px;white-space:nowrap;
+  background:var(--color-foreground);color:var(--color-background);font-size:max(10px,.95cqw);font-weight:500;
+  visibility:hidden;opacity:0;pointer-events:none}
+.snp-pill b{color:var(--snp-like);font-weight:700}
+.snp-toast{position:absolute;left:50%;bottom:6.6cqw;translate:-50% 0;display:flex;align-items:center;gap:1cqw;padding:1.1cqw 2.2cqw;
+  border-radius:999px;background:var(--color-background);font-size:max(11px,1cqw);font-weight:500;white-space:nowrap;
+  box-shadow:0 6px 24px color-mix(in oklab,var(--color-foreground) 8%,transparent);visibility:hidden;opacity:0;z-index:2}
+.snp-toast i{width:max(9px,1cqw);height:max(9px,1cqw);border-radius:50%;background:#22c55e;
+  box-shadow:0 0 0 3px color-mix(in oklab,#22c55e 25%,transparent)}
+.snp-toast small{font-size:inherit;color:var(--color-muted-foreground);font-weight:400}
+.snp-viewer{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px}
+.snp-scrim{position:absolute;inset:0;background:color-mix(in oklab,var(--color-background) 72%,transparent);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);cursor:zoom-out}
+.snp-box{position:relative;width:min(880px,100%);display:flex;flex-direction:column;gap:14px}
+.snp-frame{position:relative;aspect-ratio:16/10;max-height:72vh;width:100%;border-radius:14px;overflow:hidden;
+  background:radial-gradient(60% 70% at 50% 55%,color-mix(in oklab,var(--snp-tint) 38%,transparent),transparent 75%),
+    color-mix(in oklab,var(--snp-tint) 14%,var(--color-background));
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.35)}
+.snp-frame .snp-view{position:absolute;inset:0;width:auto;height:auto;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.snp-frame{cursor:zoom-in}
+.snp-frame[data-zoom="true"]{cursor:zoom-out}
+.snp-vbar{display:flex;align-items:center;gap:12px;font-size:14px}
+.snp-vbar strong{font-weight:600}
+.snp-vbar span{color:var(--color-muted-foreground);font-variant-numeric:tabular-nums}
+.snp-vbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--color-background);
+  box-shadow:0 0 0 1px color-mix(in oklab,var(--color-foreground) 14%,transparent);transition:transform .2s}
+.snp-vbtn:hover{transform:scale(1.08)}
+.snp-vbtn svg{width:18px;height:18px}
+.snp-nav-l,.snp-nav-r{position:absolute;top:50%;translate:0 -50%}
+.snp-nav-l{left:14px}.snp-nav-r{right:14px}
+.snp-close{margin-left:auto}
+.snp-rail{display:flex;gap:8px;overflow-x:auto;padding:2px}
+.snp-rail button{flex:none;width:76px;height:48px;border-radius:8px;overflow:hidden;opacity:.55;transition:opacity .2s;
+  background:color-mix(in oklab,var(--snp-tint) 12%,var(--color-background))}
+.snp-rail button[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px var(--color-foreground)}
+@container (max-width:760px){
+  .snp-body{grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:24px 20px 72px;row-gap:8px;align-items:start}
+  .snp-desc{max-width:none;margin-top:12px}
+  .snp-thumbs{margin-top:16px;gap:16px}
+  .snp-thumb{width:56px;height:36px}
+  .snp-more{width:36px;height:36px}
+  .snp-stage{order:-1;min-height:60cqw}
+  .snp-word{font-size:20cqw;top:0}
+  .snp-info{display:contents}
+  .snp-eyebrow{order:-3}
+  .snp-title{order:-2;margin-top:4px;max-width:none}
+  .snp-desc,.snp-thumbs{order:2}
+  .snp-floor{height:9cqw;translate:0 15cqw}
+  .snp-buy{order:1}
+  .snp-sizes{gap:10px;margin-top:10px}
+  .snp-row,.snp-colour{margin-top:18px}
+  .snp-rating{gap:6px}
+  .snp-swatches{margin-top:12px;gap:16px}
+  .snp-actions{margin-top:22px;gap:20px}
+  .snp-cta{flex:1}
+  .snp-stock{margin-top:8px;gap:6px}
+  .snp-hint{bottom:2%}
+  .snp-pill{padding:6px 10px;bottom:calc(100% + 8px)}
+  .snp-toast{left:50%;bottom:20px;padding:10px 18px;gap:8px}
+  .snp-viewer{padding:12px}
+  .snp-bg{--snp-gy:22%;--snp-gs:85% 26%}
+  .snp-rail button{width:60px;height:40px}
+  .snp-nav-l{left:8px}.snp-nav-r{right:8px}
+  .snp-vbtn{width:36px;height:36px}
+}
+@media (prefers-reduced-motion: reduce){
+  .snp-root *{transition:none!important;animation:none!important}
+}
+`}</style>
+
+      {variants.map((vv, i) => (
+        <span key={i} className="snp-bg" data-on={i === active} style={{ ["--t" as string]: tintOf(vv) }} aria-hidden="true" />
+      ))}
+
+      <div className="snp-body">
+        <div className="snp-info">
+          <p className="snp-eyebrow">{eyebrow}</p>
+          <h2 className="snp-title">{title}</h2>
+          <p className="snp-desc">{description}</p>
+          <div className="snp-thumbs">
+            <span className="snp-thumbset" ref={thumbsRef}>
+              {views.slice(0, 3).map((vw, i) => (
+                <button key={i} type="button" className="snp-thumb" aria-label={`View ${vw.label ?? `photo ${i + 1}`}`} onClick={() => openViewer(i)}>
+                  <span className="snp-view" style={viewStyle(vw)} />
+                </button>
+              ))}
+            </span>
+            {more > 0 && (
+              <button type="button" className="snp-more" aria-label={`View all ${views.length} photos`} onClick={() => openViewer(3)}>
+                +{more}
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div
+          className="snp-stage"
+          ref={shoeStageRef}
+          onPointerDown={onStageDown}
+          onPointerMove={onStageMove}
+          onPointerUp={onStageUp}
+          onPointerCancel={onStageUp}
+          onClick={() => {
+            if (lastPointer.current === "touch") openViewer(0)
+          }}
+        >
+          {variants.map((vv, i) => (
+            <span
+              key={i}
+              ref={(el) => {
+                wordRefs.current[i] = el
+              }}
+              className="snp-word"
+              style={{ ["--t" as string]: tintOf(vv), visibility: i === active ? "visible" : "hidden" }}
+              aria-hidden="true"
+            >
+              {vv.name}
+            </span>
+          ))}
+          <span className="snp-floor" ref={floorRef} aria-hidden="true" />
+          <div className="snp-reflects" ref={reflectWrapRef} aria-hidden="true">
+            {variants.map((vv, i) => (
+              <img
+                key={i}
+                ref={(el) => {
+                  reflectRefs.current[i] = el
+                }}
+                className="snp-shoe snp-reflect"
+                src={vv.src}
+                alt=""
+                draggable={false}
+                style={{ visibility: i === active ? "visible" : "hidden" }}
+              />
+            ))}
+          </div>
+          <div className="snp-float" ref={floatRef}>
+            <div className="snp-tilt" ref={tiltRef}>
+            {variants.map((vv, i) => (
+              <img
+                key={i}
+                ref={(el) => {
+                  shoeRefs.current[i] = el
+                }}
+                className="snp-shoe"
+                src={vv.src}
+                alt={i === active ? `${title} in ${vv.name}` : ""}
+                aria-hidden={i === active ? undefined : true}
+                draggable={false}
+                style={{ visibility: i === active ? "visible" : "hidden" }}
+              />
+            ))}
+              <span
+                className="snp-shoe snp-sheen"
+                ref={sheenRef}
+                aria-hidden="true"
+                style={{ WebkitMaskImage: `url("${variants[active]?.src}")`, maskImage: `url("${variants[active]?.src}")` }}
+              />
+            </div>
+          </div>
+          <span className="snp-loupe" ref={loupeRef} aria-hidden="true">
+            <span ref={loupeImgRef} />
+          </span>
+          <span className="snp-hint" data-seen={hintSeen} aria-hidden="true">
+            <span className="snp-hint-fine">Hold to zoom</span>
+            <span className="snp-hint-touch">Tap to view</span>
+          </span>
+        </div>
+
+        <div className="snp-buy">
+          <span className="snp-label">SIZE</span>
+          <div className="snp-sizes" role="group" aria-label="Size">
+            {sizes.map((s) => (
+              <button
+                key={s.label}
+                type="button"
+                className="snp-size"
+                aria-pressed={size === s.label}
+                disabled={avail(active, s.label).soldOut}
+                aria-label={avail(active, s.label).soldOut ? `Size ${s.label}, sold out` : `Size ${s.label}`}
+                onClick={() => setSize(s.label)}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+          <span className="snp-stock" data-tone={stockTone} aria-live="polite">
+            {stockText}
+          </span>
+          <div className="snp-row">
+            <span className="snp-label">REVIEWS</span>
+            <span className="snp-rating">
+              <Stars value={stats.rating} />
+              <span className="snp-count" ref={countRef} aria-label="reviews">
+                ({first.current.reviews})
+              </span>
+            </span>
+          </div>
+          <div className="snp-row" aria-live="polite">
+            <span className="snp-label">PRICE</span>
+            <span className="snp-price" ref={priceRef}>
+              {currency + first.current.price}
+            </span>
+          </div>
+          <span className="snp-label snp-colour">COLOUR</span>
+          <div className="snp-swatches" role="group" aria-label="Colour">
+            {variants.map((vv, i) => (
+              <button
+                key={i}
+                type="button"
+                className="snp-swatch"
+                aria-pressed={i === active}
+                aria-label={vv.name}
+                style={{ ["--sw" as string]: vv.swatch }}
+                onClick={() => pick(i)}
+              />
+            ))}
+          </div>
+          <div className="snp-actions">
+            <button type="button" className="snp-cta" data-state={cart} onClick={addToCart} disabled={here.soldOut} aria-live="polite">
+              <span className="snp-cta-idle">{here.soldOut ? "SOLD OUT" : "ADD TO CART"}</span>
+              <span className="snp-cta-busy" aria-hidden="true">
+                <i />
+              </span>
+              <span className="snp-cta-done">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12.5l4.2 4.2L19 7" />
+                </svg>
+                ADDED
+              </span>
+            </button>
+            <button ref={likeRef} type="button" className="snp-like" aria-pressed={liked} aria-label="Save to favourites" onClick={like}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={HEART} />
+              </svg>
+              <span className="snp-burst" ref={burstRef} aria-hidden="true">
+                {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+                  <svg key={i} viewBox="0 0 24 24">
+                    <path d={HEART} fill="currentColor" />
+                  </svg>
+                ))}
+              </span>
+            </button>
+            <span className="snp-pill" ref={pillRef} role="status" aria-live="polite">
+              {liked ? <b>♥ </b> : null}
+              {likeMsg}
+            </span>
+          </div>
+        </div>
+
+        <div className="snp-toast" ref={toastRef} role="status" aria-live="polite">
+          <i aria-hidden="true" />
+          {toast}
+          {toastNote && <small>· {toastNote}</small>}
+        </div>
+      </div>
+
+      {viewer !== null && views[viewer] && (
+        <div className="snp-viewer" role="dialog" aria-modal="true" aria-label={`${title} photos`}>
+          <button type="button" className="snp-scrim" aria-label="Close photos" tabIndex={-1} onClick={closeViewer} />
+          <div className="snp-box" ref={boxRef}>
+            <div className="snp-vbar">
+              <strong>{views[viewer].label ?? "Photo"}</strong>
+              <span>
+                {viewer + 1} / {views.length}
+              </span>
+              <button ref={closeRef} type="button" className="snp-vbtn snp-close" aria-label="Close photos" onClick={closeViewer}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
+            <div
+              className="snp-frame"
+              ref={frameRef}
+              data-zoom={vZoom}
+              onClick={(e) => {
+                if ((e.target as HTMLElement).closest("button")) return
+                setVZoom((z) => !z)
+              }}
+              onPointerMove={(e) => {
+                if (!vZoom) return
+                const r = e.currentTarget.getBoundingClientRect()
+                const el = e.currentTarget.firstElementChild as HTMLElement | null
+                if (el) el.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`
+              }}
+            >
+              <span
+                className="snp-view"
+                style={{
+                  ...viewStyle(views[viewer]),
+                  transform: `${views[viewer].mirror ? "scaleX(-1) " : ""}scale(${vZoom ? 2.2 : 1})`,
+                }}
+                role="img"
+                aria-label={`${v?.name} ${views[viewer].label ?? ""}`}
+              />
+              <button type="button" className="snp-vbtn snp-nav-l" aria-label="Previous photo" onClick={() => step(-1)}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M15 5l-7 7 7 7" />
+                </svg>
+              </button>
+              <button type="button" className="snp-vbtn snp-nav-r" aria-label="Next photo" onClick={() => step(1)}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+            <div className="snp-rail">
+              {views.map((vw, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`Show ${vw.label ?? `photo ${i + 1}`}`}
+                  aria-current={i === viewer}
+                  onClick={() => {
+                    setVZoom(false)
+                    setViewer(i)
+                  }}
+                >
+                  <span className="snp-view" style={viewStyle(vw)} />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}
+
+
+demo.tsx
+"use client"
+
+import SneakerProductHero, { type SneakerVariant, type SneakerView } from "@/components/ui/sneaker-product-hero"
+
+// One unbranded running shoe in three colourways, AI-generated for this demo
+// (side and front three-quarter shots), cut out to transparency and inlined as
+// WebP so nothing is fetched. Onyx's three-quarter shot is recoloured from Cobalt's.
+const CLOUD = "data:image/webp;base64,UklGRkZaAABXRUJQVlA4WAoAAAAQAAAAMwMAzAEAQUxQSOUZAAARv6GgbRsW7sQRERMREYlIRCQkEiJQlCTbbVvdexEIMOecc0DGPXv+/9so+0kkCBJQ1XNE/ydA/PP/P///8/8////z/z////P/P///8/8///9vfKmU/GVhVFuD6XjQcdXvCeWOjl4YR8FtP7B/S1T6u0ATEWmdBEvnV4TR3AQaABgA6Xhp/36QtcU1BcBfAxTPzd8ORvuYEgD+S1A0Nn43OJMbAeC/B4Ke/MVgtHcJAP7PoGvz94IzuWkA/A2gc+2XgmrtYwD8rQDt7V8JzuRGAH83oOfq94Fs7BIA/P3gsP3rwOqdNcA/Cj6775kyrIpTa7Ta3W6306rZRmnA6O5CAvinaWO+W9Kwa53xfLXZn06n0/F4Ol/Oh1XPkaUAZx6BwT8OTobyrTLc5nB5uHpBGFy2s0Gn2WwP5vtr4G97ZvFndPYJAH5A8MV9o6TTXx29KEmS8DiuGeJrVZ2cwvg2tQs+WZ35BPBDgvVMvU1me3mJUq0pvU0cKf7Wmd4SHS4qhZ7VPyYAPyrYb7xL1vAUaSKiaN2Q4u9ldRlqHc7t4k46s4DwQAysjffIHl9TIgJduob4z7J5TLQORqqoMzq7GAA/MDjpv0XOPNBEAB3r4juNka91em0VdPbU0wA/NvhSeYPsRYx72rvie511nOp0axdxqrGOAfDD0eT9sWYxvjw64ptl55JoHfQKuMr4ogF+fPDVfXfMSQgwg05V8e32MtY63dhFm2puYwL4KWgm3xs18InAwKUufrAXaNJ+p2CzhhcNgJ8S7NXeCqmUoeRf1U76joOW+MnqhYjStVmkGY1lSAA/rZ4bb4I03c5ovlqvF5Ne1fiDOU+ICEhG8kfMLRHRtVacqdr0kgL8vIDffAvM+mhzjVJNRGns70eO/KJ5IyIAO1P8qJxpIgo7hZndP8QE8FPTwsh9stJbeynhj0SpP7PvjFlCBHDcFj88TEGUjAoyWZ17GgA/NXBr5DzlDvYR4Z7vwSB97SohRP2kCQA26qf6d3quCjGzs4sBfn49V3nOqE1OMRjgvwaSjSulNY0IAPs18dO9O9qYBZh0ZzcN8PODr9X8JquTSwoG+L+CvL5ltk/6jibiMbC3ii/V3IQEzkJwMpY5TTrDUwoA/N+BZF2vryICCJ77c319d7SLLmn3DjGBsxE4OfnM7B0SAODvBPR1Ovc03S/lzw0JIJycgsuoTi4pITM4GckcpurLEAD4m0HJ7ZbQvd8UPz8BAC6glO3Wm42qYxlKmXZjfksBcFaCT1b+soYXDYC/H9CpvtNb8+fkmu+OdsGkKr3V8RYE3uWwHA8Go9UtJYAzJG7nLmcRAQD/KOjLZCR+3jrfYWcWS2Zjdk0JzMygJAyCKCWAsxQrlbNq2xQA/zRAAILmA9TCL1aqULLaa1/jj8zMuOcsBXu1fFU/aAD88wBAp8oD9DUA6IkskGSltws0wFkOTkd5SrZOBIAfEkjm6ufUCvdxVxTHqjY5RgTOeGBn5ifZvhAeh25t8fO1KwDCrVYcma3VLSFw5vHNzU+NEwEAP0i6dX5OjhMQEe3sosiojQ+hBmc/OO7kpupBAwA/SjQ1f65ypPt0ooohafePoQa/RprJnOSsUxDADxP05M8Nki/CtiiEpTvzCODXCD5a+chaJADAjwp4TfHj1glfnJxiyF3FAL9KcNDIRbIfAQA/Dt/qPzfUABHFE1UIWYuEXyg4HeSi2hkA+JGutR9zPL7Tx5oogmU/ZLwQZlrIHGStCAA/VvWn1Aq4iyZGIVQ/AfxKwQcr/6hRBIAfzP2pXsIMkL40RBFsbYhfK9iv55+Wh8xxr4y7cGoUQr2Y8VqY427uqewIAGeKuSUwA8nWFUWwWjH41eqRzDlqmgDgR7tUfkROUgAMurRlIWSfXg9oqXJOx8cznOwfaYf4MhwZohBuBC+Id2a+qZ6IAH64o/UT1Su+TDcVUQjLoeaXC95bucZYahD48fbmD9h7uiN9bopi2FzjFR3zTTtkwjNsje+zthoASN+6shiSjSvjBZ3sPGPvAYCfYK2+TS0JAIi8oSGKYGlU5wm/3pwjh/GzLOW3jVIGQBROTFEEq0pzcqUXxLwzc0ztAgL4GRbf1osYd/HSFgWwNJzO/JziFWGp8osxT4GnYMzE98p+CDBA0dIRxa807Hp/eY7Br5hmIr+2fQLAz0jjb+qF+DJeuaLglcqwnHp3ur1G9Jr0IL9U9vQ0evA93RBfJuuqKG6lMizbrTc7/fF8c/ITDX7JcSu3qHGC+6dIu9/S8nFPyaYqilllV1vdwXi+XG/3x9P5cvOjlPCiwnpuad5wz08Zt7+j5uGe0n1dFLLSbo43Jy+Mk1T/mQjgVwz23LxibfQdPyM4an6DfcJX55YsZIzaYHUOEk0Agxlf84sGn62cIgcxAPCThI3/ZqzwJXldKQpYZbdn+1ukwfkQvDVySu2CZwrq/22c3hGFIyWKV2nW+quTF2twPgTricwnxpLu+Flu7n9qhfxFODNF4SoNpz3ZXoOEwLkhaot82o8YAD/NufJf3AvuKVpWRNEqK43edHPyIk3g/HB18ol7YYCfFnyw/oO5AwCieOWIglXa7cX+dAuiRAOcH7Azc4kx13iunfF3cpJ+ofeuKFhlY3mJklQTAZwfwbQ2ckknYICfaaP+rh3ii2tTFK3VXUIEgHMm+OjkEecI8HP/B+cMuosGsmixFwnAORSczIz8Ycw0Pzd4/VdyTkQE6IUhClZrHAKcS8HxUOWOTgA8F/Pqr5oBQES4uKJgNYYBwDkVHPZUznCP9HzLv7F3dId4IIrW+pk4v4K9rsoVapYC/Oyrv5DDBABIb6yixZglyDEM3PpGnuj4yIDNX1Sv+MJriqK1fqGcA39s54faGc8H3hp/MBb6i2RmFC3GJAbnWgDhzJE5wVxpAPx0uz/VfRAAfXBEwSobZ8o5DCBc1mQ+6EcA+PkO5ldqRnfktUXRWlnE4NwLijZNlQeqZ1AmHK2v3CsDQDpXBYu0hz44B4OSY9d6feZSA+AM/IMcp1/c6qJQlcoZXIhzMZBeRhX56nohAM7Ck/2Fe8Z9OldFijIqzelFc04GaW/mytfmngBwJp6/GiZfeA1RkErDqlSbvdkh0MhLDNL+vKZembHSmXFx7qw97vXSKDyU6dQancFkvtodr35MAOdnkPaXTfN1yX4EgLPRq961A77z6qLYlHZztNydrkGUaCJw7gal/rpty1fVulJ2+DUhhLlIAYCWqtiwWvNzmKQEgO+RuxiUBuuOo16TeyIAnJHeXeNKd2FLFJpWbxdoAsDMuMvjIB2su67xiswlAeAsUaMYANHeKjSs7i7UAOd8kA63PdeUL0dNYmSJXxfC2hBApCeiwJSV3i7U4PwPUHwYVE35YtQgBAGcmWFTiPoFICK/UVxIqz7aBxr8FoLS67RuytfS8QCAszNqCdkPQaTTrVlYWK3p7hYT+F0EhZuWJV9J/UyUMR1hLRMinfo9UVAajfk1Sgn8RgLJse8Yr8PdaQDgLOmq2jHVOo13TkFhjy8pwG8moL15w5Qvwl4lAMBZGk/cwS1O08QfqmLCnkUAv6GgeNexlXwF1jwGZY2+rI5BnMThoS4KSWsaM/gtBdLzsGrK7DMmEREAzlSkURTHcXSbWoWENY34bQXIX7ZtlXXGKKA7zljoNImC4NCRRYQcxoy3hRlITuO6pTLNGIdEADhzSCehd93URBFZvTL4nQUo3A1rpswuaxLgC2QNg5LgepzYRYQxJ353Ae1v+1VTZlRlFhLhywxKg8u6pYqI+o3x7jAA7W36VVNmkKwuIyIA4CyGDk+zqiwgjEnC7zCA1NuOGpbMGqO5iYkAcDaDosOwIgrIxglv0T10cJw2bZkp9vCcECHLwk3XKiCMWcLvM6Cj47RpycyQ7tRLNQEAZ5X2Fw1VPMjGid4oZgZFp1m7orLBbK38VNMdZ9d15MjCQTqziN9tUHxd913j+VR1tA+TlO44w859u3CQVu9EbxczKPU2g5opn0pVOstLGCeaCJzh0OeuJYpEqQy72lmFeMMYoMTbDeuWfB6rOT14UZykmsCZRpeOWQQoy3FrjWanPxhN5utDQPyeA5T6+3Gzop7DqA421zCOk5TA2Q66doyPn7Sb483xfPWCMI6TJEkJ/LYDpIPjolez1MPJSnt29OMkSQmc+bh11afPbC0vkSbwpxDQsbef9+q2eiRp1obrSxinmgB+Af6nT9Um54QA8OcQAHTinzeTTs1Sj6FMtzM7+HGqCfwKgaD/2bO6u1AD/GkEM0jH/mk96TUcS8mfkMqwq+3J7hqlRAC/RgRD44Mn3fE5IfCnEiCdhLfjdj7qNmuOZSol5d9IqQzTdmqt/mx7jTUB/DIpHH3wzOb8moI/mwBAOomC62m3mk9G/V630263Ws1mq93p9oeT+Xp/CRIC+JVSMDY/dUZtdAg1+PPBXwNap0kUhoHv+57neb7vB2EUJ5rAr5b8j53V2wUa/CHFn5nBAMAv/mOnqpNrCv7M3v2Z8aK8kfWJs/qHmLi4hTcwP3Dm0CMucnHrGZ83a+gBKHa6nzdrHABc6MLrfdxU12dwwRMOzU9bdU9c9CKeWR82axZz8ZOuK5811b5QAaSP9c+aM4+5AKJbR37QpNU96UIoGBkfMimVYbdXEQogpnhZ+WwpZVgVt1prNNvd/nQfEhfBSA/1z5XhNPvj2XJ7OF2uN88PwpjAxZC+9dSHyqyN97coSTUBXDRTNDU/UkZtfIwI4PviCenO/UCpSn8XaABcUIOuzY+TtNoLT4MLbCDoyQ+TURufEnChDSRj9VEy3P7G01x465X1OZJWY7i5JYTiC8fqp0jardkpSMFFOLzWZ0jardkpInAhDsQj9QFSdnt+ighclEOvrI+P4Xbm55i4QAcd3Q+P4faWp1BzoQ7cmh8dszZYnUMNLtqCvvrYSKM22t0iDS7cEU+MT41y+hsvIYALOL22PzRmY3FNCFzIg47uR0ZanW1I4IIe8JqfGGn3DzG4sAfH/U+MPbyk4CJfz9THRTnjG3GhD9panxZVm3vEBR8u7mdFmo1lQFz4+Y1PijLdzjokLvwR9z4l0rAq9cH8EIFLAOlUfUKkUal1RvPdLUzBZQBamR8PZbmt4Xx38aOUwKVA0M7+aEijUu/Nd9cg1gRwWRA4u58LZTrN4eroxZoALhMCXvMzIQ2n2Z9vz36sAXDJEIj7HwhVafTn+2uYaAK4hAikU/VZUJbbnmwvYUoAuKwIvbY+B9JwmoPlwYs1AAaXF0GHymdAGna1M92cg4TApUfQpfoBUJbbHi0Pt1gTwGUI+M33Thp2tT1c7K9hogEuSyLqvm/SqNQ649XhGiaawODyJJLRe6asanu42J28KNUEgMuV0Av1ZknDclv92fbsxykBXMoEbcy3SRlWpdYezrdnL0oJYGYubezt90cZtltv9ceLzfEaxJrA91+UNIGz+84oy6l3hrPV7nQL4lQT+B4AlzsBr/GWSMNym73J6nAN4lQTwOVSRL33Qhp2tdkbL3dnL0oI/GeUSzidvAdSmbbb6Izmm+MtTAj8NfCHsiktZI6TyjAtp9bsDCaLzeHiRymBvwRwV1YFNkbuksowbafWaPcG49lyczh7QZxqAn8J3JVcwUcrN0ll2k6t2emPZ6vN/nTx/DBOUk0A3+Oey7HgSyXnSGVYFbfe6g2ny83+dPWCKE61JsKXzAwGGFymBd/cHCKVYdpOtd7qDsaz5eZwvvpRkhKB/xpc3gX7tRwhDatSa3aHk8V6ezhf/TBONQH8Z/zxizIvOGy+PKlMy6k22v3xfL0/34I40QTwn/GXXBoGJ53XJJVh2U6t0eoOJvP17nT1oyQl8B/BAL4qI4PT/ouRyqxUG53BZLHeHS+3IExSTeA/46uSM1iPX4Y0LKfW6o3nm8PFC+NUE/gv8YeyNE1fgrLcZn+62p9vQZRoAsDMDAb+ULIG5pknTbczXh2uQZxqArgMDswyzqgNVyc/0QSAS+NZZzamxzAlAGDwLwlnco4JXD4HZZhqbiICl9GzzBpdNMAltXlWVRYRuKwOLGU21TYJl9eBvZFFRvekGeU1RjzMnspgE4JL7QAtVLao3kWDy+5g3ttZYoxjLsMDfHGyQ/UjRhmOGXy0MqNx5dI8eJYV5lKX55ijekY0PS7Vb1QmqJku1yXNTKheuGR/trJgkJTswMsMMDco3dHw+eohl+919+nmXMZP2k9mXEp5HDefq5mW8sBX+6kWXNafP5NxKe2F7hM5cWkPvSdqU2mPx0804fL+8HnktrxHzeexbuW9wH6ealTeW4vnbenSHnpPNERpz7efaMWl/aV4XuNU2ksaT+QEpb2TeqJGUtpbiidu69LexniiLpX24t4T9VHa47P9PMMSH5bqaUZc4tdj+QuD0/6zDFHm47j9G4NvlecYlfx4KZ9iWPaLq0/Ro5Ifz5+inZb9fPsZGnHZD+NncPyyH4f1JzDPpT/264+nduU/9psPJ5a/ADjqPdwIvwBYT9WDNZPfAIyV+ViO/yuA+eA+lNr/EmCv9Uhi9EsAHHYeqZH+DmBw3H8g8/ZLgJnT/uOI5e8BTjqPU09+DYBv9sPI/a8BZsweRrTS3wPsOw+jdr8IaPgwohH9HuCNfBg5w++Bs/kwonL5PeDZjyN66a+BwH0gY/NrIKo9kHBvvwXi+iOJTvJLIGk8lFz8EojrDyUql18CtccSjfA3hugmvwHC6qOJkf4FEDgPp+Yo/3n2wwljidLfxXo8YaxKf0fjCYSxKfvt1TMIc1PyOxpPIYxVuc+rPIcwFlTmS1tPIuQoKfFh8CxCdMLyHo+eRzS98t7wiYRzKOtR95mEuaJyXlJ/KiFHcSnPs59LiOaljLeTzybsFTHKdmPx/HIQcsletzJAiOq+ZOfZmSDUJCnVrUVWNi8lOgwyQ1iztDQXVLJDiNa1LLcRmWotdSmO2tkiRPtahjsbWSPMaVx6o47I4Pqp7LZXWSTMSVRq002R0e6WSmwrmVVC9rzSWuiKDLcWaTkNY5HtjQPKaCcz44QaheWzpCmy312nZbO5fAFCNI4olZ0t8RrVwCuRRTXxMq1JVBajnnil7iYthy3kSxGysacS2MEQr1a2Tyh73SriBaverdwVNcRrtkZ+iSvtipdtT7yylh6KV25Pg3LWVLx4exyUsNby1QlRmUVlq7USedCdhaWqtRI50Z0FpSmslMiPziwsR9FEilzpTP0SVDoQudMeXVFqAqc9kUfN3onKS+CkI3Kq0d6lZSX2GiLH1ldROelQEfnWmXjlIz03RO61BhcqF4UdkYuN7i4pEV1qIi+r+uyGMhAYK0vkaat/TMs/HPRE3lbNVVjyoY0j8rgzPlNZB8y3jsjrRnsblXM4nVsiz1cnFyrf4NgQed/sbHxdrrl1pXgHrdYuLcmA2Z9Y4l2UjcVNl2E4mVnirTRbKx9lF72ri/fT7m7DMkswr4k3tTI8Rn/Qoef5MUojwcwW72yltws0yFsM+t1Ob35JyiB0G1vi7bWb/X7TdZ37+vCYouSh9y1DvMtSSqmUYVZ6pxQlDniLuhTvt3SWEaGsEaw7lnjPZfOkuZSZnoe2eN9lbX5JPgWUeNvZZDyZrU8RPhv+sl9V4r2Xdnsd4I0D6TQJvdN60m1UlLiXZnWw8xL8FPCuRYuK+Aza7cUlxjsE0kkc+rfzcbdZzafjQa/bbtZrjm0q8V+lVW31x/P1/ni5+WGcpJoI+LtvBYA3B+Gma4sPonJ7q1v6FoC+BgAirZM49C6n/WYxGfY7rUbNrVimoaR4WKkM0644bq3eaDZb7U5vMBxPZovVers/nq9eEMZJqumr7wbeBfLXXVt8Hq3G5BBSziN/v5qNh/1+v9/rdTutZr3mVixTSZHFUhmGZVecaq3R6vQG4+livTuer14Qxokm4A9vIRJvN2nZ4lOp3O7iFFJ+w3XarlVMJUV2y7/5XqkM07IrbrXeaHV6g/F0vtoeTtebH0Zxogl5DNFx1qlZ4tNpuN35MUhzGYJps2IaSmbZt0sp5d23SqUM07Idt1prtDr94WS+2h4vXhinhNyD+LzoOlJ8SlWlOdpcE+QrIN60bCWlyI9Siu+Vhmk7tUar2x+Op/PVers/ni43L4gSTcgPFF/XfVeJT6u0ar35IdD5iaJ915Yi58p78bVUyjAtu+K41Xqj3RuMZ6vt8eJHKQEvTkeX7bRbNcXHVtqN4foSUQ6i6DStGyJ/SymVUoZhWpZdcWvNznC+PfuJxkuCjv3zdj5ouaYUn1/DaU2211DnEJBOkyj0LofVuGVL8Q5Kw3Kb/dnm6MX0MiiJ/MthPRt1Gq6lxGfZcJr9+e4aabw0kE7j0L+ej7v1Yjrqd1v1qmOZSrydynQavclyd7zc/CBKUk3IHkrj4HrczEe9ZtU2lfhgS6vamW4vQUJ4CSDSaRJHgXe7nA7b9WI66neaNcc2DSXeZGWYdsWtNVrd/mgyX663u8PpfLl5fhCGURQnSao1EfAgAOkkjgLvetpvFuN+u+7ahhKfcWk6zd5kuTtd/ShJifBkoDQOA/92PR8Pu+1mvV6tlsvlYjadjIb9bqfVqFWdim2ZhpLiIyilUoZpWnal4jhutVZvNFvtTrfXHwzH48lsNl8uV+vNZrP9681mtVzMp+PhoNdpNes117EtQ0kpPu/SMG231mz3BqPJbL5cbXb74+l0Pl8u1+vN83zfD+79P3ued7tdr5fz6Xg87HfbzXq5mE1Gg26r7jq2ZRpKSSlK91IqpQzDMEzTsiz7L60/m6ZpGIZSUkop/vn/n///+f+f///5/5////n/n///+f+f////PgBWUDggOkAAAPBYAZ0BKjQDzQE+oUygTKYsIy2lUIoBsBQJZ0uurd67hj/X/+va7/M0v/T/+Fw54Q/Wv/Z6nPAGz/5z//7m4+FD9Hx16WSxZ8VlLqvnfBh9D/xXSXf4PeY9c/3Xkx+7BmrOCef3/q/tz6DP3D/e+ovTSwXQX+p/jecT6s1qMYv3XNv+D73P/P9QX5R/X32IvSx/wP2x+AX9D/6nqT/mH+u9fX0df+r0gPT99Sjoo//T7QH9iwbv+yfhV4tf6T8n/7b6x9ir2y+PHFn9X1v/5PDz+bf0foEfin8t/33nRyf+JP5voX+1v3L/peHj8w+7fc0eMp5F/4f/h+wH/F/7z/z/7v7pP9n/5/83/pfVn+Uf6j/wf6n4Bv5T/Uv+//fvau9kX7lewf+vn/nIQQb84I7XRTFp84bc8Atww254BbhhtzwC3DDbngFuGG3PALcMNueAW4Ybc8Atww254BbhhtzwC3DDbngFuGG3PALcMNueAW4Ybc8Atww254BbhhtzwC3DDbngFuGG3PALcMCy4EPTVjBf8abyz11vWeHmKYtPnDbngFuGG3PALcMNueAW4Ybc8AsuSRCP2x5uuj8s53E/6qSWzdv6q8na6JR35cocUkuACXwyWvJG60jAM2VFlf1AiSm6RSWRvfiRafOG3PALcMNueAW4Si3fw9vetUmslr9C/Na+vBHcPp4QAtBUBgW4YaL30LgINdkhX85L97qTs2HOqIMGDR/pNYtn5yKLX7ZF9E4bc8Atww254BbhhtyaIGmMfphezBQtcpVUTTd0kyOwc6PId5GKTAbef9R2w9+cAd0/uE1xsPbQrs1vnagSOie9r8SxWEwfRtZWNPNRspdW9Z/3nwkWnzhtzwC3DDbngD5EpFvfvkWuxadkLOREoNx1kxH/MdKbpQF1hziNoW1P+b4/oHz+UpKJq9zoGJTnk7XPD9Gj4Gn8UgaMVYHN+toBNJWshPpsgOrAuf37gesnd8X70xyG54BbhhtzwC3DDbnX6sfOnub4c3e12niRdPY+UI4Ps6uFMLW4k4v/NXl9M8C4AbWAEFQOLUP3PDrTcRHgwkWmGt3/F903O4meETvTTK5QhkaEMw6FVSAtT+wyRTZdnqN+cNueAW4Ybc8AsvjT4+KTjAQ7TxdPSFAPtYjgSZfjacVuuHCByP8XkJX5SxY/58xbK1PQZd1cdUlhAD5mEsee+ha5U2CxR0oG4lgqzllI0I6nkunbqqHeq1r9Qpi0+cNueAW4YHRACL1xL6JzSh/3LQgaTGk5KiY8SMscUu8ua5Xr/Bs1Ie9hY78MYuPVf6dYXaO3sNUMwxxVRn+px54w8zhpY56fr5PMY99lFYaQNJ2dU8YmjUDmIaV6qfOevWH7AM9Mg94tPnDbngFuFWm2hxK3oLO4sdajLt/IaTqaoUI8lbV3ODRDwqMW2fG4o93kdfrfbJH/oYkKTs7uqYO40t/QuSNaLNFsxvjveS2RCI1O9oV7cBaK94bbFOJtSPBTQLn0nOlxZnhVeTtdFMWnzhpJxEbKgQ3c/jlkSgZob7h72ibKTfiCtWhV2S3NV1XpXhFyv+6xjZJ+m1h/bfDUj/yTovCxUu6ncDvzS0d9wscAbyboflt/LePa+fbSyRy38ttfpZ254BbhhtgnJ7mcwR0tzvwzaio+MB+k9bWJ1/ILjCpI0tiu3zrt6tf+Om7LWFzi9Wqmn3j1QV0+1hnpGzx14/7c/HmxWS/0d+vu8JEQsqJLDPMs7tsBF+i4D+w98b3yQzk7ezNw99pkPVvCoGWJD8FemC3nLRIjQfO+0q1YYd2ievcUzz3nViNT81Bl/2OG1Z5LeAuQgbDhWGIkk//sYqKkdWuBurl9EVBXGDs+7k/md4F+pyBC28W/IrlUtoVNSt90sV3aTu0Zli22jPNzwpPnj/liEO07SEBmCCrLE5Vt8/qvHQKlP2p/TRTuy7wX1UYdQK/cNEZi0zFdfR1qBI74Bf8Oh6OG5Flw3jUSo1ZFBNncWFsO9isjfSWuTiodaixqT8AcHESvKf4wGLEBEWBysWo/CqjCvUEKpbD0UWZfs8Co3NhukUT84n/Gghl5vh7tDnisMLO9gfp46rav4exmuO2MWVog1H1V76R8+fZJr9goWHu/bitdodPDdotgBYCIA60Cws//gBpEB6qU/Y8RIlAhAgCwX10YsnVbj2CsCaQxINb0ZrT9hgiU0v5zY6dz9vEcq5ntjdFv3F20f4tme0v3VGy36i0y9pltM5ugb59Dlhizs+7gQxb3l0SRbBhANla6648NK62pqUZtdDgkkgC1d+NU1VV+GIcmk6SulqQZBWPmBXZ//XYRnv/l9sO3hYVgLk/jV5/9wQyFcpxnFBf9wPoA6CHCeQswvWAbX6VMNwGybdOtlWKyVx8JMlAyMHJcEClzG/pIeuisxJUQogbpO3H4osX6cVznXkrL/awi58dp2ZYtPRTQN5vlSL2xLxmuSOgYj7rJ2q/N8YdBF967hqWBi6+qSktZ7XJeDCfHJxRp0tVvlrfs8X8zqH2CycSYhhQKt4xTU0WgrqjrTT57ohlQPyNc+t/dFTWCbFVK9Ci5iuYObhXBTKGqJRH0Vv3zJVmb+Pz8bNt1+90X7P0qSj26z+n3ugKIQ+ffQU94Eey60576eUGuEEg/86OexNqwZHb3h70+RFwc25RRLuN5LMFg7atYbRmsIjlvqc+779ktvOguYhw3HV28DWJyZn8C5CGH7v4Ms6CugYo3F6utxFiNho81O6mEV6QFvqHCEx5TQ04d4WxVrczcT6I8I1SeMuWtZHHi7nLA/cFUkHFHNbamR+y2MxIcnXODQq94v/Nl3gtz/9bsCzBunF/driB76ulg1JRvm+qSR0bRfXt+kG2nc59aBiUahahimKet1IDGgmdKLxdC3XbaN8s7nKM3sZ2rlFA3mtUoBT4Pkm5H1TcSDzQe1Sr60xp27kqTtxTWY8gDSLEVdTn4FNVX+8XFRf8JTvxMLKiyowxNVNKuOBJxl5E3tacP15uaABDBBHo30c1P4dSMNP8noi3Tn+K0X2YOetGXZ1qyXnj/hf9XTNhX8QnMFy2l+lSLTshTrhqLTVGh1zLg8a59jT0n4uzoazzmJ9RJ86/QMFh+cETDobzOK18r3oJC992OHju4StzTS0EKoDSd39J12kyb5+7dxtzs9AhJ6+fIYeb5SQMwUM6qDubK+ZF/hk8gJgmQ7r8/YgbTVLieRZQgIuTke0V6ewgZjj/lK7ekL+y1PHDUd712uBWBMU//WAe/s5edsZ1fvqdd+fCENueAWkMfYHkz+Al+mXH7Y4+mkc9Yst8TUXzLPnQaVdxKfQnJswCDmjuf6mj3I+q09MTOYiZ9Sa16AkGZwDXS5lqVT8i4CMfDepQ2g2sEg3E9mYOigCGZqucdCQbwZDiw5+bL/iVdrKQBkFeoOmn/1zrBmzn4beq/HRx5rNAMIJn+kRlHigDJ0hFp84bdAkKBRVEtKhxb6Yf8zQDFPy7NQcf829ECYVYEYUe4iixAXCHhmwkqn1CzD6sw+rML+sQ86oMKDrHHnXeDwST8W7+uLzeDCLcMNueAW4Ybc8Atww254BbhhtzwC3DDbngFuGG3PALcMNueAW4Ybc8Atww254BbhhtzwC3DDbngFuGG3PALcMNueAW4Ybc8Atww254BbhhtzqgAAP5bAAAAAAAAAAAAAAAAAAALOdBKiaSsVwUxAVIaumHqhfoGhGTj7O/pCk9IW8Z45jgfjOpsjpiKOBjTQqOHw/MxWgm2kP187Q7B3s+m1vxO7UvJlJkqswXUsJ7/D906NrWPqiGGZ44DtASxFUIrSZJ7kK3N/56pz5nxScK+iqANo64jVSrDYAAABo/IUmtxDuqMOHzr8jxyp8n70QsW8cZOSj0dl2S+q5rYiOQ8NGShTzxIluaEnRleX4N17xTgh52hUi4RecRIRCdXe43JsyQPxEUZjigtyxjqx7AfPZ+QLpepxSBc6OhW6nEFhZp6M+K3J/lUTDwDOwiJqSc0q362jwx4HHWWBeCjXx7/hIKD7npHcMVGn9ECP5W/BFVdzQZCO2Bt3caJTnzdLhUT1yWZdozhLToZGTAEVtE56iEyWT9hx46X8FcR5wfT+GoEzPFPZhnzryAlBiOT9pIMu5zmtuqNSc1llqP5x1xoWssPmnLYD3LxaGKxuBugpBP/TH/+qVSm69gOvle1agZpxxyUGc1X9cAeEuT5f6aLK4Sjs+5PPoD9OCDmdBE3i5M7OGdPuQ6B07HSacw9hZCH5mpn6QRS/hueTtQ5pb5h/asiJk1iW1ROh4XUgpkh+v5ShGhUt2566mxBdhCOi9OJd+AI3HFyxJ0F9M/TQI6/XZJIs8vizXObkGllkZzqeMOrPHHUfy92ozghbPFX9sSb/aymykfRT7vkxiw9moQABV4atm8hgvEYX2F9OcU+Yrv3DGbvF7CrUYejTv/EO/iLwTKUKOJGyJ1dvKJfDiuDdisbGkqOa34VL4bwX95aRrwO0qkusIG/9KmfnS8MgdPE/RVnp/OuJtv/fxW8mA2ubeBJG+nDHvPMkQg9nv6TbRvIcualjWQoQ9KBeIGaqtNR9Un8faI/ksHEgWHiwVaM2orcPusqdoGH/hFHN3LdFhYwPRjn/dCI/wCsdoIqpq1Aywvg2cMke/hehcjHfVJi2geMV8pW9kZ9tf+DqeGxCJvVjKF3q0LE27cPfCAuC5JOyIke+EGlJBG8uqgVrPkxH+h7D3fLbDMnhFKzYjLtVIldVN+jrH4VggpnOqWAx9wxgG2NAO3tBsu9e2R3Xk4zf2krf3AfHsj0hR7G63rL/wwSfeDKYe6hQ794zL3i6FN9zAaavnIbYhf1ZKnzfxTqsvF510OHHmzkxP/981//vj9/+9mJSKeTlo8TpBdMI59WbXR976CNaCF5RjAkInKtleSGyX1w2/EB6WPW9g1utcDJm0uNpIJbrIu00pD7eW8gCdVZElglHLjnA2DeqVxRYmuGSf+G3q8oAAfGdvEoGCsIrA7BUtMXdNeBab3Xq6zkrqUaL78URwz5Vc1ycLmsMTOoO1D+Ke/x5Fiu0IflWmMhTu60oH3lu9rz6Xj2P/D2svlA/ASt2W/uiUDM46uxPR4ZhZ0prZZ+marfgX+Arkw8+PJTn+ktt4Q/80bLlW3QpxXqOQmtFvr8zpqdO3Mg3mNgHProd6xpG6quV8X3BXvQNffoS7Ov7YIYBTz5/IHiZXH0pcpBswb7zGTn4uY4zaRmm7kiW5/H6EdCI3SXD02eDfb8Icgo0IYiRYoBjmBX9pO7dkq6s60VqhxtVOhyOE88Su5oM7xxx5n5dW+NHFgaTjNm6T78JTXvX1kLaXgVJocEzlehWLOuPQA8DJ7/KeLnyU1ORRknhKV5ezmJ5h1nJQADbzgwRtdhQNH066VePdkKa8q9uptvkVmDQy4HkCQzdcVTdGvpWpR/BAbunjnPFbjarXEr3dPwtox66AABX00y5XTp2aLZ4l/3QggYmVTiXmjwk7qO8Y92zZUJIWqXK5/3f2UvKmp/84ijqr59+L8wyHMLMOm/RwmhRnFOqcqRNUfkdKYqVvD+pc8weYiHKhnAIZGeurmBWdDtJLXB1ZX5ZIjnRNd8EOAQDLG6JlJ0xdVDqOMHWoDhbbutYvvjxFSGFoAQghPdnvSgzLmDyqn/oLCTv8qYLncyEl/lRXwCs0FUDfQf1r2lqi2K0Ynye9dred87kNYG3xt9sxWcHDitPuCVrEKz3tdaBES7gnKzL4YUObpx1w+vtObm+E7PUJOh/lwYbl4eU0sUc7y+2nqc+a1MEmGVQT553ZftJc4UYc9KxD2Y9EM37CjmnLgnMi9u4/FRwCzX19BpTcHjPHqzwffB1IEcxnpOqiUl3E88RQMNmL1JA0wDRDgpVDQ1GCYMI9kDTD4XEwHxnmbeixLlobfBJyloXWF3pXRp2Vg3C4N1vI1f0zf+TgXCV0vFriXzqzF5P2Lf86T7+jaU7RqLLFrVb5Uqvki8wSDs6LlPqtTP6gDs56b/M7/1KwAAAWbu46bTJjWTKT+lUdiqoLKUm/QrDcfdfU/ZpXxCL7RFrxd/c1o9jpcCDKAvx6iylkE3q95EbmsKz2WfHoRyaRKUjCUzONrRdrwdyM5tzNcbuDH/MILqIYGswFbmHQkAtaNVHgd/F6iKwrRITGMunCtd6nh4DYSmoETw6QjPUtRJ3QlBpCg+8ZDOVZkOQRIJOg/9K8iGFEnZZOFUfEOQH6JFII71uL04vgmv7bHpIV96RJ6uneV9JUWOKadoedKRGD8JRWihQhwIxFUbzWiUAs8K0BGOIzgl7QAy8Ul5tKZ27vVWBi5R8SD2qKWgD4iQFLY2fLdwE4RGwxR9hdzdbEiSuB7oRMH723Ic6ee8EkBY6F9IHfmIjBZM5+g5E80zQT4K5V9ni5IMuZ/Hfl43PXDewP9kzfVIEzG+a3Vyu7yd6DQfxTTbSoCbTVYKs/vsTSYN4wGCPv+ioJExCpGN/khKseEh+cctI8RSEsCJDMe/HzdJYzZlEFnDlC/gEIpkBQ5qC55oLoDifY59wdz573k9k06bd3zVNCCzku2gojgAADf79fhW6OpbL7hP8uTn6PRakSsVxZUUYVrsjX8HJp7xNASfSfTrTr/CzSv6hjsiRhQ/6e+ZtP2sbFvKBikUOc1iALp9vetGzsBha9n6AAE0EOi0rawPjSsbTDntJCCYVdn0ySzNQNsNMQaOGue9AwtdOKJpTjnhntkgocsudKHw/jQKOZTj/68IiH/9IOc6UyfOmufyZjRZNec44vnX/R70xgENRpXhJpzpCHaJI5mCwUIuzyrKBzF5YfZjOwHxG4fYmnD8A4CwIPw8H4vksFQ4Dr9YCWSBlqkhwWh8P/7YrCqjltiJnJgQLFCvcmjt3/BiJA58n3Q82kwjVDlzobtHm1qUnst7607IVapVFFCiZtr0R9HV7DniuWLJ6eWZPUiC092D4VsXlHo1gRD6XdihnhBkywQE6aeUt1kzEPwaXlNc1b9/kKTu2estTyj2BZt2OSQzhftufFvCbwKduF1eYW30GWvP+mxpELh/TU/4CWiwu6njs7LuyNN4FsipIRjoZ5OPrK6hYs5PD4wAC71Kt9Bf+PVDdpa7ezIV1Nrl5Y0/MLczKriMvqLeOUBzMFAurfv1zprxwcqFSKMGvEmJfDQxFVwoUYMRN991M2LbN/mAJ+FrU7ES9DFwO7kHCKPZ8WyNdivdnnz+04kz1+y/pkJjDHQRdfV0onDE3qCYxklvIgGYTAlwquDkgLg81j9+0d+DGE3wvzVIEU6x1yS7WGsHBs+0AzNnMiIBJPKtPWON0IR+vcHs1vkaAqhBycKdfOtS5GoYQYmGco7hoRFkrovMrcqKCk2T6Z8CTkCutmlEUIsWhQi60UhvLYx/zYsjnFKkynbzPvvqC2XkBWxq4zzqb9zyeTdLNXSwLko22gTva0jI40IfZB1CBZlOc1v6xPhdAHKtLd63Qlhh1guipDYg8UEOWfpKMYCm47H93pBKExe5FbUVwq0ntk+ZTtIQUbe9BiKEQ6r+p5NmiWGrrXnnR8WeQDk+34XNb/Bi3fOW3VSDfhwDy9IUxbdvLq1vI63c/C3Cinx5Aeg+plcxuecMrVrfznU7mOtEQy0Ib3ZN1NiBkeA9rBmlhCdT0rHxJ8qoEyUlhvhmTWOra9wU5LL3u9tvKHLv+e69MKwAaaUB18EuhJgXAYGB2etLHPoDYmzm0+C8+HtkLEldtGMaDsC8CykOvpYnuMVPCh438gWFUBIP+nFrdwrZ932KjnfkNTQQ+tolicWvIg177BU/29ePzuuiIZpoI2rmR+AaKvvoKPnwu4kp34BG22YBgy/2MXorex2VeN4FdEYE81RMtU6Hw/IGmUAFNAODaYiYqcbyFjQUqA76Dz2PK6CoeeVLjKor6ztRxHIDbXHhmJU/7K1QWqa9bpGqwq6D

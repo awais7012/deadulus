@@ -151,5 +151,45 @@
     ],
     "verification": "Sample path 11/11 Chromium checks unchanged; live path 17/17 against /api/metrics, /api/products and /api/records, with unsupported metrics showing an em dash.",
     "provenance": "experimentally-verified"
+  },
+  {
+    "id": "K-SNEAKER-BIND",
+    "kind": "component-data-adapter",
+    "title": "Bind one real catalogue row to a single-product hero without inventing variants",
+    "body": "The hero requires `variants` (one shoe) but the schema has one row per product and no variant/colourway columns.",
+    "applicability": "A single-product component (hero, detail card) must be fed from a flat catalogue table.",
+    "symptoms": "Invented colourways, sizes or stock appear on a page that only has one row per product.",
+    "cause": "The component's demo content supplies colourways, per-size prices and stock the database does not model.",
+    "diagnosis": "Compare the component's required props against the table columns before wiring; list every prop with no column behind it.",
+    "implementation": "Map the real row into exactly one colourway (name from the category, src from image_url or a bundled neutral asset), pass real title/description/price/currency, pass an empty `sizes` list (the component then correctly renders the CTA disabled as 'SOLD OUT'), zero the rating/reviews, and print the unsupported list and notes next to the section.",
+    "example": "const binding = toSneakerHero(products[0], { onAddToCart }); <SneakerProductHero {...binding.props} />; render binding.unsupported",
+    "source": "foundation/web/src/components/blocks/sneaker-product-hero/adapter.ts",
+    "related": [
+      "block.sneaker-product-hero",
+      "K-SNEAKER-CONTRACT",
+      "K-DASH-DATA"
+    ],
+    "verification": "Live path 19/19 Chromium checks: real name/price/category from /api/products, bundled silhouette because image_url is NULL, add-to-cart disabled with no sizes, unsupported list rendered, loading/error/retry/empty all exercised.",
+    "provenance": "experimentally-verified"
+  },
+  {
+    "id": "K-SNEAKER-CONTRACT",
+    "kind": "typescript-contract",
+    "title": "Recover a 21st.dev component's exact contract from a chat paste before adapting it",
+    "body": "The supplied paste was byte-identical across two independent pastes, so the component could be preserved verbatim and its contract extracted by compiler.",
+    "applicability": "A component arrives as a chat paste rather than a repository checkout.",
+    "symptoms": "Uncertainty about whether the paste is complete, or what the true prop types are.",
+    "cause": "The paste may be truncated mid-token; the demo's inline images are usually what gets cut.",
+    "diagnosis": "Split the transcript paste into fenced blocks, hash the candidate component in each paste, check brace/paren balance and that it ends with a default export; the demo (not the component) is the usual casualty.",
+    "implementation": "Preserve the recovered file verbatim, remove only the Next.js 'use client' directive, append a named export so the contract tool can read it, then let component-contract.mjs emit props/declarations/dependencies.",
+    "example": "export { SneakerProductHero }  // named export added to a default-exported component",
+    "source": "registry/releases/block.sneaker-product-hero/1.0.0/contract.json",
+    "related": [
+      "block.sneaker-product-hero",
+      "K-SOURCE-ARTIFACT",
+      "K-SNEAKER-BIND"
+    ],
+    "verification": "18 props and 9 declarations extracted; geometry/computed-style comparison against the untouched original: 4/4 checks, 0 differences, identical 27,893-character stylesheet.",
+    "provenance": "experimentally-verified"
   }
 ]
