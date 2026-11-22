@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Trace, sha } from "./trace.mjs";
+import { loadCompositionRoles, resolveChrome } from "./composition-roles.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const API = join(here, "..");
@@ -74,7 +75,7 @@ const CAPABILITY_QUERY = {
 const DOMAINS = [
   { appType: "restaurant", test: /restaurant|menu|dish|food|sushi|cafe|bistro|kitchen/i, caps: ["nav", "hero", "catalog", "detail", "cta", "footer"], pages: ["home", "menu", "dish detail"], features: ["hero", "menu browsing", "dish detail", "call to action"], backend: ["catalogue read API"], models: ["products"] },
   { appType: "shop", test: /shop|store|storefront|boutique|catalogue|ecommerce|pottery|merch|product/i, caps: ["nav", "hero", "catalog", "detail", "cta", "footer"], pages: ["home", "collection", "product detail"], features: ["hero", "collection grid", "product detail", "add to basket"], backend: ["catalogue read API"], models: ["products"] },
-  { appType: "dashboard", test: /dashboard|analytics|reporting|operations board/i, caps: ["nav", "hero", "dashboard", "footer"], pages: ["dashboard"], features: ["kpi cards", "charts", "activity table", "csv export"], backend: ["aggregate read API"], models: ["records"] },
+  { appType: "dashboard", test: /dashboard|analytics|reporting|operations board/i, caps: ["dashboard"], pages: ["dashboard"], features: ["kpi cards", "charts", "activity table", "csv export"], backend: ["aggregate read API"], models: ["records"] },
   { appType: "community", test: /community|reddit|forum|posts?|comments?|votes?|moderation|threaded/i, caps: ["nav", "hero", "feed", "thread", "votes", "auth", "moderation", "footer"], pages: ["home feed", "post page", "community page"], features: ["feed", "threaded comments", "voting", "authentication", "moderation"], backend: ["posts/comments/votes write API", "pagination", "users and roles"], models: ["users", "posts", "comments", "votes", "communities"] },
   { appType: "publishing", test: /publish|blog|article|editor|cms|draft/i, caps: ["nav", "hero", "articles", "editor", "auth", "footer"], pages: ["home", "article", "editor"], features: ["article list", "article reading", "draft editor", "publish flow"], backend: ["articles/drafts CRUD", "media handling", "users and roles"], models: ["users", "articles", "drafts", "revisions"] },
   { appType: "messaging", test: /messaging|chat|whatsapp|conversation|inbox/i, caps: ["nav", "conversation", "thread", "auth", "footer"], pages: ["inbox", "conversation"], features: ["conversation list", "message thread", "send message"], backend: ["messages persistence", "realtime or polling", "users"], models: ["users", "conversations", "messages"] },
@@ -399,6 +400,139 @@ function slotProblems(slots) {
   return problems;
 }
 
+
+// ---------------------------------------------------------------------------------------------
+// Dashboard generation: the controller owns the page, data and mounting; Qwen authors only the
+// bounded presentation module (branding + panel titles + one screen-reader sentence).
+// ---------------------------------------------------------------------------------------------
+const DASHBOARD_FILE = "src/components/generated/DashboardContent.tsx";
+
+function extractModule(text) {
+  const cleaned = text.replace(/```[a-zA-Z]*/g, "").trim();
+  return cleaned.replace(/^(?:import[^\n]*\n)+/, "").trim();
+}
+
+function moduleProblems(authored) {
+  const problems = [];
+  if (!/export const presentation\s*:\s*DashboardPresentation\b/.test(authored)) problems.push("missing typed `export const presentation: DashboardPresentation`");
+  if (!/workspaceName\s*:/.test(authored)) problems.push("missing workspaceName");
+  if (!/titles\s*:/.test(authored)) problems.push("missing titles object");
+  if (!/export function DashboardIntro\b/.test(authored)) problems.push("missing `export function DashboardIntro`");
+  if (!/<span\b/.test(authored)) problems.push("DashboardIntro must return a <span>");
+  if (/<\s*(div|section|main|header|footer|nav|img|canvas|svg|button|input)\b/i.test(authored)) problems.push("contains layout, media or control elements");
+  if (/export default/.test(authored)) problems.push("no default export allowed");
+  if (/https?:\/\//.test(authored)) problems.push("external URL");
+  return problems;
+}
+
+async function generateDashboard({ trace, packages }) {
+  const file = join(WEB, DASHBOARD_FILE);
+  const placeholder = readFileSync(file, "utf8");
+  const pkg = packages.map((entry) => `--- ${entry.id}@${entry.version} ---\n${entry.text}`).join("\n\n");
+  const contract = [
+    REQUEST,
+    "",
+    "You are customizing ONE verified full-screen analytics dashboard that the controller has already implemented.",
+    "Do NOT recreate its charts, navigation, docks, layout or animation. Do NOT add wrappers, sections, divs, images or new components.",
+    "Return ONLY this TSX module (two exports), no prose, no fences, no imports (the controller supplies the type import):",
+    'export const presentation: DashboardPresentation = { workspaceName: string, titles: { balance, automationPanel, trendPanel, metricsPanel, devicePanel, activityPanel, workPanel, snapshot } };',
+    'export function DashboardIntro() { return <span className="gd-sr">one short sentence</span>; }',
+    "Rules: titles must describe records analytics (records, categories, catalogue value, CSV export) — never revenue, orders, visitors or subscribers; workspaceName is the studio brand from the request.",
+    "Only a <span> may appear in DashboardIntro (screen-reader text). The dashboard is mounted by the controller.",
+    "",
+    "The bound data contract (fixed; the controller supplies the data):",
+    pkg,
+    "",
+    "Return only the two exports.",
+  ].join("\n");
+  trace.artifact("dashboard-contract.txt", contract);
+
+  let feedback = "";
+  const seen = new Set();
+  let result = { call: 0, build: "failed", accepted: false, requirements: {}, reason: "no attempt" };
+  let firstAttempt = null;
+  let calls = 0;
+  let tokens = 0;
+
+  for (let call = 1; call <= 1 + MAX_REPAIRS; call += 1) {
+    const attemptDir = join(trace.dir, "artifacts", `dashboard-attempt-${String(call).padStart(2, "0")}`);
+    mkdirSync(attemptDir, { recursive: true });
+    const prompt = chatml(
+      "You are a senior React engineer. Return only the requested TSX module.",
+      feedback ? `${contract}\n\nThe previous attempt failed: ${feedback}\n\nReturn the corrected module only.` : contract,
+    );
+    writeFileSync(join(attemptDir, "prompt.txt"), prompt);
+    const { body, seconds } = await ollama(prompt, { numPredict: 1200, temperature: call === 1 ? 0 : 0.4, seed: call === 1 ? 1 : 1 + call });
+    calls += 1;
+    tokens += body.eval_count ?? 0;
+    writeFileSync(join(attemptDir, "response.json"), JSON.stringify(body, null, 2));
+    trace.modelCall(MODEL, DIGEST,
+      { num_ctx: 6144, num_predict: 1200, temperature: call === 1 ? 0 : 0.4, seed: call === 1 ? 1 : 1 + call },
+      prompt, body.response ?? "", { eval_count: body.eval_count ?? null, seconds, done_reason: body.done_reason ?? null });
+
+    const authored = extractModule(body.response ?? "");
+    writeFileSync(join(attemptDir, "authored.tsx"), authored);
+    const problems = moduleProblems(authored);
+    const attempt = { call, tokens: body.eval_count ?? 0, doneReason: body.done_reason ?? null, problems, build: "failed", accepted: false, requirements: {}, reason: "" };
+
+    if (problems.length) {
+      attempt.reason = `static: ${problems.join("; ")}`;
+      feedback = attempt.reason;
+    } else if (seen.has(sha(authored))) {
+      attempt.reason = "repeated identical output";
+      result = attempt;
+      if (call === 1) firstAttempt = attempt;
+      break;
+    } else {
+      seen.add(sha(authored));
+      writeFileSync(file, `import type { DashboardPresentation } from "@/lib/dashboard-presentation";\n\n${authored}\n`);
+      const tsc = run(join(WEB, "node_modules", ".bin", "tsc"), ["-p", "tsconfig.json", "--noEmit"], WEB);
+      writeFileSync(join(attemptDir, "tsc.log"), `${tsc.stdout}\n${tsc.stderr}`);
+      if (tsc.status !== 0) {
+        const diagnostics = `${tsc.stdout}${tsc.stderr}`.split("\n").filter((line) => /error TS\d+/.test(line));
+        attempt.reason = "type error";
+        feedback = diagnostics.slice(0, 8).join("\n");
+      } else {
+        const vite = run(join(WEB, "node_modules", ".bin", "vite"), ["build"], WEB);
+        writeFileSync(join(attemptDir, "build.log"), `${vite.stdout}\n${vite.stderr}`);
+        if (vite.status !== 0) {
+          attempt.reason = "build failed";
+          feedback = (vite.stdout + vite.stderr).slice(-1200);
+        } else {
+          attempt.build = "passed";
+          const server = spawn("node", ["dist/server.js"], {
+            cwd: API, env: { ...process.env, WEB_DIST: join(WEB, "dist"), API_PORT: String(PORT) }, stdio: "ignore",
+          });
+          await trace.stage("serve.eval", "dist/server.js", { port: PORT }, async () => {
+            for (let i = 0; i < 40; i += 1) {
+              try { const r = await fetch(`http://127.0.0.1:${PORT}/api/health`); if (r.ok) return { healthy: true }; } catch { /* retry */ }
+              await new Promise((r) => setTimeout(r, 500));
+            }
+            throw new Error("eval server did not start");
+          });
+          const report = await trace.stage("browser.evaluate", "scripts/verify_generated_dashboard.py (Chromium)", { url: `http://127.0.0.1:${PORT}/generated-dashboard` }, async () => {
+            run(PY, [join(ROOT, "scripts", "verify_generated_dashboard.py"), "--base-url", `http://127.0.0.1:${PORT}`, "--evidence", attemptDir], ROOT);
+            return existsSync(join(attemptDir, "report.json")) ? JSON.parse(readFileSync(join(attemptDir, "report.json"), "utf8")) : { requirements: {}, checks: [], error: "no report" };
+          });
+          server.kill();
+          attempt.requirements = report.requirements ?? {};
+          attempt.requirementCoverage = report.requirementCoverage;
+          attempt.accepted = Object.keys(attempt.requirements).length > 0 && Object.values(attempt.requirements).every(Boolean);
+          attempt.reason = attempt.accepted ? "accepted" : `requirements unmet: ${Object.entries(attempt.requirements).filter(([, value]) => !value).map(([key]) => key).join(", ") || "browser checks"}`;
+          if (!attempt.accepted) feedback = attempt.reason;
+        }
+      }
+    }
+
+    if (call === 1) firstAttempt = attempt;
+    result = attempt;
+    if (attempt.accepted) break;
+  }
+
+  if (!result.accepted) writeFileSync(file, placeholder);
+  return { calls, tokens, repairsUsed: Math.max(0, result.call - 1), firstAttempt, final: result, generatedFile: DASHBOARD_FILE, accepted: result.accepted };
+}
+
 // ---------------------------------------------------------------------------------------------
 // Execution
 // ---------------------------------------------------------------------------------------------
@@ -456,6 +590,17 @@ const retrieval = await trace.stage("retrieval.capabilities", "registry.mjs retr
   return results;
 });
 
+const roleDecision = await trace.stage("composition.roles", "composition-roles.mjs (typed role contract, registry-driven)", { active: "registry/active" }, async () => {
+  const roles = loadCompositionRoles(ROOT);
+  const chrome = resolveChrome(retrieval, roles);
+  const selectedRoles = retrieval
+    .filter((entry) => entry.status === "supported" && entry.chosen)
+    .map((entry) => ({ id: entry.chosen.id, role: roles.components[entry.chosen.id]?.role, fillsViewport: roles.components[entry.chosen.id]?.fillsViewport }));
+  const decision = { roles: roles.components, selectedRoles, shells: chrome.shells, suppressedChrome: chrome.suppressed };
+  trace.artifact("composition-roles.json", decision);
+  return decision;
+});
+
 const packages = await trace.stage("source.packages", "sourcePackage() over compiler contracts (token-budgeted)", { selected: retrieval.filter((r) => r.status === "supported").map((r) => r.chosen.id) }, async () => {
   const selected = [...new Set(retrieval.filter((r) => r.status === "supported").map((r) => r.chosen.id))];
   const result = selected.map((id) => sourcePackage(id));
@@ -483,12 +628,24 @@ const summary = {
   supported: retrieval.filter((r) => r.status === "supported").map((r) => ({ type: r.type, id: r.chosen.id, score: r.chosen.score, importPath: r.chosen.contract?.importPath })),
   noMatch: retrieval.filter((r) => r.status === "NO_MATCH").map((r) => ({ type: r.type, rejected: r.rejected.slice(0, 3) })),
   packages: packages.map((p) => ({ id: p.id, version: p.version, tokens: p.usedTokens, omitted: p.omitted })),
+  compositionRoles: roleDecision,
 };
 
 if (MODE === "plan") {
   const dir = trace.finish({ ...summary, note: "plan/retrieval only; no generation" });
   console.log(JSON.stringify({ trace: relative(ROOT, dir), appType: plan.appType, supported: summary.supported.map((s) => s.id), noMatch: summary.noMatch.map((s) => s.type) }, null, 2));
   process.exit(0);
+}
+
+if (plan.appType === "dashboard") {
+  const generation = await generateDashboard({ trace, packages });
+  const dir = trace.finish({
+    ...summary,
+    generation,
+    note: generation.accepted ? "dashboard generation accepted" : "dashboard generation failed; placeholder restored",
+  });
+  console.log(JSON.stringify({ trace: relative(ROOT, dir), accepted: generation.accepted, coverage: generation.final.requirementCoverage, calls: generation.calls, reason: generation.final.reason }, null, 2));
+  process.exit(generation.accepted ? 0 : 1);
 }
 
 // ------------------------------ Phase 9: one live generation ------------------------------

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "roles": ["application-shell", "page-section", "widget", "feature"],
+  "components": {
+    "block.glassy-dashboard": {
+      "role": "application-shell",
+      "fillsViewport": true,
+      "note": "Owns the full-page frame (toolbar, docks, stage). It does not need page chrome such as a hero, nav bar or footer."
+    },
+    "block.dish-orbit-carousel": { "role": "page-section", "fillsViewport": true, "note": "Pins the document scroll and fills a viewport." },
+    "block.sushi-conveyor": { "role": "page-section", "fillsViewport": false },
+    "block.chat-thread": { "role": "widget", "fillsViewport": false },
+    "block.product-catalogue": { "role": "widget", "fillsViewport": false },
+    "block.product-detail": { "role": "widget", "fillsViewport": false },
+    "block.send-button": { "role": "widget", "fillsViewport": false },
+    "block.web-shot-button": { "role": "widget", "fillsViewport": false },
+    "block.magnetic-button": { "role": "widget", "fillsViewport": false },
+    "block.analytics-metrics": { "role": "widget", "fillsViewport": false }
+  }
+}

@@ -1,0 +1,106 @@
+<|im_start|>system
+You are a senior React engineer. Return only the requested TSX module.
+<|im_end|>
+<|im_start|>user
+Build an analytics dashboard for the studio records with real MySQL data, category breakdowns and CSV export.
+
+You are customizing ONE verified full-screen analytics dashboard that the controller has already implemented.
+Do NOT recreate its charts, navigation, docks, layout or animation. Do NOT add wrappers, sections, divs, images or new components.
+Return ONLY this TSX module (two exports), no prose, no fences, no imports (the controller supplies the type import):
+export const presentation: DashboardPresentation = { workspaceName: string, titles: { balance, automationPanel, trendPanel, metricsPanel, devicePanel, activityPanel, workPanel, snapshot } };
+export function DashboardIntro() { return <span className="gd-sr">one short sentence</span>; }
+Rules: titles must describe records analytics (records, categories, catalogue value, CSV export) — never revenue, orders, visitors or subscribers; workspaceName is the studio brand from the request.
+Only a <span> may appear in DashboardIntro (screen-reader text). The dashboard is mounted by the controller.
+
+The bound data contract (fixed; the controller supplies the data):
+--- block.glassy-dashboard@1.1.0 ---
+# import
+import { GlassyDashboard } from "@/components/blocks/glassy-dashboard/glassy-dashboard";
+
+# props
+backgroundImage?: string | undefined
+backgroundCredit?: { label: string; href: string; } | undefined
+workspaceName?: string | undefined
+panelFrost?: number | undefined
+initialTheme?: "light" | "dark" | undefined
+data?: DashboardData | undefined
+
+# declarations
+src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardMetricFormat
+export type DashboardMetricFormat = "number" | "usd" | "compact" | "percent";
+
+src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardMetricKey
+export type DashboardMetricKey =
+  | "revenue" | "orders" | "visitors" | "refunds" | "automation" | "subscribers" | "churn" | "openTickets";
+
+src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardMetric
+export interface DashboardMetric {
+  value: number;
+  label?: string;
+  format?: DashboardMetricFormat;
+  delta?: string;
+  detail?: string;
+  supported?: boolean;
+}
+
+src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardPoint
+export interface DashboardPoint { label: string; value: number }
+
+src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardActivityRow
+export interface DashboardActivityRow { id: string; event: string; source: string; status: string; time: string }
+
+src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardPeriod
+export interface DashboardPeriod {
+  label: string;
+  /** Name of the primary series, used by the CSV header and the snapshot. Defaults to the revenue label. */
+  seriesLabel?: string;
+  metrics: Partial<Record<DashboardMetricKey, DashboardMetric>>;
+  /** Primary series (x labels + values). Fewer than two points renders an explicit empty state. */
+  series?: DashboardPoint[];
+  /** Optional comparison series aligned with `series`. */
+  comparison?: DashboardPoint[];
+  /** Percentages for the primary series (used by the “by device” stacked view). */
+  desktop?: number[];
+  /** Desktop / mobile / tablet visitor percentages. Omit when the source has no device data. */
+  devices?: number[];
+  streams?: { label: string; value: number }[];
+  automation?: { label: string; complete: number; review: number }[];
+  activity?: DashboardActivityRow[];
+}
+
+src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardData
+export interface DashboardData {
+  periods: DashboardPeriod[];
+  defaultPeriod?: string;
+  work?: WorkItem[];
+  operations?: { revenueAtWork?: DashboardMetric; capacity?: { used: number; limit: number } };
+  titles?: Partial<Record<"balance" | "automationPanel" | "trendPanel" | "metricsPanel" | "devicePanel" | "activityPanel" | "workPanel" | "snapshot", string>>;
+  /** Reusable, documented list of capabilities this data source cannot provide. */
+  unsupported?: string[];
+}
+
+src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#WorkStatus
+type WorkStatus = "Needs review" | "Scheduled" | "Running" | "Exceptions";
+
+src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#WorkItem
+type WorkItem = {
+  id: string;
+  name: string;
+  description: string;
+  tool: string;
+  owner: string;
+  status: WorkStatus;
+  timestamp: string;
+};
+
+# deps
+@fontsource-variable/manrope@5.3.0, @gsap/react@2.1.2, gsap@3.15.1, lucide-react@0.575.0, react@19.2.0
+
+# capabilities
+command-search-dialog, configurable-metrics-and-labels, configurable-panel-titles, csv-export, csv-from-displayed-data, donut-chart, filterable-activity-table, four-view-dashboard, glass-panels, light-and-dark-palette, line-chart-with-tooltip, live-rest-api-data, loading-empty-error-states, notifications-dialog, operations-board, reduced-motion-aware, stacked-bar-chart, typed-data-contract, unsupported-state-marking
+
+# limitations
+Self-contained palette: 123 var(--gd-*) references; it does not consume the foundation --color-* token layer. Without a `data` prop it renders the original sample workspace (unchanged values, copy and CSV scaling). With `data`, only supplied values are shown; absent or `supported: false` metrics render an explicit em dash and 'not available in this source'. Series shorter than two points, a missin
+
+Return only the two exports.<|im_end|>
+<|im_start|>assistant

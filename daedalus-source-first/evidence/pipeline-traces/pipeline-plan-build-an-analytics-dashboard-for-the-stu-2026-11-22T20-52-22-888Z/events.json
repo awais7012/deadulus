@@ -1,0 +1,651 @@
+{
+  "run_id": "pipeline-plan-build-an-analytics-dashboard-for-the-stu-2026-11-22T20-52-22-888Z",
+  "trace_id": "6cb588a9916dd5cb",
+  "started_at": "2026-11-22T20:52:22.890Z",
+  "events": [
+    {
+      "trace_id": "6cb588a9916dd5cb",
+      "span_id": "ec8c1e99-c781-43",
+      "parent_span_id": null,
+      "name": "request.ingest",
+      "implementation": "pipeline.mjs (deterministic)",
+      "start": "2026-11-22T20:52:22.891Z",
+      "input": {
+        "request": "Build an analytics dashboard for the studio records with real MySQL data, category breakdowns and CSV export.",
+        "mode": "plan"
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "request": "Build an analytics dashboard for the studio records with real MySQL data, category breakdowns and CSV export.",
+        "sha256": "1b9f1825053e6234d11e90031bb29278689ba1474388288d97bb7e1a374a8ceb",
+        "mode": "plan"
+      },
+      "end": "2026-11-22T20:52:22.891Z",
+      "duration_ms": 0
+    },
+    {
+      "trace_id": "6cb588a9916dd5cb",
+      "span_id": "56177004-2391-41",
+      "parent_span_id": null,
+      "name": "plan.deterministic",
+      "implementation": "deterministicPlan()",
+      "start": "2026-11-22T20:52:22.892Z",
+      "input": {
+        "request": "Build an analytics dashboard for the studio records with real MySQL data, category breakdowns and CSV export."
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "appType": "dashboard",
+        "pages": [
+          "dashboard"
+        ],
+        "features": [
+          "kpi cards",
+          "charts",
+          "activity table",
+          "csv export"
+        ],
+        "backend": [
+          "aggregate read API"
+        ],
+        "dataModels": [
+          "records"
+        ],
+        "visual": [
+          "responsive 375/768/1280",
+          "token-based palette",
+          "one h1 per page"
+        ],
+        "capabilities": [
+          {
+            "type": "dashboard",
+            "label": "analytics dashboard",
+            "severity": "required"
+          }
+        ],
+        "missing": []
+      },
+      "end": "2026-11-22T20:52:22.892Z",
+      "duration_ms": 0
+    },
+    {
+      "trace_id": "6cb588a9916dd5cb",
+      "span_id": "ce43ef29-b9ef-43",
+      "parent_span_id": "765ee4f8-862e-4a",
+      "name": "model.inference",
+      "implementation": "ollama /api/generate (raw ChatML)",
+      "model": "qwen2.5-coder:7b",
+      "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "parameters": {
+        "num_ctx": 6144,
+        "num_predict": 700,
+        "temperature": 0,
+        "seed": 1
+      },
+      "prompt_sha256": "7f1e92ef88576889b3991af1d454f46691f19a37c8383ad69cd6301e53949fd0",
+      "prompt": "<|im_start|>system\nYou are a product planner. Reply with ONE compact JSON object only, no prose, no markdown.\n<|im_end|>\n<|im_start|>user\nRequest: Build an analytics dashboard for the studio records with real MySQL data, category breakdowns and CSV export.\n\nReturn JSON with this exact shape:\n{\"appType\":\"restaurant|shop|community|publishing|messaging|dashboard|other\",\"pages\":[string],\"features\":[string],\"backend\":[string],\"dataModels\":[string],\"visual\":[string],\"capabilities\":[{\"type\":\"nav|hero|catalog|detail|cta|gallery|footer|feed|thread|votes|editor|articles|conversation|auth|moderation|metrics\",\"label\":string}],\"missing\":[string]}<|im_end|>\n<|im_start|>assistant\n",
+      "response_sha256": "5dc32fcfeaf43002584448026479f5d994ab997d2fa5a3a6c3c4322c442ea0d9",
+      "response": "{\n  \"appType\": \"dashboard\",\n  \"pages\": [\"home\", \"reports\", \"data\", \"export\"],\n  \"features\": [\"category breakdowns\", \"real-time data\", \"CSV export\"],\n  \"backend\": \"MySQL\",\n  \"dataModels\": [\"studio records\"],\n  \"visual\": \"charts, tables, graphs\",\n  \"capabilities\": [\n    {\"type\": \"metrics\", \"label\": \"view analytics dashboard\"}\n  ],\n  \"missing\": []\n}",
+      "usage": {
+        "eval_count": 99,
+        "seconds": 15,
+        "done_reason": "stop"
+      },
+      "start": "2026-11-22T20:52:38.232Z",
+      "end": "2026-11-22T20:52:38.234Z",
+      "duration_ms": 0,
+      "status": "ok"
+    },
+    {
+      "trace_id": "6cb588a9916dd5cb",
+      "span_id": "765ee4f8-862e-4a",
+      "parent_span_id": null,
+      "name": "plan.model",
+      "implementation": "ollama /api/generate (bounded JSON plan, validated)",
+      "start": "2026-11-22T20:52:22.892Z",
+      "input": {
+        "schema": "{\"appType\":\"restaurant|shop|community|publishing|messaging|dashboard|other\",\"pages\":[string],\"features\":[string],\"backend\":[string],\"dataModels\":[string],\"visual\":[string],\"capabilities\":[{\"type\":\"nav|hero|catalog|detail|cta|gallery|footer|feed|thread|votes|editor|articles|conversation|auth|moderation|metrics\",\"label\":string}],\"missing\":[string]}"
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "accepted": false,
+        "problems": [
+          "backend must be string[]",
+          "visual must be string[]"
+        ],
+        "fallback": "deterministic"
+      },
+      "end": "2026-11-22T20:52:38.238Z",
+      "duration_ms": 15346
+    },
+    {
+      "trace_id": "6cb588a9916dd5cb",
+      "span_id": "5a33856e-53c2-40",
+      "parent_span_id": null,
+      "name": "plan.merge",
+      "implementation": "deterministic + validated model plan (union)",
+      "start": "2026-11-22T20:52:38.238Z",
+      "input": {
+        "deterministic": {
+          "appType": "dashboard",
+          "pages": [
+            "dashboard"
+          ],
+          "features": [
+            "kpi cards",
+            "charts",
+            "activity table",
+            "csv export"
+          ],
+          "backend": [
+            "aggregate read API"
+          ],
+          "dataModels": [
+            "records"
+          ],
+          "visual": [
+            "responsive 375/768/1280",
+            "token-based palette",
+            "one h1 per page"
+          ],
+          "capabilities": [
+            {
+              "type": "dashboard",
+              "label": "analytics dashboard",
+              "severity": "required"
+            }
+          ],
+          "missing": []
+        },
+        "model": null
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "request": "Build an analytics dashboard for the studio records with real MySQL data, category breakdowns and CSV export.",
+        "appType": "dashboard",
+        "pages": [
+          "dashboard"
+        ],
+        "features": [
+          "kpi cards",
+          "charts",
+          "activity table",
+          "csv export"
+        ],
+        "backend": [
+          "aggregate read API"
+        ],
+        "dataModels": [
+          "records"
+        ],
+        "visual": [
+          "responsive 375/768/1280",
+          "token-based palette",
+          "one h1 per page"
+        ],
+        "capabilities": [
+          {
+            "type": "dashboard",
+            "label": "analytics dashboard",
+            "severity": "required"
+          }
+        ],
+        "missing": [],
+        "sources": {
+          "appType": "deterministic",
+          "capabilityTypes": "deterministic"
+        }
+      },
+      "end": "2026-11-22T20:52:38.239Z",
+      "duration_ms": 1
+    },
+    {
+      "trace_id": "6cb588a9916dd5cb",
+      "span_id": "06365ef4-2b22-41",
+      "parent_span_id": null,
+      "name": "retrieval.capabilities",
+      "implementation": "registry.mjs retrieve (MySQL) + calibrated CAPABILITY_SUPPORT policy",
+      "start": "2026-11-22T20:52:38.239Z",
+      "input": {
+        "capabilities": [
+          "dashboard"
+        ],
+        "threshold": 2
+      },
+      "attributes": {
+        "capability.dashboard": {
+          "status": "supported",
+          "chosen": "block.glassy-dashboard",
+          "candidates": 9,
+          "rejected": 8
+        }
+      },
+      "error": null,
+      "status": "ok",
+      "output": [
+        {
+          "type": "dashboard",
+          "query": "analytics dashboard workspace with charts activity table operations board and csv export",
+          "status": "supported",
+          "chosen": {
+            "id": "block.glassy-dashboard",
+            "score": 47.80917453765869,
+            "reasons": [
+              "IMPLEMENTS capability:csv-export (csv, export)",
+              "IMPLEMENTS capability:csv-from-displayed-data (csv)",
+              "IMPLEMENTS capability:filterable-activity-table (activity, table)",
+              "IMPLEMENTS capability:four-view-dashboard (dashboard)",
+              "IMPLEMENTS capability:operations-board (operations, board)",
+              "SUITABLE_FOR usecase:admin and operations workspaces (operations)",
+              "SUITABLE_FOR usecase:analytics dashboards (analytics)",
+              "SUITABLE_FOR usecase:workspace shells with sidebar/dock navigation (workspace)",
+              "name/summary (dashboard, analytics, workspace, charts, activity, table, operations, board, csv, export, workspace, dashboard)",
+              "MySQL full-text match"
+            ],
+            "contract": {
+              "symbol": "GlassyDashboard",
+              "importPath": "@/components/blocks/glassy-dashboard/glassy-dashboard",
+              "props": [
+                "backgroundImage?: string | undefined",
+                "backgroundCredit?: { label: string; href: string; } | undefined",
+                "workspaceName?: string | undefined",
+                "panelFrost?: number | undefined",
+                "initialTheme?: \"light\" | \"dark\" | undefined",
+                "data?: DashboardData | undefined"
+              ]
+            }
+          },
+          "alternatives": [],
+          "rejected": [
+            {
+              "id": "block.analytics-metrics",
+              "score": 8.435024827718735,
+              "reason": "declares no \"dashboard\" capability"
+            },
+            {
+              "id": "block.dish-orbit-carousel",
+              "score": 0.6888115406036377,
+              "reason": "declares no \"dashboard\" capability"
+            },
+            {
+              "id": "block.product-catalogue",
+              "score": 0.5166086554527283,
+              "reason": "declares no \"dashboard\" capability"
+            },
+            {
+              "id": "block.sushi-conveyor",
+              "score": 0.5166086554527283,
+              "reason": "declares no \"dashboard\" capability"
+            },
+            {
+              "id": "block.web-shot-button",
+              "score": 0.34440577030181885,
+              "reason": "declares no \"dashboard\" capability"
+            },
+            {
+              "id": "block.chat-thread",
+              "score": 0.17220288515090942,
+              "reason": "declares no \"dashboard\" capability"
+            },
+            {
+              "id": "block.product-detail",
+              "score": 0.17220288515090942,
+              "reason": "declares no \"dashboard\" capability"
+            },
+            {
+              "id": "block.send-button",
+              "score": 0.17220288515090942,
+              "reason": "declares no \"dashboard\" capability"
+            }
+          ],
+          "candidates": [
+            {
+              "id": "block.glassy-dashboard",
+              "score": 47.80917453765869
+            },
+            {
+              "id": "block.analytics-metrics",
+              "score": 8.435024827718735
+            },
+            {
+              "id": "block.dish-orbit-carousel",
+              "score": 0.6888115406036377
+            },
+            {
+              "id": "block.product-catalogue",
+              "score": 0.5166086554527283
+            },
+            {
+              "id": "block.sushi-conveyor",
+              "score": 0.5166086554527283
+            },
+            {
+              "id": "block.web-shot-button",
+              "score": 0.34440577030181885
+            },
+            {
+              "id": "block.chat-thread",
+              "score": 0.17220288515090942
+            },
+            {
+              "id": "block.product-detail",
+              "score": 0.17220288515090942
+            },
+            {
+              "id": "block.send-button",
+              "score": 0.17220288515090942
+            }
+          ]
+        }
+      ],
+      "end": "2026-11-22T20:52:38.455Z",
+      "duration_ms": 216
+    },
+    {
+      "trace_id": "6cb588a9916dd5cb",
+      "span_id": "0d5ca9c6-0eea-4e",
+      "parent_span_id": null,
+      "name": "composition.roles",
+      "implementation": "composition-roles.mjs (typed role contract, registry-driven)",
+      "start": "2026-11-22T20:52:38.455Z",
+      "input": {
+        "active": "registry/active"
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "roles": {
+          "block.glassy-dashboard": {
+            "role": "application-shell",
+            "fillsViewport": true,
+            "note": "Owns the full-page frame (toolbar, docks, stage). It does not need page chrome such as a hero, nav bar or footer."
+          },
+          "block.dish-orbit-carousel": {
+            "role": "page-section",
+            "fillsViewport": true,
+            "note": "Pins the document scroll and fills a viewport."
+          },
+          "block.sushi-conveyor": {
+            "role": "page-section",
+            "fillsViewport": false
+          },
+          "block.chat-thread": {
+            "role": "widget",
+            "fillsViewport": false
+          },
+          "block.product-catalogue": {
+            "role": "widget",
+            "fillsViewport": false
+          },
+          "block.product-detail": {
+            "role": "widget",
+            "fillsViewport": false
+          },
+          "block.send-button": {
+            "role": "widget",
+            "fillsViewport": false
+          },
+          "block.web-shot-button": {
+            "role": "widget",
+            "fillsViewport": false
+          },
+          "block.magnetic-button": {
+            "role": "widget",
+            "fillsViewport": false
+          },
+          "block.analytics-metrics": {
+            "role": "widget",
+            "fillsViewport": false
+          }
+        },
+        "selectedRoles": [
+          {
+            "id": "block.glassy-dashboard",
+            "role": "application-shell",
+            "fillsViewport": true
+          }
+        ],
+        "shells": [
+          "block.glassy-dashboard"
+        ],
+        "suppressedChrome": [
+          "nav",
+          "hero",
+          "footer"
+        ]
+      },
+      "end": "2026-11-22T20:52:38.456Z",
+      "duration_ms": 1
+    },
+    {
+      "trace_id": "6cb588a9916dd5cb",
+      "span_id": "23293ffe-45ec-4c",
+      "parent_span_id": null,
+      "name": "source.packages",
+      "implementation": "sourcePackage() over compiler contracts (token-budgeted)",
+      "start": "2026-11-22T20:52:38.456Z",
+      "input": {
+        "selected": [
+          "block.glassy-dashboard"
+        ]
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": [
+        {
+          "id": "block.glassy-dashboard",
+          "version": "1.1.0",
+          "sourceKind": "release",
+          "canonicalSha256": "12a0b6caa14d6b3a666a192b9aedc2c072db72763f8c76c6fb46358b8d3e76b7",
+          "budgetTokens": "[redacted]",
+          "usedTokens": "[redacted]",
+          "included": [
+            {
+              "key": "import",
+              "text": "import { GlassyDashboard } from \"@/components/blocks/glassy-dashboard/glassy-dashboard\";",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "props",
+              "text": "backgroundImage?: string | undefined\nbackgroundCredit?: { label: string; href: string; } | undefined\nworkspaceName?: string | undefined\npanelFrost?: number | undefined\ninitialTheme?: \"light\" | \"dark\" | undefined\ndata?: DashboardData | undefined",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "declarations",
+              "text": "src/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardMetricFormat\nexport type DashboardMetricFormat = \"number\" | \"usd\" | \"compact\" | \"percent\";\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardMetricKey\nexport type DashboardMetricKey =\n  | \"revenue\" | \"orders\" | \"visitors\" | \"refunds\" | \"automation\" | \"subscribers\" | \"churn\" | \"openTickets\";\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardMetric\nexport interface DashboardMetric {\n  value: number;\n  label?: string;\n  format?: DashboardMetricFormat;\n  delta?: string;\n  detail?: string;\n  supported?: boolean;\n}\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardPoint\nexport interface DashboardPoint { label: string; value: number }\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardActivityRow\nexport interface DashboardActivityRow { id: string; event: string; source: string; status: string; time: string }\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardPeriod\nexport interface DashboardPeriod {\n  label: string;\n  /** Name of the primary series, used by the CSV header and the snapshot. Defaults to the revenue label. */\n  seriesLabel?: string;\n  metrics: Partial<Record<DashboardMetricKey, DashboardMetric>>;\n  /** Primary series (x labels + values). Fewer than two points renders an explicit empty state. */\n  series?: DashboardPoint[];\n  /** Optional comparison series aligned with `series`. */\n  comparison?: DashboardPoint[];\n  /** Percentages for the primary series (used by the “by device” stacked view). */\n  desktop?: number[];\n  /** Desktop / mobile / tablet visitor percentages. Omit when the source has no device data. */\n  devices?: number[];\n  streams?: { label: string; value: number }[];\n  automation?: { label: string; complete: number; review: number }[];\n  activity?: DashboardActivityRow[];\n}\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardData\nexport interface DashboardData {\n  periods: DashboardPeriod[];\n  defaultPeriod?: string;\n  work?: WorkItem[];\n  operations?: { revenueAtWork?: DashboardMetric; capacity?: { used: number; limit: number } };\n  titles?: Partial<Record<\"balance\" | \"automationPanel\" | \"trendPanel\" | \"metricsPanel\" | \"devicePanel\" | \"activityPanel\" | \"workPanel\" | \"snapshot\", string>>;\n  /** Reusable, documented list of capabilities this data source cannot provide. */\n  unsupported?: string[];\n}\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#WorkStatus\ntype WorkStatus = \"Needs review\" | \"Scheduled\" | \"Running\" | \"Exceptions\";\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#WorkItem\ntype WorkItem = {\n  id: string;\n  name: string;\n  description: string;\n  tool: string;\n  owner: string;\n  status: WorkStatus;\n  timestamp: string;\n};",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "deps",
+              "text": "@fontsource-variable/manrope@5.3.0, @gsap/react@2.1.2, gsap@3.15.1, lucide-react@0.575.0, react@19.2.0",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "capabilities",
+              "text": "command-search-dialog, configurable-metrics-and-labels, configurable-panel-titles, csv-export, csv-from-displayed-data, donut-chart, filterable-activity-table, four-view-dashboard, glass-panels, light-and-dark-palette, line-chart-with-tooltip, live-rest-api-data, loading-empty-error-states, notifications-dialog, operations-board, reduced-motion-aware, stacked-bar-chart, typed-data-contract, unsupported-state-marking",
+              "tokens": "[redacted]"
+            },
+            {
+              "key": "limitations",
+              "text": "Self-contained palette: 123 var(--gd-*) references; it does not consume the foundation --color-* token layer. Without a `data` prop it renders the original sample workspace (unchanged values, copy and CSV scaling). With `data`, only supplied values are shown; absent or `supported: false` metrics render an explicit em dash and 'not available in this source'. Series shorter than two points, a missin",
+              "tokens": "[redacted]"
+            }
+          ],
+          "omitted": [
+            "example"
+          ],
+          "text": "# import\nimport { GlassyDashboard } from \"@/components/blocks/glassy-dashboard/glassy-dashboard\";\n\n# props\nbackgroundImage?: string | undefined\nbackgroundCredit?: { label: string; href: string; } | undefined\nworkspaceName?: string | undefined\npanelFrost?: number | undefined\ninitialTheme?: \"light\" | \"dark\" | undefined\ndata?: DashboardData | undefined\n\n# declarations\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardMetricFormat\nexport type DashboardMetricFormat = \"number\" | \"usd\" | \"compact\" | \"percent\";\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardMetricKey\nexport type DashboardMetricKey =\n  | \"revenue\" | \"orders\" | \"visitors\" | \"refunds\" | \"automation\" | \"subscribers\" | \"churn\" | \"openTickets\";\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardMetric\nexport interface DashboardMetric {\n  value: number;\n  label?: string;\n  format?: DashboardMetricFormat;\n  delta?: string;\n  detail?: string;\n  supported?: boolean;\n}\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardPoint\nexport interface DashboardPoint { label: string; value: number }\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardActivityRow\nexport interface DashboardActivityRow { id: string; event: string; source: string; status: string; time: string }\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardPeriod\nexport interface DashboardPeriod {\n  label: string;\n  /** Name of the primary series, used by the CSV header and the snapshot. Defaults to the revenue label. */\n  seriesLabel?: string;\n  metrics: Partial<Record<DashboardMetricKey, DashboardMetric>>;\n  /** Primary series (x labels + values). Fewer than two points renders an explicit empty state. */\n  series?: DashboardPoint[];\n  /** Optional comparison series aligned with `series`. */\n  comparison?: DashboardPoint[];\n  /** Percentages for the primary series (used by the “by device” stacked view). */\n  desktop?: number[];\n  /** Desktop / mobile / tablet visitor percentages. Omit when the source has no device data. */\n  devices?: number[];\n  streams?: { label: string; value: number }[];\n  automation?: { label: string; complete: number; review: number }[];\n  activity?: DashboardActivityRow[];\n}\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#DashboardData\nexport interface DashboardData {\n  periods: DashboardPeriod[];\n  defaultPeriod?: string;\n  work?: WorkItem[];\n  operations?: { revenueAtWork?: DashboardMetric; capacity?: { used: number; limit: number } };\n  titles?: Partial<Record<\"balance\" | \"automationPanel\" | \"trendPanel\" | \"metricsPanel\" | \"devicePanel\" | \"activityPanel\" | \"workPanel\" | \"snapshot\", string>>;\n  /** Reusable, documented list of capabilities this data source cannot provide. */\n  unsupported?: string[];\n}\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#WorkStatus\ntype WorkStatus = \"Needs review\" | \"Scheduled\" | \"Running\" | \"Exceptions\";\n\nsrc/components/blocks/glassy-dashboard/glassy-dashboard.tsx#WorkItem\ntype WorkItem = {\n  id: string;\n  name: string;\n  description: string;\n  tool: string;\n  owner: string;\n  status: WorkStatus;\n  timestamp: string;\n};\n\n# deps\n@fontsource-variable/manrope@5.3.0, @gsap/react@2.1.2, gsap@3.15.1, lucide-react@0.575.0, react@19.2.0\n\n# capabilities\ncommand-search-dialog, configurable-metrics-and-labels, configurable-panel-titles, csv-export, csv-from-displayed-data, donut-chart, filterable-activity-table, four-view-dashboard, glass-panels, light-and-dark-palette, line-chart-with-tooltip, live-rest-api-data, loading-empty-error-states, notifications-dialog, operations-board, reduced-motion-aware, stacked-bar-chart, typed-data-contract, unsupported-state-marking\n\n# limitations\nSelf-contained palette: 123 var(--gd-*) references; it does not consume the foundation --color-* token layer. Without a `data` prop it renders the original sample workspace (unchanged values, copy and CSV scaling). With `data`, only supplied values are shown;…[truncated]",
+          "safeCustomization": "props and slots only; never edit the canonical source, never wrap it in a container that changes its width/spacing"
+        }
+      ],
+      "end": "2026-11-22T20:52:38.457Z",
+      "duration_ms": 1
+    },
+    {
+      "trace_id": "6cb588a9916dd5cb",
+      "span_id": "c7fb20f5-7cc9-41",
+      "parent_span_id": null,
+      "name": "knowledge.retrieve",
+      "implementation": "knowledge.mjs retrieve (MySQL FULLTEXT over knowledge_nodes)",
+      "start": "2026-11-22T20:52:38.457Z",
+      "input": {
+        "topics": [
+          "component composition layout",
+          "reduced motion accessibility"
+        ]
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "component composition layout": [
+          {
+            "id": "K-DASH-DATA",
+            "title": "Give a visual block a typed data contract instead of rewriting it per domain",
+            "method": "fulltext",
+            "score": 0.2000533789396286
+          },
+          {
+            "id": "K-INTAKE-BIND",
+            "title": "Compile the selected component import inside the target project",
+            "method": "fulltext",
+            "score": 0.2000533789396286
+          },
+          {
+            "id": "K-SOURCE-ARTIFACT",
+            "title": "Verify a recovered component by hash and compile before adapting it",
+            "method": "fulltext",
+            "score": 0.2000533789396286
+          },
+          {
+            "id": "KI-001",
+            "title": "Integration: magnetic button receives an action, emits onClick",
+            "method": "fulltext",
+            "score": 0.1000266894698143
+          },
+          {
+            "id": "K-VERIFY-001",
+            "title": "Verify through the real runtime, not a surrogate",
+            "method": "token:component",
+            "score": null
+          }
+        ],
+        "reduced motion accessibility": [
+          {
+            "id": "K-DETAIL-MOTION",
+            "title": "Override the dialog state selector within the block",
+            "method": "fulltext",
+            "score": 0.8805857300758362
+          },
+          {
+            "id": "KI-001",
+            "title": "Integration: magnetic button receives an action, emits onClick",
+            "method": "fulltext",
+            "score": 0.22014643251895905
+          },
+          {
+            "id": "K-CONFLICT-001",
+            "title": "Pin versions and keep one React instance",
+            "method": "fulltext",
+            "score": 0.08580193668603897
+          }
+        ],
+        "contract types registry": [
+          {
+            "id": "K-INTAKE-BIND",
+            "title": "Compile the selected component import inside the target project",
+            "method": "fulltext",
+            "score": 1.4803630113601685
+          },
+          {
+            "id": "K-REACT-001",
+            "title": "Compose pages from verified blocks; do not regenerate foundations",
+            "method": "fulltext",
+            "score": 0.3810592293739319
+          },
+          {
+            "id": "K-DASH-DATA",
+            "title": "Give a visual block a typed data contract instead of rewriting it per domain",
+            "method": "fulltext",
+            "score": 0.31282544136047363
+          },
+          {
+            "id": "KI-001",
+            "title": "Integration: magnetic button receives an action, emits onClick",
+            "method": "fulltext",
+            "score": 0.31282544136047363
+          }
+        ]
+      },
+      "end": "2026-11-22T20:52:38.684Z",
+      "duration_ms": 227
+    },
+    {
+      "trace_id": "6cb588a9916dd5cb",
+      "span_id": "1ffd3833-8ee1-47",
+      "parent_span_id": null,
+      "name": "composition.plan",
+      "implementation": "compose() — deterministic source-preserving mounts",
+      "start": "2026-11-22T20:52:38.685Z",
+      "input": {
+        "mounts": 1
+      },
+      "attributes": {},
+      "error": null,
+      "status": "ok",
+      "output": {
+        "sections": [
+          {
+            "section": "nav",
+            "owner": "model slot"
+          },
+          {
+            "section": "hero",
+            "owner": "model slot"
+          },
+          {
+            "section": "catalogue",
+            "owner": "controller mount + model framing"
+          },
+          {
+            "section": "story",
+            "owner": "model slot"
+          },
+          {
+            "section": "footer",
+            "owner": "model slot"
+          }
+        ],
+        "mounts": [
+          {
+            "type": "dashboard",
+            "id": "block.glassy-dashboard",
+            "mount": "unknown",
+            "layout": "unverified"
+          }
+        ],
+        "modelAuthoredSlots": [
+          "NAV",
+          "HERO",
+          "CATALOGUE",
+          "STORY",
+          "FOOTER"
+        ],
+        "unsupportedCapabilities": [],
+        "rule": "verified components are mounted by the controller with their content props; the model writes only section framing/copy around the mounts"
+      },
+      "end": "2026-11-22T20:52:38.685Z",
+      "duration_ms": 0
+    }
+  ]
+}

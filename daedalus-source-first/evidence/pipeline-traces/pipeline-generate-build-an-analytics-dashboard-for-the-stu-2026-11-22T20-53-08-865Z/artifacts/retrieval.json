@@ -1,0 +1,116 @@
+[
+  {
+    "type": "dashboard",
+    "query": "analytics dashboard workspace with charts activity table operations board and csv export",
+    "status": "supported",
+    "chosen": {
+      "id": "block.glassy-dashboard",
+      "score": 47.80917453765869,
+      "reasons": [
+        "IMPLEMENTS capability:csv-export (csv, export)",
+        "IMPLEMENTS capability:csv-from-displayed-data (csv)",
+        "IMPLEMENTS capability:filterable-activity-table (activity, table)",
+        "IMPLEMENTS capability:four-view-dashboard (dashboard)",
+        "IMPLEMENTS capability:operations-board (operations, board)",
+        "SUITABLE_FOR usecase:admin and operations workspaces (operations)",
+        "SUITABLE_FOR usecase:analytics dashboards (analytics)",
+        "SUITABLE_FOR usecase:workspace shells with sidebar/dock navigation (workspace)",
+        "name/summary (dashboard, analytics, workspace, charts, activity, table, operations, board, csv, export, workspace, dashboard)",
+        "MySQL full-text match"
+      ],
+      "contract": {
+        "symbol": "GlassyDashboard",
+        "importPath": "@/components/blocks/glassy-dashboard/glassy-dashboard",
+        "props": [
+          "backgroundImage?: string | undefined",
+          "backgroundCredit?: { label: string; href: string; } | undefined",
+          "workspaceName?: string | undefined",
+          "panelFrost?: number | undefined",
+          "initialTheme?: \"light\" | \"dark\" | undefined",
+          "data?: DashboardData | undefined"
+        ]
+      }
+    },
+    "alternatives": [],
+    "rejected": [
+      {
+        "id": "block.analytics-metrics",
+        "score": 8.435024827718735,
+        "reason": "declares no \"dashboard\" capability"
+      },
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 0.6888115406036377,
+        "reason": "declares no \"dashboard\" capability"
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 0.5166086554527283,
+        "reason": "declares no \"dashboard\" capability"
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 0.5166086554527283,
+        "reason": "declares no \"dashboard\" capability"
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 0.34440577030181885,
+        "reason": "declares no \"dashboard\" capability"
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.17220288515090942,
+        "reason": "declares no \"dashboard\" capability"
+      },
+      {
+        "id": "block.product-detail",
+        "score": 0.17220288515090942,
+        "reason": "declares no \"dashboard\" capability"
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.17220288515090942,
+        "reason": "declares no \"dashboard\" capability"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "block.glassy-dashboard",
+        "score": 47.80917453765869
+      },
+      {
+        "id": "block.analytics-metrics",
+        "score": 8.435024827718735
+      },
+      {
+        "id": "block.dish-orbit-carousel",
+        "score": 0.6888115406036377
+      },
+      {
+        "id": "block.product-catalogue",
+        "score": 0.5166086554527283
+      },
+      {
+        "id": "block.sushi-conveyor",
+        "score": 0.5166086554527283
+      },
+      {
+        "id": "block.web-shot-button",
+        "score": 0.34440577030181885
+      },
+      {
+        "id": "block.chat-thread",
+        "score": 0.17220288515090942
+      },
+      {
+        "id": "block.product-detail",
+        "score": 0.17220288515090942
+      },
+      {
+        "id": "block.send-button",
+        "score": 0.17220288515090942
+      }
+    ]
+  }
+]

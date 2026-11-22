@@ -1,0 +1,41 @@
+{
+  "sections": [
+    {
+      "section": "nav",
+      "owner": "model slot"
+    },
+    {
+      "section": "hero",
+      "owner": "model slot"
+    },
+    {
+      "section": "catalogue",
+      "owner": "controller mount + model framing"
+    },
+    {
+      "section": "story",
+      "owner": "model slot"
+    },
+    {
+      "section": "footer",
+      "owner": "model slot"
+    }
+  ],
+  "mounts": [
+    {
+      "type": "dashboard",
+      "id": "block.glassy-dashboard",
+      "mount": "unknown",
+      "layout": "unverified"
+    }
+  ],
+  "modelAuthoredSlots": [
+    "NAV",
+    "HERO",
+    "CATALOGUE",
+    "STORY",
+    "FOOTER"
+  ],
+  "unsupportedCapabilities": [],
+  "rule": "verified components are mounted by the controller with their content props; the model writes only section framing/copy around the mounts"
+}
