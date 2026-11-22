@@ -91,6 +91,27 @@
   --chart-5: oklch(0.68 0.19 25);
 }
 
+/* M2 Fix 1: a real centred, padded layout container. Tailwind v4's built-in `container` neither
+   centres nor pads, which produced flush-to-edge content and a clipped footer in M1. */
+@layer components {
+  .container-shell {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 72rem;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .container-shell {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-shell {
+      padding-inline: 2rem;
+    }
+  }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

@@ -1,0 +1,202 @@
+{
+  "mode": "live",
+  "browser": "156.0.8078.4",
+  "checks": [
+    {
+      "name": "app exposes a Restaurant link",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "navigates to /restaurant",
+      "passed": true,
+      "note": "http://127.0.0.1:4409/restaurant"
+    },
+    {
+      "name": "hero has a headline and supporting copy",
+      "passed": true,
+      "note": "h1='Welcome to Ember & Oak' size=48"
+    },
+    {
+      "name": "hero text contrast >= 3.0",
+      "passed": true,
+      "note": "{'col': 'oklch(0.21 0.03 264)', 'bg': 'oklch(0.99 0.002 250)'} ratio=17.29"
+    },
+    {
+      "name": "nav text contrast >= 3.0",
+      "passed": true,
+      "note": "min=17.29"
+    },
+    {
+      "name": "hero CTA animates toward the pointer",
+      "passed": true,
+      "note": "none -> matrix(1.06, 0, 0, 1.06, 60.6744, -11.2697)"
+    },
+    {
+      "name": "menu plates equal /api/products",
+      "passed": true,
+      "note": "6 plates vs 6 products"
+    },
+    {
+      "name": "dish dialog opens from the menu",
+      "passed": true,
+      "note": "Stoneware mug"
+    },
+    {
+      "name": "ProductDetail opens with the chosen dish",
+      "passed": true,
+      "note": "'Stoneware mug' vs 'Stoneware mug'"
+    },
+    {
+      "name": "ProductDetail dismisses",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "supporting #story section with a heading",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "page footer with content",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "no unnamed visible buttons",
+      "passed": true,
+      "note": "0 unnamed"
+    },
+    {
+      "name": "375: no horizontal overflow",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "768: no horizontal overflow",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "1280: no horizontal overflow",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "content is not flush to the edge (gutters >= 12px)",
+      "passed": false,
+      "note": "{375: 0, 768: 0, 1280: 0}"
+    },
+    {
+      "name": "desktop navigation shows >= 3 links at 1280",
+      "passed": false,
+      "note": "{'desktopLinks': 0, 'labels': []}"
+    },
+    {
+      "name": "hero CTA contrasts with its surface (>= 3.0)",
+      "passed": true,
+      "note": "{'cta': 'oklch(0.32 0.03 264)', 'surface': 'oklch(0.99 0.002 250)', 'label': 'Explore the menu'} ratio=12.35"
+    },
+    {
+      "name": "typography: h1 >= 32px and body >= 14px",
+      "passed": true,
+      "note": "{'h1': 48, 'body': 18, 'headings': 3}"
+    },
+    {
+      "name": "no failed required images",
+      "passed": true,
+      "note": "[]"
+    },
+    {
+      "name": "referenced imagery loads (or none used)",
+      "passed": true,
+      "note": "{'total': 6, 'heroMedia': 6, 'loaded': 6}"
+    },
+    {
+      "name": "mobile nav toggle reveals links at 375px",
+      "passed": true,
+      "note": "0 -> 3"
+    },
+    {
+      "name": "loading state shows skeletons",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "error state shows an alert and Retry",
+      "passed": true,
+      "note": "alerts=1 retry=1"
+    },
+    {
+      "name": "Retry reloads the menu",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "empty catalogue shows a message",
+      "passed": true,
+      "note": "plates=0"
+    },
+    {
+      "name": "reduced motion disables the magnetic CTA",
+      "passed": true,
+      "note": "none -> none"
+    },
+    {
+      "name": "no console errors on the normal path",
+      "passed": true,
+      "note": "[]"
+    }
+  ],
+  "screenshots": [
+    "site-375.png",
+    "site-768.png",
+    "site-1280.png"
+  ],
+  "requirements": {
+    "navigation": true,
+    "hero": true,
+    "heroContrast": true,
+    "navContrast": true,
+    "mobileNav": true,
+    "animatedCta": true,
+    "menuApi": true,
+    "menuInteraction": true,
+    "productDetail": true,
+    "loading": true,
+    "error": true,
+    "empty": true,
+    "story": true,
+    "footer": true,
+    "noDeadButtons": true,
+    "containerGutters": false,
+    "desktopNav": false,
+    "ctaContrast": true,
+    "typography": true,
+    "mediaLoaded": true
+  },
+  "visual": {
+    "gutters": {
+      "375": 0,
+      "768": 0,
+      "1280": 0
+    },
+    "desktopLinks": 0,
+    "ctaRatio": 12.35,
+    "h1Size": 48,
+    "headingCount": 3,
+    "images": 6,
+    "imagesLoaded": 6
+  },
+  "requirementCoverage": "18/20",
+  "errors": [
+    "content is not flush to the edge (gutters >= 12px): {375: 0, 768: 0, 1280: 0}",
+    "desktop navigation shows >= 3 links at 1280: {'desktopLinks': 0, 'labels': []}"
+  ],
+  "consoleErrors": [],
+  "databaseVerified": true,
+  "generatedFile": {
+    "path": "foundation/web/src/components/generated/RestaurantGenerated.tsx",
+    "sha256": "2ac9be4c0673e8b497234c840250cd5122031d35807aa94b78b78845626da1d9"
+  }
+}

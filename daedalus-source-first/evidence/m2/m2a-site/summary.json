@@ -1,0 +1,136 @@
+{
+  "milestone": "M2",
+  "arm": "m2a",
+  "output": "m2a-site",
+  "commit": "2e8d88b072b5bc75405ea8130501eb159ca81882",
+  "preRegistrationSha256": "50253233bf40ad6469005bda175ae510b6063677a3e2fb379903cb302896ab11",
+  "contractSha256": "87c72d810e3474e1956e5b4d5716950a00d2ea776ef655589419d99fb84a2049",
+  "model": "qwen2.5-coder:7b",
+  "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "request": "Build a premium, modern restaurant website with beautiful typography, responsive navigation, a visually impressive hero section, animated calls to action, an interactive food menu, detailed product information, and real products loaded from a database. The overall design should feel coherent, elegant and professionally finished on both desktop and mobile.",
+  "interventions": [
+    "none (original M1 controller + M1f layout contract)"
+  ],
+  "componentSelection": {
+    "required": [
+      "block.sushi-conveyor",
+      "block.product-detail",
+      "block.magnetic-button"
+    ],
+    "binding": "structural mounts (ctaElement / menuElement / detailElement)"
+  },
+  "modelCalls": 3,
+  "outputTokens": 1808,
+  "seconds": 203,
+  "repairsUsed": 2,
+  "firstAttempt": {
+    "call": 1,
+    "temperature": 0,
+    "seed": 1,
+    "outputTokens": 614,
+    "seconds": 69,
+    "doneReason": "stop",
+    "bodySha": "024b5343051b6fc6942ccc32d9f4d869e2d19cc9b5cba662ff275b1d957eb9fc",
+    "bytes": 2230,
+    "slotBytes": {
+      "NAV": 590,
+      "HERO": 286,
+      "MENU": 183,
+      "STORY": 726,
+      "FOOTER": 441
+    },
+    "usesMedia": false,
+    "build": "failed",
+    "accepted": false,
+    "requirements": {},
+    "reason": "static problems: NAV contains its own <header> tag; HERO contains its own <section> tag; MENU contains its own <section> tag; STORY contains its own <section> tag; FOOTER contains its own <footer> tag; NAV uses text-primary-foreground without a bg-primary surface (illegible); FOOTER uses text-primary-foreground without a bg-primary surface (illegible)",
+    "problems": [
+      "NAV contains its own <header> tag",
+      "HERO contains its own <section> tag",
+      "MENU contains its own <section> tag",
+      "STORY contains its own <section> tag",
+      "FOOTER contains its own <footer> tag",
+      "NAV uses text-primary-foreground without a bg-primary surface (illegible)",
+      "FOOTER uses text-primary-foreground without a bg-primary surface (illegible)"
+    ]
+  },
+  "final": {
+    "call": 3,
+    "temperature": 0.4,
+    "seed": 4,
+    "outputTokens": 609,
+    "seconds": 69,
+    "doneReason": "stop",
+    "bodySha": "a134708c6d663046b43444ab17271b17f84cf6ed143ac09d718fb371e25da7c4",
+    "bytes": 2157,
+    "slotBytes": {
+      "NAV": 568,
+      "HERO": 273,
+      "MENU": 175,
+      "STORY": 718,
+      "FOOTER": 419
+    },
+    "usesMedia": false,
+    "build": "passed",
+    "accepted": false,
+    "requirements": {
+      "navigation": true,
+      "hero": true,
+      "heroContrast": true,
+      "navContrast": true,
+      "mobileNav": true,
+      "animatedCta": true,
+      "menuApi": true,
+      "menuInteraction": true,
+      "productDetail": true,
+      "loading": true,
+      "error": true,
+      "empty": true,
+      "story": true,
+      "footer": true,
+      "noDeadButtons": true,
+      "containerGutters": false,
+      "desktopNav": false,
+      "ctaContrast": true,
+      "typography": true,
+      "mediaLoaded": true
+    },
+    "reason": "requirements not met",
+    "problems": [],
+    "requirementCoverage": "18/20",
+    "visual": {
+      "gutters": {
+        "375": 0,
+        "768": 0,
+        "1280": 0
+      },
+      "desktopLinks": 0,
+      "ctaRatio": 12.35,
+      "h1Size": 48,
+      "headingCount": 3,
+      "images": 6,
+      "imagesLoaded": 6
+    }
+  },
+  "accepted": false,
+  "provenance": {
+    "immutableFoundation": "foundation/web/src/components/ui/**, tokens, App.tsx",
+    "canonicalComponents": [
+      "sushi-conveyor",
+      "product-detail",
+      "magnetic-button"
+    ],
+    "controllerGenerated": [
+      "src/lib/restaurant.ts",
+      "App route + link",
+      "scaffold-m1.mjs shell + mounts",
+      "styles.css container-shell",
+      "public/media/*",
+      "verify_site.py"
+    ],
+    "qwenGeneratedTsx": [
+      "src/components/generated/RestaurantGenerated.tsx (five labelled section blocks)"
+    ],
+    "repairs": "attempt-3"
+  }
+}

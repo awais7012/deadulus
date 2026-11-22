@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "created_at": "2026-11-22T18:58:47.35715Z",
+  "response": "NAV:\n<div className=\"container-shell\">\n  <div className=\"flex justify-between items-center py-4\">\n    <div className=\"text-foreground\">\n      {site.name}\n    </div>\n    <div className=\"hidden md:flex items-center gap-6\">\n      {site.links.map(l => (\n        <Link key={l.href} to={l.href} className=\"text-muted-foreground hover:text-foreground\">\n          {l.label}\n        </Link>\n      ))}\n    </div>\n    <button className=\"md:hidden text-muted-foreground hover:text-foreground\" onClick={site.toggleMenu}>\n      Menu\n    </button>\n  </div>\n  {site.menuOpen && (\n    <div className=\"md:hidden bg-background p-4\">\n      {site.links.map(l => (\n        <Link key={l.href} to={l.href} className=\"block text-muted-foreground hover:text-foreground py-2\">\n          {l.label}\n        </Link>\n      ))}\n    </div>\n  )}\n</div>\n\nHERO:\n<div className=\"container-shell relative bg-primary text-primary-foreground py-16\">\n  <img className=\"absolute inset-0 h-full w-full object-cover\" src=\"/media/hero-dining.svg\" alt=\"\"/>\n  <div className=\"absolute inset-0 bg-primary/70\"/>\n  <div className=\"relative z-10 text-center\">\n    <h1 className=\"text-4xl font-bold\">Welcome to {site.name}</h1>\n    <p className=\"text-lg text-muted-foreground\">Experience the best dining in town.</p>\n    {ctaElement}\n  </div>\n</div>\n\nMENU:\n<div className=\"container-shell py-16\">\n  <h2 className=\"text-2xl font-bold mb-8\">Our Menu</h2>\n  {menuElement}\n</div>\n\nSTORY:\n<div className=\"container-shell py-16\">\n  <h2 className=\"text-2xl font-bold mb-8\">Our Story</h2>\n  <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8\">\n    {site.links.map(l => (\n      <Card key={l.href} className=\"bg-background shadow-md\">\n        <CardHeader className=\"bg-card\">\n          <CardTitle>{l.label}</CardTitle>\n        </CardHeader>\n        <CardContent>\n          <CardDescription>{l.label} is a key part of our story.</CardDescription>\n        </CardContent>\n      </Card>\n    ))}\n  </div>\n</div>\n\nFOOTER:\n<div className=\"container-shell bg-background py-8 text-center\">\n  <div className=\"text-muted-foreground\">\n    © {new Date().getFullYear()} {site.name}. All rights reserved.\n  </div>\n</div>",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 69212689292,
+  "load_duration": 27093542,
+  "prompt_eval_count": 1811,
+  "prompt_eval_cached_count": 1163,
+  "prompt_eval_duration": 9342612000,
+  "eval_count": 582,
+  "eval_duration": 59809480000
+}

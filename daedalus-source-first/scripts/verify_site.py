@@ -91,7 +91,10 @@ def main():
     checks, shots, errors = [], [], []
     req = {k: False for k in
            ("navigation", "hero", "heroContrast", "navContrast", "mobileNav", "animatedCta", "menuApi",
-            "menuInteraction", "productDetail", "loading", "error", "empty", "story", "footer", "noDeadButtons")}
+            "menuInteraction", "productDetail", "loading", "error", "empty", "story", "footer", "noDeadButtons",
+            "containerGutters", "desktopNav", "ctaContrast", "typography", "mediaLoaded")}
+    visual = {}
+    gutters = {}
     notes = []
 
     def ok(name, passed, extra=""):
@@ -272,7 +275,83 @@ def main():
             overflow = page.evaluate("document.documentElement.scrollWidth > innerWidth + 1")
             ok(f"{width}: no horizontal overflow", not overflow)
             expect(page.locator("h1").first).to_be_visible()
+            # Measure the hero TEXT (h1), not the hero's first child: images/overlays are legitimately
+            # absolutely positioned and would report a full-bleed box.
+            gutters[width] = page.evaluate(
+                """() => {
+                  const hero = document.querySelector('section[data-slot=hero]');
+                  if (!hero) return null;
+                  const probe = hero.querySelector('h1') || hero.querySelector('p') || hero.firstElementChild;
+                  if (!probe) return null;
+                  const r = probe.getBoundingClientRect();
+                  return { left: Math.round(r.left), right: Math.round(window.innerWidth - r.right), tag: probe.tagName };
+                }"""
+            )
         page.set_viewport_size({"width": 1280, "height": 900})
+        page.wait_for_timeout(300)
+
+        # Fix 1: content must not be flush to the viewport edge (centred, padded container).
+        try:
+            measured = {w: g for w, g in gutters.items() if g}
+            mins = {w: min(g["left"], g["right"]) for w, g in measured.items()}
+            req["containerGutters"] = len(mins) == 3 and all(v >= 12 for v in mins.values())
+            ok("content is not flush to the edge (gutters >= 12px)", req["containerGutters"], str(mins))
+            visual["gutters"] = mins
+        except Exception as cause:  # noqa: BLE001
+            ok("container gutters", False, str(cause))
+
+        # Fix 2: a desktop navigation row with visible links (not only a hidden mobile panel).
+        try:
+            navinfo = page.evaluate(
+                """() => {
+                  const h = document.querySelector('header');
+                  const links = h ? [...h.querySelectorAll('a')].filter(a => a.offsetParent !== null) : [];
+                  return { desktopLinks: links.length, labels: links.slice(0, 4).map(a => (a.textContent || '').trim()) };
+                }"""
+            )
+            req["desktopNav"] = navinfo["desktopLinks"] >= 3
+            ok("desktop navigation shows >= 3 links at 1280", req["desktopNav"], str(navinfo))
+            visual["desktopLinks"] = navinfo["desktopLinks"]
+        except Exception as cause:  # noqa: BLE001
+            ok("desktop navigation", False, str(cause))
+
+        # Fix 3: the CTA must contrast with the surface it sits on.
+        try:
+            cta_colours = page.evaluate(
+                """() => {
+                  const bgOf = (el) => { let e = el;
+                    while (e) { const b = getComputedStyle(e).backgroundColor;
+                      if (b !== 'rgba(0, 0, 0, 0)' && b !== 'transparent') return b; e = e.parentElement; }
+                    return null; };
+                  const btn = [...document.querySelectorAll('button')].find(b => /explore the menu/i.test(b.textContent || ''));
+                  if (!btn) return null;
+                  return { cta: getComputedStyle(btn).backgroundColor, surface: bgOf(btn.parentElement), label: (btn.textContent || '').trim() };
+                }"""
+            )
+            ratio = contrast_ratio(cta_colours["cta"], cta_colours["surface"]) if cta_colours else None
+            req["ctaContrast"] = ratio is not None and ratio >= 3.0
+            ok("hero CTA contrasts with its surface (>= 3.0)", req["ctaContrast"], f"{cta_colours} ratio={ratio}")
+            visual["ctaRatio"] = ratio
+        except Exception as cause:  # noqa: BLE001
+            ok("CTA contrast", False, str(cause))
+
+        # Typography: a dominant headline and readable body text.
+        try:
+            typo = page.evaluate(
+                """() => {
+                  const h1 = document.querySelector('h1');
+                  const p = document.querySelector('p');
+                  return { h1: h1 ? parseFloat(getComputedStyle(h1).fontSize) : 0,
+                           body: p ? parseFloat(getComputedStyle(p).fontSize) : 0,
+                           headings: document.querySelectorAll('h1, h2, h3').length };
+                }"""
+            )
+            req["typography"] = typo["h1"] >= 32 and typo["body"] >= 14
+            ok("typography: h1 >= 32px and body >= 14px", req["typography"], str(typo))
+            visual["h1Size"] = typo["h1"]
+            visual["headingCount"] = typo["headings"]
+        except Exception as cause:  # noqa: BLE001
+            ok("typography", False, str(cause))
 
         # failed required images
         try:
@@ -283,6 +362,23 @@ def main():
             ok("no failed required images", len(broken) == 0, str(broken[:3]))
         except Exception as cause:  # noqa: BLE001
             ok("image check", False, str(cause))
+
+        # Fix 4: curated imagery, when used, must load (no broken assets).
+        try:
+            media = page.evaluate(
+                """() => {
+                  const imgs = [...document.images].filter(i => (i.currentSrc || i.src));
+                  return { total: imgs.length,
+                           heroMedia: imgs.filter(i => /\\.svg|\\.png|\\.jpe?g|\\.webp/i.test(i.currentSrc || i.src)).length,
+                           loaded: imgs.filter(i => i.complete && i.naturalWidth > 0).length };
+                }"""
+            )
+            req["mediaLoaded"] = media["total"] == 0 or media["loaded"] == media["total"]
+            ok("referenced imagery loads (or none used)", req["mediaLoaded"], str(media))
+            visual["images"] = media["total"]
+            visual["imagesLoaded"] = media["loaded"]
+        except Exception as cause:  # noqa: BLE001
+            ok("media loading", False, str(cause))
 
         normal_errors = list(errors)
 
@@ -375,6 +471,7 @@ def main():
         "checks": checks,
         "screenshots": shots,
         "requirements": requirements,
+        "visual": visual,
         "requirementCoverage": f"{passed}/{len(requirements)}",
         "errors": notes,
         "consoleErrors": list(errors[:6]),

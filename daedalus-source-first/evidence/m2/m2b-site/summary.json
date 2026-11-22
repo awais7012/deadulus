@@ -1,0 +1,98 @@
+{
+  "milestone": "M2",
+  "arm": "m2b",
+  "output": "m2b-site",
+  "commit": "2e8d88b072b5bc75405ea8130501eb159ca81882",
+  "preRegistrationSha256": "50253233bf40ad6469005bda175ae510b6063677a3e2fb379903cb302896ab11",
+  "contractSha256": "a5558f1be5c2827675e7f98277f797136025bcfdbcca4af44087020aae830634",
+  "model": "qwen2.5-coder:7b",
+  "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "request": "Build a premium, modern restaurant website with beautiful typography, responsive navigation, a visually impressive hero section, animated calls to action, an interactive food menu, detailed product information, and real products loaded from a database. The overall design should feel coherent, elegant and professionally finished on both desktop and mobile.",
+  "interventions": [
+    "container-shell layout container",
+    "desktop + mobile navigation",
+    "inverse CTA on a bg-primary hero band",
+    "curated local imagery allowed"
+  ],
+  "componentSelection": {
+    "required": [
+      "block.sushi-conveyor",
+      "block.product-detail",
+      "block.magnetic-button"
+    ],
+    "binding": "structural mounts (ctaElement / menuElement / detailElement)"
+  },
+  "modelCalls": 3,
+  "outputTokens": 1794,
+  "seconds": 220,
+  "repairsUsed": 2,
+  "firstAttempt": {
+    "call": 1,
+    "temperature": 0,
+    "seed": 1,
+    "outputTokens": 606,
+    "seconds": 78,
+    "doneReason": "stop",
+    "bodySha": "b6d0fb73b29ad5616fc4ccb0e09f6f43ae79d01103a15b47d6f692c3e110c702",
+    "bytes": 2131,
+    "slotBytes": {
+      "NAV": 813,
+      "HERO": 471,
+      "MENU": 118,
+      "STORY": 530,
+      "FOOTER": 195
+    },
+    "usesMedia": true,
+    "build": "failed",
+    "accepted": false,
+    "requirements": {},
+    "reason": "static problems: FOOTER contains its own <footer> tag",
+    "problems": [
+      "FOOTER contains its own <footer> tag"
+    ]
+  },
+  "final": {
+    "call": 3,
+    "temperature": 0.4,
+    "seed": 4,
+    "outputTokens": 582,
+    "seconds": 69,
+    "doneReason": "stop",
+    "bodySha": "05a5366d708cc50de6174c45b0613fcbd455407be0bb96971ae5e3cf72d3bbcc",
+    "bytes": 2125,
+    "slotBytes": {
+      "NAV": 813,
+      "HERO": 471,
+      "MENU": 118,
+      "STORY": 530,
+      "FOOTER": 189
+    },
+    "usesMedia": true,
+    "build": "failed",
+    "accepted": false,
+    "requirements": {},
+    "reason": "repeated identical output (stopping)",
+    "problems": []
+  },
+  "accepted": false,
+  "provenance": {
+    "immutableFoundation": "foundation/web/src/components/ui/**, tokens, App.tsx",
+    "canonicalComponents": [
+      "sushi-conveyor",
+      "product-detail",
+      "magnetic-button"
+    ],
+    "controllerGenerated": [
+      "src/lib/restaurant.ts",
+      "App route + link",
+      "scaffold-m1.mjs shell + mounts",
+      "styles.css container-shell",
+      "public/media/*",
+      "verify_site.py"
+    ],
+    "qwenGeneratedTsx": [
+      "src/components/generated/RestaurantGenerated.tsx (five labelled section blocks)"
+    ],
+    "repairs": "attempt-3"
+  }
+}

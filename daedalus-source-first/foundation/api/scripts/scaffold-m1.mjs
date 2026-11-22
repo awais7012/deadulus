@@ -2,7 +2,7 @@
 // the model returns ONLY the JSX children of the controller-owned root <div>. Import lists and the
 // advertised symbols come from ONE source (the real files), and preflight fails before inference if
 // an advertised symbol is not imported exactly once.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -186,13 +186,19 @@ export function contractV2(request) {
 // ---------------------------------------------------------------------------
 export const M1C_SLOTS = ["NAV", "HERO", "MENU", "STORY", "FOOTER"];
 
-export function preludeSlots() {
+// M2 Fix 3: the controller's CTA is restyled (through the block's tailwind-merge `cn`) to an
+// inverse pill that contrasts with a `bg-primary` hero band in both light and dark themes.
+const CTA_M2 = `<MagneticButton className="bg-background text-foreground ring-1 ring-border shadow-xl" onClick={site.goToMenu}>Explore the menu</MagneticButton>`;
+const CTA_M1 = `<MagneticButton onClick={site.goToMenu}>Explore the menu</MagneticButton>`;
+
+export function preludeSlots(arm = "m1") {
   const lines = RUNTIME_MODULES.map((e) => `import { ${e.names.join(", ")} } from "${e.module}";`);
+  const cta = arm === "m2b" ? CTA_M2 : CTA_M1;
   return `${lines.join("\n")}
 
 export default function Generated() {
   const site = useRestaurantSite();
-  const ctaElement = <MagneticButton onClick={site.goToMenu}>Explore the menu</MagneticButton>;
+  const ctaElement = ${cta};
   const menuElement = (
     <div className="mx-auto w-full max-w-6xl">
       {site.status === "loading" && <Skeleton className="h-64 w-full" />}
@@ -215,9 +221,9 @@ export default function Generated() {
 `;
 }
 
-export function assembleSlots(slots) {
+export function assembleSlots(slots, arm = "m1") {
   const [nav, hero, menu, story, footer] = M1C_SLOTS.map((n) => slots[n] ?? "");
-  return `${preludeSlots()}      <header data-slot="nav">
+  return `${preludeSlots(arm)}      <header data-slot="nav">
 ${nav}
       </header>
       <section data-slot="hero">
@@ -327,6 +333,105 @@ export function designViolationsF(slots) {
     }
   }
   if (/<\s*h1[\s>]/i.test(slots.NAV ?? "")) problems.push("NAV uses an <h1>; the brand must be a <span>/<div> and the only <h1> belongs to the hero");
+  return problems;
+}
+
+// M2-B: the same contract plus the four approved visual-contract fixes (container, desktop+mobile
+// navigation, contrasting CTA on a hero band, curated local imagery). Written out explicitly so the
+// arm's contract is self-contained and frozen.
+export function contractM2(request) {
+  return [
+    request,
+    "",
+    "You are composing a COMPLETE, polished restaurant website. The controller owns the shell: the",
+    "file already has all imports and declares `site = useRestaurantSite()` plus three pre-built",
+    "elements you must place: `ctaElement` (the animated hero call-to-action), `menuElement` (the live",
+    "menu with all states) and `detailElement` (the dish panel). The shell provides five empty",
+    "sections labelled NAV, HERO, MENU, STORY, FOOTER.",
+    "",
+    "Return exactly FIVE labelled blocks, in this order, each introduced by its label and a colon:",
+    "NAV: contents of the top navigation <header>.",
+    "HERO: contents of the hero <section> (a large <h1>, a supporting <p>, and {ctaElement}).",
+    "MENU: contents of the menu <section> (a heading/intro, then {menuElement}).",
+    "STORY: contents of the supporting <section> (a heading and a few cards).",
+    "FOOTER: contents of the <footer> (site.name, site.links, a small note).",
+    "",
+    "Each block is JSX CHILDREN for an existing element: do NOT output the <header>/<section>/<footer>",
+    "tags, <main>, imports, exports, fences, or prose outside the blocks. HERO must contain",
+    "{ctaElement}; MENU must contain {menuElement}. The shell already renders {detailElement}.",
+    "",
+    "VISUAL REQUIREMENTS (REQUIRED - a violation fails the attempt):",
+    "1. Layout container: wrap the content of EVERY section in `<div className=\"container-shell\">`",
+    "   (a centred, padded container provided by the foundation). Never leave section content flush.",
+    "2. Navigation: render BOTH (a) a desktop row of links visible from md up, e.g.",
+    "   `<div className=\"hidden md:flex items-center gap-6\">{site.links.map(l => <Link key={l.href} to={l.href} .../>)}</div>`",
+    "   AND (b) a mobile control `<button className=\"md:hidden\" onClick={site.toggleMenu}>` plus",
+    "   `{site.menuOpen && (<div className=\"md:hidden ...\">...links...</div>)}`. Links must be real",
+    "   <Link to={link.href}> anchors.",
+    "3. Hero: the hero band must be `<div className=\"relative bg-primary text-primary-foreground\">`",
+    "   so the controller's inverse CTA contrasts with it. Keep the headline and copy legible.",
+    "4. Imagery: you MAY use the curated local assets at /media/hero-dining.svg and",
+    "   /media/texture-linen.svg. If you use a hero image, do it as an <img className=\"absolute inset-0",
+    "   h-full w-full object-cover\" src=\"/media/hero-dining.svg\" alt=\"\"/> inside the relative hero",
+    "   container, with an overlay <div className=\"absolute inset-0 bg-primary/70\"/> under the text.",
+    "   NEVER invent external URLs: only /media/* paths are permitted.",
+    "5. Colour: use ONLY theme tokens (bg-background, text-foreground, text-muted-foreground, bg-card,",
+    "   border-border, bg-primary, text-primary-foreground, bg-secondary, bg-muted, bg-accent).",
+    "   No raw palette classes (bg-white, text-gray-600, ...). No h-screen. Exactly ONE <h1> (the hero);",
+    "   the nav brand is a <span> or <div> with text-foreground.",
+    "6. Typography: hero <h1> text-4xl or larger; section headings text-2xl or larger; body text at",
+    "   least text-sm. Use generous vertical spacing between sections (py-16 or more).",
+    "",
+    "Exact bindings (use ONLY these):",
+    '- site: { name: string; status: "loading" | "ready" | "error"; error: string | null; reload: () => void;',
+    "    dishes: ConveyorDish[]; detail: DetailItem | null; inspect: (dish: ConveyorDish) => void;",
+    "    closeDetail: () => void; detailAction: { label: string; onActivate: (item: DetailItem) => void };",
+    "    ordered: number; goToMenu: () => void; links: SiteLink[]; menuOpen: boolean; toggleMenu: () => void }",
+    "- SiteLink: { label: string; href: string }",
+    "- ctaElement / menuElement / detailElement: React.ReactNode (already built - just place them)",
+    "",
+    "Exact component prop types (use ONLY these):",
+    "- Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter (divs; HTML div attributes only)",
+    '- Button: variant "default"|"destructive"|"outline"|"secondary"|"ghost"|"link"; size "default"|"sm"|"lg"|"icon"; onClick; disabled; type',
+    '- Badge: variant "default"|"secondary"|"destructive"|"outline"',
+    "- Separator: className, orientation",
+    "- Skeleton: className only",
+    '- Alert: variant "default"|"destructive"; AlertTitle; AlertDescription',
+    "- Link: to: string; className",
+    "",
+    "Use Tailwind utility classes for everything else. Keep one coherent palette, a clear hierarchy and",
+    "a professional finish on desktop and mobile. Return the five labelled blocks only.",
+  ].join("\n");
+}
+
+const MEDIA_ALLOWED = /\/media\/[a-z0-9-]+\.(svg|png|jpe?g|webp)/gi;
+
+/** M2 static checks: the four fixes, made enforceable before compiling. */
+export function designViolationsM2(slots, webRoot) {
+  const problems = designViolationsF(slots);
+  const all = M1C_SLOTS.map((s) => slots[s] ?? "").join("\n");
+
+  // Fix 1: the centred, padded container must be used in the sections.
+  const shellCount = M1C_SLOTS.filter((s) => (slots[s] ?? "").includes("container-shell")).length;
+  if (shellCount < 4) problems.push(`only ${shellCount}/5 sections use the container-shell layout container`);
+
+  // Fix 2: a desktop link row AND a separate mobile panel.
+  const nav = slots.NAV ?? "";
+  if (!/\bmd:(flex|grid|block)\b/.test(nav)) problems.push("NAV has no desktop link row (md:flex/grid/block)");
+  if (!nav.includes("menuOpen")) problems.push("NAV has no mobile panel driven by site.menuOpen");
+
+  // Fix 3: the hero must be a bg-primary band so the inverse CTA contrasts with it.
+  if (!(slots.HERO ?? "").includes("bg-primary")) problems.push("HERO is not a bg-primary band (inverse CTA would not contrast)");
+
+  // Fix 4: imagery must be local and must exist.
+  for (const match of all.matchAll(/https?:\/\/[^\s"')]+/g)) problems.push(`external URL in markup: ${match[0].slice(0, 40)}`);
+  if (webRoot) {
+    for (const match of all.matchAll(MEDIA_ALLOWED)) {
+      const asset = match[0];
+      if (!existsSync(join(webRoot, "public", asset.replace(/^\//, "")))) problems.push(`referenced media does not exist: ${asset}`);
+    }
+  }
+  if (/<img\b(?![^>]*\balt=)/.test(all)) problems.push("an <img> is missing an alt attribute");
   return problems;
 }
 
