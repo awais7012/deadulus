@@ -7,33 +7,33 @@
  "endpoint": "http://127.0.0.1:11434/api/generate",
  "payload": {
   "model": "qwen2.5-coder:7b",
-  "prompt": "<|im_start|>system\nAnswer using only the information provided. If the information is not available, say so explicitly. Be concise.\n<|im_end|>\n<|im_start|>user\nIn the verified Glassy Dashboard v1.1.0 data binding, which metrics must remain explicitly unsupported? Name them exactly.\n\nRetrieved knowledge:\n[K-SNEAKER-BIND] \n\n[K-DASH-DATA] \n<|im_end|>\n<|im_start|>assistant\n",
+  "prompt": "<|im_start|>system\nAnswer using only the information provided. If the information is not available, say so explicitly. Be concise.\n<|im_end|>\n<|im_start|>user\nList every metric that the verified Glassy Dashboard v1.1.0 data binding marks as unsupported. Output only the list, one per line.\n\nRetrieved knowledge:\n[K-DASH-DATA] \n\n[K-SNEAKER-BIND] \n<|im_end|>\n<|im_start|>assistant\n",
   "stream": false,
   "options": {
    "temperature": 0,
    "seed": 1,
-   "num_predict": 260,
+   "num_predict": 340,
    "num_ctx": 4096
   }
  },
  "prompt": {
   "system": "Answer using only the information provided. If the information is not available, say so explicitly. Be concise.",
-  "user": "In the verified Glassy Dashboard v1.1.0 data binding, which metrics must remain explicitly unsupported? Name them exactly.\n\nRetrieved knowledge:\n[K-SNEAKER-BIND] \n\n[K-DASH-DATA] ",
-  "chars": 371,
-  "approxTokens": 93
+  "user": "List every metric that the verified Glassy Dashboard v1.1.0 data binding marks as unsupported. Output only the list, one per line.\n\nRetrieved knowledge:\n[K-DASH-DATA] \n\n[K-SNEAKER-BIND] ",
+  "chars": 379,
+  "approxTokens": 95
  },
  "settings": {
   "temperature": 0,
   "seed": 1,
-  "num_predict": 260,
+  "num_predict": 340,
   "num_ctx": 4096
  },
  "context": {
   "source": [],
   "knowledge": [
    {
-    "id": "K-SNEAKER-BIND",
-    "title": "Bind one real catalogue row to a single-product hero without inventing variants",
+    "id": "K-DASH-DATA",
+    "title": "Give a visual block a typed data contract instead of rewriting it per domain",
     "body": "",
     "chars": 0,
     "approxTokens": 0,
@@ -41,8 +41,8 @@
     "missing": true
    },
    {
-    "id": "K-DASH-DATA",
-    "title": "Give a visual block a typed data contract instead of rewriting it per domain",
+    "id": "K-SNEAKER-BIND",
+    "title": "Bind one real catalogue row to a single-product hero without inventing variants",
     "body": "",
     "chars": 0,
     "approxTokens": 0,
@@ -54,18 +54,18 @@
   "knowledgeCount": 2
  },
  "response": {
-  "raw": "The metrics that must remain explicitly unsupported in the verified Glassy Dashboard v1.1.0 data binding are:\n\n1. K-SNEAKER-BIND\n2. K-DASH-DATA",
-  "chars": 143,
-  "approxTokens": 36,
+  "raw": "No unsupported metrics listed.",
+  "chars": 30,
+  "approxTokens": 8,
   "done_reason": "stop",
-  "eval_count": 40,
-  "prompt_eval_count": 108,
-  "total_duration_ns": 3731159958
+  "eval_count": 6,
+  "prompt_eval_count": 112,
+  "total_duration_ns": 705952084
  },
  "parsed": null,
  "timing": {
-  "startedAt": "2026-11-23T19:45:20.701Z",
-  "milliseconds": 3744
+  "startedAt": "2026-11-23T19:46:51.920Z",
+  "milliseconds": 711
  },
  "error": null,
  "status": "ok"

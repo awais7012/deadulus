@@ -10,7 +10,7 @@ const PAIR_PATTERN = /\b(api[_-]?key|token|secret|password)\b\s*[=:]\s*["']?[^\s
 export const redact = (text) => String(text ?? "")
   .replace(KEY_PATTERN, "<redacted>")
   .replace(PAIR_PATTERN, (match, key) => `${key}=<redacted>`);
-export export const approxTokens = (text) => Math.ceil(String(text ?? "").length / 4);
+export const approxTokens = (text) => Math.ceil(String(text ?? "").length / 4);
 
 export function createTrace(dir) {
   mkdirSync(join(dir, "calls"), { recursive: true });

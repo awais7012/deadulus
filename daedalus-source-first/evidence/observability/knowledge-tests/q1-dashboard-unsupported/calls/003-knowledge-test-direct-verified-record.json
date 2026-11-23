@@ -7,25 +7,25 @@
  "endpoint": "http://127.0.0.1:11434/api/generate",
  "payload": {
   "model": "qwen2.5-coder:7b",
-  "prompt": "<|im_start|>system\nAnswer using only the information provided. If the information is not available, say so explicitly. Be concise.\n<|im_end|>\n<|im_start|>user\nIn the verified Glassy Dashboard v1.1.0 data binding, which metrics must remain explicitly unsupported? Name them exactly.\n\nVerified record K-DASH-DATA:\nGive a visual block a typed data contract instead of rewriting it per domain\nA verified visual component must serve several domains without forking its source.\nThe block only shows its demo numbers, or forks are made per application.\nData, labels and panel titles live as module constants inside the presentation component.\nGrep the canonical for module-level data constants and for literals rendered outside props.\nAdd an optional data prop; default to the sample as data (parity); map API rows in the controller; render explicit unavailable/empty states and export exactly the displayed values.\nconst source = data ?? SAMPLE_DATA; <Metric supported={metric.supported !== false} ... />\nSample path 11/11 Chromium checks unchanged; live path 17/17 against /api/metrics, /api/products and /api/records, with unsupported metrics showing an em dash.\n<|im_end|>\n<|im_start|>assistant\n",
+  "prompt": "<|im_start|>system\nAnswer using only the information provided. If the information is not available, say so explicitly. Be concise.\n<|im_end|>\n<|im_start|>user\nList every metric that the verified Glassy Dashboard v1.1.0 data binding marks as unsupported. Output only the list, one per line.\n\nVerified record K-DASH-DATA:\nGive a visual block a typed data contract instead of rewriting it per domain\nA verified visual component must serve several domains without forking its source.\nThe block only shows its demo numbers, or forks are made per application.\nData, labels and panel titles live as module constants inside the presentation component.\nGrep the canonical for module-level data constants and for literals rendered outside props.\nAdd an optional data prop; default to the sample as data (parity); map API rows in the controller; render explicit unavailable/empty states and export exactly the displayed values.\nconst source = data ?? SAMPLE_DATA; <Metric supported={metric.supported !== false} ... />\nSample path 11/11 Chromium checks unchanged; live path 17/17 against /api/metrics, /api/products and /api/records, with unsupported metrics showing an em dash.\n<|im_end|>\n<|im_start|>assistant\n",
   "stream": false,
   "options": {
    "temperature": 0,
    "seed": 1,
-   "num_predict": 260,
+   "num_predict": 340,
    "num_ctx": 4096
   }
  },
  "prompt": {
   "system": "Answer using only the information provided. If the information is not available, say so explicitly. Be concise.",
-  "user": "In the verified Glassy Dashboard v1.1.0 data binding, which metrics must remain explicitly unsupported? Name them exactly.\n\nVerified record K-DASH-DATA:\nGive a visual block a typed data contract instead of rewriting it per domain\nA verified visual component must serve several domains without forking its source.\nThe block only shows its demo numbers, or forks are made per application.\nData, labels and panel titles live as module constants inside the presentation component.\nGrep the canonical for module-level data constants and for literals rendered outside props.\nAdd an optional data prop; default to the sample as data (parity); map API rows in the controller; render explicit unavailable/empty states and export exactly the displayed values.\nconst source = data ?? SAMPLE_DATA; <Metric supported={metric.supported !== false} ... />\nSample path 11/11 Chromium checks unchanged; live path 17/17 against /api/metrics, /api/products and /api/records, with unsupported metrics showing an em dash.",
-  "chars": 1192,
-  "approxTokens": 298
+  "user": "List every metric that the verified Glassy Dashboard v1.1.0 data binding marks as unsupported. Output only the list, one per line.\n\nVerified record K-DASH-DATA:\nGive a visual block a typed data contract instead of rewriting it per domain\nA verified visual component must serve several domains without forking its source.\nThe block only shows its demo numbers, or forks are made per application.\nData, labels and panel titles live as module constants inside the presentation component.\nGrep the canonical for module-level data constants and for literals rendered outside props.\nAdd an optional data prop; default to the sample as data (parity); map API rows in the controller; render explicit unavailable/empty states and export exactly the displayed values.\nconst source = data ?? SAMPLE_DATA; <Metric supported={metric.supported !== false} ... />\nSample path 11/11 Chromium checks unchanged; live path 17/17 against /api/metrics, /api/products and /api/records, with unsupported metrics showing an em dash.",
+  "chars": 1200,
+  "approxTokens": 300
  },
  "settings": {
   "temperature": 0,
   "seed": 1,
-  "num_predict": 260,
+  "num_predict": 340,
   "num_ctx": 4096
  },
  "context": {
@@ -45,18 +45,18 @@
   "knowledgeCount": 1
  },
  "response": {
-  "raw": "The metrics that must remain explicitly unsupported in the verified Glassy Dashboard v1.1.0 data binding are:\n\n- Unsupported metrics will show an em dash.",
-  "chars": 154,
-  "approxTokens": 39,
+  "raw": "- Unsupported metric 1\n- Unsupported metric 2\n- Unsupported metric 3\n- Unsupported metric 4\n- Unsupported metric 5",
+  "chars": 114,
+  "approxTokens": 29,
   "done_reason": "stop",
-  "eval_count": 33,
-  "prompt_eval_count": 270,
-  "total_duration_ns": 4293581167
+  "eval_count": 30,
+  "prompt_eval_count": 274,
+  "total_duration_ns": 3988420541
  },
  "parsed": null,
  "timing": {
-  "startedAt": "2026-11-23T19:45:24.445Z",
-  "milliseconds": 4300
+  "startedAt": "2026-11-23T19:46:52.633Z",
+  "milliseconds": 3993
  },
  "error": null,
  "status": "ok"

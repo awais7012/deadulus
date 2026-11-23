@@ -1,7 +1,7 @@
 {
  "model": "qwen2.5-coder:7b",
  "settings": {
-  "numPredict": 260,
+  "numPredict": 340,
   "temperature": 0,
   "seed": 1,
   "numCtx": 4096
@@ -12,15 +12,15 @@
    "record": "K-DASH-DATA",
    "condition": "no-knowledge",
    "callId": "call-001-knowledge-test-no-knowledge",
-   "answer": "The metrics that must remain explicitly unsupported in the verified Glassy Dashboard v1.1.0 data binding are:\n\n1. CPU Usage\n2. Memory Usage\n3. Disk I/O\n4. Network Traffic",
+   "answer": "No unsupported metrics are listed for Glassy Dashboard v1.1.0 data binding.",
    "grade": {
     "hits": [],
     "score": 0,
     "pass": false
    },
    "retrievedIds": [
-    "K-SNEAKER-BIND",
-    "K-DASH-DATA"
+    "K-DASH-DATA",
+    "K-SNEAKER-BIND"
    ]
   },
   {
@@ -28,15 +28,15 @@
    "record": "K-DASH-DATA",
    "condition": "retrieval",
    "callId": "call-002-knowledge-test-retrieval",
-   "answer": "The metrics that must remain explicitly unsupported in the verified Glassy Dashboard v1.1.0 data binding are:\n\n1. K-SNEAKER-BIND\n2. K-DASH-DATA",
+   "answer": "No unsupported metrics listed.",
    "grade": {
     "hits": [],
     "score": 0,
     "pass": false
    },
    "retrievedIds": [
-    "K-SNEAKER-BIND",
-    "K-DASH-DATA"
+    "K-DASH-DATA",
+    "K-SNEAKER-BIND"
    ]
   },
   {
@@ -44,15 +44,15 @@
    "record": "K-DASH-DATA",
    "condition": "direct-verified-record",
    "callId": "call-003-knowledge-test-direct-verified-record",
-   "answer": "The metrics that must remain explicitly unsupported in the verified Glassy Dashboard v1.1.0 data binding are:\n\n- Unsupported metrics will show an em dash.",
+   "answer": "- Unsupported metric 1\n- Unsupported metric 2\n- Unsupported metric 3\n- Unsupported metric 4\n- Unsupported metric 5",
    "grade": {
     "hits": [],
     "score": 0,
     "pass": false
    },
    "retrievedIds": [
-    "K-SNEAKER-BIND",
-    "K-DASH-DATA"
+    "K-DASH-DATA",
+    "K-SNEAKER-BIND"
    ]
   },
   {
@@ -60,14 +60,14 @@
    "record": "K-SNEAKER-GATE",
    "condition": "no-knowledge",
    "callId": "call-001-knowledge-test-no-knowledge",
-   "answer": "The verified Sneaker Product Hero accepts catalogue rows that meet specific criteria, such as being relevant to sneakers. If a row is rejected, the component associated with that row is not included in the hero. For a non-footwear product to use the hero, it must first be converted to a footwear product.",
+   "answer": "No specific rule or requirement is provided in the given information.",
    "grade": {
     "groups": [
-     true,
-     true,
+     false,
+     false,
      false
     ],
-    "score": 0.6666666666666666,
+    "score": 0,
     "pass": false
    },
    "retrievedIds": [
@@ -80,14 +80,14 @@
    "record": "K-SNEAKER-GATE",
    "condition": "retrieval",
    "callId": "call-002-knowledge-test-retrieval",
-   "answer": "The verified Sneaker Product Hero accepts catalogue rows that meet specific criteria outlined in the [K-SNEAKER-GATE] document. If a row is rejected, the component is not included in the hero. For a non-footwear product to use the hero, it must first be approved through the [K-SOURCE-ARTIFACT] process.",
+   "answer": "The exact rule for rendering a catalogue row by the Sneaker Product Hero is not specified in the provided information.",
    "grade": {
     "groups": [
      true,
-     true,
+     false,
      false
     ],
-    "score": 0.6666666666666666,
+    "score": 0.3333333333333333,
     "pass": false
    },
    "retrievedIds": [
@@ -100,7 +100,7 @@
    "record": "K-SNEAKER-GATE",
    "condition": "direct-verified-record",
    "callId": "call-003-knowledge-test-direct-verified-record",
-   "answer": "The verified Sneaker Product Hero accepts catalogue rows that are compatible with its domain assumptions, which include footwear sizes and colourways. If a row is rejected, the component records the unsuitableFor and dataCompatibility in the release metadata and renders a rejection state without mounting the component. A non-footwear product needs to be verified as compatible with the Sneaker Hero's domain assumptions before it can be used.",
+   "answer": "The rule that decides whether a catalogue row may be rendered by the Sneaker Product Hero is based on the product's compatibility with the component's domain assumptions. A non-compliant product must have domain assumptions that do not match the component's requirements before the hero can be used. The component's domain assumptions are listed in the registry, and each candidate row is tested against a category pattern before mounting. If a product is incompatible, the binding adapter returns a rejection with a reason, and the hero is not rendered. The rejection state is recorded in the release metadata.",
    "grade": {
     "groups": [
      true,

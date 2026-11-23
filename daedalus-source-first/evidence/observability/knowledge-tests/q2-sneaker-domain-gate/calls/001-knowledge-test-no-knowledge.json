@@ -7,25 +7,25 @@
  "endpoint": "http://127.0.0.1:11434/api/generate",
  "payload": {
   "model": "qwen2.5-coder:7b",
-  "prompt": "<|im_start|>system\nAnswer using only the information provided. If the information is not available, say so explicitly. Be concise.\n<|im_end|>\n<|im_start|>user\nFor the verified Sneaker Product Hero, which catalogue rows does it accept, what happens to the component when a row is rejected, and what does a non-footwear product need before the hero can be used?\n<|im_end|>\n<|im_start|>assistant\n",
+  "prompt": "<|im_start|>system\nAnswer using only the information provided. If the information is not available, say so explicitly. Be concise.\n<|im_end|>\n<|im_start|>user\nAccording to the verified record, what exact rule decides whether a catalogue row may be rendered by the Sneaker Product Hero, and what must a non-compliant product have before the hero can be used?\n\nNo reference material is provided.\n<|im_end|>\n<|im_start|>assistant\n",
   "stream": false,
   "options": {
    "temperature": 0,
    "seed": 1,
-   "num_predict": 260,
+   "num_predict": 340,
    "num_ctx": 4096
   }
  },
  "prompt": {
   "system": "Answer using only the information provided. If the information is not available, say so explicitly. Be concise.",
-  "user": "For the verified Sneaker Product Hero, which catalogue rows does it accept, what happens to the component when a row is rejected, and what does a non-footwear product need before the hero can be used?",
-  "chars": 393,
-  "approxTokens": 99
+  "user": "According to the verified record, what exact rule decides whether a catalogue row may be rendered by the Sneaker Product Hero, and what must a non-compliant product have before the hero can be used?\n\nNo reference material is provided.",
+  "chars": 427,
+  "approxTokens": 107
  },
  "settings": {
   "temperature": 0,
   "seed": 1,
-  "num_predict": 260,
+  "num_predict": 340,
   "num_ctx": 4096
  },
  "context": {
@@ -35,18 +35,18 @@
   "knowledgeCount": 0
  },
  "response": {
-  "raw": "The verified Sneaker Product Hero accepts catalogue rows that meet specific criteria, such as being relevant to sneakers. If a row is rejected, the component associated with that row is not included in the hero. For a non-footwear product to use the hero, it must first be converted to a footwear product.",
-  "chars": 305,
-  "approxTokens": 77,
+  "raw": "No specific rule or requirement is provided in the given information.",
+  "chars": 69,
+  "approxTokens": 18,
   "done_reason": "stop",
-  "eval_count": 62,
-  "prompt_eval_count": 105,
-  "total_duration_ns": 5710555292
+  "eval_count": 13,
+  "prompt_eval_count": 109,
+  "total_duration_ns": 1534756625
  },
  "parsed": null,
  "timing": {
-  "startedAt": "2026-11-23T19:45:28.979Z",
-  "milliseconds": 5716
+  "startedAt": "2026-11-23T19:46:56.736Z",
+  "milliseconds": 1539
  },
  "error": null,
  "status": "ok"
