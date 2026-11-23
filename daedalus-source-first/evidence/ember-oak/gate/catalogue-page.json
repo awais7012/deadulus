@@ -1,0 +1,67 @@
+{
+  "query": "coffee product catalogue page with listing grid and filters",
+  "domain": "commerce",
+  "capability": "catalogue-page",
+  "status": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+  "reviewed": 300,
+  "results": [
+    {
+      "score": 19,
+      "evidence_patterns": [
+        "filter|sort|category|\\.map\\(",
+        "product|price|cart",
+        "image|img|picture"
+      ],
+      "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features-2.tsx",
+      "source_sha256": "58cd60ad7717e0e8230b1be77259594c1187a76cea75215f3030bdfbf5102d0d",
+      "exports_observed": [
+        "ProductFeatures2"
+      ],
+      "domain_assessment": "compatible_candidate_needs_verification",
+      "usage_permission": "RESEARCH_INDEX_ONLY",
+      "runtime_verified": false,
+      "id": "65083bb66ddd94c39cd9",
+      "provider": "tailark",
+      "relative_path": "registry/bases/base/dusk/pages/landing/one/sections/product-features-2.tsx",
+      "source_repo": "https://github.com/tailark/blocks.git",
+      "license_recorded": "MIT",
+      "observed_index_kind": "page-section",
+      "indexed_verified": false
+    },
+    {
+      "score": 19,
+      "evidence_patterns": [
+        "filter|sort|category|\\.map\\(",
+        "product|price|cart",
+        "image|img|picture"
+      ],
+      "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/tailark/registry/bases/radix/dusk/pages/landing/one/sections/product-features-2.tsx",
+      "source_sha256": "2e9c8d8d53c695ef8362aa5366fc68e8b28f33ede1ff8a8404d48d02592f5ae1",
+      "exports_observed": [
+        "ProductFeatures2"
+      ],
+      "domain_assessment": "compatible_candidate_needs_verification",
+      "usage_permission": "RESEARCH_INDEX_ONLY",
+      "runtime_verified": false,
+      "id": "7f357a09bea150261232",
+      "provider": "tailark",
+      "relative_path": "registry/bases/radix/dusk/pages/landing/one/sections/product-features-2.tsx",
+      "source_repo": "https://github.com/tailark/blocks.git",
+      "license_recorded": "MIT",
+      "observed_index_kind": "page-section",
+      "indexed_verified": false
+    }
+  ],
+  "rejection_counts": {
+    "REJECT_INSUFFICIENT_SOURCE_EVIDENCE": 155,
+    "REJECT_DOCUMENTATION_OR_PREVIEW": 66,
+    "REJECT_WRONG_COMPOSITION_ROLE": 77
+  },
+  "requirements_for_installation": [
+    "license and asset rights",
+    "dependency closure",
+    "isolated build and browser verification",
+    "visual and domain fidelity"
+  ],
+  "warning": "Positive results are source-evidenced candidates, NOT production-verified components. Source naming heuristics can miss valid candidates; NO_MATCH means no candidate passed this bounded review."
+}
