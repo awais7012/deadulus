@@ -1,0 +1,311 @@
+<|im_start|>system
+You are the planning stage of a source-first website generator. You must decide, per capability, whether to REUSE an indexed component source, ADAPT one, or declare NO_MATCH and request bounded custom React. Never propose recreating a component that exists. Reply with ONE compact JSON object, no prose.
+<|im_end|>
+<|im_start|>user
+USER REQUEST:
+Build a premium specialty coffee e-commerce website called Ember & Oak. Elegant and visually impressive, warm espresso-brown, cream and muted-gold aesthetic. Include a beautiful coffee-themed hero, navigation, a featured coffee collection, product cards, a brand-story section, brewing-method information, a newsletter section and a professional footer. Include a separate coffee catalogue page with product details and filtering. Product information can use clearly identified sample data. Use appropriate photography, beautiful typography, responsive layouts and subtle animations. It should look like a premium specialty coffee brand, not a generic SaaS dashboard. Build it using React.
+
+INDEXED CANDIDATES per capability (retrieved from a local corpus of MIT/Apache React sources; higher score = lexically closer):
+{
+ "complete landing page layout": {
+  "status": "MATCH",
+  "candidates": [
+   {
+    "provider": "magic-ui",
+    "path": "magic-ui/apps/www/app/(marketing)/page.tsx",
+    "role": "page-section",
+    "score": 10.84
+   },
+   {
+    "provider": "smooth-ui",
+    "path": "smooth-ui/apps/docs/app/(home)/page.tsx",
+    "role": "page-section",
+    "score": 7.89
+   },
+   {
+    "provider": "kokonut-ui",
+    "path": "kokonut-ui/components/layout/footer.tsx",
+    "role": "page-section",
+    "score": 7.67
+   },
+   {
+    "provider": "magic-ui",
+    "path": "magic-ui/apps/www/app/(marketing)/showcase/page.tsx",
+    "role": "page-section",
+    "score": 7.2
+   }
+  ]
+ },
+ "navigation / header": {
+  "status": "MATCH",
+  "candidates": [
+   {
+    "provider": "smooth-ui",
+    "path": "smooth-ui/apps/docs/components/landing/components-slideshow.tsx",
+    "role": "page-section",
+    "score": 8.28
+   },
+   {
+    "provider": "kibo-ui",
+    "path": "kibo-ui/packages/patterns/navigation-menu/features/navigation-menu-features-1.tsx",
+    "role": "page-section",
+    "score": 7.53
+   },
+   {
+    "provider": "kibo-ui",
+    "path": "kibo-ui/packages/patterns/navigation-menu/features/navigation-menu-features-2.tsx",
+    "role": "page-section",
+    "score": 7.53
+   },
+   {
+    "provider": "kibo-ui",
+    "path": "kibo-ui/packages/patterns/navigation-menu/features/navigation-menu-features-5.tsx",
+    "role": "page-section",
+    "score": 7.47
+   }
+  ]
+ },
+ "hero section": {
+  "status": "MATCH",
+  "candidates": [
+   {
+    "provider": "smooth-ui",
+    "path": "smooth-ui/apps/docs/app/(home)/page.tsx",
+    "role": "page-section",
+    "score": 8.47
+   },
+   {
+    "provider": "smooth-ui",
+    "path": "smooth-ui/apps/docs/components/landing/components-slideshow.tsx",
+    "role": "page-section",
+    "score": 8.28
+   },
+   {
+    "provider": "smooth-ui",
+    "path": "smooth-ui/apps/docs/components/illustrations/section-drawings.tsx",
+    "role": "page-section",
+    "score": 5.48
+   },
+   {
+    "provider": "origin-ui",
+    "path": "origin-ui/components/footer.tsx",
+    "role": "page-section",
+    "score": 5.08
+   }
+  ]
+ },
+ "product cards / collection grid": {
+  "status": "MATCH",
+  "candidates": [
+   {
+    "provider": "smooth-ui",
+    "path": "smooth-ui/apps/docs/components/landing/components-slideshow.tsx",
+    "role": "page-section",
+    "score": 8.28
+   },
+   {
+    "provider": "shadcn-ui",
+    "path": "shadcn-ui/apps/v4/app/(app)/(root)/page.tsx",
+    "role": "page-section",
+    "score": 5.46
+   },
+   {
+    "provider": "origin-ui",
+    "path": "origin-ui/components/footer.tsx",
+    "role": "page-section",
+    "score": 5.08
+   },
+   {
+    "provider": "tailark",
+    "path": "tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features-2.tsx",
+    "role": "page-section",
+    "score": 5.08
+   }
+  ]
+ },
+ "image gallery / showcase": {
+  "status": "MATCH",
+  "candidates": [
+   {
+    "provider": "magic-ui",
+    "path": "magic-ui/apps/www/app/(marketing)/showcase/page.tsx",
+    "role": "page-section",
+    "score": 8.61
+   },
+   {
+    "provider": "magic-ui",
+    "path": "magic-ui/apps/www/components/sections/showcase.tsx",
+    "role": "page-section",
+    "score": 7.98
+   },
+   {
+    "provider": "smooth-ui",
+    "path": "smooth-ui/apps/docs/components/gallery/gallery-page.tsx",
+    "role": "page-section",
+    "score": 7.79
+   },
+   {
+    "provider": "smooth-ui",
+    "path": "smooth-ui/apps/docs/components/gallery/primitives-gallery-page.tsx",
+    "role": "page-section",
+    "score": 7.79
+   }
+  ]
+ },
+ "story / editorial section": {
+  "status": "MATCH",
+  "candidates": [
+   {
+    "provider": "smooth-ui",
+    "path": "smooth-ui/apps/docs/components/landing/components-slideshow.tsx",
+    "role": "page-section",
+    "score": 8.28
+   },
+   {
+    "provider": "cult-ui",
+    "path": "cult-ui/apps/www/components/landing/background-texture-client.tsx",
+    "role": "page-section",
+    "score": 7.3
+   },
+   {
+    "provider": "cult-ui",
+    "path": "cult-ui/apps/www/components/landing/bg-image-texture.tsx",
+    "role": "page-section",
+    "score": 7.22
+   },
+   {
+    "provider": "smooth-ui",
+    "path": "smooth-ui/apps/docs/app/(home)/page.tsx",
+    "role": "page-section",
+    "score": 6.73
+   }
+  ]
+ },
+ "filters / controls": {
+  "status": "MATCH",
+  "candidates": [
+   {
+    "provider": "cult-ui",
+    "path": "cult-ui/apps/www/components/ai-elements/controls.tsx",
+    "role": "widget",
+    "score": 13.06
+   },
+   {
+    "provider": "kibo-ui",
+    "path": "kibo-ui/apps/docs/examples/list.tsx",
+    "role": "widget",
+    "score": 9.66
+   },
+   {
+    "provider": "fancy-components",
+    "path": "fancy-components/src/fancy/components/filter/gooey-svg-filter.tsx",
+    "role": "widget",
+    "score": 9.54
+   },
+   {
+    "provider": "fancy-components",
+    "path": "fancy-components/src/fancy/components/filter/pixelate-svg-filter.tsx",
+    "role": "widget",
+    "score": 9.38
+   }
+  ]
+ },
+ "newsletter signup": {
+  "status": "MATCH",
+  "candidates": [
+   {
+    "provider": "smooth-ui",
+    "path": "smooth-ui/apps/docs/app/(home)/page.tsx",
+    "role": "page-section",
+    "score": 6.73
+   },
+   {
+    "provider": "smooth-ui",
+    "path": "smooth-ui/apps/docs/components/illustrations/section-drawings.tsx",
+    "role": "page-section",
+    "score": 5.48
+   },
+   {
+    "provider": "shadcn-ui",
+    "path": "shadcn-ui/apps/v4/registry/new-york-v4/blocks/signup-01/components/signup-form.tsx",
+    "role": "page-section",
+    "score": 4.12
+   },
+   {
+    "provider": "shadcn-ui",
+    "path": "shadcn-ui/apps/v4/registry/bases/aria/blocks/signup-01/components/signup-form.tsx",
+    "role": "page-section",
+    "score": 3.94
+   }
+  ]
+ },
+ "footer": {
+  "status": "MATCH",
+  "candidates": [
+   {
+    "provider": "cult-ui",
+    "path": "cult-ui/apps/www/components/landing/footer.tsx",
+    "role": "page-section",
+    "score": 11.84
+   },
+   {
+    "provider": "kokonut-ui",
+    "path": "kokonut-ui/components/landing/header.tsx",
+    "role": "page-section",
+    "score": 10.01
+   },
+   {
+    "provider": "smooth-ui",
+    "path": "smooth-ui/apps/docs/components/landing/components-slideshow.tsx",
+    "role": "page-section",
+    "score": 9.24
+   },
+   {
+    "provider": "cult-ui",
+    "path": "cult-ui/apps/www/components/landing/home-hero.tsx",
+    "role": "page-section",
+    "score": 8.29
+   }
+  ]
+ },
+ "catalogue page with details": {
+  "status": "MATCH",
+  "candidates": [
+   {
+    "provider": "shadcn-ui",
+    "path": "shadcn-ui/apps/v4/app/(view)/preview/layout.tsx",
+    "role": "app-shell",
+    "score": 9.56
+   },
+   {
+    "provider": "shadcn-ui",
+    "path": "shadcn-ui/apps/v4/app/(view)/preview/typeset/layout.tsx",
+    "role": "app-shell",
+    "score": 5.26
+   },
+   {
+    "provider": "shadcn-ui",
+    "path": "shadcn-ui/apps/v4/registry/new-york-v4/blocks/sidebar-13/page.tsx",
+    "role": "app-shell",
+    "score": 3.17
+   },
+   {
+    "provider": "shadcn-ui",
+    "path": "shadcn-ui/apps/v4/registry/bases/aria/blocks/sidebar-13/page.tsx",
+    "role": "app-shell",
+    "score": 3.12
+   }
+  ]
+ }
+}
+
+Decide for the coffee brand. Return JSON with exactly these keys:
+1. "capability_decisions": array of {"capability", "decision":"REUSE"|"ADAPT"|"NO_MATCH", "source_provider", "source_path", "reason"} — one per capability above. Be strict: choose NO_MATCH when the candidate is semantically wrong for a coffee shop (for example a dashboard, a SaaS marketing page, an SVG image filter rather than a catalogue filter).
+2. "section_order": the homepage section order for Ember & Oak (array of short names).
+3. "brand": {"background_hex","surface_hex","primary_hex","accent_hex","text_hex","heading_font","body_font"} — warm espresso brown, cream, muted gold. Hex values only.
+4. "sample_products": 5 objects {"name","origin","roast_level","tasting_notes","price_gbp","tag"} — clearly sample data, no real brand names, no reviews, no stock counts.
+5. "catalogue_filters": array of 3-4 facets for the catalogue page.
+6. "custom_react_needed": array of short descriptions of components that must be written fresh (because no suitable indexed source exists).
+7. "rationale": 3 sentences maximum.
+<|im_end|>
+<|im_start|>assistant
