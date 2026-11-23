@@ -1,0 +1,251 @@
+{
+ "request": {
+  "query": "Reader Display product details Build a modern e commerce website for a clothing brand",
+  "capability": "story",
+  "domain": "commerce"
+ },
+ "gate": {
+  "status": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+  "reviewed": 56,
+  "rejection_counts": {
+   "REJECT_WRONG_COMPOSITION_ROLE": 38,
+   "REJECT_DOCUMENTATION_OR_PREVIEW": 6,
+   "REJECT_INSUFFICIENT_SOURCE_EVIDENCE": 8
+  },
+  "warning": "Positive results are source-evidenced candidates, NOT production-verified components. Source naming heuristics can miss valid candidates; NO_MATCH means no candidate passed this bounded review.",
+  "path": "/Users/apple/coding/fyp-research/daedalus_build_now/tools/suitability_gate.py",
+  "index": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/index/components.jsonl"
+ },
+ "wrapper": {
+  "exclusions": [
+   "/(^|\\/)(__tests__|tests?|e2e)(\\/|$)/i",
+   "/\\.(test|spec)\\.[cm]?[jt]sx?$/i",
+   "/(^|\\/)(stories|\\.storybook)(\\/|$)/i",
+   "/\\.mdx?$/i",
+   "/(^|\\/)apps\\/docs(\\/|$)/i",
+   "/(^|\\/)(docs?|documentation)(\\/|$)/i",
+   "/(^|\\/)(examples?|demo|playground)(\\/|$)/i"
+  ],
+  "dropped": 0
+ },
+ "candidates": [
+  {
+   "id": "65083bb66ddd94c39cd9",
+   "provider": "tailark",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features-2.tsx",
+   "source_sha256": "58cd60ad7717e0e8230b1be77259594c1187a76cea75215f3030bdfbf5102d0d",
+   "gate_score": 15,
+   "gate_evidence": [
+    "<(?:section|article|main)\\b",
+    "<(?:h1|h2|h3)\\b|heading|title"
+   ],
+   "exports_observed": [
+    "ProductFeatures2"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "section": 1
+    },
+    "external": [
+     "lucide-react@^0.475.0",
+     "react@^19.2.6"
+    ],
+    "unpinned": [],
+    "assets": [
+     "/payments.png"
+    ],
+    "frameworkBlockers": [
+     "next (next/image)"
+    ],
+    "unresolved": [
+     "registry/bases/base/dusk/pages/landing/one/sections/product-features-2.tsx -> @/registry/bases/base/dusk/ui/button"
+    ],
+    "licenseFile": null
+   },
+   "telemetry": {
+    "requested_capability": "story",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "017b54df62bdd4b902dd",
+   "provider": "tailark",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features.tsx",
+   "source_sha256": "221660c87622641049f79088f394a60b024d82c9fb96cebed66a6212fc723c98",
+   "gate_score": 15,
+   "gate_evidence": [
+    "<(?:section|article|main)\\b",
+    "<(?:h1|h2|h3)\\b|heading|title"
+   ],
+   "exports_observed": [
+    "ProductFeatures"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "section": 1
+    },
+    "external": [
+     "lucide-react@^0.475.0"
+    ],
+    "unpinned": [],
+    "assets": [
+     "/mail-back.png",
+     "/mail-upper.png"
+    ],
+    "frameworkBlockers": [
+     "next (next/image)"
+    ],
+    "unresolved": [],
+    "licenseFile": null
+   },
+   "telemetry": {
+    "requested_capability": "story",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "7f357a09bea150261232",
+   "provider": "tailark",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/tailark/registry/bases/radix/dusk/pages/landing/one/sections/product-features-2.tsx",
+   "source_sha256": "2e9c8d8d53c695ef8362aa5366fc68e8b28f33ede1ff8a8404d48d02592f5ae1",
+   "gate_score": 15,
+   "gate_evidence": [
+    "<(?:section|article|main)\\b",
+    "<(?:h1|h2|h3)\\b|heading|title"
+   ],
+   "exports_observed": [
+    "ProductFeatures2"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "section": 1
+    },
+    "external": [
+     "lucide-react@^0.475.0",
+     "react@^19.2.6"
+    ],
+    "unpinned": [],
+    "assets": [
+     "/payments.png"
+    ],
+    "frameworkBlockers": [
+     "next (next/image)"
+    ],
+    "unresolved": [
+     "registry/bases/radix/dusk/pages/landing/one/sections/product-features-2.tsx -> @/registry/bases/radix/dusk/ui/button"
+    ],
+    "licenseFile": null
+   },
+   "telemetry": {
+    "requested_capability": "story",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "df03fe036fbec49c095b",
+   "provider": "tailark",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/tailark/registry/bases/radix/dusk/pages/landing/one/sections/product-features.tsx",
+   "source_sha256": "221660c87622641049f79088f394a60b024d82c9fb96cebed66a6212fc723c98",
+   "gate_score": 15,
+   "gate_evidence": [
+    "<(?:section|article|main)\\b",
+    "<(?:h1|h2|h3)\\b|heading|title"
+   ],
+   "exports_observed": [
+    "ProductFeatures"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "section": 1
+    },
+    "external": [
+     "lucide-react@^0.475.0"
+    ],
+    "unpinned": [],
+    "assets": [
+     "/mail-back.png",
+     "/mail-upper.png"
+    ],
+    "frameworkBlockers": [
+     "next (next/image)"
+    ],
+    "unresolved": [],
+    "licenseFile": null
+   },
+   "telemetry": {
+    "requested_capability": "story",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  }
+ ],
+ "rejected": [],
+ "rejected_summary": {
+  "REJECT_WRONG_COMPOSITION_ROLE": 38,
+  "REJECT_DOCUMENTATION_OR_PREVIEW": 6,
+  "REJECT_INSUFFICIENT_SOURCE_EVIDENCE": 8
+ },
+ "guarantees": {
+  "noNetwork": true,
+  "noModelCall": true,
+  "corpusReadOnly": true,
+  "notVerified": "Accepted candidates are source-evidenced only; installation requires closure, licence, asset and browser verification."
+ },
+ "telemetry_contract": [
+  "requested capability",
+  "rejection reason",
+  "source hash",
+  "exports",
+  "source evidence",
+  "model selection decision",
+  "accepted/rejected",
+  "final site region"
+ ]
+}

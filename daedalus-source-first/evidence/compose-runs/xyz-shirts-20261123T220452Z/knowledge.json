@@ -1,0 +1,50 @@
+[
+ {
+  "topic": "responsive article reading layout typography width",
+  "id": "K-RESP-001",
+  "title": "Layouts must not scroll horizontally at 375px",
+  "body": "Test every page at 375/768/1280. Common causes: a fixed-width grid, a wide nav row, or a non-wrapping flex line. Fix with responsive grid columns, wrapping navs and hidden low-priority badges. Verify: documentElement.scrollWidth <= innerWidth+1 at each width."
+ },
+ {
+  "topic": "responsive article reading layout typography width",
+  "id": "K-REACT-003",
+  "title": "Null access on first render (collection lookup before data loads)",
+  "body": "Symptom: 'Cannot read properties of null/undefined (reading map/find/filter)'. Cause: a collection lookup runs before the async result arrives. Fix: default to []/null and render a loading or empty state; never call .map on undefined."
+ },
+ {
+  "topic": "image aspect ratio responsive card layouts",
+  "id": "K-RESP-001",
+  "title": "Layouts must not scroll horizontally at 375px",
+  "body": "Test every page at 375/768/1280. Common causes: a fixed-width grid, a wide nav row, or a non-wrapping flex line. Fix with responsive grid columns, wrapping navs and hidden low-priority badges. Verify: documentElement.scrollWidth <= innerWidth+1 at each width."
+ },
+ {
+  "topic": "image aspect ratio responsive card layouts",
+  "id": "K-DETAIL-FOCUS",
+  "title": "Restore keyboard focus after a programmatic quick view",
+  "body": "Product detail is opened from an ordinary catalogue button outside a Radix trigger.\nEscape closes the panel but focus can land on the document.\nA controlled dialog has no registered trigger to receive focus on close.\nFocus a product card, press Enter, then Escape. Inspect document.activeElement.\nCapture the active opener at open autofocus and return focus to it on close if it is still connected.\nif (opener.current?.isConnected) { event.preventDefault(); opener.current.focus(); }\nChromium keyboard checks at 375, 768 and 1280 pixels."
+ },
+ {
+  "topic": "react router page routing links semantics",
+  "id": "K-CONFLICT-001",
+  "title": "Pin versions and keep one React instance",
+  "body": "Advanced blocks may demand peer ranges the foundation's bundler rejects (observed: framer-motion 12 with motion-dom under Vite 8/rolldown). Resolve by aligning the library version family, not by mixing copies of React. Verify: a clean install builds and only one react/react-dom resolves."
+ },
+ {
+  "topic": "react router page routing links semantics",
+  "id": "K-REACT-001",
+  "title": "Compose pages from verified blocks; do not regenerate foundations",
+  "body": "Prefer composing verified registry blocks and frozen primitives over writing new foundational code. Pattern: the page owns state, blocks are presentational, adapters map data. Example: <ProductCatalogue items status onAdd /> fed by useProductCatalogue(). Verify: the page builds and the block renders with live data."
+ },
+ {
+  "topic": "accessible navigation and focus",
+  "id": "K-DETAIL-FOCUS",
+  "title": "Restore keyboard focus after a programmatic quick view",
+  "body": "Product detail is opened from an ordinary catalogue button outside a Radix trigger.\nEscape closes the panel but focus can land on the document.\nA controlled dialog has no registered trigger to receive focus on close.\nFocus a product card, press Enter, then Escape. Inspect document.activeElement.\nCapture the active opener at open autofocus and return focus to it on close if it is still connected.\nif (opener.current?.isConnected) { event.preventDefault(); opener.current.focus(); }\nChromium keyboard checks at 375, 768 and 1280 pixels."
+ },
+ {
+  "topic": "accessible navigation and focus",
+  "id": "K-GSAP-SPLIT",
+  "title": "Load gsap and ScrollTrigger by dynamic import inside scroll-driven blocks",
+  "body": "An imported block needs gsap and a plugin such as ScrollTrigger.\nA block either adds tens of KB to the entry chunk or renders before its plugin is registered and mis-measures.\nA static import loads the runtime for every visitor and can run before the plugin registers.\nInspect the build output for a separate gsap chunk; log the ready flag before creating triggers.\nawait Promise.all([import('gsap'), import('gsap/ScrollTrigger')]), register the plugin, then set an animationReady state that gates the effects.\nPromise.all([import(\"gsap\"), import(\"gsap/ScrollTrigger\")]).then(([g, s]) => { g.gsap.reg"
+ }
+]

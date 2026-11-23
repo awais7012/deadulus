@@ -1,0 +1,16 @@
+{
+ "kind": "tsc",
+ "errors": "src/App.tsx(20,62): error TS2322: Type '{ products: Product[]; }' is not assignable to type 'IntrinsicAttributes & ProductDetailProps'.\nsrc/App.tsx(21,43): error TS2741: Property 'onSubmit' is missing in type '{}' but required in type 'CheckoutProps'.\nsrc/App.tsx(22,42): error TS2741: Property 'onSubmit' is missing in type '{}' but required in type 'AccountProps'.\nsrc/App.tsx(24,8): error TS2741: Property 'onSubmit' is missing in type '{}' but required in type 'NewsletterProps'.\nsrc/components/Account.tsx(29,11): error TS2322: Type '{ children: Element; onSubmit: (e: FormEvent<Element>) => void; }' is not assignable to type 'IntrinsicAttributes & { children: ReactNode | ReactNode[]; } & UseFormReturn<FieldValues, any, FieldValues>'.\nsrc/components/Cards.tsx(1,16): error TS2305: Module '\"@/components/ui\"' has no exported member 'Image'.\nsrc/components/Cards.tsx(1,23): error TS2305: Module '\"@/components/ui\"' has no exported member 'Text'.\nsrc/components/Checkout.tsx(35,11): error TS2322: Type '{ children: Element; onSubmit: (e: FormEvent<Element>) => void; }' is not assignable to type 'IntrinsicAttributes & { children: ReactNode | ReactNode[]; } & UseFormReturn<FieldValues, any, FieldValues>'.\nsrc/components/Filters.tsx(12,32): error TS2339: Property 'checked' does not exist on type 'EventTarget & (HTMLInputElement | HTMLSelectElement)'.\nsrc/components/Filters.tsx(26,9): error TS2607: JSX element class does not support attributes because it does not have a 'props' property.\nsrc/components/Filters.tsx(26,10): error TS2786: 'Text' cannot be used as a JSX component.\nsrc/components/Filters.tsx(43,9): error TS2607: JSX element class does not support attributes because it does not have a 'props' property.",
+ "requestedFiles": [
+  "src/App.tsx",
+  "src/components/Account.tsx",
+  "src/components/Cards.tsx",
+  "src/components/Checkout.tsx"
+ ],
+ "applied": [
+  "src/App.tsx",
+  "src/components/Account.tsx",
+  "src/components/Cards.tsx",
+  "src/components/Checkout.tsx"
+ ]
+}

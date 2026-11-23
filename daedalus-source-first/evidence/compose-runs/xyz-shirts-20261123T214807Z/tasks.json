@@ -1,0 +1,147 @@
+{
+ "visitor_tasks": [
+  "Browse clothing items",
+  "View product details",
+  "Add items to cart",
+  "Checkout and complete purchase",
+  "Search for specific items",
+  "Filter products by category, price, etc.",
+  "Read customer reviews",
+  "Sign up for newsletters",
+  "Manage account and orders"
+ ],
+ "pages": [
+  {
+   "name": "Home",
+   "purpose": "Promote featured products and offer a quick overview of the brand"
+  },
+  {
+   "name": "Shop",
+   "purpose": "Display all available products for browsing"
+  },
+  {
+   "name": "Product Detail",
+   "purpose": "Provide detailed information about a specific product"
+  },
+  {
+   "name": "Cart",
+   "purpose": "Allow users to view and manage their shopping cart"
+  },
+  {
+   "name": "Checkout",
+   "purpose": "Guide users through the payment process"
+  },
+  {
+   "name": "Search",
+   "purpose": "Enable users to find products by keywords"
+  },
+  {
+   "name": "Category",
+   "purpose": "Display products within a specific category"
+  },
+  {
+   "name": "Reviews",
+   "purpose": "Show customer reviews for products"
+  },
+  {
+   "name": "Newsletter",
+   "purpose": "Allow users to sign up for the brand's newsletter"
+  },
+  {
+   "name": "Account",
+   "purpose": "Manage user account and order history"
+  }
+ ],
+ "sections": [
+  {
+   "role": "Navigation",
+   "task": "Provide quick access to all pages",
+   "source_kind": "navigation",
+   "must_author": true
+  },
+  {
+   "role": "Hero",
+   "task": "Promote featured products",
+   "source_kind": "hero",
+   "must_author": true
+  },
+  {
+   "role": "Cards",
+   "task": "Display product listings",
+   "source_kind": "cards",
+   "must_author": true
+  },
+  {
+   "role": "Filters",
+   "task": "Allow users to filter products",
+   "source_kind": "filters",
+   "must_author": true
+  },
+  {
+   "role": "Reader",
+   "task": "Display product details",
+   "source_kind": "reader",
+   "must_author": true
+  },
+  {
+   "role": "Footer",
+   "task": "Provide contact information and links",
+   "source_kind": "footer",
+   "must_author": true
+  },
+  {
+   "role": "Newsletter",
+   "task": "Allow users to sign up for the newsletter",
+   "source_kind": "newsletter",
+   "must_author": true
+  },
+  {
+   "role": "Other",
+   "task": "Display additional content",
+   "source_kind": "other",
+   "must_author": true
+  }
+ ],
+ "routes": [
+  {
+   "path": "/",
+   "page": "Home"
+  },
+  {
+   "path": "/shop",
+   "page": "Shop"
+  },
+  {
+   "path": "/shop/:category",
+   "page": "Category"
+  },
+  {
+   "path": "/product/:id",
+   "page": "Product Detail"
+  },
+  {
+   "path": "/cart",
+   "page": "Cart"
+  },
+  {
+   "path": "/checkout",
+   "page": "Checkout"
+  },
+  {
+   "path": "/search",
+   "page": "Search"
+  },
+  {
+   "path": "/reviews",
+   "page": "Reviews"
+  },
+  {
+   "path": "/newsletter",
+   "page": "Newsletter"
+  },
+  {
+   "path": "/account",
+   "page": "Account"
+  }
+ ]
+}

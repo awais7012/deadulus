@@ -1,0 +1,198 @@
+=== FILE: src/App.tsx ===
+```tsx
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { products } from './data';
+import Navigation from './components/Navigation';
+import HomeHero from './components/HomeHero';
+import ProductDetail from './components/ProductDetail';
+import Filters from './components/Filters';
+import Cards from './components/Cards';
+import Checkout from './components/Checkout';
+import Newsletter from './components/Newsletter';
+import Account from './components/Account';
+
+const App: React.FC = () => {
+  return (
+    <Router>
+      <Navigation />
+      <Routes>
+        <Route path="/" element={<HomeHero />} />
+        <Route path="/catalogue" element={<Cards products={products} onAddToCart={() => {}} />} />
+        <Route path="/catalogue/:id" element={<ProductDetail products={products} />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/account" element={<Account />} />
+      </Routes>
+      <Newsletter />
+    </Router>
+  );
+};
+
+export default App;
+```
+
+=== FILE: src/components/Cards.tsx ===
+```tsx
+import { Product } from "@/data";
+import { Card, Image, Text, Button } from "@/components/ui";
+
+interface CardsProps {
+  products: Product[];
+  onAddToCart: (product: Product) => void;
+}
+
+const Cards: React.FC<CardsProps> = ({ products, onAddToCart }) => {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      {products.map((product) => (
+        <Card key={product.id} className="max-w-sm">
+          <Image
+            src={product.image}
+            alt={product.alt}
+            className="w-full h-48 object-cover"
+          />
+          <div className="p-4">
+            <Text size="sm" className="font-bold">
+              {product.name}
+            </Text>
+            <Text size="xs" className="mt-2 text-muted-foreground">
+              ${product.price}
+            </Text>
+            <Button className="mt-4" onClick={() => onAddToCart(product)}>
+              Add to Cart
+            </Button>
+          </div>
+        </Card>
+      ))}
+    </div>
+  );
+};
+
+export default Cards;
+```
+
+=== FILE: src/components/Filters.tsx ===
+```tsx
+import { useState } from "react";
+import { Checkbox, Select, Input } from "@/components/ui";
+
+interface FiltersProps {
+  onFilterChange: (filters: { [key: string]: any }) => void;
+}
+
+const Filters: React.FC<FiltersProps> = ({ onFilterChange }) => {
+  const [filters, setFilters] = useState<{ [key: string]: any }>({});
+
+  const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value, type, checked } = e.target;
+    const newFilters = { ...filters };
+    if (type === "checkbox") {
+      newFilters[name] = checked;
+    } else {
+      newFilters[name] = value;
+    }
+    setFilters(newFilters);
+    onFilterChange(newFilters);
+  };
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <Text size="sm" className="font-bold">
+          Color
+        </Text>
+        <div className="flex space-x-2">
+          <Checkbox
+            id="red"
+            name="color"
+            value="red"
+            checked={filters.color === "red"}
+            onChange={handleFilterChange}
+          />
+          <label htmlFor="red" className="text-sm">
+            Red
+          </label>
+          <Checkbox
+            id="blue"
+            name="color"
+            value="blue"
+            checked={filters.color === "blue"}
+            onChange={handleFilterChange}
+          />
+          <label htmlFor="blue" className="text-sm">
+            Blue
+          </label>
+        </div>
+      </div>
+      <div>
+        <Text size="sm" className="font-bold">
+          Size
+        </Text>
+        <Select
+          name="size"
+          value={filters.size || ""}
+          onChange={handleFilterChange}
+        >
+          <Select.Trigger>
+            <Select.Value placeholder="Select size" />
+          </Select.Trigger>
+          <Select.Content>
+            <Select.Item value="S">S</Select.Item>
+            <Select.Item value="M">M</Select.Item>
+            <Select.Item value="L">L</Select.Item>
+            <Select.Item value="XL">XL</Select.Item>
+          </Select.Content>
+        </Select>
+      </div>
+      <div>
+        <Text size="sm" className="font-bold">
+          Price Range
+        </Text>
+        <div className="flex space-x-2">
+          <Input
+            type="number"
+            name="minPrice"
+            value={filters.minPrice || ""}
+            onChange={handleFilterChange}
+            placeholder="Min"
+          />
+          <Input
+            type="number"
+            name="maxPrice"
+            value={filters.maxPrice || ""}
+            onChange={handleFilterChange}
+            placeholder="Max"
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Filters;
+```
+
+=== FILE: src/components/HomeHero.tsx ===
+```tsx
+import { AspectRatio, Image } from "@/components/ui/aspect-ratio";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+
+const HomeHero: React.FC = () => {
+  return (
+    <div className="bg-background">
+      <div className="container mx-auto py-10">
+        <div className="flex flex-col items-center justify-center space-y-4">
+          <h1 className="text-foreground text-4xl font-bold">Welcome to XYZ Clothing</h1>
+          <p className="text-muted-foreground text-lg">Shop the latest in fashion with XYZ Clothing.</p>
+          <Link to="/products">
+            <Button variant="primary">Shop Now</Button>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default HomeHero;
+```

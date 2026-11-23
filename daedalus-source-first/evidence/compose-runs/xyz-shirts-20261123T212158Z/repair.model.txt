@@ -1,0 +1,202 @@
+=== FILE: src/App.tsx ===
+```tsx
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import HomeHero from './components/HomeHero';
+import Cards from './components/Cards';
+import Filters from './components/Filters';
+import Navigation from './components/Navigation';
+import ProductDetail from './components/ProductDetail';
+import Checkout from './components/Checkout';
+import Newsletter from './components/Newsletter';
+import Account from './components/Account';
+
+const App: React.FC = () => {
+  return (
+    <Router>
+      <div className="bg-background min-h-screen">
+        <Navigation />
+        <Routes>
+          <Route path="/" element={<HomeHero />} />
+          <Route path="/products" element={<Cards />} />
+          <Route path="/products/:id" element={<ProductDetail />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/newsletter" element={<Newsletter />} />
+          <Route path="/account" element={<Account />} />
+        </Routes>
+      </div>
+    </Router>
+  );
+};
+
+export default App;
+```
+
+=== FILE: src/components/Cards.tsx ===
+```tsx
+import React from 'react';
+import { Product } from '@/data';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import Image from '@/components/ui/image';
+
+interface CardsProps {
+  products: Product[];
+}
+
+const Cards: React.FC<CardsProps> = ({ products }) => {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      {products.map((product) => (
+        <Card key={product.id}>
+          <CardHeader>
+            <CardTitle>{product.name}</CardTitle>
+            <CardDescription>${product.price}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Image src={product.image} alt={product.alt} />
+          </CardContent>
+          <CardFooter>
+            <button className="w-full bg-primary text-white hover:bg-primary/90">Add to Cart</button>
+          </CardFooter>
+        </Card>
+      ))}
+    </div>
+  );
+};
+
+export default Cards;
+```
+
+=== FILE: src/components/Checkout.tsx ===
+```tsx
+import React from 'react';
+import { Order } from '@/data';
+import { Button, Input, Label } from '@/components/ui';
+
+interface CheckoutProps {
+  order: Order;
+  onPlaceOrder: () => void;
+}
+
+const Checkout: React.FC<CheckoutProps> = ({ order, onPlaceOrder }) => {
+  return (
+    <div className="max-w-md mx-auto p-4 bg-card rounded-lg shadow-lg">
+      <h2 className="text-2xl font-bold mb-4">Checkout</h2>
+      <div className="mb-4">
+        <Label htmlFor="name">Name</Label>
+        <Input id="name" name="name" value={order.name} onChange={(e: React.ChangeEvent<HTMLInputElement>) => (order.name = e.target.value)} />
+      </div>
+      <div className="mb-4">
+        <Label htmlFor="email">Email</Label>
+        <Input id="email" name="email" value={order.email} onChange={(e: React.ChangeEvent<HTMLInputElement>) => (order.email = e.target.value)} />
+      </div>
+      <div className="mb-4">
+        <Label htmlFor="address">Address</Label>
+        <Input id="address" name="address" value={order.address} onChange={(e: React.ChangeEvent<HTMLInputElement>) => (order.address = e.target.value)} />
+      </div>
+      <Button onClick={onPlaceOrder}>Place Order</Button>
+    </div>
+  );
+};
+
+export default Checkout;
+```
+
+=== FILE: src/components/Filters.tsx ===
+```tsx
+import React from 'react';
+import { cn } from '@/lib/utils';
+
+const Filters = () => {
+  return (
+    <div className="bg-background text-foreground">
+      <div className="container mx-auto py-16">
+        <div className="flex flex-col items-center justify-center text-center">
+          <h2 className="text-2xl font-bold mb-4">Filters</h2>
+          <div className="flex flex-wrap gap-4 mb-8">
+            <button className="bg-card text-primary px-4 py-2 rounded hover:bg-card/90">Size: S</button>
+            <button className="bg-card text-primary px-4 py-2 rounded hover:bg-card/90">Size: M</button>
+            <button className="bg-card text-primary px-4 py-2 rounded hover:bg-card/90">Size: L</button>
+            <button className="bg-card text-primary px-4 py-2 rounded hover:bg-card/90">Color: Red</button>
+            <button className="bg-card text-primary px-4 py-2 rounded hover:bg-card/90">Color: Blue</button>
+          </div>
+          <Link to="/shop" className="bg-primary text-white px-6 py-3 rounded hover:bg-primary/90">
+            Apply Filters
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Filters;
+```
+
+=== FILE: src/components/ui/image.tsx ===
+```tsx
+import React from 'react';
+
+interface ImageProps {
+  src: string;
+  alt: string;
+}
+
+const Image: React.FC<ImageProps> = ({ src, alt }) => {
+  return <img src={src} alt={alt} />;
+};
+
+export default Image;
+```
+
+=== FILE: src/components/ui.tsx ===
+```tsx
+import React from 'react';
+
+interface ButtonProps {
+  children: React.ReactNode;
+  onClick?: () => void;
+}
+
+const Button: React.FC<ButtonProps> = ({ children, onClick }) => {
+  return <button onClick={onClick}>{children}</button>;
+};
+
+interface InputProps {
+  id: string;
+  name: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}
+
+const Input: React.FC<InputProps> = ({ id, name, value, onChange }) => {
+  return <input id={id} name={name} value={value} onChange={onChange} />;
+};
+
+interface LabelProps {
+  htmlFor: string;
+  children: React.ReactNode;
+}
+
+const Label: React.FC<LabelProps> = ({ htmlFor, children }) => {
+  return <label htmlFor={htmlFor}>{children}</label>;
+};
+
+export { Button, Input, Label };
+```
+
+=== FILE: src/data.ts ===
+```tsx
+export interface Product {
+  id: number;
+  name: string;
+  price: number;
+  image: string;
+  alt: string;
+}
+
+export interface Order {
+  name: string;
+  email: string;
+  address: string;
+}
+```

@@ -1,0 +1,241 @@
+=== FILE: src/components/Filters.tsx ===
+```tsx
+import React from 'react';
+import { cva } from 'class-variance-authority';
+import { ChevronDown } from 'lucide-react';
+
+const filters = cva(
+  'flex flex-col gap-2',
+  {
+    variants: {
+      open: {
+        true: 'max-h-96 overflow-y-auto',
+        false: 'max-h-0 overflow-y-hidden',
+      },
+    },
+  }
+);
+
+const Filter = ({ label, options, selected, onSelect }) => {
+  return (
+    <div className="bg-card p-4 rounded-md">
+      <h3 className="text-primary font-semibold mb-2">{label}</h3>
+      <div className="flex flex-col gap-1">
+        {options.map((option) => (
+          <button
+            key={option.value}
+            className={`text-foreground hover:text-primary ${
+              selected === option.value ? 'font-semibold' : ''
+            }`}
+            onClick={() => onSelect(option.value)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const Filters = ({ selectedFilters, onFilterChange }) => {
+  const options = [
+    { label: 'Size', value: 'S' },
+    { label: 'Size', value: 'M' },
+    { label: 'Size', value: 'L' },
+    { label: 'Color', value: 'Red' },
+    { label: 'Color', value: 'Blue' },
+    { label: 'Color', value: 'Green' },
+  ];
+
+  return (
+    <div className={filters({ open: true })}>
+      {options.map((option) => (
+        <Filter
+          key={option.value}
+          label={option.label}
+          options={options.filter((o) => o.label === option.label)}
+          selected={selectedFilters[option.label]}
+          onSelect={(value) => onFilterChange(option.label, value)}
+        />
+      ))}
+    </div>
+  );
+};
+
+export default Filters;
+```
+
+=== FILE: src/components/Cards.tsx ===
+```tsx
+import React from 'react';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Image } from '@/components/ui/image';
+import { Button } from '@/components/ui/button';
+
+const Cards = ({ products, onAddToCart }) => {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      {products.map((product) => (
+        <Card key={product.id}>
+          <CardHeader>
+            <CardTitle>{product.name}</CardTitle>
+            <CardDescription>${product.price}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Image src={product.image} alt={product.alt} />
+          </CardContent>
+          <CardFooter>
+            <Button onClick={() => onAddToCart(product)}>Add to Cart</Button>
+          </CardFooter>
+        </Card>
+      ))}
+    </div>
+  );
+};
+
+export default Cards;
+```
+
+=== FILE: src/components/Checkout.tsx ===
+```tsx
+import React from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+
+const Checkout = ({ cart, onPlaceOrder }) => {
+  return (
+    <div className="bg-card p-4 rounded-md">
+      <h3 className="text-primary font-semibold mb-4">Checkout</h3>
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="name">Name</Label>
+          <Input id="name" placeholder="John Doe" />
+        </div>
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="email">Email</Label>
+          <Input id="email" placeholder="john.doe@example.com" />
+        </div>
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="address">Address</Label>
+          <Input id="address" placeholder="123 Main St" />
+        </div>
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="city">City</Label>
+          <Input id="city" placeholder="New York" />
+        </div>
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="zip">Zip Code</Label>
+          <Input id="zip" placeholder="10001" />
+        </div>
+      </div>
+      <div className="mt-4">
+        <Button onClick={onPlaceOrder}>Place Order</Button>
+      </div>
+    </div>
+  );
+};
+
+export default Checkout;
+```
+
+=== FILE: src/components/Newsletter.tsx ===
+```tsx
+import React from 'react';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+
+const Newsletter = () => {
+  return (
+    <div className="bg-card p-4 rounded-md">
+      <h3 className="text-primary font-semibold mb-4">Subscribe to Newsletter</h3>
+      <div className="flex flex-col gap-2">
+        <Input placeholder="Enter your email" />
+        <Button>Subscribe</Button>
+      </div>
+    </div>
+  );
+};
+
+export default Newsletter;
+```
+
+=== FILE: src/components/Account.tsx ===
+```tsx
+import React from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+
+const Account = () => {
+  return (
+    <div className="bg-card p-4 rounded-md">
+      <h3 className="text-primary font-semibold mb-4">Account Management</h3>
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="username">Username</Label>
+          <Input id="username" placeholder="john_doe" />
+        </div>
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="email">Email</Label>
+          <Input id="email" placeholder="john.doe@example.com" />
+        </div>
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="password">Password</Label>
+          <Input id="password" type="password" placeholder="••••••••" />
+        </div>
+        <div className="mt-4">
+          <Button>Update Profile</Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Account;
+```
+
+=== FILE: src/App.tsx ===
+```tsx
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import Navigation from './components/Navigation';
+import HomeHero from './components/HomeHero';
+import Cards from './components/Cards';
+import Filters from './components/Filters';
+import Checkout from './components/Checkout';
+import Newsletter from './components/Newsletter';
+import Account from './components/Account';
+import { products } from './data';
+
+const App = () => {
+  const [selectedFilters, setSelectedFilters] = React.useState({});
+  const [cart, setCart] = React.useState([]);
+
+  const addToCart = (product) => {
+    setCart([...cart, product]);
+  };
+
+  const placeOrder = () => {
+    // Handle order placement logic
+  };
+
+  return (
+    <Router>
+      <div className="bg-background">
+        <Navigation />
+        <Routes>
+          <Route path="/" element={<HomeHero />} />
+          <Route path="/products" element={<Cards products={products} onAddToCart={addToCart} />} />
+          <Route path="/filters" element={<Filters selectedFilters={selectedFilters} onFilterChange={setSelectedFilters} />} />
+          <Route path="/checkout" element={<Checkout cart={cart} onPlaceOrder={placeOrder} />} />
+          <Route path="/newsletter" element={<Newsletter />} />
+          <Route path="/account" element={<Account />} />
+        </Routes>
+      </div>
+    </Router>
+  );
+};
+
+export default App;
+```

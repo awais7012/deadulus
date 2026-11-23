@@ -1,0 +1,98 @@
+=== FILE: src/data.ts ===
+```typescript
+export interface Product {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  image: string;
+  alt: string;
+}
+
+export const products: Product[] = [
+  {
+    id: 1,
+    name: "Shirt 1",
+    description: "Sample description for shirt 1.",
+    price: 19.99,
+    image: "/media/library/shirts-05.webp",
+    alt: "Shirts photography from the local asset library (shirts-05)"
+  },
+  {
+    id: 2,
+    name: "Shirt 2",
+    description: "Sample description for shirt 2.",
+    price: 29.99,
+    image: "/media/library/shirts-06.webp",
+    alt: "Shirts photography from the local asset library (shirts-06)"
+  },
+  // Add more products as needed
+];
+```
+
+=== FILE: src/components/Navigation.tsx ===
+```tsx
+import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink } from "@/components/ui/navigation-menu";
+import { HomeIcon, UserIcon, ShoppingCartIcon } from "lucide-react";
+import { Link } from "react-router-dom";
+
+const Navigation: React.FC = () => {
+  return (
+    <NavigationMenu>
+      <NavigationMenuList>
+        <NavigationMenuItem>
+          <NavigationMenuLink asChild>
+            <Link to="/">
+              <HomeIcon className="h-6 w-6" />
+              Home
+            </Link>
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuLink asChild>
+            <Link to="/products">
+              <ShoppingCartIcon className="h-6 w-6" />
+              Products
+            </Link>
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuLink asChild>
+            <Link to="/account">
+              <UserIcon className="h-6 w-6" />
+              Account
+            </Link>
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
+  );
+};
+
+export default Navigation;
+```
+
+=== FILE: src/components/HomeHero.tsx ===
+```tsx
+import { AspectRatio, Image } from "@/components/ui/aspect-ratio";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+
+const HomeHero: React.FC = () => {
+  return (
+    <div className="bg-background">
+      <div className="container mx-auto py-10">
+        <div className="flex flex-col items-center justify-center space-y-4">
+          <h1 className="text-foreground text-4xl font-bold">Welcome to XYZ Clothing</h1>
+          <p className="text-muted-foreground text-lg">Shop the latest in fashion with XYZ Clothing.</p>
+          <Link to="/products">
+            <Button variant="primary">Shop Now</Button>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default HomeHero;
+```

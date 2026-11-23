@@ -1,0 +1,190 @@
+=== FILE: src/components/ProductDetail.tsx ===
+```tsx
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { Product } from "@/data";
+import { Card, Image, Text, Button } from "@/components/ui";
+
+interface ProductDetailProps {
+  products: Product[];
+}
+
+const ProductDetail: React.FC<ProductDetailProps> = ({ products }) => {
+  const { id } = useParams();
+  const [product, setProduct] = useState<Product | null>(null);
+
+  useEffect(() => {
+    const foundProduct = products.find((p) => p.id === id);
+    setProduct(foundProduct);
+  }, [id, products]);
+
+  if (!product) return <div>Loading...</div>;
+
+  return (
+    <Card className="max-w-2xl mx-auto">
+      <Image
+        src={product.image}
+        alt={product.alt}
+        className="w-full h-96 object-cover"
+      />
+      <div className="p-4">
+        <Text size="xl" className="font-bold">
+          {product.name}
+        </Text>
+        <Text size="lg" className="mt-2">
+          ${product.price}
+        </Text>
+        <Text size="sm" className="mt-4">
+          {product.description}
+        </Text>
+        <Button className="mt-4" onClick={() => alert("Add to cart")}>
+          Add to Cart
+        </Button>
+      </div>
+    </Card>
+  );
+};
+
+export default ProductDetail;
+```
+
+=== FILE: src/components/Filters.tsx ===
+```tsx
+import { useState } from "react";
+import { Checkbox, Select, Input } from "@/components/ui";
+
+interface FiltersProps {
+  onFilterChange: (filters: { [key: string]: any }) => void;
+}
+
+const Filters: React.FC<FiltersProps> = ({ onFilterChange }) => {
+  const [filters, setFilters] = useState<{ [key: string]: any }>({});
+
+  const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value, type, checked } = e.target;
+    const newFilters = { ...filters };
+    if (type === "checkbox") {
+      newFilters[name] = checked;
+    } else {
+      newFilters[name] = value;
+    }
+    setFilters(newFilters);
+    onFilterChange(newFilters);
+  };
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <Text size="sm" className="font-bold">
+          Color
+        </Text>
+        <div className="flex space-x-2">
+          <Checkbox
+            id="red"
+            name="color"
+            value="red"
+            checked={filters.color === "red"}
+            onChange={handleFilterChange}
+          />
+          <label htmlFor="red" className="text-sm">
+            Red
+          </label>
+          <Checkbox
+            id="blue"
+            name="color"
+            value="blue"
+            checked={filters.color === "blue"}
+            onChange={handleFilterChange}
+          />
+          <label htmlFor="blue" className="text-sm">
+            Blue
+          </label>
+        </div>
+      </div>
+      <div>
+        <Text size="sm" className="font-bold">
+          Size
+        </Text>
+        <Select
+          name="size"
+          value={filters.size || ""}
+          onChange={handleFilterChange}
+        >
+          <Select.Trigger>
+            <Select.Value placeholder="Select size" />
+          </Select.Trigger>
+          <Select.Content>
+            <Select.Item value="S">S</Select.Item>
+            <Select.Item value="M">M</Select.Item>
+            <Select.Item value="L">L</Select.Item>
+            <Select.Item value="XL">XL</Select.Item>
+          </Select.Content>
+        </Select>
+      </div>
+      <div>
+        <Text size="sm" className="font-bold">
+          Price Range
+        </Text>
+        <div className="flex space-x-2">
+          <Input
+            type="number"
+            name="minPrice"
+            value={filters.minPrice || ""}
+            onChange={handleFilterChange}
+            placeholder="Min"
+          />
+          <Input
+            type="number"
+            name="maxPrice"
+            value={filters.maxPrice || ""}
+            onChange={handleFilterChange}
+            placeholder="Max"
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Filters;
+```
+
+=== FILE: src/components/Cards.tsx ===
+```tsx
+import { Product } from "@/data";
+import { Card, Image, Text, Button } from "@/components/ui";
+
+interface CardsProps {
+  products: Product[];
+  onAddToCart: (product: Product) => void;
+}
+
+const Cards: React.FC<CardsProps> = ({ products, onAddToCart }) => {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      {products.map((product) => (
+        <Card key={product.id} className="max-w-sm">
+          <Image
+            src={product.image}
+            alt={product.alt}
+            className="w-full h-48 object-cover"
+          />
+          <div className="p-4">
+            <Text size="sm" className="font-bold">
+              {product.name}
+            </Text>
+            <Text size="xs" className="mt-2 text-muted-foreground">
+              ${product.price}
+            </Text>
+            <Button className="mt-4" onClick={() => onAddToCart(product)}>
+              Add to Cart
+            </Button>
+          </div>
+        </Card>
+      ))}
+    </div>
+  );
+};
+
+export default Cards;
+```

@@ -1,0 +1,81 @@
+=== FILE: src/components/HomeHero.tsx ===
+```tsx
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { cn } from '@/lib/utils';
+
+const HomeHero = () => {
+  return (
+    <div className="bg-background text-foreground">
+      <div className="container mx-auto py-16">
+        <div className="flex flex-col items-center justify-center text-center">
+          <h1 className="text-4xl font-bold mb-4">Welcome to XYZ Clothing</h1>
+          <p className="text-xl mb-8">Shop the latest in fashion with XYZ Clothing.</p>
+          <Link to="/shop" className="bg-primary text-white px-6 py-3 rounded hover:bg-primary/90">
+            Shop Now
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default HomeHero;
+```
+
+=== FILE: src/components/ProductDetail.tsx ===
+```tsx
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { cn } from '@/lib/utils';
+
+const ProductDetail = ({ product }: { product: Product }) => {
+  return (
+    <div className="bg-background text-foreground">
+      <div className="container mx-auto py-16">
+        <div className="flex flex-col items-center justify-center text-center">
+          <img src={product.image} alt={product.alt} className="w-full max-w-md mb-8" />
+          <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
+          <p className="text-xl mb-8">${product.price}</p>
+          <p className="text-muted-foreground mb-8">{product.description}</p>
+          <Link to="/shop" className="bg-primary text-white px-6 py-3 rounded hover:bg-primary/90">
+            Back to Shop
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProductDetail;
+```
+
+=== FILE: src/components/Filters.tsx ===
+```tsx
+import React from 'react';
+import { cn } from '@/lib/utils';
+
+const Filters = () => {
+  return (
+    <div className="bg-background text-foreground">
+      <div className="container mx-auto py-16">
+        <div className="flex flex-col items-center justify-center text-center">
+          <h2 className="text-2xl font-bold mb-4">Filters</h2>
+          <div className="flex flex-wrap gap-4 mb-8">
+            <button className="bg-card text-primary px-4 py-2 rounded hover:bg-card/90">Size: S</button>
+            <button className="bg-card text-primary px-4 py-2 rounded hover:bg-card/90">Size: M</button>
+            <button className="bg-card text-primary px-4 py-2 rounded hover:bg-card/90">Size: L</button>
+            <button className="bg-card text-primary px-4 py-2 rounded hover:bg-card/90">Color: Red</button>
+            <button className="bg-card text-primary px-4 py-2 rounded hover:bg-card/90">Color: Blue</button>
+          </div>
+          <Link to="/shop" className="bg-primary text-white px-6 py-3 rounded hover:bg-primary/90">
+            Apply Filters
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Filters;
+```

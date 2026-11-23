@@ -1,0 +1,19 @@
+{
+ "kind": "tsc",
+ "errors": "src/App.tsx(19,45): error TS2741: Property 'products' is missing in type '{}' but required in type 'CardsProps'.\nsrc/App.tsx(20,49): error TS2741: Property 'product' is missing in type '{}' but required in type '{ product: Product; }'.\nsrc/App.tsx(21,45): error TS2739: Type '{}' is missing the following properties from type 'CheckoutProps': order, onPlaceOrder\nsrc/App.tsx(22,47): error TS2741: Property 'onSubscribe' is missing in type '{}' but required in type 'NewsletterProps'.\nsrc/components/Cards.tsx(4,23): error TS2307: Cannot find module '@/components/ui/image' or its corresponding type declarations.\nsrc/components/Checkout.tsx(3,38): error TS2307: Cannot find module '@/components/ui' or its corresponding type declarations.\nsrc/components/Checkout.tsx(16,51): error TS2339: Property 'name' does not exist on type 'Order'.\nsrc/components/Checkout.tsx(16,68): error TS7006: Parameter 'e' implicitly has an 'any' type.\nsrc/components/Checkout.tsx(16,81): error TS2339: Property 'name' does not exist on type 'Order'.\nsrc/components/Checkout.tsx(20,53): error TS2339: Property 'email' does not exist on type 'Order'.\nsrc/components/Checkout.tsx(20,71): error TS7006: Parameter 'e' implicitly has an 'any' type.\nsrc/components/Checkout.tsx(20,84): error TS2339: Property 'email' does not exist on type 'Order'.",
+ "requestedFiles": [
+  "src/App.tsx",
+  "src/components/Cards.tsx",
+  "src/components/Checkout.tsx",
+  "src/components/Filters.tsx"
+ ],
+ "applied": [
+  "src/App.tsx",
+  "src/components/Cards.tsx",
+  "src/components/Checkout.tsx",
+  "src/components/Filters.tsx",
+  "src/components/ui/image.tsx",
+  "src/components/ui.tsx",
+  "src/data.ts"
+ ]
+}

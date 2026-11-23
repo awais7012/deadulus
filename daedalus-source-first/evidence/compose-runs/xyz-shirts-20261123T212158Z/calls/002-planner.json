@@ -1,0 +1,366 @@
+{
+ "id": "call-002-planner",
+ "seq": 2,
+ "stage": "planner",
+ "parentStageId": "stage-005-planner",
+ "label": null,
+ "endpoint": "http://127.0.0.1:11434/api/generate",
+ "payload": {
+  "model": "qwen2.5-coder:7b",
+  "prompt": "<|im_start|>system\nYou are the manager of a source-first React website builder. Reply with ONE compact JSON object only.\n<|im_end|>\n<|im_start|>user\nREQUEST:\nBuild a modern e-commerce website for a clothing brand named XYZ that sells shirts.\n\nVISITOR TASKS AND SECTIONS:\n{\n \"visitor_tasks\": [\n  \"Browse clothing items\",\n  \"View product details\",\n  \"Add items to cart\",\n  \"Checkout and complete purchase\",\n  \"Search for specific items\",\n  \"Filter products by category, price, etc.\",\n  \"Read customer reviews\",\n  \"Sign up for newsletters\",\n  \"Manage account and orders\"\n ],\n \"pages\": [\n  {\n   \"name\": \"Home\",\n   \"purpose\": \"Promote featured products and offer a quick overview of the brand\"\n  },\n  {\n   \"name\": \"Shop\",\n   \"purpose\": \"Display all available products for browsing\"\n  },\n  {\n   \"name\": \"Product Detail\",\n   \"purpose\": \"Provide detailed information about a specific product\"\n  },\n  {\n   \"name\": \"Cart\",\n   \"purpose\": \"Allow users to view and manage their shopping cart\"\n  },\n  {\n   \"name\": \"Checkout\",\n   \"purpose\": \"Guide users through the payment process\"\n  },\n  {\n   \"name\": \"Search\",\n   \"purpose\": \"Enable users to find products by keywords\"\n  },\n  {\n   \"name\": \"Category\",\n   \"purpose\": \"Display products within a specific category\"\n  },\n  {\n   \"name\": \"Reviews\",\n   \"purpose\": \"Show customer reviews for products\"\n  },\n  {\n   \"name\": \"Newsletter\",\n   \"purpose\": \"Allow users to sign up for the brand's newsletter\"\n  },\n  {\n   \"name\": \"Account\",\n   \"purpose\": \"Manage user account and order history\"\n  }\n ],\n \"sections\": [\n  {\n   \"role\": \"Navigation\",\n   \"task\": \"Provide quick access to all pages\",\n   \"source_kind\": \"navigation\",\n   \"must_author\": true\n  },\n  {\n   \"role\": \"Hero\",\n   \"task\": \"Promote featured products\",\n   \"source_kind\": \"hero\",\n   \"must_author\": true\n  },\n  {\n   \"role\": \"Cards\",\n   \"task\": \"Display product listings\",\n   \"source_kind\": \"cards\",\n   \"must_author\": true\n  },\n  {\n   \"role\": \"Filters\",\n   \"task\": \"Allow users to filter products\",\n   \"source_kind\": \"filters\",\n   \"must_author\": true\n  },\n  {\n   \"role\": \"Reader\",\n   \"task\": \"Display product details\",\n   \"source_kind\": \"reader\",\n   \"must_author\": true\n  },\n  {\n   \"role\": \"Footer\",\n   \"task\": \"Provide contact information and links\",\n   \"source_kind\": \"footer\",\n   \"must_author\": true\n  },\n  {\n   \"role\": \"Newsletter\",\n   \"task\": \"Allow users to sign up for the newsletter\",\n   \"source_kind\": \"newsletter\",\n   \"must_author\": true\n  },\n  {\n   \"role\": \"Other\",\n   \"task\": \"Display additional content\",\n   \"source_kind\": \"other\",\n   \"must_author\": true\n  }\n ],\n \"routes\": [\n  {\n   \"path\": \"/\",\n   \"page\": \"Home\"\n  },\n  {\n   \"path\": \"/shop\",\n   \"page\": \"Shop\"\n  },\n  {\n   \"path\": \"/shop/:category\",\n   \"page\": \"Category\"\n  },\n  {\n   \"path\": \"/product/:id\",\n   \"page\": \"Product Detail\"\n  },\n  {\n   \"path\": \"/cart\",\n   \"page\": \"Cart\"\n  },\n  {\n   \"path\": \"/checkout\",\n   \"page\": \"Checkout\"\n  },\n  {\n   \"path\": \"/search\",\n   \"page\": \"Search\"\n  },\n  {\n   \"path\": \"/reviews\",\n   \"page\": \"Reviews\"\n  },\n  {\n   \"path\": \"/newsletter\",\n   \"page\": \"Newsletter\"\n  },\n  {\n   \"path\": \"/account\",\n   \"page\": \"Account\"\n  }\n ]\n}\n\nRETRIEVED SOURCE CANDIDATES (each is real code from the local corpus; excerpts are on disk):\n[\n {\n  \"id\": \"b8d2e3cee1433617363e\",\n  \"provider\": \"cult-ui\",\n  \"role\": \"widget\",\n  \"for_section\": \"Navigation\",\n  \"exports\": [],\n  \"deps\": [\n   \"@radix-ui/react-navigation-menu@UNPINNED\",\n   \"class-variance-authority@UNPINNED\",\n   \"lucide-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-b8d2e3cee1433617363e.txt\",\n  \"excerpt_lines\": 110,\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/ui/navigation-menu.tsx\"\n },\n {\n  \"id\": \"736c9295fcc0e9117452\",\n  \"provider\": \"kibo-ui\",\n  \"role\": \"widget\",\n  \"for_section\": \"Navigation\",\n  \"exports\": [\n   \"title\"\n  ],\n  \"deps\": [\n   \"lucide-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-736c9295fcc0e9117452.txt\",\n  \"excerpt_lines\": 110,\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-1.tsx\"\n },\n {\n  \"id\": \"25cb38d967ff1ce9e53b\",\n  \"provider\": \"kibo-ui\",\n  \"role\": \"widget\",\n  \"for_section\": \"Navigation\",\n  \"exports\": [\n   \"title\"\n  ],\n  \"deps\": [\n   \"lucide-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-25cb38d967ff1ce9e53b.txt\",\n  \"excerpt_lines\": 101,\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-2.tsx\"\n },\n {\n  \"id\": \"24579212c7f0859bfe2f\",\n  \"provider\": \"kibo-ui\",\n  \"role\": \"widget\",\n  \"for_section\": \"Navigation\",\n  \"exports\": [\n   \"title\"\n  ],\n  \"deps\": [\n   \"lucide-react@UNPINNED\",\n   \"react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-24579212c7f0859bfe2f.txt\",\n  \"excerpt_lines\": 110,\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-3.tsx\"\n },\n {\n  \"id\": \"f8d0280a7a58b6b40d59\",\n  \"provider\": \"cult-ui\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Hero\",\n  \"exports\": [\n   \"HomeHero\"\n  ],\n  \"deps\": [\n   \"@hugeicons/core-free-icons@UNPINNED\",\n   \"@hugeicons/react@UNPINNED\",\n   \"@paper-design/shaders-react@UNPINNED\",\n   \"lucide-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-f8d0280a7a58b6b40d59.txt\",\n  \"excerpt_lines\": 110,\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/landing/home-hero.tsx\"\n },\n {\n  \"id\": \"90673bf7e1dec2f21208\",\n  \"provider\": \"cult-ui\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Hero\",\n  \"exports\": [\n   \"HeroColorPanelsTechItem\",\n   \"HeroColorPanelsCTAProps\",\n   \"HeroColorPanelsRootProps\",\n   \"HeroColorPanelsHeadingProps\",\n   \"HeroColorPanelsDescriptionProps\",\n   \"HeroColorPanelsActionsProps\",\n   \"HeroColorPanelsBadgesProps\",\n   \"HeroColorPanelsVisualProps\",\n   \"HeroColorPanelsMobileVisualProps\",\n   \"HeroColorPanelsProps\",\n   \"useHeroColorPanels\",\n   \"HeroColorPanelsRoot\",\n   \"HeroColorPanelsContainer\",\n   \"HeroColorPanelsContent\",\n   \"HeroColorPanelsHeading\",\n   \"HeroColorPanelsDescription\",\n   \"HeroColorPanelsActions\",\n   \"HeroColorPanelsCTA\",\n   \"HeroColorPanelsBadges\",\n   \"HeroColorPanelsVisual\",\n   \"HeroColorPanelsMobileVisual\",\n   \"HeroColorPanels\",\n   \"AISDKIcon\",\n   \"NextjsIcon\"\n  ],\n  \"deps\": [\n   \"@paper-design/shaders-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-90673bf7e1dec2f21208.txt\",\n  \"excerpt_lines\": 110,\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/registry/default/ui/hero-color-panel.tsx\"\n },\n {\n  \"id\": \"ebb8140a76014b48d6ae\",\n  \"provider\": \"cult-ui\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Hero\",\n  \"exports\": [\n   \"HeroDitheringTechItem\",\n   \"HeroDitheringCTAProps\",\n   \"HeroDitheringRootProps\",\n   \"HeroDitheringHeadingProps\",\n   \"HeroDitheringDescriptionProps\",\n   \"HeroDitheringActionsProps\",\n   \"HeroDitheringBadgesProps\",\n   \"HeroDitheringVisualProps\",\n   \"HeroDitheringMobileVisualProps\",\n   \"HeroDitheringProps\",\n   \"useHeroDithering\",\n   \"HeroDitheringRoot\",\n   \"HeroDitheringContainer\",\n   \"HeroDitheringContent\",\n   \"HeroDitheringHeading\",\n   \"HeroDitheringDescription\",\n   \"HeroDitheringActions\",\n   \"HeroDitheringCTA\",\n   \"HeroDitheringBadges\",\n   \"HeroDitheringVisual\",\n   \"HeroDitheringMobileVisual\",\n   \"HeroDithering\",\n   \"AISDKIcon\",\n   \"NextjsIcon\"\n  ],\n  \"deps\": [\n   \"@paper-design/shaders-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-ebb8140a76014b48d6ae.txt\",\n  \"excerpt_lines\": 110,\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/registry/default/ui/hero-dithering.tsx\"\n },\n {\n  \"id\": \"12cbcac99a278105d2c2\",\n  \"provider\": \"cult-ui\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Hero\",\n  \"exports\": [\n   \"HeroHeatmapTechItem\",\n   \"HeroHeatmapCTAProps\",\n   \"HeroHeatmapShaderOverrides\",\n   \"HeroHeatmapRootProps\",\n   \"HeroHeatmapHeadingProps\",\n   \"HeroHeatmapDescriptionProps\",\n   \"HeroHeatmapActionsProps\",\n   \"HeroHeatmapBadgesProps\",\n   \"HeroHeatmapVisualProps\",\n   \"HeroHeatmapMobileVisualProps\",\n   \"HeroHeatmapProps\",\n   \"useHeroHeatmap\",\n   \"HeroHeatmapRoot\",\n   \"HeroHeatmapContainer\",\n   \"HeroHeatmapContent\",\n   \"HeroHeatmapHeading\",\n   \"HeroHeatmapDescription\",\n   \"HeroHeatmapActions\",\n   \"HeroHeatmapCTA\",\n   \"HeroHeatmapBadges\",\n   \"HeroHeatmapVisual\",\n   \"HeroHeatmapMobileVisual\",\n   \"HeroHeatmap\",\n   \"AISDKIcon\",\n   \"NextjsIcon\"\n  ],\n  \"deps\": [\n   \"@paper-design/shaders-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-12cbcac99a278105d2c2.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/registry/default/ui/hero-heatmap.tsx\"\n },\n {\n  \"id\": \"f05f2c35363e18122ac9\",\n  \"provider\": \"local-3-releases\",\n  \"role\": \"widget\",\n  \"for_section\": \"Cards\",\n  \"exports\": [\n   \"DetailItem\",\n   \"ProductDetailProps\",\n   \"ProductDetail\"\n  ],\n  \"deps\": [\n   \"react@UNPINNED\"\n  ],\n  \"license\": \"USER_SUPPLIED_VERIFY_RIGHTS\",\n  \"excerpt_file\": \"source-f05f2c35363e18122ac9.txt\",\n  \"source_path\": \"daedalus-source-first/registry/releases/block.product-detail/1.0.0/canonical/product-detail.tsx\"\n },\n {\n  \"id\": \"b08ccd8773e9776888a5\",\n  \"provider\": \"local-3-releases\",\n  \"role\": \"widget\",\n  \"for_section\": \"Cards\",\n  \"exports\": [\n   \"ProductDetailModal\"\n  ],\n  \"deps\": [\n   \"@radix-ui/react-dialog@UNPINNED\",\n   \"react@UNPINNED\"\n  ],\n  \"license\": \"USER_SUPPLIED_VERIFY_RIGHTS\",\n  \"excerpt_file\": \"source-b08ccd8773e9776888a5.txt\",\n  \"source_path\": \"daedalus-source-first/registry/releases/block.product-detail/1.0.0/original/ProductDetailModal.tsx\"\n },\n {\n  \"id\": \"65083bb66ddd94c39cd9\",\n  \"provider\": \"tailark\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Cards\",\n  \"exports\": [\n   \"ProductFeatures2\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.475.0\",\n   \"react@^19.2.6\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-65083bb66ddd94c39cd9.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features-2.tsx\"\n },\n {\n  \"id\": \"827c3208cfbdec731fb1\",\n  \"provider\": \"origin-ui\",\n  \"role\": \"widget\",\n  \"for_section\": \"Filters\",\n  \"exports\": [\n   \"Component\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.522.0\",\n   \"react@^19.1.0\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-827c3208cfbdec731fb1.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/origin-ui/registry/default/components/navbar-components/filters.tsx\"\n },\n {\n  \"id\": \"65083bb66ddd94c39cd9\",\n  \"provider\": \"tailark\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Reader\",\n  \"exports\": [\n   \"ProductFeatures2\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.475.0\",\n   \"react@^19.2.6\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-65083bb66ddd94c39cd9.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features-2.tsx\"\n },\n {\n  \"id\": \"017b54df62bdd4b902dd\",\n  \"provider\": \"tailark\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Reader\",\n  \"exports\": [\n   \"ProductFeatures\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.475.0\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-017b54df62bdd4b902dd.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features.tsx\"\n },\n {\n  \"id\": \"7f357a09bea150261232\",\n  \"provider\": \"tailark\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Reader\",\n  \"exports\": [\n   \"ProductFeatures2\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.475.0\",\n   \"react@^19.2.6\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-7f357a09bea150261232.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/tailark/registry/bases/radix/dusk/pages/landing/one/sections/product-features-2.tsx\"\n },\n {\n  \"id\": \"df03fe036fbec49c095b\",\n  \"provider\": \"tailark\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Reader\",\n  \"exports\": [\n   \"ProductFeatures\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.475.0\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-df03fe036fbec49c095b.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/tailark/registry/bases/radix/dusk/pages/landing/one/sections/product-features.tsx\"\n },\n {\n  \"id\": \"ab65e0b0406e15fcc560\",\n  \"provider\": \"cult-ui\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Footer\",\n  \"exports\": [\n   \"Footer\"\n  ],\n  \"deps\": [\n   \"lucide-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-ab65e0b0406e15fcc560.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/landing/footer.tsx\"\n },\n {\n  \"id\": \"58a2e1c0f26ec3299a53\",\n  \"provider\": \"cult-ui\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Footer\",\n  \"exports\": [\n   \"SiteFooter\"\n  ],\n  \"deps\": [],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-58a2e1c0f26ec3299a53.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/site-footer.tsx\"\n },\n {\n  \"id\": \"17a490355c3b3e7371f5\",\n  \"provider\": \"fancy-components\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Footer\",\n  \"exports\": [\n   \"Footer\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.545.0\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-17a490355c3b3e7371f5.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/fancy-components/src/components/footer.tsx\"\n },\n {\n  \"id\": \"4ddd5f32761eb090293e\",\n  \"provider\": \"kokonut-ui\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Footer\",\n  \"exports\": [\n   \"Footer\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.556.0\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-4ddd5f32761eb090293e.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/kokonut-ui/components/layout/footer.tsx\"\n }\n]\n\n\nREFERENCE MATERIAL ONLY — these excerpts show coding patterns; they are NOT the task. Plan the complete requested website (every page and section implied by the visitor tasks), not one component.\n--- b8d2e3cee1433617363e (cult-ui) ../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/ui/navigation-menu.tsx ---\nimport * as NavigationMenuPrimitive from \"@radix-ui/react-navigation-menu\";\nimport { cva } from \"class-variance-authority\";\nimport { ChevronDown } from \"lucide-react\";\nimport * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nconst NavigationMenu = React.forwardRef<\n  React.ElementRef<typeof NavigationMenuPrimitive.Root>,\n  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Root>\n>(({ className, children, ...props }, ref) => (\n  <NavigationMenuPrimitive.Root\n    ref={ref}\n    className={cn(\n      \"relative z-10 flex max-w-max flex-1 items-center justify-center\",\n      className\n    )}\n    {...props}\n  >\n    {children}\n    <NavigationMenuViewport />\n  </NavigationMenuPrimitive.Root>\n));\nNavigationMenu.displayName = NavigationMenuPrimitive.Root.displayName;\n\nconst NavigationMenuList = React.forwardRef<\n  React.ElementRef<typeof NavigationMenuPrimitive.List>,\n  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.List>\n>(({ className, ...props }, ref) => (\n  <NavigationMenuPrimitive.List\n    ref={ref}\n    className={cn(\n      \"group flex flex-1 list-none items-center justify-center space-x-1\",\n      className\n    )}\n    {...props}\n  />\n));\nNavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName;\n\n\n--- 736c9295fcc0e9117452 (kibo-ui) ../comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-1.tsx ---\n\"use client\";\n\nimport {\n  ArrowRight,\n  BarChart,\n  BookOpen,\n  Code,\n  FileText,\n  Palette,\n  Shield,\n  Sparkles,\n  Video,\n  Zap,\n} from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n} from \"@/components/ui/navigation-menu\";\n\nexport const title = \"Full Mega Menu\";\n\nconst coreFeatures = [\n  {\n    icon: Sparkles,\n    label: \"AI Assistant\",\n    description: \"Intelligent code suggestions\",\n    href: \"#\",\n  },\n  {\n    icon: Code,\n    label: \"Code Editor\",\n    description: \"Advanced syntax highlighting\",\n    href: \"#\",\n  },\n  {\n\n\nENGINEERING KNOWLEDGE (retrieved; the body text is the verified procedure — use what applies):\n[K-RESP-001] Layouts must not scroll horizontally at 375px\nTest every page at 375/768/1280. Common causes: a fixed-width grid, a wide nav row, or a non-wrapping flex line. Fix with responsive grid columns, wrapping navs and hidden low-priority badges. Verify: documentElement.scrollWidth <= innerWidth+1 at each width.\n\n[K-REACT-003] Null access on first render (collection lookup before data loads)\nSymptom: 'Cannot read properties of null/undefined (reading map/find/filter)'. Cause: a collection lookup runs before the async result arrives. Fix: default to []/null and render a loading or empty state; never call .map on undefined.\n\n[K-RESP-001] Layouts must not scroll horizontally at 375px\nTest every page at 375/768/1280. Common causes: a fixed-width grid, a wide nav row, or a non-wrapping flex line. Fix with responsive grid columns, wrapping navs and hidden low-priority badges. Verify: documentElement.scrollWidth <= innerWidth+1 at each width.\n\n\nAVAILABLE LOCAL PHOTOGRAPHY (real files, choose which sections use which):\n- shirts-01 (shirts) /media/library/shirts-01.webp 1600x2400 for Navigation\n- shirts-02 (shirts) /media/library/shirts-02.webp 1600x2400 for Navigation\n- shirts-03 (shirts) /media/library/shirts-03.webp 1600x2400 for Hero\n- shirts-04 (shirts) /media/library/shirts-04.webp 1600x2226 for Hero\n- shirts-05 (shirts) /media/library/shirts-05.webp 1600x1067 for Cards\n- shirts-06 (shirts) /media/library/shirts-06.webp 1600x2399 for Cards\n- shirts-07 (shirts) /media/library/shirts-07.webp 1600x1067 for Filters\n- shirts-08 (shirts) /media/library/shirts-08.webp 1600x2399 for Filters\n- shirts-09 (shirts) /media/library/shirts-09.webp 1600x2088 for Reader\n- shirts-10 (shirts) /media/library/shirts-10.webp 1600x1067 for Reader\n- shirts-11 (shirts) /media/library/shirts-11.webp 1600x2400 for Footer\n- shirts-12 (shirts) /media/library/shirts-12.webp 1600x2400 for Footer\n\nDecide the composition. For each source candidate state exactly: what you reuse, what you adapt, what does NOT apply to this domain, the dependencies needed, and whether it is genuinely suitable (decision REUSE / ADAPT / NO_MATCH). A NO_MATCH must produce a bounded authoring task; it must not stop the site.\n\nReturn JSON:\n{\"transfer_decisions\":[{\"candidate_id\":string,\"decision\":\"REUSE|ADAPT|NO_MATCH\",\"reuse\":string,\"adapt\":string,\"not_applicable\":string,\"dependencies\":string[],\"suitable\":boolean}],\n \"file_plan\":[{\"path\":\"src/...\",\"purpose\":string,\"exports\":string[]}],\n \"routes\":[{\"path\":string,\"component\":string}],\n \"sample_data_notes\":string,\n \"design\":{\"direction\":string,\"type_scale\":string,\"colour_notes\":string},\n \"authoring_tasks\":[string]}\nThe file_plan must cover the WHOLE application: an entry src/App.tsx plus a data module, page components and the section components the visitor tasks require. Plan at least 8 files and do not stop at one component. The excerpts above are reference material only; they do not limit the scope of the plan.\n<|im_end|>\n<|im_start|>assistant\n",
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "seed": 1,
+   "num_predict": 2000,
+   "num_ctx": 12288
+  }
+ },
+ "prompt": {
+  "system": "You are the manager of a source-first React website builder. Reply with ONE compact JSON object only.",
+  "user": "REQUEST:\nBuild a modern e-commerce website for a clothing brand named XYZ that sells shirts.\n\nVISITOR TASKS AND SECTIONS:\n{\n \"visitor_tasks\": [\n  \"Browse clothing items\",\n  \"View product details\",\n  \"Add items to cart\",\n  \"Checkout and complete purchase\",\n  \"Search for specific items\",\n  \"Filter products by category, price, etc.\",\n  \"Read customer reviews\",\n  \"Sign up for newsletters\",\n  \"Manage account and orders\"\n ],\n \"pages\": [\n  {\n   \"name\": \"Home\",\n   \"purpose\": \"Promote featured products and offer a quick overview of the brand\"\n  },\n  {\n   \"name\": \"Shop\",\n   \"purpose\": \"Display all available products for browsing\"\n  },\n  {\n   \"name\": \"Product Detail\",\n   \"purpose\": \"Provide detailed information about a specific product\"\n  },\n  {\n   \"name\": \"Cart\",\n   \"purpose\": \"Allow users to view and manage their shopping cart\"\n  },\n  {\n   \"name\": \"Checkout\",\n   \"purpose\": \"Guide users through the payment process\"\n  },\n  {\n   \"name\": \"Search\",\n   \"purpose\": \"Enable users to find products by keywords\"\n  },\n  {\n   \"name\": \"Category\",\n   \"purpose\": \"Display products within a specific category\"\n  },\n  {\n   \"name\": \"Reviews\",\n   \"purpose\": \"Show customer reviews for products\"\n  },\n  {\n   \"name\": \"Newsletter\",\n   \"purpose\": \"Allow users to sign up for the brand's newsletter\"\n  },\n  {\n   \"name\": \"Account\",\n   \"purpose\": \"Manage user account and order history\"\n  }\n ],\n \"sections\": [\n  {\n   \"role\": \"Navigation\",\n   \"task\": \"Provide quick access to all pages\",\n   \"source_kind\": \"navigation\",\n   \"must_author\": true\n  },\n  {\n   \"role\": \"Hero\",\n   \"task\": \"Promote featured products\",\n   \"source_kind\": \"hero\",\n   \"must_author\": true\n  },\n  {\n   \"role\": \"Cards\",\n   \"task\": \"Display product listings\",\n   \"source_kind\": \"cards\",\n   \"must_author\": true\n  },\n  {\n   \"role\": \"Filters\",\n   \"task\": \"Allow users to filter products\",\n   \"source_kind\": \"filters\",\n   \"must_author\": true\n  },\n  {\n   \"role\": \"Reader\",\n   \"task\": \"Display product details\",\n   \"source_kind\": \"reader\",\n   \"must_author\": true\n  },\n  {\n   \"role\": \"Footer\",\n   \"task\": \"Provide contact information and links\",\n   \"source_kind\": \"footer\",\n   \"must_author\": true\n  },\n  {\n   \"role\": \"Newsletter\",\n   \"task\": \"Allow users to sign up for the newsletter\",\n   \"source_kind\": \"newsletter\",\n   \"must_author\": true\n  },\n  {\n   \"role\": \"Other\",\n   \"task\": \"Display additional content\",\n   \"source_kind\": \"other\",\n   \"must_author\": true\n  }\n ],\n \"routes\": [\n  {\n   \"path\": \"/\",\n   \"page\": \"Home\"\n  },\n  {\n   \"path\": \"/shop\",\n   \"page\": \"Shop\"\n  },\n  {\n   \"path\": \"/shop/:category\",\n   \"page\": \"Category\"\n  },\n  {\n   \"path\": \"/product/:id\",\n   \"page\": \"Product Detail\"\n  },\n  {\n   \"path\": \"/cart\",\n   \"page\": \"Cart\"\n  },\n  {\n   \"path\": \"/checkout\",\n   \"page\": \"Checkout\"\n  },\n  {\n   \"path\": \"/search\",\n   \"page\": \"Search\"\n  },\n  {\n   \"path\": \"/reviews\",\n   \"page\": \"Reviews\"\n  },\n  {\n   \"path\": \"/newsletter\",\n   \"page\": \"Newsletter\"\n  },\n  {\n   \"path\": \"/account\",\n   \"page\": \"Account\"\n  }\n ]\n}\n\nRETRIEVED SOURCE CANDIDATES (each is real code from the local corpus; excerpts are on disk):\n[\n {\n  \"id\": \"b8d2e3cee1433617363e\",\n  \"provider\": \"cult-ui\",\n  \"role\": \"widget\",\n  \"for_section\": \"Navigation\",\n  \"exports\": [],\n  \"deps\": [\n   \"@radix-ui/react-navigation-menu@UNPINNED\",\n   \"class-variance-authority@UNPINNED\",\n   \"lucide-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-b8d2e3cee1433617363e.txt\",\n  \"excerpt_lines\": 110,\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/ui/navigation-menu.tsx\"\n },\n {\n  \"id\": \"736c9295fcc0e9117452\",\n  \"provider\": \"kibo-ui\",\n  \"role\": \"widget\",\n  \"for_section\": \"Navigation\",\n  \"exports\": [\n   \"title\"\n  ],\n  \"deps\": [\n   \"lucide-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-736c9295fcc0e9117452.txt\",\n  \"excerpt_lines\": 110,\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-1.tsx\"\n },\n {\n  \"id\": \"25cb38d967ff1ce9e53b\",\n  \"provider\": \"kibo-ui\",\n  \"role\": \"widget\",\n  \"for_section\": \"Navigation\",\n  \"exports\": [\n   \"title\"\n  ],\n  \"deps\": [\n   \"lucide-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-25cb38d967ff1ce9e53b.txt\",\n  \"excerpt_lines\": 101,\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-2.tsx\"\n },\n {\n  \"id\": \"24579212c7f0859bfe2f\",\n  \"provider\": \"kibo-ui\",\n  \"role\": \"widget\",\n  \"for_section\": \"Navigation\",\n  \"exports\": [\n   \"title\"\n  ],\n  \"deps\": [\n   \"lucide-react@UNPINNED\",\n   \"react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-24579212c7f0859bfe2f.txt\",\n  \"excerpt_lines\": 110,\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-3.tsx\"\n },\n {\n  \"id\": \"f8d0280a7a58b6b40d59\",\n  \"provider\": \"cult-ui\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Hero\",\n  \"exports\": [\n   \"HomeHero\"\n  ],\n  \"deps\": [\n   \"@hugeicons/core-free-icons@UNPINNED\",\n   \"@hugeicons/react@UNPINNED\",\n   \"@paper-design/shaders-react@UNPINNED\",\n   \"lucide-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-f8d0280a7a58b6b40d59.txt\",\n  \"excerpt_lines\": 110,\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/landing/home-hero.tsx\"\n },\n {\n  \"id\": \"90673bf7e1dec2f21208\",\n  \"provider\": \"cult-ui\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Hero\",\n  \"exports\": [\n   \"HeroColorPanelsTechItem\",\n   \"HeroColorPanelsCTAProps\",\n   \"HeroColorPanelsRootProps\",\n   \"HeroColorPanelsHeadingProps\",\n   \"HeroColorPanelsDescriptionProps\",\n   \"HeroColorPanelsActionsProps\",\n   \"HeroColorPanelsBadgesProps\",\n   \"HeroColorPanelsVisualProps\",\n   \"HeroColorPanelsMobileVisualProps\",\n   \"HeroColorPanelsProps\",\n   \"useHeroColorPanels\",\n   \"HeroColorPanelsRoot\",\n   \"HeroColorPanelsContainer\",\n   \"HeroColorPanelsContent\",\n   \"HeroColorPanelsHeading\",\n   \"HeroColorPanelsDescription\",\n   \"HeroColorPanelsActions\",\n   \"HeroColorPanelsCTA\",\n   \"HeroColorPanelsBadges\",\n   \"HeroColorPanelsVisual\",\n   \"HeroColorPanelsMobileVisual\",\n   \"HeroColorPanels\",\n   \"AISDKIcon\",\n   \"NextjsIcon\"\n  ],\n  \"deps\": [\n   \"@paper-design/shaders-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-90673bf7e1dec2f21208.txt\",\n  \"excerpt_lines\": 110,\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/registry/default/ui/hero-color-panel.tsx\"\n },\n {\n  \"id\": \"ebb8140a76014b48d6ae\",\n  \"provider\": \"cult-ui\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Hero\",\n  \"exports\": [\n   \"HeroDitheringTechItem\",\n   \"HeroDitheringCTAProps\",\n   \"HeroDitheringRootProps\",\n   \"HeroDitheringHeadingProps\",\n   \"HeroDitheringDescriptionProps\",\n   \"HeroDitheringActionsProps\",\n   \"HeroDitheringBadgesProps\",\n   \"HeroDitheringVisualProps\",\n   \"HeroDitheringMobileVisualProps\",\n   \"HeroDitheringProps\",\n   \"useHeroDithering\",\n   \"HeroDitheringRoot\",\n   \"HeroDitheringContainer\",\n   \"HeroDitheringContent\",\n   \"HeroDitheringHeading\",\n   \"HeroDitheringDescription\",\n   \"HeroDitheringActions\",\n   \"HeroDitheringCTA\",\n   \"HeroDitheringBadges\",\n   \"HeroDitheringVisual\",\n   \"HeroDitheringMobileVisual\",\n   \"HeroDithering\",\n   \"AISDKIcon\",\n   \"NextjsIcon\"\n  ],\n  \"deps\": [\n   \"@paper-design/shaders-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-ebb8140a76014b48d6ae.txt\",\n  \"excerpt_lines\": 110,\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/registry/default/ui/hero-dithering.tsx\"\n },\n {\n  \"id\": \"12cbcac99a278105d2c2\",\n  \"provider\": \"cult-ui\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Hero\",\n  \"exports\": [\n   \"HeroHeatmapTechItem\",\n   \"HeroHeatmapCTAProps\",\n   \"HeroHeatmapShaderOverrides\",\n   \"HeroHeatmapRootProps\",\n   \"HeroHeatmapHeadingProps\",\n   \"HeroHeatmapDescriptionProps\",\n   \"HeroHeatmapActionsProps\",\n   \"HeroHeatmapBadgesProps\",\n   \"HeroHeatmapVisualProps\",\n   \"HeroHeatmapMobileVisualProps\",\n   \"HeroHeatmapProps\",\n   \"useHeroHeatmap\",\n   \"HeroHeatmapRoot\",\n   \"HeroHeatmapContainer\",\n   \"HeroHeatmapContent\",\n   \"HeroHeatmapHeading\",\n   \"HeroHeatmapDescription\",\n   \"HeroHeatmapActions\",\n   \"HeroHeatmapCTA\",\n   \"HeroHeatmapBadges\",\n   \"HeroHeatmapVisual\",\n   \"HeroHeatmapMobileVisual\",\n   \"HeroHeatmap\",\n   \"AISDKIcon\",\n   \"NextjsIcon\"\n  ],\n  \"deps\": [\n   \"@paper-design/shaders-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-12cbcac99a278105d2c2.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/registry/default/ui/hero-heatmap.tsx\"\n },\n {\n  \"id\": \"f05f2c35363e18122ac9\",\n  \"provider\": \"local-3-releases\",\n  \"role\": \"widget\",\n  \"for_section\": \"Cards\",\n  \"exports\": [\n   \"DetailItem\",\n   \"ProductDetailProps\",\n   \"ProductDetail\"\n  ],\n  \"deps\": [\n   \"react@UNPINNED\"\n  ],\n  \"license\": \"USER_SUPPLIED_VERIFY_RIGHTS\",\n  \"excerpt_file\": \"source-f05f2c35363e18122ac9.txt\",\n  \"source_path\": \"daedalus-source-first/registry/releases/block.product-detail/1.0.0/canonical/product-detail.tsx\"\n },\n {\n  \"id\": \"b08ccd8773e9776888a5\",\n  \"provider\": \"local-3-releases\",\n  \"role\": \"widget\",\n  \"for_section\": \"Cards\",\n  \"exports\": [\n   \"ProductDetailModal\"\n  ],\n  \"deps\": [\n   \"@radix-ui/react-dialog@UNPINNED\",\n   \"react@UNPINNED\"\n  ],\n  \"license\": \"USER_SUPPLIED_VERIFY_RIGHTS\",\n  \"excerpt_file\": \"source-b08ccd8773e9776888a5.txt\",\n  \"source_path\": \"daedalus-source-first/registry/releases/block.product-detail/1.0.0/original/ProductDetailModal.tsx\"\n },\n {\n  \"id\": \"65083bb66ddd94c39cd9\",\n  \"provider\": \"tailark\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Cards\",\n  \"exports\": [\n   \"ProductFeatures2\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.475.0\",\n   \"react@^19.2.6\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-65083bb66ddd94c39cd9.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features-2.tsx\"\n },\n {\n  \"id\": \"827c3208cfbdec731fb1\",\n  \"provider\": \"origin-ui\",\n  \"role\": \"widget\",\n  \"for_section\": \"Filters\",\n  \"exports\": [\n   \"Component\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.522.0\",\n   \"react@^19.1.0\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-827c3208cfbdec731fb1.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/origin-ui/registry/default/components/navbar-components/filters.tsx\"\n },\n {\n  \"id\": \"65083bb66ddd94c39cd9\",\n  \"provider\": \"tailark\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Reader\",\n  \"exports\": [\n   \"ProductFeatures2\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.475.0\",\n   \"react@^19.2.6\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-65083bb66ddd94c39cd9.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features-2.tsx\"\n },\n {\n  \"id\": \"017b54df62bdd4b902dd\",\n  \"provider\": \"tailark\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Reader\",\n  \"exports\": [\n   \"ProductFeatures\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.475.0\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-017b54df62bdd4b902dd.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features.tsx\"\n },\n {\n  \"id\": \"7f357a09bea150261232\",\n  \"provider\": \"tailark\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Reader\",\n  \"exports\": [\n   \"ProductFeatures2\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.475.0\",\n   \"react@^19.2.6\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-7f357a09bea150261232.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/tailark/registry/bases/radix/dusk/pages/landing/one/sections/product-features-2.tsx\"\n },\n {\n  \"id\": \"df03fe036fbec49c095b\",\n  \"provider\": \"tailark\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Reader\",\n  \"exports\": [\n   \"ProductFeatures\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.475.0\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-df03fe036fbec49c095b.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/tailark/registry/bases/radix/dusk/pages/landing/one/sections/product-features.tsx\"\n },\n {\n  \"id\": \"ab65e0b0406e15fcc560\",\n  \"provider\": \"cult-ui\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Footer\",\n  \"exports\": [\n   \"Footer\"\n  ],\n  \"deps\": [\n   \"lucide-react@UNPINNED\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-ab65e0b0406e15fcc560.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/landing/footer.tsx\"\n },\n {\n  \"id\": \"58a2e1c0f26ec3299a53\",\n  \"provider\": \"cult-ui\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Footer\",\n  \"exports\": [\n   \"SiteFooter\"\n  ],\n  \"deps\": [],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-58a2e1c0f26ec3299a53.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/site-footer.tsx\"\n },\n {\n  \"id\": \"17a490355c3b3e7371f5\",\n  \"provider\": \"fancy-components\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Footer\",\n  \"exports\": [\n   \"Footer\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.545.0\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-17a490355c3b3e7371f5.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/fancy-components/src/components/footer.tsx\"\n },\n {\n  \"id\": \"4ddd5f32761eb090293e\",\n  \"provider\": \"kokonut-ui\",\n  \"role\": \"page-section\",\n  \"for_section\": \"Footer\",\n  \"exports\": [\n   \"Footer\"\n  ],\n  \"deps\": [\n   \"lucide-react@^0.556.0\"\n  ],\n  \"license\": \"MIT\",\n  \"excerpt_file\": \"source-4ddd5f32761eb090293e.txt\",\n  \"source_path\": \"../comp/daedalus-ui-corpus/sources/kokonut-ui/components/layout/footer.tsx\"\n }\n]\n\n\nREFERENCE MATERIAL ONLY — these excerpts show coding patterns; they are NOT the task. Plan the complete requested website (every page and section implied by the visitor tasks), not one component.\n--- b8d2e3cee1433617363e (cult-ui) ../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/ui/navigation-menu.tsx ---\nimport * as NavigationMenuPrimitive from \"@radix-ui/react-navigation-menu\";\nimport { cva } from \"class-variance-authority\";\nimport { ChevronDown } from \"lucide-react\";\nimport * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nconst NavigationMenu = React.forwardRef<\n  React.ElementRef<typeof NavigationMenuPrimitive.Root>,\n  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Root>\n>(({ className, children, ...props }, ref) => (\n  <NavigationMenuPrimitive.Root\n    ref={ref}\n    className={cn(\n      \"relative z-10 flex max-w-max flex-1 items-center justify-center\",\n      className\n    )}\n    {...props}\n  >\n    {children}\n    <NavigationMenuViewport />\n  </NavigationMenuPrimitive.Root>\n));\nNavigationMenu.displayName = NavigationMenuPrimitive.Root.displayName;\n\nconst NavigationMenuList = React.forwardRef<\n  React.ElementRef<typeof NavigationMenuPrimitive.List>,\n  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.List>\n>(({ className, ...props }, ref) => (\n  <NavigationMenuPrimitive.List\n    ref={ref}\n    className={cn(\n      \"group flex flex-1 list-none items-center justify-center space-x-1\",\n      className\n    )}\n    {...props}\n  />\n));\nNavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName;\n\n\n--- 736c9295fcc0e9117452 (kibo-ui) ../comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-1.tsx ---\n\"use client\";\n\nimport {\n  ArrowRight,\n  BarChart,\n  BookOpen,\n  Code,\n  FileText,\n  Palette,\n  Shield,\n  Sparkles,\n  Video,\n  Zap,\n} from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n} from \"@/components/ui/navigation-menu\";\n\nexport const title = \"Full Mega Menu\";\n\nconst coreFeatures = [\n  {\n    icon: Sparkles,\n    label: \"AI Assistant\",\n    description: \"Intelligent code suggestions\",\n    href: \"#\",\n  },\n  {\n    icon: Code,\n    label: \"Code Editor\",\n    description: \"Advanced syntax highlighting\",\n    href: \"#\",\n  },\n  {\n\n\nENGINEERING KNOWLEDGE (retrieved; the body text is the verified procedure — use what applies):\n[K-RESP-001] Layouts must not scroll horizontally at 375px\nTest every page at 375/768/1280. Common causes: a fixed-width grid, a wide nav row, or a non-wrapping flex line. Fix with responsive grid columns, wrapping navs and hidden low-priority badges. Verify: documentElement.scrollWidth <= innerWidth+1 at each width.\n\n[K-REACT-003] Null access on first render (collection lookup before data loads)\nSymptom: 'Cannot read properties of null/undefined (reading map/find/filter)'. Cause: a collection lookup runs before the async result arrives. Fix: default to []/null and render a loading or empty state; never call .map on undefined.\n\n[K-RESP-001] Layouts must not scroll horizontally at 375px\nTest every page at 375/768/1280. Common causes: a fixed-width grid, a wide nav row, or a non-wrapping flex line. Fix with responsive grid columns, wrapping navs and hidden low-priority badges. Verify: documentElement.scrollWidth <= innerWidth+1 at each width.\n\n\nAVAILABLE LOCAL PHOTOGRAPHY (real files, choose which sections use which):\n- shirts-01 (shirts) /media/library/shirts-01.webp 1600x2400 for Navigation\n- shirts-02 (shirts) /media/library/shirts-02.webp 1600x2400 for Navigation\n- shirts-03 (shirts) /media/library/shirts-03.webp 1600x2400 for Hero\n- shirts-04 (shirts) /media/library/shirts-04.webp 1600x2226 for Hero\n- shirts-05 (shirts) /media/library/shirts-05.webp 1600x1067 for Cards\n- shirts-06 (shirts) /media/library/shirts-06.webp 1600x2399 for Cards\n- shirts-07 (shirts) /media/library/shirts-07.webp 1600x1067 for Filters\n- shirts-08 (shirts) /media/library/shirts-08.webp 1600x2399 for Filters\n- shirts-09 (shirts) /media/library/shirts-09.webp 1600x2088 for Reader\n- shirts-10 (shirts) /media/library/shirts-10.webp 1600x1067 for Reader\n- shirts-11 (shirts) /media/library/shirts-11.webp 1600x2400 for Footer\n- shirts-12 (shirts) /media/library/shirts-12.webp 1600x2400 for Footer\n\nDecide the composition. For each source candidate state exactly: what you reuse, what you adapt, what does NOT apply to this domain, the dependencies needed, and whether it is genuinely suitable (decision REUSE / ADAPT / NO_MATCH). A NO_MATCH must produce a bounded authoring task; it must not stop the site.\n\nReturn JSON:\n{\"transfer_decisions\":[{\"candidate_id\":string,\"decision\":\"REUSE|ADAPT|NO_MATCH\",\"reuse\":string,\"adapt\":string,\"not_applicable\":string,\"dependencies\":string[],\"suitable\":boolean}],\n \"file_plan\":[{\"path\":\"src/...\",\"purpose\":string,\"exports\":string[]}],\n \"routes\":[{\"path\":string,\"component\":string}],\n \"sample_data_notes\":string,\n \"design\":{\"direction\":string,\"type_scale\":string,\"colour_notes\":string},\n \"authoring_tasks\":[string]}\nThe file_plan must cover the WHOLE application: an entry src/App.tsx plus a data module, page components and the section components the visitor tasks require. Plan at least 8 files and do not stop at one component. The excerpts above are reference material only; they do not limit the scope of the plan.",
+  "chars": 19034,
+  "approxTokens": 4759
+ },
+ "settings": {
+  "temperature": 0,
+  "seed": 1,
+  "num_predict": 2000,
+  "num_ctx": 12288
+ },
+ "context": {
+  "source": [
+   {
+    "id": "b8d2e3cee1433617363e",
+    "provider": "cult-ui",
+    "sha256": "f94c33ad159a13f33886658c8d68c90178d565c1eddb11563e7dfd7f2aca07d7",
+    "path": "../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/ui/navigation-menu.tsx",
+    "excerptLines": 40,
+    "excerpt": "import * as NavigationMenuPrimitive from \"@radix-ui/react-navigation-menu\";\nimport { cva } from \"class-variance-authority\";\nimport { ChevronDown } from \"lucide-react\";\nimport * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nconst NavigationMenu = React.forwardRef<\n  React.ElementRef<typeof NavigationMenuPrimitive.Root>,\n  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Root>\n>(({ className, children, ...props }, ref) => (\n  <NavigationMenuPrimitive.Root\n    ref={ref}\n    className={cn(\n      \"relative z-10 flex max-w-max flex-1 items-center justify-center\",\n      className\n    )}\n    {...props}\n  >\n    {children}\n    <NavigationMenuViewport />\n  </NavigationMenuPrimitive.Root>\n));\nNavigationMenu.displayName = NavigationMenuPrimitive.Root.displayName;\n\nconst NavigationMenuList = React.forwardRef<\n  React.ElementRef<typeof NavigationMenuPrimitive.List>,\n  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.List>\n>(({ className, ...props }, ref) => (\n  <NavigationMenuPrimitive.List\n    ref={ref}\n    className={cn(\n      \"group flex flex-1 list-none items-center justify-center space-x-1\",\n      className\n    )}\n    {...props}\n  />\n));\nNavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName;\n",
+    "excerptChars": 1260,
+    "approxTokens": 315,
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "736c9295fcc0e9117452",
+    "provider": "kibo-ui",
+    "sha256": "af1b70f6620ffefe8d0e3fb20523d9ef9360a02ad4ddd0a8577335be8b8be765",
+    "path": "../comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-1.tsx",
+    "excerptLines": 40,
+    "excerpt": "\"use client\";\n\nimport {\n  ArrowRight,\n  BarChart,\n  BookOpen,\n  Code,\n  FileText,\n  Palette,\n  Shield,\n  Sparkles,\n  Video,\n  Zap,\n} from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n} from \"@/components/ui/navigation-menu\";\n\nexport const title = \"Full Mega Menu\";\n\nconst coreFeatures = [\n  {\n    icon: Sparkles,\n    label: \"AI Assistant\",\n    description: \"Intelligent code suggestions\",\n    href: \"#\",\n  },\n  {\n    icon: Code,\n    label: \"Code Editor\",\n    description: \"Advanced syntax highlighting\",\n    href: \"#\",\n  },\n  {",
+    "excerptChars": 690,
+    "approxTokens": 173,
+    "included": true,
+    "missing": false
+   }
+  ],
+  "knowledge": [
+   {
+    "id": "K-RESP-001",
+    "title": "Layouts must not scroll horizontally at 375px",
+    "body": "Test every page at 375/768/1280. Common causes: a fixed-width grid, a wide nav row, or a non-wrapping flex line. Fix with responsive grid columns, wrapping navs and hidden low-priority badges. Verify: documentElement.scrollWidth <= innerWidth+1 at each width.",
+    "chars": 259,
+    "approxTokens": 65,
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "K-REACT-003",
+    "title": "Null access on first render (collection lookup before data loads)",
+    "body": "Symptom: 'Cannot read properties of null/undefined (reading map/find/filter)'. Cause: a collection lookup runs before the async result arrives. Fix: default to []/null and render a loading or empty state; never call .map on undefined.",
+    "chars": 234,
+    "approxTokens": 59,
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "K-RESP-001",
+    "title": "Layouts must not scroll horizontally at 375px",
+    "body": "Test every page at 375/768/1280. Common causes: a fixed-width grid, a wide nav row, or a non-wrapping flex line. Fix with responsive grid columns, wrapping navs and hidden low-priority badges. Verify: documentElement.scrollWidth <= innerWidth+1 at each width.",
+    "chars": 259,
+    "approxTokens": 65,
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "K-DETAIL-FOCUS",
+    "title": "Restore keyboard focus after a programmatic quick view",
+    "body": "Product detail is opened from an ordinary catalogue button outside a Radix trigger.\nEscape closes the panel but focus can land on the document.\nA controlled dialog has no registered trigger to receive focus on close.\nFocus a product card, press Enter, then Escape. Inspect document.activeElement.\nCapture the active opener at open autofocus and return focus to it on close if it is still connected.\nif (opener.current?.isConnected) { event.preventDefault(); opener.current.focus(); }\nChromium keyboard checks at 375, 768 and 1280 pixels.",
+    "chars": 537,
+    "approxTokens": 135,
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "K-CONFLICT-001",
+    "title": "Pin versions and keep one React instance",
+    "body": "Advanced blocks may demand peer ranges the foundation's bundler rejects (observed: framer-motion 12 with motion-dom under Vite 8/rolldown). Resolve by aligning the library version family, not by mixing copies of React. Verify: a clean install builds and only one react/react-dom resolves.",
+    "chars": 288,
+    "approxTokens": 72,
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "K-REACT-001",
+    "title": "Compose pages from verified blocks; do not regenerate foundations",
+    "body": "Prefer composing verified registry blocks and frozen primitives over writing new foundational code. Pattern: the page owns state, blocks are presentational, adapters map data. Example: <ProductCatalogue items status onAdd /> fed by useProductCatalogue(). Verify: the page builds and the block renders with live data.",
+    "chars": 316,
+    "approxTokens": 79,
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "K-DETAIL-FOCUS",
+    "title": "Restore keyboard focus after a programmatic quick view",
+    "body": "Product detail is opened from an ordinary catalogue button outside a Radix trigger.\nEscape closes the panel but focus can land on the document.\nA controlled dialog has no registered trigger to receive focus on close.\nFocus a product card, press Enter, then Escape. Inspect document.activeElement.\nCapture the active opener at open autofocus and return focus to it on close if it is still connected.\nif (opener.current?.isConnected) { event.preventDefault(); opener.current.focus(); }\nChromium keyboard checks at 375, 768 and 1280 pixels.",
+    "chars": 537,
+    "approxTokens": 135,
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "K-GSAP-SPLIT",
+    "title": "Load gsap and ScrollTrigger by dynamic import inside scroll-driven blocks",
+    "body": "An imported block needs gsap and a plugin such as ScrollTrigger.\nA block either adds tens of KB to the entry chunk or renders before its plugin is registered and mis-measures.\nA static import loads the runtime for every visitor and can run before the plugin registers.\nInspect the build output for a separate gsap chunk; log the ready flag before creating triggers.\nawait Promise.all([import('gsap'), import('gsap/ScrollTrigger')]), register the plugin, then set an animationReady state that gates the effects.\nPromise.all([import(\"gsap\"), import(\"gsap/ScrollTrigger\")]).then(([g, s]) => { g.gsap.reg",
+    "chars": 600,
+    "approxTokens": 150,
+    "included": true,
+    "missing": false
+   }
+  ],
+  "assets": [
+   {
+    "id": "shirts-01",
+    "category": "shirts",
+    "localPath": "assets/library/shirts/card/shirts-01.webp",
+    "servedPath": "/media/library/shirts-01.webp",
+    "heroPath": "/media/library/shirts-01.webp",
+    "alt": "Shirts photography from the local asset library (shirts-01)",
+    "width": 1600,
+    "height": 2400,
+    "reasons": [
+     "category shirts matches the requested kind of imagery",
+     "tag match: shirts",
+     "cutout framing suits product display"
+    ],
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "shirts-02",
+    "category": "shirts",
+    "localPath": "assets/library/shirts/card/shirts-02.webp",
+    "servedPath": "/media/library/shirts-02.webp",
+    "heroPath": "/media/library/shirts-02.webp",
+    "alt": "Shirts photography from the local asset library (shirts-02)",
+    "width": 1600,
+    "height": 2400,
+    "reasons": [
+     "category shirts matches the requested kind of imagery",
+     "tag match: shirts",
+     "cutout framing suits product display"
+    ],
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "shirts-03",
+    "category": "shirts",
+    "localPath": "assets/library/shirts/card/shirts-03.webp",
+    "servedPath": "/media/library/shirts-03.webp",
+    "heroPath": "/media/library/shirts-03.webp",
+    "alt": "Shirts photography from the local asset library (shirts-03)",
+    "width": 1600,
+    "height": 2400,
+    "reasons": [
+     "category shirts matches the requested kind of imagery",
+     "tag match: shirts",
+     "suitable for hero",
+     "cutout framing suits product display"
+    ],
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "shirts-04",
+    "category": "shirts",
+    "localPath": "assets/library/shirts/card/shirts-04.webp",
+    "servedPath": "/media/library/shirts-04.webp",
+    "heroPath": "/media/library/shirts-04.webp",
+    "alt": "Shirts photography from the local asset library (shirts-04)",
+    "width": 1600,
+    "height": 2226,
+    "reasons": [
+     "category shirts matches the requested kind of imagery",
+     "tag match: shirts",
+     "suitable for hero",
+     "cutout framing suits product display"
+    ],
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "shirts-05",
+    "category": "shirts",
+    "localPath": "assets/library/shirts/card/shirts-05.webp",
+    "servedPath": "/media/library/shirts-05.webp",
+    "heroPath": "/media/library/shirts-05.webp",
+    "alt": "Shirts photography from the local asset library (shirts-05)",
+    "width": 1600,
+    "height": 1067,
+    "reasons": [
+     "category shirts matches the requested kind of imagery",
+     "tag match: shirts",
+     "suitable for product-card",
+     "cutout framing suits product display"
+    ],
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "shirts-06",
+    "category": "shirts",
+    "localPath": "assets/library/shirts/card/shirts-06.webp",
+    "servedPath": "/media/library/shirts-06.webp",
+    "heroPath": "/media/library/shirts-06.webp",
+    "alt": "Shirts photography from the local asset library (shirts-06)",
+    "width": 1600,
+    "height": 2399,
+    "reasons": [
+     "category shirts matches the requested kind of imagery",
+     "tag match: shirts",
+     "suitable for product-card",
+     "cutout framing suits product display"
+    ],
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "shirts-07",
+    "category": "shirts",
+    "localPath": "assets/library/shirts/card/shirts-07.webp",
+    "servedPath": "/media/library/shirts-07.webp",
+    "heroPath": "/media/library/shirts-07.webp",
+    "alt": "Shirts photography from the local asset library (shirts-07)",
+    "width": 1600,
+    "height": 1067,
+    "reasons": [
+     "category shirts matches the requested kind of imagery",
+     "tag match: shirts",
+     "suitable for product-card",
+     "cutout framing suits product display"
+    ],
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "shirts-08",
+    "category": "shirts",
+    "localPath": "assets/library/shirts/card/shirts-08.webp",
+    "servedPath": "/media/library/shirts-08.webp",
+    "heroPath": "/media/library/shirts-08.webp",
+    "alt": "Shirts photography from the local asset library (shirts-08)",
+    "width": 1600,
+    "height": 2399,
+    "reasons": [
+     "category shirts matches the requested kind of imagery",
+     "tag match: shirts",
+     "suitable for product-card",
+     "cutout framing suits product display"
+    ],
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "shirts-09",
+    "category": "shirts",
+    "localPath": "assets/library/shirts/card/shirts-09.webp",
+    "servedPath": "/media/library/shirts-09.webp",
+    "heroPath": "/media/library/shirts-09.webp",
+    "alt": "Shirts photography from the local asset library (shirts-09)",
+    "width": 1600,
+    "height": 2088,
+    "reasons": [
+     "category shirts matches the requested kind of imagery",
+     "tag match: shirts",
+     "suitable for product-card",
+     "cutout framing suits product display"
+    ],
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "shirts-10",
+    "category": "shirts",
+    "localPath": "assets/library/shirts/card/shirts-10.webp",
+    "servedPath": "/media/library/shirts-10.webp",
+    "heroPath": "/media/library/shirts-10.webp",
+    "alt": "Shirts photography from the local asset library (shirts-10)",
+    "width": 1600,
+    "height": 1067,
+    "reasons": [
+     "category shirts matches the requested kind of imagery",
+     "tag match: shirts",
+     "suitable for product-card",
+     "cutout framing suits product display"
+    ],
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "shirts-11",
+    "category": "shirts",
+    "localPath": "assets/library/shirts/card/shirts-11.webp",
+    "servedPath": "/media/library/shirts-11.webp",
+    "heroPath": "/media/library/shirts-11.webp",
+    "alt": "Shirts photography from the local asset library (shirts-11)",
+    "width": 1600,
+    "height": 2400,
+    "reasons": [
+     "category shirts matches the requested kind of imagery",
+     "tag match: shirts",
+     "cutout framing suits product display"
+    ],
+    "included": true,
+    "missing": false
+   },
+   {
+    "id": "shirts-12",
+    "category": "shirts",
+    "localPath": "assets/library/shirts/card/shirts-12.webp",
+    "servedPath": "/media/library/shirts-12.webp",
+    "heroPath": "/media/library/shirts-12.webp",
+    "alt": "Shirts photography from the local asset library (shirts-12)",
+    "width": 1600,
+    "height": 2400,
+    "reasons": [
+     "category shirts matches the requested kind of imagery",
+     "tag match: shirts",
+     "cutout framing suits product display"
+    ],
+    "included": true,
+    "missing": false
+   }
+  ],
+  "sourceCount": 2,
+  "knowledgeCount": 8,
+  "assetCount": 12
+ },
+ "response": {
+  "raw": "```json\n{\n  \"transfer_decisions\": [\n    {\n      \"candidate_id\": \"b8d2e3cee1433617363e\",\n      \"decision\": \"REUSE\",\n      \"reuse\": \"NavigationMenu\",\n      \"adapt\": \"\",\n      \"not_applicable\": \"\",\n      \"dependencies\": [\"@radix-ui/react-navigation-menu\", \"class-variance-authority\", \"lucide-react\"],\n      \"suitable\": true\n    },\n    {\n      \"candidate_id\": \"f8d0280a7a58b6b40d59\",\n      \"decision\": \"REUSE\",\n      \"reuse\": \"HomeHero\",\n      \"adapt\": \"\",\n      \"not_applicable\": \"\",\n      \"dependencies\": [\"@hugeicons/core-free-icons\", \"@hugeicons/react\", \"@paper-design/shaders-react\", \"lucide-react\"],\n      \"suitable\": true\n    },\n    {\n      \"candidate_id\": \"f05f2c35363e18122ac9\",\n      \"decision\": \"REUSE\",\n      \"reuse\": \"DetailItem\",\n      \"adapt\": \"\",\n      \"not_applicable\": \"\",\n      \"dependencies\": [\"react\"],\n      \"suitable\": true\n    },\n    {\n      \"candidate_id\": \"827c3208cfbdec731fb1\",\n      \"decision\": \"REUSE\",\n      \"reuse\": \"Component\",\n      \"adapt\": \"\",\n      \"not_applicable\": \"\",\n      \"dependencies\": [\"lucide-react\", \"react\"],\n      \"suitable\": true\n    },\n    {\n      \"candidate_id\": \"ab65e0b0406e15fcc560\",\n      \"decision\": \"REUSE\",\n      \"reuse\": \"Footer\",\n      \"adapt\": \"\",\n      \"not_applicable\": \"\",\n      \"dependencies\": [\"lucide-react\"],\n      \"suitable\": true\n    },\n    {\n      \"candidate_id\": \"17a490355c3b3e7371f5\",\n      \"decision\": \"REUSE\",\n      \"reuse\": \"Footer\",\n      \"adapt\": \"\",\n      \"not_applicable\": \"\",\n      \"dependencies\": [\"lucide-react\"],\n      \"suitable\": true\n    },\n    {\n      \"candidate_id\": \"4ddd5f32761eb090293e\",\n      \"decision\": \"REUSE\",\n      \"reuse\": \"Footer\",\n      \"adapt\": \"\",\n      \"not_applicable\": \"\",\n      \"dependencies\": [\"lucide-react\"],\n      \"suitable\": true\n    },\n    {\n      \"candidate_id\": \"65083bb66ddd94c39cd9\",\n      \"decision\": \"REUSE\",\n      \"reuse\": \"ProductFeatures2\",\n      \"adapt\": \"\",\n      \"not_applicable\": \"\",\n      \"dependencies\": [\"lucide-react\", \"react\"],\n      \"suitable\": true\n    }\n  ],\n  \"file_plan\": [\n    {\n      \"path\": \"src/App.tsx\",\n      \"purpose\": \"Entry point of the application\",\n      \"exports\": [\"App\"]\n    },\n    {\n      \"path\": \"src/data.ts\",\n      \"purpose\": \"Data module for product data\",\n      \"exports\": [\"products\"]\n    },\n    {\n      \"path\": \"src/components/Navigation.tsx\",\n      \"purpose\": \"Navigation component\",\n      \"exports\": [\"Navigation\"]\n    },\n    {\n      \"path\": \"src/components/HomeHero.tsx\",\n      \"purpose\": \"Hero section for the home page\",\n      \"exports\": [\"HomeHero\"]\n    },\n    {\n      \"path\": \"src/components/ProductDetail.tsx\",\n      \"purpose\": \"Product detail component\",\n      \"exports\": [\"ProductDetail\"]\n    },\n    {\n      \"path\": \"src/components/Filters.tsx\",\n      \"purpose\": \"Filters component\",\n      \"exports\": [\"Filters\"]\n    },\n    {\n      \"path\": \"src/components/Cards.tsx\",\n      \"purpose\": \"Cards component for product listings\",\n      \"exports\": [\"Cards\"]\n    },\n    {\n      \"path\": \"src/components/Checkout.tsx\",\n      \"purpose\": \"Checkout component\",\n      \"exports\": [\"Checkout\"]\n    },\n    {\n      \"path\": \"src/components/Newsletter.tsx\",\n      \"purpose\": \"Newsletter sign-up component\",\n      \"exports\": [\"Newsletter\"]\n    },\n    {\n      \"path\": \"src/components/Account.tsx\",\n      \"purpose\": \"Account management component\",\n      \"exports\": [\"Account\"]\n    }\n  ],\n  \"routes\": [\n    {\n      \"path\": \"/\",\n      \"component\": \"HomeHero\"\n    },\n    {\n      \"path\": \"/shop\",\n      \"component\": \"Cards\"\n    },\n    {\n      \"path\": \"/shop/:category\",\n      \"component\": \"Cards\"\n    },\n    {\n      \"path\": \"/product/:id\",\n      \"component\": \"ProductDetail\"\n    },\n    {\n      \"path\": \"/cart\",\n      \"component\": \"Cart\"\n    },\n    {\n      \"path\": \"/checkout\",\n      \"component\": \"Checkout\"\n    },\n    {\n      \"path\": \"/search\",\n      \"component\": \"Cards\"\n    },\n    {\n      \"path\": \"/reviews\",\n      \"component\": \"Cards\"\n    },\n    {\n      \"path\": \"/newsletter\",\n      \"component\": \"Newsletter\"\n    },\n    {\n      \"path\": \"/account\",\n      \"component\": \"Account\"\n    }\n  ],\n  \"sample_data_notes\": \"Sample data for products should include details such as id, name, description, price, image, and category.\",\n  \"design\": {\n    \"direction\": \"left-to-right\",\n    \"type_scale\": \"16px, 20px, 24px, 32px\",\n    \"colour_notes\": \"Primary color: #FF5733, Secondary color: #33FF57, Background color: #F5F5F5\"\n  },\n  \"authoring_tasks\": [\n    \"Create a data module to fetch and store product data.\",\n    \"Implement the navigation menu with links to different sections of the website.\",\n    \"Design and implement the hero section for the home page.\",\n    \"Create a product detail component that displays detailed information about a specific product.\",\n    \"Implement a filters component to allow users to filter products by category, price, etc.\",\n    \"Design and implement a cards component to display product listings.\",\n    \"Create a checkout component that guides users through the payment process.\",\n    \"Implement a newsletter sign-up component that allows users to sign up for the brand's newsletter.\",\n    \"Design and implement an account management component that allows users to manage their account and order history.\"\n  ]\n}\n```",
+  "chars": 5181,
+  "approxTokens": 1296,
+  "done_reason": "stop",
+  "eval_count": 1426,
+  "prompt_eval_count": 6185,
+  "total_duration_ns": 365673332083
+ },
+ "parsed": null,
+ "timing": {
+  "startedAt": "2026-11-23T21:23:52.980Z",
+  "milliseconds": 365744
+ },
+ "error": null,
+ "status": "ok"
+}

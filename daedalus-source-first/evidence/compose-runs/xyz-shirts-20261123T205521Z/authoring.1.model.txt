@@ -1,0 +1,114 @@
+=== FILE: src/App.tsx ===
+```tsx
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import HomeHero from './components/HomeHero';
+import Navigation from './components/Navigation';
+import ProductDetail from './components/ProductDetail';
+import Cards from './components/Cards';
+import Filters from './components/Filters';
+import Checkout from './components/Checkout';
+import Newsletter from './components/Newsletter';
+import Account from './components/Account';
+import { products } from './data';
+
+const App: React.FC = () => {
+  return (
+    <div className="bg-background text-foreground">
+      <Navigation />
+      <Routes>
+        <Route path="/" element={<HomeHero />} />
+        <Route path="/products" element={<Cards products={products} />} />
+        <Route path="/products/:id" element={<ProductDetail />} />
+        <Route path="/filters" element={<Filters />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/newsletter" element={<Newsletter />} />
+        <Route path="/account" element={<Account />} />
+      </Routes>
+    </div>
+  );
+};
+
+export default App;
+```
+
+=== FILE: src/data.ts ===
+```ts
+export const products = [
+  {
+    id: 1,
+    name: 'Shirt 1',
+    price: 29.99,
+    image: '/media/library/shirts-05.webp',
+    alt: 'Shirts photography from the local asset library (shirts-05)',
+  },
+  {
+    id: 2,
+    name: 'Shirt 2',
+    price: 39.99,
+    image: '/media/library/shirts-06.webp',
+    alt: 'Shirts photography from the local asset library (shirts-06)',
+  },
+  // Sample data
+];
+```
+
+=== FILE: src/components/Navigation.tsx ===
+```tsx
+import React from 'react';
+import { NavigationMenu } from './Navigation';
+import { HomeHero } from './HomeHero';
+
+const Navigation: React.FC = () => {
+  return (
+    <nav className="bg-card text-foreground">
+      <NavigationMenu />
+      <HomeHero />
+    </nav>
+  );
+};
+
+export default Navigation;
+```
+
+=== FILE: src/components/HomeHero.tsx ===
+```tsx
+import React from 'react';
+import { HomeHero } from './HomeHero';
+
+const HomeHero: React.FC = () => {
+  return (
+    <header className="bg-card text-foreground">
+      <HomeHero />
+    </header>
+  );
+};
+
+export default HomeHero;
+```
+
+=== FILE: src/components/ProductDetail.tsx ===
+```tsx
+import React from 'react';
+import { useParams } from 'react-router-dom';
+import { products } from '../data';
+
+const ProductDetail: React.FC = () => {
+  const { id } = useParams();
+  const product = products.find(p => p.id.toString() === id);
+
+  if (!product) {
+    return <div>Product not found</div>;
+  }
+
+  return (
+    <div className="bg-card text-foreground">
+      <h1>{product.name}</h1>
+      <img src={product.image} alt={product.alt} />
+      <p>${product.price}</p>
+    </div>
+  );
+};
+
+export default ProductDetail;
+```

@@ -1,0 +1,67 @@
+{
+ "runId": "xyz-shirts-20261123T205134Z",
+ "model": "qwen2.5-coder:7b",
+ "request": "Build a modern e-commerce website for a clothing brand named XYZ that sells shirts.",
+ "startedAt": "2026-11-23T20:51:34.941Z",
+ "source": true,
+ "knowledge": true,
+ "stages": [
+  {
+   "name": "user.requirements",
+   "at": "2026-11-23T20:51:34.942Z",
+   "stageId": "stage-001-user.requirements"
+  },
+  {
+   "name": "ui.retrieval",
+   "at": "2026-11-23T20:53:05.095Z",
+   "stageId": "stage-002-ui.retrieval"
+  },
+  {
+   "name": "asset.retrieval",
+   "at": "2026-11-23T20:53:08.303Z",
+   "stageId": "stage-003-asset.retrieval"
+  },
+  {
+   "name": "knowledge.retrieval",
+   "at": "2026-11-23T20:53:08.320Z",
+   "stageId": "stage-004-knowledge.retrieval"
+  },
+  {
+   "name": "planner",
+   "at": "2026-11-23T20:53:08.675Z",
+   "stageId": "stage-005-planner"
+  }
+ ],
+ "modelCalls": [
+  {
+   "id": "call-001-user.requirements",
+   "stage": "user.requirements",
+   "parentStageId": "stage-001-user.requirements",
+   "promptChars": 721,
+   "approxPromptTokens": 181,
+   "eval_count": 822,
+   "seconds": 90,
+   "done_reason": "stop",
+   "sourceIncluded": 0,
+   "knowledgeIncluded": 0,
+   "callFile": "calls/001-user.requirements.json"
+  },
+  {
+   "id": "call-002-planner",
+   "stage": "planner",
+   "parentStageId": "stage-005-planner",
+   "promptChars": 30039,
+   "approxPromptTokens": 7510,
+   "eval_count": 499,
+   "seconds": 103,
+   "done_reason": "stop",
+   "sourceIncluded": 3,
+   "knowledgeIncluded": 8,
+   "callFile": "calls/002-planner.json"
+  }
+ ],
+ "files": [],
+ "repairs": [],
+ "verification": null,
+ "status": "PLAN_FAILED"
+}

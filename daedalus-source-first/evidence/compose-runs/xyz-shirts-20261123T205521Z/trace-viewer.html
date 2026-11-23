@@ -1,0 +1,2024 @@
+<!doctype html><meta charset="utf-8"><title>Daedalus trace — evidence/compose-runs/xyz-shirts-20261123T205521Z</title><style>
+body{background:#0e1116;color:#e6ecf5;font:13px/1.5 -apple-system,system-ui,sans-serif;margin:0;padding:20px}
+h1{font-size:20px;margin:0 0 6px}h2{font-size:15px;margin:0 0 8px}h4{margin:10px 0 2px;color:#9fb3d1;font-size:12px}
+.badge{border:1px solid #2f5c45;color:#54c08a;border-radius:5px;padding:1px 7px;font-size:11px}
+.badge.skip{border-color:#4a3a26;color:#d0a35c}
+.stage{background:#151a22;border:1px solid #222a36;border-radius:10px;padding:14px;margin:12px 0}
+pre{background:#0b0e13;border:1px solid #1e2531;border-radius:7px;padding:9px;overflow:auto;max-height:340px;font-size:11.5px;white-space:pre-wrap}
+details summary{cursor:pointer;color:#cbd8ea;font-size:12.5px}.meta{color:#93a1b5;font-size:11.5px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid #222a36;padding:5px;text-align:left}th{color:#93a1b5}
+.thumb{width:44px;height:30px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-left:6px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.pics img{width:100%;height:84px;object-fit:cover;border-radius:6px}
+.kv{display:flex;gap:18px;flex-wrap:wrap}.kv div{background:#151a22;border:1px solid #222a36;border-radius:8px;padding:8px 12px}
+</style>
+<h1>Daedalus run trace — </h1>
+<p class="meta">request: “” · model  · status <b>?</b> · source off · knowledge off</p>
+<div class="kv">
+ <div>files written<br><b>10</b></div>
+ <div>model calls<br><b>5</b></div>
+ <div>photos selected<br><b>12</b> of 46</div>
+ <div>knowledge records<br><b>8</b></div>
+ <div>build<br><b>tsc</b></div>
+ <div>browser errors<br><b>0</b></div>
+ <div>payload check<br><b>not run</b></div>
+</div>
+<h2 style="margin-top:18px">Stage chain</h2>
+<section class="stage" id="user.requirements">
+  <h2>user.requirements <span class="badge skip">not in this run</span></h2>
+  <details><summary>call-001-user.requirements · prompt 721 chars ≈ 181 tok · out 3202 chars · 86317 ms · <b>ok</b></summary>
+    <p class="meta">source in payload: 0 · knowledge: 0 · assets: 0 · file: calls/call-001-user.requirements</p>
+    <h4>system</h4><pre>You are a product planner for a website generator. Reply with ONE compact JSON object only.</pre>
+    <h4>user (what the model actually received)</h4><pre>REQUEST:
+Build a modern e-commerce website for a clothing brand named XYZ that sells shirts.
+
+Describe what a *visitor* must be able to do, then the pages and sections that serve those tasks. Do not default to "hero + cards + footer": derive the sections from the visitor tasks.
+
+Return JSON: {"visitor_tasks":[string], "pages":[{"name":string,"purpose":string}], "sections":[{"role":string,"task":string,"source_kind":"navigation|hero|cards|filters|reader|footer|newsletter|other","must_author":boolean}], "routes":[{"path":string,"page":string}]}</pre>
+    <h4>raw response</h4><pre>```json
+{
+  "visitor_tasks": [
+    "Browse clothing items",
+    "View product details",
+    "Add items to cart",
+    "Checkout and complete purchase",
+    "Search for specific items",
+    "Filter products by category, price, etc.",
+    "Read customer reviews",
+    "Sign up for newsletters",
+    "Manage account and orders"
+  ],
+  "pages": [
+    {
+      "name": "Home",
+      "purpose": "Promote featured products and offer a quick overview of the brand"
+    },
+    {
+      "name": "Shop",
+      "purpose": "Display all available products for browsing"
+    },
+    {
+      "name": "Product Detail",
+      "purpose": "Provide detailed information about a specific product"
+    },
+    {
+      "name": "Cart",
+      "purpose": "Allow users to view and manage their shopping cart"
+    },
+    {
+      "name": "Checkout",
+      "purpose": "Guide users through the payment process"
+    },
+    {
+      "name": "Search",
+      "purpose": "Enable users to find products by keywords"
+    },
+    {
+      "name": "Category",
+      "purpose": "Display products within a specific category"
+    },
+    {
+      "name": "Reviews",
+      "purpose": "Show customer reviews for products"
+    },
+    {
+      "name": "Newsletter",
+      "purpose": "Allow users to sign up for the brand's newsletter"
+    },
+    {
+      "name": "Account",
+      "purpose": "Manage user account and order history"
+    }
+  ],
+  "sections": [
+    {
+      "role": "Navigation",
+      "task": "Provide quick access to all pages",
+      "source_kind": "navigation",
+      "must_author": true
+    },
+    {
+      "role": "Hero",
+      "task": "Promote featured products",
+      "source_kind": "hero",
+      "must_author": true
+    },
+    {
+      "role": "Cards",
+      "task": "Display product listings",
+      "source_kind": "cards",
+      "must_author": true
+    },
+    {
+      "role": "Filters",
+      "task": "Allow users to filter products",
+      "source_kind": "filters",
+      "must_author": true
+    },
+    {
+      "role": "Reader",
+      "task": "Display product details",
+      "source_kind": "reader",
+      "must_author": true
+    },
+    {
+      "role": "Footer",
+      "task": "Provide contact information and links",
+      "source_kind": "footer",
+      "must_author": true
+    },
+    {
+      "role": "Newsletter",
+      "task": "Allow users to sign up for the newsletter",
+      "source_kind": "newsletter",
+      "must_author": true
+    },
+    {
+      "role": "Other",
+      "task": "Display additional content",
+      "source_kind": "other",
+      "must_author": true
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "page": "Home"
+    },
+    {
+      "path": "/shop",
+      "page": "Shop"
+    },
+    {
+      "path": "/shop/:category",
+      "page": "Category"
+    },
+    {
+      "path": "/product/:id",
+      "page": "Product Detail"
+    },
+    {
+      "path": "/cart",
+      "page": "Cart"
+    },
+    {
+      "path": "/checkout",
+      "page": "Checkout"
+    },
+    {
+      "path": "/search",
+      "page": "Search"
+    },
+    {
+      "path": "/reviews",
+      "page": "Reviews"
+    },
+    {
+      "path": "/newsletter",
+      "page": "Newsletter"
+    },
+    {
+      "path": "/account",
+      "page": "Account"
+    }
+  ]
+}
+```</pre></details>
+  
+  </section><section class="stage" id="ui.retrieval">
+  <h2>ui.retrieval <span class="badge skip">not in this run</span></h2>
+  <p class="meta">deterministic stage — no model call</p>
+  
+  </section><section class="stage" id="asset.retrieval">
+  <h2>asset.retrieval <span class="badge skip">not in this run</span></h2>
+  <p class="meta">deterministic stage — no model call</p>
+  <div class="pics"><figure><img src="assets/library/shirts/card/shirts-01.webp"><figcaption>shirts-01 · shirts<br>→ /media/library/shirts-01.webp</figcaption></figure><figure><img src="assets/library/shirts/card/shirts-02.webp"><figcaption>shirts-02 · shirts<br>→ /media/library/shirts-02.webp</figcaption></figure><figure><img src="assets/library/shirts/card/shirts-03.webp"><figcaption>shirts-03 · shirts<br>→ /media/library/shirts-03.webp</figcaption></figure><figure><img src="assets/library/shirts/card/shirts-04.webp"><figcaption>shirts-04 · shirts<br>→ /media/library/shirts-04.webp</figcaption></figure><figure><img src="assets/library/shirts/card/shirts-05.webp"><figcaption>shirts-05 · shirts<br>→ /media/library/shirts-05.webp</figcaption></figure><figure><img src="assets/library/shirts/card/shirts-06.webp"><figcaption>shirts-06 · shirts<br>→ /media/library/shirts-06.webp</figcaption></figure><figure><img src="assets/library/shirts/card/shirts-07.webp"><figcaption>shirts-07 · shirts<br>→ /media/library/shirts-07.webp</figcaption></figure><figure><img src="assets/library/shirts/card/shirts-08.webp"><figcaption>shirts-08 · shirts<br>→ /media/library/shirts-08.webp</figcaption></figure><figure><img src="assets/library/shirts/card/shirts-09.webp"><figcaption>shirts-09 · shirts<br>→ /media/library/shirts-09.webp</figcaption></figure><figure><img src="assets/library/shirts/card/shirts-10.webp"><figcaption>shirts-10 · shirts<br>→ /media/library/shirts-10.webp</figcaption></figure><figure><img src="assets/library/shirts/card/shirts-11.webp"><figcaption>shirts-11 · shirts<br>→ /media/library/shirts-11.webp</figcaption></figure><figure><img src="assets/library/shirts/card/shirts-12.webp"><figcaption>shirts-12 · shirts<br>→ /media/library/shirts-12.webp</figcaption></figure></div>
+  </section><section class="stage" id="knowledge.retrieval">
+  <h2>knowledge.retrieval <span class="badge skip">not in this run</span></h2>
+  <p class="meta">deterministic stage — no model call</p>
+  
+  </section><section class="stage" id="planner">
+  <h2>planner <span class="badge skip">not in this run</span></h2>
+  <details><summary>call-002-planner · prompt 19034 chars ≈ 4759 tok · out 5181 chars · 290399 ms · <b>ok</b></summary>
+    <p class="meta">source in payload: 2 · knowledge: 8 · assets: 12 · file: calls/call-002-planner</p>
+    <h4>system</h4><pre>You are the manager of a source-first React website builder. Reply with ONE compact JSON object only.</pre>
+    <h4>user (what the model actually received)</h4><pre>REQUEST:
+Build a modern e-commerce website for a clothing brand named XYZ that sells shirts.
+
+VISITOR TASKS AND SECTIONS:
+{
+ "visitor_tasks": [
+  "Browse clothing items",
+  "View product details",
+  "Add items to cart",
+  "Checkout and complete purchase",
+  "Search for specific items",
+  "Filter products by category, price, etc.",
+  "Read customer reviews",
+  "Sign up for newsletters",
+  "Manage account and orders"
+ ],
+ "pages": [
+  {
+   "name": "Home",
+   "purpose": "Promote featured products and offer a quick overview of the brand"
+  },
+  {
+   "name": "Shop",
+   "purpose": "Display all available products for browsing"
+  },
+  {
+   "name": "Product Detail",
+   "purpose": "Provide detailed information about a specific product"
+  },
+  {
+   "name": "Cart",
+   "purpose": "Allow users to view and manage their shopping cart"
+  },
+  {
+   "name": "Checkout",
+   "purpose": "Guide users through the payment process"
+  },
+  {
+   "name": "Search",
+   "purpose": "Enable users to find products by keywords"
+  },
+  {
+   "name": "Category",
+   "purpose": "Display products within a specific category"
+  },
+  {
+   "name": "Reviews",
+   "purpose": "Show customer reviews for products"
+  },
+  {
+   "name": "Newsletter",
+   "purpose": "Allow users to sign up for the brand's newsletter"
+  },
+  {
+   "name": "Account",
+   "purpose": "Manage user account and order history"
+  }
+ ],
+ "sections": [
+  {
+   "role": "Navigation",
+   "task": "Provide quick access to all pages",
+   "source_kind": "navigation",
+   "must_author": true
+  },
+  {
+   "role": "Hero",
+   "task": "Promote featured products",
+   "source_kind": "hero",
+   "must_author": true
+  },
+  {
+   "role": "Cards",
+   "task": "Display product listings",
+   "source_kind": "cards",
+   "must_author": true
+  },
+  {
+   "role": "Filters",
+   "task": "Allow users to filter products",
+   "source_kind": "filters",
+   "must_author": true
+  },
+  {
+   "role": "Reader",
+   "task": "Display product details",
+   "source_kind": "reader",
+   "must_author": true
+  },
+  {
+   "role": "Footer",
+   "task": "Provide contact information and links",
+   "source_kind": "footer",
+   "must_author": true
+  },
+  {
+   "role": "Newsletter",
+   "task": "Allow users to sign up for the newsletter",
+   "source_kind": "newsletter",
+   "must_author": true
+  },
+  {
+   "role": "Other",
+   "task": "Display additional content",
+   "source_kind": "other",
+   "must_author": true
+  }
+ ],
+ "routes": [
+  {
+   "path": "/",
+   "page": "Home"
+  },
+  {
+   "path": "/shop",
+   "page": "Shop"
+  },
+  {
+   "path": "/shop/:category",
+   "page": "Category"
+  },
+  {
+   "path": "/product/:id",
+   "page": "Product Detail"
+  },
+  {
+   "path": "/cart",
+   "page": "Cart"
+  },
+  {
+   "path": "/checkout",
+   "page": "Checkout"
+  },
+  {
+   "path": "/search",
+   "page": "Search"
+  },
+  {
+   "path": "/reviews",
+   "page": "Reviews"
+  },
+  {
+   "path": "/newsletter",
+   "page": "Newsletter"
+  },
+  {
+   "path": "/account",
+   "page": "Account"
+  }
+ ]
+}
+
+RETRIEVED SOURCE CANDIDATES (each is real code from the local corpus; excerpts are on disk):
+[
+ {
+  "id": "b8d2e3cee1433617363e",
+  "provider": "cult-ui",
+  "role": "widget",
+  "for_section": "Navigation",
+  "exports": [],
+  "deps": [
+   "@radix-ui/react-navigation-menu@UNPINNED",
+   "class-variance-authority@UNPINNED",
+   "lucide-react@UNPINNED"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-b8d2e3cee1433617363e.txt",
+  "excerpt_lines": 110,
+  "source_path": "../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/ui/navigation-menu.tsx"
+ },
+ {
+  "id": "736c9295fcc0e9117452",
+  "provider": "kibo-ui",
+  "role": "widget",
+  "for_section": "Navigation",
+  "exports": [
+   "title"
+  ],
+  "deps": [
+   "lucide-react@UNPINNED"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-736c9295fcc0e9117452.txt",
+  "excerpt_lines": 110,
+  "source_path": "../comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-1.tsx"
+ },
+ {
+  "id": "25cb38d967ff1ce9e53b",
+  "provider": "kibo-ui",
+  "role": "widget",
+  "for_section": "Navigation",
+  "exports": [
+   "title"
+  ],
+  "deps": [
+   "lucide-react@UNPINNED"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-25cb38d967ff1ce9e53b.txt",
+  "excerpt_lines": 101,
+  "source_path": "../comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-2.tsx"
+ },
+ {
+  "id": "24579212c7f0859bfe2f",
+  "provider": "kibo-ui",
+  "role": "widget",
+  "for_section": "Navigation",
+  "exports": [
+   "title"
+  ],
+  "deps": [
+   "lucide-react@UNPINNED",
+   "react@UNPINNED"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-24579212c7f0859bfe2f.txt",
+  "excerpt_lines": 110,
+  "source_path": "../comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-3.tsx"
+ },
+ {
+  "id": "f8d0280a7a58b6b40d59",
+  "provider": "cult-ui",
+  "role": "page-section",
+  "for_section": "Hero",
+  "exports": [
+   "HomeHero"
+  ],
+  "deps": [
+   "@hugeicons/core-free-icons@UNPINNED",
+   "@hugeicons/react@UNPINNED",
+   "@paper-design/shaders-react@UNPINNED",
+   "lucide-react@UNPINNED"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-f8d0280a7a58b6b40d59.txt",
+  "excerpt_lines": 110,
+  "source_path": "../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/landing/home-hero.tsx"
+ },
+ {
+  "id": "90673bf7e1dec2f21208",
+  "provider": "cult-ui",
+  "role": "page-section",
+  "for_section": "Hero",
+  "exports": [
+   "HeroColorPanelsTechItem",
+   "HeroColorPanelsCTAProps",
+   "HeroColorPanelsRootProps",
+   "HeroColorPanelsHeadingProps",
+   "HeroColorPanelsDescriptionProps",
+   "HeroColorPanelsActionsProps",
+   "HeroColorPanelsBadgesProps",
+   "HeroColorPanelsVisualProps",
+   "HeroColorPanelsMobileVisualProps",
+   "HeroColorPanelsProps",
+   "useHeroColorPanels",
+   "HeroColorPanelsRoot",
+   "HeroColorPanelsContainer",
+   "HeroColorPanelsContent",
+   "HeroColorPanelsHeading",
+   "HeroColorPanelsDescription",
+   "HeroColorPanelsActions",
+   "HeroColorPanelsCTA",
+   "HeroColorPanelsBadges",
+   "HeroColorPanelsVisual",
+   "HeroColorPanelsMobileVisual",
+   "HeroColorPanels",
+   "AISDKIcon",
+   "NextjsIcon"
+  ],
+  "deps": [
+   "@paper-design/shaders-react@UNPINNED"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-90673bf7e1dec2f21208.txt",
+  "excerpt_lines": 110,
+  "source_path": "../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/registry/default/ui/hero-color-panel.tsx"
+ },
+ {
+  "id": "ebb8140a76014b48d6ae",
+  "provider": "cult-ui",
+  "role": "page-section",
+  "for_section": "Hero",
+  "exports": [
+   "HeroDitheringTechItem",
+   "HeroDitheringCTAProps",
+   "HeroDitheringRootProps",
+   "HeroDitheringHeadingProps",
+   "HeroDitheringDescriptionProps",
+   "HeroDitheringActionsProps",
+   "HeroDitheringBadgesProps",
+   "HeroDitheringVisualProps",
+   "HeroDitheringMobileVisualProps",
+   "HeroDitheringProps",
+   "useHeroDithering",
+   "HeroDitheringRoot",
+   "HeroDitheringContainer",
+   "HeroDitheringContent",
+   "HeroDitheringHeading",
+   "HeroDitheringDescription",
+   "HeroDitheringActions",
+   "HeroDitheringCTA",
+   "HeroDitheringBadges",
+   "HeroDitheringVisual",
+   "HeroDitheringMobileVisual",
+   "HeroDithering",
+   "AISDKIcon",
+   "NextjsIcon"
+  ],
+  "deps": [
+   "@paper-design/shaders-react@UNPINNED"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-ebb8140a76014b48d6ae.txt",
+  "excerpt_lines": 110,
+  "source_path": "../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/registry/default/ui/hero-dithering.tsx"
+ },
+ {
+  "id": "12cbcac99a278105d2c2",
+  "provider": "cult-ui",
+  "role": "page-section",
+  "for_section": "Hero",
+  "exports": [
+   "HeroHeatmapTechItem",
+   "HeroHeatmapCTAProps",
+   "HeroHeatmapShaderOverrides",
+   "HeroHeatmapRootProps",
+   "HeroHeatmapHeadingProps",
+   "HeroHeatmapDescriptionProps",
+   "HeroHeatmapActionsProps",
+   "HeroHeatmapBadgesProps",
+   "HeroHeatmapVisualProps",
+   "HeroHeatmapMobileVisualProps",
+   "HeroHeatmapProps",
+   "useHeroHeatmap",
+   "HeroHeatmapRoot",
+   "HeroHeatmapContainer",
+   "HeroHeatmapContent",
+   "HeroHeatmapHeading",
+   "HeroHeatmapDescription",
+   "HeroHeatmapActions",
+   "HeroHeatmapCTA",
+   "HeroHeatmapBadges",
+   "HeroHeatmapVisual",
+   "HeroHeatmapMobileVisual",
+   "HeroHeatmap",
+   "AISDKIcon",
+   "NextjsIcon"
+  ],
+  "deps": [
+   "@paper-design/shaders-react@UNPINNED"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-12cbcac99a278105d2c2.txt",
+  "source_path": "../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/registry/default/ui/hero-heatmap.tsx"
+ },
+ {
+  "id": "f05f2c35363e18122ac9",
+  "provider": "local-3-releases",
+  "role": "widget",
+  "for_section": "Cards",
+  "exports": [
+   "DetailItem",
+   "ProductDetailProps",
+   "ProductDetail"
+  ],
+  "deps": [
+   "react@UNPINNED"
+  ],
+  "license": "USER_SUPPLIED_VERIFY_RIGHTS",
+  "excerpt_file": "source-f05f2c35363e18122ac9.txt",
+  "source_path": "daedalus-source-first/registry/releases/block.product-detail/1.0.0/canonical/product-detail.tsx"
+ },
+ {
+  "id": "b08ccd8773e9776888a5",
+  "provider": "local-3-releases",
+  "role": "widget",
+  "for_section": "Cards",
+  "exports": [
+   "ProductDetailModal"
+  ],
+  "deps": [
+   "@radix-ui/react-dialog@UNPINNED",
+   "react@UNPINNED"
+  ],
+  "license": "USER_SUPPLIED_VERIFY_RIGHTS",
+  "excerpt_file": "source-b08ccd8773e9776888a5.txt",
+  "source_path": "daedalus-source-first/registry/releases/block.product-detail/1.0.0/original/ProductDetailModal.tsx"
+ },
+ {
+  "id": "65083bb66ddd94c39cd9",
+  "provider": "tailark",
+  "role": "page-section",
+  "for_section": "Cards",
+  "exports": [
+   "ProductFeatures2"
+  ],
+  "deps": [
+   "lucide-react@^0.475.0",
+   "react@^19.2.6"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-65083bb66ddd94c39cd9.txt",
+  "source_path": "../comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features-2.tsx"
+ },
+ {
+  "id": "827c3208cfbdec731fb1",
+  "provider": "origin-ui",
+  "role": "widget",
+  "for_section": "Filters",
+  "exports": [
+   "Component"
+  ],
+  "deps": [
+   "lucide-react@^0.522.0",
+   "react@^19.1.0"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-827c3208cfbdec731fb1.txt",
+  "source_path": "../comp/daedalus-ui-corpus/sources/origin-ui/registry/default/components/navbar-components/filters.tsx"
+ },
+ {
+  "id": "65083bb66ddd94c39cd9",
+  "provider": "tailark",
+  "role": "page-section",
+  "for_section": "Reader",
+  "exports": [
+   "ProductFeatures2"
+  ],
+  "deps": [
+   "lucide-react@^0.475.0",
+   "react@^19.2.6"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-65083bb66ddd94c39cd9.txt",
+  "source_path": "../comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features-2.tsx"
+ },
+ {
+  "id": "017b54df62bdd4b902dd",
+  "provider": "tailark",
+  "role": "page-section",
+  "for_section": "Reader",
+  "exports": [
+   "ProductFeatures"
+  ],
+  "deps": [
+   "lucide-react@^0.475.0"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-017b54df62bdd4b902dd.txt",
+  "source_path": "../comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features.tsx"
+ },
+ {
+  "id": "7f357a09bea150261232",
+  "provider": "tailark",
+  "role": "page-section",
+  "for_section": "Reader",
+  "exports": [
+   "ProductFeatures2"
+  ],
+  "deps": [
+   "lucide-react@^0.475.0",
+   "react@^19.2.6"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-7f357a09bea150261232.txt",
+  "source_path": "../comp/daedalus-ui-corpus/sources/tailark/registry/bases/radix/dusk/pages/landing/one/sections/product-features-2.tsx"
+ },
+ {
+  "id": "df03fe036fbec49c095b",
+  "provider": "tailark",
+  "role": "page-section",
+  "for_section": "Reader",
+  "exports": [
+   "ProductFeatures"
+  ],
+  "deps": [
+   "lucide-react@^0.475.0"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-df03fe036fbec49c095b.txt",
+  "source_path": "../comp/daedalus-ui-corpus/sources/tailark/registry/bases/radix/dusk/pages/landing/one/sections/product-features.tsx"
+ },
+ {
+  "id": "ab65e0b0406e15fcc560",
+  "provider": "cult-ui",
+  "role": "page-section",
+  "for_section": "Footer",
+  "exports": [
+   "Footer"
+  ],
+  "deps": [
+   "lucide-react@UNPINNED"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-ab65e0b0406e15fcc560.txt",
+  "source_path": "../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/landing/footer.tsx"
+ },
+ {
+  "id": "58a2e1c0f26ec3299a53",
+  "provider": "cult-ui",
+  "role": "page-section",
+  "for_section": "Footer",
+  "exports": [
+   "SiteFooter"
+  ],
+  "deps": [],
+  "license": "MIT",
+  "excerpt_file": "source-58a2e1c0f26ec3299a53.txt",
+  "source_path": "../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/site-footer.tsx"
+ },
+ {
+  "id": "17a490355c3b3e7371f5",
+  "provider": "fancy-components",
+  "role": "page-section",
+  "for_section": "Footer",
+  "exports": [
+   "Footer"
+  ],
+  "deps": [
+   "lucide-react@^0.545.0"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-17a490355c3b3e7371f5.txt",
+  "source_path": "../comp/daedalus-ui-corpus/sources/fancy-components/src/components/footer.tsx"
+ },
+ {
+  "id": "4ddd5f32761eb090293e",
+  "provider": "kokonut-ui",
+  "role": "page-section",
+  "for_section": "Footer",
+  "exports": [
+   "Footer"
+  ],
+  "deps": [
+   "lucide-react@^0.556.0"
+  ],
+  "license": "MIT",
+  "excerpt_file": "source-4ddd5f32761eb090293e.txt",
+  "source_path": "../comp/daedalus-ui-corpus/sources/kokonut-ui/components/layout/footer.tsx"
+ }
+]
+
+
+REFERENCE MATERIAL ONLY — these excerpts show coding patterns; they are NOT the task. Plan the complete requested website (every page and section implied by the visitor tasks), not one component.
+--- b8d2e3cee1433617363e (cult-ui) ../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/ui/navigation-menu.tsx ---
+import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
+import { cva } from "class-variance-authority";
+import { ChevronDown } from "lucide-react";
+import * as React from "react";
+
+import { cn } from "@/lib/utils";
+
+const NavigationMenu = React.forwardRef&lt;
+  React.ElementRef&lt;typeof NavigationMenuPrimitive.Root&gt;,
+  React.ComponentPropsWithoutRef&lt;typeof NavigationMenuPrimitive.Root&gt;
+&gt;(({ className, children, ...props }, ref) =&gt; (
+  &lt;NavigationMenuPrimitive.Root
+    ref={ref}
+    className={cn(
+      "relative z-10 flex max-w-max flex-1 items-center justify-center",
+      className
+    )}
+    {...props}
+  &gt;
+    {children}
+    &lt;NavigationMenuViewport /&gt;
+  &lt;/NavigationMenuPrimitive.Root&gt;
+));
+NavigationMenu.displayName = NavigationMenuPrimitive.Root.displayName;
+
+const NavigationMenuList = React.forwardRef&lt;
+  React.ElementRef&lt;typeof NavigationMenuPrimitive.List&gt;,
+  React.ComponentPropsWithoutRef&lt;typeof NavigationMenuPrimitive.List&gt;
+&gt;(({ className, ...props }, ref) =&gt; (
+  &lt;NavigationMenuPrimitive.List
+    ref={ref}
+    className={cn(
+      "group flex flex-1 list-none items-center justify-center space-x-1",
+      className
+    )}
+    {...props}
+  /&gt;
+));
+NavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName;
+
+
+--- 736c9295fcc0e9117452 (kibo-ui) ../comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-1.tsx ---
+"use client";
+
+import {
+  ArrowRight,
+  BarChart,
+  BookOpen,
+  Code,
+  FileText,
+  Palette,
+  Shield,
+  Sparkles,
+  Video,
+  Zap,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
+
+export const title = "Full Mega Menu";
+
+const coreFeatures = [
+  {
+    icon: Sparkles,
+    label: "AI Assistant",
+    description: "Intelligent code suggestions",
+    href: "#",
+  },
+  {
+    icon: Code,
+    label: "Code Editor",
+    description: "Advanced syntax highlighting",
+    href: "#",
+  },
+  {
+
+
+ENGINEERING KNOWLEDGE (retrieved; the body text is the verified procedure — use what applies):
+[K-RESP-001] Layouts must not scroll horizontally at 375px
+Test every page at 375/768/1280. Common causes: a fixed-width grid, a wide nav row, or a non-wrapping flex line. Fix with responsive grid columns, wrapping navs and hidden low-priority badges. Verify: documentElement.scrollWidth &lt;= innerWidth+1 at each width.
+
+[K-REACT-003] Null access on first render (collection lookup before data loads)
+Symptom: 'Cannot read properties of null/undefined (reading map/find/filter)'. Cause: a collection lookup runs before the async result arrives. Fix: default to []/null and render a loading or empty state; never call .map on undefined.
+
+[K-RESP-001] Layouts must not scroll horizontally at 375px
+Test every page at 375/768/1280. Common causes: a fixed-width grid, a wide nav row, or a non-wrapping flex line. Fix with responsive grid columns, wrapping navs and hidden low-priority badges. Verify: documentElement.scrollWidth &lt;= innerWidth+1 at each width.
+
+
+AVAILABLE LOCAL PHOTOGRAPHY (real files, choose which sections use which):
+- shirts-01 (shirts) /media/library/shirts-01.webp 1600x2400 for Navigation
+- shirts-02 (shirts) /media/library/shirts-02.webp 1600x2400 for Navigation
+- shirts-03 (shirts) /media/library/shirts-03.webp 1600x2400 for Hero
+- shirts-04 (shirts) /media/library/shirts-04.webp 1600x2226 for Hero
+- shirts-05 (shirts) /media/library/shirts-05.webp 1600x1067 for Cards
+- shirts-06 (shirts) /media/library/shirts-06.webp 1600x2399 for Cards
+- shirts-07 (shirts) /media/library/shirts-07.webp 1600x1067 for Filters
+- shirts-08 (shirts) /media/library/shirts-08.webp 1600x2399 for Filters
+- shirts-09 (shirts) /media/library/shirts-09.webp 1600x2088 for Reader
+- shirts-10 (shirts) /media/library/shirts-10.webp 1600x1067 for Reader
+- shirts-11 (shirts) /media/library/shirts-11.webp 1600x2400 for Footer
+- shirts-12 (shirts) /media/library/shirts-12.webp 1600x2400 for Footer
+
+Decide the composition. For each source candidate state exactly: what you reuse, what you adapt, what does NOT apply to this domain, the dependencies needed, and whether it is genuinely suitable (decision REUSE / ADAPT / NO_MATCH). A NO_MATCH must produce a bounded authoring task; it must not stop the site.
+
+Return JSON:
+{"transfer_decisions":[{"candidate_id":string,"decision":"REUSE|ADAPT|NO_MATCH","reuse":string,"adapt":string,"not_applicable":string,"dependencies":string[],"suitable":boolean}],
+ "file_plan":[{"path":"src/...","purpose":string,"exports":string[]}],
+ "routes":[{"path":string,"component":string}],
+ "sample_data_notes":string,
+ "design":{"direction":string,"type_scale":string,"colour_notes":string},
+ "authoring_tasks":[string]}
+The file_plan must cover the WHOLE application: an entry src/App.tsx plus a data module, page components and the section components the visitor tasks require. Plan at least 8 files and do not stop at one component. The excerpts above are reference material only; they do not limit the scope of the plan.</pre>
+    <h4>raw response</h4><pre>```json
+{
+  "transfer_decisions": [
+    {
+      "candidate_id": "b8d2e3cee1433617363e",
+      "decision": "REUSE",
+      "reuse": "NavigationMenu",
+      "adapt": "",
+      "not_applicable": "",
+      "dependencies": ["@radix-ui/react-navigation-menu", "class-variance-authority", "lucide-react"],
+      "suitable": true
+    },
+    {
+      "candidate_id": "f8d0280a7a58b6b40d59",
+      "decision": "REUSE",
+      "reuse": "HomeHero",
+      "adapt": "",
+      "not_applicable": "",
+      "dependencies": ["@hugeicons/core-free-icons", "@hugeicons/react", "@paper-design/shaders-react", "lucide-react"],
+      "suitable": true
+    },
+    {
+      "candidate_id": "f05f2c35363e18122ac9",
+      "decision": "REUSE",
+      "reuse": "DetailItem",
+      "adapt": "",
+      "not_applicable": "",
+      "dependencies": ["react"],
+      "suitable": true
+    },
+    {
+      "candidate_id": "827c3208cfbdec731fb1",
+      "decision": "REUSE",
+      "reuse": "Component",
+      "adapt": "",
+      "not_applicable": "",
+      "dependencies": ["lucide-react", "react"],
+      "suitable": true
+    },
+    {
+      "candidate_id": "ab65e0b0406e15fcc560",
+      "decision": "REUSE",
+      "reuse": "Footer",
+      "adapt": "",
+      "not_applicable": "",
+      "dependencies": ["lucide-react"],
+      "suitable": true
+    },
+    {
+      "candidate_id": "17a490355c3b3e7371f5",
+      "decision": "REUSE",
+      "reuse": "Footer",
+      "adapt": "",
+      "not_applicable": "",
+      "dependencies": ["lucide-react"],
+      "suitable": true
+    },
+    {
+      "candidate_id": "4ddd5f32761eb090293e",
+      "decision": "REUSE",
+      "reuse": "Footer",
+      "adapt": "",
+      "not_applicable": "",
+      "dependencies": ["lucide-react"],
+      "suitable": true
+    },
+    {
+      "candidate_id": "65083bb66ddd94c39cd9",
+      "decision": "REUSE",
+      "reuse": "ProductFeatures2",
+      "adapt": "",
+      "not_applicable": "",
+      "dependencies": ["lucide-react", "react"],
+      "suitable": true
+    }
+  ],
+  "file_plan": [
+    {
+      "path": "src/App.tsx",
+      "purpose": "Entry point of the application",
+      "exports": ["App"]
+    },
+    {
+      "path": "src/data.ts",
+      "purpose": "Data module for product data",
+      "exports": ["products"]
+    },
+    {
+      "path": "src/components/Navigation.tsx",
+      "purpose": "Navigation component",
+      "exports": ["Navigation"]
+    },
+    {
+      "path": "src/components/HomeHero.tsx",
+      "purpose": "Hero section for the home page",
+      "exports": ["HomeHero"]
+    },
+    {
+      "path": "src/components/ProductDetail.tsx",
+      "purpose": "Product detail component",
+      "exports": ["ProductDetail"]
+    },
+    {
+      "path": "src/components/Filters.tsx",
+      "purpose": "Filters component",
+      "exports": ["Filters"]
+    },
+    {
+      "path": "src/components/Cards.tsx",
+      "purpose": "Cards component for product listings",
+      "exports": ["Cards"]
+    },
+    {
+      "path": "src/components/Checkout.tsx",
+      "purpose": "Checkout component",
+      "exports": ["Checkout"]
+    },
+    {
+      "path": "src/components/Newsletter.tsx",
+      "purpose": "Newsletter sign-up component",
+      "exports": ["Newsletter"]
+    },
+    {
+      "path": "src/components/Account.tsx",
+      "purpose": "Account management component",
+      "exports": ["Account"]
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "component": "HomeHero"
+    },
+    {
+      "path": "/shop",
+      "component": "Cards"
+    },
+    {
+      "path": "/shop/:category",
+      "component": "Cards"
+    },
+    {
+      "path": "/product/:id",
+      "component": "ProductDetail"
+    },
+    {
+      "path": "/cart",
+      "component": "Cart"
+    },
+    {
+      "path": "/checkout",
+      "component": "Checkout"
+    },
+    {
+      "path": "/search",
+      "component": "Cards"
+    },
+    {
+      "path": "/reviews",
+      "component": "Cards"
+    },
+    {
+      "path": "/newsletter",
+      "component": "Newsletter"
+    },
+    {
+      "path": "/account",
+      "component": "Account"
+    }
+  ],
+  "sample_data_notes": "Sample data for products should include details such as id, name, description, price, image, and category.",
+  "design": {
+    "direction": "left-to-right",
+    "type_scale": "16px, 20px, 24px, 32px",
+    "colour_notes": "Primary color: #FF5733, Secondary color: #33FF57, Background color: #F5F5F5"
+  },
+  "authoring_tasks": [
+    "Create a data module to fetch and store product data.",
+    "Implement the navigation menu with links to different sections of the website.",
+    "Design and implement the hero section for the home page.",
+    "Create a product detail component that displays detailed information about a specific product.",
+    "Implement a filters component to allow users to filter products by category, price, etc.",
+    "Design and implement a cards component to display product listings.",
+    "Create a checkout component that guides users through the payment process.",
+    "Implement a newsletter sign-up component that allows users to sign up for the brand's newsletter.",
+    "Design and implement an account management component that allows users to manage their account and order history."
+  ]
+}
+```</pre></details>
+  
+  </section><section class="stage" id="coder">
+  <h2>coder <span class="badge skip">not in this run</span></h2>
+  <details><summary>call-003-coder · prompt 7749 chars ≈ 1938 tok · out 2790 chars · 123536 ms · <b>ok</b></summary>
+    <p class="meta">source in payload: 1 · knowledge: 0 · assets: 12 · file: calls/call-003-coder</p>
+    <h4>system</h4><pre>You are a senior React engineer. Output complete files only, no prose.</pre>
+    <h4>user (what the model actually received)</h4><pre>REQUEST:
+Build a modern e-commerce website for a clothing brand named XYZ that sells shirts.
+
+WHOLE PROJECT FILE LIST (for imports between files):
+- src/App.tsx — Entry point of the application (exports: App)
+- src/data.ts — Data module for product data (exports: products)
+- src/components/Navigation.tsx — Navigation component (exports: Navigation)
+- src/components/HomeHero.tsx — Hero section for the home page (exports: HomeHero)
+- src/components/ProductDetail.tsx — Product detail component (exports: ProductDetail)
+- src/components/Filters.tsx — Filters component (exports: Filters)
+- src/components/Cards.tsx — Cards component for product listings (exports: Cards)
+- src/components/Checkout.tsx — Checkout component (exports: Checkout)
+- src/components/Newsletter.tsx — Newsletter sign-up component (exports: Newsletter)
+- src/components/Account.tsx — Account management component (exports: Account)
+
+FILES TO WRITE IN THIS STEP:
+- src/App.tsx — Entry point of the application
+- src/data.ts — Data module for product data
+- src/components/Navigation.tsx — Navigation component
+- src/components/HomeHero.tsx — Hero section for the home page
+- src/components/ProductDetail.tsx — Product detail component
+
+RULES
+- React 19 + TypeScript + react-router-dom (installed) + Tailwind CSS v4 utility classes. No new npm packages.
+- Import only from "react", "react-router-dom", "./..." or "@/...".
+- Use the design system tokens: bg-background, text-foreground, text-muted-foreground, border-border, bg-card, text-primary.
+- Accessibility: one &lt;h1&gt; per route, real &lt;Link&gt;/&lt;a&gt; navigation, alt text on every image.
+- ROUTING CONTRACT: the controller already wraps App in &lt;BrowserRouter&gt;. Do NOT render &lt;BrowserRouter&gt;, &lt;Router&gt; or &lt;HashRouter&gt; anywhere. Use &lt;Routes&gt;/&lt;Route&gt;/&lt;Link&gt; only.
+- Demonstration data must be clearly labelled sample data inside the data module: no invented reviews, customers, revenue, stock, shipping or ratings.
+
+PRODUCT PHOTOGRAPHY (real local files; use ONLY these paths — no remote URLs, no placeholders):
+- /media/library/shirts-01.webp | hero: /media/library/shirts-01.webp | alt: "Shirts photography from the local asset library (shirts-01)" | 1600x2400 | section: Navigation
+- /media/library/shirts-02.webp | hero: /media/library/shirts-02.webp | alt: "Shirts photography from the local asset library (shirts-02)" | 1600x2400 | section: Navigation
+- /media/library/shirts-03.webp | hero: /media/library/shirts-03.webp | alt: "Shirts photography from the local asset library (shirts-03)" | 1600x2400 | section: Hero
+- /media/library/shirts-04.webp | hero: /media/library/shirts-04.webp | alt: "Shirts photography from the local asset library (shirts-04)" | 1600x2226 | section: Hero
+- /media/library/shirts-05.webp | hero: /media/library/shirts-05.webp | alt: "Shirts photography from the local asset library (shirts-05)" | 1600x1067 | section: Cards
+- /media/library/shirts-06.webp | hero: /media/library/shirts-06.webp | alt: "Shirts photography from the local asset library (shirts-06)" | 1600x2399 | section: Cards
+- /media/library/shirts-07.webp | hero: /media/library/shirts-07.webp | alt: "Shirts photography from the local asset library (shirts-07)" | 1600x1067 | section: Filters
+- /media/library/shirts-08.webp | hero: /media/library/shirts-08.webp | alt: "Shirts photography from the local asset library (shirts-08)" | 1600x2399 | section: Filters
+- /media/library/shirts-09.webp | hero: /media/library/shirts-09.webp | alt: "Shirts photography from the local asset library (shirts-09)" | 1600x2088 | section: Reader
+- /media/library/shirts-10.webp | hero: /media/library/shirts-10.webp | alt: "Shirts photography from the local asset library (shirts-10)" | 1600x1067 | section: Reader
+- /media/library/shirts-11.webp | hero: /media/library/shirts-11.webp | alt: "Shirts photography from the local asset library (shirts-11)" | 1600x2400 | section: Footer
+- /media/library/shirts-12.webp | hero: /media/library/shirts-12.webp | alt: "Shirts photography from the local asset library (shirts-12)" | 1600x2400 | section: Footer
+Every product and hero image must use one of these paths with its given alt text.
+
+REFERENCE SOURCE (real corpus code the plan chose to adapt — reuse the pattern, not the domain nouns):
+--- b8d2e3cee1433617363e (cult-ui) ../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/ui/navigation-menu.tsx ---
+import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
+import { cva } from "class-variance-authority";
+import { ChevronDown } from "lucide-react";
+import * as React from "react";
+
+import { cn } from "@/lib/utils";
+
+const NavigationMenu = React.forwardRef&lt;
+  React.ElementRef&lt;typeof NavigationMenuPrimitive.Root&gt;,
+  React.ComponentPropsWithoutRef&lt;typeof NavigationMenuPrimitive.Root&gt;
+&gt;(({ className, children, ...props }, ref) =&gt; (
+  &lt;NavigationMenuPrimitive.Root
+    ref={ref}
+    className={cn(
+      "relative z-10 flex max-w-max flex-1 items-center justify-center",
+      className
+    )}
+    {...props}
+  &gt;
+    {children}
+    &lt;NavigationMenuViewport /&gt;
+  &lt;/NavigationMenuPrimitive.Root&gt;
+));
+NavigationMenu.displayName = NavigationMenuPrimitive.Root.displayName;
+
+const NavigationMenuList = React.forwardRef&lt;
+  React.ElementRef&lt;typeof NavigationMenuPrimitive.List&gt;,
+  React.ComponentPropsWithoutRef&lt;typeof NavigationMenuPrimitive.List&gt;
+&gt;(({ className, ...props }, ref) =&gt; (
+  &lt;NavigationMenuPrimitive.List
+    ref={ref}
+    className={cn(
+      "group flex flex-1 list-none items-center justify-center space-x-1",
+      className
+    )}
+    {...props}
+  /&gt;
+));
+NavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName;
+
+
+Transfer decisions to honour (validated plan):
+[
+ {
+  "candidate_id": "b8d2e3cee1433617363e",
+  "decision": "REUSE",
+  "reuse": "NavigationMenu",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "@radix-ui/react-navigation-menu",
+   "class-variance-authority",
+   "lucide-react"
+  ],
+  "suitable": true
+ },
+ {
+  "candidate_id": "f8d0280a7a58b6b40d59",
+  "decision": "REUSE",
+  "reuse": "HomeHero",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "@hugeicons/core-free-icons",
+   "@hugeicons/react",
+   "@paper-design/shaders-react",
+   "lucide-react"
+  ],
+  "suitable": true
+ },
+ {
+  "candidate_id": "f05f2c35363e18122ac9",
+  "decision": "REUSE",
+  "reuse": "DetailItem",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "react"
+  ],
+  "suitable": true
+ },
+ {
+  "candidate_id": "827c3208cfbdec731fb1",
+  "decision": "REUSE",
+  "reuse": "Component",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "lucide-react",
+   "react"
+  ],
+  "suitable": true
+ },
+ {
+  "candidate_id": "ab65e0b0406e15fcc560",
+  "decision": "REUSE",
+  "reuse": "Footer",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "lucide-react"
+  ],
+  "suitable": true
+ },
+ {
+  "candidate_id": "17a490355c3b3e7371f5",
+  "decision": "REUSE",
+  "reuse": "Footer",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "lucide-react"
+  ],
+  "suitable": true
+ },
+ {
+  "candidate_id": "4ddd5f32761eb090293e",
+  "decision": "REUSE",
+  "reuse": "Footer",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "lucide-react"
+  ],
+  "suitable": true
+ },
+ {
+  "candidate_id": "65083bb66ddd94c39cd9",
+  "decision": "REUSE",
+  "reuse": "ProductFeatures2",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "lucide-react",
+   "react"
+  ],
+  "suitable": true
+ }
+]
+
+OUTPUT FORMAT (exactly, no markdown fences):
+=== FILE: src/path/File.tsx ===
+&lt;file content&gt;
+...one block per file listed above. No text outside the blocks.</pre>
+    <h4>raw response</h4><pre>=== FILE: src/App.tsx ===
+```tsx
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import HomeHero from './components/HomeHero';
+import Navigation from './components/Navigation';
+import ProductDetail from './components/ProductDetail';
+import Cards from './components/Cards';
+import Filters from './components/Filters';
+import Checkout from './components/Checkout';
+import Newsletter from './components/Newsletter';
+import Account from './components/Account';
+import { products } from './data';
+
+const App: React.FC = () =&gt; {
+  return (
+    &lt;div className="bg-background text-foreground"&gt;
+      &lt;Navigation /&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;HomeHero /&gt;} /&gt;
+        &lt;Route path="/products" element={&lt;Cards products={products} /&gt;} /&gt;
+        &lt;Route path="/products/:id" element={&lt;ProductDetail /&gt;} /&gt;
+        &lt;Route path="/filters" element={&lt;Filters /&gt;} /&gt;
+        &lt;Route path="/checkout" element={&lt;Checkout /&gt;} /&gt;
+        &lt;Route path="/newsletter" element={&lt;Newsletter /&gt;} /&gt;
+        &lt;Route path="/account" element={&lt;Account /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default App;
+```
+
+=== FILE: src/data.ts ===
+```ts
+export const products = [
+  {
+    id: 1,
+    name: 'Shirt 1',
+    price: 29.99,
+    image: '/media/library/shirts-05.webp',
+    alt: 'Shirts photography from the local asset library (shirts-05)',
+  },
+  {
+    id: 2,
+    name: 'Shirt 2',
+    price: 39.99,
+    image: '/media/library/shirts-06.webp',
+    alt: 'Shirts photography from the local asset library (shirts-06)',
+  },
+  // Sample data
+];
+```
+
+=== FILE: src/components/Navigation.tsx ===
+```tsx
+import React from 'react';
+import { NavigationMenu } from './Navigation';
+import { HomeHero } from './HomeHero';
+
+const Navigation: React.FC = () =&gt; {
+  return (
+    &lt;nav className="bg-card text-foreground"&gt;
+      &lt;NavigationMenu /&gt;
+      &lt;HomeHero /&gt;
+    &lt;/nav&gt;
+  );
+};
+
+export default Navigation;
+```
+
+=== FILE: src/components/HomeHero.tsx ===
+```tsx
+import React from 'react';
+import { HomeHero } from './HomeHero';
+
+const HomeHero: React.FC = () =&gt; {
+  return (
+    &lt;header className="bg-card text-foreground"&gt;
+      &lt;HomeHero /&gt;
+    &lt;/header&gt;
+  );
+};
+
+export default HomeHero;
+```
+
+=== FILE: src/components/ProductDetail.tsx ===
+```tsx
+import React from 'react';
+import { useParams } from 'react-router-dom';
+import { products } from '../data';
+
+const ProductDetail: React.FC = () =&gt; {
+  const { id } = useParams();
+  const product = products.find(p =&gt; p.id.toString() === id);
+
+  if (!product) {
+    return &lt;div&gt;Product not found&lt;/div&gt;;
+  }
+
+  return (
+    &lt;div className="bg-card text-foreground"&gt;
+      &lt;h1&gt;{product.name}&lt;/h1&gt;
+      &lt;img src={product.image} alt={product.alt} /&gt;
+      &lt;p&gt;${product.price}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default ProductDetail;
+```</pre></details><details><summary>call-004-coder · prompt 7829 chars ≈ 1958 tok · out 7174 chars · 288616 ms · <b>ok</b></summary>
+    <p class="meta">source in payload: 1 · knowledge: 0 · assets: 12 · file: calls/call-004-coder</p>
+    <h4>system</h4><pre>You are a senior React engineer. Output complete files only, no prose.</pre>
+    <h4>user (what the model actually received)</h4><pre>REQUEST:
+Build a modern e-commerce website for a clothing brand named XYZ that sells shirts.
+
+WHOLE PROJECT FILE LIST (for imports between files):
+- src/App.tsx — Entry point of the application (exports: App)
+- src/data.ts — Data module for product data (exports: products)
+- src/components/Navigation.tsx — Navigation component (exports: Navigation)
+- src/components/HomeHero.tsx — Hero section for the home page (exports: HomeHero)
+- src/components/ProductDetail.tsx — Product detail component (exports: ProductDetail)
+- src/components/Filters.tsx — Filters component (exports: Filters)
+- src/components/Cards.tsx — Cards component for product listings (exports: Cards)
+- src/components/Checkout.tsx — Checkout component (exports: Checkout)
+- src/components/Newsletter.tsx — Newsletter sign-up component (exports: Newsletter)
+- src/components/Account.tsx — Account management component (exports: Account)
+
+FILES TO WRITE IN THIS STEP:
+- src/components/Filters.tsx — Filters component
+- src/components/Cards.tsx — Cards component for product listings
+- src/components/Checkout.tsx — Checkout component
+- src/components/Newsletter.tsx — Newsletter sign-up component
+- src/components/Account.tsx — Account management component
+- src/App.tsx — entry route table wiring every page (required)
+
+RULES
+- React 19 + TypeScript + react-router-dom (installed) + Tailwind CSS v4 utility classes. No new npm packages.
+- Import only from "react", "react-router-dom", "./..." or "@/...".
+- Use the design system tokens: bg-background, text-foreground, text-muted-foreground, border-border, bg-card, text-primary.
+- Accessibility: one &lt;h1&gt; per route, real &lt;Link&gt;/&lt;a&gt; navigation, alt text on every image.
+- ROUTING CONTRACT: the controller already wraps App in &lt;BrowserRouter&gt;. Do NOT render &lt;BrowserRouter&gt;, &lt;Router&gt; or &lt;HashRouter&gt; anywhere. Use &lt;Routes&gt;/&lt;Route&gt;/&lt;Link&gt; only.
+- Demonstration data must be clearly labelled sample data inside the data module: no invented reviews, customers, revenue, stock, shipping or ratings.
+
+PRODUCT PHOTOGRAPHY (real local files; use ONLY these paths — no remote URLs, no placeholders):
+- /media/library/shirts-01.webp | hero: /media/library/shirts-01.webp | alt: "Shirts photography from the local asset library (shirts-01)" | 1600x2400 | section: Navigation
+- /media/library/shirts-02.webp | hero: /media/library/shirts-02.webp | alt: "Shirts photography from the local asset library (shirts-02)" | 1600x2400 | section: Navigation
+- /media/library/shirts-03.webp | hero: /media/library/shirts-03.webp | alt: "Shirts photography from the local asset library (shirts-03)" | 1600x2400 | section: Hero
+- /media/library/shirts-04.webp | hero: /media/library/shirts-04.webp | alt: "Shirts photography from the local asset library (shirts-04)" | 1600x2226 | section: Hero
+- /media/library/shirts-05.webp | hero: /media/library/shirts-05.webp | alt: "Shirts photography from the local asset library (shirts-05)" | 1600x1067 | section: Cards
+- /media/library/shirts-06.webp | hero: /media/library/shirts-06.webp | alt: "Shirts photography from the local asset library (shirts-06)" | 1600x2399 | section: Cards
+- /media/library/shirts-07.webp | hero: /media/library/shirts-07.webp | alt: "Shirts photography from the local asset library (shirts-07)" | 1600x1067 | section: Filters
+- /media/library/shirts-08.webp | hero: /media/library/shirts-08.webp | alt: "Shirts photography from the local asset library (shirts-08)" | 1600x2399 | section: Filters
+- /media/library/shirts-09.webp | hero: /media/library/shirts-09.webp | alt: "Shirts photography from the local asset library (shirts-09)" | 1600x2088 | section: Reader
+- /media/library/shirts-10.webp | hero: /media/library/shirts-10.webp | alt: "Shirts photography from the local asset library (shirts-10)" | 1600x1067 | section: Reader
+- /media/library/shirts-11.webp | hero: /media/library/shirts-11.webp | alt: "Shirts photography from the local asset library (shirts-11)" | 1600x2400 | section: Footer
+- /media/library/shirts-12.webp | hero: /media/library/shirts-12.webp | alt: "Shirts photography from the local asset library (shirts-12)" | 1600x2400 | section: Footer
+Every product and hero image must use one of these paths with its given alt text.
+
+REFERENCE SOURCE (real corpus code the plan chose to adapt — reuse the pattern, not the domain nouns):
+--- b8d2e3cee1433617363e (cult-ui) ../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/ui/navigation-menu.tsx ---
+import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
+import { cva } from "class-variance-authority";
+import { ChevronDown } from "lucide-react";
+import * as React from "react";
+
+import { cn } from "@/lib/utils";
+
+const NavigationMenu = React.forwardRef&lt;
+  React.ElementRef&lt;typeof NavigationMenuPrimitive.Root&gt;,
+  React.ComponentPropsWithoutRef&lt;typeof NavigationMenuPrimitive.Root&gt;
+&gt;(({ className, children, ...props }, ref) =&gt; (
+  &lt;NavigationMenuPrimitive.Root
+    ref={ref}
+    className={cn(
+      "relative z-10 flex max-w-max flex-1 items-center justify-center",
+      className
+    )}
+    {...props}
+  &gt;
+    {children}
+    &lt;NavigationMenuViewport /&gt;
+  &lt;/NavigationMenuPrimitive.Root&gt;
+));
+NavigationMenu.displayName = NavigationMenuPrimitive.Root.displayName;
+
+const NavigationMenuList = React.forwardRef&lt;
+  React.ElementRef&lt;typeof NavigationMenuPrimitive.List&gt;,
+  React.ComponentPropsWithoutRef&lt;typeof NavigationMenuPrimitive.List&gt;
+&gt;(({ className, ...props }, ref) =&gt; (
+  &lt;NavigationMenuPrimitive.List
+    ref={ref}
+    className={cn(
+      "group flex flex-1 list-none items-center justify-center space-x-1",
+      className
+    )}
+    {...props}
+  /&gt;
+));
+NavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName;
+
+
+Transfer decisions to honour (validated plan):
+[
+ {
+  "candidate_id": "b8d2e3cee1433617363e",
+  "decision": "REUSE",
+  "reuse": "NavigationMenu",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "@radix-ui/react-navigation-menu",
+   "class-variance-authority",
+   "lucide-react"
+  ],
+  "suitable": true
+ },
+ {
+  "candidate_id": "f8d0280a7a58b6b40d59",
+  "decision": "REUSE",
+  "reuse": "HomeHero",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "@hugeicons/core-free-icons",
+   "@hugeicons/react",
+   "@paper-design/shaders-react",
+   "lucide-react"
+  ],
+  "suitable": true
+ },
+ {
+  "candidate_id": "f05f2c35363e18122ac9",
+  "decision": "REUSE",
+  "reuse": "DetailItem",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "react"
+  ],
+  "suitable": true
+ },
+ {
+  "candidate_id": "827c3208cfbdec731fb1",
+  "decision": "REUSE",
+  "reuse": "Component",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "lucide-react",
+   "react"
+  ],
+  "suitable": true
+ },
+ {
+  "candidate_id": "ab65e0b0406e15fcc560",
+  "decision": "REUSE",
+  "reuse": "Footer",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "lucide-react"
+  ],
+  "suitable": true
+ },
+ {
+  "candidate_id": "17a490355c3b3e7371f5",
+  "decision": "REUSE",
+  "reuse": "Footer",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "lucide-react"
+  ],
+  "suitable": true
+ },
+ {
+  "candidate_id": "4ddd5f32761eb090293e",
+  "decision": "REUSE",
+  "reuse": "Footer",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "lucide-react"
+  ],
+  "suitable": true
+ },
+ {
+  "candidate_id": "65083bb66ddd94c39cd9",
+  "decision": "REUSE",
+  "reuse": "ProductFeatures2",
+  "adapt": "",
+  "not_applicable": "",
+  "dependencies": [
+   "lucide-react",
+   "react"
+  ],
+  "suitable": true
+ }
+]
+
+OUTPUT FORMAT (exactly, no markdown fences):
+=== FILE: src/path/File.tsx ===
+&lt;file content&gt;
+...one block per file listed above. No text outside the blocks.</pre>
+    <h4>raw response</h4><pre>=== FILE: src/components/Filters.tsx ===
+```tsx
+import React from 'react';
+import { cva } from 'class-variance-authority';
+import { ChevronDown } from 'lucide-react';
+
+const filters = cva(
+  'flex flex-col gap-2',
+  {
+    variants: {
+      open: {
+        true: 'max-h-96 overflow-y-auto',
+        false: 'max-h-0 overflow-y-hidden',
+      },
+    },
+  }
+);
+
+const Filter = ({ label, options, selected, onSelect }) =&gt; {
+  return (
+    &lt;div className="bg-card p-4 rounded-md"&gt;
+      &lt;h3 className="text-primary font-semibold mb-2"&gt;{label}&lt;/h3&gt;
+      &lt;div className="flex flex-col gap-1"&gt;
+        {options.map((option) =&gt; (
+          &lt;button
+            key={option.value}
+            className={`text-foreground hover:text-primary ${
+              selected === option.value ? 'font-semibold' : ''
+            }`}
+            onClick={() =&gt; onSelect(option.value)}
+          &gt;
+            {option.label}
+          &lt;/button&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+const Filters = ({ selectedFilters, onFilterChange }) =&gt; {
+  const options = [
+    { label: 'Size', value: 'S' },
+    { label: 'Size', value: 'M' },
+    { label: 'Size', value: 'L' },
+    { label: 'Color', value: 'Red' },
+    { label: 'Color', value: 'Blue' },
+    { label: 'Color', value: 'Green' },
+  ];
+
+  return (
+    &lt;div className={filters({ open: true })}&gt;
+      {options.map((option) =&gt; (
+        &lt;Filter
+          key={option.value}
+          label={option.label}
+          options={options.filter((o) =&gt; o.label === option.label)}
+          selected={selectedFilters[option.label]}
+          onSelect={(value) =&gt; onFilterChange(option.label, value)}
+        /&gt;
+      ))}
+    &lt;/div&gt;
+  );
+};
+
+export default Filters;
+```
+
+=== FILE: src/components/Cards.tsx ===
+```tsx
+import React from 'react';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Image } from '@/components/ui/image';
+import { Button } from '@/components/ui/button';
+
+const Cards = ({ products, onAddToCart }) =&gt; {
+  return (
+    &lt;div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"&gt;
+      {products.map((product) =&gt; (
+        &lt;Card key={product.id}&gt;
+          &lt;CardHeader&gt;
+            &lt;CardTitle&gt;{product.name}&lt;/CardTitle&gt;
+            &lt;CardDescription&gt;${product.price}&lt;/CardDescription&gt;
+          &lt;/CardHeader&gt;
+          &lt;CardContent&gt;
+            &lt;Image src={product.image} alt={product.alt} /&gt;
+          &lt;/CardContent&gt;
+          &lt;CardFooter&gt;
+            &lt;Button onClick={() =&gt; onAddToCart(product)}&gt;Add to Cart&lt;/Button&gt;
+          &lt;/CardFooter&gt;
+        &lt;/Card&gt;
+      ))}
+    &lt;/div&gt;
+  );
+};
+
+export default Cards;
+```
+
+=== FILE: src/components/Checkout.tsx ===
+```tsx
+import React from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+
+const Checkout = ({ cart, onPlaceOrder }) =&gt; {
+  return (
+    &lt;div className="bg-card p-4 rounded-md"&gt;
+      &lt;h3 className="text-primary font-semibold mb-4"&gt;Checkout&lt;/h3&gt;
+      &lt;div className="flex flex-col gap-2"&gt;
+        &lt;div className="flex flex-col gap-1"&gt;
+          &lt;Label htmlFor="name"&gt;Name&lt;/Label&gt;
+          &lt;Input id="name" placeholder="John Doe" /&gt;
+        &lt;/div&gt;
+        &lt;div className="flex flex-col gap-1"&gt;
+          &lt;Label htmlFor="email"&gt;Email&lt;/Label&gt;
+          &lt;Input id="email" placeholder="john.doe@example.com" /&gt;
+        &lt;/div&gt;
+        &lt;div className="flex flex-col gap-1"&gt;
+          &lt;Label htmlFor="address"&gt;Address&lt;/Label&gt;
+          &lt;Input id="address" placeholder="123 Main St" /&gt;
+        &lt;/div&gt;
+        &lt;div className="flex flex-col gap-1"&gt;
+          &lt;Label htmlFor="city"&gt;City&lt;/Label&gt;
+          &lt;Input id="city" placeholder="New York" /&gt;
+        &lt;/div&gt;
+        &lt;div className="flex flex-col gap-1"&gt;
+          &lt;Label htmlFor="zip"&gt;Zip Code&lt;/Label&gt;
+          &lt;Input id="zip" placeholder="10001" /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div className="mt-4"&gt;
+        &lt;Button onClick={onPlaceOrder}&gt;Place Order&lt;/Button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default Checkout;
+```
+
+=== FILE: src/components/Newsletter.tsx ===
+```tsx
+import React from 'react';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+
+const Newsletter = () =&gt; {
+  return (
+    &lt;div className="bg-card p-4 rounded-md"&gt;
+      &lt;h3 className="text-primary font-semibold mb-4"&gt;Subscribe to Newsletter&lt;/h3&gt;
+      &lt;div className="flex flex-col gap-2"&gt;
+        &lt;Input placeholder="Enter your email" /&gt;
+        &lt;Button&gt;Subscribe&lt;/Button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default Newsletter;
+```
+
+=== FILE: src/components/Account.tsx ===
+```tsx
+import React from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+
+const Account = () =&gt; {
+  return (
+    &lt;div className="bg-card p-4 rounded-md"&gt;
+      &lt;h3 className="text-primary font-semibold mb-4"&gt;Account Management&lt;/h3&gt;
+      &lt;div className="flex flex-col gap-2"&gt;
+        &lt;div className="flex flex-col gap-1"&gt;
+          &lt;Label htmlFor="username"&gt;Username&lt;/Label&gt;
+          &lt;Input id="username" placeholder="john_doe" /&gt;
+        &lt;/div&gt;
+        &lt;div className="flex flex-col gap-1"&gt;
+          &lt;Label htmlFor="email"&gt;Email&lt;/Label&gt;
+          &lt;Input id="email" placeholder="john.doe@example.com" /&gt;
+        &lt;/div&gt;
+        &lt;div className="flex flex-col gap-1"&gt;
+          &lt;Label htmlFor="password"&gt;Password&lt;/Label&gt;
+          &lt;Input id="password" type="password" placeholder="••••••••" /&gt;
+        &lt;/div&gt;
+        &lt;div className="mt-4"&gt;
+          &lt;Button&gt;Update Profile&lt;/Button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default Account;
+```
+
+=== FILE: src/App.tsx ===
+```tsx
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import Navigation from './components/Navigation';
+import HomeHero from './components/HomeHero';
+import Cards from './components/Cards';
+import Filters from './components/Filters';
+import Checkout from './components/Checkout';
+import Newsletter from './components/Newsletter';
+import Account from './components/Account';
+import { products } from './data';
+
+const App = () =&gt; {
+  const [selectedFilters, setSelectedFilters] = React.useState({});
+  const [cart, setCart] = React.useState([]);
+
+  const addToCart = (product) =&gt; {
+    setCart([...cart, product]);
+  };
+
+  const placeOrder = () =&gt; {
+    // Handle order placement logic
+  };
+
+  return (
+    &lt;Router&gt;
+      &lt;div className="bg-background"&gt;
+        &lt;Navigation /&gt;
+        &lt;Routes&gt;
+          &lt;Route path="/" element={&lt;HomeHero /&gt;} /&gt;
+          &lt;Route path="/products" element={&lt;Cards products={products} onAddToCart={addToCart} /&gt;} /&gt;
+          &lt;Route path="/filters" element={&lt;Filters selectedFilters={selectedFilters} onFilterChange={setSelectedFilters} /&gt;} /&gt;
+          &lt;Route path="/checkout" element={&lt;Checkout cart={cart} onPlaceOrder={placeOrder} /&gt;} /&gt;
+          &lt;Route path="/newsletter" element={&lt;Newsletter /&gt;} /&gt;
+          &lt;Route path="/account" element={&lt;Account /&gt;} /&gt;
+        &lt;/Routes&gt;
+      &lt;/div&gt;
+    &lt;/Router&gt;
+  );
+};
+
+export default App;
+```</pre></details>
+  
+  </section><section class="stage" id="composer">
+  <h2>composer <span class="badge skip">not in this run</span></h2>
+  <p class="meta">deterministic stage — no model call</p>
+  
+  </section><section class="stage" id="builder">
+  <h2>builder <span class="badge skip">not in this run</span></h2>
+  <p class="meta">deterministic stage — no model call</p>
+  
+  </section><section class="stage" id="browser.tester">
+  <h2>browser.tester <span class="badge skip">not in this run</span></h2>
+  <p class="meta">deterministic stage — no model call</p>
+  
+  </section><section class="stage" id="debugger">
+  <h2>debugger <span class="badge skip">not in this run</span></h2>
+  <details><summary>call-005-debugger · prompt 7097 chars ≈ 1775 tok · out 0 chars · 301006 ms · <b>error</b></summary>
+    <p class="meta">source in payload: 0 · knowledge: 0 · assets: 0 · file: calls/call-005-debugger</p>
+    <h4>system</h4><pre>You are a senior React engineer. Output complete files only, no prose.</pre>
+    <h4>user (what the model actually received)</h4><pre>The build failed. Fix the code. Return complete replacement files using the same === FILE: path === format.
+
+ERRORS:
+src/App.tsx(16,22): error TS7006: Parameter 'product' implicitly has an 'any' type.
+src/App.tsx(17,14): error TS2322: Type 'any' is not assignable to type 'never'.
+src/App.tsx(17,23): error TS2322: Type 'any' is not assignable to type 'never'.
+src/components/Cards.tsx(3,23): error TS2307: Cannot find module '@/components/ui/image' or its corresponding type declarations.
+src/components/Cards.tsx(6,18): error TS7031: Binding element 'products' implicitly has an 'any' type.
+src/components/Cards.tsx(6,28): error TS7031: Binding element 'onAddToCart' implicitly has an 'any' type.
+src/components/Cards.tsx(9,22): error TS7006: Parameter 'product' implicitly has an 'any' type.
+src/components/Checkout.tsx(6,21): error TS7031: Binding element 'cart' implicitly has an 'any' type.
+src/components/Checkout.tsx(6,27): error TS7031: Binding element 'onPlaceOrder' implicitly has an 'any' type.
+src/components/Filters.tsx(17,19): error TS7031: Binding element 'label' implicitly has an 'any' type.
+src/components/Filters.tsx(17,26): error TS7031: Binding element 'options' implicitly has an 'any' type.
+src/components/Filters.tsx(17,35): error TS7031: Binding element 'selected' implicitly has an 'any' type.
+
+FILES NAMED IN THE ERRORS:
+=== FILE: src/App.tsx ===
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import Navigation from './components/Navigation';
+import HomeHero from './components/HomeHero';
+import Cards from './components/Cards';
+import Filters from './components/Filters';
+import Checkout from './components/Checkout';
+import Newsletter from './components/Newsletter';
+import Account from './components/Account';
+import { products } from './data';
+
+const App = () =&gt; {
+  const [selectedFilters, setSelectedFilters] = React.useState({});
+  const [cart, setCart] = React.useState([]);
+
+  const addToCart = (product) =&gt; {
+    setCart([...cart, product]);
+  };
+
+  const placeOrder = () =&gt; {
+    // Handle order placement logic
+  };
+
+  return (
+    &lt;Router&gt;
+      &lt;div className="bg-background"&gt;
+        &lt;Navigation /&gt;
+        &lt;Routes&gt;
+          &lt;Route path="/" element={&lt;HomeHero /&gt;} /&gt;
+          &lt;Route path="/products" element={&lt;Cards products={products} onAddToCart={addToCart} /&gt;} /&gt;
+          &lt;Route path="/filters" element={&lt;Filters selectedFilters={selectedFilters} onFilterChange={setSelectedFilters} /&gt;} /&gt;
+          &lt;Route path="/checkout" element={&lt;Checkout cart={cart} onPlaceOrder={placeOrder} /&gt;} /&gt;
+          &lt;Route path="/newsletter" element={&lt;Newsletter /&gt;} /&gt;
+          &lt;Route path="/account" element={&lt;Account /&gt;} /&gt;
+        &lt;/Routes&gt;
+      &lt;/div&gt;
+    &lt;/Router&gt;
+  );
+};
+
+export default App;
+
+=== FILE: src/components/Cards.tsx ===
+import React from 'react';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Image } from '@/components/ui/image';
+import { Button } from '@/components/ui/button';
+
+const Cards = ({ products, onAddToCart }) =&gt; {
+  return (
+    &lt;div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"&gt;
+      {products.map((product) =&gt; (
+        &lt;Card key={product.id}&gt;
+          &lt;CardHeader&gt;
+            &lt;CardTitle&gt;{product.name}&lt;/CardTitle&gt;
+            &lt;CardDescription&gt;${product.price}&lt;/CardDescription&gt;
+          &lt;/CardHeader&gt;
+          &lt;CardContent&gt;
+            &lt;Image src={product.image} alt={product.alt} /&gt;
+          &lt;/CardContent&gt;
+          &lt;CardFooter&gt;
+            &lt;Button onClick={() =&gt; onAddToCart(product)}&gt;Add to Cart&lt;/Button&gt;
+          &lt;/CardFooter&gt;
+        &lt;/Card&gt;
+      ))}
+    &lt;/div&gt;
+  );
+};
+
+export default Cards;
+
+=== FILE: src/components/Checkout.tsx ===
+import React from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+
+const Checkout = ({ cart, onPlaceOrder }) =&gt; {
+  return (
+    &lt;div className="bg-card p-4 rounded-md"&gt;
+      &lt;h3 className="text-primary font-semibold mb-4"&gt;Checkout&lt;/h3&gt;
+      &lt;div className="flex flex-col gap-2"&gt;
+        &lt;div className="flex flex-col gap-1"&gt;
+          &lt;Label htmlFor="name"&gt;Name&lt;/Label&gt;
+          &lt;Input id="name" placeholder="John Doe" /&gt;
+        &lt;/div&gt;
+        &lt;div className="flex flex-col gap-1"&gt;
+          &lt;Label htmlFor="email"&gt;Email&lt;/Label&gt;
+          &lt;Input id="email" placeholder="john.doe@example.com" /&gt;
+        &lt;/div&gt;
+        &lt;div className="flex flex-col gap-1"&gt;
+          &lt;Label htmlFor="address"&gt;Address&lt;/Label&gt;
+          &lt;Input id="address" placeholder="123 Main St" /&gt;
+        &lt;/div&gt;
+        &lt;div className="flex flex-col gap-1"&gt;
+          &lt;Label htmlFor="city"&gt;City&lt;/Label&gt;
+          &lt;Input id="city" placeholder="New York" /&gt;
+        &lt;/div&gt;
+        &lt;div className="flex flex-col gap-1"&gt;
+          &lt;Label htmlFor="zip"&gt;Zip Code&lt;/Label&gt;
+          &lt;Input id="zip" placeholder="10001" /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div className="mt-4"&gt;
+        &lt;Button onClick={onPlaceOrder}&gt;Place Order&lt;/Button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default Checkout;
+
+=== FILE: src/components/Filters.tsx ===
+import React from 'react';
+import { cva } from 'class-variance-authority';
+import { ChevronDown } from 'lucide-react';
+
+const filters = cva(
+  'flex flex-col gap-2',
+  {
+    variants: {
+      open: {
+        true: 'max-h-96 overflow-y-auto',
+        false: 'max-h-0 overflow-y-hidden',
+      },
+    },
+  }
+);
+
+const Filter = ({ label, options, selected, onSelect }) =&gt; {
+  return (
+    &lt;div className="bg-card p-4 rounded-md"&gt;
+      &lt;h3 className="text-primary font-semibold mb-2"&gt;{label}&lt;/h3&gt;
+      &lt;div className="flex flex-col gap-1"&gt;
+        {options.map((option) =&gt; (
+          &lt;button
+            key={option.value}
+            className={`text-foreground hover:text-primary ${
+              selected === option.value ? 'font-semibold' : ''
+            }`}
+            onClick={() =&gt; onSelect(option.value)}
+          &gt;
+            {option.label}
+          &lt;/button&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+const Filters = ({ selectedFilters, onFilterChange }) =&gt; {
+  const options = [
+    { label: 'Size', value: 'S' },
+    { label: 'Size', value: 'M' },
+    { label: 'Size', value: 'L' },
+    { label: 'Color', value: 'Red' },
+    { label: 'Color', value: 'Blue' },
+    { label: 'Color', value: 'Green' },
+  ];
+
+  return (
+    &lt;div className={filters({ open: true })}&gt;
+      {options.map((option) =&gt; (
+        &lt;Filter
+          key={option.value}
+          label={option.label}
+          options={options.filter((o) =&gt; o.label === option.label)}
+          selected={selectedFilters[option.label]}
+          onSelect={(value) =&gt; onFilterChange(option.label, value)}
+        /&gt;
+      ))}
+    &lt;/div&gt;
+  );
+};
+
+export default Filters;
+
+
+Rules: no new npm packages; keep the same routes and features; every returned file must be complete.</pre>
+    <h4>raw response</h4><pre></pre></details>
+  
+  </section>
+<h2 style="margin-top:18px">Image fidelity chain</h2>
+<table><tr><th>asset</th><th>retrieval score</th><th>section</th><th>served path</th><th>in coder payload</th></tr><tr><td>shirts-01 <img class="thumb" src="assets/library/shirts/card/shirts-01.webp"></td><td>5.5</td><td>Navigation</td><td>/media/library/shirts-01.webp</td><td>NO</td></tr><tr><td>shirts-02 <img class="thumb" src="assets/library/shirts/card/shirts-02.webp"></td><td>5.5</td><td>Navigation</td><td>/media/library/shirts-02.webp</td><td>NO</td></tr><tr><td>shirts-03 <img class="thumb" src="assets/library/shirts/card/shirts-03.webp"></td><td>7.5</td><td>Hero</td><td>/media/library/shirts-03.webp</td><td>NO</td></tr><tr><td>shirts-04 <img class="thumb" src="assets/library/shirts/card/shirts-04.webp"></td><td>7.5</td><td>Hero</td><td>/media/library/shirts-04.webp</td><td>NO</td></tr><tr><td>shirts-05 <img class="thumb" src="assets/library/shirts/card/shirts-05.webp"></td><td>7.5</td><td>Cards</td><td>/media/library/shirts-05.webp</td><td>NO</td></tr><tr><td>shirts-06 <img class="thumb" src="assets/library/shirts/card/shirts-06.webp"></td><td>7.5</td><td>Cards</td><td>/media/library/shirts-06.webp</td><td>NO</td></tr><tr><td>shirts-07 <img class="thumb" src="assets/library/shirts/card/shirts-07.webp"></td><td>7.5</td><td>Filters</td><td>/media/library/shirts-07.webp</td><td>NO</td></tr><tr><td>shirts-08 <img class="thumb" src="assets/library/shirts/card/shirts-08.webp"></td><td>7.5</td><td>Filters</td><td>/media/library/shirts-08.webp</td><td>NO</td></tr><tr><td>shirts-09 <img class="thumb" src="assets/library/shirts/card/shirts-09.webp"></td><td>7.5</td><td>Reader</td><td>/media/library/shirts-09.webp</td><td>NO</td></tr><tr><td>shirts-10 <img class="thumb" src="assets/library/shirts/card/shirts-10.webp"></td><td>7.5</td><td>Reader</td><td>/media/library/shirts-10.webp</td><td>NO</td></tr><tr><td>shirts-11 <img class="thumb" src="assets/library/shirts/card/shirts-11.webp"></td><td>5.5</td><td>Footer</td><td>/media/library/shirts-11.webp</td><td>NO</td></tr><tr><td>shirts-12 <img class="thumb" src="assets/library/shirts/card/shirts-12.webp"></td><td>5.5</td><td>Footer</td><td>/media/library/shirts-12.webp</td><td>NO</td></tr></table>
+<h2 style="margin-top:18px">Screenshots</h2>
+<div class="pics"></div>

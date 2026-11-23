@@ -3,6 +3,7 @@
 // knowledge context actually included — with secrets redacted — into a per-run trace.
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync, appendFileSync } from "node:fs";
+import { request as httpRequest } from "node:http";
 import { join } from "node:path";
 
 const KEY_PATTERN = /\bsk-[A-Za-z0-9_-]{8,}\b/g;
@@ -43,7 +44,28 @@ export function createTrace(dir) {
 /**
  * @param {{url?:string, model:string, fetchImpl?:Function, trace:ReturnType<typeof createTrace>}} cfg
  */
-export function createOllamaClient({ url = process.env.OLLAMA_URL ?? "http://127.0.0.1:11434", model, fetchImpl = fetch, trace }) {
+// Local generation can legitimately run for many minutes; node's undici fetch enforces a 300s
+// header timeout that would abort a slow 7B call, so the default transport is node:http with an
+// explicit (configurable) timeout. Tests inject their own transport.
+export function httpTransport(url, init = {}, timeoutMs = Number(process.env.OLLAMA_TIMEOUT_MS ?? 2400000)) {
+  return new Promise((resolve, reject) => {
+    const target = new URL(url);
+    const body = init.body ?? "";
+    const req = httpRequest({ hostname: target.hostname, port: target.port || 80, path: `${target.pathname}${target.search}`,
+      method: init.method ?? "POST", headers: { ...(init.headers ?? {}), "content-length": Buffer.byteLength(body) } },
+      (res) => {
+        let data = ""; res.setEncoding("utf8");
+        res.on("data", (chunk) => { data += chunk; });
+        res.on("end", () => resolve({ ok: res.statusCode >= 200 && res.statusCode < 300, status: res.statusCode,
+          json: async () => JSON.parse(data), text: async () => data }));
+      });
+    req.setTimeout(timeoutMs, () => req.destroy(new Error(`ollama request exceeded ${timeoutMs} ms`)));
+    req.on("error", reject);
+    req.end(body);
+  });
+}
+
+export function createOllamaClient({ url = process.env.OLLAMA_URL ?? "http://127.0.0.1:11434", model, fetchImpl = httpTransport, trace }) {
   let n = 0;
   return {
     model,
@@ -83,7 +105,14 @@ export function createOllamaClient({ url = process.env.OLLAMA_URL ?? "http://127
             chars: (k.body ?? "").length, approxTokens: approxTokens(k.body ?? ""), included: Boolean(k.body),
             missing: !k.body,
           })),
+          assets: (context.assets ?? []).map((a) => ({
+            id: a.id, category: a.category ?? null, localPath: a.localPath ?? a.path ?? null,
+            servedPath: a.servedPath ?? null, heroPath: a.heroPath ?? null, alt: a.alt ?? null,
+            width: a.width ?? null, height: a.height ?? null, reasons: a.reasons ?? null,
+            included: Boolean(a.localPath ?? a.path), missing: !(a.localPath ?? a.path),
+          })),
           sourceCount: (context.source ?? []).length, knowledgeCount: (context.knowledge ?? []).length,
+          assetCount: (context.assets ?? []).length,
         },
         response: null, parsed: null, timing: null, error: null,
       };

@@ -1,0 +1,66 @@
+=== FILE: src/components/Account.tsx ===
+```tsx
+import React from 'react';
+import { Link } from 'react-router-dom';
+
+const Account: React.FC = () => {
+  return (
+    <div className="bg-background p-4 rounded-lg shadow-md">
+      <h2 className="text-primary text-lg font-semibold mb-4">Account Management</h2>
+      <ul className="space-y-2">
+        <li>
+          <Link to="/account/orders" className="text-foreground hover:text-primary">
+            Orders
+          </Link>
+        </li>
+        <li>
+          <Link to="/account/address" className="text-foreground hover:text-primary">
+            Address
+          </Link>
+        </li>
+        <li>
+          <Link to="/account/password" className="text-foreground hover:text-primary">
+            Password
+          </Link>
+        </li>
+      </ul>
+    </div>
+  );
+};
+
+export default Account;
+```
+
+=== FILE: src/App.tsx ===
+```tsx
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import HomeHero from './components/HomeHero';
+import Cards from './components/Cards';
+import Filters from './components/Filters';
+import Navigation from './components/Navigation';
+import ProductDetail from './components/ProductDetail';
+import Checkout from './components/Checkout';
+import Newsletter from './components/Newsletter';
+import Account from './components/Account';
+
+const App: React.FC = () => {
+  return (
+    <Router>
+      <div className="bg-background min-h-screen">
+        <Navigation />
+        <Routes>
+          <Route path="/" element={<HomeHero />} />
+          <Route path="/products" element={<Cards />} />
+          <Route path="/products/:id" element={<ProductDetail />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/newsletter" element={<Newsletter />} />
+          <Route path="/account" element={<Account />} />
+        </Routes>
+      </div>
+    </Router>
+  );
+};
+
+export default App;
+```

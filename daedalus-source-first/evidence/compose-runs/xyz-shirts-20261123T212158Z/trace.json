@@ -1,0 +1,191 @@
+{
+ "runId": "xyz-shirts-20261123T212158Z",
+ "model": "qwen2.5-coder:7b",
+ "request": "Build a modern e-commerce website for a clothing brand named XYZ that sells shirts.",
+ "startedAt": "2026-11-23T21:21:58.872Z",
+ "source": true,
+ "knowledge": true,
+ "stages": [
+  {
+   "name": "user.requirements",
+   "at": "2026-11-23T21:21:58.872Z",
+   "stageId": "stage-001-user.requirements"
+  },
+  {
+   "name": "ui.retrieval",
+   "at": "2026-11-23T21:23:49.685Z",
+   "stageId": "stage-002-ui.retrieval"
+  },
+  {
+   "name": "asset.retrieval",
+   "at": "2026-11-23T21:23:52.613Z",
+   "stageId": "stage-003-asset.retrieval"
+  },
+  {
+   "name": "knowledge.retrieval",
+   "at": "2026-11-23T21:23:52.629Z",
+   "stageId": "stage-004-knowledge.retrieval"
+  },
+  {
+   "name": "planner",
+   "at": "2026-11-23T21:23:52.979Z",
+   "stageId": "stage-005-planner"
+  },
+  {
+   "name": "coder",
+   "at": "2026-11-23T21:29:58.738Z",
+   "stageId": "stage-006-coder",
+   "planned": 10
+  },
+  {
+   "name": "composer",
+   "at": "2026-11-23T21:41:40.688Z",
+   "stageId": "stage-007-composer",
+   "root": "generated-projects/compose-xyz-shirts-20261123T212158Z"
+  },
+  {
+   "name": "builder",
+   "ok": false,
+   "kind": "tsc"
+  },
+  {
+   "name": "debugger",
+   "at": "2026-11-23T21:41:57.367Z",
+   "stageId": "stage-008-debugger",
+   "kind": "tsc"
+  },
+  {
+   "name": "build.repaired",
+   "ok": false,
+   "kind": "tsc"
+  }
+ ],
+ "modelCalls": [
+  {
+   "id": "call-001-user.requirements",
+   "stage": "user.requirements",
+   "parentStageId": "stage-001-user.requirements",
+   "promptChars": 721,
+   "approxPromptTokens": 181,
+   "eval_count": 822,
+   "seconds": 111,
+   "done_reason": "stop",
+   "sourceIncluded": 0,
+   "knowledgeIncluded": 0,
+   "callFile": "calls/001-user.requirements.json"
+  },
+  {
+   "id": "call-002-planner",
+   "stage": "planner",
+   "parentStageId": "stage-005-planner",
+   "promptChars": 19034,
+   "approxPromptTokens": 4759,
+   "eval_count": 1426,
+   "seconds": 366,
+   "done_reason": "stop",
+   "sourceIncluded": 2,
+   "knowledgeIncluded": 8,
+   "callFile": "calls/002-planner.json"
+  },
+  {
+   "id": "call-003-coder",
+   "stage": "coder",
+   "parentStageId": "stage-006-coder",
+   "promptChars": 8356,
+   "approxPromptTokens": 2089,
+   "eval_count": 922,
+   "seconds": 211,
+   "done_reason": "stop",
+   "sourceIncluded": 1,
+   "knowledgeIncluded": 0,
+   "callFile": "calls/003-coder.json"
+  },
+  {
+   "id": "call-004-coder",
+   "stage": "coder",
+   "parentStageId": "stage-006-coder",
+   "promptChars": 8383,
+   "approxPromptTokens": 2096,
+   "eval_count": 743,
+   "seconds": 174,
+   "done_reason": "stop",
+   "sourceIncluded": 1,
+   "knowledgeIncluded": 0,
+   "callFile": "calls/004-coder.json"
+  },
+  {
+   "id": "call-005-coder",
+   "stage": "coder",
+   "parentStageId": "stage-006-coder",
+   "promptChars": 8389,
+   "approxPromptTokens": 2098,
+   "eval_count": 780,
+   "seconds": 195,
+   "done_reason": "stop",
+   "sourceIncluded": 1,
+   "knowledgeIncluded": 0,
+   "callFile": "calls/005-coder.json"
+  },
+  {
+   "id": "call-006-coder",
+   "stage": "coder",
+   "parentStageId": "stage-006-coder",
+   "promptChars": 8332,
+   "approxPromptTokens": 2083,
+   "eval_count": 432,
+   "seconds": 122,
+   "done_reason": "stop",
+   "sourceIncluded": 1,
+   "knowledgeIncluded": 0,
+   "callFile": "calls/006-coder.json"
+  },
+  {
+   "id": "call-007-debugger",
+   "stage": "debugger",
+   "parentStageId": "stage-008-debugger",
+   "promptChars": 6243,
+   "approxPromptTokens": 1561,
+   "eval_count": 1453,
+   "seconds": 307,
+   "done_reason": "stop",
+   "sourceIncluded": 0,
+   "knowledgeIncluded": 0,
+   "callFile": "calls/007-debugger.json"
+  }
+ ],
+ "files": [
+  "src/App.tsx",
+  "src/data.ts",
+  "src/components/Navigation.tsx",
+  "src/components/HomeHero.tsx",
+  "src/components/ProductDetail.tsx",
+  "src/components/Filters.tsx",
+  "src/components/Cards.tsx",
+  "src/components/Checkout.tsx",
+  "src/components/Newsletter.tsx",
+  "src/components/Account.tsx"
+ ],
+ "repairs": [
+  {
+   "kind": "tsc",
+   "errors": "src/App.tsx(19,45): error TS2741: Property 'products' is missing in type '{}' but required in type 'CardsProps'.\nsrc/App.tsx(20,49): error TS2741: Property 'product' is missing in type '{}' but required in type '{ product: Product; }'.\nsrc/App.tsx(21,45): error TS2739: Type '{}' is missing the following properties from type 'CheckoutProps': order, onPlaceOrder\nsrc/App.tsx(22,47): error TS2741: Property 'onSubscribe' is missing in type '{}' but required in type 'NewsletterProps'.\nsrc/components/Cards.tsx(4,23): error TS2307: Cannot find module '@/components/ui/image' or its corresponding type declarations.\nsrc/components/Checkout.tsx(3,38): error TS2307: Cannot find module '@/components/ui' or its corresponding type declarations.\nsrc/components/Checkout.tsx(16,51): error TS2339: Property 'name' does not exist on type 'Order'.\nsrc/components/Checkout.tsx(16,68): error TS7006: Parameter 'e' implicitly has an 'any' type.\nsrc/components/Checkout.tsx(16,81): error TS2339: Property 'name' does not exist on type 'Order'.\nsrc/components/Checkout.tsx(20,53): error TS2339: Property 'email' does not exist on type 'Order'.\nsrc/components/Checkout.tsx(20,71): error TS7006: Parameter 'e' implicitly has an 'any' type.\nsrc/components/Checkout.tsx(20,84): error TS2339: Property 'email' does not exist on type 'Order'.",
+   "requestedFiles": [
+    "src/App.tsx",
+    "src/components/Cards.tsx",
+    "src/components/Checkout.tsx",
+    "src/components/Filters.tsx"
+   ],
+   "applied": [
+    "src/App.tsx",
+    "src/components/Cards.tsx",
+    "src/components/Checkout.tsx",
+    "src/components/Filters.tsx",
+    "src/components/ui/image.tsx",
+    "src/components/ui.tsx",
+    "src/data.ts"
+   ]
+  }
+ ],
+ "verification": null,
+ "status": "BUILD_FAILED"
+}

@@ -1,0 +1,113 @@
+// kibo-ui · ../comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-1.tsx
+// licence: MIT · exports: title
+
+"use client";
+
+import {
+  ArrowRight,
+  BarChart,
+  BookOpen,
+  Code,
+  FileText,
+  Palette,
+  Shield,
+  Sparkles,
+  Video,
+  Zap,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
+
+export const title = "Full Mega Menu";
+
+const coreFeatures = [
+  {
+    icon: Sparkles,
+    label: "AI Assistant",
+    description: "Intelligent code suggestions",
+    href: "#",
+  },
+  {
+    icon: Code,
+    label: "Code Editor",
+    description: "Advanced syntax highlighting",
+    href: "#",
+  },
+  {
+    icon: Palette,
+    label: "Design Tools",
+    description: "Visual design system builder",
+    href: "#",
+  },
+];
+
+const advancedFeatures = [
+  {
+    icon: BarChart,
+    label: "Analytics",
+    description: "Real-time performance insights",
+    href: "#",
+  },
+  {
+    icon: Shield,
+    label: "Security",
+    description: "Enterprise-grade protection",
+    href: "#",
+  },
+  {
+    icon: Zap,
+    label: "Automation",
+    description: "Workflow automation tools",
+    href: "#",
+  },
+];
+
+const resources = [
+  { icon: FileText, label: "Documentation", href: "#" },
+  { icon: Video, label: "Video Tutorials", href: "#" },
+  { icon: BookOpen, label: "Guides", href: "#" },
+];
+
+const company = [
+  { label: "About", href: "#" },
+  { label: "Blog", href: "#" },
+  { label: "Careers", href: "#" },
+];
+
+const sidebar = {
+  tutorial: {
+    title: "Getting Started",
+    description: "Learn the basics in just 5 minutes",
+    button: { label: "Watch Tutorial", icon: ArrowRight },
+  },
+  contact: {
+    title: "Need Help?",
+    description: "Talk to our sales team",
+    button: { label: "Contact Sales" },
+  },
+};
+
+const Example = () => (
+  <div className="pr-[50vw] pb-[50vh]">
+    <div className="w-full max-w-md rounded-md border bg-background p-px">
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Platform</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <div className="w-[900px] p-6">
+                <div className="grid grid-cols-[2fr_1fr_1fr] gap-6">
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="mb-3 font-semibold text-muted-foreground text-sm">
+                        CORE FEATURES
+                      </h4>
+                      <div className="space-y-2">
+                        {coreFeatures.map((feature) => {

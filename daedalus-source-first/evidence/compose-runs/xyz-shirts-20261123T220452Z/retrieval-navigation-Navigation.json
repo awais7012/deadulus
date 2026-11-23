@@ -1,0 +1,244 @@
+{
+ "request": {
+  "query": "Navigation Provide quick access to all pages Build a modern e commerce website for a clothing brand",
+  "capability": "navigation",
+  "domain": "commerce"
+ },
+ "gate": {
+  "status": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+  "reviewed": 215,
+  "rejection_counts": {
+   "REJECT_DOCUMENTATION_OR_PREVIEW": 39,
+   "REJECT_INSUFFICIENT_SOURCE_EVIDENCE": 109
+  },
+  "warning": "Positive results are source-evidenced candidates, NOT production-verified components. Source naming heuristics can miss valid candidates; NO_MATCH means no candidate passed this bounded review.",
+  "path": "/Users/apple/coding/fyp-research/daedalus_build_now/tools/suitability_gate.py",
+  "index": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/index/components.jsonl"
+ },
+ "wrapper": {
+  "exclusions": [
+   "/(^|\\/)(__tests__|tests?|e2e)(\\/|$)/i",
+   "/\\.(test|spec)\\.[cm]?[jt]sx?$/i",
+   "/(^|\\/)(stories|\\.storybook)(\\/|$)/i",
+   "/\\.mdx?$/i",
+   "/(^|\\/)apps\\/docs(\\/|$)/i",
+   "/(^|\\/)(docs?|documentation)(\\/|$)/i",
+   "/(^|\\/)(examples?|demo|playground)(\\/|$)/i"
+  ],
+  "dropped": 0
+ },
+ "candidates": [
+  {
+   "id": "b8d2e3cee1433617363e",
+   "provider": "cult-ui",
+   "role": "widget",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/ui/navigation-menu.tsx",
+   "source_sha256": "f94c33ad159a13f33886658c8d68c90178d565c1eddb11563e7dfd7f2aca07d7",
+   "gate_score": 14,
+   "gate_evidence": [
+    "nav|menu|link|header"
+   ],
+   "exports_observed": [],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "primitive": 1
+    },
+    "external": [
+     "@radix-ui/react-navigation-menu@UNPINNED",
+     "class-variance-authority@UNPINNED",
+     "lucide-react@UNPINNED"
+    ],
+    "unpinned": [
+     "@radix-ui/react-navigation-menu",
+     "class-variance-authority",
+     "lucide-react"
+    ],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "apps/www/components/ui/navigation-menu.tsx -> @/lib/utils",
+     "apps/www/components/ui/navigation-menu.tsx -> react"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "navigation",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "736c9295fcc0e9117452",
+   "provider": "kibo-ui",
+   "role": "widget",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-1.tsx",
+   "source_sha256": "af1b70f6620ffefe8d0e3fb20523d9ef9360a02ad4ddd0a8577335be8b8be765",
+   "gate_score": 14,
+   "gate_evidence": [
+    "nav|menu|link|header"
+   ],
+   "exports_observed": [
+    "title"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "component": 1
+    },
+    "external": [
+     "lucide-react@UNPINNED"
+    ],
+    "unpinned": [
+     "lucide-react"
+    ],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "packages/patterns/navigation-menu/complex/navigation-menu-complex-1.tsx -> @/components/ui/button",
+     "packages/patterns/navigation-menu/complex/navigation-menu-complex-1.tsx -> @/components/ui/navigation-menu"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "navigation",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "25cb38d967ff1ce9e53b",
+   "provider": "kibo-ui",
+   "role": "widget",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-2.tsx",
+   "source_sha256": "b9dbf5224eeeb0ad86ac94e43e39c1342b81c3c2c139df13530b956533f298e0",
+   "gate_score": 14,
+   "gate_evidence": [
+    "nav|menu|link|header"
+   ],
+   "exports_observed": [
+    "title"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "component": 1
+    },
+    "external": [
+     "lucide-react@UNPINNED"
+    ],
+    "unpinned": [
+     "lucide-react"
+    ],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "packages/patterns/navigation-menu/complex/navigation-menu-complex-2.tsx -> @/components/ui/navigation-menu"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "navigation",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "24579212c7f0859bfe2f",
+   "provider": "kibo-ui",
+   "role": "widget",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-3.tsx",
+   "source_sha256": "9d7306e99945112f83c6be9b654de0c7580998d9d3a23a9d92705d08902b8067",
+   "gate_score": 14,
+   "gate_evidence": [
+    "nav|menu|link|header"
+   ],
+   "exports_observed": [
+    "title"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "component": 1
+    },
+    "external": [
+     "lucide-react@UNPINNED",
+     "react@UNPINNED"
+    ],
+    "unpinned": [
+     "lucide-react",
+     "react"
+    ],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "packages/patterns/navigation-menu/complex/navigation-menu-complex-3.tsx -> @/components/ui/navigation-menu",
+     "packages/patterns/navigation-menu/complex/navigation-menu-complex-3.tsx -> @/components/ui/tabs"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "navigation",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  }
+ ],
+ "rejected": [],
+ "rejected_summary": {
+  "REJECT_DOCUMENTATION_OR_PREVIEW": 39,
+  "REJECT_INSUFFICIENT_SOURCE_EVIDENCE": 109
+ },
+ "guarantees": {
+  "noNetwork": true,
+  "noModelCall": true,
+  "corpusReadOnly": true,
+  "notVerified": "Accepted candidates are source-evidenced only; installation requires closure, licence, asset and browser verification."
+ },
+ "telemetry_contract": [
+  "requested capability",
+  "rejection reason",
+  "source hash",
+  "exports",
+  "source evidence",
+  "model selection decision",
+  "accepted/rejected",
+  "final site region"
+ ]
+}

@@ -1,0 +1,113 @@
+// cult-ui · ../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/landing/home-hero.tsx
+// licence: MIT · exports: HomeHero
+
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
+
+import { siteConfig } from "@/config/site"
+import { aisdkAgentsUrl } from "@/lib/aisdkagents"
+import { cn } from "@/lib/utils"
+import { Icons } from "@/components/icons"
+import { pillCtaClass } from "@/components/pill-cta"
+import { PixelPhrase, SectionTitle } from "@/components/section-heading"
+import { TwoToneSectionDescription } from "@/components/two-tone-section-description"
+
+import { NEW_COMPONENT_COUNT } from "./free-components-section"
+import { HomeHeroArtwork } from "./home-hero-artwork"
+
+const featuredPreviews = [
+  { slug: "globe", title: "Globe" },
+  { slug: "kanban-board", title: "Kanban board" },
+  { slug: "fluted-glass", title: "Fluted glass" },
+  { slug: "mac-screen", title: "Mac screen" },
+  { slug: "analytics-chart", title: "Analytics chart" },
+  { slug: "folded-card", title: "Folded card" },
+  { slug: "merging-bubbles", title: "Merging bubbles" },
+  { slug: "circuit-board", title: "Circuit board" },
+  { slug: "security-checkpoint", title: "Security checkpoint" },
+  { slug: "apple-watch-ultra", title: "Apple Watch Ultra" },
+  { slug: "collab-toolbar", title: "Collab toolbar" },
+  { slug: "shadow-card", title: "Shadow card" },
+] as const
+
+type FeaturedPreview = (typeof featuredPreviews)[number]
+
+function NewComponentsChip() {
+  return (
+    <Link
+      href="/docs/components/globe"
+      className="bg-muted/55 shadow-soft-sm hover:shadow-soft focus-visible:ring-ring inline-flex h-9 items-center gap-2 rounded-2xl pr-3 pl-1.5 text-sm backdrop-blur transition-shadow duration-150 outline-none focus-visible:ring-2"
+    >
+      <span className="bg-background shadow-soft-sm flex size-6 items-center justify-center rounded-xl">
+        <Icons.cultLogoBasic
+          aria-hidden="true"
+          className="fill-foreground size-3.5"
+        />
+      </span>
+      <span className="text-foreground font-medium">
+        {NEW_COMPONENT_COUNT} new components
+      </span>
+      <span className="text-muted-foreground hidden sm:inline">
+        Free and MIT licensed
+      </span>
+    </Link>
+  )
+}
+
+function PreviewTile({
+  preview,
+  priority,
+  className,
+}: {
+  preview: FeaturedPreview
+  priority?: boolean
+  className?: string
+}) {
+  return (
+    <Link
+      href={`/docs/components/${preview.slug}`}
+      className={cn(
+        "bg-card shadow-soft hover:shadow-soft-md focus-visible:ring-ring block w-72 shrink-0 overflow-hidden rounded-3xl transition-shadow duration-150 outline-none focus-visible:ring-2 sm:w-80 dark:bg-muted",
+        className
+      )}
+    >
+      <div className="relative aspect-[16/10]">
+        {(["light", "dark"] as const).map((mode) => (
+          <Image
+            key={mode}
+            alt={`${preview.title} component preview`}
+            src={`/cult-pro-component-images/${preview.slug}-demo-${mode}.png`}
+            fill
+            sizes="320px"
+            priority={priority}
+            className={cn(
+              "object-cover object-top",
+              mode === "light" ? "dark:hidden" : "hidden dark:block"
+            )}
+          />
+        ))}
+      </div>
+      <div className="flex h-11 items-center px-4 text-sm font-medium tracking-tight">
+        {preview.title}
+      </div>
+    </Link>
+  )
+}
+
+function PreviewMarquee() {
+  return (
+    <>
+      <div
+        className="group/marquee -my-5 flex gap-(--gap) overflow-hidden py-5 [--duration:60s] [--gap:1rem] motion-reduce:hidden"
+        style={{
+          maskImage:
+            "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
+        }}
+      >
+        {[0, 1].map((copy) => (
+          <div
+            key={copy}
+            aria-hidden={copy === 1 ? true : undefined}
+            inert={copy === 1 ? true : undefined}
+            className="animate-marquee flex shrink-0 gap-(--gap) group-focus-within/marquee:[animation-play-state:paused] group-hover/marquee:[animation-play-state:paused]"
