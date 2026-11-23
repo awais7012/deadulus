@@ -1,0 +1,29 @@
+REQUEST:
+Build a premium landing page for Astra Studio, a fictional AI development workspace. The site should present a distinctive brand, explain its developer workflows, demonstrate the product interface, highlight its features and provide clear calls to action. Use professional typography, coherent colors and responsive design. Preserve the high-quality source layout.
+
+You are customizing an existing, professionally designed eight-section landing page (navigation, hero, three feature sections, statistics, pricing, testimonials, CTA, footer) for "Astra Studio", a FICTIONAL AI development workspace product. You must NOT rewrite layout or components: you only supply new TEXT for the fields below.
+
+Constraints:
+- Astra Studio is fictional. Do not invent real customers, real company names, review counts, revenue, funding, user counts, or commercial promises. Statistics fields must be product attributes (e.g. workflow steps, supported languages, setup time) that are self-evidently illustrative, never customer counts.
+- Pricing tiers: keep them plausible product tiers but do not promise support/SLAs/refunds.
+- Testimonials: write them as clearly illustrative sample quotes attributed to a role, e.g. "Illustrative sample — staff engineer", and never to a real company or person.
+- Keep every value short: 2-8 words for headings, max 120 characters for body copy.
+- Brand voice: modern developer tooling, precise, confident, no hype.
+
+Fields (replace the CURRENT text with your new text):
+{
+ "brand": "Customer universe, beautifully connected",
+ "hero_h1": "Customer universe, beautifully connected",
+ "hero_sub": "Every account, signal, conversation, and next move in one living workspace that helps teams turn momentum into revenue.",
+ "banner": "Introducing the living customer graph",
+ "nav_product": "Product",
+ "nav_solutions": "Solutions",
+ "nav_pricing": "Pricing",
+ "nav_company": "Company",
+ "cta_primary": "Get Started",
+ "stats_1": "21k",
+ "stats_2": "22m",
+ "stats_3": "+500"
+}
+
+Return ONE compact JSON object mapping each field key above to its new string. No comments, no prose, no markdown fences.
