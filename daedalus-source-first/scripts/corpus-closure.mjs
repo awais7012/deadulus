@@ -72,6 +72,12 @@ function resolveSpecifier(spec, fromFile, root, alias) {
   return null;
 }
 
+/** true when the specifier targeted a local alias/relative path (so a miss is unresolved, not an npm package) */
+function isLocalSpecifier(spec, alias) {
+  if (spec.startsWith(".")) return true;
+  return [...alias.keys()].some((key) => spec === key || spec.startsWith(key + "/"));
+}
+
 function importsOf(file) {
   const text = readFileSync(file, "utf8");
   const specs = new Set();
@@ -114,8 +120,8 @@ function closure(entry) {
       if (assetMatch) { assets.add(relative(root, resolve(dirname(file), spec))); continue; }
       const local = resolveSpecifier(spec, file, root, alias);
       if (local) queue.push(local);
-      else if (!spec.startsWith(".")) external.add(spec.split("/").slice(0, spec.startsWith("@") ? 2 : 1).join("/"));
-      else unresolved.add(`${relative(root, file)} -> ${spec}`);
+      else if (isLocalSpecifier(spec, alias)) unresolved.add(`${relative(root, file)} -> ${spec}`);
+      else external.add(spec.split("/").slice(0, spec.startsWith("@") ? 2 : 1).join("/"));
     }
     for (const match of text.matchAll(/(?:src|url|href)=\{?["'`](\/[^"'`)]+\.(?:png|jpe?g|webp|svg|avif|mp4))["'`]/g)) assets.add(match[1]);
   }
@@ -140,4 +146,5 @@ function closure(entry) {
 }
 
 const out = process.argv.slice(2).map((entry) => closure(entry));
-console.log(JSON.stringify(out, null, 1));
+const verbose = process.argv.includes("--files");
+console.log(JSON.stringify(verbose ? out : out.map(({ files, ...rest }) => ({ ...rest, count: files.length })), null, 1));
