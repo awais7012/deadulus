@@ -1,0 +1,141 @@
+{
+ "transfer_decisions": [
+  {
+   "candidate_id": "b8d2e3cee1433617363e",
+   "decision": "REUSE",
+   "reuse": "Navigation",
+   "adapt": "",
+   "not_applicable": "",
+   "dependencies": [
+    "@radix-ui/react-navigation-menu@UNPINNED",
+    "class-variance-authority@UNPINNED",
+    "lucide-react@UNPINNED"
+   ],
+   "suitable": true
+  },
+  {
+   "candidate_id": "f8d0280a7a58b6b40d59",
+   "decision": "REUSE",
+   "reuse": "Hero",
+   "adapt": "",
+   "not_applicable": "",
+   "dependencies": [
+    "@hugeicons/core-free-icons@UNPINNED",
+    "@hugeicons/react@UNPINNED",
+    "@paper-design/shaders-react@UNPINNED",
+    "lucide-react@UNPINNED"
+   ],
+   "suitable": true
+  },
+  {
+   "candidate_id": "cbbea178ea8d43551208",
+   "decision": "REUSE",
+   "reuse": "Cards",
+   "adapt": "",
+   "not_applicable": "",
+   "dependencies": [],
+   "suitable": true
+  },
+  {
+   "candidate_id": "827c3208cfbdec731fb1",
+   "decision": "REUSE",
+   "reuse": "Filters",
+   "adapt": "",
+   "not_applicable": "",
+   "dependencies": [
+    "lucide-react@^0.522.0",
+    "react@^19.1.0"
+   ],
+   "suitable": true
+  },
+  {
+   "candidate_id": "ab65e0b0406e15fcc560",
+   "decision": "REUSE",
+   "reuse": "Footer",
+   "adapt": "",
+   "not_applicable": "",
+   "dependencies": [
+    "lucide-react@UNPINNED"
+   ],
+   "suitable": true
+  }
+ ],
+ "file_plan": [
+  {
+   "path": "src/App.tsx",
+   "purpose": "Entry point of the application",
+   "exports": []
+  },
+  {
+   "path": "src/pages/HomePage.tsx",
+   "purpose": "Editorial Homepage",
+   "exports": [
+    "HomePage"
+   ]
+  },
+  {
+   "path": "src/pages/ArticlePage.tsx",
+   "purpose": "Individual Article Page",
+   "exports": [
+    "ArticlePage"
+   ]
+  },
+  {
+   "path": "src/components/Navigation.tsx",
+   "purpose": "Navigation component",
+   "exports": [
+    "Navigation"
+   ]
+  },
+  {
+   "path": "src/components/Hero.tsx",
+   "purpose": "Hero section",
+   "exports": [
+    "Hero"
+   ]
+  },
+  {
+   "path": "src/components/Cards.tsx",
+   "purpose": "Featured stories and categories",
+   "exports": [
+    "Cards"
+   ]
+  },
+  {
+   "path": "src/components/Filters.tsx",
+   "purpose": "Topic filtering",
+   "exports": [
+    "Filters"
+   ]
+  },
+  {
+   "path": "src/components/Footer.tsx",
+   "purpose": "Footer section",
+   "exports": [
+    "Footer"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "path": "/",
+   "component": "HomePage"
+  },
+  {
+   "path": "/article/:id",
+   "component": "ArticlePage"
+  }
+ ],
+ "sample_data_notes": "Demonstration content should include a variety of photography-related articles, each with a title, image, and a brief description. Featured stories should highlight the most recent or popular articles.",
+ "design": {
+  "direction": "Modern and clean",
+  "type_scale": "Roboto",
+  "colour_notes": "Primary color: #007bff; Secondary color: #6c757d"
+ },
+ "authoring_tasks": [
+  "Create demonstration content for featured stories and individual articles",
+  "Ensure the mobile experience is polished and responsive",
+  "Test navigation and ensure it works as expected",
+  "Verify that the site does not scroll horizontally at 375px"
+ ]
+}

@@ -1,0 +1,50 @@
+=== FILE: src/App.tsx ===
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import HomePage from './pages/HomePage';
+import ArticlePage from './pages/ArticlePage';
+import Navigation from './components/Navigation';
+import Footer from './components/Footer';
+import './styles/index.css';
+
+const App: React.FC = () => {
+  return (
+    <div className="bg-background text-foreground">
+      <Navigation />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/article/:id" element={<ArticlePage />} />
+      </Routes>
+      <Footer />
+    </div>
+  );
+};
+
+export default App;
+
+=== FILE: src/components/Cards.tsx ===
+import React from 'react';
+import { Story } from '../data/stories';
+import { Link } from 'react-router-dom';
+
+interface CardsProps {
+  stories: Story[];
+}
+
+const Cards: React.FC<CardsProps> = ({ stories }) => {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {stories.map(story => (
+        <div key={story.id} className="bg-card border-border p-4 rounded-lg">
+          <h2 className="text-xl font-bold">{story.title}</h2>
+          <p className="text-muted-foreground">{story.description}</p>
+          <Link to={`/article/${story.id}`} className="text-primary hover:text-primary-foreground">
+            Read More
+          </Link>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default Cards;

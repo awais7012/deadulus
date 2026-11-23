@@ -1,0 +1,69 @@
+```json
+{
+  "visitor_tasks": [
+    "Browse featured stories",
+    "Filter stories by topic",
+    "Read individual articles",
+    "Navigate the site",
+    "Access mobile-friendly experience"
+  ],
+  "pages": [
+    {
+      "name": "Editorial Homepage",
+      "purpose": "Display featured stories and navigation options"
+    },
+    {
+      "name": "Article Page",
+      "purpose": "Provide in-depth content and related articles"
+    }
+  ],
+  "sections": [
+    {
+      "role": "Navigation",
+      "task": "Access different sections of the site",
+      "source_kind": "navigation",
+      "must_author": false
+    },
+    {
+      "role": "Hero",
+      "task": "Introduce the site and featured stories",
+      "source_kind": "hero",
+      "must_author": false
+    },
+    {
+      "role": "Cards",
+      "task": "Display featured stories and categories",
+      "source_kind": "cards",
+      "must_author": false
+    },
+    {
+      "role": "Filters",
+      "task": "Filter stories by topic",
+      "source_kind": "filters",
+      "must_author": false
+    },
+    {
+      "role": "Reader",
+      "task": "Read individual articles",
+      "source_kind": "reader",
+      "must_author": false
+    },
+    {
+      "role": "Footer",
+      "task": "Provide site information and links",
+      "source_kind": "footer",
+      "must_author": false
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "page": "Editorial Homepage"
+    },
+    {
+      "path": "/article/:id",
+      "page": "Article Page"
+    }
+  ]
+}
+```

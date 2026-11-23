@@ -1,0 +1,103 @@
+{
+ "runId": "ablation-b-20261123T172529Z",
+ "model": "qwen2.5-coder:7b",
+ "request": "Build a premium photography blog with an editorial homepage, featured stories, topic filtering, responsive article cards, individual article pages, elegant typography, real working navigation, and a polished mobile experience. Use clearly labelled demonstration content.",
+ "startedAt": "2026-11-23T17:25:29.933Z",
+ "source": true,
+ "knowledge": false,
+ "stages": [
+  {
+   "name": "visitor.tasks",
+   "at": "2026-11-23T17:25:29.933Z"
+  },
+  {
+   "name": "source.retrieval",
+   "at": "2026-11-23T17:26:07.834Z"
+  },
+  {
+   "name": "composition.plan",
+   "at": "2026-11-23T17:26:10.959Z"
+  },
+  {
+   "name": "code.authoring",
+   "at": "2026-11-23T17:29:01.087Z"
+  },
+  {
+   "name": "project.assembly",
+   "at": "2026-11-23T17:31:36.396Z",
+   "root": "generated-projects/compose-ablation-b-20261123T172529Z"
+  },
+  {
+   "name": "build",
+   "ok": true,
+   "kind": "ok"
+  },
+  {
+   "name": "browser.verify",
+   "at": "2026-11-23T17:31:54.457Z",
+   "port": 4790
+  }
+ ],
+ "modelCalls": [
+  {
+   "seconds": 38,
+   "eval_count": 380,
+   "done_reason": "stop",
+   "temperature": 0,
+   "seed": 1,
+   "chars": 1495
+  },
+  {
+   "seconds": 170,
+   "eval_count": 937,
+   "done_reason": "stop",
+   "temperature": 0,
+   "seed": 1,
+   "chars": 3346
+  },
+  {
+   "seconds": 155,
+   "eval_count": 1252,
+   "done_reason": "stop",
+   "temperature": 0,
+   "seed": 1,
+   "chars": 4893
+  }
+ ],
+ "files": [
+  "src/App.tsx",
+  "src/pages/HomePage.tsx",
+  "src/pages/ArticlePage.tsx",
+  "src/components/Navigation.tsx",
+  "src/components/Hero.tsx",
+  "src/components/Cards.tsx",
+  "src/components/Filters.tsx",
+  "src/components/Footer.tsx",
+  "src/data/articles.ts"
+ ],
+ "repairs": [],
+ "verification": {
+  "routes": [
+   "/",
+   "overflow-375",
+   "overflow-768",
+   "overflow-1280"
+  ],
+  "interactions": {
+   "nav_click": {
+    "from": "http://127.0.0.1:4790/",
+    "to": "http://127.0.0.1:4790/"
+   },
+   "article_open": {
+    "url": "http://127.0.0.1:4790/article/1",
+    "h1": [
+     "Sample Article 1"
+    ],
+    "paragraphs": 2
+   }
+  },
+  "consoleErrors": 0,
+  "pageErrors": []
+ },
+ "status": "COMPLETED"
+}

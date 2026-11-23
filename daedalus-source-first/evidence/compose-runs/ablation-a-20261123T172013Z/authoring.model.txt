@@ -1,0 +1,244 @@
+=== FILE: src/App.tsx ===
+```tsx
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import HomePage from './pages/HomePage';
+import ArticlePage from './pages/ArticlePage';
+import Navigation from './components/Navigation';
+import Footer from './components/Footer';
+import './styles/index.css';
+
+const App: React.FC = () => {
+  return (
+    <div className="bg-background text-foreground">
+      <Navigation />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/article/:id" element={<ArticlePage />} />
+      </Routes>
+      <Footer />
+    </div>
+  );
+};
+
+export default App;
+```
+
+=== FILE: src/pages/HomePage.tsx ===
+```tsx
+import React from 'react';
+import Hero from '../components/Hero';
+import Cards from '../components/Cards';
+import Filters from '../components/Filters';
+import { stories } from '../data/stories';
+
+const HomePage: React.FC = () => {
+  return (
+    <div className="container mx-auto py-8">
+      <Hero />
+      <Filters />
+      <Cards stories={stories} />
+    </div>
+  );
+};
+
+export default HomePage;
+```
+
+=== FILE: src/pages/ArticlePage.tsx ===
+```tsx
+import React from 'react';
+import Reader from '../components/Reader';
+import { stories } from '../data/stories';
+
+const ArticlePage: React.FC<{ id: string }> = ({ id }) => {
+  const story = stories.find(s => s.id === id);
+  if (!story) return <div>Article not found</div>;
+
+  return (
+    <div className="container mx-auto py-8">
+      <Reader story={story} />
+    </div>
+  );
+};
+
+export default ArticlePage;
+```
+
+=== FILE: src/components/Navigation.tsx ===
+```tsx
+import React from 'react';
+import { Link } from 'react-router-dom';
+
+const Navigation: React.FC = () => {
+  return (
+    <nav className="bg-card border-border p-4">
+      <ul className="flex justify-between">
+        <li>
+          <Link to="/" className="text-primary hover:text-primary-foreground">
+            Home
+          </Link>
+        </li>
+        <li>
+          <Link to="/article/1" className="text-primary hover:text-primary-foreground">
+            Article 1
+          </Link>
+        </li>
+        <li>
+          <Link to="/article/2" className="text-primary hover:text-primary-foreground">
+            Article 2
+          </Link>
+        </li>
+      </ul>
+    </nav>
+  );
+};
+
+export default Navigation;
+```
+
+=== FILE: src/components/Hero.tsx ===
+```tsx
+import React from 'react';
+
+const Hero: React.FC = () => {
+  return (
+    <header className="bg-card border-border p-8 text-center">
+      <h1 className="text-3xl font-bold">Welcome to Our Photography Blog</h1>
+      <p className="text-muted-foreground">Explore the latest in photography</p>
+    </header>
+  );
+};
+
+export default Hero;
+```
+
+=== FILE: src/components/Cards.tsx ===
+```tsx
+import React from 'react';
+import { Story } from '../data/stories';
+
+interface CardsProps {
+  stories: Story[];
+}
+
+const Cards: React.FC<CardsProps> = ({ stories }) => {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {stories.map(story => (
+        <div key={story.id} className="bg-card border-border p-4 rounded-lg">
+          <h2 className="text-xl font-bold">{story.title}</h2>
+          <p className="text-muted-foreground">{story.description}</p>
+          <Link to={`/article/${story.id}`} className="text-primary hover:text-primary-foreground">
+            Read More
+          </Link>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default Cards;
+```
+
+=== FILE: src/components/Filters.tsx ===
+```tsx
+import React from 'react';
+
+const Filters: React.FC = () => {
+  return (
+    <div className="bg-card border-border p-4">
+      <h3 className="text-lg font-bold">Filters</h3>
+      <ul className="flex flex-wrap gap-2">
+        <li className="bg-card-foreground text-background px-2 py-1 rounded">
+          <button className="text-primary hover:text-primary-foreground">Nature</button>
+        </li>
+        <li className="bg-card-foreground text-background px-2 py-1 rounded">
+          <button className="text-primary hover:text-primary-foreground">Architecture</button>
+        </li>
+        <li className="bg-card-foreground text-background px-2 py-1 rounded">
+          <button className="text-primary hover:text-primary-foreground">Street</button>
+        </li>
+      </ul>
+    </div>
+  );
+};
+
+export default Filters;
+```
+
+=== FILE: src/components/Reader.tsx ===
+```tsx
+import React from 'react';
+import { Story } from '../data/stories';
+
+interface ReaderProps {
+  story: Story;
+}
+
+const Reader: React.FC<ReaderProps> = ({ story }) => {
+  return (
+    <div className="bg-card border-border p-4 rounded-lg">
+      <h1 className="text-3xl font-bold">{story.title}</h1>
+      <img src={story.image} alt={story.title} className="w-full rounded-lg mb-4" />
+      <p className="text-muted-foreground">{story.description}</p>
+      <div className="mt-4">
+        <h2 className="text-xl font-bold">Content</h2>
+        <div dangerouslySetInnerHTML={{ __html: story.content }} />
+      </div>
+    </div>
+  );
+};
+
+export default Reader;
+```
+
+=== FILE: src/components/Footer.tsx ===
+```tsx
+import React from 'react';
+
+const Footer: React.FC = () => {
+  return (
+    <footer className="bg-card border-border p-4 text-center">
+      <p className="text-muted-foreground">© 2023 Premium Photography Blog</p>
+    </footer>
+  );
+};
+
+export default Footer;
+```
+
+=== FILE: src/data/stories.ts ===
+```tsx
+export interface Story {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  content: string;
+}
+
+export const stories: Story[] = [
+  {
+    id: '1',
+    title: 'Beautiful Sunset Over the Mountains',
+    description: 'A stunning natural landscape captured during a sunset.',
+    image: 'https://via.placeholder.com/600x400?text=Mountain+Sunset',
+    content: '<p>...</p>'
+  },
+  {
+    id: '2',
+    title: 'Modern Architecture in the City',
+    description: 'A look at the latest in urban architecture.',
+    image: 'https://via.placeholder.com/600x400?text=City+Architecture',
+    content: '<p>...</p>'
+  }
+];
+```
+
+=== FILE: src/styles/index.css ===
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```

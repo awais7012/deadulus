@@ -1,0 +1,117 @@
+```json
+{
+  "transfer_decisions": [
+    {
+      "candidate_id": "b8d2e3cee1433617363e",
+      "decision": "REUSE",
+      "reuse": "Navigation",
+      "adapt": "",
+      "not_applicable": "",
+      "dependencies": ["@radix-ui/react-navigation-menu@UNPINNED", "class-variance-authority@UNPINNED", "lucide-react@UNPINNED"],
+      "suitable": true
+    },
+    {
+      "candidate_id": "f8d0280a7a58b6b40d59",
+      "decision": "REUSE",
+      "reuse": "Hero",
+      "adapt": "",
+      "not_applicable": "",
+      "dependencies": ["@hugeicons/core-free-icons@UNPINNED", "@hugeicons/react@UNPINNED", "@paper-design/shaders-react@UNPINNED", "lucide-react@UNPINNED"],
+      "suitable": true
+    },
+    {
+      "candidate_id": "cbbea178ea8d43551208",
+      "decision": "REUSE",
+      "reuse": "Cards",
+      "adapt": "",
+      "not_applicable": "",
+      "dependencies": [],
+      "suitable": true
+    },
+    {
+      "candidate_id": "827c3208cfbdec731fb1",
+      "decision": "REUSE",
+      "reuse": "Filters",
+      "adapt": "",
+      "not_applicable": "",
+      "dependencies": ["lucide-react@^0.522.0", "react@^19.1.0"],
+      "suitable": true
+    },
+    {
+      "candidate_id": "ab65e0b0406e15fcc560",
+      "decision": "REUSE",
+      "reuse": "Footer",
+      "adapt": "",
+      "not_applicable": "",
+      "dependencies": ["lucide-react@UNPINNED"],
+      "suitable": true
+    }
+  ],
+  "file_plan": [
+    {
+      "path": "src/App.tsx",
+      "purpose": "Entry point of the application",
+      "exports": []
+    },
+    {
+      "path": "src/pages/HomePage.tsx",
+      "purpose": "Editorial Homepage",
+      "exports": ["HomePage"]
+    },
+    {
+      "path": "src/pages/ArticlePage.tsx",
+      "purpose": "Individual Article Page",
+      "exports": ["ArticlePage"]
+    },
+    {
+      "path": "src/components/Navigation.tsx",
+      "purpose": "Navigation Component",
+      "exports": ["Navigation"]
+    },
+    {
+      "path": "src/components/Hero.tsx",
+      "purpose": "Hero Section",
+      "exports": ["Hero"]
+    },
+    {
+      "path": "src/components/Cards.tsx",
+      "purpose": "Featured Stories and Categories",
+      "exports": ["Cards"]
+    },
+    {
+      "path": "src/components/Filters.tsx",
+      "purpose": "Topic Filters",
+      "exports": ["Filters"]
+    },
+    {
+      "path": "src/components/Footer.tsx",
+      "purpose": "Footer Section",
+      "exports": ["Footer"]
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "component": "HomePage"
+    },
+    {
+      "path": "/article/:id",
+      "component": "ArticlePage"
+    }
+  ],
+  "sample_data_notes": "Demonstration content should include featured stories, articles, and categories. Ensure each article has a title, image, and summary.",
+  "design": {
+    "direction": "Modern and clean",
+    "type_scale": "Consistent and legible",
+    "colour_notes": "Use a neutral color palette with accents for highlights and links."
+  },
+  "authoring_tasks": [
+    "Create demonstration content for featured stories, articles, and categories.",
+    "Ensure the navigation is functional and accessible.",
+    "Style the hero section to introduce the site and featured stories.",
+    "Design the article cards to be responsive and visually appealing.",
+    "Implement the filters to allow topic-based story filtering.",
+    "Ensure the footer is informative and includes necessary links."
+  ]
+}
+```

@@ -1,0 +1,136 @@
+{
+ "runId": "ablation-c-20261123T173201Z",
+ "model": "qwen2.5-coder:7b",
+ "request": "Build a premium photography blog with an editorial homepage, featured stories, topic filtering, responsive article cards, individual article pages, elegant typography, real working navigation, and a polished mobile experience. Use clearly labelled demonstration content.",
+ "startedAt": "2026-11-23T17:32:01.997Z",
+ "source": true,
+ "knowledge": true,
+ "stages": [
+  {
+   "name": "visitor.tasks",
+   "at": "2026-11-23T17:32:01.997Z"
+  },
+  {
+   "name": "source.retrieval",
+   "at": "2026-11-23T17:32:40.679Z"
+  },
+  {
+   "name": "knowledge.retrieval",
+   "at": "2026-11-23T17:32:43.108Z"
+  },
+  {
+   "name": "composition.plan",
+   "at": "2026-11-23T17:32:43.449Z"
+  },
+  {
+   "name": "code.authoring",
+   "at": "2026-11-23T17:34:36.846Z"
+  },
+  {
+   "name": "project.assembly",
+   "at": "2026-11-23T17:36:57.974Z",
+   "root": "generated-projects/compose-ablation-c-20261123T173201Z"
+  },
+  {
+   "name": "build",
+   "ok": false,
+   "kind": "tsc"
+  },
+  {
+   "name": "code.repair",
+   "at": "2026-11-23T17:37:06.516Z",
+   "kind": "tsc"
+  },
+  {
+   "name": "build.repaired",
+   "ok": true,
+   "kind": "ok"
+  },
+  {
+   "name": "browser.verify",
+   "at": "2026-11-23T17:37:40.595Z",
+   "port": 4790
+  }
+ ],
+ "modelCalls": [
+  {
+   "seconds": 39,
+   "eval_count": 380,
+   "done_reason": "stop",
+   "temperature": 0,
+   "seed": 1,
+   "chars": 1495
+  },
+  {
+   "seconds": 113,
+   "eval_count": 927,
+   "done_reason": "stop",
+   "temperature": 0,
+   "seed": 1,
+   "chars": 3220
+  },
+  {
+   "seconds": 141,
+   "eval_count": 1258,
+   "done_reason": "stop",
+   "temperature": 0,
+   "seed": 1,
+   "chars": 4875
+  },
+  {
+   "seconds": 25,
+   "eval_count": 201,
+   "done_reason": "stop",
+   "temperature": 0.2,
+   "seed": 2,
+   "chars": 780
+  }
+ ],
+ "files": [
+  "src/App.tsx",
+  "src/pages/HomePage.tsx",
+  "src/pages/ArticlePage.tsx",
+  "src/components/Navigation.tsx",
+  "src/components/Hero.tsx",
+  "src/components/Cards.tsx",
+  "src/components/Filters.tsx",
+  "src/components/Footer.tsx",
+  "src/data/articles.ts"
+ ],
+ "repairs": [
+  {
+   "kind": "tsc",
+   "errors": "src/components/Cards.tsx(12,12): error TS2304: Cannot find name 'Link'.\nsrc/components/Cards.tsx(12,108): error TS2304: Cannot find name 'Link'.",
+   "requestedFiles": [
+    "src/components/Cards.tsx"
+   ],
+   "applied": [
+    "src/components/Cards.tsx"
+   ]
+  }
+ ],
+ "verification": {
+  "routes": [
+   "/",
+   "overflow-375",
+   "overflow-768",
+   "overflow-1280"
+  ],
+  "interactions": {
+   "nav_click": {
+    "from": "http://127.0.0.1:4790/",
+    "to": "http://127.0.0.1:4790/"
+   },
+   "article_open": {
+    "url": "http://127.0.0.1:4790/article/1",
+    "h1": [
+     "Sample Article 1"
+    ],
+    "paragraphs": 2
+   }
+  },
+  "consoleErrors": 0,
+  "pageErrors": []
+ },
+ "status": "COMPLETED"
+}

@@ -1,0 +1,144 @@
+{
+ "request": "photography blog",
+ "model": "qwen2.5-coder:7b",
+ "conditions": {
+  "A": {
+   "status": "BUILD_FAILED",
+   "files": 11,
+   "model_calls": [
+    380,
+    763,
+    1542,
+    338
+   ],
+   "repairs": [
+    [
+     "tsc",
+     [
+      "src/App.tsx",
+      "src/components/Cards.tsx"
+     ]
+    ]
+   ],
+   "initial_build": false,
+   "post_repair_build": false,
+   "knowledge_records": 0
+  },
+  "B": {
+   "status": "COMPLETED",
+   "files": 9,
+   "model_calls": [
+    380,
+    937,
+    1252
+   ],
+   "repairs": [],
+   "initial_build": true,
+   "post_repair_build": null,
+   "knowledge_records": 0,
+   "title": "Foundry \u2014 Daedalus source-first reference",
+   "h1": [
+    "Welcome to Our Photography Blog"
+   ],
+   "links": 3,
+   "cards": 2,
+   "text": "Home Article 1 Article 2 Welcome to Our Photography Blog Explore the world through our lens. Filters Nature Architecture Street Sample Article 1 This is the excerpt of sample article 1. Sample Article 2 This is the excer",
+   "interactions": {
+    "url": "/article/1",
+    "h1": [
+     "Sample Article 1"
+    ],
+    "paragraphs": 2
+   },
+   "filters": [
+    {
+     "button": "Nature",
+     "before": 2,
+     "after": 2
+    },
+    {
+     "button": "Architecture",
+     "before": 2,
+     "after": 2
+    },
+    {
+     "button": "Street",
+     "before": 2,
+     "after": 2
+    }
+   ],
+   "overflow": {
+    "375": false,
+    "768": false,
+    "1280": false
+   },
+   "console": [],
+   "pageerrors": []
+  },
+  "C": {
+   "status": "COMPLETED",
+   "files": 9,
+   "model_calls": [
+    380,
+    927,
+    1258,
+    201
+   ],
+   "repairs": [
+    [
+     "tsc",
+     [
+      "src/components/Cards.tsx"
+     ]
+    ]
+   ],
+   "initial_build": false,
+   "post_repair_build": true,
+   "knowledge_records": 8,
+   "title": "Foundry \u2014 Daedalus source-first reference",
+   "h1": [
+    "Welcome to Our Photography Blog"
+   ],
+   "links": 5,
+   "cards": 4,
+   "text": "Home Article 1 Article 2 Welcome to Our Photography Blog Explore the latest in photography with us. Filter by Topic Nature Portrait Street Sample Article 1 This is the excerpt for sample article 1. Read More Sample Artic",
+   "interactions": {
+    "url": "/article/1",
+    "h1": [
+     "Sample Article 1"
+    ],
+    "paragraphs": 2
+   },
+   "filters": [
+    {
+     "button": "Nature",
+     "before": 4,
+     "after": 4
+    },
+    {
+     "button": "Portrait",
+     "before": 4,
+     "after": 4
+    },
+    {
+     "button": "Street",
+     "before": 4,
+     "after": 4
+    }
+   ],
+   "overflow": {
+    "375": false,
+    "768": false,
+    "1280": false
+   },
+   "console": [],
+   "pageerrors": []
+  }
+ },
+ "verdict": {
+  "source_assistance": "supported (A build-failed, B built first try)",
+  "knowledge": "not supported in this single run (C needed a repair; no functional gain)",
+  "filtering": "not demonstrated in B or C",
+  "visual": "human review required"
+ }
+}

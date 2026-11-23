@@ -1,0 +1,105 @@
+{
+ "runId": "ablation-a-20261123T172013Z",
+ "model": "qwen2.5-coder:7b",
+ "request": "Build a premium photography blog with an editorial homepage, featured stories, topic filtering, responsive article cards, individual article pages, elegant typography, real working navigation, and a polished mobile experience. Use clearly labelled demonstration content.",
+ "startedAt": "2026-11-23T17:20:13.795Z",
+ "source": false,
+ "knowledge": false,
+ "stages": [
+  {
+   "name": "visitor.tasks",
+   "at": "2026-11-23T17:20:13.795Z"
+  },
+  {
+   "name": "composition.plan",
+   "at": "2026-11-23T17:20:52.124Z"
+  },
+  {
+   "name": "code.authoring",
+   "at": "2026-11-23T17:22:02.735Z"
+  },
+  {
+   "name": "project.assembly",
+   "at": "2026-11-23T17:24:31.245Z",
+   "root": "generated-projects/compose-ablation-a-20261123T172013Z"
+  },
+  {
+   "name": "build",
+   "ok": false,
+   "kind": "tsc"
+  },
+  {
+   "name": "code.repair",
+   "at": "2026-11-23T17:24:46.840Z",
+   "kind": "tsc"
+  },
+  {
+   "name": "build.repaired",
+   "ok": false,
+   "kind": "tsc"
+  }
+ ],
+ "modelCalls": [
+  {
+   "seconds": 38,
+   "eval_count": 380,
+   "done_reason": "stop",
+   "temperature": 0,
+   "seed": 1,
+   "chars": 1495
+  },
+  {
+   "seconds": 71,
+   "eval_count": 763,
+   "done_reason": "stop",
+   "temperature": 0,
+   "seed": 1,
+   "chars": 2973
+  },
+  {
+   "seconds": 149,
+   "eval_count": 1542,
+   "done_reason": "stop",
+   "temperature": 0,
+   "seed": 1,
+   "chars": 6143
+  },
+  {
+   "seconds": 38,
+   "eval_count": 338,
+   "done_reason": "stop",
+   "temperature": 0.2,
+   "seed": 2,
+   "chars": 1414
+  }
+ ],
+ "files": [
+  "src/App.tsx",
+  "src/pages/HomePage.tsx",
+  "src/pages/ArticlePage.tsx",
+  "src/components/Navigation.tsx",
+  "src/components/Hero.tsx",
+  "src/components/Cards.tsx",
+  "src/components/Filters.tsx",
+  "src/components/Reader.tsx",
+  "src/components/Footer.tsx",
+  "src/data/stories.ts",
+  "src/styles/index.css"
+ ],
+ "repairs": [
+  {
+   "kind": "tsc",
+   "errors": "src/App.tsx(15,46): error TS2741: Property 'id' is missing in type '{}' but required in type '{ id: string; }'.\nsrc/components/Cards.tsx(15,12): error TS2304: Cannot find name 'Link'.\nsrc/components/Cards.tsx(17,13): error TS2304: Cannot find name 'Link'.",
+   "requestedFiles": [
+    "src/App.tsx",
+    "src/components/Cards.tsx"
+   ],
+   "applied": [
+    "src/App.tsx",
+    "src/components/Cards.tsx"
+   ]
+  }
+ ],
+ "verification": null,
+ "status": "BUILD_FAILED"
+}

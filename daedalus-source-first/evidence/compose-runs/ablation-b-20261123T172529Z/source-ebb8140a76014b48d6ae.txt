@@ -1,0 +1,113 @@
+// cult-ui · ../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/registry/default/ui/hero-dithering.tsx
+// licence: MIT · exports: HeroDitheringTechItem, HeroDitheringCTAProps, HeroDitheringRootProps, HeroDitheringHeadingProps, HeroDitheringDescriptionProps, HeroDitheringActionsProps, HeroDitheringBadgesProps, HeroDitheringVisualProps, HeroDitheringMobileVisualProps, HeroDitheringProps, useHeroDithering, HeroDitheringRoot, HeroDitheringContainer, HeroDitheringContent, HeroDitheringHeading, HeroDitheringDescription, HeroDitheringActions, HeroDitheringCTA, HeroDitheringBadges, HeroDitheringVisual, HeroDitheringMobileVisual, HeroDithering, AISDKIcon, NextjsIcon
+
+"use client"
+
+import * as React from "react"
+import type { SVGProps } from "react"
+import { Dithering } from "@paper-design/shaders-react"
+
+import { cn } from "@/lib/utils"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+
+const MemoizedDithering = React.memo(Dithering)
+
+type DitheringProps = React.ComponentProps<typeof Dithering>
+type DitheringIcon = React.ComponentType<SVGProps<SVGSVGElement>>
+
+export interface HeroDitheringTechItem {
+  name: string
+  version?: string
+  icon?: DitheringIcon
+}
+
+export interface HeroDitheringCTAProps {
+  label: React.ReactNode
+  href: string
+  target?: React.HTMLAttributeAnchorTarget
+  rel?: string
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>
+  className?: string
+  buttonClassName?: string
+}
+
+export interface HeroDitheringRootProps
+  extends Omit<React.ComponentPropsWithoutRef<"section">, "title"> {
+  srTitle?: string
+  title?: React.ReactNode
+  subtitle?: React.ReactNode
+  description?: React.ReactNode
+  showCta?: boolean
+  ctaProps?: Partial<HeroDitheringCTAProps>
+  renderCta?: (defaultCta: React.ReactNode) => React.ReactNode
+  showBadges?: boolean
+  techStack?: HeroDitheringTechItem[]
+  renderBadge?: (
+    tech: HeroDitheringTechItem,
+    index: number,
+    defaultBadge: React.ReactNode
+  ) => React.ReactNode
+  desktopShaderProps?: Partial<DitheringProps>
+  mobileShaderProps?: Partial<DitheringProps>
+}
+
+export interface HeroDitheringHeadingProps
+  extends Omit<React.ComponentPropsWithoutRef<"div">, "title"> {
+  title?: React.ReactNode
+  subtitle?: React.ReactNode
+  headingClassName?: string
+}
+
+export interface HeroDitheringDescriptionProps
+  extends React.ComponentPropsWithoutRef<"div"> {
+  description?: React.ReactNode
+  descriptionClassName?: string
+}
+
+export interface HeroDitheringActionsProps
+  extends React.ComponentPropsWithoutRef<"div"> {
+  showCta?: boolean
+  ctaProps?: Partial<HeroDitheringCTAProps>
+  renderCta?: (defaultCta: React.ReactNode) => React.ReactNode
+}
+
+export interface HeroDitheringBadgesProps
+  extends React.ComponentPropsWithoutRef<"div"> {
+  showBadges?: boolean
+  techStack?: HeroDitheringTechItem[]
+  renderBadge?: (
+    tech: HeroDitheringTechItem,
+    index: number,
+    defaultBadge: React.ReactNode
+  ) => React.ReactNode
+}
+
+export interface HeroDitheringVisualProps
+  extends React.ComponentPropsWithoutRef<"div"> {
+  desktopShaderProps?: Partial<DitheringProps>
+  desktopClassName?: string
+}
+
+export interface HeroDitheringMobileVisualProps
+  extends React.ComponentPropsWithoutRef<"div"> {
+  mobileShaderProps?: Partial<DitheringProps>
+}
+
+export interface HeroDitheringProps extends HeroDitheringRootProps {
+  containerClassName?: string
+  contentClassName?: string
+  headingWrapClassName?: string
+  headingClassName?: string
+  descriptionWrapClassName?: string
+  descriptionClassName?: string
+  ctaWrapClassName?: string
+  badgesWrapClassName?: string
+  visualClassName?: string
+  mobileVisualClassName?: string
+}
+
+interface HeroDitheringContextValue {
+  srTitle: string
+  title: React.ReactNode
+  subtitle: React.ReactNode
