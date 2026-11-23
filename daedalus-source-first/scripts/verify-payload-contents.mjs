@@ -9,7 +9,9 @@ const dir = process.argv[2];
 if (!dir) { console.error("usage: node scripts/verify-payload-contents.mjs <run-dir>"); process.exit(2); }
 const callDir = join(dir, "calls");
 const files = readdirSync(callDir).filter((f) => f.endsWith(".json")).sort();
-const needle = (text, n = 60) => String(text ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+// Compare against the RAW text: the prompt contains the stored text verbatim, so collapsing
+// whitespace in the needle would create false mismatches (this was a real bug in the first version).
+const needle = (text, n = 80) => String(text ?? "").slice(0, n);
 const report = { run: dir, checked_at: new Date().toISOString(), calls: [], failures: [] };
 for (const file of files) {
   const rec = JSON.parse(readFileSync(join(callDir, file), "utf8"));
