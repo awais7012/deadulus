@@ -15,6 +15,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
+import { createTrace, createOllamaClient } from "./lib/ollama-client.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LB = join(ROOT, "..");
@@ -34,22 +35,30 @@ const RUN_ID = `${SLUG}-${STAMP}`;
 const EVID = join(ROOT, "evidence/compose-runs", RUN_ID);
 const PROJ = join(ROOT, "generated-projects", `compose-${RUN_ID}`);
 mkdirSync(EVID, { recursive: true });
+const obs = createTrace(EVID);
+let STAGE = null;
+const llm = createOllamaClient({ model: MODEL, trace: obs });
 
 const sh = (cmd, args, cwd) => spawnSync(cmd, args, { cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 const sha = (p) => sh("shasum", ["-a", "256", p], ROOT).stdout.split(" ")[0];
 const log = (...a) => console.log(...a);
 const writeArtifact = (name, value) => writeFileSync(join(EVID, name), typeof value === "string" ? value : JSON.stringify(value, null, 1) + "\n");
 const trace = { runId: RUN_ID, model: MODEL, request: REQUEST, startedAt: new Date().toISOString(), source: USE_SOURCE, knowledge: USE_KNOWLEDGE, stages: [], modelCalls: [], files: [], repairs: [], verification: null };
-const stage = (name, detail = {}) => { trace.stages.push({ name, at: new Date().toISOString(), ...detail }); log(`  ${name}`); };
+const stage = (name, detail = {}) => {
+  if (STAGE) obs.endStage(STAGE, detail);
+  STAGE = obs.startStage(name);
+  trace.stages.push({ name, at: new Date().toISOString(), stageId: STAGE, ...detail });
+  log(`  ${name}`);
+};
 
-async function ollama(system, user, { numPredict = 2600, temperature = 0, seed = 1 } = {}) {
-  const prompt = `<|im_start|>system\n${system}\n<|im_end|>\n<|im_start|>user\n${user}\n<|im_end|>\n<|im_start|>assistant\n`;
+async function ollama(system, user, { numPredict = 2600, temperature = 0, seed = 1, context = {} } = {}) {
   const started = Date.now();
-  const res = await fetch(`${OLLAMA}/api/generate`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ model: MODEL, prompt, stream: false, options: { temperature, seed, num_predict: numPredict, num_ctx: 8192 } }) });
-  if (!res.ok) throw new Error(`ollama ${res.status}`);
-  const body = await res.json();
-  const call = { prompt, raw: body.response ?? "", seconds: Math.round((Date.now() - started) / 1000), eval_count: body.eval_count ?? null, done_reason: body.done_reason ?? null, temperature, seed };
-  trace.modelCalls.push({ ...call, prompt: undefined, raw: undefined, chars: (body.response ?? "").length });
+  const { raw, callId, record } = await llm.generate({
+    stage: (STAGE ?? "unknown").replace(/^stage-\d+-/, ""), parentStageId: STAGE,
+    system, user, options: { numPredict, temperature, seed, numCtx: 8192 }, context,
+  });
+  const call = { prompt: record.prompt.user, raw, seconds: Math.round((Date.now() - started) / 1000), eval_count: record.response?.eval_count ?? null, done_reason: record.response?.done_reason ?? null, temperature, seed, callId };
+  trace.modelCalls.push({ id: callId, stage: record.stage, parentStageId: STAGE, promptChars: record.prompt.chars, approxPromptTokens: record.prompt.approxTokens, eval_count: call.eval_count, seconds: call.seconds, done_reason: call.done_reason, sourceIncluded: record.context.source.filter((x) => x.included).length, knowledgeIncluded: record.context.knowledge.filter((x) => x.included).length, callFile: `calls/${String(record.seq).padStart(3, "0")}-${record.stage}.json` });
   return call;
 }
 
@@ -143,7 +152,7 @@ The file_plan must be a real multi-file React project: an entry src/App.tsx plus
 let plan = null;
 try {
   stage("composition.plan");
-  const call = await ollama(planSystem, planUser, { numPredict: 1800 });
+  const call = await ollama(planSystem, planUser, { numPredict: 1800, context: { source: candidates.map((c) => ({ ...c, excerpt: JSON.stringify({ id: c.id, provider: c.provider, role: c.role, exports: c.exports_observed, deps: (c.closure?.external ?? []).slice(0, 6), license: c.license_recorded, excerpt_file: `source-${c.id}.txt`, source_path: relative(LB, c.source_path) }) })), knowledge: knowledge.map((k) => ({ ...k, body: k.title })) } });
   writeArtifact("plan.model.txt", call.raw);
   plan = JSON.parse(call.raw.replace(/^```[a-z]*\n?|\n?```$/g, "").trim());
   if (!Array.isArray(plan.file_plan) || plan.file_plan.length < 3) throw new Error("plan has no multi-file file_plan");
@@ -182,7 +191,7 @@ OUTPUT FORMAT (exactly, no markdown fences):
 <file content>
 ...one block per file. No text outside the blocks.`;
 stage("code.authoring");
-const authored = await ollama(authorSystem, authorUser, { numPredict: 4200 });
+const authored = await ollama(authorSystem, authorUser, { numPredict: 4200, context: { source: [], knowledge: [] } });
 writeArtifact("authoring.model.txt", authored.raw);
 
 function parseFiles(raw) {

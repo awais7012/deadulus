@@ -1,0 +1,72 @@
+{
+ "id": "call-002-knowledge-test-retrieval",
+ "seq": 2,
+ "stage": "knowledge-test-retrieval",
+ "parentStageId": "stage-002-knowledge-test:retrieval",
+ "label": "q2-sneaker-domain-gate",
+ "endpoint": "http://127.0.0.1:11434/api/generate",
+ "payload": {
+  "model": "qwen2.5-coder:7b",
+  "prompt": "<|im_start|>system\nAnswer using only the information provided. If the information is not available, say so explicitly. Be concise.\n<|im_end|>\n<|im_start|>user\nFor the verified Sneaker Product Hero, which catalogue rows does it accept, what happens to the component when a row is rejected, and what does a non-footwear product need before the hero can be used?\n\nRetrieved knowledge:\n[K-SNEAKER-GATE] \n\n[K-SOURCE-ARTIFACT] \n<|im_end|>\n<|im_start|>assistant\n",
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "seed": 1,
+   "num_predict": 260,
+   "num_ctx": 4096
+  }
+ },
+ "prompt": {
+  "system": "Answer using only the information provided. If the information is not available, say so explicitly. Be concise.",
+  "user": "For the verified Sneaker Product Hero, which catalogue rows does it accept, what happens to the component when a row is rejected, and what does a non-footwear product need before the hero can be used?\n\nRetrieved knowledge:\n[K-SNEAKER-GATE] \n\n[K-SOURCE-ARTIFACT] ",
+  "chars": 455,
+  "approxTokens": 114
+ },
+ "settings": {
+  "temperature": 0,
+  "seed": 1,
+  "num_predict": 260,
+  "num_ctx": 4096
+ },
+ "context": {
+  "source": [],
+  "knowledge": [
+   {
+    "id": "K-SNEAKER-GATE",
+    "title": "Gate a domain-specific component instead of binding an incompatible row",
+    "body": "",
+    "chars": 0,
+    "approxTokens": 0,
+    "included": false,
+    "missing": true
+   },
+   {
+    "id": "K-SOURCE-ARTIFACT",
+    "title": "Verify a recovered component by hash and compile before adapting it",
+    "body": "",
+    "chars": 0,
+    "approxTokens": 0,
+    "included": false,
+    "missing": true
+   }
+  ],
+  "sourceCount": 0,
+  "knowledgeCount": 2
+ },
+ "response": {
+  "raw": "The verified Sneaker Product Hero accepts catalogue rows that meet specific criteria outlined in the [K-SNEAKER-GATE] document. If a row is rejected, the component is not included in the hero. For a non-footwear product to use the hero, it must first be approved through the [K-SOURCE-ARTIFACT] process.",
+  "chars": 303,
+  "approxTokens": 76,
+  "done_reason": "stop",
+  "eval_count": 71,
+  "prompt_eval_count": 126,
+  "total_duration_ns": 6200195375
+ },
+ "parsed": null,
+ "timing": {
+  "startedAt": "2026-11-23T19:45:34.697Z",
+  "milliseconds": 6207
+ },
+ "error": null,
+ "status": "ok"
+}

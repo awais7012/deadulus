@@ -1,0 +1,55 @@
+{
+ "finding": "No X-Ray parser exists in this checkout. The reported 'zero prompts / zero stage events' is explained by the old runner: trace.modelCalls stripped prompt and raw, and no outbound prompt was ever written. Instrumentation now captures the exact payload and per-call records.",
+ "historical": {
+  "A": {
+   "model_calls": 4,
+   "full_prompts_saved": false,
+   "raw_responses_saved": 4,
+   "source_excerpts_saved": 0,
+   "knowledge_records_saved": 0,
+   "plan_decisions_saved": 1,
+   "file_hashes_saved": 1,
+   "repair_patch_saved": "files-only",
+   "build_errors_saved": 1,
+   "browser_results_saved": 0
+  },
+  "B": {
+   "model_calls": 3,
+   "full_prompts_saved": false,
+   "raw_responses_saved": 3,
+   "source_excerpts_saved": 7,
+   "knowledge_records_saved": 0,
+   "plan_decisions_saved": 1,
+   "file_hashes_saved": 1,
+   "repair_patch_saved": "none",
+   "build_errors_saved": 1,
+   "browser_results_saved": 1
+  },
+  "C": {
+   "model_calls": 4,
+   "full_prompts_saved": false,
+   "raw_responses_saved": 4,
+   "source_excerpts_saved": 7,
+   "knowledge_records_saved": 1,
+   "plan_decisions_saved": 1,
+   "file_hashes_saved": 1,
+   "repair_patch_saved": "files-only",
+   "build_errors_saved": 1,
+   "browser_results_saved": 1
+  }
+ },
+ "cannot_reconstruct": [
+  "outbound prompts for historical A/B/C runs (never written)",
+  "token counts for prompt side (client did not request them before)",
+  "repair diffs (only the list of replaced files was stored)"
+ ],
+ "can_reconstruct": [
+  "model responses per stage (raw)",
+  "candidate lists and transfer decisions",
+  "source excerpts on disk (B/C)",
+  "knowledge records included (C)",
+  "file hashes",
+  "build errors",
+  "browser results (B/C)"
+ ]
+}

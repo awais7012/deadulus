@@ -1,0 +1,63 @@
+{
+ "id": "call-003-knowledge-test-direct-verified-record",
+ "seq": 3,
+ "stage": "knowledge-test-direct-verified-record",
+ "parentStageId": "stage-003-knowledge-test:direct-verified-record",
+ "label": "q2-sneaker-domain-gate",
+ "endpoint": "http://127.0.0.1:11434/api/generate",
+ "payload": {
+  "model": "qwen2.5-coder:7b",
+  "prompt": "<|im_start|>system\nAnswer using only the information provided. If the information is not available, say so explicitly. Be concise.\n<|im_end|>\n<|im_start|>user\nFor the verified Sneaker Product Hero, which catalogue rows does it accept, what happens to the component when a row is rejected, and what does a non-footwear product need before the hero can be used?\n\nVerified record K-SNEAKER-GATE:\nGate a domain-specific component instead of binding an incompatible row\nA component carries domain assumptions (footwear sizes, colourways) but the catalogue is heterogeneous.\nA product page shows a product that cannot exist in that component's domain.\nThe binding adapter takes the first row instead of checking the row's category against the component's assumptions.\nList the component's domain assumptions in the registry and test each candidate row against a category pattern before mounting.\nExport isSneakerCompatible()/SNEAKER_DOMAIN_ASSUMPTIONS, return a discriminated union (compatible | rejection with a reason), render a rejection state and never mount the component for an incompatible row; record unsuitableFor and dataCompatibility in the release metadata.\nconst binding = toSneakerHeroFromCatalogue(products); binding.compatible ? <Hero {...binding.props}/> : <Rejected reason={binding.reason}/>\nLive Chromium path 22/22: the footwear row binds, the second row supplies the swapped colourway, and /sneaker?product=1 (Stoneware mug) renders the rejection state with the hero absent.\n<|im_end|>\n<|im_start|>assistant\n",
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "seed": 1,
+   "num_predict": 260,
+   "num_ctx": 4096
+  }
+ },
+ "prompt": {
+  "system": "Answer using only the information provided. If the information is not available, say so explicitly. Be concise.",
+  "user": "For the verified Sneaker Product Hero, which catalogue rows does it accept, what happens to the component when a row is rejected, and what does a non-footwear product need before the hero can be used?\n\nVerified record K-SNEAKER-GATE:\nGate a domain-specific component instead of binding an incompatible row\nA component carries domain assumptions (footwear sizes, colourways) but the catalogue is heterogeneous.\nA product page shows a product that cannot exist in that component's domain.\nThe binding adapter takes the first row instead of checking the row's category against the component's assumptions.\nList the component's domain assumptions in the registry and test each candidate row against a category pattern before mounting.\nExport isSneakerCompatible()/SNEAKER_DOMAIN_ASSUMPTIONS, return a discriminated union (compatible | rejection with a reason), render a rejection state and never mount the component for an incompatible row; record unsuitableFor and dataCompatibility in the release metadata.\nconst binding = toSneakerHeroFromCatalogue(products); binding.compatible ? <Hero {...binding.props}/> : <Rejected reason={binding.reason}/>\nLive Chromium path 22/22: the footwear row binds, the second row supplies the swapped colourway, and /sneaker?product=1 (Stoneware mug) renders the rejection state with the hero absent.",
+  "chars": 1523,
+  "approxTokens": 381
+ },
+ "settings": {
+  "temperature": 0,
+  "seed": 1,
+  "num_predict": 260,
+  "num_ctx": 4096
+ },
+ "context": {
+  "source": [],
+  "knowledge": [
+   {
+    "id": "K-SNEAKER-GATE",
+    "title": "Gate a domain-specific component instead of binding an incompatible row",
+    "body": "Gate a domain-specific component instead of binding an incompatible row\nA component carries domain assumptions (footwear sizes, colourways) but the catalogue is heterogeneous.\nA product page shows a product that cannot exist in that component's domain.\nThe binding adapter takes the first row instead of checking the row's category against the component's assumptions.\nList the component's domain assumptions in the registry and test each candidate row against a category pattern before mounting.\nExport isSneakerCompatible()/SNEAKER_DOMAIN_ASSUMPTIONS, return a discriminated union (compatible | rejection with a reason), render a rejection state and never mount the component for an incompatible row; record unsuitableFor and dataCompatibility in the release metadata.\nconst binding = toSneakerHeroFromCatalogue(products); binding.compatible ? <Hero {...binding.props}/> : <Rejected reason={binding.reason}/>\nLive Chromium path 22/22: the footwear row binds, the second row supplies the swapped colourway, and /sneaker?product=1 (Stoneware mug) renders the rejection state with the hero absent.",
+    "chars": 1096,
+    "approxTokens": 274,
+    "included": true,
+    "missing": false
+   }
+  ],
+  "sourceCount": 0,
+  "knowledgeCount": 1
+ },
+ "response": {
+  "raw": "The verified Sneaker Product Hero accepts catalogue rows that are compatible with its domain assumptions, which include footwear sizes and colourways. If a row is rejected, the component records the unsuitableFor and dataCompatibility in the release metadata and renders a rejection state without mounting the component. A non-footwear product needs to be verified as compatible with the Sneaker Hero's domain assumptions before it can be used.",
+  "chars": 444,
+  "approxTokens": 111,
+  "done_reason": "stop",
+  "eval_count": 81,
+  "prompt_eval_count": 335,
+  "total_duration_ns": 8847027750
+ },
+ "parsed": null,
+ "timing": {
+  "startedAt": "2026-11-23T19:45:40.907Z",
+  "milliseconds": 8854
+ },
+ "error": null,
+ "status": "ok"
+}

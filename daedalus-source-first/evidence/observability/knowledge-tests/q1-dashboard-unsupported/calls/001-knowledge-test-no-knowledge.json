@@ -1,0 +1,53 @@
+{
+ "id": "call-001-knowledge-test-no-knowledge",
+ "seq": 1,
+ "stage": "knowledge-test-no-knowledge",
+ "parentStageId": "stage-001-knowledge-test:no-knowledge",
+ "label": "q1-dashboard-unsupported",
+ "endpoint": "http://127.0.0.1:11434/api/generate",
+ "payload": {
+  "model": "qwen2.5-coder:7b",
+  "prompt": "<|im_start|>system\nAnswer using only the information provided. If the information is not available, say so explicitly. Be concise.\n<|im_end|>\n<|im_start|>user\nIn the verified Glassy Dashboard v1.1.0 data binding, which metrics must remain explicitly unsupported? Name them exactly.\n<|im_end|>\n<|im_start|>assistant\n",
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "seed": 1,
+   "num_predict": 260,
+   "num_ctx": 4096
+  }
+ },
+ "prompt": {
+  "system": "Answer using only the information provided. If the information is not available, say so explicitly. Be concise.",
+  "user": "In the verified Glassy Dashboard v1.1.0 data binding, which metrics must remain explicitly unsupported? Name them exactly.",
+  "chars": 315,
+  "approxTokens": 79
+ },
+ "settings": {
+  "temperature": 0,
+  "seed": 1,
+  "num_predict": 260,
+  "num_ctx": 4096
+ },
+ "context": {
+  "source": [],
+  "knowledge": [],
+  "sourceCount": 0,
+  "knowledgeCount": 0
+ },
+ "response": {
+  "raw": "The metrics that must remain explicitly unsupported in the verified Glassy Dashboard v1.1.0 data binding are:\n\n1. CPU Usage\n2. Memory Usage\n3. Disk I/O\n4. Network Traffic",
+  "chars": 170,
+  "approxTokens": 43,
+  "done_reason": "stop",
+  "eval_count": 44,
+  "prompt_eval_count": 89,
+  "total_duration_ns": 9098691875
+ },
+ "parsed": null,
+ "timing": {
+  "startedAt": "2026-11-23T19:45:11.536Z",
+  "milliseconds": 9162
+ },
+ "error": null,
+ "status": "ok"
+}
