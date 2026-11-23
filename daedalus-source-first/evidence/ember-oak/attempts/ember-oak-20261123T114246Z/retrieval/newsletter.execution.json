@@ -1,0 +1,25 @@
+{
+  "command": [
+    "node",
+    "/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/scripts/suitability-candidates.mjs",
+    "--query",
+    "email newsletter signup form section",
+    "--capability",
+    "newsletter",
+    "--domain",
+    "commerce",
+    "--limit",
+    "6",
+    "--out",
+    "/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/evidence/ember-oak/attempts/ember-oak-20261123T114246Z/retrieval/newsletter.json",
+    "--index",
+    "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/index/components.jsonl",
+    "--gate",
+    "/Users/apple/coding/fyp-research/daedalus_build_now/tools/suitability_gate.py"
+  ],
+  "cwd": "/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first",
+  "returncode": 0,
+  "elapsed_s": 0.4,
+  "stdout": "{\n \"capability\": \"newsletter\",\n \"gate_status\": \"ACCEPT_CANDIDATE_FOR_VERIFICATION\",\n \"reviewed\": 247,\n \"accepted_after_wrapper\": 4,\n \"dropped_by_wrapper\": 2,\n \"rejection_counts\": {\n  \"REJECT_INSUFFICIENT_SOURCE_EVIDENCE\": 134,\n  \"REJECT_DOCUMENTATION_OR_PREVIEW\": 63,\n  \"REJECT_WRONG_COMPOSITION_ROLE\": 20\n },\n \"out\": \"/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/evidence/ember-oak/attempts/ember-oak-20261123T114246Z/retrieval/newsletter.json\"\n}\naccepted:\n   15 smooth-ui      smooth-ui/packages/smoothui/blocks/shared/newsletter-form.tsx\n   13 shadcn-ui      shadcn-ui/apps/v4/registry/bases/aria/blocks/signup-01/components/\n   13 shadcn-ui      shadcn-ui/apps/v4/registry/bases/aria/blocks/signup-02/components/\n   13 shadcn-ui      shadcn-ui/apps/v4/registry/bases/aria/blocks/signup-03/components/\n",
+  "stderr": ""
+}

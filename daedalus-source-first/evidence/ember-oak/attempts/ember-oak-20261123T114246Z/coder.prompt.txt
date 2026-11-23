@@ -1,0 +1,132 @@
+You are qwen2.5-coder:7b acting as the React/TSX coder. Build this prototype:
+Build Ember & Oak, a premium specialty-coffee React ecommerce prototype. Homepage: distinctive photography-aware coffee hero, navigation, featured products, roast story, brewing information, newsletter and footer. Separate /shop catalogue: functional roast filtering, search and sorting, product information, responsive 375/768/1280. Fictional sample prices only; no claims of real stock, checkout, shipping, subscriptions or testimonials.
+
+Project React 19 + Vite + Tailwind 4; src/main.tsx already wraps the App with BrowserRouter; react-router-dom and lucide-react are available. You must produce complete VALID TypeScript React code for src/App.tsx, exporting named `export function App()` and `import "./ember-oak.css"`. Do not import ANY external corpus component unless its installation and runtime were verified; the retrieved candidates below may serve as reference patterns only. Functional /shop route via Routes/Route, real roast filter, input search, price sort, six labelled sample coffee products with coffee notes/prices; use data-testid="coffee-card" on each catalogue product card, data-testid="catalogue-search" on the catalogue search input, data-testid="roast-filter" on a native select with options All/Light/Medium/Dark, and data-testid="sort-select" on a native select with a price ascending option. Homepage hero, featured products, story, brewing guide, newsletter and footer; mobile navigation. No external URLs, broken image links, invented inventory, testimonials, checkout, social proof, actual newsletter delivery or shipping promises. Avoid remote product imagery; use clear editorial CSS visuals if local assets are missing. Keep headings and text concise. Code must not use @/aliases or unsupported packages. Output ONLY raw TSX (no markdown).
+
+SOURCE SELECTION:
+hero: REFERENCE f8d0280a7a58b6b40d59 (The hero component from cult-ui provides a distinctive photography-aware coffee hero section, which fits the design requirements.)
+navigation: REFERENCE b8d2e3cee1433617363e (The navigation menu component from cult-ui offers a comprehensive and functional navigation menu, suitable for an ecommerce prototype.)
+product-card: REFERENCE f05f2c35363e18122ac9 (The product detail component from local-3-releases provides a detailed and functional product card, which is essential for an ecommerce prototype.)
+catalogue-page: REFERENCE 65083bb66ddd94c39cd9 (The product features component from tailark offers a functional and responsive product catalogue page, suitable for an ecommerce prototype.)
+filters: NO_MATCH NO_MATCH (No suitable candidate found for filters. A custom implementation or third-party library may be required.)
+product-detail: REFERENCE f05f2c35363e18122ac9 (The product detail component from local-3-releases provides a detailed and functional product detail page, essential for an ecommerce prototype.)
+story: NO_MATCH NO_MATCH (No suitable candidate found for the roast story. A custom implementation or third-party library may be required.)
+newsletter: REFERENCE 37acb837a4a1fb266752 (The newsletter form component from smooth-ui provides a functional and responsive newsletter form, suitable for an ecommerce prototype.)
+footer: REFERENCE ab65e0b0406e15fcc560 (The footer component from cult-ui offers a comprehensive and functional footer, suitable for an ecommerce prototype.)
+
+SOURCE-BACKED USAGE BRIEFS:
+CAPABILITY hero | cult-ui | /Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/landing/home-hero.tsx | SHA 5063b8e3260fc1a409b9777435118ba17d8032886485dfc3cd83ee873a17f0a6
+EXPORTS ['HomeHero']
+SOURCE EXCERPT (reference only, not installed):
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
+
+import { siteConfig } from "@/config/site"
+import { aisdkAgentsUrl } from "@/lib/aisdkagents"
+import { cn } from "@/lib/utils"
+import { Icons } from "@/components/icons"
+import { pillCtaClass } from "@/components/pill-cta"
+import { PixelPhrase, SectionTitle } from "@/components/section-heading"
+import { TwoToneSectionDescription } from "@/components/two-tone-section-description"
+
+import { NEW_COMPONENT_COUNT } from "./free-components-section"
+import { HomeHeroArtwork } from "./home-hero-artwork"
+
+const featuredPreviews = [
+  { slug: "globe", title: "Globe" },
+  { slug: "kanban-board", title: "Kanban board" },
+  { slug: "fluted-glass", title: "Fluted glass" },
+  { slug: "mac-screen", title: "Mac screen" },
+  { slug: "analytics-chart", title: "Analytics chart" },
+  { slug: "folded-card", title: "Folded card" },
+  { slug: "merging-bubbles", title: "Merging bubbles" },
+  { slug: "circuit-board", title: "Circuit board" },
+  { slug: "security-checkpoint", title: "Security checkpoint" },
+  { slug: "apple-watch-ultra", title: "Apple Watch Ultra" },
+  { slug: "collab-toolbar", title: "Collab toolbar" },
+  { slug: "shadow-card", title: "Shadow card" },
+] as const
+
+type FeaturedPreview =
+
+CAPABILITY navigation | cult-ui | /Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/ui/navigation-menu.tsx | SHA f94c33ad159a13f33886658c8d68c90178d565c1eddb11563e7dfd7f2aca07d7
+EXPORTS []
+SOURCE EXCERPT (reference only, not installed):
+import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
+import { cva } from "class-variance-authority";
+import { ChevronDown } from "lucide-react";
+import * as React from "react";
+
+import { cn } from "@/lib/utils";
+
+const NavigationMenu = React.forwardRef<
+  React.ElementRef<typeof NavigationMenuPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Root>
+>(({ className, children, ...props }, ref) => (
+  <NavigationMenuPrimitive.Root
+    ref={ref}
+    className={cn(
+      "relative z-10 flex max-w-max flex-1 items-center justify-center",
+      className
+    )}
+    {...props}
+  >
+    {children}
+    <NavigationMenuViewport />
+  </NavigationMenuPrimitive.Root>
+));
+NavigationMenu.displayName = NavigationMenuPrimitive.Root.displayName;
+
+const NavigationMenuList = React.forwardRef<
+  React.ElementRef<typeof NavigationMenuPrimitive.List>,
+  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.List>
+>(({ className, ...props }, ref) => (
+  <NavigationMenuPrimitive.List
+    ref={ref}
+    className={cn(
+      "group flex flex-1 list-none items-center justify-center space-x-1",
+      className
+    )}
+    {...props}
+  />
+));
+NavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName;
+
+const NavigationMenuItem = NavigationMe
+
+CAPABILITY product-card | local-3-releases | /Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/registry/releases/block.product-detail/1.0.0/canonical/product-detail.tsx | SHA 6b641cf708ea46ed2d775bdceef21928f03169c2fe71b6008826a07a0bb9dd80
+EXPORTS ['DetailItem', 'ProductDetailProps', 'ProductDetail']
+SOURCE EXCERPT (reference only, not installed):
+import "./motion.css";
+import { useRef, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+
+export interface DetailItem {
+  id: string | number;
+  title: string;
+  description?: string;
+  category?: string;
+  image?: string;
+  priceLabel: string;
+}
+
+export interface ProductDetailProps {
+  item: DetailItem | null;
+  onDismiss: () => void;
+  action?: { label: string; onActivate: (item: DetailItem) => void };
+}
+
+function DetailImage({ src, title }: { src: string; title: string }) {
+  const [failed, setFailed] = useState(false);
+  return failed ? null : <img src={src} alt={title} onError={() => setFailed(true)}
+    className="max-h-64 w-full rounded-md object-cover" />;
+}
+
+export function ProductDetail({ item, onDismiss, action }: ProductDetailProps) {
+  const opener = useRef<HTMLElement | null>(null);
+  return <Dialog open={item !== null} onOpenChange={open => { if (!open) onDismiss(); }}>
+    {item && <DialogContent className="ds-product-detail max-h-[85dvh] w-[min(90vw,500px)] overflow-y-auto rounded-lg"
+      onOpenAutoFocus={() => { opener.current = document.activeElement ins

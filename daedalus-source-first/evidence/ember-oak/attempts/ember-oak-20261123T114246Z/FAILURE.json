@@ -1,0 +1,30 @@
+{
+ "status": "MODEL_CODE_FAILED",
+ "error": "App must import ./ember-oak.css",
+ "evidence": "evidence/ember-oak/attempts/ember-oak-20261123T114246Z",
+ "model_calls": {
+  "planner": 610,
+  "coder_tsx": 1385,
+  "coder_css": 843
+ },
+ "code_findings": {
+  "markdown_fence_in_output": true,
+  "imports_ember_oak_css": false,
+  "local_imports": [
+   "./components/home-hero",
+   "./components/navigation-menu",
+   "./components/product-card",
+   "./components/newsletter-form",
+   "./components/footer"
+  ],
+  "modules_not_provided": [
+   "./components/home-hero",
+   "./components/navigation-menu",
+   "./components/product-card",
+   "./components/newsletter-form",
+   "./components/footer"
+  ],
+  "app_bytes": 6717,
+  "css_bytes": 2408
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "node",
+    "/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/scripts/suitability-candidates.mjs",
+    "--query",
+    "coffee product detail tasting notes variants roast origin",
+    "--capability",
+    "product-detail",
+    "--domain",
+    "commerce",
+    "--limit",
+    "6",
+    "--out",
+    "/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/evidence/ember-oak/attempts/ember-oak-20261123T114246Z/retrieval/product-detail.json",
+    "--index",
+    "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/index/components.jsonl",
+    "--gate",
+    "/Users/apple/coding/fyp-research/daedalus_build_now/tools/suitability_gate.py"
+  ],
+  "cwd": "/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first",
+  "returncode": 0,
+  "elapsed_s": 0.41,
+  "stdout": "{\n \"capability\": \"product-detail\",\n \"gate_status\": \"ACCEPT_CANDIDATE_FOR_VERIFICATION\",\n \"reviewed\": 28,\n \"accepted_after_wrapper\": 5,\n \"dropped_by_wrapper\": 1,\n \"rejection_counts\": {\n  \"REJECT_DOCUMENTATION_OR_PREVIEW\": 2,\n  \"REJECT_INSUFFICIENT_SOURCE_EVIDENCE\": 14,\n  \"REJECT_FOOTWEAR_SPECIFIC\": 5\n },\n \"out\": \"/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/evidence/ember-oak/attempts/ember-oak-20261123T114246Z/retrieval/product-detail.json\"\n}\naccepted:\n   22 local-3-releases /Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/registry/releases/block.product-detail/1.0.0/canonical/product-detail.tsx\n   22 local-3-releases /Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/registry/releases/block.product-detail/1.0.0/original/ProductDetailModal.tsx\n   20 tailark        tailark/registry/bases/base/dusk/pages/landing/one/sections/produc\n   20 tailark        tailark/registry/bases/radix/dusk/pages/landing/one/sections/produ\n   17 tailark        tailark/registry/bases/base/dusk/pages/landing/one/sections/produc\n",
+  "stderr": ""
+}

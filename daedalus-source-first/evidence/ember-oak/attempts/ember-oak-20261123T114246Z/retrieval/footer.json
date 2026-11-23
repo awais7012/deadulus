@@ -1,0 +1,328 @@
+{
+ "request": {
+  "query": "coffee ecommerce footer links brand social",
+  "capability": "footer",
+  "domain": "commerce"
+ },
+ "gate": {
+  "status": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+  "reviewed": 102,
+  "rejection_counts": {
+   "REJECT_INSUFFICIENT_SOURCE_EVIDENCE": 32,
+   "REJECT_DOCUMENTATION_OR_PREVIEW": 32,
+   "REJECT_DOC_WRAPPER": 1
+  },
+  "warning": "Positive results are source-evidenced candidates, NOT production-verified components. Source naming heuristics can miss valid candidates; NO_MATCH means no candidate passed this bounded review.",
+  "path": "/Users/apple/coding/fyp-research/daedalus_build_now/tools/suitability_gate.py",
+  "index": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/index/components.jsonl"
+ },
+ "wrapper": {
+  "exclusions": [
+   "/(^|\\/)(__tests__|tests?|e2e)(\\/|$)/i",
+   "/\\.(test|spec)\\.[cm]?[jt]sx?$/i",
+   "/(^|\\/)(stories|\\.storybook)(\\/|$)/i",
+   "/\\.mdx?$/i",
+   "/(^|\\/)apps\\/docs(\\/|$)/i",
+   "/(^|\\/)(docs?|documentation)(\\/|$)/i",
+   "/(^|\\/)(examples?|demo|playground)(\\/|$)/i"
+  ],
+  "dropped": 0
+ },
+ "candidates": [
+  {
+   "id": "ab65e0b0406e15fcc560",
+   "provider": "cult-ui",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/landing/footer.tsx",
+   "source_sha256": "3e7fcffddd7eac6649ff0bb1e84b4a3b7ab848b49b3128890608ed347bc7986f",
+   "gate_score": 14,
+   "gate_evidence": [
+    "footer|<footer\\b"
+   ],
+   "exports_observed": [
+    "Footer"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 3,
+    "kinds": {
+     "component": 3
+    },
+    "external": [
+     "lucide-react@UNPINNED"
+    ],
+    "unpinned": [
+     "lucide-react"
+    ],
+    "assets": [],
+    "frameworkBlockers": [
+     "next (next/link)"
+    ],
+    "unresolved": [
+     "apps/www/components/icons.tsx -> @/lib/utils",
+     "apps/www/components/icons.tsx -> react",
+     "apps/www/components/landing/footer.tsx -> @/config/site",
+     "apps/www/components/landing/footer.tsx -> @/lib/aisdkagents",
+     "apps/www/components/landing/local-time.tsx -> react"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "footer",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "58a2e1c0f26ec3299a53",
+   "provider": "cult-ui",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/site-footer.tsx",
+   "source_sha256": "e38cfff43bd3af67321b72bab6101bf990bb1cf51e168c9213026887dd4bc346",
+   "gate_score": 14,
+   "gate_evidence": [
+    "footer|<footer\\b"
+   ],
+   "exports_observed": [
+    "SiteFooter"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "component": 1
+    },
+    "external": [],
+    "unpinned": [],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "apps/www/components/site-footer.tsx -> @/config/site"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "footer",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "17a490355c3b3e7371f5",
+   "provider": "fancy-components",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/fancy-components/src/components/footer.tsx",
+   "source_sha256": "4bb6808a2a1d9e8353b5bafc8f9c49575e388af724ed9bf864ef99284e07bf75",
+   "gate_score": 14,
+   "gate_evidence": [
+    "footer|<footer\\b"
+   ],
+   "exports_observed": [
+    "Footer"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "component": 1
+    },
+    "external": [
+     "lucide-react@^0.545.0"
+    ],
+    "unpinned": [],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [],
+    "licenseFile": "LICENSE"
+   },
+   "telemetry": {
+    "requested_capability": "footer",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "4ddd5f32761eb090293e",
+   "provider": "kokonut-ui",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/kokonut-ui/components/layout/footer.tsx",
+   "source_sha256": "45d3bfee1135bdd1b78d8147bae00a5db3db514caa69fe25c20b0b264d9d20d8",
+   "gate_score": 14,
+   "gate_evidence": [
+    "footer|<footer\\b"
+   ],
+   "exports_observed": [
+    "Footer"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "component": 1
+    },
+    "external": [
+     "lucide-react@^0.556.0"
+    ],
+    "unpinned": [],
+    "assets": [
+     "/logo.svg"
+    ],
+    "frameworkBlockers": [
+     "next (next/image)",
+     "next (next/link)"
+    ],
+    "unresolved": [
+     "components/layout/footer.tsx -> @/components/hover-link",
+     "components/layout/footer.tsx -> @/components/landing/home/get-categories",
+     "components/layout/footer.tsx -> @/components/landing/home/styles",
+     "components/layout/footer.tsx -> @/config/site",
+     "components/layout/footer.tsx -> @/lib/pro-showcase",
+     "components/layout/footer.tsx -> @/lib/pro-templates",
+     "components/layout/footer.tsx -> @/lib/utils"
+    ],
+    "licenseFile": "LICENSE"
+   },
+   "telemetry": {
+    "requested_capability": "footer",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "d240bf59f03689abb7cf",
+   "provider": "origin-ui",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/origin-ui/components/footer.tsx",
+   "source_sha256": "7fa7f352e160c2b995f24aca8fd9265b7a5ed1c3352303f429a8bbada6a63a10",
+   "gate_score": 14,
+   "gate_evidence": [
+    "footer|<footer\\b"
+   ],
+   "exports_observed": [
+    "Footer"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "component": 1
+    },
+    "external": [],
+    "unpinned": [],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "footer",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "65ccab800ee856e7c240",
+   "provider": "shadcn-ui",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/shadcn-ui/apps/v4/components/site-footer.tsx",
+   "source_sha256": "372c835c9a1ca91210ecfc3094f8e5bff2d1d1f3fc6aeb5340c8c3fe6a3c2fb2",
+   "gate_score": 14,
+   "gate_evidence": [
+    "footer|<footer\\b"
+   ],
+   "exports_observed": [
+    "SiteFooter"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "component": 1
+    },
+    "external": [],
+    "unpinned": [],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "apps/v4/components/site-footer.tsx -> @/lib/config"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "footer",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  }
+ ],
+ "rejected": [],
+ "rejected_summary": {
+  "REJECT_INSUFFICIENT_SOURCE_EVIDENCE": 32,
+  "REJECT_DOCUMENTATION_OR_PREVIEW": 32,
+  "REJECT_DOC_WRAPPER": 1
+ },
+ "guarantees": {
+  "noNetwork": true,
+  "noModelCall": true,
+  "corpusReadOnly": true,
+  "notVerified": "Accepted candidates are source-evidenced only; installation requires closure, licence, asset and browser verification."
+ },
+ "telemetry_contract": [
+  "requested capability",
+  "rejection reason",
+  "source hash",
+  "exports",
+  "source evidence",
+  "model selection decision",
+  "accepted/rejected",
+  "final site region"
+ ]
+}

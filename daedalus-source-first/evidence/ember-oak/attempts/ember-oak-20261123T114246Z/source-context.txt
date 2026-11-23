@@ -1,0 +1,115 @@
+CAPABILITY hero | cult-ui | /Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/landing/home-hero.tsx | SHA 5063b8e3260fc1a409b9777435118ba17d8032886485dfc3cd83ee873a17f0a6
+EXPORTS ['HomeHero']
+SOURCE EXCERPT (reference only, not installed):
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
+
+import { siteConfig } from "@/config/site"
+import { aisdkAgentsUrl } from "@/lib/aisdkagents"
+import { cn } from "@/lib/utils"
+import { Icons } from "@/components/icons"
+import { pillCtaClass } from "@/components/pill-cta"
+import { PixelPhrase, SectionTitle } from "@/components/section-heading"
+import { TwoToneSectionDescription } from "@/components/two-tone-section-description"
+
+import { NEW_COMPONENT_COUNT } from "./free-components-section"
+import { HomeHeroArtwork } from "./home-hero-artwork"
+
+const featuredPreviews = [
+  { slug: "globe", title: "Globe" },
+  { slug: "kanban-board", title: "Kanban board" },
+  { slug: "fluted-glass", title: "Fluted glass" },
+  { slug: "mac-screen", title: "Mac screen" },
+  { slug: "analytics-chart", title: "Analytics chart" },
+  { slug: "folded-card", title: "Folded card" },
+  { slug: "merging-bubbles", title: "Merging bubbles" },
+  { slug: "circuit-board", title: "Circuit board" },
+  { slug: "security-checkpoint", title: "Security checkpoint" },
+  { slug: "apple-watch-ultra", title: "Apple Watch Ultra" },
+  { slug: "collab-toolbar", title: "Collab toolbar" },
+  { slug: "shadow-card", title: "Shadow card" },
+] as const
+
+type FeaturedPreview =
+
+CAPABILITY navigation | cult-ui | /Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/ui/navigation-menu.tsx | SHA f94c33ad159a13f33886658c8d68c90178d565c1eddb11563e7dfd7f2aca07d7
+EXPORTS []
+SOURCE EXCERPT (reference only, not installed):
+import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
+import { cva } from "class-variance-authority";
+import { ChevronDown } from "lucide-react";
+import * as React from "react";
+
+import { cn } from "@/lib/utils";
+
+const NavigationMenu = React.forwardRef<
+  React.ElementRef<typeof NavigationMenuPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Root>
+>(({ className, children, ...props }, ref) => (
+  <NavigationMenuPrimitive.Root
+    ref={ref}
+    className={cn(
+      "relative z-10 flex max-w-max flex-1 items-center justify-center",
+      className
+    )}
+    {...props}
+  >
+    {children}
+    <NavigationMenuViewport />
+  </NavigationMenuPrimitive.Root>
+));
+NavigationMenu.displayName = NavigationMenuPrimitive.Root.displayName;
+
+const NavigationMenuList = React.forwardRef<
+  React.ElementRef<typeof NavigationMenuPrimitive.List>,
+  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.List>
+>(({ className, ...props }, ref) => (
+  <NavigationMenuPrimitive.List
+    ref={ref}
+    className={cn(
+      "group flex flex-1 list-none items-center justify-center space-x-1",
+      className
+    )}
+    {...props}
+  />
+));
+NavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName;
+
+const NavigationMenuItem = NavigationMe
+
+CAPABILITY product-card | local-3-releases | /Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/registry/releases/block.product-detail/1.0.0/canonical/product-detail.tsx | SHA 6b641cf708ea46ed2d775bdceef21928f03169c2fe71b6008826a07a0bb9dd80
+EXPORTS ['DetailItem', 'ProductDetailProps', 'ProductDetail']
+SOURCE EXCERPT (reference only, not installed):
+import "./motion.css";
+import { useRef, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+
+export interface DetailItem {
+  id: string | number;
+  title: string;
+  description?: string;
+  category?: string;
+  image?: string;
+  priceLabel: string;
+}
+
+export interface ProductDetailProps {
+  item: DetailItem | null;
+  onDismiss: () => void;
+  action?: { label: string; onActivate: (item: DetailItem) => void };
+}
+
+function DetailImage({ src, title }: { src: string; title: string }) {
+  const [failed, setFailed] = useState(false);
+  return failed ? null : <img src={src} alt={title} onError={() => setFailed(true)}
+    className="max-h-64 w-full rounded-md object-cover" />;
+}
+
+export function ProductDetail({ item, onDismiss, action }: ProductDetailProps) {
+  const opener = useRef<HTMLElement | null>(null);
+  return <Dialog open={item !== null} onOpenChange={open => { if (!open) onDismiss(); }}>
+    {item && <DialogContent className="ds-product-detail max-h-[85dvh] w-[min(90vw,500px)] overflow-y-auto rounded-lg"
+      onOpenAutoFocus={() => { opener.current = document.activeElement ins

@@ -1,0 +1,421 @@
+{
+ "request": {
+  "query": "premium specialty coffee brand editorial hero landing section",
+  "capability": "hero",
+  "domain": "commerce"
+ },
+ "gate": {
+  "status": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+  "reviewed": 232,
+  "rejection_counts": {
+   "REJECT_DOCUMENTATION_OR_PREVIEW": 60,
+   "REJECT_INSUFFICIENT_SOURCE_EVIDENCE": 99,
+   "REJECT_WRONG_COMPOSITION_ROLE": 21,
+   "REJECT_FOOTWEAR_SPECIFIC": 5
+  },
+  "warning": "Positive results are source-evidenced candidates, NOT production-verified components. Source naming heuristics can miss valid candidates; NO_MATCH means no candidate passed this bounded review.",
+  "path": "/Users/apple/coding/fyp-research/daedalus_build_now/tools/suitability_gate.py",
+  "index": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/index/components.jsonl"
+ },
+ "wrapper": {
+  "exclusions": [
+   "/(^|\\/)(__tests__|tests?|e2e)(\\/|$)/i",
+   "/\\.(test|spec)\\.[cm]?[jt]sx?$/i",
+   "/(^|\\/)(stories|\\.storybook)(\\/|$)/i",
+   "/\\.mdx?$/i",
+   "/(^|\\/)apps\\/docs(\\/|$)/i",
+   "/(^|\\/)(docs?|documentation)(\\/|$)/i",
+   "/(^|\\/)(examples?|demo|playground)(\\/|$)/i"
+  ],
+  "dropped": 0
+ },
+ "candidates": [
+  {
+   "id": "f8d0280a7a58b6b40d59",
+   "provider": "cult-ui",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/landing/home-hero.tsx",
+   "source_sha256": "5063b8e3260fc1a409b9777435118ba17d8032886485dfc3cd83ee873a17f0a6",
+   "gate_score": 18,
+   "gate_evidence": [
+    "<(?:section|header|main)\\b",
+    "<h1\\b|\\bh1\\b"
+   ],
+   "exports_observed": [
+    "HomeHero"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 6,
+    "kinds": {
+     "component": 6
+    },
+    "external": [
+     "@hugeicons/core-free-icons@UNPINNED",
+     "@hugeicons/react@UNPINNED",
+     "@paper-design/shaders-react@UNPINNED",
+     "lucide-react@UNPINNED"
+    ],
+    "unpinned": [
+     "@hugeicons/core-free-icons",
+     "@hugeicons/react",
+     "@paper-design/shaders-react",
+     "lucide-react"
+    ],
+    "assets": [
+     "/cult-pro-component-images/${preview.slug}-demo-${mode}.png"
+    ],
+    "frameworkBlockers": [
+     "next (next/image)",
+     "next (next/link)"
+    ],
+    "unresolved": [
+     "apps/www/components/landing/catalog-card.tsx -> @/lib/utils",
+     "apps/www/components/landing/catalog-card.tsx -> react",
+     "apps/www/components/landing/expandable-catalog-tray.tsx -> @/components/pill-cta",
+     "apps/www/components/landing/expandable-catalog-tray.tsx -> @/lib/utils",
+     "apps/www/components/landing/expandable-catalog-tray.tsx -> react",
+     "apps/www/components/landing/free-components-section.tsx -> @/lib/cult-pro-component-demos-landing.json",
+     "apps/www/components/landing/home-hero.tsx -> @/components/icons",
+     "apps/www/components/landing/home-hero.tsx -> @/components/pill-cta",
+     "apps/www/components/landing/home-hero.tsx -> @/components/section-heading",
+     "apps/www/components/landing/home-hero.tsx -> @/components/two-tone-section-description"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "hero",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "7c4ac1cb8b696002f6f1",
+   "provider": "fancy-components",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/fancy-components/src/components/landing/landing-hero.tsx",
+   "source_sha256": "9c2b974540fdb84f5815834ac75571218c4d23893dc668679bff2f126b41ee31",
+   "gate_score": 18,
+   "gate_evidence": [
+    "<(?:section|header|main)\\b",
+    "<h1\\b|\\bh1\\b"
+   ],
+   "exports_observed": [
+    "LandingHero"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 3,
+    "kinds": {
+     "component": 3
+    },
+    "external": [
+     "motion@^12.23.24",
+     "react@^19.2.1"
+    ],
+    "unpinned": [],
+    "assets": [],
+    "frameworkBlockers": [
+     "next (next/link)"
+    ],
+    "unresolved": [
+     "src/components/landing/hero-images.tsx -> @/fancy/components/image/parallax-floating",
+     "src/components/landing/hero-images.tsx -> @/lib/get-components",
+     "src/components/landing/landing-hero.tsx -> @/fancy/components/text/text-rotate",
+     "src/components/landing/landing-hero.tsx -> @/lib/get-components"
+    ],
+    "licenseFile": "LICENSE"
+   },
+   "telemetry": {
+    "requested_capability": "hero",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "5ec6f01fb3964b40329e",
+   "provider": "tailark",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/five/hero-section.tsx",
+   "source_sha256": "2ec0c9b55d1239987e81bd3cd5e2e7b0fa0fecd9fbc309d49ac3ae81276dbd55",
+   "gate_score": 18,
+   "gate_evidence": [
+    "<(?:section|header|main)\\b",
+    "<h1\\b|\\bh1\\b"
+   ],
+   "exports_observed": [
+    "HeroSection"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "component": 1
+    },
+    "external": [
+     "lucide-react@^0.475.0"
+    ],
+    "unpinned": [],
+    "assets": [],
+    "frameworkBlockers": [
+     "next (next/link)"
+    ],
+    "unresolved": [
+     "registry/bases/base/dusk/pages/landing/five/hero-section.tsx -> @/registry/bases/base/dusk/pages/landing/five/header",
+     "registry/bases/base/dusk/pages/landing/five/hero-section.tsx -> @/registry/bases/base/dusk/pages/landing/five/hero-video",
+     "registry/bases/base/dusk/pages/landing/five/hero-section.tsx -> @/registry/bases/base/dusk/pages/landing/five/logo-cloud",
+     "registry/bases/base/dusk/pages/landing/five/hero-section.tsx -> @/registry/bases/base/dusk/ui/button"
+    ],
+    "licenseFile": null
+   },
+   "telemetry": {
+    "requested_capability": "hero",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "ddf372ea57172cb43fdb",
+   "provider": "tailark",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/tailark/registry/bases/radix/dusk/pages/landing/five/hero-section.tsx",
+   "source_sha256": "1a22e9c52cf2bb7904a3eb4ee81733facab4d0f028da18b1c61db5cc1bab6676",
+   "gate_score": 18,
+   "gate_evidence": [
+    "<(?:section|header|main)\\b",
+    "<h1\\b|\\bh1\\b"
+   ],
+   "exports_observed": [
+    "HeroSection"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "component": 1
+    },
+    "external": [
+     "lucide-react@^0.475.0"
+    ],
+    "unpinned": [],
+    "assets": [],
+    "frameworkBlockers": [
+     "next (next/link)"
+    ],
+    "unresolved": [
+     "registry/bases/radix/dusk/pages/landing/five/hero-section.tsx -> @/registry/bases/radix/dusk/pages/landing/five/header",
+     "registry/bases/radix/dusk/pages/landing/five/hero-section.tsx -> @/registry/bases/radix/dusk/pages/landing/five/hero-video",
+     "registry/bases/radix/dusk/pages/landing/five/hero-section.tsx -> @/registry/bases/radix/dusk/pages/landing/five/logo-cloud",
+     "registry/bases/radix/dusk/pages/landing/five/hero-section.tsx -> @/registry/bases/radix/dusk/ui/button"
+    ],
+    "licenseFile": null
+   },
+   "telemetry": {
+    "requested_capability": "hero",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "90673bf7e1dec2f21208",
+   "provider": "cult-ui",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/cult-ui/apps/www/registry/default/ui/hero-color-panel.tsx",
+   "source_sha256": "f23eac62f40237536400a40f5dc7a03064173182d16d4d39284ced7c283e9f72",
+   "gate_score": 17,
+   "gate_evidence": [
+    "<(?:section|header|main)\\b",
+    "<h1\\b|\\bh1\\b"
+   ],
+   "exports_observed": [
+    "HeroColorPanelsTechItem",
+    "HeroColorPanelsCTAProps",
+    "HeroColorPanelsRootProps",
+    "HeroColorPanelsHeadingProps",
+    "HeroColorPanelsDescriptionProps",
+    "HeroColorPanelsActionsProps",
+    "HeroColorPanelsBadgesProps",
+    "HeroColorPanelsVisualProps",
+    "HeroColorPanelsMobileVisualProps",
+    "HeroColorPanelsProps",
+    "useHeroColorPanels",
+    "HeroColorPanelsRoot",
+    "HeroColorPanelsContainer",
+    "HeroColorPanelsContent",
+    "HeroColorPanelsHeading",
+    "HeroColorPanelsDescription",
+    "HeroColorPanelsActions",
+    "HeroColorPanelsCTA",
+    "HeroColorPanelsBadges",
+    "HeroColorPanelsVisual",
+    "HeroColorPanelsMobileVisual",
+    "HeroColorPanels",
+    "AISDKIcon",
+    "NextjsIcon"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "primitive": 1
+    },
+    "external": [
+     "@paper-design/shaders-react@UNPINNED"
+    ],
+    "unpinned": [
+     "@paper-design/shaders-react"
+    ],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "apps/www/registry/default/ui/hero-color-panel.tsx -> @/components/ui/badge",
+     "apps/www/registry/default/ui/hero-color-panel.tsx -> @/components/ui/button",
+     "apps/www/registry/default/ui/hero-color-panel.tsx -> @/lib/utils",
+     "apps/www/registry/default/ui/hero-color-panel.tsx -> react"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "hero",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "ebb8140a76014b48d6ae",
+   "provider": "cult-ui",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/cult-ui/apps/www/registry/default/ui/hero-dithering.tsx",
+   "source_sha256": "dd2870bbe32e1185a1fd71a5c7e0f3620583cef12337b95b6c9ff0563ea1bc0c",
+   "gate_score": 17,
+   "gate_evidence": [
+    "<(?:section|header|main)\\b",
+    "<h1\\b|\\bh1\\b"
+   ],
+   "exports_observed": [
+    "HeroDitheringTechItem",
+    "HeroDitheringCTAProps",
+    "HeroDitheringRootProps",
+    "HeroDitheringHeadingProps",
+    "HeroDitheringDescriptionProps",
+    "HeroDitheringActionsProps",
+    "HeroDitheringBadgesProps",
+    "HeroDitheringVisualProps",
+    "HeroDitheringMobileVisualProps",
+    "HeroDitheringProps",
+    "useHeroDithering",
+    "HeroDitheringRoot",
+    "HeroDitheringContainer",
+    "HeroDitheringContent",
+    "HeroDitheringHeading",
+    "HeroDitheringDescription",
+    "HeroDitheringActions",
+    "HeroDitheringCTA",
+    "HeroDitheringBadges",
+    "HeroDitheringVisual",
+    "HeroDitheringMobileVisual",
+    "HeroDithering",
+    "AISDKIcon",
+    "NextjsIcon"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "primitive": 1
+    },
+    "external": [
+     "@paper-design/shaders-react@UNPINNED"
+    ],
+    "unpinned": [
+     "@paper-design/shaders-react"
+    ],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "apps/www/registry/default/ui/hero-dithering.tsx -> @/components/ui/badge",
+     "apps/www/registry/default/ui/hero-dithering.tsx -> @/components/ui/button",
+     "apps/www/registry/default/ui/hero-dithering.tsx -> @/lib/utils",
+     "apps/www/registry/default/ui/hero-dithering.tsx -> react"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "hero",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  }
+ ],
+ "rejected": [],
+ "rejected_summary": {
+  "REJECT_DOCUMENTATION_OR_PREVIEW": 60,
+  "REJECT_INSUFFICIENT_SOURCE_EVIDENCE": 99,
+  "REJECT_WRONG_COMPOSITION_ROLE": 21,
+  "REJECT_FOOTWEAR_SPECIFIC": 5
+ },
+ "guarantees": {
+  "noNetwork": true,
+  "noModelCall": true,
+  "corpusReadOnly": true,
+  "notVerified": "Accepted candidates are source-evidenced only; installation requires closure, licence, asset and browser verification."
+ },
+ "telemetry_contract": [
+  "requested capability",
+  "rejection reason",
+  "source hash",
+  "exports",
+  "source evidence",
+  "model selection decision",
+  "accepted/rejected",
+  "final site region"
+ ]
+}
