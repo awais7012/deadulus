@@ -1,0 +1,278 @@
+{
+ "request": {
+  "query": "email newsletter signup form section",
+  "capability": "newsletter",
+  "domain": "commerce"
+ },
+ "gate": {
+  "status": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+  "reviewed": 247,
+  "rejection_counts": {
+   "REJECT_INSUFFICIENT_SOURCE_EVIDENCE": 134,
+   "REJECT_DOCUMENTATION_OR_PREVIEW": 63,
+   "REJECT_WRONG_COMPOSITION_ROLE": 20
+  },
+  "warning": "Positive results are source-evidenced candidates, NOT production-verified components. Source naming heuristics can miss valid candidates; NO_MATCH means no candidate passed this bounded review.",
+  "path": "/Users/apple/coding/fyp-research/daedalus_build_now/tools/suitability_gate.py",
+  "index": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/index/components.jsonl"
+ },
+ "wrapper": {
+  "exclusions": [
+   "/(^|\\/)(__tests__|tests?|e2e)(\\/|$)/i",
+   "/\\.(test|spec)\\.[cm]?[jt]sx?$/i",
+   "/(^|\\/)(stories|\\.storybook)(\\/|$)/i",
+   "/\\.mdx?$/i",
+   "/(^|\\/)apps\\/docs(\\/|$)/i",
+   "/(^|\\/)(docs?|documentation)(\\/|$)/i",
+   "/(^|\\/)(examples?|demo|playground)(\\/|$)/i"
+  ],
+  "dropped": 2
+ },
+ "candidates": [
+  {
+   "id": "37acb837a4a1fb266752",
+   "provider": "smooth-ui",
+   "role": "widget",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/smooth-ui/packages/smoothui/blocks/shared/newsletter-form.tsx",
+   "source_sha256": "cf6bfd9f10763034564774b41ad7dc12c7affbd876c16bb5cffd2d9e5cbb88cc",
+   "gate_score": 15,
+   "gate_evidence": [
+    "email|subscribe|newsletter",
+    "form|onSubmit|input"
+   ],
+   "exports_observed": [
+    "NewsletterFormProps",
+    "NewsletterForm"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "section": 1
+    },
+    "external": [
+     "react@UNPINNED"
+    ],
+    "unpinned": [
+     "react"
+    ],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "packages/smoothui/blocks/shared/newsletter-form.tsx -> @repo/smoothui-utils",
+     "packages/smoothui/blocks/shared/newsletter-form.tsx -> @repo/smoothui/components/field",
+     "packages/smoothui/blocks/shared/newsletter-form.tsx -> @repo/smoothui/components/input",
+     "packages/smoothui/blocks/shared/newsletter-form.tsx -> @repo/smoothui/components/smooth-button"
+    ],
+    "licenseFile": "LICENSE"
+   },
+   "telemetry": {
+    "requested_capability": "newsletter",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "fe2c34edb6ccbd37a50c",
+   "provider": "shadcn-ui",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/shadcn-ui/apps/v4/registry/bases/aria/blocks/signup-01/components/signup-form.tsx",
+   "source_sha256": "d1d78bfed770ccf8e58fecd93208f48316d84d49c890d195dec244e8a725ec4d",
+   "gate_score": 13,
+   "gate_evidence": [
+    "email|subscribe|newsletter",
+    "form|onSubmit|input"
+   ],
+   "exports_observed": [
+    "SignupForm"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "section": 1
+    },
+    "external": [],
+    "unpinned": [],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "apps/v4/registry/bases/aria/blocks/signup-01/components/signup-form.tsx -> @/registry/bases/aria/ui/button",
+     "apps/v4/registry/bases/aria/blocks/signup-01/components/signup-form.tsx -> @/registry/bases/aria/ui/card",
+     "apps/v4/registry/bases/aria/blocks/signup-01/components/signup-form.tsx -> @/registry/bases/aria/ui/field",
+     "apps/v4/registry/bases/aria/blocks/signup-01/components/signup-form.tsx -> @/registry/bases/aria/ui/input"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "newsletter",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "99820112e34d15b7395e",
+   "provider": "shadcn-ui",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/shadcn-ui/apps/v4/registry/bases/aria/blocks/signup-02/components/signup-form.tsx",
+   "source_sha256": "25aa46884a854b9902d151d2fd84dcc8a1e2b5246f86462b171a67b40a0997a1",
+   "gate_score": 13,
+   "gate_evidence": [
+    "email|subscribe|newsletter",
+    "form|onSubmit|input"
+   ],
+   "exports_observed": [
+    "SignupForm"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "section": 1
+    },
+    "external": [
+     "cn@UNPINNED"
+    ],
+    "unpinned": [
+     "cn"
+    ],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "apps/v4/registry/bases/aria/blocks/signup-02/components/signup-form.tsx -> @/registry/bases/aria/ui/button",
+     "apps/v4/registry/bases/aria/blocks/signup-02/components/signup-form.tsx -> @/registry/bases/aria/ui/field",
+     "apps/v4/registry/bases/aria/blocks/signup-02/components/signup-form.tsx -> @/registry/bases/aria/ui/input"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "newsletter",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "f61b79ca81421588a756",
+   "provider": "shadcn-ui",
+   "role": "page-section",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/shadcn-ui/apps/v4/registry/bases/aria/blocks/signup-03/components/signup-form.tsx",
+   "source_sha256": "c23262017bc6c2a733e72628b8c7a0a3608525f92b5584d24c636a4309c89c9e",
+   "gate_score": 13,
+   "gate_evidence": [
+    "email|subscribe|newsletter",
+    "form|onSubmit|input"
+   ],
+   "exports_observed": [
+    "SignupForm"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "section": 1
+    },
+    "external": [
+     "cn@UNPINNED"
+    ],
+    "unpinned": [
+     "cn"
+    ],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "apps/v4/registry/bases/aria/blocks/signup-03/components/signup-form.tsx -> @/registry/bases/aria/ui/button",
+     "apps/v4/registry/bases/aria/blocks/signup-03/components/signup-form.tsx -> @/registry/bases/aria/ui/card",
+     "apps/v4/registry/bases/aria/blocks/signup-03/components/signup-form.tsx -> @/registry/bases/aria/ui/field",
+     "apps/v4/registry/bases/aria/blocks/signup-03/components/signup-form.tsx -> @/registry/bases/aria/ui/input"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "newsletter",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "id": "d8cb2e0a2c3811af0f3c",
+   "provider": "cult-ui",
+   "path": "apps/www/registry/default/example/popover-form-demo.tsx",
+   "sha256": "4665e406972312677838f0593fe7d11990c920f86f5cc85c0769199895e5af39",
+   "reason": "wrapper path exclusion or missing hash"
+  },
+  {
+   "id": "b22a655fbe9af67ee90b",
+   "provider": "smooth-ui",
+   "path": "packages/smoothui/blocks/shared/__tests__/newsletter-form.test.tsx",
+   "sha256": "d8757e0bc29911e35d219a554f90162b96bf26f0d9c2d10b62272cdb7797f84f",
+   "reason": "wrapper path exclusion or missing hash"
+  },
+  {
+   "id": "d8cb2e0a2c3811af0f3c",
+   "path": "apps/www/registry/default/example/popover-form-demo.tsx",
+   "reason": "wrapper exclusion: demo/example path (not a component entrypoint)",
+   "gate_score": 16
+  },
+  {
+   "id": "b22a655fbe9af67ee90b",
+   "path": "packages/smoothui/blocks/shared/__tests__/newsletter-form.test.tsx",
+   "reason": "wrapper exclusion: test directory",
+   "gate_score": 15
+  }
+ ],
+ "rejected_summary": {
+  "REJECT_INSUFFICIENT_SOURCE_EVIDENCE": 134,
+  "REJECT_DOCUMENTATION_OR_PREVIEW": 63,
+  "REJECT_WRONG_COMPOSITION_ROLE": 20
+ },
+ "guarantees": {
+  "noNetwork": true,
+  "noModelCall": true,
+  "corpusReadOnly": true,
+  "notVerified": "Accepted candidates are source-evidenced only; installation requires closure, licence, asset and browser verification."
+ },
+ "telemetry_contract": [
+  "requested capability",
+  "rejection reason",
+  "source hash",
+  "exports",
+  "source evidence",
+  "model selection decision",
+  "accepted/rejected",
+  "final site region"
+ ]
+}

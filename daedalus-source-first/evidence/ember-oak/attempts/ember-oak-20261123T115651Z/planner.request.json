@@ -1,0 +1,53 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "prompt": "You are the independent local Qwen planner. User request:\nBuild Ember & Oak, a premium specialty-coffee React ecommerce prototype. Homepage: distinctive photography-aware coffee hero, navigation, featured products, roast story, brewing information, newsletter and footer. Separate /shop catalogue: functional roast filtering, search and sorting, product information, responsive 375/768/1280. Fictional sample prices only; no claims of real stock, checkout, shipping, subscriptions or testimonials.\n\nDecide EACH of the nine required capabilities exactly once. Only choose candidate IDs listed. REUSE only when installed=true; otherwise choose REFERENCE if source semantically fits as design guidance, or NO_MATCH when wrong. Do not claim a search bar implements functional facet filtering. For each choice justify with an actual export/source evidence, not a filename. Return JSON with decisions: [{capability,mode,candidate_id,reason}].\n\nCANDIDATES:\n[hero]\n- id=f8d0280a7a58b6b40d59 provider=cult-ui path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/landing/home-hero.tsx exports=['HomeHero'] evidence=[] installed=False\n- id=7c4ac1cb8b696002f6f1 provider=fancy-components path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/fancy-components/src/components/landing/landing-hero.tsx exports=['LandingHero'] evidence=[] installed=False\n- id=5ec6f01fb3964b40329e provider=tailark path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/five/hero-section.tsx exports=['HeroSection'] evidence=[] installed=False\n\n[navigation]\n- id=b8d2e3cee1433617363e provider=cult-ui path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/ui/navigation-menu.tsx exports=[] evidence=[] installed=False\n- id=736c9295fcc0e9117452 provider=kibo-ui path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-1.tsx exports=['title'] evidence=[] installed=False\n- id=25cb38d967ff1ce9e53b provider=kibo-ui path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/kibo-ui/packages/patterns/navigation-menu/complex/navigation-menu-complex-2.tsx exports=['title'] evidence=[] installed=False\n\n[product-card]\n- id=f05f2c35363e18122ac9 provider=local-3-releases path=/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/registry/releases/block.product-detail/1.0.0/canonical/product-detail.tsx exports=['DetailItem', 'ProductDetailProps', 'ProductDetail'] evidence=[] installed=False\n- id=65083bb66ddd94c39cd9 provider=tailark path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features-2.tsx exports=['ProductFeatures2'] evidence=[] installed=False\n- id=7f357a09bea150261232 provider=tailark path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/tailark/registry/bases/radix/dusk/pages/landing/one/sections/product-features-2.tsx exports=['ProductFeatures2'] evidence=[] installed=False\n\n[catalogue-page]\n- id=65083bb66ddd94c39cd9 provider=tailark path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features-2.tsx exports=['ProductFeatures2'] evidence=[] installed=False\n- id=7f357a09bea150261232 provider=tailark path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/tailark/registry/bases/radix/dusk/pages/landing/one/sections/product-features-2.tsx exports=['ProductFeatures2'] evidence=[] installed=False\n\n[filters]\n\n[product-detail]\n- id=f05f2c35363e18122ac9 provider=local-3-releases path=/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/registry/releases/block.product-detail/1.0.0/canonical/product-detail.tsx exports=['DetailItem', 'ProductDetailProps', 'ProductDetail'] evidence=[] installed=False\n- id=b08ccd8773e9776888a5 provider=local-3-releases path=/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/registry/releases/block.product-detail/1.0.0/original/ProductDetailModal.tsx exports=['ProductDetailModal'] evidence=[] installed=False\n- id=65083bb66ddd94c39cd9 provider=tailark path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/tailark/registry/bases/base/dusk/pages/landing/one/sections/product-features-2.tsx exports=['ProductFeatures2'] evidence=[] installed=False\n\n[story]\n\n[newsletter]\n- id=37acb837a4a1fb266752 provider=smooth-ui path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/smooth-ui/packages/smoothui/blocks/shared/newsletter-form.tsx exports=['NewsletterFormProps', 'NewsletterForm'] evidence=[] installed=False\n- id=fe2c34edb6ccbd37a50c provider=shadcn-ui path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/shadcn-ui/apps/v4/registry/bases/aria/blocks/signup-01/components/signup-form.tsx exports=['SignupForm'] evidence=[] installed=False\n- id=99820112e34d15b7395e provider=shadcn-ui path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/shadcn-ui/apps/v4/registry/bases/aria/blocks/signup-02/components/signup-form.tsx exports=['SignupForm'] evidence=[] installed=False\n\n[footer]\n- id=ab65e0b0406e15fcc560 provider=cult-ui path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/landing/footer.tsx exports=['Footer'] evidence=[] installed=False\n- id=58a2e1c0f26ec3299a53 provider=cult-ui path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/cult-ui/apps/www/components/site-footer.tsx exports=['SiteFooter'] evidence=[] installed=False\n- id=17a490355c3b3e7371f5 provider=fancy-components path=/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/fancy-components/src/components/footer.tsx exports=['Footer'] evidence=[] installed=False",
+  "stream": false,
+  "options": {
+    "temperature": 0,
+    "seed": 1,
+    "num_ctx": 8192,
+    "num_predict": 2100
+  },
+  "format": {
+    "type": "object",
+    "properties": {
+      "decisions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "capability": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "NO_MATCH",
+                "REFERENCE",
+                "REUSE"
+              ]
+            },
+            "candidate_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "capability",
+            "mode",
+            "candidate_id",
+            "reason"
+          ]
+        }
+      }
+    },
+    "required": [
+      "decisions"
+    ]
+  }
+}

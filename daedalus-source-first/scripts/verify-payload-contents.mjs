@@ -12,8 +12,17 @@ const callDir = join(dir, "calls");
 const files = readdirSync(callDir).filter((f) => f.endsWith(".json")).sort();
 // Compare against the RAW text: the prompt contains the stored text verbatim, so collapsing
 // whitespace in the needle would create false mismatches (this was a real bug in the first version).
-// the stored prompt is redacted before saving, so the needle must be redacted identically
-const needle = (text, n = 80) => redact(String(text ?? "")).slice(0, n);
+// The prompt is stored redacted and the stored context is redacted+truncated, so a single prefix can
+// straddle a redaction span. Take several short windows from the claimed text (redacted the same way)
+// and require at least one to appear verbatim in the prompt: tolerant of redaction, still specific.
+const windows = (text) => {
+  const t = redact(String(text ?? ""));
+  const lines = t.split("\n").map((l) => l.trim()).filter((l) => l.length >= 18);
+  const probes = [0, Math.floor(t.length / 3), Math.floor((2 * t.length) / 3)]
+    .map((i) => t.slice(i, i + 60).trim()).filter((w) => w.length >= 18);
+  return [...new Set([...lines.slice(0, 2), ...probes])];
+};
+const contains = (prompt, text) => windows(text).some((w) => prompt.includes(w));
 const report = { run: dir, checked_at: new Date().toISOString(), calls: [], failures: [] };
 for (const file of files) {
   const rec = JSON.parse(readFileSync(join(callDir, file), "utf8"));
@@ -22,22 +31,20 @@ for (const file of files) {
     source: [], knowledge: [], assets: [], ok: true };
   for (const s of rec.context?.source ?? []) {
     if (!s.included) continue;
-    const n = needle(s.excerpt, 60);
-    const present = n.length > 10 && prompt.includes(n);
-    entry.source.push({ id: s.id, in_payload: present, needle: n.slice(0, 40) });
-    if (!present) { entry.ok = false; report.failures.push(`${file}: source ${s.id} excerpt claimed but not found in the payload`); }
+    const ok = contains(prompt, s.excerpt);
+    entry.source.push({ id: s.id, in_payload: ok, probes: windows(s.excerpt).length });
+    if (!ok) { entry.ok = false; report.failures.push(`${file}: source ${s.id} excerpt claimed but not found in the payload`); }
   }
   for (const k of rec.context?.knowledge ?? []) {
     if (!k.included) continue;
-    const n = needle(k.body, 60);
-    const present = n.length > 10 && prompt.includes(n);
-    entry.knowledge.push({ id: k.id, in_payload: present, body_chars: String(k.body ?? "").length });
-    if (!present) { entry.ok = false; report.failures.push(`${file}: knowledge ${k.id} body claimed but not found in the payload`); }
+    const ok = contains(prompt, k.body);
+    entry.knowledge.push({ id: k.id, in_payload: ok, body_chars: String(k.body ?? "").length });
+    if (!ok) { entry.ok = false; report.failures.push(`${file}: knowledge ${k.id} body claimed but not found in the payload`); }
   }
   for (const a of rec.context?.assets ?? []) {
-    const present = Boolean(a.servedPath) && prompt.includes(a.servedPath);
-    entry.assets.push({ id: a.id, servedPath: a.servedPath, in_payload: present });
-    if (!present) { entry.ok = false; report.failures.push(`${file}: asset ${a.id} path ${a.servedPath} claimed but not found in the payload`); }
+    const ok = Boolean(a.servedPath) && prompt.includes(a.servedPath);
+    entry.assets.push({ id: a.id, servedPath: a.servedPath, in_payload: ok });
+    if (!ok) { entry.ok = false; report.failures.push(`${file}: asset ${a.id} path ${a.servedPath} claimed but not found in the payload`); }
   }
   if ((rec.context?.assets ?? []).length && entry.assets.every((a) => !a.in_payload)) {
     entry.ok = false; report.failures.push(`${file}: call declares assets but none appear in the payload`);

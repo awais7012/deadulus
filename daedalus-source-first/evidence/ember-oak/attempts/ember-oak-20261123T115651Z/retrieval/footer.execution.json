@@ -1,0 +1,25 @@
+{
+  "command": [
+    "node",
+    "/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/scripts/suitability-candidates.mjs",
+    "--query",
+    "coffee ecommerce footer links brand social",
+    "--capability",
+    "footer",
+    "--domain",
+    "commerce",
+    "--limit",
+    "6",
+    "--out",
+    "/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/evidence/ember-oak/attempts/ember-oak-20261123T115651Z/retrieval/footer.json",
+    "--index",
+    "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/index/components.jsonl",
+    "--gate",
+    "/Users/apple/coding/fyp-research/daedalus_build_now/tools/suitability_gate.py"
+  ],
+  "cwd": "/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first",
+  "returncode": 0,
+  "elapsed_s": 0.48,
+  "stdout": "{\n \"capability\": \"footer\",\n \"gate_status\": \"ACCEPT_CANDIDATE_FOR_VERIFICATION\",\n \"reviewed\": 102,\n \"accepted_after_wrapper\": 6,\n \"dropped_by_wrapper\": 0,\n \"rejection_counts\": {\n  \"REJECT_INSUFFICIENT_SOURCE_EVIDENCE\": 32,\n  \"REJECT_DOCUMENTATION_OR_PREVIEW\": 32,\n  \"REJECT_DOC_WRAPPER\": 1\n },\n \"out\": \"/Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/evidence/ember-oak/attempts/ember-oak-20261123T115651Z/retrieval/footer.json\"\n}\naccepted:\n   14 cult-ui        cult-ui/apps/www/components/landing/footer.tsx\n   14 cult-ui        cult-ui/apps/www/components/site-footer.tsx\n   14 fancy-components fancy-components/src/components/footer.tsx\n   14 kokonut-ui     kokonut-ui/components/layout/footer.tsx\n   14 origin-ui      origin-ui/components/footer.tsx\n",
+  "stderr": ""
+}

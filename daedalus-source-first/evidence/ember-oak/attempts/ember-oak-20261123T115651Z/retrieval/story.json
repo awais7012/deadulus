@@ -1,0 +1,52 @@
+{
+ "request": {
+  "query": "coffee roastery editorial brand origin story section",
+  "capability": "story",
+  "domain": "commerce"
+ },
+ "gate": {
+  "status": "NO_MATCH",
+  "reviewed": 5,
+  "rejection_counts": {
+   "REJECT_DOCUMENTATION_OR_PREVIEW": 4,
+   "REJECT_WRONG_COMPOSITION_ROLE": 1
+  },
+  "warning": "Positive results are source-evidenced candidates, NOT production-verified components. Source naming heuristics can miss valid candidates; NO_MATCH means no candidate passed this bounded review.",
+  "path": "/Users/apple/coding/fyp-research/daedalus_build_now/tools/suitability_gate.py",
+  "index": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/index/components.jsonl"
+ },
+ "wrapper": {
+  "exclusions": [
+   "/(^|\\/)(__tests__|tests?|e2e)(\\/|$)/i",
+   "/\\.(test|spec)\\.[cm]?[jt]sx?$/i",
+   "/(^|\\/)(stories|\\.storybook)(\\/|$)/i",
+   "/\\.mdx?$/i",
+   "/(^|\\/)apps\\/docs(\\/|$)/i",
+   "/(^|\\/)(docs?|documentation)(\\/|$)/i",
+   "/(^|\\/)(examples?|demo|playground)(\\/|$)/i"
+  ],
+  "dropped": 0
+ },
+ "candidates": [],
+ "rejected": [],
+ "rejected_summary": {
+  "REJECT_DOCUMENTATION_OR_PREVIEW": 4,
+  "REJECT_WRONG_COMPOSITION_ROLE": 1
+ },
+ "guarantees": {
+  "noNetwork": true,
+  "noModelCall": true,
+  "corpusReadOnly": true,
+  "notVerified": "Accepted candidates are source-evidenced only; installation requires closure, licence, asset and browser verification."
+ },
+ "telemetry_contract": [
+  "requested capability",
+  "rejection reason",
+  "source hash",
+  "exports",
+  "source evidence",
+  "model selection decision",
+  "accepted/rejected",
+  "final site region"
+ ]
+}

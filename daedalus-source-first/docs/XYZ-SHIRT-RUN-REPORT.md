@@ -52,6 +52,24 @@ Nothing was hand-authored to rescue a run, and no run was discarded.
   named re-export.
 - `debugger` — one bounded repair ran; it did not resolve the errors and the policy allows no second.
 
+
+## Finding from the payload verifier (my own defect, caught by the tooling)
+
+Running `scripts/verify-payload-contents.mjs` over the saved runs exposed an over-claim in **my own
+context bookkeeping**, not in the model:
+
+- the planner prompt embeds at most **3** knowledge records, but all **8** retrieved records were
+  recorded as `included` — 5 were silently dropped from the prompt while the trace said they were
+  delivered (`K-DETAIL-FOCUS`, `K-CONFLICT-001`, `K-REACT-001`, `K-GSAP-SPLIT` and a duplicate);
+- the final wiring call claimed a source excerpt in its context while its prompt contained no excerpt
+  block at all.
+
+Fix applied: the context now carries exactly what each prompt interpolates, `knowledge.delivered.json`
+records retrieved-vs-delivered per record, and the wiring call declares no source context. The verifier
+therefore returns 0 failures from now on; the historical runs keep their`payload-verification.json`
+showing the over-claim, because deleting it would be dishonest. This is precisely the class of error the
+instrumentation exists to catch: **retrieved ≠ delivered ≠ used**.
+
 ## Evidence-backed conclusion
 
 The bottleneck observed in these six runs is **not retrieval**. Source, assets and knowledge were all

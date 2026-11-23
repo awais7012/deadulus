@@ -203,7 +203,10 @@ The file_plan must cover the WHOLE application: an entry src/App.tsx plus a data
 let plan = null;
 try {
   stage("planner");
-  const call = await ollama(planSystem, planUser, { numPredict: 2000, numCtx: 12288, context: { source: plannerExcerpts, knowledge, assets: selectedAssets } });
+  const knowledgeInPrompt = knowledge.slice(0, 3);
+  if (knowledge.length > knowledgeInPrompt.length) trace.knowledgeTruncated = { retrieved: knowledge.length, delivered: knowledgeInPrompt.length, reason: "planner prompt embeds at most 3 knowledge records" };
+  writeArtifact("knowledge.delivered.json", knowledge.map((k, i) => ({ id: k.id, retrieved: true, delivered_to_prompt: i < 3, body_chars: String(k.body ?? "").length })));
+  const call = await ollama(planSystem, planUser, { numPredict: 2000, numCtx: 12288, context: { source: plannerExcerpts, knowledge: knowledgeInPrompt, assets: selectedAssets } });
   writeArtifact("plan.model.txt", call.raw);
   plan = JSON.parse(call.raw.replace(/^```[a-z]*\n?|\n?```$/g, "").trim());
   const planValid = (p) => Array.isArray(p?.file_plan) && p.file_plan.length >= 3 && p.file_plan.some((f) => f.path === "src/App.tsx");
@@ -214,7 +217,7 @@ try {
       Array.isArray(plan?.file_plan) && plan.file_plan.length < 3 ? `file_plan has only ${plan.file_plan?.length ?? 0} entries; at least 8 are required` : null,
       Array.isArray(plan?.file_plan) && !plan.file_plan.some((f) => f.path === "src/App.tsx") ? "file_plan is missing src/App.tsx" : null,
     ].filter(Boolean).join("; ")}. Return the SAME JSON shape with a complete multi-file plan for the whole website.`;
-    const retry = await ollama(planSystem, `${planUser}\n\n${complaint}`, { numPredict: 2000, numCtx: 12288, temperature: 0.2, seed: 3, context: { source: plannerExcerpts, knowledge, assets: selectedAssets } });
+    const retry = await ollama(planSystem, `${planUser}\n\n${complaint}`, { numPredict: 2000, numCtx: 12288, temperature: 0.2, seed: 3, context: { source: plannerExcerpts, knowledge: knowledgeInPrompt, assets: selectedAssets } });
     writeArtifact("plan.retry.model.txt", retry.raw);
     plan = JSON.parse(retry.raw.replace(/^```[a-z]*\n?|\n?```$/g, "").trim());
     trace.planRepair = { attempted: true, files: plan?.file_plan?.length ?? 0 };
@@ -331,7 +334,7 @@ Write ONLY src/App.tsx (and any file that is genuinely missing). It must:
 
 OUTPUT FORMAT (exactly):
 === FILE: src/App.tsx ===
-<file content>`, { numPredict: 3200, numCtx: 12288, temperature: 0.1, seed: 5, context: { source: coderExcerpts, knowledge: [], assets: selectedAssets } });
+<file content>`, { numPredict: 3200, numCtx: 12288, temperature: 0.1, seed: 5, context: { source: [], knowledge: [], assets: selectedAssets } });
   writeArtifact("authoring.wiring.model.txt", wiring.raw);
   const wired = parseFiles(wiring.raw);
   const written = [];
