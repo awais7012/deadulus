@@ -1,0 +1,215 @@
+{
+ "request": {
+  "query": "Cards Display featured stories and categories Build a premium photography blog with an editorial homepage featured",
+  "capability": "product-card",
+  "domain": "commerce"
+ },
+ "gate": {
+  "status": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+  "reviewed": 300,
+  "rejection_counts": {
+   "REJECT_DOCUMENTATION_OR_PREVIEW": 103,
+   "REJECT_INSUFFICIENT_SOURCE_EVIDENCE": 184,
+   "REJECT_WRONG_COMPOSITION_ROLE": 6,
+   "REJECT_DOMAIN_MISMATCH": 2
+  },
+  "warning": "Positive results are source-evidenced candidates, NOT production-verified components. Source naming heuristics can miss valid candidates; NO_MATCH means no candidate passed this bounded review.",
+  "path": "/Users/apple/coding/fyp-research/daedalus_build_now/tools/suitability_gate.py",
+  "index": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/index/components.jsonl"
+ },
+ "wrapper": {
+  "exclusions": [
+   "/(^|\\/)(__tests__|tests?|e2e)(\\/|$)/i",
+   "/\\.(test|spec)\\.[cm]?[jt]sx?$/i",
+   "/(^|\\/)(stories|\\.storybook)(\\/|$)/i",
+   "/\\.mdx?$/i",
+   "/(^|\\/)apps\\/docs(\\/|$)/i",
+   "/(^|\\/)(docs?|documentation)(\\/|$)/i",
+   "/(^|\\/)(examples?|demo|playground)(\\/|$)/i"
+  ],
+  "dropped": 1
+ },
+ "candidates": [
+  {
+   "id": "cbbea178ea8d43551208",
+   "provider": "shadcn-ui",
+   "role": "widget",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/shadcn-ui/apps/v4/registry/bases/aria/blocks/preview-02/cards/release-catalog.tsx",
+   "source_sha256": "aab5b35651f183f23d40dbaffea6674ca23bd45b62513d56713c84ba311fe067",
+   "gate_score": 17,
+   "gate_evidence": [
+    "price|amount|cost|\\$\\s*\\d",
+    "card|add.?to.?cart|add.?to.?bag|product"
+   ],
+   "exports_observed": [
+    "ReleaseCatalog"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "section": 1
+    },
+    "external": [],
+    "unpinned": [],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "apps/v4/registry/bases/aria/blocks/preview-02/cards/release-catalog.tsx -> @/app/(create)/components/icon-placeholder",
+     "apps/v4/registry/bases/aria/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/aria/ui/badge",
+     "apps/v4/registry/bases/aria/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/aria/ui/card",
+     "apps/v4/registry/bases/aria/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/aria/ui/input-group",
+     "apps/v4/registry/bases/aria/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/aria/ui/item",
+     "apps/v4/registry/bases/aria/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/aria/ui/toggle-group"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "product-card",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "981a1cc2ca0615b41220",
+   "provider": "shadcn-ui",
+   "role": "widget",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/shadcn-ui/apps/v4/registry/bases/base/blocks/preview-02/cards/release-catalog.tsx",
+   "source_sha256": "2274545b766d155709e2db803ae58476effddead7b45ed20b3ac509e8c79918b",
+   "gate_score": 17,
+   "gate_evidence": [
+    "price|amount|cost|\\$\\s*\\d",
+    "card|add.?to.?cart|add.?to.?bag|product"
+   ],
+   "exports_observed": [
+    "ReleaseCatalog"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "section": 1
+    },
+    "external": [],
+    "unpinned": [],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "apps/v4/registry/bases/base/blocks/preview-02/cards/release-catalog.tsx -> @/app/(create)/components/icon-placeholder",
+     "apps/v4/registry/bases/base/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/base/ui/badge",
+     "apps/v4/registry/bases/base/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/base/ui/card",
+     "apps/v4/registry/bases/base/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/base/ui/input-group",
+     "apps/v4/registry/bases/base/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/base/ui/item",
+     "apps/v4/registry/bases/base/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/base/ui/toggle-group"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "product-card",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  },
+  {
+   "id": "9fe10372dafc6eddc9fa",
+   "provider": "shadcn-ui",
+   "role": "widget",
+   "source_path": "/Users/apple/coding/fyp-research/comp/daedalus-ui-corpus/sources/shadcn-ui/apps/v4/registry/bases/radix/blocks/preview-02/cards/release-catalog.tsx",
+   "source_sha256": "a6e0f97646cf1770d2c0c57e79a8a1309728519b8a89360c46330b518693adfa",
+   "gate_score": 17,
+   "gate_evidence": [
+    "price|amount|cost|\\$\\s*\\d",
+    "card|add.?to.?cart|add.?to.?bag|product"
+   ],
+   "exports_observed": [
+    "ReleaseCatalog"
+   ],
+   "domain_assessment": "compatible_candidate_needs_verification",
+   "usage_permission": "RESEARCH_INDEX_ONLY",
+   "license_recorded": "MIT",
+   "runtime_verified": false,
+   "installation_verified": false,
+   "closure": {
+    "files": 1,
+    "kinds": {
+     "section": 1
+    },
+    "external": [],
+    "unpinned": [],
+    "assets": [],
+    "frameworkBlockers": [],
+    "unresolved": [
+     "apps/v4/registry/bases/radix/blocks/preview-02/cards/release-catalog.tsx -> @/app/(create)/components/icon-placeholder",
+     "apps/v4/registry/bases/radix/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/radix/ui/badge",
+     "apps/v4/registry/bases/radix/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/radix/ui/card",
+     "apps/v4/registry/bases/radix/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/radix/ui/input-group",
+     "apps/v4/registry/bases/radix/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/radix/ui/item",
+     "apps/v4/registry/bases/radix/blocks/preview-02/cards/release-catalog.tsx -> @/registry/bases/radix/ui/toggle-group"
+    ],
+    "licenseFile": "LICENSE.md"
+   },
+   "telemetry": {
+    "requested_capability": "product-card",
+    "requested_domain": "commerce",
+    "gate_decision": "ACCEPT_CANDIDATE_FOR_VERIFICATION",
+    "wrapper_accepted": true,
+    "rejection_reason": null,
+    "model_selection_decision": null,
+    "final_site_region": null
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "id": "e0a8fbe1eb05d5a89456",
+   "provider": "smooth-ui",
+   "path": "packages/smoothui/components/product-card/__tests__/product-card.test.tsx",
+   "sha256": "d972f87b333212bf4c799c7a713cca1a5848bb2c58b5debc2ce698615696983b",
+   "reason": "wrapper path exclusion or missing hash"
+  },
+  {
+   "id": "e0a8fbe1eb05d5a89456",
+   "path": "packages/smoothui/components/product-card/__tests__/product-card.test.tsx",
+   "reason": "wrapper exclusion: test directory",
+   "gate_score": 21
+  }
+ ],
+ "rejected_summary": {
+  "REJECT_DOCUMENTATION_OR_PREVIEW": 103,
+  "REJECT_INSUFFICIENT_SOURCE_EVIDENCE": 184,
+  "REJECT_WRONG_COMPOSITION_ROLE": 6,
+  "REJECT_DOMAIN_MISMATCH": 2
+ },
+ "guarantees": {
+  "noNetwork": true,
+  "noModelCall": true,
+  "corpusReadOnly": true,
+  "notVerified": "Accepted candidates are source-evidenced only; installation requires closure, licence, asset and browser verification."
+ },
+ "telemetry_contract": [
+  "requested capability",
+  "rejection reason",
+  "source hash",
+  "exports",
+  "source evidence",
+  "model selection decision",
+  "accepted/rejected",
+  "final site region"
+ ]
+}

@@ -10,10 +10,11 @@ Model: `qwen2.5-coder:7b`, local Ollama, temperature 0, fixed seeds, bounded out
 | --- | --- | --- |
 | Mixed local asset library, 46 real photos, 7 categories | **delivered, verified** | `assets/library/index.json`, `--stage verify` passes (46/46, no missing/empty file, no hash or dimension drift), gallery renders 46/46 images in Chromium (`evidence/asset-library/gallery-1280.png`) |
 | Asset selection driven by the request, not a hardcoded list | **delivered** | `scripts/lib/asset-search.mjs`; run trace shows 12 selected from 46 with per-asset reasons and 34 rejections |
-| Source excerpts actually reach the model | **delivered + proven** | `scripts/verify-payload-contents.mjs` on `xyz-shirts-20261123T220452Z`: 4 calls carry real corpus code in the outbound prompt |
+| Source excerpts actually reach the model | **delivered + proven** | `scripts/verify-payload-contents.mjs` on `xyz-shirts-20261123T220452Z`: 4 calls carry real corpus code in the outbound prompt, 0 failures |
 | Knowledge bodies actually reach the model | **delivered + proven** | `knowledge.retrieve()` now selects `body` (was id+title only); planner call carries 3 real bodies |
 | Selected photography actually reaches the model and the project | **delivered + proven** | 5 calls carry the 12 `/media/library/*` paths; files are copied into the generated project |
 | Required stage chain | **delivered** | `user.requirements → ui.retrieval → asset.retrieval → knowledge.retrieval → planner → coder → composer → builder → browser.tester → debugger` |
+| Payload verification passes with no false mismatches | **delivered + verified** | `payload-verification.json` per run: planner carries 2 source excerpts, 3 knowledge bodies and 12 asset paths; every coder call carries its excerpt and all 12 asset paths; 0 failures |
 | Per-run, per-call inspectable trace | **delivered** | `evidence/compose-runs/<run>/{trace.jsonl,calls/*,trace-viewer.html}` |
 | Acceptance harness for real storefront interactions | **written, unusable** | `scripts/store-acceptance.py` — no buildable site to run it against |
 | 55 UI primitives | **already existed** | `foundation/web/src/components/ui/*.tsx` (55), untouched |
@@ -57,10 +58,10 @@ The bottleneck observed in these six runs is **not retrieval**. Source, assets a
 retrieved, delivered and proven present in the outbound payload. The failing link is the **interface
 contract between generated files**: with 11 interdependent modules the 7B model cannot keep prop types
 and data shapes consistent across separate authoring calls. Two concrete, testable changes follow from
-this evidence:
+this evidence (both are system changes, not prompt tweaks):
 
 1. the planner must emit a machine-checked typed interface contract (props and data model) that the coder
-   receives for every batch (a system change, not a prompt tweak); and
+   receives for every batch; and
 2. assembly must deterministically reject imports whose names are not in the real primitive manifest,
    so an invented `Image`/`Text` cannot reach the bundler.
 

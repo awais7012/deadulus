@@ -1,6 +1,6 @@
 {
  "run": "evidence/compose-runs/xyz-shirts-20261123T220452Z",
- "checked_at": "2026-11-23T22:21:04.141Z",
+ "checked_at": "2026-11-23T22:21:56.608Z",
  "calls": [
   {
    "call": "001-user.requirements.json",
@@ -25,8 +25,8 @@
     },
     {
      "id": "736c9295fcc0e9117452",
-     "in_payload": false,
-     "needle": "\"use client\"; import { ArrowRight, BarCh"
+     "in_payload": true,
+     "needle": "\"use client\";\n\nimport {\n  ArrowRight,\n  "
     }
    ],
    "knowledge": [
@@ -455,7 +455,6 @@
   }
  ],
  "failures": [
-  "002-planner.json: source 736c9295fcc0e9117452 excerpt claimed but not found in the payload",
   "002-planner.json: knowledge K-DETAIL-FOCUS body claimed but not found in the payload",
   "002-planner.json: knowledge K-CONFLICT-001 body claimed but not found in the payload",
   "002-planner.json: knowledge K-REACT-001 body claimed but not found in the payload",
@@ -468,6 +467,6 @@
   "calls_with_source_in_payload": 4,
   "calls_with_knowledge_in_payload": 1,
   "calls_with_assets_in_payload": 5,
-  "failures": 7
+  "failures": 6
  }
 }

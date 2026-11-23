@@ -1,0 +1,202 @@
+=== FILE: src/App.tsx ===
+```tsx
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import './App.css';
+import HomePage from './pages/HomePage';
+import ArticlePage from './pages/ArticlePage';
+import Navigation from './components/Navigation';
+import Footer from './components/Footer';
+
+const App: React.FC = () => {
+  return (
+    <Router>
+      <Navigation />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/article/:id" element={<ArticlePage />} />
+      </Routes>
+      <Footer />
+    </Router>
+  );
+};
+
+export default App;
+```
+
+=== FILE: src/pages/HomePage.tsx ===
+```tsx
+import React from 'react';
+import Hero from '../components/Hero';
+import Cards from '../components/Cards';
+import Filters from '../components/Filters';
+
+const HomePage: React.FC = () => {
+  return (
+    <div className="bg-background">
+      <Hero />
+      <Filters />
+      <Cards />
+    </div>
+  );
+};
+
+export default HomePage;
+```
+
+=== FILE: src/pages/ArticlePage.tsx ===
+```tsx
+import React from 'react';
+import { useParams } from 'react-router-dom';
+import { articles } from '../data/articles';
+
+const ArticlePage: React.FC = () => {
+  const { id } = useParams();
+  const article = articles.find(a => a.id === id);
+
+  if (!article) {
+    return <div>Article not found</div>;
+  }
+
+  return (
+    <div className="bg-background">
+      <h1 className="text-foreground text-3xl font-bold">{article.title}</h1>
+      <img src={article.image} alt={article.title} className="w-full h-auto" />
+      <div className="text-muted-foreground mt-4">{article.content}</div>
+    </div>
+  );
+};
+
+export default ArticlePage;
+```
+
+=== FILE: src/components/Navigation.tsx ===
+```tsx
+import React from 'react';
+import { Link } from 'react-router-dom';
+
+const Navigation: React.FC = () => {
+  return (
+    <nav className="bg-card border-border p-4">
+      <ul className="flex space-x-4">
+        <li>
+          <Link to="/" className="text-primary hover:text-foreground">
+            Home
+          </Link>
+        </li>
+        <li>
+          <Link to="/article/1" className="text-primary hover:text-foreground">
+            Article 1
+          </Link>
+        </li>
+        <li>
+          <Link to="/article/2" className="text-primary hover:text-foreground">
+            Article 2
+          </Link>
+        </li>
+      </ul>
+    </nav>
+  );
+};
+
+export default Navigation;
+```
+
+=== FILE: src/components/Hero.tsx ===
+```tsx
+import React from 'react';
+
+const Hero: React.FC = () => {
+  return (
+    <section className="bg-card border-border p-4">
+      <h1 className="text-foreground text-4xl font-bold">Welcome to Our Photography Blog</h1>
+      <p className="text-muted-foreground mt-2">Explore the latest in photography with us.</p>
+    </section>
+  );
+};
+
+export default Hero;
+```
+
+=== FILE: src/components/Cards.tsx ===
+```tsx
+import React from 'react';
+import { articles } from '../data/articles';
+
+const Cards: React.FC = () => {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {articles.map(article => (
+        <div key={article.id} className="bg-card border-border p-4">
+          <h2 className="text-foreground text-xl font-bold">{article.title}</h2>
+          <img src={article.image} alt={article.title} className="w-full h-auto" />
+          <p className="text-muted-foreground mt-2">{article.excerpt}</p>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default Cards;
+```
+
+=== FILE: src/components/Filters.tsx ===
+```tsx
+import React from 'react';
+
+const Filters: React.FC = () => {
+  return (
+    <div className="bg-card border-border p-4">
+      <h3 className="text-foreground text-lg font-bold">Filter by Topic</h3>
+      <ul className="flex space-x-4">
+        <li>
+          <button className="text-primary hover:text-foreground">Nature</button>
+        </li>
+        <li>
+          <button className="text-primary hover:text-foreground">City</button>
+        </li>
+        <li>
+          <button className="text-primary hover:text-foreground">Portrait</button>
+        </li>
+      </ul>
+    </div>
+  );
+};
+
+export default Filters;
+```
+
+=== FILE: src/components/Footer.tsx ===
+```tsx
+import React from 'react';
+
+const Footer: React.FC = () => {
+  return (
+    <footer className="bg-card border-border p-4 text-center">
+      <p className="text-muted-foreground">© 2023 Premium Photography Blog</p>
+    </footer>
+  );
+};
+
+export default Footer;
+```
+
+=== FILE: src/data/articles.ts ===
+```tsx
+export const articles = [
+  {
+    id: '1',
+    title: 'Sample Article 1',
+    image: 'https://via.placeholder.com/600x400',
+    content: 'This is the content of sample article 1.',
+    excerpt: 'This is the excerpt of sample article 1.'
+  },
+  {
+    id: '2',
+    title: 'Sample Article 2',
+    image: 'https://via.placeholder.com/600x400',
+    content: 'This is the content of sample article 2.',
+    excerpt: 'This is the excerpt of sample article 2.'
+  }
+];
+```

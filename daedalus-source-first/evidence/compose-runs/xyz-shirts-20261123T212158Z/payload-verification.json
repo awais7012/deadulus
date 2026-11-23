@@ -1,0 +1,471 @@
+{
+ "run": "evidence/compose-runs/xyz-shirts-20261123T212158Z",
+ "checked_at": "2026-11-23T22:21:56.746Z",
+ "calls": [
+  {
+   "call": "001-user.requirements.json",
+   "id": "call-001-user.requirements",
+   "stage": "user.requirements",
+   "promptChars": 721,
+   "source": [],
+   "knowledge": [],
+   "assets": [],
+   "ok": true
+  },
+  {
+   "call": "002-planner.json",
+   "id": "call-002-planner",
+   "stage": "planner",
+   "promptChars": 19034,
+   "source": [
+    {
+     "id": "b8d2e3cee1433617363e",
+     "in_payload": true,
+     "needle": "import * as NavigationMenuPrimitive from"
+    },
+    {
+     "id": "736c9295fcc0e9117452",
+     "in_payload": true,
+     "needle": "\"use client\";\n\nimport {\n  ArrowRight,\n  "
+    }
+   ],
+   "knowledge": [
+    {
+     "id": "K-RESP-001",
+     "in_payload": true,
+     "body_chars": 259
+    },
+    {
+     "id": "K-REACT-003",
+     "in_payload": true,
+     "body_chars": 234
+    },
+    {
+     "id": "K-RESP-001",
+     "in_payload": true,
+     "body_chars": 259
+    },
+    {
+     "id": "K-DETAIL-FOCUS",
+     "in_payload": false,
+     "body_chars": 537
+    },
+    {
+     "id": "K-CONFLICT-001",
+     "in_payload": false,
+     "body_chars": 288
+    },
+    {
+     "id": "K-REACT-001",
+     "in_payload": false,
+     "body_chars": 316
+    },
+    {
+     "id": "K-DETAIL-FOCUS",
+     "in_payload": false,
+     "body_chars": 537
+    },
+    {
+     "id": "K-GSAP-SPLIT",
+     "in_payload": false,
+     "body_chars": 600
+    }
+   ],
+   "assets": [
+    {
+     "id": "shirts-01",
+     "servedPath": "/media/library/shirts-01.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-02",
+     "servedPath": "/media/library/shirts-02.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-03",
+     "servedPath": "/media/library/shirts-03.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-04",
+     "servedPath": "/media/library/shirts-04.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-05",
+     "servedPath": "/media/library/shirts-05.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-06",
+     "servedPath": "/media/library/shirts-06.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-07",
+     "servedPath": "/media/library/shirts-07.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-08",
+     "servedPath": "/media/library/shirts-08.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-09",
+     "servedPath": "/media/library/shirts-09.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-10",
+     "servedPath": "/media/library/shirts-10.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-11",
+     "servedPath": "/media/library/shirts-11.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-12",
+     "servedPath": "/media/library/shirts-12.webp",
+     "in_payload": true
+    }
+   ],
+   "ok": false
+  },
+  {
+   "call": "003-coder.json",
+   "id": "call-003-coder",
+   "stage": "coder",
+   "promptChars": 8356,
+   "source": [
+    {
+     "id": "b8d2e3cee1433617363e",
+     "in_payload": true,
+     "needle": "import * as NavigationMenuPrimitive from"
+    }
+   ],
+   "knowledge": [],
+   "assets": [
+    {
+     "id": "shirts-01",
+     "servedPath": "/media/library/shirts-01.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-02",
+     "servedPath": "/media/library/shirts-02.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-03",
+     "servedPath": "/media/library/shirts-03.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-04",
+     "servedPath": "/media/library/shirts-04.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-05",
+     "servedPath": "/media/library/shirts-05.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-06",
+     "servedPath": "/media/library/shirts-06.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-07",
+     "servedPath": "/media/library/shirts-07.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-08",
+     "servedPath": "/media/library/shirts-08.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-09",
+     "servedPath": "/media/library/shirts-09.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-10",
+     "servedPath": "/media/library/shirts-10.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-11",
+     "servedPath": "/media/library/shirts-11.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-12",
+     "servedPath": "/media/library/shirts-12.webp",
+     "in_payload": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "call": "004-coder.json",
+   "id": "call-004-coder",
+   "stage": "coder",
+   "promptChars": 8383,
+   "source": [
+    {
+     "id": "b8d2e3cee1433617363e",
+     "in_payload": true,
+     "needle": "import * as NavigationMenuPrimitive from"
+    }
+   ],
+   "knowledge": [],
+   "assets": [
+    {
+     "id": "shirts-01",
+     "servedPath": "/media/library/shirts-01.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-02",
+     "servedPath": "/media/library/shirts-02.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-03",
+     "servedPath": "/media/library/shirts-03.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-04",
+     "servedPath": "/media/library/shirts-04.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-05",
+     "servedPath": "/media/library/shirts-05.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-06",
+     "servedPath": "/media/library/shirts-06.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-07",
+     "servedPath": "/media/library/shirts-07.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-08",
+     "servedPath": "/media/library/shirts-08.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-09",
+     "servedPath": "/media/library/shirts-09.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-10",
+     "servedPath": "/media/library/shirts-10.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-11",
+     "servedPath": "/media/library/shirts-11.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-12",
+     "servedPath": "/media/library/shirts-12.webp",
+     "in_payload": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "call": "005-coder.json",
+   "id": "call-005-coder",
+   "stage": "coder",
+   "promptChars": 8389,
+   "source": [
+    {
+     "id": "b8d2e3cee1433617363e",
+     "in_payload": true,
+     "needle": "import * as NavigationMenuPrimitive from"
+    }
+   ],
+   "knowledge": [],
+   "assets": [
+    {
+     "id": "shirts-01",
+     "servedPath": "/media/library/shirts-01.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-02",
+     "servedPath": "/media/library/shirts-02.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-03",
+     "servedPath": "/media/library/shirts-03.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-04",
+     "servedPath": "/media/library/shirts-04.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-05",
+     "servedPath": "/media/library/shirts-05.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-06",
+     "servedPath": "/media/library/shirts-06.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-07",
+     "servedPath": "/media/library/shirts-07.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-08",
+     "servedPath": "/media/library/shirts-08.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-09",
+     "servedPath": "/media/library/shirts-09.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-10",
+     "servedPath": "/media/library/shirts-10.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-11",
+     "servedPath": "/media/library/shirts-11.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-12",
+     "servedPath": "/media/library/shirts-12.webp",
+     "in_payload": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "call": "006-coder.json",
+   "id": "call-006-coder",
+   "stage": "coder",
+   "promptChars": 8332,
+   "source": [
+    {
+     "id": "b8d2e3cee1433617363e",
+     "in_payload": true,
+     "needle": "import * as NavigationMenuPrimitive from"
+    }
+   ],
+   "knowledge": [],
+   "assets": [
+    {
+     "id": "shirts-01",
+     "servedPath": "/media/library/shirts-01.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-02",
+     "servedPath": "/media/library/shirts-02.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-03",
+     "servedPath": "/media/library/shirts-03.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-04",
+     "servedPath": "/media/library/shirts-04.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-05",
+     "servedPath": "/media/library/shirts-05.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-06",
+     "servedPath": "/media/library/shirts-06.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-07",
+     "servedPath": "/media/library/shirts-07.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-08",
+     "servedPath": "/media/library/shirts-08.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-09",
+     "servedPath": "/media/library/shirts-09.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-10",
+     "servedPath": "/media/library/shirts-10.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-11",
+     "servedPath": "/media/library/shirts-11.webp",
+     "in_payload": true
+    },
+    {
+     "id": "shirts-12",
+     "servedPath": "/media/library/shirts-12.webp",
+     "in_payload": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "call": "007-debugger.json",
+   "id": "call-007-debugger",
+   "stage": "debugger",
+   "promptChars": 6243,
+   "source": [],
+   "knowledge": [],
+   "assets": [],
+   "ok": true
+  }
+ ],
+ "failures": [
+  "002-planner.json: knowledge K-DETAIL-FOCUS body claimed but not found in the payload",
+  "002-planner.json: knowledge K-CONFLICT-001 body claimed but not found in the payload",
+  "002-planner.json: knowledge K-REACT-001 body claimed but not found in the payload",
+  "002-planner.json: knowledge K-DETAIL-FOCUS body claimed but not found in the payload",
+  "002-planner.json: knowledge K-GSAP-SPLIT body claimed but not found in the payload"
+ ],
+ "summary": {
+  "calls": 7,
+  "calls_with_source_in_payload": 5,
+  "calls_with_knowledge_in_payload": 1,
+  "calls_with_assets_in_payload": 5,
+  "failures": 5
+ }
+}

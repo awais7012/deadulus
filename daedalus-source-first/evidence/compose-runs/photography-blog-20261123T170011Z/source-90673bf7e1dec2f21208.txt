@@ -1,0 +1,113 @@
+// cult-ui · ../comp/daedalus-ui-corpus/sources/cult-ui/apps/www/registry/default/ui/hero-color-panel.tsx
+// licence: MIT · exports: HeroColorPanelsTechItem, HeroColorPanelsCTAProps, HeroColorPanelsRootProps, HeroColorPanelsHeadingProps, HeroColorPanelsDescriptionProps, HeroColorPanelsActionsProps, HeroColorPanelsBadgesProps, HeroColorPanelsVisualProps, HeroColorPanelsMobileVisualProps, HeroColorPanelsProps, useHeroColorPanels, HeroColorPanelsRoot, HeroColorPanelsContainer, HeroColorPanelsContent, HeroColorPanelsHeading, HeroColorPanelsDescription, HeroColorPanelsActions, HeroColorPanelsCTA, HeroColorPanelsBadges, HeroColorPanelsVisual, HeroColorPanelsMobileVisual, HeroColorPanels, AISDKIcon, NextjsIcon
+
+"use client"
+
+import * as React from "react"
+import type { SVGProps } from "react"
+import { ColorPanels } from "@paper-design/shaders-react"
+
+import { cn } from "@/lib/utils"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+
+const MemoizedColorPanels = React.memo(ColorPanels)
+
+type ColorPanelsProps = React.ComponentProps<typeof ColorPanels>
+type ColorPanelsIcon = React.ComponentType<SVGProps<SVGSVGElement>>
+
+export interface HeroColorPanelsTechItem {
+  name: string
+  version?: string
+  icon?: ColorPanelsIcon
+}
+
+export interface HeroColorPanelsCTAProps {
+  label: React.ReactNode
+  href: string
+  target?: React.HTMLAttributeAnchorTarget
+  rel?: string
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>
+  className?: string
+  buttonClassName?: string
+}
+
+export interface HeroColorPanelsRootProps
+  extends Omit<React.ComponentPropsWithoutRef<"section">, "title"> {
+  srTitle?: string
+  title?: React.ReactNode
+  subtitle?: React.ReactNode
+  description?: React.ReactNode
+  showCta?: boolean
+  ctaProps?: Partial<HeroColorPanelsCTAProps>
+  renderCta?: (defaultCta: React.ReactNode) => React.ReactNode
+  showBadges?: boolean
+  techStack?: HeroColorPanelsTechItem[]
+  renderBadge?: (
+    tech: HeroColorPanelsTechItem,
+    index: number,
+    defaultBadge: React.ReactNode
+  ) => React.ReactNode
+  desktopShaderProps?: Partial<ColorPanelsProps>
+  mobileShaderProps?: Partial<ColorPanelsProps>
+}
+
+export interface HeroColorPanelsHeadingProps
+  extends Omit<React.ComponentPropsWithoutRef<"div">, "title"> {
+  title?: React.ReactNode
+  subtitle?: React.ReactNode
+  headingClassName?: string
+}
+
+export interface HeroColorPanelsDescriptionProps
+  extends React.ComponentPropsWithoutRef<"div"> {
+  description?: React.ReactNode
+  descriptionClassName?: string
+}
+
+export interface HeroColorPanelsActionsProps
+  extends React.ComponentPropsWithoutRef<"div"> {
+  showCta?: boolean
+  ctaProps?: Partial<HeroColorPanelsCTAProps>
+  renderCta?: (defaultCta: React.ReactNode) => React.ReactNode
+}
+
+export interface HeroColorPanelsBadgesProps
+  extends React.ComponentPropsWithoutRef<"div"> {
+  showBadges?: boolean
+  techStack?: HeroColorPanelsTechItem[]
+  renderBadge?: (
+    tech: HeroColorPanelsTechItem,
+    index: number,
+    defaultBadge: React.ReactNode
+  ) => React.ReactNode
+}
+
+export interface HeroColorPanelsVisualProps
+  extends React.ComponentPropsWithoutRef<"div"> {
+  desktopShaderProps?: Partial<ColorPanelsProps>
+  desktopClassName?: string
+}
+
+export interface HeroColorPanelsMobileVisualProps
+  extends React.ComponentPropsWithoutRef<"div"> {
+  mobileShaderProps?: Partial<ColorPanelsProps>
+}
+
+export interface HeroColorPanelsProps extends HeroColorPanelsRootProps {
+  containerClassName?: string
+  contentClassName?: string
+  headingWrapClassName?: string
+  headingClassName?: string
+  descriptionWrapClassName?: string
+  descriptionClassName?: string
+  ctaWrapClassName?: string
+  badgesWrapClassName?: string
+  visualClassName?: string
+  mobileVisualClassName?: string
+}
+
+interface HeroColorPanelsContextValue {
+  srTitle: string
+  title: React.ReactNode
+  subtitle: React.ReactNode
