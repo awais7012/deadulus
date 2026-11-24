@@ -266,3 +266,68 @@ still no shirt-store page and no model contribution to report.**
 | `pytest tests/test_intake.py` | 1 failed / 4 passed (pre-existing) |
 
 **Model calls in this session: none.** No network. Nothing pushed. `knowledge.mjs` remains uncommitted.
+
+---
+
+# FOURTH SESSION — Part 5 rendered and measured (2026-11-24)
+
+**No model was called. No external network.** `node_modules` was reused from the existing tree; nothing was
+installed. Nothing pushed; `knowledge.mjs` still uncommitted; `runner/serve_domain.py` untouched.
+
+Commits:
+
+```
+4abe078 Part 5: render both content sets and measure the six criteria (no model)
+33cf68e Slot schema: one repo-relative base for every path it declares
+69dee80 Report: the content-contract fix, and that Part 5 was not completed
+```
+
+## Data path (same for both pages)
+
+A local **stub `/api/products`** served the rows for both pages — identical path, so the comparison is valid.
+The real Express + MySQL path was not used: the catalogue has footwear rows only, and giving the shirt page
+apparel rows would mean mutating the database, which is out of scope. **Criterion (d) is therefore reported
+as "not measured in stub environment"** for both pages.
+
+## Part 5 table (single run per page)
+
+| measure | sneaker page | shirt page |
+| --- | --- | --- |
+| (a) identity outside slots | **TRUE** — changed `[]`, baseline drift `[]` | **TRUE** — changed `[]`, baseline drift `[]` |
+| build | `tsc --noEmit` **clean**, `vite build` **ok** | **clean** / **ok** |
+| (b) photos | 3 footwear, **0 shirts** | **3 shirts, 0 non-shirt** ✅ |
+| asset ids used | `footwear-01/02/03` | `shirts-01/02/03` (chosen by `asset-search`) |
+| (c) diagnostic strings | **0** | **0** |
+| (d) 16 functional checks | not measured (stub) | not measured (stub) |
+| (e) silent silhouettes | **0**, no degraded notice needed | **0**, no degraded notice needed |
+| (f) screenshots | `evidence/part5-shots/sneaker-{375,1280}.png` | `evidence/part5-shots/shirt-{375,1280}.png` |
+
+### Type scale (measured on the rendered page)
+
+| metric | old (audit, 4922519) | now (this render) |
+| --- | --- | --- |
+| body | 12 px | **16 px** |
+| smallest text | 10.88 px | **10.88 px — unchanged** |
+| page `h1` | 36 px | **24 px** |
+| largest hero text | hero title 30.72 px | **140.8 px** (the oversized colourway word — different element from the audit's "product title"; methods are not directly comparable) |
+
+The Part 1.3 heading fix is confirmed on a real page (page `h1` 24 px, well below the hero's own scale). The
+CTA floor change did **not** remove the 10.88 px minimum, so that minimum comes from somewhere else — most
+likely inside the frozen component's own styles. **Reported, not patched** (component text is out of scope).
+
+## Open anomaly (recorded, not explained)
+
+On the **shirt** page the heading, photos, story and details are the shirt content, but the hero's own text
+and price still read the **sneaker** product — `KESTREL VAPOR PACE 3`, `$250` — although the API rows served
+shirt names and shirt images. The likely area is the hero's binding/second-variant path, but I did not
+isolate it before stopping. Until it is understood, the shirt page is **not** a faithful shirt product page
+even though criterion (b) passes on photos.
+
+## Still unverified
+
+- criterion (d) on both pages (needs the real Express + MySQL path);
+- the hero-vs-content mismatch above;
+- the source of the remaining 10.88 px minimum;
+- visual quality (student's blind scoring; screenshots saved, not scored by me).
+
+**Model calls this session: none. Part 6 not started, as instructed.**
