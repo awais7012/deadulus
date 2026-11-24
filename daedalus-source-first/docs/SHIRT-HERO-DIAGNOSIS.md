@@ -44,3 +44,43 @@ sections, same photos) but cannot honestly be presented as a shirt product hero.
 
 On the sneaker page the built-in defaults coincide with the intended content, which is why the mismatch
 was invisible there. That coincidence is the reason the diagnosis needed the shirt page.
+
+---
+
+## CORRECTION — 2026-11-24 (supersedes the classification above; the earlier text is kept for the record)
+
+An isolated render of `SneakerProductHero` with **explicit props** decides the question: `title:
+"TEST SHIRT NAME"`, `description: "PROBE DESCRIPTION TEXT"`, `price: 49`, two variants named
+`Test Shirt Blue` / `Test Shirt Red`, sizes `S`/`M` (probe: `tests/hero-isolated-render.py`, result:
+`docs/hero-isolated-render.json`).
+
+Measured fields:
+
+- `headline_prop_present`: `True`
+- `headline_builtin_present`: `False`
+- `description_prop_present`: `True`
+- `description_builtin_present`: `False`
+- `price_prop_present`: `True`
+- `price_builtin_present`: `False`
+- `eyebrow_prop_present`: `True`
+- `variant_names_present`: `[]`
+- `variant_names_builtin`: `[]`
+- `size_labels_prop_present`: `['S', 'M']`
+- `size_labels_builtin_present`: `[]`
+
+### Verdict
+
+**The earlier (iii) classification is WRONG and is superseded.** With explicit props the component renders
+`TEST SHIRT NAME`, `PROBE DESCRIPTION TEXT` and `$49` and does **not** render `Kestrel`, `Vapor Pace`,
+`250`, `240` or `265`. The default parameters at `sneaker-product-hero.tsx:186-194` are therefore inert when
+props are supplied — exactly as the task's reasoning predicted.
+
+The Kestrel text on the Part 5 shirt page must come from the **page/data path**, not from the component.
+Corrected classification: **(iv) something else**, and the first suspect is the Part 5 harness: if the stub
+server's row list was the sneaker set for the shirt page, the page's heading (from the slot content module)
+would still read "Everyday Oxford" while the adapter-bound hero copy would read the sneaker row. That matches
+the observed page exactly (shirt heading + Kestrel hero) and also explains why the photos looked correct (the
+same sneaker rows would give footwear photos — so the row set is the thing to capture, and this is **not yet
+settled**). Next step, before any fix: capture the `/api/products` response body on the shirt page and log
+the props the page passes to the hero. No code was changed in this session.
+
