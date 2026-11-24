@@ -87,12 +87,18 @@ Each failure is classified by stage and error type from the traces, not by impre
   `docs/ladder-manifest.json`, `docs/ladder-knowledge.json`, `docs/ladder-image-ids.json`,
   `tests/make-ladder-manifest.mjs`.
 - Stage 7a — the 12 protocol checks plus one mutant each, validated on the R3 shop: **DONE** (c88273e). `tests/ladder-checks.py` implements C01–C12 behaviour-only (what a user sees; the only structural hooks are the app's own data attributes and roles/text; an absent feature is NOT_FOUND; a checker crash is INFRA) and 12 mutants applied **only** to a temp copy. Every mutation is verified to reach the served build — 11 by a changed bundle hash, M04 by removing the first image file from the served `dist` (recorded as such). Results in `evidence/ladder-checks/results.json`: **baselines 12/12 PASS on both the fixture shop and r3b-content-A, in two independent passes**; **all 12 mutants fail exactly and only their own check**; pass 1 and pass 2 are identical (**zero flips**). No model call; localhost only.
-- Stage 7b — runner for R0 + no-model stub dry run: **NOT STARTED.** Evidence required: a runner that does one-shot
-  generation into the starter, runs the starter extractor, allows up to 3 attempts with the **verbatim** error only,
-  builds, runs the 12 checks, writes a per-stage trace and viewer, detects tamper (frozen-file edits, own cart
-  storage) and classifies failures by stage and category; plus a **NO-MODEL stub dry run for R0** whose trace shows
-  prepare → prompt → extract → build → checks, and a test that **fails if the stub path calls Ollama**.
-  Evidence: runner script, the stub test, and `evidence/ladder-runs/dry-R0/{trace.json,viewer.html}`.
+- Stage 7b — runner for R0 + no-model stub dry run: **DONE** (fe9f64a). `scripts/ladder-run.py`: one-shot
+  whole-project generation into the standard starter with the protocol's exact R0 prompt (shared contract, REQUEST
+  filled, **no system prompt** — arm B), the starter extractor (`// filepath:` fenced blocks), up to 3 attempts where
+  attempts 2–3 receive the **verbatim** build error only, build with the repo's Vite, the 12 checks from
+  `tests/ladder-checks.py`, tamper detection (sha256 of the starter's frozen files before/after; the stub run shows
+  none), a per-stage `trace.json` and a self-contained `viewer.html`, write-once results under `evidence/ladder-runs/`,
+  and failure classification by stage and category. **Stub dry run** (fixed fixture response, no model): built in 1
+  attempt; checks C01:PASS, C02:PASS, C03:NOT_FOUND, C04:NOT_FOUND, C05:NOT_FOUND, C06:NOT_FOUND, C07:NOT_FOUND, C08:NOT_FOUND, C09:NOT_FOUND, C10:PASS, C11:PASS, C12:PASS; classification empty; evidence/ladder-runs/dry-R0/{trace.json,viewer.html}.
+  `tests/test_ladder_stub_no_network.py` passes with **0 network violations** (it fails if the stub path calls Ollama
+  or any non-localhost address). Two recorded offline-environment adaptations: the starter's `vite.config.ts`
+  (which wants the uninstalled `@vitejs/plugin-react-swc`) and its PostCSS/Tailwind config (needs the uninstalled
+  `autoprefixer`) are replaced in the temp copy only; the repository's starter is untouched.
 - Stage 7c — extend the runner to R2 and R1 + stub dry runs: **NOT STARTED.** Evidence required: the R2 prompt built
   from the committed manifest (with its hash), the R1 prompt adding the eight Appendix K records, per-run
   retrieval-hit logging, and no-model stub dry runs for **R2 and R1** proving the manifest/knowledge prompts are

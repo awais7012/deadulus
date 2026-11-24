@@ -333,3 +333,25 @@ first image from the served `dist`, labelled as such).
   (a card `h3` satisfied it) and C07 accepted the per-line amounts as the cart total.
 - Evidence: `evidence/ladder-checks/results.json`. The earlier attempt's transcription stays as
   `evidence/ladder-checks/observed-matrix.json`, superseded. No model call; localhost only.
+
+---
+
+## STAGE 7b — DONE (fe9f64a)
+
+`scripts/ladder-run.py` (R0, arm B): prepare the standard starter → build the exact protocol prompt (no system
+prompt) → one-shot generation → starter extractor → build → 12 checks → tamper check → trace + viewer, write-once.
+Repair loop: up to 3 attempts, attempts 2–3 fed the **verbatim** build error only. Failure classification covers
+format/extraction, build, import/path, props mismatch, state wiring, data/assets, layout, did-not-use-primitive, other.
+
+**Stub dry run** (`evidence/ladder-runs/dry-R0/`, fixed fixture response, no model call): built in **1 attempt**;
+checks C01:PASS, C02:PASS, C03:NOT_FOUND, C04:NOT_FOUND, C05:NOT_FOUND, C06:NOT_FOUND, C07:NOT_FOUND, C08:NOT_FOUND, C09:NOT_FOUND, C10:PASS, C11:PASS, C12:PASS; tamper none; classification empty; stages prepare → prompt.build → generate.attempt.1.
+`tests/test_ladder_stub_no_network.py`: **PASS**, 0 network violations — it trips on any connection to port 11434 or
+any non-localhost host, and on `urllib.request.urlopen`.
+
+Offline adaptations (temp copy only, recorded): `@vitejs/plugin-react` is used because the starter's
+`@vitejs/plugin-react-swc` is not installed and cannot be fetched without network; PostCSS/Tailwind config is dropped
+only when `autoprefixer`/`tailwindcss` are absent. The repository's starter is unchanged.
+
+**Expected time per attempt** (from the real config, `num_predict.single_shot = 8192`, `num_ctx = 12288`, measured
+~10 output tokens/s): **≈ 13.7 min per attempt**, ≈ 41 min per run worst case, ≈ 123 min for the three R0 wordings —
+an estimate from the measured rate, not a measurement. No real model call was made in this session.

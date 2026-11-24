@@ -153,6 +153,20 @@ def content_variant(which, base):
 def bundle_hash(dist):
     js = sorted(dist.glob("assets/index-*.js"))
     return hashlib.sha256(js[0].read_bytes()).hexdigest()[:16] if js else None
+def check_dist(browser, dist, build_ok, build_exit=0, build_log=""):
+    """Run C01-C12 against an already-built dist (used by the ladder runner)."""
+    res = {"C01": ("PASS", {"build_exit": 0}) if build_ok else ("FAIL", {"build_exit": build_exit, "log": build_log[-200:]})}
+    if not build_ok:
+        for c, _ in CHECKS: res[c] = ("INFRA", {"reason": "build failed; browser checks not run"})
+        return res
+    h, url = serve(dist)
+    pg = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
+    for name, fn in CHECKS:
+        try: res[name] = fn(pg, url)
+        except Exception as exc: res[name] = ("INFRA", {"error": f"{type(exc).__name__}: {str(exc)[:160]}"})
+    pg.close(); h.shutdown(); return res
+
+
 def build_variant(content, mutate):
     tmp = Path("/tmp/lc"); shutil.rmtree(tmp, ignore_errors=True)
     shutil.copytree(WEB, tmp, ignore=shutil.ignore_patterns("node_modules","dist",".vite"))
@@ -205,27 +219,32 @@ def run(browser, content, mutate=None, baseline_hash=None):
         except Exception as exc: res[name] = ("INFRA", {"error": f"{type(exc).__name__}: {str(exc)[:160]}"})
     pg.close(); h.shutdown(); return res, bh, b
 
-out = {"passes": 2, "runs": {}}
-try:
-    a = json.loads((ROOT/"evidence/ladder-runs/r3b-content-A/content.json").read_text())
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(args=["--disable-gpu"])
-        for pno in (1, 2):
-            for tag, content in (("baseline-fixture", None), ("baseline-r3bA", a)):
-                res, bh, _ = run(browser, content)
-                out["runs"][f"p{pno}-{tag}"] = {"checks": res, "bundle": bh}
-                print(f"p{pno} {tag:16s}", {k: v[0] for k, v in res.items()})
-            bh_a = out["runs"][f"p{pno}-baseline-r3bA"]["bundle"]
-            for m, (target, kind) in MUT.items():
-                res, bh, _ = run(browser, a, mutate=m, baseline_hash=bh_a)
-                _delivery = ("asset removed from served dist" if m == "M04_img" else ("bundle hash changed" if bh != bh_a else "NOT DELIVERED"))
-                fails = sorted(k for k, v in res.items() if v[0] == "FAIL")
-                out["runs"][f"p{pno}-{m}"] = {"target": target, "fails": fails,
-                    "non_target_fails": [f for f in fails if f != target],
-                    "isolated": fails == [target], "bundle_changed": bh != bh_a, "delivery": _delivery,
-                    "infra": sorted(k for k, v in res.items() if v[0] == "INFRA"), "checks": res}
-                print(f"p{pno} {m:14s} target={target} fails={fails} isolated={fails == [target]} delivery={_delivery}")
-        browser.close()
-finally:
-    (ROOT/"evidence/ladder-checks/results.json").write_text(json.dumps(out, indent=1) + "\n")
-    print("wrote evidence/ladder-checks/results.json")
+def main():
+    out = {"passes": 2, "runs": {}}
+    try:
+        a = json.loads((ROOT/"evidence/ladder-runs/r3b-content-A/content.json").read_text())
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(args=["--disable-gpu"])
+            for pno in (1, 2):
+                for tag, content in (("baseline-fixture", None), ("baseline-r3bA", a)):
+                    res, bh, _ = run(browser, content)
+                    out["runs"][f"p{pno}-{tag}"] = {"checks": res, "bundle": bh}
+                    print(f"p{pno} {tag:16s}", {k: v[0] for k, v in res.items()})
+                bh_a = out["runs"][f"p{pno}-baseline-r3bA"]["bundle"]
+                for m, (target, kind) in MUT.items():
+                    res, bh, _ = run(browser, a, mutate=m, baseline_hash=bh_a)
+                    _delivery = ("asset removed from served dist" if m == "M04_img" else ("bundle hash changed" if bh != bh_a else "NOT DELIVERED"))
+                    fails = sorted(k for k, v in res.items() if v[0] == "FAIL")
+                    out["runs"][f"p{pno}-{m}"] = {"target": target, "fails": fails,
+                        "non_target_fails": [f for f in fails if f != target],
+                        "isolated": fails == [target], "bundle_changed": bh != bh_a, "delivery": _delivery,
+                        "infra": sorted(k for k, v in res.items() if v[0] == "INFRA"), "checks": res}
+                    print(f"p{pno} {m:14s} target={target} fails={fails} isolated={fails == [target]} delivery={_delivery}")
+            browser.close()
+    finally:
+        (ROOT/"evidence/ladder-checks/results.json").write_text(json.dumps(out, indent=1) + "\n")
+        print("wrote evidence/ladder-checks/results.json")
+
+
+if __name__ == "__main__":
+    main()

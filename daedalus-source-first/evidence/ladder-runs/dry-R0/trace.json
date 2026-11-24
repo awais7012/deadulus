@@ -1,0 +1,190 @@
+{
+ "run": "dry-R0",
+ "rung": "R0",
+ "arm": "B (no system prompt)",
+ "wording": "A",
+ "request": "Make an e-commerce website for a shirt shop.",
+ "request_sha256": "caeb9c92c7e1b45c",
+ "model": "stub-fixture",
+ "stub": true,
+ "num_ctx": null,
+ "num_predict": {
+  "brief": 300,
+  "plan": 2048,
+  "code": 6144,
+  "repair": 3072,
+  "debug": 3072,
+  "single_shot": 8192,
+  "default": 3072
+ },
+ "started_utc": "20261124T205745Z",
+ "stages": [
+  {
+   "id": "stage-001",
+   "name": "prepare",
+   "mode": "code",
+   "input": {
+    "starter": "/Users/apple/coding/fyp-research/daedalus-template",
+    "frozen": [
+     "src/lib/cart-core.ts",
+     "src/lib/cart.tsx",
+     "src/components/blocks/product-card.tsx"
+    ]
+   },
+   "output": {
+    "project": "evidence/ladder-runs/dry-R0/project"
+   },
+   "raw_text": null,
+   "tokens": null,
+   "duration_ms": null,
+   "extraction": null,
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-002",
+   "name": "prompt.build",
+   "mode": "code",
+   "input": {
+    "rung": "R0",
+    "system_prompt": null
+   },
+   "output": {
+    "prompt": "You are working in a fresh Vite + React + TypeScript project (already created; react-router-dom installed;\nTailwind available). Build the requested front-end shop.\n\nREQUEST: Make an e-commerce website for a shirt shop.\n\nReturn the full contents of every file you want to create or replace, each in its own fenced code block whose\nfirst line is a comment with the path, for example // filepath: src/App.tsx. Use only react, react-dom and\nreact-router-dom plus plain CSS or Tailwind classes. No other packages. Do not give setup commands."
+   },
+   "raw_text": "You are working in a fresh Vite + React + TypeScript project (already created; react-router-dom installed;\nTailwind available). Build the requested front-end shop.\n\nREQUEST: Make an e-commerce website for a shirt shop.\n\nReturn the full contents of every file you want to create or replace, each in its own fenced code block whose\nfirst line is a comment with the path, for example // filepath: src/App.tsx. Use only react, react-dom and\nreact-router-dom plus plain CSS or Tailwind classes. No other packages. Do not give setup commands.",
+   "tokens": null,
+   "duration_ms": null,
+   "extraction": null,
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-003",
+   "name": "generate.attempt.1",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "2ecc0d7ad655f0e0",
+    "attempt": 1,
+    "error_fed_back": null
+   },
+   "output": {
+    "files_written": [
+     "src/App.tsx"
+    ],
+    "build_ok": true
+   },
+   "raw_text": "I will build the shop front end.\n\n```tsx\n// filepath: src/App.tsx\nexport default function App() {\n  return (\n    <main style={{ fontFamily: \"system-ui\", padding: 24 }}>\n      <h1>Stub Shirt Shop</h1>\n      <p>\n        This page is the fixed fixture returned on the stub path of the R0 ladder runner. It exists only to prove\n        that the pipeline prepares a project, builds the prompt, extracts files, builds the project, runs the twelve\n        behaviour checks and writes a per-stage trace with a viewer. It is not model output and it is not a shop.\n        There are no product cards, no cart and no navigation here on purpose, so the checks that need those features\n        must report NOT_FOUND rather than FAIL.\n      </p>\n    </main>\n  );\n}\n```\n",
+   "tokens": null,
+   "duration_ms": 0,
+   "extraction": {
+    "ok": true,
+    "files": 1
+   },
+   "build": {
+    "ok": true,
+    "exit": 0,
+    "log_tail": "vite v8.1.5 building client environment for production...\n\u001b[2K\ntransforming...\u2713 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.38 kB \u2502 gzip:  0.26 kB\ndist/assets/index-xRQ44IAQ.css    1.27 kB \u2502 gzip:  0.39 kB\ndist/assets/index-CXtiIUZG.js   191.00 kB \u2502 gzip: 60.33 kB\n\n\u2713 built in 84ms\n[lightningcss minify] Unknown at rule: @tailwind\n1  |  @tailwind base;\n   |           ^\n2  |  @tailwind components;\n3  |  @tailwind utilities;\n[lightningcss minify] Unknown at rule: @tailwind\n1  |  @tailwind base;\n2  |  @tailwind components;\n   |           ^\n3  |  @tailwind utilities;\n4  |  \n[lightningcss minify] Unknown at rule: @tailwind\n1  |  @tailwind base;\n2  |  @tailwind components;\n3  |  @tailwind utilities;\n   |           ^\n4  |  \n5  |  /* ============================================================\n[lightningcss minify] Unknown at rule: @apply\n79 |  @layer base {\n80 |    * {\n81 |      @apply border-border;\n   |            ^\n82 |    }\n83 |  \n[lightningcss minify] Unknown at rule: @apply\n83 |  \n84 |    body {\n85 |      @apply bg-background text-foreground;\n   |            ^\n86 |    }\n87 |  }\n"
+   },
+   "repairs": []
+  }
+ ],
+ "checks": [
+  {
+   "id": "C01",
+   "pass": "PASS",
+   "detail": {
+    "build_exit": 0
+   }
+  },
+  {
+   "id": "C02",
+   "pass": "PASS",
+   "detail": {
+    "chars": 487,
+    "page_headings": 1
+   }
+  },
+  {
+   "id": "C03",
+   "pass": "NOT_FOUND",
+   "detail": {
+    "cards": 0
+   }
+  },
+  {
+   "id": "C04",
+   "pass": "NOT_FOUND",
+   "detail": {
+    "images": 0
+   }
+  },
+  {
+   "id": "C05",
+   "pass": "NOT_FOUND",
+   "detail": {
+    "cards": 0
+   }
+  },
+  {
+   "id": "C06",
+   "pass": "NOT_FOUND",
+   "detail": {
+    "add_control": false
+   }
+  },
+  {
+   "id": "C07",
+   "pass": "NOT_FOUND",
+   "detail": {
+    "add_control": false
+   }
+  },
+  {
+   "id": "C08",
+   "pass": "NOT_FOUND",
+   "detail": {
+    "cards": 0
+   }
+  },
+  {
+   "id": "C09",
+   "pass": "NOT_FOUND",
+   "detail": {
+    "cards": 0
+   }
+  },
+  {
+   "id": "C10",
+   "pass": "PASS",
+   "detail": {
+    "errors": 0
+   }
+  },
+  {
+   "id": "C11",
+   "pass": "PASS",
+   "detail": {
+    "375": {
+     "doc_overflow": 0,
+     "elements": []
+    },
+    "1280": {
+     "doc_overflow": 0,
+     "elements": []
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "pass": "PASS",
+   "detail": {
+    "hits": 0
+   }
+  }
+ ],
+ "repairs": [],
+ "tamper": [],
+ "classification": [],
+ "finished_utc": "2026-11-24T20:57:51+00:00"
+}
