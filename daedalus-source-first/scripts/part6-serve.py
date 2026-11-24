@@ -48,8 +48,19 @@ def build(kind, content, base):
         assert "fetch(path" in s
         s = s.replace('fetch(path,', 'fetch(((window as any).__P6_BASE__ || "") + path,', 1)
         api.write_text(s)
-        main = dest / "src/main.tsx"; m = main.read_text()
-        main.write_text(f'(window as any).__P6_BASE__ = {json.dumps(base)};\n' + m)
+        # The served page IS the product page: render it directly, with no router. Vite's `base`
+        # rewrites asset URLs only, so mounting App under a base made every request fall through to the
+        # shell's catch-all ("Page not found"), which is what the student saw.
+        main = dest / "src/main.tsx"
+        main.write_text(
+            f'(window as any).__P6_BASE__ = {json.dumps(base)};\n'
+            'import { StrictMode } from "react";\n'
+            'import { createRoot } from "react-dom/client";\n'
+            'import { GeneratedProductPage } from "@/pages/GeneratedProduct";\n'
+            'import "@/styles.css";\n'
+            'createRoot(document.getElementById("root")!).render(\n'
+            '  <StrictMode><GeneratedProductPage /></StrictMode>,\n'
+            ');\n')
         proc = subprocess.run([str(p5.VITE), "build", "--base", base + "/"], cwd=str(dest),
                               capture_output=True, text=True)
         if proc.returncode != 0:
