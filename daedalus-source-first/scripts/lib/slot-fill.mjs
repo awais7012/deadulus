@@ -92,8 +92,6 @@ export function ProductStory() {
 }
 `;
 }
-`;
-}
 
 /**
  * Fill the slots. Returns props (for the typed adapter), the asset plan and the single writable file.
