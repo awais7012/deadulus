@@ -389,3 +389,47 @@ FAILED/OK runs have unusable build detail. The runner now also stores the **firs
 (`log_head`) and classifies from head + tail. This is a logging change only — no check, criterion or prompt changed —
 but it means runs produced after this point carry build detail that the earlier ones do not. Recorded so the asymmetry
 is visible in the final report.
+
+---
+
+## STAGE 7d — the 9 runs finished, but TWO HARNESS DEFECTS CONFOUND THEM ({commit})
+
+All nine runs are written (`evidence/ladder-runs/r{0,2,1}-{A,B,C}-*`). Raw outcomes:
+
+| run | label | attempts | checks PASS |
+| --- | --- | --- | --- |
+| `r0-A-20261124T210934Z` | OK | 2 | C01,C10,C11,C12 |
+| `r0-B-20261124T213018Z` | OK | 2 | C01,C10,C11,C12 |
+| `r0-C-20261124T220314Z` | OK | 2 | C01,C10,C11,C12 |
+| `r1-A-20261124T211827Z` | FAILED | 3 | - |
+| `r1-B-20261124T214309Z` | FAILED | 3 | - |
+| `r1-C-20261124T221358Z` | FAILED | 3 | - |
+| `r2-A-20261124T211359Z` | FAILED | 3 | - |
+| `r2-B-20261124T213455Z` | FAILED | 3 | - |
+| `r2-C-20261124T220821Z` | FAILED | 3 | - |
+
+**Defect 1 — I broke the CSS build.** To run offline I deleted the starter's `postcss.config.js`/`tailwind.config.ts`
+because `autoprefixer` is not installed. That left the starter's `src/index.css` with bare `@tailwind` at-rules, which
+the CSS minifier rejects: `[lightningcss minify] Unknown at rule: @tailwind` → `exit=1`. Every run whose output kept
+that file therefore failed its build **for a reason created by me**, not by the model. Reproduced from the preserved
+projects, and confirmed fixed by `build.cssMinify: false`.
+
+**Defect 2 — the manifest describes the wrong project.** `docs/ladder-manifest.json` is generated from
+`foundation/web`, but the runner builds in `~/coding/fyp-research/daedalus-template`. Verified: the starter has
+`src/components/ui/{badge,button,card}` but **not** `src/lib/router-base.ts`, `src/lib/cart.tsx`, `src/lib/cart-core.ts`,
+`src/lib/asset-url.ts`, `src/components/blocks/shop-navbar.tsx`, `shop-footer.tsx` or `product-card.tsx`. The R2/R1
+prompts nevertheless say “import exactly as shown … the cart hook already persists to localStorage”, so the model
+imports helpers that are not there. With Defect 1 removed, the preserved projects fail with, verbatim:
+`[MISSING_EXPORT] "resolveAsset" is not exported by "src/lib/router-base.ts"`, `"routerBase" is not exported by
+"src/lib/router-base.ts"`, `"ShopNavbar" is not exported by "src/components/blocks/shop-navbar.tsx"`.
+
+**Consequence, stated plainly:** the six R2/R1 `FAILED at build` results **cannot be attributed to model weakness**,
+and R2/R1 vs R0 cannot be read as “the manifest/knowledge did not help”. R0 (given no manifest) built on attempt 2 —
+its first attempt almost certainly hit Defect 1. These nine runs are therefore **confounded**, kept as evidence of the
+attempt, and the affected runs need a re-run after both defects are fixed, recorded as a dated amendment (fix: keep
+Tailwind working or disable CSS minification, and generate the manifest **from the starter project** the model is
+actually given, or ship the referenced files into it).
+
+One further defect found and fixed mid-batch, for the record: the first runs stored only the build log tail, which is
+a JS stack, so the real message was invisible; the runner now stores `log_head` too and classifies from head + tail
+(commit `fe43ff5`).
