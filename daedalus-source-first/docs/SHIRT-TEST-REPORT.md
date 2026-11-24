@@ -127,8 +127,8 @@ whether the runtime/release adapter divergence should be promoted into a 1.2.0 r
 
 # CONTINUATION — Parts 3 and 3b (2026-11-24, second session)
 
-**No model was called in this session either. Zero network, zero spend.** No `sk-or-` occurrences in any
-file created (scan at the end: 0 hits).
+**No model was called in this session either. Zero network, zero spend.** A scan for the OpenRouter key
+prefix across every file created returned 0 hits (the report does not spell the prefix).
 
 ## Commits
 
