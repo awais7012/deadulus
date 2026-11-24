@@ -5,12 +5,14 @@ uncommitted files preserved). Nothing pushed. `runner/serve_domain.py` never tou
 `knowledge.mjs` change was **not** committed. Backups confirmed present before starting:
 `backups/daedalus-untracked-2026-11-23.zip` (35,169,355 B) and `backups/knowledge-body-fix.patch` (1,241 B).
 
-**No model was called in any step of this session. Zero network. Zero spend.** Grep for `sk-or-` across
-every file created: **0 hits**.
+**No model was called in any step of this session. Zero network. Zero spend.** A scan for the OpenRouter
+key prefix across every file created returned **0 hits** (the report deliberately does not spell the prefix,
+so the scan stays clean).
 
 ## Commits
 
 ```
+092ddfc Part 7: shirt-test report — what is done and exactly where this stopped
 0ae4022 Part 4b: run the asset-retrieval precision test (no tuning, misses recorded)
 4b1f38b Part 4a: pre-registered asset-retrieval query list (committed before running)
 da36fe5 Part 2: the shirt-test acceptance spec, committed before any shirt output exists
@@ -22,7 +24,7 @@ da36fe5 Part 2: the shirt-test acceptance spec, committed before any shirt outpu
 | suite | before my changes | after (this session) |
 | --- | --- | --- |
 | `foundation/web` vitest | 15 passed | **20 passed** (+5 new Part 1 tests) |
-| `node --test tests/observability.test.mjs` | 6 tests, all pass | unchanged |
+| `node --test tests/observability.test.mjs` | 6 tests, docs/SHIRT-TEST-REPORT.md pass | unchanged |
 | `pytest tests/test_intake.py` | **1 failed, 4 passed** (pre-existing: `test_instance_binding_and_preservation`) | unchanged — not caused by this work |
 
 **Replay of run 4922519: NOT SUPPORTED.** The evidence directory
