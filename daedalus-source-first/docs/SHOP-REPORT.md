@@ -380,3 +380,12 @@ Verification of the guard rails themselves (no model): with the committed files 
 deliberately wrong pinned hash for the manifest and for `ladder-knowledge.json` the runner **refuses to start**
 (`SystemExit: REFUSING TO RUN ... sha256 ... != committed ...`); and with an oversized prompt (~6,000 tokens) the num_ctx gate stops
 the run (`SystemExit: STOP: ... exceeds num_ctx 12288; do not truncate — report the numbers`) instead of truncating. Code commit `a96aa42`, docs commit `88cdf96`.
+
+### Stage 7d — logging defect found mid-batch (recorded, not hidden)
+
+The first runs stored only the last 1500 characters of the build log, which for Vite/rolldown failures is the
+JavaScript stack, so the actual error message ("Cannot find module …", a JSX error, …) was lost and the four finished
+FAILED/OK runs have unusable build detail. The runner now also stores the **first 900 characters** of the build log
+(`log_head`) and classifies from head + tail. This is a logging change only — no check, criterion or prompt changed —
+but it means runs produced after this point carry build detail that the earlier ones do not. Recorded so the asymmetry
+is visible in the final report.

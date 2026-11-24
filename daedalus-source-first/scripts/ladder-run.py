@@ -99,7 +99,7 @@ def extract(raw):
 def classify(stages, build_ok, tamper):
     if build_ok and not tamper: return []          # nothing failed, so nothing to classify
     cats = []
-    errs = " ".join((s.get("build") or {}).get("log_tail", "") for s in stages)
+    errs = " ".join(((s.get("build") or {}).get("log_head", "") + " " + (s.get("build") or {}).get("log_tail", "")) for s in stages)
     if not any(s["extraction"] and s["extraction"].get("files") for s in stages): cats.append("format/extraction")
     if not build_ok:
         if re.search(r"Cannot find module|Failed to resolve import|Could not resolve", errs): cats.append("import/path")
@@ -189,7 +189,8 @@ def run(rung="R0", wording="A", stub=False, results_root=None, name=None, cap=45
                             capture_output=True, text=True)
         build_ok = pr.returncode == 0 and (project/"dist/index.html").is_file()
         log_tail = (pr.stdout + pr.stderr)[-1500:]
-        build_res = {"ok": build_ok, "exit": pr.returncode, "log_tail": log_tail}
+        build_res = {"ok": build_ok, "exit": pr.returncode, "log_tail": log_tail,
+                     "log_head": (pr.stdout + pr.stderr)[:900]}
         err = log_tail if not build_ok else None
         stage(f"generate.attempt.{attempt}", "model", {"prompt_sha256": hashlib.sha256(text.encode()).hexdigest()[:16],
               "attempt": attempt, "error_fed_back": None if attempt == 1 else err},
