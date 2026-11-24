@@ -21,7 +21,7 @@ function tempRoot() {
     mkdirSync(dirname(dest), { recursive: true });
     cpSync(join(ROOT, entry.path), dest);
   }
-  mkdirSync(join(root, "src/components/generated"), { recursive: true });
+  mkdirSync(join(root, dirname(SCHEMA.writableFiles[0])), { recursive: true });
   writeFileSync(join(root, SCHEMA.writableFiles[0]), "// placeholder\n");
   return root;
 }
@@ -99,7 +99,7 @@ test("4. an illegal write outside a slot is rejected (broken variant caught)", (
   try {
     const filled = fill(root, SCHEMA, SNEAKER, LIB);
     // BROKEN VARIANT: a filler that also returns a write to the mounted page.
-    const pagePath = SCHEMA.templateFiles.page.path;   // schema paths are repo-relative
+    const pagePath = SCHEMA.templateFiles.page.path;   // all schema paths share the repo-relative base
     const broken = { ...filled.writable, [pagePath]: "// hacked\n" };
     assert.throws(() => applyWrites(root, SCHEMA, broken), IllegalWriteError);
     // And if a guard were bypassed entirely, the verifier must still catch it:
@@ -144,6 +144,13 @@ test("8. the generated content module matches the ProductPageContent contract", 
     assert.doesNotMatch(mod, /content: ProductPageContent = \{[^}]*products/s, "products is not a field of content");
     assert.match(mod, /export function ProductStory\(\)/);
   } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("9. every schema path shares one base (repo-relative)", () => {
+  const base = dirname(SCHEMA.templateFiles.page.path);          // foundation/web/src/pages
+  const app = base.split("/pages")[0];                            // foundation/web
+  for (const path of SCHEMA.writableFiles) assert.ok(path.startsWith(app + "/"), `${path} must sit under ${app}`);
+  for (const entry of Object.values(SCHEMA.templateFiles)) assert.ok(entry.path.startsWith("foundation/web/"), entry.path);
 });
 
 test("7. two full passes, zero flips", () => {
