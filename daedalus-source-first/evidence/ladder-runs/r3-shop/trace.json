@@ -1,0 +1,408 @@
+{
+ "run": "r3-shop",
+ "rung": "R3",
+ "mode": "code-assembled ceiling",
+ "task": "Make an e-commerce website for a shirt shop.",
+ "model": null,
+ "started_utc": "2026-11-24T16:18:09+00:00",
+ "protocol_sha256": "9a45a547121ada02b28caef04159d62a276c87dabc92d9957c14ee18417e4138",
+ "manifest_sha256": "94f3bf84052af69d3bc80d41a60a33bc939415c3886c13502643b1bf7978a8d5",
+ "stages": [
+  {
+   "id": "stage-001",
+   "name": "content.assemble",
+   "mode": "code",
+   "input": {
+    "manifest_sha256": "94f3bf84052af69d3bc80d41a60a33bc939415c3886c13502643b1bf7978a8d5",
+    "fixture": "docs/ladder-image-ids.json"
+   },
+   "output": {
+    "brand": "XYZ",
+    "heading": "Shirts",
+    "products": 12,
+    "imageIds": [
+     "shirts-01",
+     "shirts-02",
+     "shirts-03",
+     "shirts-04",
+     "shirts-05",
+     "shirts-06",
+     "shirts-07",
+     "shirts-08",
+     "shirts-09",
+     "shirts-10",
+     "shirts-11",
+     "shirts-12"
+    ],
+    "source": "docs/ladder-image-ids.json (asset-search)"
+   },
+   "raw_text": null,
+   "tokens": null,
+   "duration_ms": 0,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-002",
+   "name": "build",
+   "mode": "code",
+   "input": {
+    "command": "vite build",
+    "cwd": "foundation/web"
+   },
+   "output": {
+    "exit": 0
+   },
+   "raw_text": "\u2713 2671 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                                0.42 kB \u2502 gzip:   0.29 kB\ndist/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2      8.52 kB\ndist/assets/manrope-greek-wght-normal-DL7QRZyv.woff2           9.44 kB\ndist/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2       14.50 kB\ndist/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2      15.12 kB\ndist/assets/manrope-latin-wght-normal-DHIcAJRg.woff2          24.83 kB\ndist/assets/index-BjFU0i1-.css                               116.08 kB \u2502 gzip:  22.09 kB\ndist/assets/ScrollTrigger-BAMZDGg2.js                         42.86 kB \u2502 gzip:  17.57 kB\ndist/assets/index-CT2WMBcb.js                              1,218.88 kB \u2502 gzip: 380.28 kB\n\n\u2713 built in 551ms\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0mnode_modules/gsap/index.js is dynamically imported by src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx but also statically imported by node_modules/@gsap/react/src/index.js, src/components/blocks/glassy-dashboard/glassy-dashboard.tsx, src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx, dynamic import will not move module into another chunk.\n\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n",
+   "tokens": null,
+   "duration_ms": 786,
+   "extraction": null,
+   "build": {
+    "ok": true,
+    "kind": "vite"
+   },
+   "repairs": []
+  },
+  {
+   "id": "stage-003",
+   "name": "checks (13 behaviour checks + 13 mutant proofs)",
+   "mode": "code",
+   "input": {
+    "source": [
+     "evidence/shop-stage3/acceptance.json",
+     "evidence/shop-stage3b/acceptance.json"
+    ]
+   },
+   "output": {
+    "checks": 26,
+    "passed": 26
+   },
+   "raw_text": null,
+   "tokens": null,
+   "duration_ms": 0,
+   "extraction": null,
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-004",
+   "name": "repairs",
+   "mode": "code",
+   "input": {
+    "policy": "up to 3 attempts with verbatim errors only"
+   },
+   "output": {
+    "attempts": 0
+   },
+   "raw_text": null,
+   "tokens": null,
+   "duration_ms": 0,
+   "extraction": null,
+   "build": null,
+   "repairs": []
+  }
+ ],
+ "checks": [
+  {
+   "id": "1_navigation",
+   "group": "3a",
+   "pass": true,
+   "detail": {
+    "url": "http://127.0.0.1:63144/store/product/shirt-01",
+    "nav1": true,
+    "nav2": true
+   },
+   "error": null
+  },
+  {
+   "id": "2_add_from_grid",
+   "group": "3a",
+   "pass": true,
+   "detail": [
+    {
+     "id": "shirt-01",
+     "name": "Everyday Oxford",
+     "price": 59,
+     "size": "M",
+     "qty": 1
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "3_add_from_product",
+   "group": "3a",
+   "pass": true,
+   "detail": {
+    "cart": [
+     {
+      "id": "shirt-01",
+      "name": "Everyday Oxford",
+      "price": 59,
+      "size": "S",
+      "qty": 1,
+      "image": "/media/library/shirts-01.webp"
+     }
+    ],
+    "badge": "1"
+   },
+   "error": null
+  },
+  {
+   "id": "4_badge_updates",
+   "group": "3a",
+   "pass": true,
+   "detail": {
+    "badge": "2",
+    "lines": 2
+   },
+   "error": null
+  },
+  {
+   "id": "5_filter",
+   "group": "3a",
+   "pass": true,
+   "detail": {
+    "before": 12,
+    "after": 2
+   },
+   "error": null
+  },
+  {
+   "id": "6_search",
+   "group": "3a",
+   "pass": true,
+   "detail": {
+    "before": 12,
+    "searched": 2,
+    "restored": 12
+   },
+   "error": null
+  },
+  {
+   "id": "7_images_load",
+   "group": "3a",
+   "pass": true,
+   "detail": {
+    "home": {
+     "imgs": 6,
+     "broken": 0,
+     "failed": 0
+    },
+    "shop": {
+     "imgs": 12,
+     "broken": 0,
+     "failed": 0
+    },
+    "product": {
+     "imgs": 2,
+     "broken": 0,
+     "failed": 0
+    }
+   },
+   "error": null
+  },
+  {
+   "id": "8_no_console_errors",
+   "group": "3a",
+   "pass": true,
+   "detail": {
+    "home": [],
+    "shop": [],
+    "product": []
+   },
+   "error": null
+  },
+  {
+   "id": "9_no_overflow",
+   "group": "3a",
+   "pass": true,
+   "detail": {
+    "home": {
+     "1280": {
+      "overflow": false,
+      "wide": [],
+      "scroll": false
+     },
+     "375": {
+      "overflow": false,
+      "wide": [],
+      "scroll": false
+     }
+    },
+    "shop": {
+     "1280": {
+      "overflow": false,
+      "wide": [],
+      "scroll": false
+     },
+     "375": {
+      "overflow": false,
+      "wide": [],
+      "scroll": false
+     }
+    },
+    "product": {
+     "1280": {
+      "overflow": false,
+      "wide": [],
+      "scroll": false
+     },
+     "375": {
+      "overflow": false,
+      "wide": [],
+      "scroll": false
+     }
+    }
+   },
+   "error": null
+  },
+  {
+   "id": "proof:1_navigation",
+   "group": "3a-mutant",
+   "pass": true,
+   "detail": {
+    "bundle_changed": true
+   }
+  },
+  {
+   "id": "proof:2_add_from_grid",
+   "group": "3a-mutant",
+   "pass": true,
+   "detail": {
+    "bundle_changed": true
+   }
+  },
+  {
+   "id": "proof:3_add_from_product",
+   "group": "3a-mutant",
+   "pass": true,
+   "detail": {
+    "bundle_changed": true
+   }
+  },
+  {
+   "id": "proof:4_badge_updates",
+   "group": "3a-mutant",
+   "pass": true,
+   "detail": {
+    "bundle_changed": true
+   }
+  },
+  {
+   "id": "proof:5_filter",
+   "group": "3a-mutant",
+   "pass": true,
+   "detail": {
+    "bundle_changed": true
+   }
+  },
+  {
+   "id": "proof:6_search",
+   "group": "3a-mutant",
+   "pass": true,
+   "detail": {
+    "bundle_changed": true
+   }
+  },
+  {
+   "id": "proof:7_images_load",
+   "group": "3a-mutant",
+   "pass": true,
+   "detail": {
+    "bundle_changed": false
+   }
+  },
+  {
+   "id": "proof:8_no_console_errors",
+   "group": "3a-mutant",
+   "pass": true,
+   "detail": {
+    "bundle_changed": true
+   }
+  },
+  {
+   "id": "proof:9_no_overflow",
+   "group": "3a-mutant",
+   "pass": true,
+   "detail": {
+    "bundle_changed": true
+   }
+  },
+  {
+   "id": "10_cart_page",
+   "group": "3b",
+   "pass": true,
+   "detail": {
+    "lines": 1,
+    "text": "XYZ\nHome\nShop\nCart\n1\nCart\nEveryday Oxford\nSize M\n$59.00\n\u2212\n1\n+\nRemove\n$59.00\n\nTotal $59.00\n\nView as admin (demo)\nContinue shopping\n\nDemo cart \u2014 items are kept in this browser only. No payment is proces"
+   },
+   "error": null
+  },
+  {
+   "id": "11_quantity_and_remove",
+   "group": "3b",
+   "pass": true,
+   "detail": {
+    "up": true,
+    "down": true,
+    "removed": true
+   },
+   "error": null
+  },
+  {
+   "id": "12_empty_state",
+   "group": "3b",
+   "pass": true,
+   "detail": {},
+   "error": null
+  },
+  {
+   "id": "13_admin_demo",
+   "group": "3b",
+   "pass": true,
+   "detail": {
+    "rows": 1,
+    "text": "XYZ\nHome\nShop\nCart\n1\nAdmin \u2014 cart\n\ndemo, same browser only; a real admin view needs a backend\n\nProduct\tSize\tQty\tPrice\tLine\nEveryday Oxford\tM\t1\t$59.00\t$59.00\n\nTotal $59.00\n\nBack to cart\n\nXYZ\n\nDemo stor"
+   },
+   "error": null
+  },
+  {
+   "id": "proof:10_cart_page",
+   "group": "3b-mutant",
+   "pass": true,
+   "detail": {
+    "bundle_changed": true
+   }
+  },
+  {
+   "id": "proof:11_quantity_and_remove",
+   "group": "3b-mutant",
+   "pass": true,
+   "detail": {
+    "bundle_changed": true
+   }
+  },
+  {
+   "id": "proof:12_empty_state",
+   "group": "3b-mutant",
+   "pass": true,
+   "detail": {
+    "bundle_changed": true
+   }
+  },
+  {
+   "id": "proof:13_admin_demo",
+   "group": "3b-mutant",
+   "pass": true,
+   "detail": {
+    "bundle_changed": true
+   }
+  }
+ ],
+ "repairs": [],
+ "finished_utc": "2026-11-24T16:18:10+00:00"
+}

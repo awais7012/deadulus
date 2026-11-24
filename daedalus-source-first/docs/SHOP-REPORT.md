@@ -225,3 +225,16 @@ Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, show
    web suite **55/55**, `tsc` clean, `vite build` green.
 4. **Not done:** no checkout, no backend, no real authorisation — the admin page says so. **Model calls: none.**
    Nothing pushed; `knowledge.mjs` uncommitted.
+
+---
+
+## STAGE 5 — per-stage logging and viewer (f5d88be)
+
+1. `scripts/ladder-trace-r3.py` builds a **real** trace for the existing R3 shop with no model call: stages
+   `content.assemble` (code), `build` (a real `vite build`, exit 0, log captured
+   verbatim), `checks` (13 behaviour checks + 13 mutant proofs merged from the 3a/3b acceptance JSON), `repairs`
+   (zero, recorded). Each stage carries name, mode, input, output, raw text, tokens (— for code), duration,
+   extraction, build and repairs, per the protocol.
+2. `scripts/ladder-viewer.mjs` writes one self-contained `viewer.html` per run; the R3 viewer was opened.
+3. Evidence: `evidence/ladder-runs/r3-shop/{trace.json,viewer.html}`. Checks 26/26 pass.
+4. **Next:** Stage 6 (content run R3 with the local model). **Model calls: none. Network: none.**

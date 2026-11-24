@@ -68,7 +68,13 @@ Each failure is classified by stage and error type from the traces, not by impre
   `cart|admin-{1280,375}.png` (the two 1280 images opened). Routes: `/store/cart`, `/store/admin/cart`
   (labelled "demo, same browser only"). The 3b checks are defined in the harness and documented in SHOP-REPORT;
   `docs/SHOP-SPEC.md` (Stage 3a's nine) was not edited.
-- Stage 5 per-stage logging and viewer: **NOT STARTED** (protocol for Stage 7 is committed first, see below)
+- Stage 5 per-stage logging and viewer: **DONE** (f5d88be) — a real R3 trace and its viewer.
+  `scripts/ladder-trace-r3.py` writes `evidence/ladder-runs/r3-shop/trace.json` with the four stages
+  (`content.assemble`, `build`, `checks`, `repairs`), each carrying: name, mode (code), input (manifest and
+  protocol hashes, commands, sources), output, raw text (the real vite log), tokens (— for code), duration,
+  extraction result, build result, and its repair attempts (none needed, recorded explicitly). Checks: 13
+  behaviour checks + 13 mutant proofs merged from the 3a/3b acceptance files (26/26 pass).
+  `scripts/ladder-viewer.mjs` renders one self-contained `viewer.html` per run; it was opened.
 - Stage 6 content run (R3): local model writes the content object (brand, headline, intro, 12 products, footer
   tagline), fixed prompt and validation committed first; first verify that the seed reaches Ollama
   (options.seed), because earlier seeds 1-3 gave byte-identical output; if not, use 3 fixed different wordings;

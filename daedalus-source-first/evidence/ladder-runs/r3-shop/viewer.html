@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ladder trace — r3-shop</title><style>
+body{background:#0f1218;color:#e6ecf5;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;padding:22px}
+h1{font-size:20px;margin:0 0 6px}h2{font-size:15px;margin:0 0 8px}h3{font-size:12px;margin:12px 0 4px;color:#9fb3d1}
+.meta{color:#93a1b5;font-size:12px;max-width:100ch}.stage{background:#151a22;border:1px solid #222a36;border-radius:10px;padding:14px;margin:12px 0}
+.badge{font-size:11px;border-radius:5px;padding:1px 7px;margin-left:6px}.badge.model{border:1px solid #5c4a2c;color:#e0a83e}
+.badge.code{border:1px solid #2f5c45;color:#54c08a}.kv{display:flex;gap:16px;flex-wrap:wrap;color:#93a1b5;font-size:12px}
+pre{background:#0b0e13;border:1px solid #1e2531;border-radius:7px;padding:9px;overflow:auto;max-height:320px;font-size:11.5px;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid #222a36;padding:5px;text-align:left;vertical-align:top}
+th{color:#93a1b5}.ok{color:#54c08a}.bad{color:#e2705f}.dim{color:#93a1b5}
+</style></head><body>
+<h1>Ladder trace — r3-shop <span class="badge code">R3</span></h1>
+<p class="meta">task: “Make an e-commerce website for a shirt shop.” · mode: code-assembled ceiling · model: none (code-assembled) ·
+manifest sha256: <code>94f3bf84052af69d</code> · protocol sha256: <code>9a45a547121ada02</code> ·
+started 2026-11-24T16:18:09+00:00</p>
+<section class="stage">
+  <h2>stage-001 · content.assemble <span class="badge code">CODE</span></h2>
+  <div class="kv"><span>tokens: <b>—</b></span><span>duration: <b>0 ms</b></span>
+  <span>extraction: <b>ok</b></span>
+  <span>build: <b>—</b></span></div>
+  <h3>input</h3><pre>{
+ "manifest_sha256": "94f3bf84052af69d3bc80d41a60a33bc939415c3886c13502643b1bf7978a8d5",
+ "fixture": "docs/ladder-image-ids.json"
+}</pre>
+  <h3>output</h3><pre>{
+ "brand": "XYZ",
+ "heading": "Shirts",
+ "products": 12,
+ "imageIds": [
+  "shirts-01",
+  "shirts-02",
+  "shirts-03",
+  "shirts-04",
+  "shirts-05",
+  "shirts-06",
+  "shirts-07",
+  "shirts-08",
+  "shirts-09",
+  "shirts-10",
+  "shirts-11",
+  "shirts-12"
+ ],
+ "source": "docs/ladder-image-ids.json (asset-search)"
+}</pre>
+  
+  <h3>repair attempts (0)</h3><p class="dim">none — the stage did not need a repair</p>
+</section><section class="stage">
+  <h2>stage-002 · build <span class="badge code">CODE</span></h2>
+  <div class="kv"><span>tokens: <b>—</b></span><span>duration: <b>786 ms</b></span>
+  <span>extraction: <b>—</b></span>
+  <span>build: <b>ok (vite)</b></span></div>
+  <h3>input</h3><pre>{
+ "command": "vite build",
+ "cwd": "foundation/web"
+}</pre>
+  <h3>output</h3><pre>{
+ "exit": 0
+}</pre>
+  <h3>raw text (model/log output, verbatim)</h3><pre>✓ 2671 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                0.42 kB │ gzip:   0.29 kB
+dist/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2      8.52 kB
+dist/assets/manrope-greek-wght-normal-DL7QRZyv.woff2           9.44 kB
+dist/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2       14.50 kB
+dist/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2      15.12 kB
+dist/assets/manrope-latin-wght-normal-DHIcAJRg.woff2          24.83 kB
+dist/assets/index-BjFU0i1-.css                               116.08 kB │ gzip:  22.09 kB
+dist/assets/ScrollTrigger-BAMZDGg2.js                         42.86 kB │ gzip:  17.57 kB
+dist/assets/index-CT2WMBcb.js                              1,218.88 kB │ gzip: 380.28 kB
+
+✓ built in 551ms
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mnode_modules/gsap/index.js is dynamically imported by src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx but also statically imported by node_modules/@gsap/react/src/index.js, src/components/blocks/glassy-dashboard/glassy-dashboard.tsx, src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx, dynamic import will not move module into another chunk.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+</pre>
+  <h3>repair attempts (0)</h3><p class="dim">none — the stage did not need a repair</p>
+</section><section class="stage">
+  <h2>stage-003 · checks (13 behaviour checks + 13 mutant proofs) <span class="badge code">CODE</span></h2>
+  <div class="kv"><span>tokens: <b>—</b></span><span>duration: <b>0 ms</b></span>
+  <span>extraction: <b>—</b></span>
+  <span>build: <b>—</b></span></div>
+  <h3>input</h3><pre>{
+ "source": [
+  "evidence/shop-stage3/acceptance.json",
+  "evidence/shop-stage3b/acceptance.json"
+ ]
+}</pre>
+  <h3>output</h3><pre>{
+ "checks": 26,
+ "passed": 26
+}</pre>
+  
+  <h3>repair attempts (0)</h3><p class="dim">none — the stage did not need a repair</p>
+</section><section class="stage">
+  <h2>stage-004 · repairs <span class="badge code">CODE</span></h2>
+  <div class="kv"><span>tokens: <b>—</b></span><span>duration: <b>0 ms</b></span>
+  <span>extraction: <b>—</b></span>
+  <span>build: <b>—</b></span></div>
+  <h3>input</h3><pre>{
+ "policy": "up to 3 attempts with verbatim errors only"
+}</pre>
+  <h3>output</h3><pre>{
+ "attempts": 0
+}</pre>
+  
+  <h3>repair attempts (0)</h3><p class="dim">none — the stage did not need a repair</p>
+</section>
+<section class="stage"><h2>checks</h2><table><thead><tr><th>check</th><th>group</th><th>result</th><th>detail</th></tr></thead>
+<tbody><tr><td>1_navigation</td><td>3a</td>
+  <td class="ok">PASS</td>
+  <td>{"url":"http://127.0.0.1:63144/store/product/shirt-01","nav1":true,"nav2":true}</td></tr><tr><td>2_add_from_grid</td><td>3a</td>
+  <td class="ok">PASS</td>
+  <td>[{"id":"shirt-01","name":"Everyday Oxford","price":59,"size":"M","qty":1}]</td></tr><tr><td>3_add_from_product</td><td>3a</td>
+  <td class="ok">PASS</td>
+  <td>{"cart":[{"id":"shirt-01","name":"Everyday Oxford","price":59,"size":"S","qty":1,"image":"/media/library/shirts-01.webp"}],"badge":"1"}</td></tr><tr><td>4_badge_updates</td><td>3a</td>
+  <td class="ok">PASS</td>
+  <td>{"badge":"2","lines":2}</td></tr><tr><td>5_filter</td><td>3a</td>
+  <td class="ok">PASS</td>
+  <td>{"before":12,"after":2}</td></tr><tr><td>6_search</td><td>3a</td>
+  <td class="ok">PASS</td>
+  <td>{"before":12,"searched":2,"restored":12}</td></tr><tr><td>7_images_load</td><td>3a</td>
+  <td class="ok">PASS</td>
+  <td>{"home":{"imgs":6,"broken":0,"failed":0},"shop":{"imgs":12,"broken":0,"failed":0},"product":{"imgs":2,"broken":0,"failed":0}}</td></tr><tr><td>8_no_console_errors</td><td>3a</td>
+  <td class="ok">PASS</td>
+  <td>{"home":[],"shop":[],"product":[]}</td></tr><tr><td>9_no_overflow</td><td>3a</td>
+  <td class="ok">PASS</td>
+  <td>{"home":{"375":{"overflow":false,"wide":[],"scroll":false},"1280":{"overflow":false,"wide":[],"scroll":false}},"shop":{"375":{"overflow":false,"wide":[],"scroll":false},"1280":{"overflow":false,"wide":[],"scroll":false}},"product":{"375":{"</td></tr><tr><td>proof:1_navigation</td><td>3a-mutant</td>
+  <td class="ok">PASS</td>
+  <td>{"bundle_changed":true}</td></tr><tr><td>proof:2_add_from_grid</td><td>3a-mutant</td>
+  <td class="ok">PASS</td>
+  <td>{"bundle_changed":true}</td></tr><tr><td>proof:3_add_from_product</td><td>3a-mutant</td>
+  <td class="ok">PASS</td>
+  <td>{"bundle_changed":true}</td></tr><tr><td>proof:4_badge_updates</td><td>3a-mutant</td>
+  <td class="ok">PASS</td>
+  <td>{"bundle_changed":true}</td></tr><tr><td>proof:5_filter</td><td>3a-mutant</td>
+  <td class="ok">PASS</td>
+  <td>{"bundle_changed":true}</td></tr><tr><td>proof:6_search</td><td>3a-mutant</td>
+  <td class="ok">PASS</td>
+  <td>{"bundle_changed":true}</td></tr><tr><td>proof:7_images_load</td><td>3a-mutant</td>
+  <td class="ok">PASS</td>
+  <td>{"bundle_changed":false}</td></tr><tr><td>proof:8_no_console_errors</td><td>3a-mutant</td>
+  <td class="ok">PASS</td>
+  <td>{"bundle_changed":true}</td></tr><tr><td>proof:9_no_overflow</td><td>3a-mutant</td>
+  <td class="ok">PASS</td>
+  <td>{"bundle_changed":true}</td></tr><tr><td>10_cart_page</td><td>3b</td>
+  <td class="ok">PASS</td>
+  <td>{"lines":1,"text":"XYZ\nHome\nShop\nCart\n1\nCart\nEveryday Oxford\nSize M\n$59.00\n−\n1\n+\nRemove\n$59.00\n\nTotal $59.00\n\nView as admin (demo)\nContinue shopping\n\nDemo cart — items are kept in this browser only. No payment is proces"</td></tr><tr><td>11_quantity_and_remove</td><td>3b</td>
+  <td class="ok">PASS</td>
+  <td>{"up":true,"down":true,"removed":true}</td></tr><tr><td>12_empty_state</td><td>3b</td>
+  <td class="ok">PASS</td>
+  <td>{}</td></tr><tr><td>13_admin_demo</td><td>3b</td>
+  <td class="ok">PASS</td>
+  <td>{"rows":1,"text":"XYZ\nHome\nShop\nCart\n1\nAdmin — cart\n\ndemo, same browser only; a real admin view needs a backend\n\nProduct\tSize\tQty\tPrice\tLine\nEveryday Oxford\tM\t1\t$59.00\t$59.00\n\nTotal $59.00\n\nBack to cart\n\nXYZ\n\nDemo </td></tr><tr><td>proof:10_cart_page</td><td>3b-mutant</td>
+  <td class="ok">PASS</td>
+  <td>{"bundle_changed":true}</td></tr><tr><td>proof:11_quantity_and_remove</td><td>3b-mutant</td>
+  <td class="ok">PASS</td>
+  <td>{"bundle_changed":true}</td></tr><tr><td>proof:12_empty_state</td><td>3b-mutant</td>
+  <td class="ok">PASS</td>
+  <td>{"bundle_changed":true}</td></tr><tr><td>proof:13_admin_demo</td><td>3b-mutant</td>
+  <td class="ok">PASS</td>
+  <td>{"bundle_changed":true}</td></tr></tbody></table></section>
+</body></html>
