@@ -5,16 +5,17 @@ import { useCart } from "@/lib/cart";
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `text-sm ${isActive ? "font-semibold text-foreground" : "text-muted-foreground"}`;
 
-export function ShopNavbar({ brand }: { brand: string }) {
+export function ShopNavbar({ brand, basePath = "" }: { brand: string; basePath?: string }) {
   const { count } = useCart();
+  const at = (path: string) => `${basePath}${path}`;
   return (
     <header data-shop-navbar="true" className="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-3">
-        <Link to="/" className="text-sm font-semibold uppercase tracking-wide">{brand}</Link>
+        <Link to={at("/")} className="text-sm font-semibold uppercase tracking-wide">{brand}</Link>
         <nav aria-label="Shop" className="flex items-center gap-5">
-          <NavLink to="/" end className={linkClass}>Home</NavLink>
-          <NavLink to="/shop" className={linkClass}>Shop</NavLink>
-          <NavLink to="/cart" className={linkClass}>Cart</NavLink>
+          <NavLink to={at("/")} end className={linkClass}>Home</NavLink>
+          <NavLink to={at("/shop")} className={linkClass}>Shop</NavLink>
+          <NavLink to={at("/cart")} className={linkClass}>Cart</NavLink>
           <span data-cart-count="true" aria-label={`${count} items in cart`}
                 className="inline-flex min-w-6 items-center justify-center rounded-full border border-border px-2 py-0.5 text-xs font-medium">
             {count}

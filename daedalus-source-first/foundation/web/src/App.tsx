@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes } from "react-router-dom";
+import { ShopRoutes } from "@/pages/shop/ShopRoutes";
 import Generated from "@/components/generated/Generated";
 import RestaurantGenerated from "@/components/generated/RestaurantGenerated";
 import ShopGenerated from "@/components/generated/ShopGenerated";
@@ -96,6 +97,7 @@ function AppShell() {
           <Route path="/login" element={<Login />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<p className="text-muted-foreground">Page not found.</p>} />
+                  <Route path="/store/*" element={<ShopRoutes />} />
         </Routes>
       </main>
       <footer className="border-t py-6 text-center text-xs text-muted-foreground">
