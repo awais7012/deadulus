@@ -36,7 +36,8 @@ def content_of_run(run_dir):
         if i < len(ids): p["assetId"] = ids[i]
     rows = [{"id": 700 + i, "name": p["name"], "description": p["copy"], "price": p["price"],
              "currency": "USD", "category": "apparel",
-             "imageUrl": f"/media/library/{p['assetId']}.webp", "image_url": f"/media/library/{p['assetId']}.webp"}
+             "imageUrl": f"/media/library/{p['assetId']}{ROOT.joinpath(p5.ASSETS[p['assetId']]['card']).suffix}",
+             "image_url": f"/media/library/{p['assetId']}{ROOT.joinpath(p5.ASSETS[p['assetId']]['card']).suffix}"}
             for i, p in enumerate(content["products"])]
     return content, rows
 
@@ -68,7 +69,14 @@ def build(kind, content, base):
         final = OUTROOT / base.strip("/")
         if final.exists(): shutil.rmtree(final)
         shutil.copytree(dest / "dist", final)
-        print(f"  built {base} -> {final}")
+        # Criterion (h): the built app never contained the library, so /media/library/* was always a 404.
+        media = final / "media/library"; media.mkdir(parents=True, exist_ok=True)
+        for product in content.get("products", []):
+            aid = product.get("assetId")
+            if not aid: continue
+            card = ROOT / p5.ASSETS[aid]["card"]
+            if card.exists(): shutil.copyfile(card, media / f"{aid}{card.suffix}")
+        print(f"  built {base} -> {final}  (+{len(list(media.iterdir()))} media files)")
         return final
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -111,7 +119,8 @@ def main():
         content, audit = p5.content_for(kind)
         rows = [{"id": 900 + i, "name": p["name"], "description": p["copy"], "price": p["price"],
                  "currency": "USD", "category": "apparel",
-                 "imageUrl": f"/media/library/{p['assetId']}.webp", "image_url": f"/media/library/{p['assetId']}.webp"}
+                 "imageUrl": f"/media/library/{p['assetId']}{ROOT.joinpath(p5.ASSETS[p['assetId']]['card']).suffix}",
+                     "image_url": f"/media/library/{p['assetId']}{ROOT.joinpath(p5.ASSETS[p['assetId']]['card']).suffix}"}
                 for i, p in enumerate(content["products"])]
         pages[tag] = (kind, content, rows)
     # Part 6 runs get /p1../p6 in a fixed-seed shuffle; the two Part 5 r2 pages keep /r-a and /r-b.
@@ -125,7 +134,9 @@ def main():
     for key, path in paths.items():
         kind, content, rows = pages[key]
         dist = build(kind, content, path)
-        if dist: apps[path] = {"dist": dist, "rows": rows}
+        if dist:
+            rows = [{**r, "imageUrl": path + r["imageUrl"], "image_url": path + r["image_url"]} for r in rows]
+            apps[path] = {"dist": dist, "rows": rows}
     if "--prep" in sys.argv:
         print("prep done:", sorted(apps)); return
     Handler.apps = apps
