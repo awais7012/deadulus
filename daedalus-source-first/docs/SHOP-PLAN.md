@@ -109,6 +109,9 @@ Each failure is classified by stage and error type from the traces, not by impre
   R0 536 bytes (~134 tokens) · R2 9145 (~2286) · R1 10642 (~2660) — all **FITS**, headroom 3962 / 1810 / 1436 tokens, so nothing is truncated. No-model stub dry runs
   wrote `evidence/ladder-runs/dry-{R0,R2,R1}/` (trace.json + viewer.html); each built in 1 attempt with the same 12
   checks and no tamper. `tests/test_ladder_stub_no_network.py` covers **R0, R2 and R1**: PASS, 0 network violations.
+  The guard rails were themselves tested: a deliberately wrong pinned hash for the manifest and for the
+  knowledge file makes the runner refuse to start, and an oversized prompt trips the num_ctx gate instead of
+  being truncated.
 - Stage 7d — 45-minute cap amendment, then the 12 runs: **NOT STARTED.** Evidence required: a **dated amendment to
   `docs/LADDER-PROTOCOL.md`** (committed **before any run**, with the protocol re-hashed) adding a per-run
   wall-clock cap of **45 minutes**, a run over the cap marked **TIMEOUT** and classified by the stage it reached;

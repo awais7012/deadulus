@@ -375,3 +375,8 @@ No-model stub dry runs: `evidence/ladder-runs/dry-R0/`, `dry-R2/`, `dry-R1/`, ea
 each built in 1 attempt, ran all 12 checks (C01/C02/C10/C11/C12 PASS; the shop-only checks NOT_FOUND for the stub),
 tamper none, classification empty. `tests/test_ladder_stub_no_network.py` loops over all three rungs and fails on any
 connection to port 11434 or a non-localhost host: **PASS, 0 violations**. No real model call was made.
+
+Verification of the guard rails themselves (no model): with the committed files the manifest hash verifies; with a
+deliberately wrong pinned hash for the manifest and for `ladder-knowledge.json` the runner **refuses to start**
+(`SystemExit: REFUSING TO RUN ... sha256 ... != committed ...`); and with an oversized prompt the num_ctx gate stops
+the run instead of truncating. Code commit `a96aa42`, docs commit `88cdf96`.
