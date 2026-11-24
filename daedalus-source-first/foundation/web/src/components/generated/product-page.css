@@ -1,20 +1,13 @@
 /* Controller-owned presentation overrides for the inventory-unknown binding.
-   The catalogue has no size or inventory columns, so the hero's derived status line ("Sold out in this
-   colour") and its disabled CTA label would assert a stock state we cannot confirm. Both are hidden
-   with `visibility` (layout preserved, so the component's geometry is untouched) and the CTA's visible
-   and accessible label is replaced. The component source is never modified: this uses the public
-   `className` prop plus a scoped stylesheet. */
+   The catalogue has no stock column, so the component's derived stock line would assert a state we cannot
+   confirm; it stays hidden (layout preserved). Stage 1 wired the CTA to the frozen cart primitive, so the
+   CTA is no longer hidden or relabelled: it shows the component's own ADD TO CART and adds to the demo cart.
+   The component source is never modified. */
 .snp-inventory-unknown .snp-stock {
   visibility: hidden;
 }
-.snp-inventory-unknown .snp-cta-idle {
-  visibility: hidden;
-}
-.snp-inventory-unknown .snp-cta::after {
-  grid-area: 1 / 1;
-  content: "UNAVAILABLE";
-  font-weight: 600;
-  font-size: max(12px, 1.15cqw);   /* floor raised: 10.88px text was the page minimum */
-  letter-spacing: 0.02em;
-  white-space: nowrap;
+
+.snp-inventory-unknown .snp-cta {
+  /* Part 1.3 floor: the CTA label must stay >= 12px (measured 10.88px before). Label is the component's own. */
+  font-size: max(12px, 1.25cqw);
 }

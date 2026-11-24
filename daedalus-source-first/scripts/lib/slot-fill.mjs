@@ -117,7 +117,8 @@ export function fill(root, schema, content, library = loadLibrary(root)) {
       src: s.servedPath ?? null,
       swatch: ["#a8a29e", "#c2703f", "#6b7280", "#7c8ea4"][i % 4],
     })),
-    sizes: [],
+    // `sizes` is a declared content slot; when the content object has no sizes we pass none (no claim).
+    sizes: Array.isArray(content.sizes) ? content.sizes.filter((v) => typeof v === "string" && v.trim()).map((label) => ({ label })) : [],
     price: content.products[0].price,
     currency: content.currency ?? "$",
     height: "100svh",

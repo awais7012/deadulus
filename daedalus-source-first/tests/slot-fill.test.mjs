@@ -153,6 +153,16 @@ test("9. every schema path shares one base (repo-relative)", () => {
   for (const entry of Object.values(SCHEMA.templateFiles)) assert.ok(entry.path.startsWith("foundation/web/"), entry.path);
 });
 
+test("10. sizes are a slot: supplied sizes reach the props, absent sizes pass none", () => {
+  const root = tempRoot();
+  try {
+    const withSizes = fill(root, SCHEMA, { ...SHIRT, sizes: ["S", "M", "L"] }, LIB);
+    assert.deepEqual(withSizes.props.sizes, [{ label: "S" }, { label: "M" }, { label: "L" }]);
+    const without = fill(root, SCHEMA, SHIRT, LIB);
+    assert.deepEqual(without.props.sizes, []);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
 test("7. two full passes, zero flips", () => {
   const once = [];
   for (let pass = 0; pass < 2; pass++) {

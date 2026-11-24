@@ -9,6 +9,7 @@ import {
 } from "@/components/blocks/sneaker-product-hero/adapter";
 import { content as authored, ProductStory } from "@/components/generated/ProductContent";
 import { reviewCopy, reviewDetails } from "@/lib/customer-copy";
+import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
@@ -31,9 +32,13 @@ export function GeneratedProductPage() {
   const [error, setError] = useState<string | null>(null);
   const [cartEvents, setCartEvents] = useState<string[]>([]);
 
-  const onAddToCart = useCallback((info: { variant: { name: string }; size: string; price: number }) => {
+  const cart = useCart();
+  const onAddToCart = useCallback((info: { variant: { name: string; src?: string }; size: string; price: number }) => {
+    // Wired to the frozen cart primitive: this is a demo cart in localStorage, not a purchase.
+    cart.add({ id: info.variant.name, name: info.variant.name, price: info.price,
+               size: info.size || undefined, image: info.variant.src });
     setCartEvents((previous) => [...previous, `${info.variant.name} · ${info.size || "no size"} · ${info.price}`]);
-  }, []);
+  }, [cart]);
 
   const load = useCallback(async () => {
     setPhase("loading");
@@ -142,7 +147,7 @@ export function GeneratedProductPage() {
       <footer className="border-t border-border bg-background">
         <div className="mx-auto w-full max-w-6xl space-y-2 px-6 py-8 text-sm text-muted-foreground">
           {note.text && <p data-generated-note="true" className="font-medium text-foreground">{note.text}</p>}
-          <p data-purchase-note="true">Online purchase isn’t available yet.</p>
+          <p data-purchase-note="true">Demo cart: items are kept in this browser only. No payment is processed.</p>
           <p data-withheld-note="true">
             Availability, pricing and colourways come from our catalogue; sizes and stock are not shown.
           </p>
