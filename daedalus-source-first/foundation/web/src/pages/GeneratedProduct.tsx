@@ -1,6 +1,6 @@
 // Controller-authored product page. The controller owns this file, the route, the data binding and the
 // mount of the verified Sneaker Product Hero; the model authors only @/components/generated/ProductContent.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import SneakerProductHero from "@/components/blocks/sneaker-product-hero/sneaker-product-hero";
 import {
   SNEAKER_UNSUPPORTED,
@@ -33,9 +33,13 @@ export function GeneratedProductPage() {
   const [cartEvents, setCartEvents] = useState<string[]>([]);
 
   const cart = useCart();
+  const resultRef = useRef<SneakerResult | null>(null);
   const onAddToCart = useCallback((info: { variant: { name: string; src?: string }; size: string; price: number }) => {
     // Wired to the frozen cart primitive: this is a demo cart in localStorage, not a purchase.
-    cart.add({ id: info.variant.name, name: info.variant.name, price: info.price,
+    const row = (resultRef.current && "source" in resultRef.current ? resultRef.current.source.rows : [])
+      .find((r) => r.name === info.variant.name);
+    // The cart key is the catalogue row id, not the display name.
+    cart.add({ id: String(row?.id ?? info.variant.name), name: info.variant.name, price: info.price,
                size: info.size || undefined, image: info.variant.src });
     setCartEvents((previous) => [...previous, `${info.variant.name} · ${info.size || "no size"} · ${info.price}`]);
   }, [cart]);
@@ -51,6 +55,7 @@ export function GeneratedProductPage() {
       }
       const chosen = toSneakerHeroFromCatalogue(products, { onAddToCart });
       setResult(chosen);
+      resultRef.current = chosen;
       setPhase(chosen.compatible ? "ready" : "incompatible");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "The catalogue is unavailable");
@@ -103,7 +108,7 @@ export function GeneratedProductPage() {
   }
 
   return (
-    <div data-state="ready" data-generated="product">
+    <div data-state="ready" data-generated="product" className="shop-surface">
       <header className="border-b border-border bg-background">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
           <span className="text-sm font-semibold tracking-wide uppercase">{brand.text || "Studio"}</span>
@@ -128,6 +133,10 @@ export function GeneratedProductPage() {
           </p>
         )}
         <SneakerProductHero {...result.props} className="snp-inventory-unknown" />
+        <p data-asset-treatment="framed-photo" className="mx-auto w-full max-w-6xl px-6 pt-3 text-xs text-muted-foreground">
+          Framed product photograph. The asset library has no transparent cut-out, so the hero shows a framed
+          photo rather than the template's floating cut-out.
+        </p>
       </section>
 
       <ProductStory />

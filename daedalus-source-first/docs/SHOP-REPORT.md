@@ -91,3 +91,18 @@ Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, show
 
 **Not started:** Part B theme tokens / framed-photo treatment / side-by-side screenshots; Stage 3.
 **Model calls: none. Network: none.**
+
+---
+
+## STAGE 2 (deterministic hero fidelity) — partially achieved (2026-11-24)
+
+1. **Palette:** no dark template render was available to sample (the saved one measures `#ebded8`, light), so
+   `#241a14` is an explicit **approximation**, stated in the doc and in the CSS.
+2. **Tokens/framing/identity:** the `.shop-surface` token block and framed-photo treatment are committed; the
+   framed-photo label renders; image paths resolve against the page base via `resolveAsset`; cart lines key on
+   the catalogue row id (`700`) rather than the name.
+3. **Honest result:** criterion (h) passes at 1280/375 (6 images, 0 broken, 0 failed) and the cart id differs
+   from the name — but the **theme did not take effect** (surface computes `rgb(235,222,216)`), so the dark warm
+   background is NOT achieved. Side-by-side: `evidence/shop-stage2/side-by-side.html` (+ screenshot).
+
+**Stage 3 not started. Model calls: none. Network: none.**

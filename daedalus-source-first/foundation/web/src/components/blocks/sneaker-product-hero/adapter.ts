@@ -7,6 +7,7 @@
 //     schema, so colourways are separate rows, sizes/stock/ratings/reviews stay unsupported and the
 //     add-to-cart callback is local-only (no cart table).
 import type { Product } from "@/lib/contracts/products";
+import { resolveAsset } from "@/lib/asset-url";
 import { isTestDataCategory } from "@/lib/catalogue-provenance";
 import type { SneakerProductHeroProps, SneakerSize, SneakerVariant } from "./sneaker-product-hero";
 
@@ -106,7 +107,7 @@ function variantOf(product: Product, index: number, options: SneakerBindOptions)
   return {
     name: product.name,
     swatch: index === 0 ? options.swatch ?? PALETTE[0] : PALETTE[index % PALETTE.length],
-    src: product.imageUrl ?? (index === 0 ? options.imageFallback ?? NEUTRAL_SHOE : NEUTRAL_SHOE_ALT),
+    src: resolveAsset(product.imageUrl, (import.meta as ImportMeta & { env?: { BASE_URL?: string } }).env?.BASE_URL ?? "/") ?? (index === 0 ? options.imageFallback ?? NEUTRAL_SHOE : NEUTRAL_SHOE_ALT),
   };
 }
 

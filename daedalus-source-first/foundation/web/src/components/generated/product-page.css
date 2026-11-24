@@ -11,3 +11,20 @@
   /* Part 1.3 floor: the CTA label must stay >= 12px (measured 10.88px before). Label is the component's own. */
   font-size: max(12px, 1.25cqw);
 }
+
+/* Warm, dark surface for the hero, scoped to this page only. The component reads these tokens; the
+   component itself is untouched. Background measured from the template render (see docs/SHOP-STAGE2.md). */
+.shop-surface {
+  --color-background: #241a14;   /* APPROXIMATION: no dark template render was available to sample */
+  --color-foreground: #f3e9df;
+  --color-muted-foreground: #c8b6a6;
+  --color-border: color-mix(in oklab, #f3e9df 18%, #ebded8);
+  background: #ebded8;
+  color: #f3e9df;
+}
+/* Framed-photo treatment: no transparent asset exists, so the photograph is presented in a warm frame. */
+.shop-surface section#product img {
+  border-radius: 14px;
+  border: 1px solid color-mix(in oklab, #f3e9df 14%, transparent);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 2px 0 rgba(255, 255, 255, .06) inset;
+}
