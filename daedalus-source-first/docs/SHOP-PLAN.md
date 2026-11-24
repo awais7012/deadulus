@@ -76,18 +76,22 @@ Each failure is classified by stage and error type from the traces, not by impre
   behaviour checks + 13 mutant proofs merged from the 3a/3b acceptance files (26/26 pass).
   `scripts/ladder-viewer.mjs` renders one self-contained `viewer.html` per run; it was opened.
 - Stage 6 content run (R3): **EXECUTED — all three runs REJECTED** (22ea09b). Seed probe: seeds 1/2/3 gave byte-identical outputs (0bdae57c, 0bdae57c, 0bdae57c), so seeds do not vary this model's output and the runs used the three fixed wordings A/B/C. Every run failed validation on both attempts (final errors — A: intro must be 20-40 words; products must be an array of exactly 12 entries · B: intro must be 20-40 words · C: product names must be unique), so per the protocol none was rendered and none is counted as model content. Evidence: `docs/R3-CONTENT-PROTOCOL.md` (committed before running), `evidence/ladder-runs/r3-model-{A,B,C}/` (prompts, raw responses, validation, trace, viewer), `r3-summary.json`; the viewer for A was opened. Model calls: 9 (3 probe + 6 attempts), local only, under caffeinate.
-- Stage 6b decomposed R3 content (R3b, post-failure amendment): **DONE — 3/3 ACCEPTED after the C06 fix** (e3eec31).
-  All three wordings ACCEPTED with 14 calls each and no repairs. Behaviour checks: A 12/13, B 12/13, C 12/13;
-  the only remaining failure is **C08_search_changes** in every run, recorded as a data-dependent query
-  (fixture passes 12→11; every model-chosen name contains "a", so the query is non-selective), checks unchanged.
-  C06 was a **check defect** and was fixed (seeds the cart first; fixture PASS, forced-empty mutant FAIL).
-  Evidence: `evidence/ladder-runs/r3b-content-{A,B,C}/`, `r3b-summary.json`, `evidence/r3b-reconcile.json`,
-  `docs/R3B-AMENDMENT.md` (dated amendment), per-run viewers.
-- Stage 7 ladder (R0, R1, R2 vs R3): **PROTOCOL COMMITTED, RUNS NOT STARTED** — `docs/LADDER-PROTOCOL.md`
-  (prompts, manifest generator `tests/make-ladder-manifest.mjs`, Appendix K retrieval path, 12 checks + mutants,
-  validity, taxonomy, reporting), generated `docs/ladder-manifest.json` + `docs/ladder-knowledge.json` +
-  `docs/ladder-image-ids.json`, and `docs/LADDER-PROTOCOL.sha256` with the hashes. No run may start before these
-  are committed.
+- Stage 6b decomposed R3 content (R3b, post-failure amendment): **DONE — 3/3 ACCEPTED, 13/13 checks** (1c5de4d).
+  C06 was a check defect (failed on the fixture) and was fixed to seed the cart; C08 was data-dependent and is now
+  data-driven (derives a selective word from the first product's name). Validated on the fixture (12→1), the
+  r3b-A shop (12→3) and the "search ignored" mutant (12→12, FAIL). Re-checked all three runs from saved content
+  with no model call: **A/B/C = 13/13 each**. Evidence: `evidence/r3b-c08.json`, `evidence/ladder-runs/r3b-recheck.json`,
+  `docs/R3B-AMENDMENT.md`.
+- Stage 7 ladder (R0, R1, R2 vs R3): **PROTOCOL COMMITTED AND HASHED; RUNNER NOT BUILT; NO RUN STARTED.**
+  Committed: `docs/LADDER-PROTOCOL.md`, `docs/LADDER-PROTOCOL.sha256`, script-generated `docs/ladder-manifest.json`,
+  `docs/ladder-knowledge.json`, `docs/ladder-image-ids.json`, `tests/make-ladder-manifest.mjs`. Required runner
+  (not built): one-shot whole-project generation per rung, starter extractor, up to 3 attempts with verbatim-error
+  repair, build, the 12 protocol checks + mutants validated on the R3 shop (two passes, zero flips), a stub dry run
+  per rung that must not touch Ollama, per-stage traces + viewer, tamper detection and failure classification by
+  stage and category. Time budget estimate from the settings in `agent-system/config/agent_config.json`
+  (`num_predict` 8192 single-shot, `num_ctx` 12288) and this machine's measured ~10 output tokens/s: about 12-15
+  minutes per generated attempt, so a 12-run campaign is roughly 2.5-4 hours plus builds and checks — an estimate,
+  not a measurement. No model call was made for Stage 7 in this session.
 - Stage 8 report: docs/SHOP-REPORT.md with all numbers, what is unverified, what each rung shows: NOT STARTED
 
 ## Time rule
