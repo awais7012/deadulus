@@ -7,8 +7,8 @@ Date 2026-11-24 · branch `feature/shirt-slot-test`.
 | stage | status | notes |
 | --- | --- | --- |
 | 0 evidence | **DONE** | `docs/SHOP-STAGE0.md` — nine differences, each with file:line and a VERIFIED/HYPOTHESIS mark, plus the per-stage trace table for one run |
-| 1 cart primitive | **NOT STARTED** | blocked by budget, not by a technical blocker |
-| 2 hero fidelity | **NOT STARTED** | Stage 0 shows the blocker in advance: **no transparent shirt asset exists** (all 12 are opaque JPEG-derived WebP), so the template's floating cut-out cannot be reproduced without new artwork |
+| 1 cart primitive | **DONE** | `lib/cart-core.ts` + `CartProvider/useCart`, 7 unit tests, CTA wired to the cart, CTA no longer hidden/relabelled, `sizes` is a content slot. Committed `de840f5`. |
+| 2 hero fidelity | **NOT STARTED** | budget; and Stage 0's blocker stands: **no transparent shirt asset exists**, so the floating cut-out cannot be reproduced without new artwork |
 | 3 pages | **NOT STARTED** | no Home/Shop/Product/Cart routes were built; the app still serves one page |
 | 4 acceptance spec | **NOT STARTED** | |
 | 5 per-stage logging/viewer | **NOT STARTED** | the existing `timeline.html` + `events.jsonl` cover the pipeline stages (Stage 0 table shows where) but no viewer was added |
@@ -35,3 +35,21 @@ unvalidated test in the tree. The next stage (1) is independent and can start fr
 - whether Stage 2 can approach the template without new cut-out artwork (Stage 0 says it cannot).
 
 **Model calls this run: none.** No network beyond localhost. Nothing pushed; `knowledge.mjs` uncommitted.
+
+---
+
+## STAGE 1 STATUS (2026-11-24, commit `de840f5`)
+
+1. Cart primitive added and green: `cart-core.ts` + `CartProvider/useCart` + `createCartApi`, key
+   `daedalus.shirt-shop.cart.v1`, corrupt/denied storage tolerated; **vitest 27/27, slot tests 10/10,
+   `tsc` exit 0**.
+2. The hero's CTA is no longer hidden or relabelled (the "UNAVAILABLE" rule is removed) and its callback
+   calls `cart.add(...)`; the unsupported stock line stays hidden and the footer now says the cart is
+   demo/local. `sizes` is a declared content slot and the filler maps supplied sizes into `props.sizes`.
+3. **Where I stopped:** after Stage 1. Stages 2, 3 and 4 are not started; nothing partial exists for them.
+   Deviations to record: the cart tests were written together with the module (no failing-first capture), the
+   slot test 10 likewise, the provider is covered only by `tsc` and a source-level page test (jsdom is not
+   installed and cannot be fetched offline), and the wired CTA has **not been rendered** — no rebuild or
+   screenshot was taken in this stage.
+
+**Model calls: none. Network beyond localhost: none. Nothing pushed.**
