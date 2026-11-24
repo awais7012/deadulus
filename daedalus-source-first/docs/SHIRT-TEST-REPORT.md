@@ -480,3 +480,63 @@ Identity, diagnostics, silhouettes, `tsc` and `vite` results for r2 are in `docs
 - no `1.2.0` release is needed for this symptom; the runtime/release adapter divergence remains open.
 
 **Model calls: none. Part 6 not started.**
+
+---
+
+# SEVENTH SESSION — Part 6 (narrow): can the local 7B produce the slot content? (2026-11-24)
+
+**Local Ollama only (`qwen2.5-coder:7b`, pin 0.40.15). No OpenRouter, no external network, no spend.**
+Model calls happened **only in Step 2**. Nothing pushed; `knowledge.mjs` still uncommitted.
+
+## Scope statement (required)
+
+This tests **only** whether the model can emit the content object the filler accepts (brand, headline, intro,
+3 products with name/price/copy). It is **not** a test of the 7B building a website: templates, slots, assets,
+JSX, build and rendering are code. Assets were chosen by `asset-search`, never by the model.
+
+## Per-run table (6 runs, seeds 1-3, written once)
+
+| run | label | attempts | tokens | seconds | identity | tsc/vite | shirt / non-shirt | diagnostics | (g) | shots |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| shirt-seed1 | **ACCEPTED** | 1 | 158 | 20.7 | True | 0/0 | 3 / 0 | 0 | PASS | 2 |
+| shirt-seed2 | **ACCEPTED** | 1 | 158 | 13.2 | True | 0/0 | 3 / 0 | 0 | PASS | 2 |
+| shirt-seed3 | **ACCEPTED** | 1 | 158 | 13.3 | True | 0/0 | 3 / 0 | 0 | PASS | 2 |
+| sneaker-seed1 | **ACCEPTED** | 1 | 144 | 13.5 | True | 0/0 | 0 / 3 | 0 | PASS | 2 |
+| sneaker-seed2 | **ACCEPTED** | 1 | 144 | 12.2 | True | 0/0 | 0 / 3 | 0 | PASS | 2 |
+| sneaker-seed3 | **ACCEPTED** | 1 | 144 | 12.1 | True | 0/0 | 0 / 3 | 0 | PASS | 2 |
+
+All six were **ACCEPTED on attempt 1** — no repair attempt was needed, so the two-attempt policy was never
+exercised. Runs are stored under `evidence/part6-runs/<request>-seed<N>/` (prompt, response, validation,
+run.json) and were not overwritten.
+
+## What the model wrote versus what code produced
+
+For `shirt-seed1` the model's accepted fields that reached the page:
+
+- brand: Shirt Haven
+- headline: Elevate Your Style
+- intro: Discover unique, handcrafted shirts that add a touch of elegance to your wardrobe.
+- product 1: Elegance Silk — 49.0 — Soft, luxurious silk for a touch of sophistication.
+- product 2: Urban Canvas — 39.0 — Stylish, durable canvas for everyday wear.
+- product 3: Vintage Flannel — 29.0 — Timeless flannel for a classic look.
+
+Produced by **code**, not the model: the domain/eyebrow/note/story/heading mapping into the slot content
+object, the asset ids (`shirts-01…03` by `asset-search`), the props handed to the hero, the template files,
+the build and every screenshot. The model wrote **text fields only** — about 160 output tokens per run.
+
+## Screenshots for blind scoring
+
+12 files under `evidence/part6-shots/`, named by a hash of the run id so neither the request nor the brand is
+visible. The mapping is `evidence/part6-shots/MAPPING.json`; **open it only after scoring**. I did not score
+visual quality.
+
+## What is verified / unverified
+
+Verified: all six content objects were schema-valid first time; each accepted run filled, typechecked
+(`tsc` 0), built (`vite` 0), and rendered with **identity TRUE**, **0 diagnostics**, **0 silhouettes**, and
+criterion **(g) PASS**; photo categories were correct per request (shirt 3/0, sneaker 0/3).
+Unverified: criterion (d) — still not measured (stub data path); whether the content would be judged *good*
+by a person (that is the blind scoring); and nothing here speaks to the 7B writing JSX.
+
+Exploratory, n = 3 per request, single condition, no tuning afterwards, no inferential claims.
+

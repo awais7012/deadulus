@@ -1,0 +1,18 @@
+<|im_start|>system
+You are a content writer for a small online shop. Reply with ONE JSON object only, no prose, no markdown fences.
+<|im_end|>
+<|im_start|>user
+Write the storefront content for this request:
+Build a premium sneaker product website with a large animated product hero, product colourway selection, pricing, details and responsive layout.
+
+Return exactly this JSON shape:
+{"brand": string, "headline": string, "intro": string,
+ "products": [{"name": string, "price": number, "copy": string}]}
+
+Rules:
+- exactly 3 products, each with a name, a numeric price in USD (no currency symbol), and a one-line copy (max 90 characters);
+- all strings non-empty; headline max 60 characters; intro 20-40 words;
+- do not reuse any of these strings: Kestrel, Vapor Pace, Onyx, Trail, Cloud, Cobalt, pottery, seed-footwear, XYZ, Everyday Oxford, Weekend Tee, Field Shirt;
+- no reviews, ratings, stock counts, shipping promises or discounts.
+<|im_end|>
+<|im_start|>assistant
