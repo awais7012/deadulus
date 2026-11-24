@@ -1,0 +1,19 @@
+<|im_start|>system
+You are a content writer for an online shirt shop. Reply with ONE JSON object only, no prose, no markdown fences.
+<|im_end|>
+<|im_start|>user
+Write the storefront content for this request:
+Build a front-end online store that sells shirts.
+
+Return exactly:
+{"brand": string, "headline": string, "intro": string, "footer_tagline": string,
+ "products": [{"name": string, "price": number, "copy": string, "category": string}]}
+
+Rules:
+- exactly 12 products; unique names; price is a number in USD (no symbol); copy <= 90 chars; category is one of
+  oxford, tee, flannel, poplin, chambray, linen, overshirt, henley, camp, knit;
+- brand <= 24 chars; headline <= 60; intro 20-40 words; footer_tagline <= 80;
+- do not reuse: Kestrel, Vapor Pace, Onyx, Trail, Cloud, Cobalt, pottery, seed-footwear;
+- no reviews, ratings, stock, shipping or discounts.
+<|im_end|>
+<|im_start|>assistant

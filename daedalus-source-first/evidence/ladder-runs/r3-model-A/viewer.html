@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ladder trace — r3-model-A</title><style>
+body{background:#0f1218;color:#e6ecf5;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;padding:22px}
+h1{font-size:20px;margin:0 0 6px}h2{font-size:15px;margin:0 0 8px}h3{font-size:12px;margin:12px 0 4px;color:#9fb3d1}
+.meta{color:#93a1b5;font-size:12px;max-width:100ch}.stage{background:#151a22;border:1px solid #222a36;border-radius:10px;padding:14px;margin:12px 0}
+.badge{font-size:11px;border-radius:5px;padding:1px 7px;margin-left:6px}.badge.model{border:1px solid #5c4a2c;color:#e0a83e}
+.badge.code{border:1px solid #2f5c45;color:#54c08a}.kv{display:flex;gap:16px;flex-wrap:wrap;color:#93a1b5;font-size:12px}
+pre{background:#0b0e13;border:1px solid #1e2531;border-radius:7px;padding:9px;overflow:auto;max-height:320px;font-size:11.5px;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid #222a36;padding:5px;text-align:left;vertical-align:top}
+th{color:#93a1b5}.ok{color:#54c08a}.bad{color:#e2705f}.dim{color:#93a1b5}
+</style></head><body>
+<h1>Ladder trace — r3-model-A <span class="badge code">R3</span></h1>
+<p class="meta">task: “Make an e-commerce website for a shirt shop.” · mode: model content · model: qwen2.5-coder:7b ·
+manifest sha256: <code>94f3bf84052af69d</code> · protocol sha256: <code></code> ·
+started 2026-11-24T16:26:33+00:00</p>
+<section class="stage">
+  <h2>stage-001 · content.model (attempt 1) <span class="badge model">MODEL</span></h2>
+  <div class="kv"><span>tokens: <b>472</b></span><span>duration: <b>39100 ms</b></span>
+  <span>extraction: <b>failed</b></span>
+  <span>build: <b>—</b></span></div>
+  <h3>input</h3><pre>{
+ "prompt_sha256": "20d2068696bedd74",
+ "seed": 1,
+ "manifest_sha256": "94f3bf84052af69d"
+}</pre>
+  <h3>output</h3><pre>{
+ "valid": false,
+ "error": "intro must be 20-40 words; products must be an array of exactly 12 entries"
+}</pre>
+  <h3>raw text (model/log output, verbatim)</h3><pre>{
+  "brand": "Shirt Haven",
+  "headline": "Elevate Your Style with Our Unique Shirts",
+  "intro": "Discover a wide range of stylish and comfortable shirts for men and women.",
+  "footer_tagline": "Shop with confidence, buy with style.",
+  "products": [
+    {"name": "Urban Canvas", "price": 29, "copy": "Urban-inspired, casual wear.", "category": "tee"},
+    {"name": "Voyager Flannel", "price": 49, "copy": "Cozy and stylish, perfect for cooler days.", "category": "flannel"},
+    {"name": "Eagle Poplin", "price": 39, "copy": "Elegant and lightweight, ideal for summer.", "category": "poplin"},
+    {"name": "Maverick Chambray", "price": 59, "copy": "Rugged and stylish, for the adventurous soul.", "category": "chambray"},
+    {"name": "Seaside Linen", "price": 44, "copy": "Light and breathable, perfect for the beach.", "category": "linen"},
+    {"name": "Ranger Overshirt", "price": 69, "copy": "Versatile and durable, for outdoor activities.", "category": "overshirt"},
+    {"name": "Breeze Henley", "price": 34, "copy": "Cool and stylish, with a relaxed fit.", "category": "henley"},
+    {"name": "Mountain Camp", "price": 24, "copy": "Sturdy and practical, for camping trips.", "category": "camp"},
+    {"name": "Ocean Knit", "price": 39, "copy": "Soft and warm, perfect for the cold season.", "category": "knit"},
+    {"name": "Urban Canvas", "price": 29, "copy": "Urban-inspired, casual wear.", "category": "tee"},
+    {"name": "Voyager Flannel", "price": 49, "copy": "Cozy and stylish, perfect for cooler days.", "category": "flannel"}
+  ]
+}</pre>
+  <h3>repair attempts (0)</h3><p class="dim">none — the stage did not need a repair</p>
+</section><section class="stage">
+  <h2>stage-002 · content.model (attempt 2) <span class="badge model">MODEL</span></h2>
+  <div class="kv"><span>tokens: <b>482</b></span><span>duration: <b>40500 ms</b></span>
+  <span>extraction: <b>failed</b></span>
+  <span>build: <b>—</b></span></div>
+  <h3>input</h3><pre>{
+ "prompt_sha256": "8ae5df1c13424f48",
+ "seed": 1,
+ "manifest_sha256": "94f3bf84052af69d"
+}</pre>
+  <h3>output</h3><pre>{
+ "valid": false,
+ "error": "intro must be 20-40 words; products must be an array of exactly 12 entries"
+}</pre>
+  <h3>raw text (model/log output, verbatim)</h3><pre>{
+  "brand": "Shirt Haven",
+  "headline": "Elevate Your Style with Our Unique Shirts",
+  "intro": "Discover a wide range of stylish and comfortable shirts for men and women.",
+  "footer_tagline": "Shop with Confidence, Style with Comfort",
+  "products": [
+    {"name": "Urban Canvas", "price": 29, "copy": "Casual and chic, made for the city.", "category": "tee"},
+    {"name": "Voyager Flannel", "price": 49, "copy": "Cozy and stylish, perfect for cooler days.", "category": "flannel"},
+    {"name": "Eagle Poplin", "price": 39, "copy": "Elegant and breathable, for a touch of class.", "category": "poplin"},
+    {"name": "Maverick Chambray", "price": 59, "copy": "Rugged and stylish, for the adventurous soul.", "category": "chambray"},
+    {"name": "Seaside Linen", "price": 34, "copy": "Lightweight and breathable, for summer wear.", "category": "linen"},
+    {"name": "Ranger Overshirt", "price": 69, "copy": "Versatile and durable, for outdoor activities.", "category": "overshirt"},
+    {"name": "Breeze Henley", "price": 24, "copy": "Cool and stylish, for a relaxed look.", "category": "henley"},
+    {"name": "Mountain Camp", "price": 44, "copy": "Comfortable and practical, for camping trips.", "category": "camp"},
+    {"name": "Ocean Knit", "price": 32, "copy": "Soft and warm, for a touch of nature.", "category": "knit"},
+    {"name": "Urban Oxford", "price": 36, "copy": "Classic and timeless, for a professional touch.", "category": "oxford"},
+    {"name": "Voyager Flannel", "price": 49, "copy": "Cozy and stylish, perfect for cooler days.", "category": "flannel"}
+  ]
+}</pre>
+  <h3>repair attempts (0)</h3><p class="dim">none — the stage did not need a repair</p>
+</section>
+<section class="stage"><h2>checks</h2><table><thead><tr><th>check</th><th>group</th><th>result</th><th>detail</th></tr></thead>
+<tbody></tbody></table></section>
+</body></html>

@@ -1,0 +1,61 @@
+{
+ "run": "r3-model-C",
+ "rung": "R3",
+ "mode": "model content",
+ "task": "Create a shirt shop website with a home page, a shop grid, product pages and a cart.",
+ "model": "qwen2.5-coder:7b",
+ "started_utc": "2026-11-24T16:26:33+00:00",
+ "stages": [
+  {
+   "id": "stage-001",
+   "name": "content.model (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "c8e713c82af7edc8",
+    "seed": 1,
+    "manifest_sha256": "94f3bf84052af69d"
+   },
+   "output": {
+    "valid": false,
+    "error": "intro must be 20-40 words; products must be an array of exactly 12 entries"
+   },
+   "raw_text": "{\n  \"brand\": \"Shirt Haven\",\n  \"headline\": \"Shop the Best Shirts Online\",\n  \"intro\": \"Discover a wide range of high-quality shirts for men and women.\",\n  \"footer_tagline\": \"Elevate your wardrobe with our stylish shirts.\",\n  \"products\": [\n    {\"name\": \"Oxford Shirt\", \"price\": 29, \"copy\": \"Classic fit, button-down design.\", \"category\": \"oxford\"},\n    {\"name\": \"Tee Shirt\", \"price\": 19, \"copy\": \"Comfortable, breathable fabric.\", \"category\": \"tee\"},\n    {\"name\": \"Flannel Shirt\", \"price\": 39, \"copy\": \"Warm, cozy, and stylish.\", \"category\": \"flannel\"},\n    {\"name\": \"Poplin Shirt\", \"price\": 49, \"copy\": \"Lightweight, crisp, and elegant.\", \"category\": \"poplin\"},\n    {\"name\": \"Chambray Shirt\", \"price\": 34, \"copy\": \"Soft, durable, and versatile.\", \"category\": \"chambray\"},\n    {\"name\": \"Linen Shirt\", \"price\": 59, \"copy\": \"Breathable, lightweight, and stylish.\", \"category\": \"linen\"},\n    {\"name\": \"Overshirt\", \"price\": 44, \"copy\": \"Layer up with style.\", \"category\": \"overshirt\"},\n    {\"name\": \"Henley Shirt\", \"price\": 32, \"copy\": \"Casual, stylish, and comfortable.\", \"category\": \"henley\"},\n    {\"name\": \"Camp Shirt\", \"price\": 27, \"copy\": \"Durable, practical, and casual.\", \"category\": \"camp\"},\n    {\"name\": \"Knit Shirt\", \"price\": 25, \"copy\": \"Soft, cozy, and versatile.\", \"category\": \"knit\"},\n    {\"name\": \"Vintage Shirt\", \"price\": 37, \"copy\": \"Timeless style, unique design.\", \"category\": \"tee\"}\n  ]\n}",
+   "tokens": 443,
+   "duration_ms": 39900,
+   "extraction": {
+    "ok": false
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-002",
+   "name": "content.model (attempt 2)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "51edbfc5f7b80a9e",
+    "seed": 1,
+    "manifest_sha256": "94f3bf84052af69d"
+   },
+   "output": {
+    "valid": false,
+    "error": "product names must be unique"
+   },
+   "raw_text": "{\n  \"brand\": \"Shirt Haven\",\n  \"headline\": \"Shop the Coolest Shirts Online\",\n  \"intro\": \"Discover a wide range of stylish shirts for men and women. From classic tees to trendy flannels, we've got you covered.\",\n  \"footer_tagline\": \"Quality shirts at unbeatable prices. Shop now!\",\n  \"products\": [\n    {\"name\": \"Urban Oxford\", \"price\": 29, \"copy\": \"Elegant and timeless.\", \"category\": \"oxford\"},\n    {\"name\": \"Vortex Tee\", \"price\": 19, \"copy\": \"Perfect for everyday wear.\", \"category\": \"tee\"},\n    {\"name\": \"Mountain Flannel\", \"price\": 39, \"copy\": \"Cozy and durable.\", \"category\": \"flannel\"},\n    {\"name\": \"Ocean Poplin\", \"price\": 24, \"copy\": \"Lightweight and breathable.\", \"category\": \"poplin\"},\n    {\"name\": \"Forest Chambray\", \"price\": 34, \"copy\": \"Stylish and casual.\", \"category\": \"chambray\"},\n    {\"name\": \"River Linen\", \"price\": 27, \"copy\": \"Soft and elegant.\", \"category\": \"linen\"},\n    {\"name\": \"City Overshirt\", \"price\": 49, \"copy\": \"Versatile and stylish.\", \"category\": \"overshirt\"},\n    {\"name\": \"Sunset Henley\", \"price\": 32, \"copy\": \"Elegant and chic.\", \"category\": \"henley\"},\n    {\"name\": \"Desert Camp\", \"price\": 25, \"copy\": \"Rugged and durable.\", \"category\": \"camp\"},\n    {\"name\": \"Night Knit\", \"price\": 22, \"copy\": \"Cozy and warm.\", \"category\": \"knit\"},\n    {\"name\": \"Mountain Flannel\", \"price\": 39, \"copy\": \"Cozy and durable.\", \"category\": \"flannel\"},\n    {\"name\": \"Ocean Poplin\", \"price\": 24, \"copy\": \"Lightweight and breathable.\", \"category\": \"poplin\"}\n  ]\n}",
+   "tokens": 468,
+   "duration_ms": 41000,
+   "extraction": {
+    "ok": false
+   },
+   "build": null,
+   "repairs": []
+  }
+ ],
+ "checks": [],
+ "repairs": [],
+ "seed": 1,
+ "request": "Create a shirt shop website with a home page, a shop grid, product pages and a cart.",
+ "request_sha256": "d490294cfe327f5c42810ff1b3aaeb16d672e46b5c10a9cd94b1fe1c37af6eaf",
+ "manifest_sha256": "94f3bf84052af69d3bc80d41a60a33bc939415c3886c13502643b1bf7978a8d5",
+ "label": "REJECTED"
+}
