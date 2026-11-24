@@ -378,5 +378,5 @@ connection to port 11434 or a non-localhost host: **PASS, 0 violations**. No rea
 
 Verification of the guard rails themselves (no model): with the committed files the manifest hash verifies; with a
 deliberately wrong pinned hash for the manifest and for `ladder-knowledge.json` the runner **refuses to start**
-(`SystemExit: REFUSING TO RUN ... sha256 ... != committed ...`); and with an oversized prompt the num_ctx gate stops
-the run instead of truncating. Code commit `a96aa42`, docs commit `88cdf96`.
+(`SystemExit: REFUSING TO RUN ... sha256 ... != committed ...`); and with an oversized prompt (~6,000 tokens) the num_ctx gate stops
+the run (`SystemExit: STOP: ... exceeds num_ctx 12288; do not truncate — report the numbers`) instead of truncating. Code commit `a96aa42`, docs commit `88cdf96`.
