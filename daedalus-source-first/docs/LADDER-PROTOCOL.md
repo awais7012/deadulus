@@ -110,3 +110,18 @@ K8 Admin demo — texts are stored verbatim in `docs/ladder-knowledge.json` and 
 ## Hashes
 `docs/LADDER-PROTOCOL.sha256` records the sha256 of this file, the manifest, the knowledge JSON and the three
 request wordings. No ladder run may start until those hashes are committed.
+
+---
+
+## Amendment 7d — 2026-11-25 (committed BEFORE any Stage 7d run)
+
+1. **Per-run wall-clock cap: 45 minutes.** A run that reaches the cap is marked **TIMEOUT** in its trace and is
+   classified by the stage it had reached. It is not retried automatically and does not count as a valid run.
+2. **Run order, interleaved by wording:** A: R0, R2, R1 → B: R0, R2, R1 → C: R0, R2, R1. Nine runs; R3 is already
+   complete from Stage 6, so the protocol's 12 runs = these 9 new runs + the 3 R3 runs. Interleaving means a batch
+   cut short by the cap is balanced across rungs rather than losing a whole rung.
+3. **The batch stops after 2 consecutive INFRA errors** (for example Ollama unreachable). INFRA is an
+   infrastructure error, never a check failure and never counted as a valid run.
+4. **R1 delivers all eight Appendix K records verbatim; the retrieval hits remain NOT RUN** because the one-off
+   seeding step has not been performed. This is stated in each R1 trace, not implied otherwise.
+5. These runs use the local model `qwen2.5-coder:7b` only, under `caffeinate`, with results written once.
