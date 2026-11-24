@@ -37,6 +37,9 @@ export const SNEAKER_ACCEPTS = /footwear|shoe|sneaker|trainer|apparel|garment/i;
 
 export interface SneakerBinding {
   compatible: true;
+  /** True when at least one bound row has no photograph, so a placeholder is shown instead. */
+  degraded: boolean;
+  degradedReasons: string[];
   props: SneakerProductHeroProps;
   unsupported: SneakerUnsupported[];
   notes: string[];
@@ -52,6 +55,21 @@ export interface SneakerRejection {
 export type SneakerResult = SneakerBinding | SneakerRejection;
 
 const SYMBOL: Record<string, string> = { USD: "$", EUR: "€", GBP: "£", PKR: "₨" };
+
+/**
+ * Photo fidelity of a binding. The bundled silhouettes used to be substituted silently; a caller can
+ * now see that fidelity is degraded and why, and the page states it to the customer.
+ */
+export function photoFidelity(rows: Pick<Product, "imageUrl">[]): { degraded: boolean; missing: number; reasons: string[] } {
+  const missing = rows.filter((row) => !row.imageUrl).length;
+  return {
+    degraded: missing > 0,
+    missing,
+    reasons: missing
+      ? [`${missing} of ${rows.length} product${rows.length === 1 ? "" : "s"} have no photograph yet, so a placeholder silhouette is shown.`]
+      : [],
+  };
+}
 
 /** Bundled neutral silhouettes (locally authored). Used only when a row has no photo. */
 export const NEUTRAL_SHOE = "/media/sneaker-silhouette-a.svg";
@@ -106,6 +124,7 @@ function notesFor(rows: Product[], testData: boolean): string[] {
 }
 
 function binding(rows: Product[], primary: Product, options: SneakerBindOptions, testData: boolean): SneakerBinding {
+  const fidelity = photoFidelity(rows);
   return {
     compatible: true,
     props: {
@@ -123,6 +142,8 @@ function binding(rows: Product[], primary: Product, options: SneakerBindOptions,
       onLikeChange: options.onLikeChange,
     },
     unsupported: [...SNEAKER_UNSUPPORTED],
+    degraded: fidelity.degraded,
+    degradedReasons: fidelity.reasons,
     notes: notesFor(rows, testData),
     source: { rows: rows.map((row) => ({ id: row.id, name: row.name, category: row.category })), testData },
   };

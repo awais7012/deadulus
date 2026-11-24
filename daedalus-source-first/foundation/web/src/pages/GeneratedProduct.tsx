@@ -63,7 +63,7 @@ export function GeneratedProductPage() {
         <div className="w-full max-w-3xl space-y-4">
           <Skeleton className="h-10 w-1/3" />
           <Skeleton className="h-64 w-full" />
-          <p className="text-sm text-muted-foreground">Loading the catalogue from Express / MySQL…</p>
+          <p className="text-sm text-muted-foreground">Loading products…</p>
         </div>
       </div>
     );
@@ -113,9 +113,15 @@ export function GeneratedProductPage() {
       <section id="product" className="border-b border-border">
         <div className="mx-auto w-full max-w-6xl px-6 pt-12">
           <p data-generated-eyebrow="true" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{eyebrow.text || "Product"}</p>
-          <h1 className="text-4xl font-semibold tracking-tight">{heading.text || "Product"}</h1>
+          {/* The mounted hero owns the visual anchor; the page heading must stay below its title (was text-4xl = 36px). */}
+          <h1 className="text-2xl font-semibold tracking-tight">{heading.text || "Product"}</h1>
           <p data-generated-intro="true" className="max-w-2xl pt-4 text-sm text-muted-foreground">{intro.text}</p>
         </div>
+        {result.degraded && (
+          <p data-fidelity="degraded" className="mx-auto w-full max-w-6xl px-6 pt-3 text-sm text-muted-foreground">
+            Image fidelity is degraded: {result.degradedReasons[0]}
+          </p>
+        )}
         <SneakerProductHero {...result.props} className="snp-inventory-unknown" />
       </section>
 
