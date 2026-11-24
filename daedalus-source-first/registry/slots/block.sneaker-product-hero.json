@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "block": "block.sneaker-product-hero",
+  "releaseVersion": "1.1.0",
+  "sourceOfTruth": "runtime-mounted-files",
+  "note": "Everything not listed here is frozen. The model never edits template files; the only writable file is the content module.",
+  "templateFiles": {
+    "component": {
+      "path": "foundation/web/src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx",
+      "sha256": "a04878c1ae0fb6189b500be8a122ea97bb47fbf8f4fbb7a838e06f7fa2c5d49f"
+    },
+    "adapter": {
+      "path": "foundation/web/src/components/blocks/sneaker-product-hero/adapter.ts",
+      "sha256": "44aa9aac76d75a5b6f6b3b7ad15c2597e014e9f5c4d21f7f9178f47d0d2fa8d1"
+    },
+    "page": {
+      "path": "foundation/web/src/pages/GeneratedProduct.tsx",
+      "sha256": "72bb15cd413c604a679f76aa153b22b7b1fc8110fb23447cf02ab06bccca0024"
+    },
+    "stylesheet": {
+      "path": "foundation/web/src/components/generated/product-page.css",
+      "sha256": "373bca2862c72fcaa8da5a7e0a2d512382b9c5fb1b9ae33f28bbcfa740cd377d"
+    }
+  },
+  "releaseFiles": {
+    "component": {
+      "path": "registry/releases/block.sneaker-product-hero/1.1.0/canonical/sneaker-product-hero.tsx",
+      "sha256": "a04878c1ae0fb6189b500be8a122ea97bb47fbf8f4fbb7a838e06f7fa2c5d49f"
+    },
+    "adapter": {
+      "path": "registry/releases/block.sneaker-product-hero/1.1.0/canonical/adapter.ts",
+      "sha256": "6b6a9341bc6d5dae4184f00eceee00156af81e79e8abd9735a13804af8bbf2c2"
+    }
+  },
+  "divergences": [
+    {
+      "file": "adapter.ts",
+      "runtime": "44aa9aac76d75a5b6f6b3b7ad15c2597e014e9f5c4d21f7f9178f47d0d2fa8d1",
+      "release": "6b6a9341bc6d5dae4184f00eceee00156af81e79e8abd9735a13804af8bbf2c2",
+      "reason": "Part 1.2 fidelity fix: silent silhouette substitution replaced by photoFidelity() + degraded/degradedReasons (release copy immutable)",
+      "class": "listed-non-slot-difference"
+    }
+  ],
+  "writableFiles": [
+    "src/components/generated/ProductContent.tsx"
+  ],
+  "contentSlots": [
+    "domain",
+    "brand",
+    "eyebrow",
+    "heading",
+    "intro",
+    "note",
+    "story",
+    "storyHeading",
+    "details",
+    "currency",
+    "products"
+  ],
+  "propSlots": [
+    "variants",
+    "title",
+    "description",
+    "eyebrow",
+    "sizes",
+    "price",
+    "currency",
+    "height"
+  ],
+  "assetSlots": [
+    {
+      "slot": "variants[].src",
+      "kind": "product-photography",
+      "required": true,
+      "categoryMustMatchDomain": true,
+      "degradedIfMissing": true
+    },
+    {
+      "slot": "variants[].gallery[]",
+      "kind": "product-photography",
+      "required": false,
+      "categoryMustMatchDomain": true
+    }
+  ],
+  "domainCategories": {
+    "footwear": "footwear",
+    "shirts": "shirts"
+  }
+}
