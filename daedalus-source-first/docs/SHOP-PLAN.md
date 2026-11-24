@@ -75,10 +75,7 @@ Each failure is classified by stage and error type from the traces, not by impre
   extraction result, build result, and its repair attempts (none needed, recorded explicitly). Checks: 13
   behaviour checks + 13 mutant proofs merged from the 3a/3b acceptance files (26/26 pass).
   `scripts/ladder-viewer.mjs` renders one self-contained `viewer.html` per run; it was opened.
-- Stage 6 content run (R3): local model writes the content object (brand, headline, intro, 12 products, footer
-  tagline), fixed prompt and validation committed first; first verify that the seed reaches Ollama
-  (options.seed), because earlier seeds 1-3 gave byte-identical output; if not, use 3 fixed different wordings;
-  outcomes ACCEPTED / ACCEPTED_AFTER_REPAIR / REJECTED: NOT STARTED
+- Stage 6 content run (R3): **EXECUTED — all three runs REJECTED** (22ea09b). Seed probe: seeds 1/2/3 gave byte-identical outputs (0bdae57c, 0bdae57c, 0bdae57c), so seeds do not vary this model's output and the runs used the three fixed wordings A/B/C. Every run failed validation on both attempts (final errors — A: intro must be 20-40 words; products must be an array of exactly 12 entries · B: intro must be 20-40 words · C: product names must be unique), so per the protocol none was rendered and none is counted as model content. Evidence: `docs/R3-CONTENT-PROTOCOL.md` (committed before running), `evidence/ladder-runs/r3-model-{A,B,C}/` (prompts, raw responses, validation, trace, viewer), `r3-summary.json`; the viewer for A was opened. Model calls: 9 (3 probe + 6 attempts), local only, under caffeinate.
 - Stage 7 ladder (R0, R1, R2 vs R3): **PROTOCOL COMMITTED, RUNS NOT STARTED** — `docs/LADDER-PROTOCOL.md`
   (prompts, manifest generator `tests/make-ladder-manifest.mjs`, Appendix K retrieval path, 12 checks + mutants,
   validity, taxonomy, reporting), generated `docs/ladder-manifest.json` + `docs/ladder-knowledge.json` +

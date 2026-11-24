@@ -238,3 +238,19 @@ Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, show
 2. `scripts/ladder-viewer.mjs` writes one self-contained `viewer.html` per run; the R3 viewer was opened.
 3. Evidence: `evidence/ladder-runs/r3-shop/{trace.json,viewer.html}`. Checks 26/26 pass.
 4. **Next:** Stage 6 (content run R3 with the local model). **Model calls: none. Network: none.**
+
+---
+
+## STAGE 6 — R3 content runs: all three REJECTED (22ea09b)
+
+1. **Seed probe:** seeds 1/2/3 produced **byte-identical** raw outputs (`0bdae57c, 0bdae57c, 0bdae57c`), so `options.seed` does
+   not vary this model's output; the three runs used the fixed wordings A/B/C.
+2. **Runs:** two attempts each under the committed fixed prompt. All three were **REJECTED**. Final validation
+   errors: A: intro must be 20-40 words; products must be an array of exactly 12 entries · B: intro must be 20-40 words · C: product names must be unique.
+3. The raw output shows the cause plainly: the model returns the five top-level fields but a short intro and fewer
+   than 12 products (and, on one repair, duplicate names).
+4. Per protocol, no rejected run was rendered, no shop was built for it, and none is counted as model output. The
+   Stage 6 rendering/checks requirement is therefore **not met** — that is the result.
+5. Evidence: `docs/R3-CONTENT-PROTOCOL.md` (pre-run), `evidence/ladder-runs/r3-model-{A,B,C}/` with prompts, raw
+   responses, validation, `trace.json` and `viewer.html` (A opened), plus `r3-summary.json`.
+   **Model calls: 9**, local `qwen2.5-coder:7b` only, under `caffeinate`; no paid calls, no network.
