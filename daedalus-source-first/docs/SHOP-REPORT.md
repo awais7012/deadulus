@@ -53,3 +53,19 @@ unvalidated test in the tree. The next stage (1) is independent and can start fr
    screenshot was taken in this stage.
 
 **Model calls: none. Network beyond localhost: none. Nothing pushed.**
+
+---
+
+## PROOF SESSION (2026-11-24, commit after `61d766b`)
+
+1. Cart rendered tests added and green (jsdom + testing-library, dev-only from the npm registry):
+   **4/4 rendered, web suite 31/31, slot tests 10/10, `tsc` clean**. Failing-first proofs were captured for
+   persistence, merge and the sizes slot, each failing while broken and passing when restored.
+2. The end-to-end click proof **failed**: the fixture page renders the component's CTA as **SOLD OUT**
+   because `sizes` is empty and the data has no stock. No "ADD TO CART" exists to click, so the cart was not
+   exercised in the browser. This is recorded as **BLOCKED**, not passed; the fix needs fixture sizes+stock
+   (and a filler change to pass them through), which is Stage 2/3 work.
+3. **Where I stopped:** after Part A. **Part B (Stage 2) was not started.** No theme-token change, no
+   framed-photo treatment, no side-by-side screenshots.
+
+**Model calls: none. Network: npm registry only, for the three dev dependencies. Nothing pushed.**
