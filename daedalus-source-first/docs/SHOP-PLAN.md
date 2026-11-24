@@ -1,0 +1,61 @@
+# docs/SHOP-PLAN.md: master plan and status (Command Code works from this file)
+
+## How to continue (read this first, every session)
+1. Read this file and `docs/SHOP-REPORT.md`.
+2. Do the FIRST stage below whose status is not DONE. Do not skip ahead, do not redo DONE stages.
+3. When it is finished (or blocked), update its status here (DONE / BLOCKED + exact error), commit by explicit
+   path, print a 5-line status, and stop. Never mark DONE without the evidence named in the stage.
+Rules always: no push; no frozen component edits; no secrets (grep `sk-or-`); no paid call; local Ollama
+(`qwen2.5-coder:7b`, 0.40.15) only in Stage 6; never touch `runner/serve_domain.py`; do not commit `knowledge.mjs`;
+write pass criteria BEFORE running anything; label fixtures as fixtures; single runs are labelled single-run.
+
+## The question this plan answers (student's words, condensed)
+Why do our websites look bad: is the ARCHITECTURE failing, or is the 7B MODEL too weak? Give the model components,
+templates and knowledge (how to add to cart, localStorage, dynamic values, admin view), log every stage's input and
+output, and find WHERE it breaks.
+
+## Method: a ladder of increasing help, same task, same checks, logs at every stage
+Task: "Make an e-commerce website for a shirt shop" (front end only: home, shop grid with cards, product page, cart,
+navbar, footer, demo admin cart).
+- R3 (CEILING, built in Stages 1-5): code assembles the pages from frozen components; the model only writes text
+  content. Shows what the architecture, assets and components can do when the model's job is minimal.
+- R2: the model writes the page code using the frozen components via a component MANIFEST (names, props,
+  usage) and the cart primitive, no knowledge records.
+- R1: R2 + knowledge records that teach how (use the cart hook, dynamic values from data, localStorage
+  persistence, admin view), retrieved by the existing retriever and handed to the model.
+- R0: model alone, no system prompt (arm B), same task.
+Reading: if R3 is good and R2/R1 fail, the architecture is fine and the model is the limit at the point where
+the failure stage says (format, imports, props, state wiring). If R3 itself is bad, the architecture is at fault.
+Each failure is classified by stage and error type from the traces, not by impression.
+
+## Stages and status
+- Stage 0 evidence of template-vs-ours differences: DONE (docs/SHOP-STAGE0.md)
+- Stage 1 cart primitive (cart-core, CartProvider, tests): DONE (de840f5)
+- Stage 1B hero click proof in a real browser (sizes through parser/adapter/filler): DONE (1af0e0f)
+- Stage 2 / 2B hero fidelity: framed photo, dark warm surface verified: DONE (977e07d, fc3a8fe)
+- Stage 3a card primitive, routes (Home/Shop/Product), Navbar, Footer, 12-product fixture, SHOP-SPEC.md, checks:
+  IN PROGRESS — card primitive + jsdom tests committed (see Stage 3a note below); routes, Navbar, Footer, pages and
+  the nine Playwright checks NOT built; SHOP-SPEC.md and the 12-product fixture already committed (0545bb0).
+- Stage 3b Cart page (lines, quantity, remove, total, empty state), /admin/cart demo page (reads the same
+  localStorage, labelled "demo, same browser only"), spec checks for them, screenshots: NOT STARTED
+- Stage 5 per-stage logging and viewer: every pipeline stage writes input, output, model-or-code, duration to the
+  run trace; one page to read a run stage by stage; shown on a Stage 3 run: NOT STARTED
+- Stage 6 content run (R3): local model writes the content object (brand, headline, intro, 12 products, footer
+  tagline), fixed prompt and validation committed first; first verify that the seed reaches Ollama
+  (options.seed), because earlier seeds 1-3 gave byte-identical output; if not, use 3 fixed different wordings;
+  outcomes ACCEPTED / ACCEPTED_AFTER_REPAIR / REJECTED: NOT STARTED
+- Stage 7 ladder (R0, R1, R2 vs R3): write docs/LADDER-PROTOCOL.md FIRST and commit it (prompts, manifest format,
+  knowledge records, checks, failure categories, 3 distinct runs per rung, stop rules); then run; every run traced;
+  classify each failure by stage and category (format / import / props / state wiring / layout / other); report
+  descriptively, no inferential claims: NOT STARTED
+- Stage 8 report: docs/SHOP-REPORT.md with all numbers, what is unverified, what each rung shows: NOT STARTED
+
+### Stage 3a note (2026-11-24)
+- DONE within 3a: `docs/SHOP-SPEC.md` (nine checks pre-registered), `src/lib/shop/fixture.ts` + tests (12 labelled
+  fixture shirts, asset-search ids `shirts-01..12`), and `src/components/blocks/product-card.tsx` + jsdom tests
+  (commit recorded in SHOP-REPORT). Not done: router with configurable base, Navbar, Footer, Home/Shop/Product
+  pages, and running the nine checks.
+
+## Time rule
+Student's hard stop for experiments is Wednesday 2026-11-25 evening. Stages not DONE by then stay NOT DONE and are
+reported as such; never rushed into a fake pass.
