@@ -284,3 +284,16 @@ Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, show
 4. **Stage 7 not started — blocker:** there is no R0/R2/R1 runner yet (one-shot whole-project generation + extractor
    + build + the 13 checks + per-stage traces). The protocol is committed and hashed, so Stage 7 starts from it; the
    runner is the next build. No model call was made for Stage 7.
+
+---
+
+## C08 AMENDMENT AND RE-CHECK (A: 13/13, B: 13/13, C: 13/13)
+
+1. C08 is now data-driven: it derives a selective word from the first product's name and asserts the grid shrinks
+   while still containing a matching product. Validated: fixture **PASS** (12→1), r3b-A **PASS** (12→3), mutant
+   "search ignored" **FAIL** (12→12). Evidence `evidence/r3b-c08.json`, dated amendment in `docs/R3B-AMENDMENT.md`.
+2. Re-ran the 13 checks for the three 6b runs from their saved content, no model call: **A: 13/13, B: 13/13, C: 13/13**.
+3. **Job 2 (ladder runner) not started.** Blocker: the runner does not exist (R0/R2/R1 one-shot generation +
+   extractor + 3-attempt repair + build + 12 checks + trace/viewer/tamper/classification), and this session had no
+   budget to build and validate it. The protocol, manifest generator and hashes are committed; the runner is the
+   single remaining prerequisite before the 12 runs.

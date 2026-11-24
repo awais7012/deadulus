@@ -60,3 +60,17 @@ The same check code was run in the same harness against (a) the fixture shop (`1
 "a"), so the query `"a"` is selective there; every product name the model chose contains "a", so the same query
 is non-selective and a working search legitimately returns all 12. That is a data-dependent limitation of the
 query, recorded here rather than fixed by changing the check.
+
+---
+
+## Dated amendment — C08 made data-driven (2026-11-24, no model call)
+
+The query was the literal `"a"`. It is now derived from the **first product's own name**: the first word of 4+
+letters that does not appear in every visible name; the check asserts the grid shrinks **and** still contains a
+product matching that word.
+
+Validated with the same code in the same harness: **fixture PASS** (`"Everyday"`, 12 → 1), **r3b-content-A PASS**
+(`"Classic"`, 12 → 3), **mutant "search ignored" FAIL** (12 → 12). Evidence: `evidence/r3b-c08.json`.
+
+Re-ran the 13 checks for all three 6b runs from their **saved content** (no model call): A: 13/13, B: 13/13, C: 13/13.
+Evidence: `evidence/ladder-runs/r3b-recheck.json`.

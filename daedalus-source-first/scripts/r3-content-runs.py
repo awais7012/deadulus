@@ -167,10 +167,22 @@ def build_and_check(d, tag):
                 return after != before, {"before": before, "after": after}
             rec("C07_filter_changes", c07)
             def c08():
-                p = page(); p.goto(url + "/store/shop", wait_until="load"); p.wait_for_timeout(500)
+                # AMENDMENT 2026-11-24: the query was the literal "a", which is non-selective on some content.
+                # It is now DERIVED from the first product's name: the first word of 4+ letters that does not
+                # appear in every name. The assertion is the same idea, data-driven and content-agnostic.
+                p = page(); p.goto(url + "/store/shop", wait_until="load"); p.wait_for_timeout(600)
+                names = p.evaluate("() => [...document.querySelectorAll('[data-card] h3')].map(h => h.innerText.trim())")
                 before = p.locator("[data-card]").count()
-                p.get_by_label("Search").fill("a"); p.wait_for_timeout(400)
-                return p.locator("[data-card]").count() != before, {}
+                words = [w for w in re.split(r"[^A-Za-z]+", names[0] if names else "") if len(w) >= 4]
+                query = next((w for w in words if sum(1 for n in names if w.lower() in n.lower()) < len(names)),
+                             words[0] if words else None)
+                if not query:
+                    return False, {"error": "no usable query word", "names": names[:3]}
+                p.get_by_label("Search").fill(query); p.wait_for_timeout(400)
+                after_names = p.evaluate("() => [...document.querySelectorAll('[data-card] h3')].map(h => h.innerText.trim())")
+                after = len(after_names)
+                return after < before and any(query.lower() in n.lower() for n in after_names), \
+                    {"query": query, "before": before, "after": after, "kept": True}
             rec("C08_search_changes", c08)
             def c09():
                 p = page(); p.goto(url + "/store/shop", wait_until="load"); p.wait_for_timeout(500)
