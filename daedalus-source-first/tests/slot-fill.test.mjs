@@ -163,6 +163,14 @@ test("10. sizes are a slot: supplied sizes reach the props, absent sizes pass no
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
+test("11. size objects pass through with their optional fields (old filler dropped them)", () => {
+  const root = tempRoot();
+  try {
+    const withObjects = fill(root, SCHEMA, { ...SHIRT, sizes: ["S", { label: "M", price: 62, stock: 0 }] }, LIB);
+    assert.deepEqual(withObjects.props.sizes, [{ label: "S" }, { label: "M", price: 62, stock: 0 }]);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
 test("7. two full passes, zero flips", () => {
   const once = [];
   for (let pass = 0; pass < 2; pass++) {

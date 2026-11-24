@@ -20,8 +20,10 @@ def main():
         proc = subprocess.run([str(p5.VITE), "build"], cwd=str(dest), capture_output=True, text=True)
         if proc.returncode != 0:
             print("BUILD FAILED\n", (proc.stdout + proc.stderr)[-2500:]); return 2
+        # FIXTURE data: sizes S/M/L/XL, NO stock (stock is never invented; the page's stock line is hidden).
+        fixture_sizes = [{"label": "S"}, {"label": "M"}, {"label": "L"}, {"label": "XL"}]
         rows = [{"id": 700 + i, "name": p["name"], "description": p["copy"], "price": p["price"],
-                 "currency": "USD", "category": "apparel",
+                 "currency": "USD", "category": "apparel", "sizes": fixture_sizes,
                  "imageUrl": f"/media/library/{p['assetId']}.webp", "image_url": f"/media/library/{p['assetId']}.webp"}
                 for i, p in enumerate(content["products"])]
         media = dest / "dist/media/library"; media.mkdir(parents=True, exist_ok=True)

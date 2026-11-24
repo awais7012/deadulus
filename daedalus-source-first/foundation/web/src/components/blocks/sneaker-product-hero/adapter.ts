@@ -8,7 +8,7 @@
 //     add-to-cart callback is local-only (no cart table).
 import type { Product } from "@/lib/contracts/products";
 import { isTestDataCategory } from "@/lib/catalogue-provenance";
-import type { SneakerProductHeroProps, SneakerVariant } from "./sneaker-product-hero";
+import type { SneakerProductHeroProps, SneakerSize, SneakerVariant } from "./sneaker-product-hero";
 
 /** Capabilities the current MySQL schema cannot back for this component. */
 export const SNEAKER_UNSUPPORTED = [
@@ -132,7 +132,11 @@ function binding(rows: Product[], primary: Product, options: SneakerBindOptions,
       title: primary.name,
       description: primary.description?.trim() || "No description in the catalogue.",
       eyebrow: primary.category ?? "Catalogue",
-      sizes: [],
+      // Sizes may come from the bound row; when the data has none we pass none (no size ⇒ the hero
+      // reports SOLD OUT, which is honest for a product with no size data).
+      sizes: Array.isArray((primary as { sizes?: SneakerSize[] }).sizes)
+        ? ((primary as { sizes?: SneakerSize[] }).sizes as SneakerSize[])
+        : [],
       price: primary.price,
       currency: SYMBOL[(primary.currency ?? "USD").toUpperCase()] ?? "$",
       rating: 0,

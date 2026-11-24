@@ -69,3 +69,25 @@ unvalidated test in the tree. The next stage (1) is independent and can start fr
    framed-photo treatment, no side-by-side screenshots.
 
 **Model calls: none. Network: npm registry only, for the three dev dependencies. Nothing pushed.**
+
+---
+
+## STAGE 1B — the browser click proof PASSES (2026-11-24, after `6c3e4e7`)
+
+**Cause, read from the frozen component:** `availability()` returns `soldOut: true` when there is **no size**
+(`sneaker-product-hero.tsx:141`), and marks sold out only when `stock === 0` (`:143`); the CTA label is
+`here.soldOut ? "SOLD OUT" : "ADD TO CART"` (`:919`). With `sizes: []` the page therefore had to read SOLD OUT.
+
+**Fix (deterministic, no frozen edit, no invented stock):** `parseProducts` now carries a validated `sizes`
+array through the API contract (it previously stripped it — the real blocker), the runtime adapter passes a
+row's `sizes` to the hero, the filler lets size objects through unchanged, and the slot schema declares the
+size fields. Fixture rows supply `S, M, L, XL` with **no stock** — so the CTA is ADD TO CART and nothing
+claims stock. `docs/SHOP-STAGE1B.md` records the code and the reasoning.
+
+**Proof:** `tests/shop-cart-browser.py` → clicked = true, cart payload
+`[{"id":"Everyday Oxford","name":"Everyday Oxford","price":59,"size":"S","qty":1,"image":"/media/library/shirts-01.webp"}]`,
+`qty = 1`, identical after reload, screenshot `evidence/shop-stage1-cart/after-click-1280.png`. **PASS.**
+Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, shown), `tsc` exit 0.
+
+**Not started:** Part B theme tokens / framed-photo treatment / side-by-side screenshots; Stage 3.
+**Model calls: none. Network: none.**

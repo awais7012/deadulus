@@ -8,6 +8,19 @@ export class AdapterError extends Error {
   }
 }
 
+declare module "@/lib/contracts/products" {
+  interface Product { sizes?: ProductSize[] }
+}
+
+export interface ProductSize {
+  label: string;
+  price?: number;
+  rating?: number;
+  reviews?: number;
+  stock?: number;
+  soldOut?: boolean;
+}
+
 export interface Product {
   id: number | string;
   name: string;
@@ -43,6 +56,22 @@ export function parseProducts(value: unknown): Product[] {
       description: typeof record.description === "string" ? record.description : undefined,
       category: typeof record.category === "string" ? record.category : undefined,
       price,
+      ...(Array.isArray(record.sizes)
+        ? {
+            sizes: (record.sizes as unknown[])
+              .filter((v): v is Record<string, unknown> => !!v && typeof v === "object"
+                && typeof (v as Record<string, unknown>).label === "string"
+                && String((v as Record<string, unknown>).label).trim() !== "")
+              .map((v) => ({
+                label: String(v.label),
+                ...(typeof v.price === "number" ? { price: v.price } : {}),
+                ...(typeof v.rating === "number" ? { rating: v.rating } : {}),
+                ...(typeof v.reviews === "number" ? { reviews: v.reviews } : {}),
+                ...(typeof v.stock === "number" ? { stock: v.stock } : {}),
+                ...(typeof v.soldOut === "boolean" ? { soldOut: v.soldOut } : {}),
+              })),
+          }
+        : {}),
       currency: typeof record.currency === "string" ? record.currency : undefined,
       imageUrl: typeof record.image_url === "string" && record.image_url ? record.image_url : null,
     };

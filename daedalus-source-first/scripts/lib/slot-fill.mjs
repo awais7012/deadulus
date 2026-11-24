@@ -118,7 +118,12 @@ export function fill(root, schema, content, library = loadLibrary(root)) {
       swatch: ["#a8a29e", "#c2703f", "#6b7280", "#7c8ea4"][i % 4],
     })),
     // `sizes` is a declared content slot; when the content object has no sizes we pass none (no claim).
-    sizes: Array.isArray(content.sizes) ? content.sizes.filter((v) => typeof v === "string" && v.trim()).map((label) => ({ label })) : [],
+    // Size slots accept a label or a size object; objects pass through so optional fields
+    // (price/rating/reviews/stock) survive. Nothing is invented when the content supplies no sizes.
+    sizes: Array.isArray(content.sizes)
+      ? content.sizes.map((v) => (typeof v === "string" ? { label: v } : v))
+          .filter((v) => v && typeof v.label === "string" && v.label.trim())
+      : [],
     price: content.products[0].price,
     currency: content.currency ?? "$",
     height: "100svh",
