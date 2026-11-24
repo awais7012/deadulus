@@ -183,3 +183,30 @@ Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, show
    defect to investigate, not a licence to weaken the checks.
 4. Screenshots: `evidence/shop-stage3/{home,shop,product}-{1280,375}.png`; the three 1280 images were opened.
 5. **Model calls: none. Network: none.** Nothing pushed; `knowledge.mjs` uncommitted; secret-pattern hits 0.
+
+---
+
+## STAGE 3a-iv — PROVEN: baseline 9/9, broken-variant proofs 9/9 (2026-11-24)
+
+### The two unproven checks, resolved
+
+- **`4_badge_updates`** — the check was fine; my **mutation was mis-targeted**. `shop-navbar.tsx` contains
+  `${count}` in the aria-label (line 19) before the visible `{count}` (line 21), and the mutation replaced the
+  first match, so only the label changed and the visible badge stayed correct. The mutation now targets the
+  visible line; with a verified bundle change the check fails as required.
+- **`9_no_overflow`** — the mutation *did* reach the bundle, but `scrollWidth` did not exceed the viewport, so the
+  check could not see it. The check was **fixed, not the spec**: it now also inspects element rectangles, and
+  **ignores elements clipped by an ancestor** — because the first strengthened version flagged the hero's
+  oversized, deliberately clipped `.snp-word` (a false positive). With that rule the baseline passes and the
+  2000 px mutation fails.
+
+### Evidence
+
+| measure | result |
+| --- | --- |
+| baseline checks | **9/9 pass** |
+| broken-variant proofs | **9/9**, each with `bundle_changed = true` except mutation 7 (media removal leaves the bundle identical by design) |
+| screenshots | `evidence/shop-stage3/{home,shop,product}-{1280,375}.png`, the three 1280 images opened |
+| checks/spec edited | the **overflow check** was strengthened (clipping-aware); `docs/SHOP-SPEC.md` untouched |
+
+**Model calls: none. Network: none.** Nothing pushed; `knowledge.mjs` uncommitted. Next unfinished stage: **3b**.

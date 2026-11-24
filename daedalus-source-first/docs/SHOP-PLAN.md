@@ -55,13 +55,13 @@ Each failure is classified by stage and error type from the traces, not by impre
   (mount beside `<Route path="*" element={<AppShell />} />` and give product cards a product-page link); it was
   reverted rather than committed untested. Also: product cards had no link to the Product page, so check 1
   could not navigate there.
-- Stage 3a-iv the nine Playwright checks: **IN PROGRESS — baseline 9/9 pass, broken-variant proofs 7/9.**
-  Evidence: `tests/shop-acceptance.py` (builds in place, serves locally, mutates one source per check and
-  restores + rebuilds), `evidence/shop-stage3/acceptance.json`, screenshots `home|shop|product-{1280,375}.png`
-  (the three 1280 images have been opened). Two checks are **UNPROVEN**: the mutations for `4_badge_updates`
-  (badge hard-coded to 0) and `9_no_overflow` (2000 px block added to Home) did **not** make those checks fail,
-  so per the spec's rule they are reported as unproven, not as passing. All other seven proofs failed their
-  target check as required. Not done: resolving why those two mutations do not propagate, and re-running.
+- Stage 3a-iv the nine Playwright checks: **DONE** — baseline **9/9 pass**, broken-variant proofs **9/9**,
+  each mutation verified by a bundle hash change (mutation 7 excepted by design: it removes the media copy, so
+  the bundle is unchanged). Evidence: `tests/shop-acceptance.py`, `evidence/shop-stage3/acceptance.json`,
+  screenshots `home|shop|product-{1280,375}.png` (the three 1280 images were opened). Two findings: the badge
+  mutation had been hitting the aria-label (`${count}`) instead of the visible `{count}`, so it never changed
+  the badge; and the overflow check was strengthened to be clipping-aware because its first version reported the
+  hero's deliberately clipped colourway word as overflow (see SHOP-REPORT). The spec was not edited.
 - Stage 3b Cart page (lines, quantity, remove, total, empty state), /admin/cart demo page (reads the same
   localStorage, labelled "demo, same browser only"), spec checks for them, screenshots: NOT STARTED
 - Stage 5 per-stage logging and viewer: every pipeline stage writes input, output, model-or-code, duration to the

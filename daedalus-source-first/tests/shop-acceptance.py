@@ -3,7 +3,7 @@
 Builds foundation/web in place (dist is gitignored), serves it locally with the shape library copied in,
 runs the checks in Chromium, then mutates one source at a time to show the matching check fail, restoring
 after each. No model, no network."""
-import json, re, shutil, subprocess, threading
+import hashlib, json, re, shutil, subprocess, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -11,6 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]; WEB = ROOT / "foundation/web"
 VITE = WEB / "node_modules/.bin/vite"; OUT = ROOT / "evidence/shop-stage3"; OUT.mkdir(parents=True, exist_ok=True)
 KEY = "daedalus.shirt-shop.cart.v1"
 BASE = "/store"
+
+def bundle_hash():
+    h = hashlib.sha256()
+    for f in sorted((WEB / "dist/assets").glob("*")):
+        h.update(f.name.encode()); h.update(f.read_bytes())
+    return h.hexdigest()
 
 def build():
     pr = subprocess.run([str(VITE), "build"], cwd=str(WEB), capture_output=True, text=True)
@@ -143,8 +149,27 @@ def checks(b):
             go(p, path); res[name] = {}
             for w in (1280, 375):
                 p.set_viewport_size({"width": w, "height": 900}); p.wait_for_timeout(250)
-                res[name][w] = p.evaluate("document.documentElement.scrollWidth > innerWidth + 2")
-        return not any(any(v.values()) for v in res.values()), res
+                res[name][w] = p.evaluate("""() => {
+                  const iw = innerWidth;
+                  const de = document.documentElement, b = document.body;
+                  // An element wider than the viewport only counts if no ancestor clips it; the hero's
+                  // oversized colourway word is deliberately clipped and must not be a false positive.
+                  const clipped = (el) => {
+                    let cur = el.parentElement;
+                    while (cur) {
+                      if (getComputedStyle(cur).overflowX !== "visible") return true;
+                      cur = cur.parentElement;
+                    }
+                    return false;
+                  };
+                  const wide = [...document.querySelectorAll('body *')].filter((e) => {
+                    const r = e.getBoundingClientRect();
+                    return r.width > 0 && r.right > iw + 2 && !clipped(e);
+                  }).slice(0, 3).map((e) => `${e.tagName}.${String(e.className).slice(0, 30)}`);
+                  const scroll = Math.max(de.scrollWidth, b ? b.scrollWidth : 0) > iw + 2;
+                  return { overflow: scroll || wide.length > 0, wide, scroll };
+                }""")
+        return not any(v["overflow"] for page in res.values() for v in page.values()), res
     guard("9_no_overflow", c9)
     return out
 
@@ -155,7 +180,7 @@ MUTATIONS = [
   'onAdd={() => cart.add({ id: product.id, name: product.name, price: product.price, size: "M" })}', 'onAdd={() => {}}'),
  ("3_add_from_product", "foundation/web/src/pages/shop/ShopHero.tsx",
   '<SneakerProductHero {...bound.props}', '<SneakerProductHero {...bound.props} onAddToCart={() => {}}'),
- ("4_badge_updates", "foundation/web/src/components/blocks/shop-navbar.tsx", '{count}', '{0}'),
+ ("4_badge_updates", "foundation/web/src/components/blocks/shop-navbar.tsx", '            {count}', '            {0}'),
  ("5_filter", "foundation/web/src/pages/shop/ShopGridPage.tsx",
   'const inCategory = category === "all" || p.category === category;', 'const inCategory = true;'),
  ("6_search", "foundation/web/src/pages/shop/ShopGridPage.tsx",
@@ -179,6 +204,7 @@ def main():
     for name, rel, old, new in MUTATIONS:
         path = ROOT / rel if rel else None
         original = path.read_text() if path else None
+        before_hash = bundle_hash()
         try:
             if name == "7_images_load":
                 shutil.rmtree(WEB / "dist/media/library", ignore_errors=True)
@@ -188,7 +214,11 @@ def main():
                 build()
             with sync_playwright() as pw:
                 b = pw.chromium.launch(args=["--disable-gpu"]); got = checks(b); b.close()
-            result["mutations"][name] = {"target_failed": not got[name]["pass"], "detail": got[name].get("detail"), "error": got[name].get("error"), "dom": got[name].get("dom")}
+            after_hash = bundle_hash()
+            result["mutations"][name] = {"target_failed": not got[name]["pass"],
+                "bundle_changed": after_hash != before_hash,
+                "bundle_before": before_hash[:16], "bundle_after": after_hash[:16],
+                "detail": got[name].get("detail"), "error": got[name].get("error"), "dom": got[name].get("dom")}
             print(f"  mutation {name}: target_failed={not got[name]['pass']}")
         finally:
             if path: path.write_text(original)
