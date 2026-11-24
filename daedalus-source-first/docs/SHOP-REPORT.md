@@ -134,3 +134,17 @@ Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, show
    add, and the demo notice. Web suite **47/47**, `tsc` clean. Hashes of the three files recorded in the commit
    session output.
 4. **Next:** Stage 3a-iii (Home/Shop/Product pages). **Model calls: none. Network: none.** Nothing pushed.
+
+---
+
+## STAGE 3a-iii — Home, Shop, Product (4433e80)
+
+1. `/store` is mounted at the **top-level** router (not inside the reference shell, so there is no double chrome):
+   ShopLayout = Navbar (basePath `/store`, cart count) + Outlet + Footer.
+2. ShopHome: the Stage 2B dark-surface hero for the featured fixture product + 4 cards. ShopGridPage: 12 cards,
+   category filter, text search, shown count, empty state. ShopProductPage: hero for `:id` + back link.
+3. Evidence: jsdom tests 5/5 (12 cards; filter reduces; search reduces and restores; empty state; ADD from a card
+   updates the navbar count); web suite **52/52**, `tsc` clean, `vite build` green.
+4. The 12 images remain library `shirts-01..12` via asset-search; sizes S/M/L/XL, no stock claim.
+5. **Next unfinished stage: 3a-iv** (the nine Playwright checks with broken-variant proofs, screenshots at
+   1280/375, and opening the three 1280 images). **Model calls: none. Network: none.** Nothing pushed.

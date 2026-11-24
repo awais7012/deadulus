@@ -43,11 +43,12 @@ Each failure is classified by stage and error type from the traces, not by impre
   Home/Shop/Cart + `useCart` count, ShopFooter carries the brand and demo notice. Evidence: jsdom tests under
   `MemoryRouter basename="/p3"` assert `/p3/shop`, `/p3/cart` and base-correct index hrefs, the badge 0 → 1
   after an add, and the demo notice; web suite 47/47, `tsc` clean.
-- Stage 3a-iii Home, Shop (filter + search) and Product pages: NOT STARTED. Evidence required: Home = the Stage 2B
-  dark-surface hero for the featured fixture product plus a row of 4 cards; Shop = all 12 fixture cards via
-  `ProductCard` with a category filter and a text search; Product = the hero for the selected fixture product;
-  add-to-cart from a card and from the hero updates the navbar count; a component-level test that filter and
-  search change the grid; build and `tsc` green; commit.
+- Stage 3a-iii Home, Shop (filter + search) and Product pages: DONE (4433e80) — /store mounts a ShopLayout
+  (ShopNavbar with basePath + cart count, Outlet, ShopFooter); ShopHome = the Stage 2B dark-surface ShopHero for
+  the featured fixture product plus 4 cards; ShopGridPage = all 12 fixture cards via ProductCard with a category
+  filter, a text search, a shown count and an empty state; ShopProductPage = the hero for :id. Evidence: five
+  jsdom tests (12 cards, filter reduces, search reduces/restores, empty state, ADD from a card updates the navbar
+  count), web suite 52/52, `tsc` clean, `vite build` green.
 - Stage 3a-iv the nine Playwright checks from `docs/SHOP-SPEC.md`: NOT STARTED. Evidence required: each check run
   with its broken variant shown failing BEFORE the fix; results reported pass / fail / **not measured**
   (unproven checks are not passes); screenshots of Home, Shop and Product at 1280 and 375; the three 1280 images
