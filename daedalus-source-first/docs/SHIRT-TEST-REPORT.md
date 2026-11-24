@@ -122,3 +122,101 @@ Verified now: the branch and commit contents; the three fixes' failing-first evi
 Not verified: anything about the shirt store (no shirt run exists), the DOM-level diagnostic count, the
 slot mechanism (not built), whether the type-scale fix improves the visual verdict (no visual run), and
 whether the runtime/release adapter divergence should be promoted into a 1.2.0 release.
+
+---
+
+# CONTINUATION — Parts 3 and 3b (2026-11-24, second session)
+
+**No model was called in this session either. Zero network, zero spend.** No `sk-or-` occurrences in any
+file created (scan at the end: 0 hits).
+
+## Commits
+
+```
+6c05f80 Step 3b (post-test amendment): off-topic asset queries must return no match, not accessories
+d10c558 Part 3 fix: the illegal-write test used a path that did not match the schema
+fbddc33 Part 3: slot schema, deterministic filler, byte-identity verifier and six tests
+64c739c Step 0: record the source-of-truth decision for the byte-identity check
+11ac5e1 docs: correct the report's test count, commit list and key-prefix wording
+```
+
+## Step 0 — source-of-truth decision (`docs/SHIRT-SLOT-DESIGN.md`)
+
+**The mounted runtime files are the source of truth** for byte identity, because those are the files the
+pipeline mounts; the release stays immutable and authoritative for provenance. Measured now:
+
+| file | runtime (mounted) | release | identical |
+| --- | --- | --- | --- |
+| `sneaker-product-hero.tsx` | `a04878c1ae0fb618…` | `a04878c1ae0fb618…` | **yes** |
+| `adapter.ts` | `44aa9aac76d75a5b…` | `6b6a9341bc6d5dae…` | **no — listed divergence** |
+| `GeneratedProduct.tsx`, `product-page.css` | hashed | no release copy | n/a |
+
+The one divergence is the Part 1.2 fidelity fix in the runtime adapter. The schema pins the runtime
+baseline, records both hashes plus the reason, and the verifier fails on any change during filling (and,
+with `strictBaseline`, on drift from the pin). The claim is explicitly **not** "runtime equals release";
+promoting the fix to a `1.2.0` release is the correct follow-up and was not done.
+
+## Part 3 — slot schema, filler, byte-identity (done)
+
+Delivered: `registry/slots/block.sneaker-product-hero.json` (outside `registry/releases/**`),
+`scripts/lib/slot-fill.mjs`, `tests/slot-fill.test.mjs`.
+
+| test | result |
+| --- | --- |
+| 1. sneaker content fills the template; identity outside slots | **PASS** |
+| 2. shirt content fills the SAME template; identity | **PASS** |
+| 3. both keep all four non-slot files byte-identical | **PASS** (4 files hashed) |
+| 4. illegal write outside a slot rejected; bypass caught by the verifier | **PASS** |
+| 5. missing photo → visible degraded state, no substituted image path, wrong-category asset rejected | **PASS** |
+| 6. undeclared content key / undeclared domain rejected | **PASS** |
+| 7. two full passes, zero flips | **PASS** |
+
+**Broken variants, shown:**
+- removing the write guard in place makes test 4 fail with `Missing expected exception (IllegalWriteError)`
+  (6 passed / 1 failed), and restoring it returns 7/7 — so the guard is what the test measures;
+- a content object with an out-of-domain asset id (`footwear-01` for a shirt product) is **rejected**
+  (`ContentError`), not silently accepted;
+- an undeclared content key (`headline`) is rejected.
+
+**Defects the tests caught in my own work:** the schema's `contentSlots` was missing `domain`,
+`storyHeading` and `currency` (tests 1–3 failed until fixed); and test 4 initially wrote to `src/pages/…`
+while the schema paths are `foundation/web/src/pages/…`, so its verifier assertion failed for the wrong
+reason until corrected (`d10c558`).
+
+## Step 3b — retrieval amendment (done, post-test)
+
+| measure | before | after |
+| --- | --- | --- |
+| overall precision@3 (27 topical) | 0.852 | 0.852 |
+| overall precision@5 | 0.837 | 0.837 |
+| `coffee` / `pizza` / `mountain landscape` top-5 | 5 × accessories each | **empty each** |
+| misses (polo, chinos, kettlebell, fashion editorial) | 4 | 4 (left as-is, reported) |
+
+Cause and fix: with no detected category the scorer still awarded the 0.5 cutout bonus, so alphabetical
+order picked accessories; composition bonuses now require a content signal (category or tag match) and the
+result carries `no_match`. Query list unchanged; pre-fix numbers preserved in
+`docs/asset-precision-results.json`, post-fix in `docs/asset-precision-results-postfix.json`.
+
+## Test counts
+
+| suite | count |
+| --- | --- |
+| `foundation/web` vitest | **20/20 pass** (was 15 before Part 1) |
+| `node --test tests/slot-fill.test.mjs` | **7/7 pass** (new) |
+| `node --test tests/observability.test.mjs` | 6/6 pass |
+| `pytest tests/test_intake.py` | 1 failed / 4 passed — **pre-existing**, unchanged |
+
+## Where I stopped, exactly
+
+**Parts 5 and 6 were not done.** No rendered page exists for either content set, so none of the six spec
+measures has been produced by a real run, no screenshots exist, and the blind-scoring pack does not exist.
+Part 6 (six local runs) requires Part 5 to have passed first.
+
+**Unverified, and worth stating plainly:**
+- the filler's generated `ProductContent.tsx` has **never been compiled or typechecked** — Part 5 would
+  have done that; its text is asserted by string only;
+- the identity check covers the four mounted template files, not the rest of the built page;
+- nothing here shows the shirt page renders at all, let alone passes the visual criteria;
+- the runtime/release adapter divergence still needs a `1.2.0` release decision.
+
+**Model contribution in this session: none.** No inference of any kind was performed.
