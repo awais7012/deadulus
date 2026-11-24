@@ -68,16 +68,16 @@ Each failure is classified by stage and error type from the traces, not by impre
   `cart|admin-{1280,375}.png` (the two 1280 images opened). Routes: `/store/cart`, `/store/admin/cart`
   (labelled "demo, same browser only"). The 3b checks are defined in the harness and documented in SHOP-REPORT;
   `docs/SHOP-SPEC.md` (Stage 3a's nine) was not edited.
-- Stage 5 per-stage logging and viewer: every pipeline stage writes input, output, model-or-code, duration to the
-  run trace; one page to read a run stage by stage; shown on a Stage 3 run: NOT STARTED
+- Stage 5 per-stage logging and viewer: **NOT STARTED** (protocol for Stage 7 is committed first, see below)
 - Stage 6 content run (R3): local model writes the content object (brand, headline, intro, 12 products, footer
   tagline), fixed prompt and validation committed first; first verify that the seed reaches Ollama
   (options.seed), because earlier seeds 1-3 gave byte-identical output; if not, use 3 fixed different wordings;
   outcomes ACCEPTED / ACCEPTED_AFTER_REPAIR / REJECTED: NOT STARTED
-- Stage 7 ladder (R0, R1, R2 vs R3): write docs/LADDER-PROTOCOL.md FIRST and commit it (prompts, manifest format,
-  knowledge records, checks, failure categories, 3 distinct runs per rung, stop rules); then run; every run traced;
-  classify each failure by stage and category (format / import / props / state wiring / layout / other); report
-  descriptively, no inferential claims: NOT STARTED
+- Stage 7 ladder (R0, R1, R2 vs R3): **PROTOCOL COMMITTED, RUNS NOT STARTED** — `docs/LADDER-PROTOCOL.md`
+  (prompts, manifest generator `tests/make-ladder-manifest.mjs`, Appendix K retrieval path, 12 checks + mutants,
+  validity, taxonomy, reporting), generated `docs/ladder-manifest.json` + `docs/ladder-knowledge.json` +
+  `docs/ladder-image-ids.json`, and `docs/LADDER-PROTOCOL.sha256` with the hashes. No run may start before these
+  are committed.
 - Stage 8 report: docs/SHOP-REPORT.md with all numbers, what is unverified, what each rung shows: NOT STARTED
 
 ## Time rule

@@ -1,0 +1,34 @@
+[
+ {
+  "id": "K1",
+  "text": "Use the provided useCart() hook for all cart state. Methods: add(item), remove(id, size), setQuantity(id, size, qty), clear(); values: items, count, total. Do not write your own cart storage; the hook already persists to localStorage."
+ },
+ {
+  "id": "K2",
+  "text": "Keep products in one array of objects {id, name, price, category, image, sizes}. Render pages by mapping this array; never hard-code a product in JSX. Ids are unique and not the name."
+ },
+ {
+  "id": "K3",
+  "text": "A product card or product page calls useCart().add with the id, name, price, chosen size and image. The navbar shows count from useCart().count so it updates on every add."
+ },
+ {
+  "id": "K4",
+  "text": "List useCart().items; show name, size, price, quantity with - and + buttons calling setQuantity, a Remove button, each line total and the cart total. Show an empty-cart message when items is empty."
+ },
+ {
+  "id": "K5",
+  "text": "Keep category and query in component state; compute the visible list with filter over the product array; render the filtered list. Empty result shows a message."
+ },
+ {
+  "id": "K6",
+  "text": "Resolve every image with resolveAsset(path); never use a root-absolute /media path. Use only the image ids supplied; do not invent image URLs."
+ },
+ {
+  "id": "K7",
+  "text": "Use the provided router helpers; links must be relative to the app base so they work under a sub-path. Give every product card a link to its product page."
+ },
+ {
+  "id": "K8",
+  "text": "An admin page may read the same cart from useCart() and list the lines; label it demo, same browser only; do not claim real authentication."
+ }
+]
