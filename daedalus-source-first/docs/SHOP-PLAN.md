@@ -86,10 +86,7 @@ Each failure is classified by stage and error type from the traces, not by impre
   Already committed: `docs/LADDER-PROTOCOL.md` + `docs/LADDER-PROTOCOL.sha256`, script-generated
   `docs/ladder-manifest.json`, `docs/ladder-knowledge.json`, `docs/ladder-image-ids.json`,
   `tests/make-ladder-manifest.mjs`.
-- Stage 7a — the 12 protocol checks plus one mutant each, validated on the R3 shop: **NOT STARTED.** Evidence
-  required: a check module implementing C01–C12 with behaviour-only assertions; all 12 pass on the R3 shop; each
-  mutant fails **only** its own check; two full passes with **zero flips**; the mutant definitions and both pass
-  results recorded in `evidence/ladder-checks/`.
+- Stage 7a — the 12 protocol checks plus one mutant each, validated on the R3 shop: **ATTEMPTED — NOT DONE** (5f66f8d). `tests/ladder-checks.py` implements C01–C12 behaviour-only (roles/text/data hooks; absent feature = NOT_FOUND; checker crash = INFRA), applies 12 mutants in a temp copy only and verifies each reached the served build by bundle hash. **Acceptance not met:** pass 2 baselines are 10/12 on both the fixture and the r3b-A shop, because C05 and C06 FAIL on the fixture too — the new cart-count read in the module is the defect, caught by the same reconciliation rule as before. Only **1 of 12 mutants** (M01_build) fails *only* its own check; 6 mutants (M03, M04, M06, M09, M10, M11) break the build through unbalanced source patches, so their checks report INFRA. Pass 1 baselines are MISSING (stdout truncated); the runner's own results file was lost to a crash-on-close bug, which is now fixed. Evidence: `evidence/ladder-checks/observed-matrix.json` (transcribed, labelled). Remaining: fix the C05/C06 cart-count read; re-anchor every mutant patch to the real files; re-run to two passes with zero flips. Not DONE and not claimed as passing.
 - Stage 7b — runner for R0 + no-model stub dry run: **NOT STARTED.** Evidence required: a runner that does one-shot
   generation into the starter, runs the starter extractor, allows up to 3 attempts with the **verbatim** error only,
   builds, runs the 12 checks, writes a per-stage trace and viewer, detects tamper (frozen-file edits, own cart

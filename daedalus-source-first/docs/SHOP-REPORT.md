@@ -297,3 +297,21 @@ Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, show
    extractor + 3-attempt repair + build + 12 checks + trace/viewer/tamper/classification), and this session had no
    budget to build and validate it. The protocol, manifest generator and hashes are committed; the runner is the
    single remaining prerequisite before the 12 runs.
+
+---
+
+## STAGE 7a attempt — NOT DONE (5f66f8d)
+
+`tests/ladder-checks.py` (C01–C12 behaviour-only; mutants applied only to a temp copy, each verified to reach the
+served build by bundle hash). Observed matrix transcribed from stdout into `evidence/ladder-checks/observed-matrix.json`
+(the runner's own results file was lost to a crash-on-close bug, now fixed).
+
+- Pass 2 baselines: **10/12 on both the fixture shop and r3b-A** — C05 and C06 FAIL on the fixture too, so the new
+  cart-count read is a **defect of the check module**, not of the shop.
+- Mutants: **1/12 isolated** (M01_build). M02 fails C05/C06 and M07/M08 fail C05/C06, i.e. they are not isolating;
+  6 mutants break the build so their checks report INFRA; M12 fails C02 and C12. No mutation failed to reach the
+  bundle (hash changed in every case).
+- Pass 1 baselines: MISSING (truncated stdout).
+
+7a is **not accepted**. The module and the transcribed matrix are committed as evidence of the attempt; the plan lists
+the remaining work (fix C05/C06 count read, re-anchor the mutants, re-run).

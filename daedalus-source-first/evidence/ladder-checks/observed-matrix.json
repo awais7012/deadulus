@@ -1,0 +1,414 @@
+{
+ "note": "TRANSCRIBED from the run's stdout. The runner's own evidence/ladder-checks/results.json was never written because the process crashed on browser close before the write; that bug is fixed.",
+ "pass1_baseline_r3bA": "MISSING (stdout line truncated by tail); pass 2 is recorded in full",
+ "pass2_baseline_fixture": {
+  "C01": "PASS",
+  "C02": "PASS",
+  "C03": "PASS",
+  "C04": "PASS",
+  "C05": "FAIL",
+  "C06": "FAIL",
+  "C07": "PASS",
+  "C08": "PASS",
+  "C09": "PASS",
+  "C10": "PASS",
+  "C11": "PASS",
+  "C12": "PASS"
+ },
+ "pass2_baseline_r3bA": {
+  "C01": "PASS",
+  "C02": "PASS",
+  "C03": "PASS",
+  "C04": "PASS",
+  "C05": "FAIL",
+  "C06": "FAIL",
+  "C07": "PASS",
+  "C08": "PASS",
+  "C09": "PASS",
+  "C10": "PASS",
+  "C11": "PASS",
+  "C12": "PASS"
+ },
+ "pass2_mutants": {
+  "M01_build": {
+   "target": "C01",
+   "fails": [
+    "C01"
+   ],
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "bundle_changed": true
+  },
+  "M02_heading": {
+   "target": "C02",
+   "fails": [
+    "C05",
+    "C06"
+   ],
+   "infra": [],
+   "bundle_changed": true
+  },
+  "M03_six": {
+   "target": "C03",
+   "fails": [
+    "C01"
+   ],
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "bundle_changed": true
+  },
+  "M04_img": {
+   "target": "C04",
+   "fails": [
+    "C01"
+   ],
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "bundle_changed": true
+  },
+  "M05_noadd": {
+   "target": "C05",
+   "fails": [],
+   "infra": [],
+   "bundle_changed": true
+  },
+  "M06_nostore": {
+   "target": "C06",
+   "fails": [
+    "C01"
+   ],
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "bundle_changed": true
+  },
+  "M07_nototal": {
+   "target": "C07",
+   "fails": [
+    "C05",
+    "C06"
+   ],
+   "infra": [],
+   "bundle_changed": true
+  },
+  "M08_search": {
+   "target": "C08",
+   "fails": [
+    "C05",
+    "C06",
+    "C08"
+   ],
+   "infra": [],
+   "bundle_changed": true
+  },
+  "M09_nolink": {
+   "target": "C09",
+   "fails": [
+    "C01"
+   ],
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "bundle_changed": true
+  },
+  "M10_console": {
+   "target": "C10",
+   "fails": [
+    "C01"
+   ],
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "bundle_changed": true
+  },
+  "M11_wide": {
+   "target": "C11",
+   "fails": [
+    "C01"
+   ],
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "bundle_changed": true
+  },
+  "M12_banned": {
+   "target": "C12",
+   "fails": [
+    "C02",
+    "C12"
+   ],
+   "infra": [],
+   "bundle_changed": true
+  }
+ },
+ "pass1_mutants": {
+  "M01_build": {
+   "target": "C01",
+   "fails": [
+    "C01"
+   ],
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "bundle_changed": true
+  },
+  "M02_heading": {
+   "target": "C02",
+   "fails": [
+    "C05",
+    "C06"
+   ],
+   "infra": [],
+   "bundle_changed": true
+  },
+  "M03_six": {
+   "target": "C03",
+   "fails": [
+    "C01"
+   ],
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "bundle_changed": true
+  },
+  "M04_img": {
+   "target": "C04",
+   "fails": [
+    "C01"
+   ],
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "bundle_changed": true
+  },
+  "M05_noadd": {
+   "target": "C05",
+   "fails": [],
+   "infra": [],
+   "bundle_changed": true
+  },
+  "M06_nostore": {
+   "target": "C06",
+   "fails": [
+    "C01"
+   ],
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "bundle_changed": true
+  },
+  "M07_nototal": {
+   "target": "C07",
+   "fails": [
+    "C05",
+    "C06"
+   ],
+   "infra": [],
+   "bundle_changed": true
+  },
+  "M08_search": {
+   "target": "C08",
+   "fails": [
+    "C05",
+    "C06",
+    "C08"
+   ],
+   "infra": [],
+   "bundle_changed": true
+  },
+  "M09_nolink": {
+   "target": "C09",
+   "fails": [
+    "C01"
+   ],
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "bundle_changed": true
+  },
+  "M10_console": {
+   "target": "C10",
+   "fails": [
+    "C01"
+   ],
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "bundle_changed": true
+  },
+  "M11_wide": {
+   "target": "C11",
+   "fails": [
+    "C01"
+   ],
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "bundle_changed": true
+  },
+  "M12_banned": {
+   "target": "C12",
+   "fails": [
+    "C02",
+    "C12"
+   ],
+   "infra": [],
+   "bundle_changed": true
+  }
+ },
+ "isolated_mutants": [
+  "M01_build"
+ ],
+ "unintended_build_breakers": [
+  "M03_six",
+  "M04_img",
+  "M06_nostore",
+  "M09_nolink",
+  "M10_console",
+  "M11_wide"
+ ],
+ "acceptance": "NOT MET: baselines 10/12 (C05,C06 fail on the fixture too = module defect); 1/12 mutants isolated."
+}
