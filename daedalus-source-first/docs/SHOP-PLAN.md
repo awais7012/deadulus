@@ -38,11 +38,11 @@ Each failure is classified by stage and error type from the traces, not by impre
   state of its own), 4 jsdom tests with failing-first proofs (price formatting, onClick), web suite 42/42,
   `tsc` clean, sha256 recorded in SHOP-REPORT. Preceded by `docs/SHOP-SPEC.md` and the 12-product fixture
   (0545bb0).
-- Stage 3a-ii base-aware router + Navbar (cart count) + Footer: NOT STARTED. Evidence required: router base
-  derived from the runtime base so links work under a sub-path (no root-absolute links); a jsdom test that the
-  Home/Shop/Cart links resolve under a base such as `/p3/`; Navbar renders the count from `useCart` (test: 0,
-  then 1 after an add); Footer carries the brand and the demo notice; shared by all pages; web suite and `tsc`
-  green; commit by explicit path.
+- Stage 3a-ii base-aware router + Navbar (cart count) + Footer: DONE (424d672) — `routerBase()` derives the
+  base from the build (`BASE_URL`), `main.tsx` passes it as `BrowserRouter basename`, ShopNavbar shows brand +
+  Home/Shop/Cart + `useCart` count, ShopFooter carries the brand and demo notice. Evidence: jsdom tests under
+  `MemoryRouter basename="/p3"` assert `/p3/shop`, `/p3/cart` and base-correct index hrefs, the badge 0 → 1
+  after an add, and the demo notice; web suite 47/47, `tsc` clean.
 - Stage 3a-iii Home, Shop (filter + search) and Product pages: NOT STARTED. Evidence required: Home = the Stage 2B
   dark-surface hero for the featured fixture product plus a row of 4 cards; Shop = all 12 fixture cards via
   `ProductCard` with a category filter and a text search; Product = the hero for the selected fixture product;

@@ -122,3 +122,15 @@ Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, show
    photo vs cut-out, approximate palette, stock hidden, reflection owned by the component.
 
 **Stage 3 not started. Model calls: none. Network: none.**
+
+---
+
+## STAGE 3a-ii — base-aware router, Navbar, Footer (424d672)
+
+1. `routerBase()` normalises the build base and `main.tsx` mounts `BrowserRouter basename` with it, so links keep
+   a page base such as `/p3`; `withBase()` exists for hrefs built outside the router.
+2. ShopNavbar: brand link, Home/Shop/Cart, cart count from `useCart`; ShopFooter: brand + demo notice.
+3. Evidence: jsdom tests assert `/p3/shop` and `/p3/cart` hrefs, base-correct index hrefs, badge 0 → 1 after an
+   add, and the demo notice. Web suite **47/47**, `tsc` clean. Hashes of the three files recorded in the commit
+   session output.
+4. **Next:** Stage 3a-iii (Home/Shop/Product pages). **Model calls: none. Network: none.** Nothing pushed.
