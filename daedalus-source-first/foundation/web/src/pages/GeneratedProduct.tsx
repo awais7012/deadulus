@@ -108,7 +108,19 @@ export function GeneratedProductPage() {
   }
 
   return (
-    <div data-state="ready" data-generated="product" className="shop-surface">
+    <div
+      data-state="ready"
+      data-generated="product"
+      className="shop-surface"
+      style={{
+        ["--color-background" as string]: "#2b211b",
+        ["--color-foreground" as string]: "#f3e9df",
+        ["--color-muted-foreground" as string]: "#d8c6b6",
+        ["--color-border" as string]: "color-mix(in oklab, #f3e9df 18%, #2b211b)",
+        background: "radial-gradient(120% 90% at 50% 0%, #3d2c24 0%, #2b211b 60%, #241a14 100%)",
+        color: "#f3e9df",
+      } as React.CSSProperties}
+    >
       <header className="border-b border-border bg-background">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
           <span className="text-sm font-semibold tracking-wide uppercase">{brand.text || "Studio"}</span>

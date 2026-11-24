@@ -106,3 +106,19 @@ Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, show
    background is NOT achieved. Side-by-side: `evidence/shop-stage2/side-by-side.html` (+ screenshot).
 
 **Stage 3 not started. Model calls: none. Network: none.**
+
+---
+
+## STAGE 2B — dark warm surface achieved (2026-11-24)
+
+1. **Cause:** the stylesheet rules matched but lost to the app's background painting; the wrapper's
+   `var(--color-background)` still resolved light. Fixed **without !important** by setting the theme variables
+   and a radial gradient inline on the wrapper (edge `#2b211b`, glow `#3d2c24`, both explicit approximations).
+2. **Verified:** surface paints the gradient at 1280 and 375 (background-color computes transparent by design);
+   contrast against the gradient stops is **13.12:1** at the edge and **11.07:1** at the glow — both
+   above 4.5:1; criterion (h) passes (6 images, 0 broken, 0 failed); cart line id `700`
+   ≠ name; cart click/reload proof re-ran successfully (screenshot in `evidence/shop-stage2b/`).
+3. **Side-by-side:** `evidence/shop-stage2b/side-by-side.html` (+ `side-by-side-1280.png`). Still differs: framed
+   photo vs cut-out, approximate palette, stock hidden, reflection owned by the component.
+
+**Stage 3 not started. Model calls: none. Network: none.**
