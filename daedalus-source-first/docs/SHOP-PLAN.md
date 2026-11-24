@@ -112,11 +112,20 @@ Each failure is classified by stage and error type from the traces, not by impre
   The guard rails were themselves tested: a deliberately wrong pinned hash for the manifest and for the
   knowledge file makes the runner refuse to start, and an oversized prompt trips the num_ctx gate instead of
   being truncated.
-- Stage 7d — 45-minute cap amendment, then the 12 runs: **NOT STARTED.** Evidence required: a **dated amendment to
-  `docs/LADDER-PROTOCOL.md`** (committed **before any run**, with the protocol re-hashed) adding a per-run
-  wall-clock cap of **45 minutes**, a run over the cap marked **TIMEOUT** and classified by the stage it reached;
-  then the 12 real runs (R0/R2/R1 × wordings A/B/C) under `caffeinate`, written once. Evidence: 12 run directories
-  with traces, viewers and a rung summary.
+- Stage 7d — 45-minute cap amendment, then the 9 real runs: **IN PROGRESS** (code 3b380c3).
+  Amendment committed **before any run** (`docs/LADDER-PROTOCOL.md` + re-hashed `LADDER-PROTOCOL.sha256`): per-run
+  wall-clock cap **45 min**, over-cap runs marked **TIMEOUT** and classified by the stage reached; order interleaved
+  by wording (A: R0,R2,R1 then B then C) so a cut-short batch stays balanced; the batch stops after **2 consecutive
+  INFRA** errors; R1 delivers all 8 records verbatim with retrieval hits NOT RUN.
+  Batch started **2026-11-24T21:09:34Z** under `caffeinate -i`, detached, logging to
+  `evidence/ladder-runs/batch.log`; results write-once under `evidence/ladder-runs/`; local `qwen2.5-coder:7b` only.
+  Command: `nohup caffeinate -i bash scripts/ladder-batch.sh >> evidence/ladder-runs/batch.log 2>&1 &`
+  Progress: `.venv/bin/python scripts/ladder-status.py` and `tail -f evidence/ladder-runs/batch.log`; resume by
+  re-running the same command (finished runs are skipped, never overwritten); stop with `pkill -f ladder-batch.sh`.
+  First run confirmed running: `r0-A-20261124T210934Z` (status RUNNING). **A false start is recorded:** the first
+  launcher used `timeout`, which macOS lacks, so nine runs exited rc=127 instantly before any model call; that log is
+  kept as `evidence/ladder-runs/batch.failed-attempt.log` and the launcher now uses a portable watchdog. Not finished —
+  the 9 runs are running in the background.
 - Stage 7e — summary: **NOT STARTED.** Evidence required: `docs/LADDER-RESULTS.md` with the per-rung table (runs,
   valid runs, checks mean and per check, failure stage/category, tokens, wall time, blind UI/UX scores) and links to
   every viewer. Descriptive only; no inferential claims.

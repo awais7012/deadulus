@@ -108,7 +108,7 @@ def classify(stages, build_ok, tamper):
     if tamper: cats.append("did-not-use-primitive")
     return cats or ["other"]
 
-def run(rung="R0", wording="A", stub=False, results_root=None, name=None):
+def run(rung="R0", wording="A", stub=False, results_root=None, name=None, cap=45):
     assert rung in ("R0", "R2", "R1"), "rungs are R0, R2 and R1; R3 is Stage 6"
     root = Path(results_root or RESULTS_ROOT)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -162,9 +162,26 @@ def run(rung="R0", wording="A", stub=False, results_root=None, name=None):
                "retrieval_hits": "NOT RUN — the one-off seed step has not been performed; the eight records are delivered verbatim and untrimmed"})
     caller = call_stub if stub else call_ollama
     files, build_ok, build_res, err = {}, False, None, None
+    deadline = time.time() + cap * 60
+    trace["cap_minutes"] = cap
     for attempt in (1, 2, 3):
+        if time.time() > deadline:
+            trace["label"] = "TIMEOUT"
+            trace["timeout_at_stage"] = "before attempt " + str(attempt)
+            stage("cap", "code", {"cap_minutes": cap}, {"TIMEOUT": "wall-clock cap reached before attempt " + str(attempt)})
+            break
         text = prompt if attempt == 1 else prompt + "\n\nBUILD ERROR (verbatim):\n" + err
-        r = caller(text)
+        try:
+            r = caller(text)
+        except Exception as exc:
+            trace["label"] = "INFRA"
+            trace["infra_error"] = str(exc)[:200]
+            stage("generate.attempt." + str(attempt), "model", {"attempt": attempt, "error": str(exc)[:200]},
+                  {"error": "model call failed"}, extraction={"ok": False, "files": 0})
+            trace["classification"] = ["INFRA"]
+            trace["finished_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            (run_dir/"trace.json").write_text(json.dumps(trace, indent=1) + "\n"); write_viewer(run_dir)
+            return run_dir, trace
         files = extract(r["raw"])
         for rel, body in files.items():
             (project/rel).parent.mkdir(parents=True, exist_ok=True); (project/rel).write_text(body)
@@ -190,7 +207,11 @@ def run(rung="R0", wording="A", stub=False, results_root=None, name=None):
             res = lc.check_dist(b, project/"dist", build_ok)
             b.close()
         trace["checks"] = [{"id": k, "pass": v[0], "detail": v[1]} for k, v in res.items()]
+    if "label" not in trace:
+        trace["label"] = "OK" if build_ok else "FAILED"
     trace["classification"] = classify(trace["stages"], build_ok, trace["tamper"])
+    if trace["label"] == "TIMEOUT" and "TIMEOUT" not in trace["classification"]:
+        trace["classification"] = ["TIMEOUT"] + trace["classification"]
     trace["finished_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     (run_dir/"trace.json").write_text(json.dumps(trace, indent=1) + "\n")
     write_viewer(run_dir)
@@ -225,7 +246,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rung", default="R0"); ap.add_argument("--wording", default="A")
     ap.add_argument("--stub", action="store_true"); ap.add_argument("--results-root"); ap.add_argument("--run-name")
-    ap.add_argument("--show-prompts", action="store_true")
+    ap.add_argument("--show-prompts", action="store_true"); ap.add_argument("--cap-minutes", type=int, default=45)
     a = ap.parse_args()
     if a.show_prompts:
         cfg = read_config(); np_out = cfg["num_predict"]["single_shot"]
@@ -240,10 +261,10 @@ def main():
                   + " records; image ids " + str(info.get("image_ids", "-")))
             if not fits: raise SystemExit(2)
         return
-    d, t = run(a.rung, a.wording, stub=a.stub, results_root=a.results_root, name=a.run_name)
+    d, t = run(a.rung, a.wording, stub=a.stub, results_root=a.results_root, name=a.run_name, cap=a.cap_minutes)
     print("run dir:", d)
     print("checks:", {c["id"]: c["pass"] for c in t["checks"]})
-    print("classification:", t["classification"], "| tamper:", t["tamper"])
+    print("label:", t.get("label"), "| classification:", t["classification"], "| tamper:", t["tamper"])
 
 if __name__ == "__main__":
     main()
