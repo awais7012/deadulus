@@ -33,9 +33,25 @@ Each failure is classified by stage and error type from the traces, not by impre
 - Stage 1 cart primitive (cart-core, CartProvider, tests): DONE (de840f5)
 - Stage 1B hero click proof in a real browser (sizes through parser/adapter/filler): DONE (1af0e0f)
 - Stage 2 / 2B hero fidelity: framed photo, dark warm surface verified: DONE (977e07d, fc3a8fe)
-- Stage 3a card primitive, routes (Home/Shop/Product), Navbar, Footer, 12-product fixture, SHOP-SPEC.md, checks:
-  IN PROGRESS — card primitive + jsdom tests committed (see Stage 3a note below); routes, Navbar, Footer, pages and
-  the nine Playwright checks NOT built; SHOP-SPEC.md and the 12-product fixture already committed (0545bb0).
+- Stage 3a-i card primitive: DONE (3908967) — `foundation/web/src/components/blocks/product-card.tsx` (image via
+  `resolveAsset` against a page base, name, 2-decimal price, optional size chips, ADD calling `onAdd`, no cart
+  state of its own), 4 jsdom tests with failing-first proofs (price formatting, onClick), web suite 42/42,
+  `tsc` clean, sha256 recorded in SHOP-REPORT. Preceded by `docs/SHOP-SPEC.md` and the 12-product fixture
+  (0545bb0).
+- Stage 3a-ii base-aware router + Navbar (cart count) + Footer: NOT STARTED. Evidence required: router base
+  derived from the runtime base so links work under a sub-path (no root-absolute links); a jsdom test that the
+  Home/Shop/Cart links resolve under a base such as `/p3/`; Navbar renders the count from `useCart` (test: 0,
+  then 1 after an add); Footer carries the brand and the demo notice; shared by all pages; web suite and `tsc`
+  green; commit by explicit path.
+- Stage 3a-iii Home, Shop (filter + search) and Product pages: NOT STARTED. Evidence required: Home = the Stage 2B
+  dark-surface hero for the featured fixture product plus a row of 4 cards; Shop = all 12 fixture cards via
+  `ProductCard` with a category filter and a text search; Product = the hero for the selected fixture product;
+  add-to-cart from a card and from the hero updates the navbar count; a component-level test that filter and
+  search change the grid; build and `tsc` green; commit.
+- Stage 3a-iv the nine Playwright checks from `docs/SHOP-SPEC.md`: NOT STARTED. Evidence required: each check run
+  with its broken variant shown failing BEFORE the fix; results reported pass / fail / **not measured**
+  (unproven checks are not passes); screenshots of Home, Shop and Product at 1280 and 375; the three 1280 images
+  opened with `open`; commit and SHOP-REPORT update.
 - Stage 3b Cart page (lines, quantity, remove, total, empty state), /admin/cart demo page (reads the same
   localStorage, labelled "demo, same browser only"), spec checks for them, screenshots: NOT STARTED
 - Stage 5 per-stage logging and viewer: every pipeline stage writes input, output, model-or-code, duration to the
@@ -49,12 +65,6 @@ Each failure is classified by stage and error type from the traces, not by impre
   classify each failure by stage and category (format / import / props / state wiring / layout / other); report
   descriptively, no inferential claims: NOT STARTED
 - Stage 8 report: docs/SHOP-REPORT.md with all numbers, what is unverified, what each rung shows: NOT STARTED
-
-### Stage 3a note (2026-11-24)
-- DONE within 3a: `docs/SHOP-SPEC.md` (nine checks pre-registered), `src/lib/shop/fixture.ts` + tests (12 labelled
-  fixture shirts, asset-search ids `shirts-01..12`), and `src/components/blocks/product-card.tsx` + jsdom tests
-  (commit recorded in SHOP-REPORT). Not done: router with configurable base, Navbar, Footer, Home/Shop/Product
-  pages, and running the nine checks.
 
 ## Time rule
 Student's hard stop for experiments is Wednesday 2026-11-25 evening. Stages not DONE by then stay NOT DONE and are
