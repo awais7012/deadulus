@@ -5,7 +5,7 @@
 2. Do the FIRST stage below whose status is not DONE. Do not skip ahead, do not redo DONE stages.
 3. When it is finished (or blocked), update its status here (DONE / BLOCKED + exact error), commit by explicit
    path, print a 5-line status, and stop. Never mark DONE without the evidence named in the stage.
-Rules always: no push; no frozen component edits; no secrets (grep `sk-or-`); no paid call; local Ollama
+Rules always: no push; no frozen component edits; no API keys or secrets anywhere; no paid call; local Ollama
 (`qwen2.5-coder:7b`, 0.40.15) only in Stage 6; never touch `runner/serve_domain.py`; do not commit `knowledge.mjs`;
 write pass criteria BEFORE running anything; label fixtures as fixtures; single runs are labelled single-run.
 
