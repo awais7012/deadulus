@@ -1,0 +1,62 @@
+{
+ "baseline": {
+  "10_cart_page": {
+   "pass": true,
+   "detail": {
+    "lines": 1,
+    "text": "XYZ\nHome\nShop\nCart\n1\nCart\nEveryday Oxford\nSize M\n$59.00\n\u2212\n1\n+\nRemove\n$59.00\n\nTotal $59.00\n\nView as admin (demo)\nContinue shopping\n\nDemo cart \u2014 items are kept in this browser only. No payment is proces"
+   }
+  },
+  "11_quantity_and_remove": {
+   "pass": true,
+   "detail": {
+    "up": true,
+    "down": true,
+    "removed": true
+   }
+  },
+  "12_empty_state": {
+   "pass": true,
+   "detail": {}
+  },
+  "13_admin_demo": {
+   "pass": true,
+   "detail": {
+    "rows": 1,
+    "text": "XYZ\nHome\nShop\nCart\n1\nAdmin \u2014 cart\n\ndemo, same browser only; a real admin view needs a backend\n\nProduct\tSize\tQty\tPrice\tLine\nEveryday Oxford\tM\t1\t$59.00\t$59.00\n\nTotal $59.00\n\nBack to cart\n\nXYZ\n\nDemo stor"
+   }
+  }
+ },
+ "mutations": {
+  "10_cart_page": {
+   "target_failed": true,
+   "bundle_changed": true,
+   "detail": {
+    "lines": 0,
+    "text": "XYZ\nHome\nShop\nCart\n1\nCart\n\nYour cart is empty.\n\nBrowse shirts\n\nXYZ\n\nDemo storefront \u2014 front-end only. The cart is stored in this browser; no payment is processed and no order is placed."
+   },
+   "error": null
+  },
+  "11_quantity_and_remove": {
+   "target_failed": true,
+   "bundle_changed": true,
+   "detail": null,
+   "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_label(re.compile(r\"remove Everyday Oxford\"))\n"
+  },
+  "12_empty_state": {
+   "target_failed": true,
+   "bundle_changed": true,
+   "detail": {},
+   "error": null
+  },
+  "13_admin_demo": {
+   "target_failed": true,
+   "bundle_changed": true,
+   "detail": {
+    "rows": 1,
+    "text": "XYZ\nHome\nShop\nCart\n1\nAdmin \u2014 cart\n\nadmin\n\nProduct\tSize\tQty\tPrice\tLine\nEveryday Oxford\tM\t1\t$59.00\t$59.00\n\nTotal $59.00\n\nBack to cart\n\nXYZ\n\nDemo storefront \u2014 front-end only. The cart is stored in this b"
+   },
+   "error": null
+  }
+ }
+}

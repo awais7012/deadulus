@@ -62,8 +62,12 @@ Each failure is classified by stage and error type from the traces, not by impre
   mutation had been hitting the aria-label (`${count}`) instead of the visible `{count}`, so it never changed
   the badge; and the overflow check was strengthened to be clipping-aware because its first version reported the
   hero's deliberately clipped colourway word as overflow (see SHOP-REPORT). The spec was not edited.
-- Stage 3b Cart page (lines, quantity, remove, total, empty state), /admin/cart demo page (reads the same
-  localStorage, labelled "demo, same browser only"), spec checks for them, screenshots: NOT STARTED
+- Stage 3b Cart page (lines, quantity, remove, total, empty state) and /admin/cart demo: **DONE** — baseline
+  **4/4 pass**, broken-variant proofs **4/4**, each mutation verified by a bundle-hash change.
+  Evidence: `tests/shop-cart-acceptance.py`, `evidence/shop-stage3b/acceptance.json`, screenshots
+  `cart|admin-{1280,375}.png` (the two 1280 images opened). Routes: `/store/cart`, `/store/admin/cart`
+  (labelled "demo, same browser only"). The 3b checks are defined in the harness and documented in SHOP-REPORT;
+  `docs/SHOP-SPEC.md` (Stage 3a's nine) was not edited.
 - Stage 5 per-stage logging and viewer: every pipeline stage writes input, output, model-or-code, duration to the
   run trace; one page to read a run stage by stage; shown on a Stage 3 run: NOT STARTED
 - Stage 6 content run (R3): local model writes the content object (brand, headline, intro, 12 products, footer

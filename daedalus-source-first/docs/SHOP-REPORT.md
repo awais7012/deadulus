@@ -210,3 +210,18 @@ Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, show
 | checks/spec edited | the **overflow check** was strengthened (clipping-aware); `docs/SHOP-SPEC.md` untouched |
 
 **Model calls: none. Network: none.** Nothing pushed; `knowledge.mjs` uncommitted. Next unfinished stage: **3b**.
+
+---
+
+## STAGE 3b — cart page and admin demo (27afcfe)
+
+1. `/store/cart`: lines with name/size/price, quantity −/+, Remove, per-line total and a cart total; empty state
+   ("Your cart is empty."); demo notice; link to the admin demo. `/store/admin/cart`: the same localStorage cart,
+   labelled **"demo, same browser only; a real admin view needs a backend"**.
+2. Evidence: **baseline 4/4**, **broken-variant proofs 4/4**, each mutation proven by a bundle-hash change
+   (`tests/shop-cart-acceptance.py`, `evidence/shop-stage3b/acceptance.json`); screenshots at 1280/375, the two
+   1280 images opened.
+3. Unit tests for both pages (empty state, line/qty/remove/total, admin reads the same cart and states its scope):
+   web suite **55/55**, `tsc` clean, `vite build` green.
+4. **Not done:** no checkout, no backend, no real authorisation — the admin page says so. **Model calls: none.**
+   Nothing pushed; `knowledge.mjs` uncommitted.
