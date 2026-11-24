@@ -423,3 +423,60 @@ web vitest **20/20** · `slot-fill` **9/9** · `observability` **6/6** · `pytes
 - visual quality (student's blind scoring; screenshots saved, not scored by me).
 
 **Model calls this session: none. Part 6 not started, as instructed.**
+
+---
+
+# SIXTH SESSION — the hero leak was my harness, and it is fixed (2026-11-24)
+
+**No model was called. No network. Nothing pushed.**
+
+## Commits
+
+```
+0ead08c Isolated render with explicit props: the component honours title/description/price
+4dfb64a Report: hero diagnosis (iii), criterion (g) baseline, the 10.88 px source
+```
+
+## Isolated render (decides the component question)
+
+`tests/hero-isolated-render.py` mounts `SneakerProductHero` alone with `title: "TEST SHIRT NAME"`,
+`price: 49`, a probe description and probe variants. Measured (`docs/hero-isolated-render.json`):
+
+| field | result |
+| --- | --- |
+| headline prop | **present** ("TEST SHIRT NAME"); built-in "Kestrel" **absent** |
+| description prop | **present**; built-in "springy foam core" **absent** |
+| price prop | **present** ("$49"); "$250"/"$240"/"$265" **absent** |
+| eyebrow prop | **present** |
+| variant name | **present** ("TEST SHIRT BLUE", uppercased by the component) |
+| size labels | **S, M** present; 36/37/38/39/40 **absent** |
+
+So the component honours its props: **the earlier (iii) classification was wrong.**
+
+## Real cause (found, fixed)
+
+`scripts/part5-render.py` selected product names with `kind == "shirts"` while the loop passes `"shirt"` →
+the shirt page was fed **sneaker names with shirt image ids**. That is exactly the observed pattern (shirt
+heading + Kestrel hero + shirt photos). Fixed to `kind in ("shirt", "shirts")`.
+
+## Before / after (new screenshots in `evidence/part5-shots-r2/`)
+
+| page | r1 photos | r2 photos |
+| --- | --- | --- |
+| sneaker | 0 shirt / 3 non-shirt | 0 shirt / 3 non-shirt |
+| shirt | 3 shirt / 0 non-shirt | 3 shirt / 0 non-shirt |
+
+| criterion (g) | r1 | r2 |
+| --- | --- | --- |
+| shirt | FAIL — Kestrel, Vapor Pace, KESTREL, 250 | **PASS** |
+| sneaker | PASS | PASS |
+
+Identity, diagnostics, silhouettes, `tsc` and `vite` results for r2 are in `docs/part5-results-r2.json`.
+
+## Still unverified
+
+- criterion (d) on both pages (stub data path);
+- the shopper-facing result is now consistent, but visual quality is still the student's blind score;
+- no `1.2.0` release is needed for this symptom; the runtime/release adapter divergence remains open.
+
+**Model calls: none. Part 6 not started.**

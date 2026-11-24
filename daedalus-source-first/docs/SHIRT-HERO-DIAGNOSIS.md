@@ -83,4 +83,31 @@ the observed page exactly (shirt heading + Kestrel hero) and also explains why t
 same sneaker rows would give footwear photos — so the row set is the thing to capture, and this is **not yet
 settled**). Next step, before any fix: capture the `/api/products` response body on the shirt page and log
 the props the page passes to the hero. No code was changed in this session.
+---
+
+## CORRECTION 2 — the real root cause was MY harness, not the template (2026-11-24)
+
+The isolated render (previous section) proved the component honours `title`, `description` and `price`. The
+cause of the Part 5 leak was then found in the harness itself:
+`scripts/part5-render.py` chose product **names** with `kind == "shirts"` while the loop passes `"shirt"`, so
+the shirt page received the **sneaker names with shirt image ids**. One character, and it produced exactly
+what looked like a template defect: a shirt heading (from the slot content module) over a Kestrel hero (from
+the API rows).
+
+Fixed deterministically (`kind in ("shirt", "shirts")`), re-rendered into a **new** folder
+(`evidence/part5-shots-r2/`, old shots untouched), and re-measured.
+
+| page | before (r1) | after (r2) |
+| --- | --- | --- |
+| sneaker | 0 shirt / 3 non-shirt | 0 shirt / 3 non-shirt |
+| shirt | 3 shirt / 0 non-shirt | 3 shirt / 0 non-shirt |
+
+| criterion (g) | before | after |
+| --- | --- | --- |
+| shirt page | FAIL — Kestrel, Vapor Pace, KESTREL, 250 | **PASS** |
+| sneaker page | PASS | PASS |
+
+The earlier diagnosis is superseded twice: **(iii) was wrong** (the defaults are inert), and the leak was
+**(iv) a harness data-path defect**, not a template limit. No template file was edited, and no `1.2.0`
+release is needed for this particular symptom.
 

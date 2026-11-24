@@ -16,8 +16,8 @@ NODE = shutil.which("node"); NPM = shutil.which("npm")
 TSC = WEB / "node_modules/.bin/tsc"; VITE = WEB / "node_modules/.bin/vite"
 DIAGNOSTICS = ["block.sneaker", "component source", "express", "mysql", "inventory is unknown",
                "not available in this source", "pottery", "scoped controller stylesheet", "seed-footwear", "test data"]
-OUT = ROOT / "evidence/part5-shots"; OUT.mkdir(parents=True, exist_ok=True)
-RESULT = ROOT / "docs/part5-results.json"
+OUT = ROOT / "evidence/part5-shots-r2"; OUT.mkdir(parents=True, exist_ok=True)
+RESULT = ROOT / "docs/part5-results-r2.json"
 LIB_IDS = sorted(ASSETS)
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -53,7 +53,7 @@ def content_for(kind):
     ids, audit = search_assets(req, want)
     if not ids:
         raise SystemExit(f"asset-search returned no {want} asset for {kind}: {audit}")
-    names = [("Everyday Oxford", 59), ("Weekend Tee", 29), ("Field Shirt", 45)] if kind == "shirts" \
+    names = [("Everyday Oxford", 59), ("Weekend Tee", 29), ("Field Shirt", 45)] if kind in ("shirt", "shirts") \
         else [("Kestrel Vapor Pace 3", 250), ("Kestrel Vapor Pace 3 Onyx", 265), ("Kestrel Trail", 220)]
     obj["products"] = [{"name": names[i][0], "price": names[i][1], "copy": "Demonstration product",
                         "assetId": ids[i % len(ids)]} for i in range(3)]
