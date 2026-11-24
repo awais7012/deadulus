@@ -315,3 +315,21 @@ served build by bundle hash). Observed matrix transcribed from stdout into `evid
 
 7a is **not accepted**. The module and the transcribed matrix are committed as evidence of the attempt; the plan lists
 the remaining work (fix C05/C06 count read, re-anchor the mutants, re-run).
+
+---
+
+## STAGE 7a — DONE
+
+`tests/ladder-checks.py`: C01–C12 behaviour-only; absent feature → NOT_FOUND, checker crash → INFRA; 12 mutants
+applied only to a temp copy, each verified to reach the served build (11 by changed bundle hash, M04 by removing the
+first image from the served `dist`, labelled as such).
+
+- Baselines **12/12 PASS, both the fixture shop and r3b-content-A, in two independent passes**.
+- **All 12 mutants fail exactly and only their own check** (M01 build, M02 page heading, M03 card count, M04 image
+  load, M05 add control, M06 reload persistence, M07 cart total, M08 search, M09 navigation, M10 console error,
+  M11 overflow, M12 other-content strings).
+- Pass 1 vs pass 2: **zero flips**.
+- Two defects my first attempt had were caught by this same discipline and fixed: C02 counted any visible heading
+  (a card `h3` satisfied it) and C07 accepted the per-line amounts as the cart total.
+- Evidence: `evidence/ladder-checks/results.json`. The earlier attempt's transcription stays as
+  `evidence/ladder-checks/observed-matrix.json`, superseded. No model call; localhost only.

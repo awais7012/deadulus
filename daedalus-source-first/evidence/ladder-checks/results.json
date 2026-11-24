@@ -1,0 +1,2833 @@
+{
+ "passes": 2,
+ "runs": {
+  "p1-baseline-fixture": {
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 796,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$177.00"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 1,
+      "query": "Everyday"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   },
+   "bundle": "a55153cade4bd3d2"
+  },
+  "p1-baseline-r3bA": {
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   },
+   "bundle": "1c2b8b5e2533ddd6"
+  },
+  "p1-M01_build": {
+   "target": "C01",
+   "fails": [
+    "C01"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "checks": {
+    "C01": [
+     "FAIL",
+     {
+      "build_exit": 1,
+      "log": ")\n    at async CAC.<anonymous> (file:///Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/foundation/web/node_modules/vite/dist/node/cli.js:776:3) {\n  errors: [Getter/Setter]\n}\n"
+     }
+    ],
+    "C02": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C03": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C04": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C05": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C06": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C07": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C08": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C09": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C10": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C11": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C12": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ]
+   }
+  },
+  "p1-M02_heading": {
+   "target": "C02",
+   "fails": [
+    "C02"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "FAIL",
+     {
+      "chars": 846,
+      "page_headings": 0
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p1-M03_six": {
+   "target": "C03",
+   "fails": [
+    "C03"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 518,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "FAIL",
+     {
+      "cards": 6,
+      "distinct_images": 6
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 6
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 6,
+      "after": 1,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p1-M04_img": {
+   "target": "C04",
+   "fails": [
+    "C04"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": false,
+   "delivery": "asset removed from served dist",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "FAIL",
+     {
+      "broken": [
+       {
+        "src": "http://127.0.0.1:62093/media/library/shirts-01.webp",
+        "w": 0
+       }
+      ],
+      "failed_requests": []
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p1-M05_noadd": {
+   "target": "C05",
+   "fails": [
+    "C05"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "FAIL",
+     {
+      "before": 0,
+      "after": 0
+     }
+    ],
+    "C06": [
+     "NOT_FOUND",
+     {
+      "reason": "no cart state to persist (see C05)"
+     }
+    ],
+    "C07": [
+     "NOT_FOUND",
+     {
+      "lines": 0,
+      "qty_controls": 0
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p1-M06_nostore": {
+   "target": "C06",
+   "fails": [
+    "C06"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "FAIL",
+     {
+      "before_reload": 1,
+      "after_reload": 0
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$29.99"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p1-M07_nototal": {
+   "target": "C07",
+   "fails": [
+    "C07"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "FAIL",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total_visible": false,
+      "total": null
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p1-M08_search": {
+   "target": "C08",
+   "fails": [
+    "C08"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "FAIL",
+     {
+      "before": 12,
+      "after": 12,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p1-M09_nolink": {
+   "target": "C09",
+   "fails": [
+    "C09"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "FAIL",
+     {
+      "left_shop_view": false,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p1-M10_console": {
+   "target": "C10",
+   "fails": [
+    "C10"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "FAIL",
+     {
+      "errors": [
+       "mutant console error"
+      ]
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p1-M11_wide": {
+   "target": "C11",
+   "fails": [
+    "C11"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "FAIL",
+     {
+      "375": {
+       "doc_overflow": 1149,
+       "elements": [
+        "HTML",
+        "BODY",
+        "DIV",
+        "DIV"
+       ]
+      },
+      "1280": {
+       "doc_overflow": 308,
+       "elements": [
+        "HTML",
+        "BODY",
+        "DIV",
+        "DIV"
+       ]
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p1-M12_banned": {
+   "target": "C12",
+   "fails": [
+    "C12"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 859,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "FAIL",
+     {
+      "hits": [
+       "kestrel"
+      ]
+     }
+    ]
+   }
+  },
+  "p2-baseline-fixture": {
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 796,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$177.00"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 1,
+      "query": "Everyday"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   },
+   "bundle": "a55153cade4bd3d2"
+  },
+  "p2-baseline-r3bA": {
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   },
+   "bundle": "1c2b8b5e2533ddd6"
+  },
+  "p2-M01_build": {
+   "target": "C01",
+   "fails": [
+    "C01"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "checks": {
+    "C01": [
+     "FAIL",
+     {
+      "build_exit": 1,
+      "log": ")\n    at async CAC.<anonymous> (file:///Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/foundation/web/node_modules/vite/dist/node/cli.js:776:3) {\n  errors: [Getter/Setter]\n}\n"
+     }
+    ],
+    "C02": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C03": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C04": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C05": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C06": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C07": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C08": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C09": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C10": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C11": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ],
+    "C12": [
+     "INFRA",
+     {
+      "reason": "build failed; browser checks not run"
+     }
+    ]
+   }
+  },
+  "p2-M02_heading": {
+   "target": "C02",
+   "fails": [
+    "C02"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "FAIL",
+     {
+      "chars": 846,
+      "page_headings": 0
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p2-M03_six": {
+   "target": "C03",
+   "fails": [
+    "C03"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 518,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "FAIL",
+     {
+      "cards": 6,
+      "distinct_images": 6
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 6
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 6,
+      "after": 1,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p2-M04_img": {
+   "target": "C04",
+   "fails": [
+    "C04"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": false,
+   "delivery": "asset removed from served dist",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "FAIL",
+     {
+      "broken": [
+       {
+        "src": "http://127.0.0.1:64781/media/library/shirts-01.webp",
+        "w": 0
+       }
+      ],
+      "failed_requests": []
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p2-M05_noadd": {
+   "target": "C05",
+   "fails": [
+    "C05"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "FAIL",
+     {
+      "before": 0,
+      "after": 0
+     }
+    ],
+    "C06": [
+     "NOT_FOUND",
+     {
+      "reason": "no cart state to persist (see C05)"
+     }
+    ],
+    "C07": [
+     "NOT_FOUND",
+     {
+      "lines": 0,
+      "qty_controls": 0
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p2-M06_nostore": {
+   "target": "C06",
+   "fails": [
+    "C06"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "FAIL",
+     {
+      "before_reload": 1,
+      "after_reload": 0
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$29.99"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p2-M07_nototal": {
+   "target": "C07",
+   "fails": [
+    "C07"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "FAIL",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total_visible": false,
+      "total": null
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p2-M08_search": {
+   "target": "C08",
+   "fails": [
+    "C08"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "FAIL",
+     {
+      "before": 12,
+      "after": 12,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p2-M09_nolink": {
+   "target": "C09",
+   "fails": [
+    "C09"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "FAIL",
+     {
+      "left_shop_view": false,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p2-M10_console": {
+   "target": "C10",
+   "fails": [
+    "C10"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "FAIL",
+     {
+      "errors": [
+       "mutant console error"
+      ]
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p2-M11_wide": {
+   "target": "C11",
+   "fails": [
+    "C11"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 851,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "FAIL",
+     {
+      "375": {
+       "doc_overflow": 1149,
+       "elements": [
+        "HTML",
+        "BODY",
+        "DIV",
+        "DIV"
+       ]
+      },
+      "1280": {
+       "doc_overflow": 308,
+       "elements": [
+        "HTML",
+        "BODY",
+        "DIV",
+        "DIV"
+       ]
+      }
+     }
+    ],
+    "C12": [
+     "PASS",
+     {
+      "hits": 0
+     }
+    ]
+   }
+  },
+  "p2-M12_banned": {
+   "target": "C12",
+   "fails": [
+    "C12"
+   ],
+   "non_target_fails": [],
+   "isolated": true,
+   "bundle_changed": true,
+   "delivery": "bundle hash changed",
+   "infra": [],
+   "checks": {
+    "C01": [
+     "PASS",
+     {
+      "build_exit": 0
+     }
+    ],
+    "C02": [
+     "PASS",
+     {
+      "chars": 859,
+      "page_headings": 1
+     }
+    ],
+    "C03": [
+     "PASS",
+     {
+      "cards": 12,
+      "distinct_images": 12
+     }
+    ],
+    "C04": [
+     "PASS",
+     {
+      "images": 12
+     }
+    ],
+    "C05": [
+     "PASS",
+     {
+      "before": 0,
+      "after": 1
+     }
+    ],
+    "C06": [
+     "PASS",
+     {
+      "before_reload": 2,
+      "after_reload": 2
+     }
+    ],
+    "C07": [
+     "PASS",
+     {
+      "lines": 1,
+      "qty_controls": 1,
+      "total": "$89.97"
+     }
+    ],
+    "C08": [
+     "PASS",
+     {
+      "before": 12,
+      "after": 3,
+      "query": "Classic"
+     }
+    ],
+    "C09": [
+     "PASS",
+     {
+      "left_shop_view": true,
+      "product_heading": true
+     }
+    ],
+    "C10": [
+     "PASS",
+     {
+      "errors": 0
+     }
+    ],
+    "C11": [
+     "PASS",
+     {
+      "375": {
+       "doc_overflow": 0,
+       "elements": []
+      },
+      "1280": {
+       "doc_overflow": 0,
+       "elements": []
+      }
+     }
+    ],
+    "C12": [
+     "FAIL",
+     {
+      "hits": [
+       "kestrel"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
