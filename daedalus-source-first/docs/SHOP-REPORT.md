@@ -355,3 +355,23 @@ only when `autoprefixer`/`tailwindcss` are absent. The repository's starter is u
 **Expected time per attempt** (from the real config, `num_predict.single_shot = 8192`, `num_ctx = 12288`, measured
 ~10 output tokens/s): **≈ 13.7 min per attempt**, ≈ 41 min per run worst case, ≈ 123 min for the three R0 wordings —
 an estimate from the measured rate, not a measurement. No real model call was made in this session.
+
+---
+
+## STAGE 7c — DONE (a96aa42)
+
+R2 = R0 + the manifest, product shape and the 12 image ids; R1 = R2 + the eight Appendix K records verbatim. Every
+prompt is assembled from the committed files. The runner verifies the pinned sha256 of the manifest, knowledge and
+image-id files **at run time** and refuses to start on a mismatch, and it refuses to truncate: if a prompt plus the
+8192-token output budget exceeded num_ctx 12288 it would stop and report the numbers.
+
+Prompt sizes (labelled estimates, bytes // 4): R0 536 bytes (~134 tokens) · R2 9145 (~2286) · R1 10642 (~2660). Fit vs num_ctx 12288 with num_predict 8192 — **all FITS**,
+headroom 3962 / 1810 / 1436 tokens.
+
+R1 records a `retrieval (Appendix K)` stage: **8 of 8 records delivered, 0 trimmed**, with retrieval hits recorded as
+**NOT RUN** (the one-off seed step has not been performed) rather than implying a retrieval that did not happen.
+
+No-model stub dry runs: `evidence/ladder-runs/dry-R0/`, `dry-R2/`, `dry-R1/`, each with trace.json and viewer.html;
+each built in 1 attempt, ran all 12 checks (C01/C02/C10/C11/C12 PASS; the shop-only checks NOT_FOUND for the stub),
+tamper none, classification empty. `tests/test_ladder_stub_no_network.py` loops over all three rungs and fails on any
+connection to port 11434 or a non-localhost host: **PASS, 0 violations**. No real model call was made.

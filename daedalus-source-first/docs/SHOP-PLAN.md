@@ -99,10 +99,16 @@ Each failure is classified by stage and error type from the traces, not by impre
   or any non-localhost address). Two recorded offline-environment adaptations: the starter's `vite.config.ts`
   (which wants the uninstalled `@vitejs/plugin-react-swc`) and its PostCSS/Tailwind config (needs the uninstalled
   `autoprefixer`) are replaced in the temp copy only; the repository's starter is untouched.
-- Stage 7c — extend the runner to R2 and R1 + stub dry runs: **NOT STARTED.** Evidence required: the R2 prompt built
-  from the committed manifest (with its hash), the R1 prompt adding the eight Appendix K records, per-run
-  retrieval-hit logging, and no-model stub dry runs for **R2 and R1** proving the manifest/knowledge prompts are
-  assembled and traced. Evidence: `evidence/ladder-runs/dry-R2/` and `dry-R1/` with traces and viewers.
+- Stage 7c — runner extended to R2 and R1 + stub dry runs: **DONE** (a96aa42). Prompts are assembled
+  from the committed files, never re-typed: R2 = shared contract + `docs/ladder-manifest.json` + the product shape +
+  the 12 image ids; R1 = R2 + the eight Appendix K records from `docs/ladder-knowledge.json` delivered verbatim.
+  **At run time the sha256 of the manifest, knowledge and image-id files is verified against
+  `docs/LADDER-PROTOCOL.sha256`, and the run refuses to start on a mismatch.** R1 logs a `retrieval (Appendix K)`
+  stage: **8 of 8 records delivered, 0 trimmed**; retrieval hits are recorded as NOT RUN because the one-off seed
+  step has not been performed (stated, not hidden). Prompt sizes and the num_ctx 12288 fit check (num_predict 8192):
+  R0 536 bytes (~134 tokens) · R2 9145 (~2286) · R1 10642 (~2660) — all **FITS**, headroom 3962 / 1810 / 1436 tokens, so nothing is truncated. No-model stub dry runs
+  wrote `evidence/ladder-runs/dry-{R0,R2,R1}/` (trace.json + viewer.html); each built in 1 attempt with the same 12
+  checks and no tamper. `tests/test_ladder_stub_no_network.py` covers **R0, R2 and R1**: PASS, 0 network violations.
 - Stage 7d — 45-minute cap amendment, then the 12 runs: **NOT STARTED.** Evidence required: a **dated amendment to
   `docs/LADDER-PROTOCOL.md`** (committed **before any run**, with the protocol re-hashed) adding a per-run
   wall-clock cap of **45 minutes**, a run over the cap marked **TIMEOUT** and classified by the stage it reached;

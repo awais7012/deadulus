@@ -7,17 +7,12 @@
  "request_sha256": "caeb9c92c7e1b45c",
  "model": "stub-fixture",
  "stub": true,
- "num_ctx": null,
- "num_predict": {
-  "brief": 300,
-  "plan": 2048,
-  "code": 6144,
-  "repair": 3072,
-  "debug": 3072,
-  "single_shot": 8192,
-  "default": 3072
+ "num_ctx": 12288,
+ "num_predict": 8192,
+ "prompt_info": {
+  "system_prompt": null
  },
- "started_utc": "20261124T205745Z",
+ "started_utc": "20261124T210548Z",
  "stages": [
   {
    "id": "stage-001",
@@ -47,10 +42,12 @@
    "mode": "code",
    "input": {
     "rung": "R0",
-    "system_prompt": null
+    "system_prompt": null,
+    "inputs_used": {}
    },
    "output": {
-    "prompt": "You are working in a fresh Vite + React + TypeScript project (already created; react-router-dom installed;\nTailwind available). Build the requested front-end shop.\n\nREQUEST: Make an e-commerce website for a shirt shop.\n\nReturn the full contents of every file you want to create or replace, each in its own fenced code block whose\nfirst line is a comment with the path, for example // filepath: src/App.tsx. Use only react, react-dom and\nreact-router-dom plus plain CSS or Tailwind classes. No other packages. Do not give setup commands."
+    "prompt_bytes": 536,
+    "prompt_tokens_est": 134
    },
    "raw_text": "You are working in a fresh Vite + React + TypeScript project (already created; react-router-dom installed;\nTailwind available). Build the requested front-end shop.\n\nREQUEST: Make an e-commerce website for a shirt shop.\n\nReturn the full contents of every file you want to create or replace, each in its own fenced code block whose\nfirst line is a comment with the path, for example // filepath: src/App.tsx. Use only react, react-dom and\nreact-router-dom plus plain CSS or Tailwind classes. No other packages. Do not give setup commands.",
    "tokens": null,
@@ -84,7 +81,7 @@
    "build": {
     "ok": true,
     "exit": 0,
-    "log_tail": "vite v8.1.5 building client environment for production...\n\u001b[2K\ntransforming...\u2713 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.38 kB \u2502 gzip:  0.26 kB\ndist/assets/index-xRQ44IAQ.css    1.27 kB \u2502 gzip:  0.39 kB\ndist/assets/index-CXtiIUZG.js   191.00 kB \u2502 gzip: 60.33 kB\n\n\u2713 built in 84ms\n[lightningcss minify] Unknown at rule: @tailwind\n1  |  @tailwind base;\n   |           ^\n2  |  @tailwind components;\n3  |  @tailwind utilities;\n[lightningcss minify] Unknown at rule: @tailwind\n1  |  @tailwind base;\n2  |  @tailwind components;\n   |           ^\n3  |  @tailwind utilities;\n4  |  \n[lightningcss minify] Unknown at rule: @tailwind\n1  |  @tailwind base;\n2  |  @tailwind components;\n3  |  @tailwind utilities;\n   |           ^\n4  |  \n5  |  /* ============================================================\n[lightningcss minify] Unknown at rule: @apply\n79 |  @layer base {\n80 |    * {\n81 |      @apply border-border;\n   |            ^\n82 |    }\n83 |  \n[lightningcss minify] Unknown at rule: @apply\n83 |  \n84 |    body {\n85 |      @apply bg-background text-foreground;\n   |            ^\n86 |    }\n87 |  }\n"
+    "log_tail": "vite v8.1.5 building client environment for production...\n\u001b[2K\ntransforming...\u2713 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.38 kB \u2502 gzip:  0.26 kB\ndist/assets/index-xRQ44IAQ.css    1.27 kB \u2502 gzip:  0.39 kB\ndist/assets/index-CXtiIUZG.js   191.00 kB \u2502 gzip: 60.33 kB\n\n\u2713 built in 65ms\n[lightningcss minify] Unknown at rule: @tailwind\n1  |  @tailwind base;\n   |           ^\n2  |  @tailwind components;\n3  |  @tailwind utilities;\n[lightningcss minify] Unknown at rule: @tailwind\n1  |  @tailwind base;\n2  |  @tailwind components;\n   |           ^\n3  |  @tailwind utilities;\n4  |  \n[lightningcss minify] Unknown at rule: @tailwind\n1  |  @tailwind base;\n2  |  @tailwind components;\n3  |  @tailwind utilities;\n   |           ^\n4  |  \n5  |  /* ============================================================\n[lightningcss minify] Unknown at rule: @apply\n79 |  @layer base {\n80 |    * {\n81 |      @apply border-border;\n   |            ^\n82 |    }\n83 |  \n[lightningcss minify] Unknown at rule: @apply\n83 |  \n84 |    body {\n85 |      @apply bg-background text-foreground;\n   |            ^\n86 |    }\n87 |  }\n"
    },
    "repairs": []
   }
@@ -186,5 +183,5 @@
  "repairs": [],
  "tamper": [],
  "classification": [],
- "finished_utc": "2026-11-24T20:57:51+00:00"
+ "finished_utc": "2026-11-24T21:05:54+00:00"
 }
