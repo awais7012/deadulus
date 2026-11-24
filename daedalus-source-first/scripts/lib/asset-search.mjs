@@ -58,8 +58,15 @@ export function search(query, { library, category = null, limit = 6, exclude = [
     else if (target) { rejected.push({ id: a.id, reason: `category ${a.category} does not match the requested ${target}` }); continue; }
     const tagHits = (a.tags ?? []).filter((t) => tokens.includes(String(t).toLowerCase()));
     if (tagHits.length) { score += tagHits.length; reasons.push(`tag match: ${tagHits.join(", ")}`); }
-    if (bias && (a.suitable_use ?? []).includes(bias)) { score += 2; reasons.push(`suitable for ${bias}`); }
-    if (a.composition === "cutout") { score += 0.5; reasons.push("cutout framing suits product display"); }
+    // POST-TEST AMENDMENT (Part 4 finding): composition bonuses must never create a match on their own.
+    // Before this, an off-topic query (coffee, pizza, mountain landscape) scored 0.5 on every cutout
+    // asset and returned five accessories instead of nothing. A candidate now needs a content signal
+    // (a category match or a tag match) before framing bonuses can add to it.
+    const contentSignal = (target ? 4 : 0) + tagHits.length;
+    if (contentSignal > 0) {
+      if (bias && (a.suitable_use ?? []).includes(bias)) { score += 2; reasons.push(`suitable for ${bias}`); }
+      if (a.composition === "cutout") { score += 0.5; reasons.push("cutout framing suits product display"); }
+    }
     if (score <= 0) { rejected.push({ id: a.id, reason: "no query term matched" }); continue; }
     scored.push({ a, score, reasons });
   }
@@ -72,7 +79,8 @@ export function search(query, { library, category = null, limit = 6, exclude = [
     alt: `${a.category.replace(/^\w/, (c) => c.toUpperCase())} photography from the local asset library (${a.id})`,
     reasons,
   }));
-  return { query, requested_category: target, composition_bias: bias, candidates, rejected: rejected.slice(0, 40), rejected_count: rejected.length, considered: library.length };
+  const noMatch = candidates.length === 0;
+  return { query, requested_category: target, composition_bias: bias, candidates, no_match: noMatch, rejected: rejected.slice(0, 40), rejected_count: rejected.length, considered: library.length };
 }
 
 export const publicPath = (asset, kind = "card") => `/media/library/${asset.id}.${kind === "hero" ? (asset.hero ?? "").split(".").pop() : (asset.card ?? "").split(".").pop()}`;

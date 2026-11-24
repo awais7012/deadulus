@@ -1,0 +1,654 @@
+{
+ "ran_with": "scripts/lib/asset-search.mjs",
+ "library_size": 46,
+ "k": [
+  3,
+  5
+ ],
+ "overall": {
+  "p3": 0.8518518518518519,
+  "p5": 0.8370370370370371
+ },
+ "by_category": {
+  "shirts": {
+   "queries": 6,
+   "p3": 0.8333333333333334,
+   "p5": 0.8333333333333334
+  },
+  "pants": {
+   "queries": 4,
+   "p3": 0.75,
+   "p5": 0.75
+  },
+  "footwear": {
+   "queries": 4,
+   "p3": 1,
+   "p5": 1
+  },
+  "fitness": {
+   "queries": 4,
+   "p3": 0.75,
+   "p5": 0.75
+  },
+  "electronics": {
+   "queries": 3,
+   "p3": 1,
+   "p5": 1
+  },
+  "accessories": {
+   "queries": 3,
+   "p3": 1,
+   "p5": 1
+  },
+  "editorial": {
+   "queries": 3,
+   "p3": 0.6666666666666666,
+   "p5": 0.5333333333333333
+  }
+ },
+ "misses": [
+  {
+   "query": "polo",
+   "expected": "shirts",
+   "detected": null,
+   "top": []
+  },
+  {
+   "query": "chinos",
+   "expected": "pants",
+   "detected": null,
+   "top": []
+  },
+  {
+   "query": "kettlebell",
+   "expected": "fitness",
+   "detected": null,
+   "top": []
+  },
+  {
+   "query": "fashion editorial",
+   "expected": "editorial",
+   "detected": "shirts",
+   "top": [
+    "shirts",
+    "shirts",
+    "shirts",
+    "shirts",
+    "shirts"
+   ]
+  }
+ ],
+ "distractors": [
+  {
+   "query": "coffee",
+   "detected": null,
+   "top": []
+  },
+  {
+   "query": "pizza",
+   "detected": null,
+   "top": []
+  },
+  {
+   "query": "mountain landscape",
+   "detected": null,
+   "top": []
+  }
+ ],
+ "rows": [
+  {
+   "query": "shirt",
+   "expected": "shirts",
+   "detected_category": "shirts",
+   "top": [
+    "shirts",
+    "shirts",
+    "shirts",
+    "shirts",
+    "shirts"
+   ],
+   "ids": [
+    "shirts-01",
+    "shirts-02",
+    "shirts-03",
+    "shirts-04",
+    "shirts-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "t-shirt",
+   "expected": "shirts",
+   "detected_category": "shirts",
+   "top": [
+    "shirts",
+    "shirts",
+    "shirts",
+    "shirts",
+    "shirts"
+   ],
+   "ids": [
+    "shirts-01",
+    "shirts-02",
+    "shirts-03",
+    "shirts-04",
+    "shirts-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "tee",
+   "expected": "shirts",
+   "detected_category": "shirts",
+   "top": [
+    "shirts",
+    "shirts",
+    "shirts",
+    "shirts",
+    "shirts"
+   ],
+   "ids": [
+    "shirts-01",
+    "shirts-02",
+    "shirts-03",
+    "shirts-04",
+    "shirts-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "polo",
+   "expected": "shirts",
+   "detected_category": null,
+   "top": [],
+   "ids": [],
+   "p3": 0,
+   "p5": 0
+  },
+  {
+   "query": "oxford shirt",
+   "expected": "shirts",
+   "detected_category": "shirts",
+   "top": [
+    "shirts",
+    "shirts",
+    "shirts",
+    "shirts",
+    "shirts"
+   ],
+   "ids": [
+    "shirts-01",
+    "shirts-02",
+    "shirts-03",
+    "shirts-04",
+    "shirts-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "men's clothing",
+   "expected": "shirts",
+   "detected_category": "shirts",
+   "top": [
+    "shirts",
+    "shirts",
+    "shirts",
+    "shirts",
+    "shirts"
+   ],
+   "ids": [
+    "shirts-01",
+    "shirts-02",
+    "shirts-03",
+    "shirts-04",
+    "shirts-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "jeans",
+   "expected": "pants",
+   "detected_category": "pants",
+   "top": [
+    "pants",
+    "pants",
+    "pants",
+    "pants",
+    "pants"
+   ],
+   "ids": [
+    "pants-01",
+    "pants-02",
+    "pants-03",
+    "pants-04",
+    "pants-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "trousers",
+   "expected": "pants",
+   "detected_category": "pants",
+   "top": [
+    "pants",
+    "pants",
+    "pants",
+    "pants",
+    "pants"
+   ],
+   "ids": [
+    "pants-01",
+    "pants-02",
+    "pants-03",
+    "pants-04",
+    "pants-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "denim",
+   "expected": "pants",
+   "detected_category": "pants",
+   "top": [
+    "pants",
+    "pants",
+    "pants",
+    "pants",
+    "pants"
+   ],
+   "ids": [
+    "pants-01",
+    "pants-02",
+    "pants-03",
+    "pants-04",
+    "pants-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "chinos",
+   "expected": "pants",
+   "detected_category": null,
+   "top": [],
+   "ids": [],
+   "p3": 0,
+   "p5": 0
+  },
+  {
+   "query": "sneakers",
+   "expected": "footwear",
+   "detected_category": "footwear",
+   "top": [
+    "footwear",
+    "footwear",
+    "footwear",
+    "footwear",
+    "footwear"
+   ],
+   "ids": [
+    "footwear-01",
+    "footwear-02",
+    "footwear-03",
+    "footwear-04",
+    "footwear-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "running shoes",
+   "expected": "footwear",
+   "detected_category": "footwear",
+   "top": [
+    "footwear",
+    "footwear",
+    "footwear",
+    "footwear",
+    "footwear"
+   ],
+   "ids": [
+    "footwear-01",
+    "footwear-02",
+    "footwear-03",
+    "footwear-04",
+    "footwear-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "boots",
+   "expected": "footwear",
+   "detected_category": "footwear",
+   "top": [
+    "footwear",
+    "footwear",
+    "footwear",
+    "footwear",
+    "footwear"
+   ],
+   "ids": [
+    "footwear-01",
+    "footwear-02",
+    "footwear-03",
+    "footwear-04",
+    "footwear-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "trainers",
+   "expected": "footwear",
+   "detected_category": "footwear",
+   "top": [
+    "footwear",
+    "footwear",
+    "footwear",
+    "footwear",
+    "footwear"
+   ],
+   "ids": [
+    "footwear-01",
+    "footwear-02",
+    "footwear-03",
+    "footwear-04",
+    "footwear-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "dumbbells",
+   "expected": "fitness",
+   "detected_category": "fitness",
+   "top": [
+    "fitness",
+    "fitness",
+    "fitness",
+    "fitness",
+    "fitness"
+   ],
+   "ids": [
+    "fitness-01",
+    "fitness-02",
+    "fitness-03",
+    "fitness-04",
+    "fitness-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "gym equipment",
+   "expected": "fitness",
+   "detected_category": "fitness",
+   "top": [
+    "fitness",
+    "fitness",
+    "fitness",
+    "fitness",
+    "fitness"
+   ],
+   "ids": [
+    "fitness-01",
+    "fitness-02",
+    "fitness-03",
+    "fitness-04",
+    "fitness-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "barbell",
+   "expected": "fitness",
+   "detected_category": "fitness",
+   "top": [
+    "fitness",
+    "fitness",
+    "fitness",
+    "fitness",
+    "fitness"
+   ],
+   "ids": [
+    "fitness-01",
+    "fitness-02",
+    "fitness-03",
+    "fitness-04",
+    "fitness-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "kettlebell",
+   "expected": "fitness",
+   "detected_category": null,
+   "top": [],
+   "ids": [],
+   "p3": 0,
+   "p5": 0
+  },
+  {
+   "query": "laptop",
+   "expected": "electronics",
+   "detected_category": "electronics",
+   "top": [
+    "electronics",
+    "electronics",
+    "electronics",
+    "electronics",
+    "electronics"
+   ],
+   "ids": [
+    "electronics-01",
+    "electronics-02",
+    "electronics-03",
+    "electronics-04",
+    "electronics-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "computer",
+   "expected": "electronics",
+   "detected_category": "electronics",
+   "top": [
+    "electronics",
+    "electronics",
+    "electronics",
+    "electronics",
+    "electronics"
+   ],
+   "ids": [
+    "electronics-01",
+    "electronics-02",
+    "electronics-03",
+    "electronics-04",
+    "electronics-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "keyboard",
+   "expected": "electronics",
+   "detected_category": "electronics",
+   "top": [
+    "electronics",
+    "electronics",
+    "electronics",
+    "electronics",
+    "electronics"
+   ],
+   "ids": [
+    "electronics-01",
+    "electronics-02",
+    "electronics-03",
+    "electronics-04",
+    "electronics-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "handbag",
+   "expected": "accessories",
+   "detected_category": "accessories",
+   "top": [
+    "accessories",
+    "accessories",
+    "accessories",
+    "accessories",
+    "accessories"
+   ],
+   "ids": [
+    "accessories-01",
+    "accessories-02",
+    "accessories-03",
+    "accessories-04",
+    "accessories-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "backpack",
+   "expected": "accessories",
+   "detected_category": "accessories",
+   "top": [
+    "accessories",
+    "accessories",
+    "accessories",
+    "accessories",
+    "accessories"
+   ],
+   "ids": [
+    "accessories-01",
+    "accessories-02",
+    "accessories-03",
+    "accessories-04",
+    "accessories-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "leather bag",
+   "expected": "accessories",
+   "detected_category": "accessories",
+   "top": [
+    "accessories",
+    "accessories",
+    "accessories",
+    "accessories",
+    "accessories"
+   ],
+   "ids": [
+    "accessories-01",
+    "accessories-02",
+    "accessories-03",
+    "accessories-04",
+    "accessories-05"
+   ],
+   "p3": 1,
+   "p5": 1
+  },
+  {
+   "query": "fashion editorial",
+   "expected": "editorial",
+   "detected_category": "shirts",
+   "top": [
+    "shirts",
+    "shirts",
+    "shirts",
+    "shirts",
+    "shirts"
+   ],
+   "ids": [
+    "shirts-01",
+    "shirts-02",
+    "shirts-03",
+    "shirts-04",
+    "shirts-05"
+   ],
+   "p3": 0,
+   "p5": 0
+  },
+  {
+   "query": "lookbook",
+   "expected": "editorial",
+   "detected_category": "editorial",
+   "top": [
+    "editorial",
+    "editorial",
+    "editorial",
+    "editorial"
+   ],
+   "ids": [
+    "editorial-01",
+    "editorial-02",
+    "editorial-03",
+    "editorial-04"
+   ],
+   "p3": 1,
+   "p5": 0.8
+  },
+  {
+   "query": "model portrait",
+   "expected": "editorial",
+   "detected_category": "editorial",
+   "top": [
+    "editorial",
+    "editorial",
+    "editorial",
+    "editorial"
+   ],
+   "ids": [
+    "editorial-01",
+    "editorial-02",
+    "editorial-03",
+    "editorial-04"
+   ],
+   "p3": 1,
+   "p5": 0.8
+  },
+  {
+   "query": "coffee",
+   "expected": "",
+   "detected_category": null,
+   "top": [],
+   "ids": [],
+   "p3": null,
+   "p5": null
+  },
+  {
+   "query": "pizza",
+   "expected": "",
+   "detected_category": null,
+   "top": [],
+   "ids": [],
+   "p3": null,
+   "p5": null
+  },
+  {
+   "query": "mountain landscape",
+   "expected": "",
+   "detected_category": null,
+   "top": [],
+   "ids": [],
+   "p3": null,
+   "p5": null
+  }
+ ]
+}

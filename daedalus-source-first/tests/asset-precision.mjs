@@ -3,6 +3,7 @@
 // Scores the retriever against the pre-registered list in tests/asset-queries.json and writes the raw
 // per-query record, so misses can be inspected without re-running anything.
 import { readFileSync, writeFileSync } from "node:fs";
+import { argv } from "node:process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadLibrary, search } from "../scripts/lib/asset-search.mjs";
@@ -40,7 +41,10 @@ const out = { ran_with: "scripts/lib/asset-search.mjs", library_size: library.le
   misses: misses.map((m) => ({ query: m.query, expected: m.expected, detected: m.detected_category, top: m.top })),
   distractors: rows.filter((r) => !r.expected).map((r) => ({ query: r.query, detected: r.detected_category, top: r.top })),
   rows };
-writeFileSync(join(ROOT, "docs/asset-precision-results.json"), JSON.stringify(out, null, 1) + "\n");
+const outIdx = argv.indexOf("--out");
+const outPath = outIdx >= 0 ? argv[outIdx + 1] : "docs/asset-precision-results.json";
+writeFileSync(join(ROOT, outPath), JSON.stringify(out, null, 1) + "\n");
+console.log(`wrote ${outPath}`);
 console.log(`library=${library.length}  precision@3=${out.overall.p3.toFixed(3)}  precision@5=${out.overall.p5.toFixed(3)}`);
 for (const [c, v] of Object.entries(byCategory)) console.log(`  ${c.padEnd(12)} n=${v.queries} p@3=${v.p3.toFixed(3)} p@5=${v.p5.toFixed(3)}`);
 console.log(`  misses: ${misses.length} — ${misses.map((m) => m.query + "→" + m.detected).join(", ")}`);
