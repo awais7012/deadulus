@@ -55,10 +55,13 @@ Each failure is classified by stage and error type from the traces, not by impre
   (mount beside `<Route path="*" element={<AppShell />} />` and give product cards a product-page link); it was
   reverted rather than committed untested. Also: product cards had no link to the Product page, so check 1
   could not navigate there.
-- Stage 3a-iv the nine Playwright checks from `docs/SHOP-SPEC.md`: NOT STARTED. Evidence required: each check run
-  with its broken variant shown failing BEFORE the fix; results reported pass / fail / **not measured**
-  (unproven checks are not passes); screenshots of Home, Shop and Product at 1280 and 375; the three 1280 images
-  opened with `open`; commit and SHOP-REPORT update.
+- Stage 3a-iv the nine Playwright checks: **IN PROGRESS — baseline 9/9 pass, broken-variant proofs 7/9.**
+  Evidence: `tests/shop-acceptance.py` (builds in place, serves locally, mutates one source per check and
+  restores + rebuilds), `evidence/shop-stage3/acceptance.json`, screenshots `home|shop|product-{1280,375}.png`
+  (the three 1280 images have been opened). Two checks are **UNPROVEN**: the mutations for `4_badge_updates`
+  (badge hard-coded to 0) and `9_no_overflow` (2000 px block added to Home) did **not** make those checks fail,
+  so per the spec's rule they are reported as unproven, not as passing. All other seven proofs failed their
+  target check as required. Not done: resolving why those two mutations do not propagate, and re-running.
 - Stage 3b Cart page (lines, quantity, remove, total, empty state), /admin/cart demo page (reads the same
   localStorage, labelled "demo, same browser only"), spec checks for them, screenshots: NOT STARTED
 - Stage 5 per-stage logging and viewer: every pipeline stage writes input, output, model-or-code, duration to the

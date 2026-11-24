@@ -97,8 +97,7 @@ function AppShell() {
           <Route path="/login" element={<Login />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<p className="text-muted-foreground">Page not found.</p>} />
-                  <Route path="/store/*" element={<ShopRoutes />} />
-        </Routes>
+                </Routes>
       </main>
       <footer className="border-t py-6 text-center text-xs text-muted-foreground">
         Daedalus source-first reference · React + Express + MySQL
@@ -119,6 +118,7 @@ export function App() {
         <Route path="/sneaker" element={<SneakerPage />} />
         <Route path="/generated-product" element={<GeneratedProductPage />} />
         <Route path="/fixture" element={<Fixture />} />
+        <Route path="/store/*" element={<ShopRoutes />} />
         <Route path="*" element={<AppShell />} />
       </Routes>
     </SessionProvider>

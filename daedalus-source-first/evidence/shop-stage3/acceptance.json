@@ -1,0 +1,218 @@
+{
+ "baseline": {
+  "1_navigation": {
+   "pass": true,
+   "detail": {
+    "url": "http://127.0.0.1:58383/store/product/shirt-01",
+    "nav1": true,
+    "nav2": true
+   }
+  },
+  "2_add_from_grid": {
+   "pass": true,
+   "detail": [
+    {
+     "id": "shirt-01",
+     "name": "Everyday Oxford",
+     "price": 59,
+     "size": "M",
+     "qty": 1
+    }
+   ]
+  },
+  "3_add_from_product": {
+   "pass": true,
+   "detail": {
+    "cart": [
+     {
+      "id": "shirt-01",
+      "name": "Everyday Oxford",
+      "price": 59,
+      "size": "S",
+      "qty": 1,
+      "image": "/media/library/shirts-01.webp"
+     }
+    ],
+    "badge": "1"
+   }
+  },
+  "4_badge_updates": {
+   "pass": true,
+   "detail": {
+    "badge": "2",
+    "lines": 2
+   }
+  },
+  "5_filter": {
+   "pass": true,
+   "detail": {
+    "before": 12,
+    "after": 2
+   }
+  },
+  "6_search": {
+   "pass": true,
+   "detail": {
+    "before": 12,
+    "searched": 2,
+    "restored": 12
+   }
+  },
+  "7_images_load": {
+   "pass": true,
+   "detail": {
+    "home": {
+     "imgs": 6,
+     "broken": 0,
+     "failed": 0
+    },
+    "shop": {
+     "imgs": 12,
+     "broken": 0,
+     "failed": 0
+    },
+    "product": {
+     "imgs": 2,
+     "broken": 0,
+     "failed": 0
+    }
+   }
+  },
+  "8_no_console_errors": {
+   "pass": true,
+   "detail": {
+    "home": [],
+    "shop": [],
+    "product": []
+   }
+  },
+  "9_no_overflow": {
+   "pass": true,
+   "detail": {
+    "home": {
+     "1280": false,
+     "375": false
+    },
+    "shop": {
+     "1280": false,
+     "375": false
+    },
+    "product": {
+     "1280": false,
+     "375": false
+    }
+   }
+  }
+ },
+ "mutations": {
+  "1_navigation": {
+   "target_failed": true,
+   "detail": null,
+   "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"link\", name=\"Shop\", exact=True).first\n",
+   "dom": "XYZ\nHome\nShop\nCart\n0\n\napparel\n\nEveryday Oxford\n\nMid-weight cotton with a soft roll collar.\n\n+4\nEVERYDAY OXFORD\nHOLD TO ZOOM\nSIZE\nS\nM\nL\nXL\nREVIEWS\n(0)\nPRICE\n$59\nCOLOUR\nADD TO CART\nADDED\n\nFramed product photograph (the library has no transparent cut-out). Demo sizes S/M/L/XL; no stock figure is claimed.\n\nShirts\nView all 12\nWeekend Tee\n\n$29.00\n\nS\nM\nL\nXL\nADD TO CART\nHighland Flannel\n\n$79.00\n\nS\nM\nL\nXL\n"
+  },
+  "2_add_from_grid": {
+   "target_failed": true,
+   "detail": [],
+   "error": null,
+   "dom": null
+  },
+  "3_add_from_product": {
+   "target_failed": true,
+   "detail": {
+    "cart": [],
+    "badge": "0"
+   },
+   "error": null,
+   "dom": null
+  },
+  "4_badge_updates": {
+   "target_failed": false,
+   "detail": {
+    "badge": "2",
+    "lines": 2
+   },
+   "error": null,
+   "dom": null
+  },
+  "5_filter": {
+   "target_failed": true,
+   "detail": {
+    "before": 12,
+    "after": 12
+   },
+   "error": null,
+   "dom": null
+  },
+  "6_search": {
+   "target_failed": true,
+   "detail": {
+    "before": 12,
+    "searched": 12,
+    "restored": 12
+   },
+   "error": null,
+   "dom": null
+  },
+  "7_images_load": {
+   "target_failed": true,
+   "detail": {
+    "home": {
+     "imgs": 6,
+     "broken": 6,
+     "failed": 0
+    },
+    "shop": {
+     "imgs": 12,
+     "broken": 12,
+     "failed": 0
+    },
+    "product": {
+     "imgs": 2,
+     "broken": 2,
+     "failed": 0
+    }
+   },
+   "error": null,
+   "dom": null
+  },
+  "8_no_console_errors": {
+   "target_failed": true,
+   "detail": {
+    "home": [
+     "mutation: forced console error"
+    ],
+    "shop": [
+     "mutation: forced console error",
+     "mutation: forced console error"
+    ],
+    "product": [
+     "mutation: forced console error",
+     "mutation: forced console error",
+     "mutation: forced console error"
+    ]
+   },
+   "error": null,
+   "dom": null
+  },
+  "9_no_overflow": {
+   "target_failed": false,
+   "detail": {
+    "home": {
+     "1280": false,
+     "375": false
+    },
+    "shop": {
+     "1280": false,
+     "375": false
+    },
+    "product": {
+     "1280": false,
+     "375": false
+    }
+   },
+   "error": null,
+   "dom": null
+  }
+ }
+}

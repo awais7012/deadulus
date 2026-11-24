@@ -38,6 +38,7 @@ export function ShopGridPage() {
               key={product.id}
               product={product}
               imageSrc={fixtureImage(product)}
+              href={`/store/product/${product.id}`}
               sizes={product.sizes}
               onAdd={() => cart.add({ id: product.id, name: product.name, price: product.price, size: "M" })}
             />

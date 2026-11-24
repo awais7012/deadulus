@@ -167,3 +167,19 @@ Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, show
    Nothing is claimed as passing. Container: `tests/shop-acceptance.py` is left untracked for the next session.
 5. **Next session:** mount `/store/*` beside the wildcard, add the card link, re-run the harness, then update
    this stage. **Model calls: none. Network: none.** Nothing pushed.
+
+---
+
+## STAGE 3a-iv — nine checks run: baseline 9/9, proofs 7/9, two unproven (2026-11-24)
+
+1. Fixed the two recorded defects: `/store/*` is now mounted **beside** the wildcard route (top-level, no
+   reference-shell chrome) and product cards link to the Product page.
+2. **Baseline: 9/9 pass** (navigation Home→Shop→Product; add from grid; add from product; badge updates;
+   category filter; text search; every image loads on all three pages; no console errors; no horizontal overflow
+   at 1280/375).
+3. **Broken-variant proofs: 7/9.** Mutations 1,2,3,5,6,7,8 each made their own check fail. **Unproven:**
+   `4_badge_updates` (badge hard-coded to 0) and `9_no_overflow` (2000 px block on Home) — neither mutation
+   produced a failure, so the checks are reported as **unproven**, not as passing. This is a harness/mutation
+   defect to investigate, not a licence to weaken the checks.
+4. Screenshots: `evidence/shop-stage3/{home,shop,product}-{1280,375}.png`; the three 1280 images were opened.
+5. **Model calls: none. Network: none.** Nothing pushed; `knowledge.mjs` uncommitted; secret-pattern hits 0.
