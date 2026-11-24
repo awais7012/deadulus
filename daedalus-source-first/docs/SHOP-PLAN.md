@@ -49,6 +49,12 @@ Each failure is classified by stage and error type from the traces, not by impre
   filter, a text search, a shown count and an empty state; ShopProductPage = the hero for :id. Evidence: five
   jsdom tests (12 cards, filter reduces, search reduces/restores, empty state, ADD from a card updates the navbar
   count), web suite 52/52, `tsc` clean, `vite build` green.
+  **Known defect found while starting 3a-iv (2026-11-24):** in this committed state `/store/*` is mounted
+  inside `AppShell`'s `<Routes>` (App.tsx, the first `</Routes>`), so the store renders inside the reference
+  shell — double header/footer — and the navigation check could not find a plain "Shop" link. The fix is known
+  (mount beside `<Route path="*" element={<AppShell />} />` and give product cards a product-page link); it was
+  reverted rather than committed untested. Also: product cards had no link to the Product page, so check 1
+  could not navigate there.
 - Stage 3a-iv the nine Playwright checks from `docs/SHOP-SPEC.md`: NOT STARTED. Evidence required: each check run
   with its broken variant shown failing BEFORE the fix; results reported pass / fail / **not measured**
   (unproven checks are not passes); screenshots of Home, Shop and Product at 1280 and 375; the three 1280 images

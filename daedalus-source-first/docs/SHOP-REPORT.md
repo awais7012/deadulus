@@ -148,3 +148,22 @@ Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, show
 4. The 12 images remain library `shirts-01..12` via asset-search; sizes S/M/L/XL, no stock claim.
 5. **Next unfinished stage: 3a-iv** (the nine Playwright checks with broken-variant proofs, screenshots at
    1280/375, and opening the three 1280 images). **Model calls: none. Network: none.** Nothing pushed.
+
+---
+
+## STAGE 3a-iv — NOT DONE; two defects found and recorded (e20e5ae)
+
+1. The acceptance harness (`tests/shop-acceptance.py`, untracked) was written: nine checks, one broken-variant
+   mutation per check, screenshots at 1280/375. It did **not** complete: the navigation check timed out because
+   the store has no plain "Shop" link in the served state.
+2. **Cause (defect in the committed 3a-iii):** `/store/*` is mounted inside `AppShell`'s `<Routes>`
+   (`App.tsx`, first `</Routes>`), so the store renders inside the reference shell (double chrome). Product cards
+   also had no link to the Product page, so check 1 could not navigate there.
+3. A fix was attempted (mount beside the wildcard route, add a card `href`) but the verification build was run
+   from the wrong working directory (`vite build` from the repo root → `UNRESOLVED_ENTRY: index.html`). That was
+   my command error, not a code defect: `vite build` run in `foundation/web` succeeds. The unverified fix was
+   **reverted**; the tree is back at the committed 3a-iii state (web suite 52/52, `tsc` clean, build green).
+4. **Not measured:** all nine checks (except the timeout), the broken-variant proofs, and the screenshots.
+   Nothing is claimed as passing. Container: `tests/shop-acceptance.py` is left untracked for the next session.
+5. **Next session:** mount `/store/*` beside the wildcard, add the card link, re-run the harness, then update
+   this stage. **Model calls: none. Network: none.** Nothing pushed.
