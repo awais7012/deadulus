@@ -148,9 +148,16 @@ def build_and_check(d, tag):
                 return p.locator("[data-cart-count]").first.inner_text().strip() == "1", {}
             rec("C05_cart_survives_reload", c05)
             def c06():
-                p = page(); p.goto(url + "/store/cart", wait_until="load"); p.wait_for_timeout(500)
+                # AMENDMENT (2026-11-24): the check used to open an empty cart and demand lines; it failed on the
+                # fixture shop too. It now SEEDS the cart first, which is what "cart lines show quantity and total"
+                # requires. The assertion is unchanged.
+                p = page(); p.goto(url + "/store/shop", wait_until="load"); p.wait_for_timeout(600)
+                p.locator("[data-card]").first.get_by_role("button", name=re.compile("add to cart", re.I)).click()
+                p.wait_for_timeout(400)
+                p.goto(url + "/store/cart", wait_until="load"); p.wait_for_timeout(500)
                 t = p.evaluate("() => document.body.innerText")
-                return ("Total" in t and p.locator("[data-qty]").count() > 0), {"lines": p.locator("[data-line]").count()}
+                return ("Total" in t and p.locator("[data-qty]").count() > 0), {"lines": p.locator("[data-line]").count(),
+                                                                                 "seeded": True}
             rec("C06_cart_lines_total", c06)
             def c07():
                 p = page(); p.goto(url + "/store/shop", wait_until="load"); p.wait_for_timeout(500)

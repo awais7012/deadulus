@@ -38,3 +38,25 @@ output, tokens, duration, attempt number and the verbatim validation error. If a
 ## Checks (accepted runs only)
 The same 13 behaviour checks as Stage 6, run against a temp copy built with that run's content. If accepted, the
 shop is served locally and opened. **No fallback content is ever rendered as model output.**
+
+---
+
+## Dated amendment — C06 and C08 reconciliation (2026-11-24, after the 6b checks)
+
+The same check code was run in the same harness against (a) the fixture shop (`127.0.0.1:4120`, built from
+`FIXTURE_PRODUCTS`) and (b) the r3b-content-A shop (`127.0.0.1:4130`, built from the model's accepted
+`content.json`). Raw results: `evidence/r3b-reconcile.json`.
+
+| check | fixture shop | r3b-A shop | verdict |
+| --- | --- | --- | --- |
+| C06 cart lines + total | **FAIL** (`lines: 0`, DOM "Your cart is empty.") | **FAIL** (same) | **check defect** — it opened an empty cart and demanded lines |
+| C08 search changes the grid | **PASS** (12 → 11) | **FAIL** (12 → 12) | **shop difference**, not a check defect |
+
+**C06 fixed (the check, not the shop):** it now seeds the cart by clicking the first card's ADD before opening
+`/store/cart`; the assertion (`Total` present and at least one quantity control) is unchanged. Validated: the
+**fixture build passes**, and a **mutant cart page that is forced empty fails**. 
+
+**C08 left unchanged** because it passes on the fixture: the fixture's names include "Weekend Tee" (no letter
+"a"), so the query `"a"` is selective there; every product name the model chose contains "a", so the same query
+is non-selective and a working search legitimately returns all 12. That is a data-dependent limitation of the
+query, recorded here rather than fixed by changing the check.
