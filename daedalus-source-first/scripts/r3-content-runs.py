@@ -259,4 +259,5 @@ def main():
     (RUNS / "r3-summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print("SUMMARY", json.dumps({k: v for k, v in summary.items() if k != "probe"}, indent=1))
 
-main()
+if __name__ == "__main__":
+    main()

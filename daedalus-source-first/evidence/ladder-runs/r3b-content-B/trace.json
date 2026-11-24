@@ -1,0 +1,458 @@
+{
+ "run": "r3b-content-B",
+ "rung": "R3b",
+ "mode": "decomposed model content",
+ "task": "Build a front-end online store that sells shirts.",
+ "model": "qwen2.5-coder:7b",
+ "started_utc": "2026-11-24T19:53:28+00:00",
+ "request": "Build a front-end online store that sells shirts.",
+ "request_sha256": "db03d752b2c42ab53906ea3e7d74008ad83c44ddfb9f1cc109dd6715f2453748",
+ "manifest_sha256": "94f3bf84052af69d3bc80d41a60a33bc939415c3886c13502643b1bf7978a8d5",
+ "stages": [
+  {
+   "id": "stage-001",
+   "name": "content.meta (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "69346ad6b397afd2",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"brand\": \"ShirtShop\",\n  \"headline\": \"Shop the latest in fashion with our stylish shirts.\",\n  \"footer_tagline\": \"Quality, style, and comfort in every shirt. Shop now!\"\n}",
+   "tokens": 47,
+   "duration_ms": 3800,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-002",
+   "name": "content.intro (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "536651f8fee9d32c",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"intro\": \"Welcome to Our Shirt Shop! Discover a wide range of stylish and comfortable shirts for men and women. Shop now and find your perfect fit!\"\n}",
+   "tokens": 36,
+   "duration_ms": 2900,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-003",
+   "name": "content.product.01 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "72dcfb9069b38142",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Classic Oxford Shirt\",\n  \"price\": 29.99,\n  \"copy\": \"Timeless style for everyday wear.\",\n  \"category\": \"oxford\"\n}",
+   "tokens": 43,
+   "duration_ms": 4400,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-004",
+   "name": "content.product.02 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "e5e2cc44700683be",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Slim Fit T-Shirt\",\n  \"price\": 19.99,\n  \"copy\": \"Elevate your style with our slim fit T-shirt. Perfect for any occasion.\",\n  \"category\": \"tee\"\n}",
+   "tokens": 53,
+   "duration_ms": 4400,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-005",
+   "name": "content.product.03 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "279c1d688b29ca59",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Heathered Flannel Shirt\",\n  \"price\": 29.99,\n  \"copy\": \"Cozy and stylish, perfect for cooler nights.\",\n  \"category\": \"flannel\"\n}",
+   "tokens": 49,
+   "duration_ms": 3800,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-006",
+   "name": "content.product.04 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "cb633976cecefeb9",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Elegant Poplin Blazer\",\n  \"price\": 120,\n  \"copy\": \"Stylish and versatile, perfect for any occasion.\",\n  \"category\": \"poplin\"\n}",
+   "tokens": 48,
+   "duration_ms": 3800,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-007",
+   "name": "content.product.05 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "c42df2a765fbb553",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Cotton Chambray Shirt\",\n  \"price\": 29.99,\n  \"copy\": \"Soft and stylish, perfect for any occasion.\",\n  \"category\": \"chambray\"\n}",
+   "tokens": 50,
+   "duration_ms": 3800,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-008",
+   "name": "content.product.06 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "4a899154a04e0e17",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Linen Linen Shirt\",\n  \"price\": 29.99,\n  \"copy\": \"Soft and breathable linen for a touch of elegance.\",\n  \"category\": \"linen\"\n}",
+   "tokens": 48,
+   "duration_ms": 3600,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-009",
+   "name": "content.product.07 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "d5d0618f66c19113",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Retro Denim Jacket\",\n  \"price\": 49.99,\n  \"copy\": \"Elevate your wardrobe with this classic denim jacket. Perfect for any occasion.\",\n  \"category\": \"overshirt\"\n}",
+   "tokens": 55,
+   "duration_ms": 4100,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-010",
+   "name": "content.product.08 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "880aaf7b1b3a4991",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Slim Henley Shirt\",\n  \"price\": 29.99,\n  \"copy\": \"Elegant and stylish, perfect for any occasion.\",\n  \"category\": \"henley\"\n}",
+   "tokens": 47,
+   "duration_ms": 3500,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-011",
+   "name": "content.product.09 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "7ddf9cef18c30ce7",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Vintage Canvas Shirt\",\n  \"price\": 29.99,\n  \"copy\": \"Retro-inspired canvas for a timeless look.\",\n  \"category\": \"camp\"\n}",
+   "tokens": 44,
+   "duration_ms": 3300,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-012",
+   "name": "content.product.10 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "a16ade621c78e90d",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Knit Cashmere Sweater\",\n  \"price\": 99,\n  \"copy\": \"Soft and cozy, perfect for chilly evenings.\",\n  \"category\": \"knit\"\n}",
+   "tokens": 45,
+   "duration_ms": 3400,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-013",
+   "name": "content.product.11 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "f979ea68585de283",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Timeless Oxford Shirt\",\n  \"price\": 29.99,\n  \"copy\": \"Elevate your wardrobe with this classic, tailored fit oxford shirt.\",\n  \"category\": \"oxford\"\n}",
+   "tokens": 52,
+   "duration_ms": 3900,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-014",
+   "name": "content.product.12 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "1f2e65c90a284860",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Charcoal Flannel Shirt\",\n  \"price\": 29.99,\n  \"copy\": \"Stylish and comfortable, perfect for any occasion.\",\n  \"category\": \"flannel\"\n}",
+   "tokens": 49,
+   "duration_ms": 3700,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-015",
+   "name": "shop.build",
+   "mode": "code",
+   "input": {
+    "content": "content.json"
+   },
+   "output": {
+    "exit": 0
+   },
+   "raw_text": "lly imported by src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx but also statically imported by ../../../../Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/foundation/web/node_modules/@gsap/react/src/index.js, src/components/blocks/glassy-dashboard/glassy-dashboard.tsx, src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx, dynamic import will not move module into another chunk.\n\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n",
+   "tokens": null,
+   "duration_ms": 660,
+   "extraction": null,
+   "build": {
+    "ok": true,
+    "kind": "vite"
+   },
+   "repairs": []
+  }
+ ],
+ "checks": [
+  {
+   "id": "C01_renders",
+   "group": "R3b",
+   "pass": true,
+   "detail": {
+    "h1": "Shirts"
+   },
+   "error": null
+  },
+  {
+   "id": "C02_cards_distinct_images",
+   "group": "R3b",
+   "pass": true,
+   "detail": {
+    "cards": 12,
+    "distinct_images": 12
+   },
+   "error": null
+  },
+  {
+   "id": "C03_images_load",
+   "group": "R3b",
+   "pass": true,
+   "detail": {},
+   "error": null
+  },
+  {
+   "id": "C04_add_updates_count",
+   "group": "R3b",
+   "pass": true,
+   "detail": {
+    "before": "0",
+    "after": "1"
+   },
+   "error": null
+  },
+  {
+   "id": "C05_cart_survives_reload",
+   "group": "R3b",
+   "pass": true,
+   "detail": {},
+   "error": null
+  },
+  {
+   "id": "C06_cart_lines_total",
+   "group": "R3b",
+   "pass": false,
+   "detail": {
+    "lines": 0
+   },
+   "error": null
+  },
+  {
+   "id": "C07_filter_changes",
+   "group": "R3b",
+   "pass": true,
+   "detail": {
+    "before": 12,
+    "after": 2
+   },
+   "error": null
+  },
+  {
+   "id": "C08_search_changes",
+   "group": "R3b",
+   "pass": false,
+   "detail": {},
+   "error": null
+  },
+  {
+   "id": "C09_nav_to_product",
+   "group": "R3b",
+   "pass": true,
+   "detail": {
+    "url": "http://127.0.0.1:50801/store/product/shirt-01"
+   },
+   "error": null
+  },
+  {
+   "id": "C10_no_console_errors",
+   "group": "R3b",
+   "pass": true,
+   "detail": [],
+   "error": null
+  },
+  {
+   "id": "C11_no_overflow",
+   "group": "R3b",
+   "pass": true,
+   "detail": {
+    "/store-1280": false,
+    "/store-375": false,
+    "/store/shop-1280": false,
+    "/store/shop-375": false
+   },
+   "error": null
+  },
+  {
+   "id": "C12_no_leaked_strings",
+   "group": "R3b",
+   "pass": true,
+   "detail": [],
+   "error": null
+  },
+  {
+   "id": "C13_shop_shell",
+   "group": "R3b",
+   "pass": true,
+   "detail": {},
+   "error": null
+  }
+ ],
+ "repairs": [],
+ "label": "ACCEPTED",
+ "pieces": {
+  "meta": "ACCEPTED",
+  "intro": "ACCEPTED",
+  "product.01": "ACCEPTED",
+  "product.02": "ACCEPTED",
+  "product.03": "ACCEPTED",
+  "product.04": "ACCEPTED",
+  "product.05": "ACCEPTED",
+  "product.06": "ACCEPTED",
+  "product.07": "ACCEPTED",
+  "product.08": "ACCEPTED",
+  "product.09": "ACCEPTED",
+  "product.10": "ACCEPTED",
+  "product.11": "ACCEPTED",
+  "product.12": "ACCEPTED"
+ }
+}

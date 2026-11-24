@@ -254,3 +254,18 @@ Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, show
 5. Evidence: `docs/R3-CONTENT-PROTOCOL.md` (pre-run), `evidence/ladder-runs/r3-model-{A,B,C}/` with prompts, raw
    responses, validation, `trace.json` and `viewer.html` (A opened), plus `r3-summary.json`.
    **Model calls: 9**, local `qwen2.5-coder:7b` only, under `caffeinate`; no paid calls, no network.
+
+---
+
+## STAGE 6b — decomposed content: **3/3 ACCEPTED** (c796ffd)
+
+1. `docs/R3B-AMENDMENT.md` (post-failure, motivated by the R3 rejections) was committed **before any call**.
+2. Code orchestrated **14 small calls per run**: meta (brand/headline/tagline), intro (20-40 words), and one call per
+   product with its **assigned category** and the **names already used**. Per-piece validation; up to 2 attempts with
+   the verbatim error; code assembled ids/images/sizes.
+3. **All three runs ACCEPTED** (A/B/C wordings): calls {'r3b-content-A': 14, 'r3b-content-B': 14, 'r3b-content-C': 14}, tokens {'r3b-content-A': 672, 'r3b-content-B': 666, 'r3b-content-C': 670}. No piece needed a repair.
+4. Behaviour checks: **11/13 in each run**. The two failures are identical across runs — ['C06_cart_lines_total', 'C08_search_changes'] — recorded and
+   left alone (no check or spec was edited).
+5. Evidence: `evidence/ladder-runs/r3b-content-{A,B,C}/` (prompts, raw output, per-call traces, viewer) and
+   `r3b-summary.json`; viewer for A opened; the run-A shop is served from /tmp at http://127.0.0.1:4130/store and was
+   opened. **Model calls: 42**, local `qwen2.5-coder:7b` only, under `caffeinate`; no paid calls, no network.
