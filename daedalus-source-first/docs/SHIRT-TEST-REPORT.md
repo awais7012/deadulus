@@ -331,3 +331,95 @@ even though criterion (b) passes on photos.
 - visual quality (student's blind scoring; screenshots saved, not scored by me).
 
 **Model calls this session: none. Part 6 not started, as instructed.**
+
+---
+
+# FIFTH SESSION — hero diagnosis, criterion (g), and the 10.88 px source (2026-11-24)
+
+**This section supersedes the "THIRD SESSION — Part 5 preparation only" note above: Part 5 was completed in
+the fourth session, and this session diagnosed its one open anomaly.**
+**No model was called. No network. Nothing pushed; `knowledge.mjs` still uncommitted.**
+
+Commits:
+
+```
+4daba50 Amendment 1: criterion (g), cross-contamination, measured before any fix
+9f46b37 Diagnosis: the sneaker hero's copy and price come from built-in defaults, not from the bound row
+1851470 Report: Part 5 rendered measurements, type scale, and the open hero anomaly
+```
+
+## 1. Hero mismatch — classification (iii)
+
+The hero's headline, description and price come from **built-in defaults in the template**, not from the row
+the adapter bound:
+
+| evidence | file:line |
+| --- | --- |
+| `title = "Kestrel Vapor Pace 3"` (default parameter) | `registry/releases/block.sneaker-product-hero/1.1.0/canonical/sneaker-product-hero.tsx:186` |
+| default description | same file `:187` |
+| default sizes with prices 240 / 250 / 265 | same file `:189-192` |
+| `price = 250` (default) | same file `:194` |
+| runtime copy identical | `foundation/web/src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx:186-194` |
+
+The adapter is **not** at fault: it passes `title: primary.name` (`adapter.ts:132`) and
+`price: primary.price` (`:136`), and the API rows were correct — the shirt page's photos and page heading
+both came from them. **Not (i)** (the schema declares `title`/`price` as slots), **not (ii)** (the adapter
+supplies them), **(iii) the template is bound to one built-in product by design**.
+
+No fix was attempted. A `1.2.0` release would have to read the hero copy from props and prove it with a
+two-product golden-render test; that is recorded in `docs/SHIRT-HERO-DIAGNOSIS.md`.
+
+## 2. Criterion (g) — measured before any fix
+
+`docs/SHIRT-TEST-SPEC-AMENDMENT-1.md` and `tests/leak-check.py` (offline from saved DOM text, or live by
+URL). Baseline on the existing Part 5 output:
+
+| page | hits | verdict |
+| --- | --- | --- |
+| shirt | `Kestrel`, `Vapor Pace`, `KESTREL`, `250` | **FAIL** |
+| sneaker | none | pass |
+
+This is the expected consequence of (iii): the leak is the template's built-in copy. It is now a
+first-class measurable failure rather than prose.
+
+## 3. The 10.88 px smallest text — traced
+
+`foundation/web/src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx:640` sets
+`.snp-hint` to `font-size:max(10px,.85cqw)`; at a 1280 px container `0.85cqw` is 10.88 px, exactly the
+measured minimum (at 375 px the 10 px floor applies). It is **inside the frozen component**, so it was not
+edited, and the frozen spec has no minimum-text-size criterion: this is a **recorded visual limitation, not
+a pass/fail item**. The Part 1.3 change raised the controller's own CTA label to 12 px; the component's hint
+is a different element.
+
+## 4. Re-render
+
+**Not repeated.** The diagnosis changed no code, so a fresh render would be byte-identical to the Part 5
+one. The Part 5 measurements and screenshots (`evidence/part5-shots/`) stand, and no new screenshot folder
+was created and no old file was overwritten. This is stated rather than presenting an identical second run
+as new evidence.
+
+## 5. Criteria status
+
+| criterion | Part 5 | now |
+| --- | --- | --- |
+| (a) identity outside slots | TRUE / TRUE | unchanged (no code change) |
+| (b) shirt vs non-shirt photos | 3 / **0** on the shirt page | unchanged |
+| (c) diagnostics | 0 / 0 | unchanged |
+| (d) 16 functional checks | not measured (stub) | still not measured |
+| (e) silent silhouettes | 0 / 0 | unchanged |
+| (f) screenshots | saved | same files |
+| **(g) cross-contamination** | not measured | **shirt FAIL, sneaker pass** |
+
+## Tests
+
+web vitest **20/20** · `slot-fill` **9/9** · `observability` **6/6** · `pytest test_intake.py` **1 failed /
+4 passed (pre-existing)** · `tests/leak-check.py` exits non-zero on the shirt failure.
+
+## Still unverified
+
+- the shirt page is **not** a faithful shirt hero — (g) fails by design of the template;
+- criterion (d) on both pages;
+- whether a `1.2.0` release would clear (g) — not attempted;
+- visual quality (student's blind scoring; screenshots saved, not scored by me).
+
+**Model calls this session: none. Part 6 not started, as instructed.**
