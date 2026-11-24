@@ -82,16 +82,32 @@ Each failure is classified by stage and error type from the traces, not by impre
   r3b-A shop (12→3) and the "search ignored" mutant (12→12, FAIL). Re-checked all three runs from saved content
   with no model call: **A/B/C = 13/13 each**. Evidence: `evidence/r3b-c08.json`, `evidence/ladder-runs/r3b-recheck.json`,
   `docs/R3B-AMENDMENT.md`.
-- Stage 7 ladder (R0, R1, R2 vs R3): **PROTOCOL COMMITTED AND HASHED; RUNNER NOT BUILT; NO RUN STARTED.**
-  Committed: `docs/LADDER-PROTOCOL.md`, `docs/LADDER-PROTOCOL.sha256`, script-generated `docs/ladder-manifest.json`,
-  `docs/ladder-knowledge.json`, `docs/ladder-image-ids.json`, `tests/make-ladder-manifest.mjs`. Required runner
-  (not built): one-shot whole-project generation per rung, starter extractor, up to 3 attempts with verbatim-error
-  repair, build, the 12 protocol checks + mutants validated on the R3 shop (two passes, zero flips), a stub dry run
-  per rung that must not touch Ollama, per-stage traces + viewer, tamper detection and failure classification by
-  stage and category. Time budget estimate from the settings in `agent-system/config/agent_config.json`
-  (`num_predict` 8192 single-shot, `num_ctx` 12288) and this machine's measured ~10 output tokens/s: about 12-15
-  minutes per generated attempt, so a 12-run campaign is roughly 2.5-4 hours plus builds and checks — an estimate,
-  not a measurement. No model call was made for Stage 7 in this session.
+- Stage 7 ladder (R0, R1, R2 vs R3): **PROTOCOL COMMITTED AND HASHED; split into 7a-7e; none started.**
+  Already committed: `docs/LADDER-PROTOCOL.md` + `docs/LADDER-PROTOCOL.sha256`, script-generated
+  `docs/ladder-manifest.json`, `docs/ladder-knowledge.json`, `docs/ladder-image-ids.json`,
+  `tests/make-ladder-manifest.mjs`.
+- Stage 7a — the 12 protocol checks plus one mutant each, validated on the R3 shop: **NOT STARTED.** Evidence
+  required: a check module implementing C01–C12 with behaviour-only assertions; all 12 pass on the R3 shop; each
+  mutant fails **only** its own check; two full passes with **zero flips**; the mutant definitions and both pass
+  results recorded in `evidence/ladder-checks/`.
+- Stage 7b — runner for R0 + no-model stub dry run: **NOT STARTED.** Evidence required: a runner that does one-shot
+  generation into the starter, runs the starter extractor, allows up to 3 attempts with the **verbatim** error only,
+  builds, runs the 12 checks, writes a per-stage trace and viewer, detects tamper (frozen-file edits, own cart
+  storage) and classifies failures by stage and category; plus a **NO-MODEL stub dry run for R0** whose trace shows
+  prepare → prompt → extract → build → checks, and a test that **fails if the stub path calls Ollama**.
+  Evidence: runner script, the stub test, and `evidence/ladder-runs/dry-R0/{trace.json,viewer.html}`.
+- Stage 7c — extend the runner to R2 and R1 + stub dry runs: **NOT STARTED.** Evidence required: the R2 prompt built
+  from the committed manifest (with its hash), the R1 prompt adding the eight Appendix K records, per-run
+  retrieval-hit logging, and no-model stub dry runs for **R2 and R1** proving the manifest/knowledge prompts are
+  assembled and traced. Evidence: `evidence/ladder-runs/dry-R2/` and `dry-R1/` with traces and viewers.
+- Stage 7d — 45-minute cap amendment, then the 12 runs: **NOT STARTED.** Evidence required: a **dated amendment to
+  `docs/LADDER-PROTOCOL.md`** (committed **before any run**, with the protocol re-hashed) adding a per-run
+  wall-clock cap of **45 minutes**, a run over the cap marked **TIMEOUT** and classified by the stage it reached;
+  then the 12 real runs (R0/R2/R1 × wordings A/B/C) under `caffeinate`, written once. Evidence: 12 run directories
+  with traces, viewers and a rung summary.
+- Stage 7e — summary: **NOT STARTED.** Evidence required: `docs/LADDER-RESULTS.md` with the per-rung table (runs,
+  valid runs, checks mean and per check, failure stage/category, tokens, wall time, blind UI/UX scores) and links to
+  every viewer. Descriptive only; no inferential claims.
 - Stage 8 report: docs/SHOP-REPORT.md with all numbers, what is unverified, what each rung shows: NOT STARTED
 
 ## Time rule
