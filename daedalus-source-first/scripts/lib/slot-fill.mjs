@@ -63,27 +63,25 @@ export function validateContent(schema, content, library = []) {
 const esc = (s) => JSON.stringify(String(s ?? ""));
 
 function renderContentModule(content) {
+  // Must satisfy @/lib/product-page#ProductPageContent: plain strings, `details`, `note`; the product
+  // list is a separate export and is NOT a field of `content` (Part 5 exposed the first version's error).
   const products = content.products.map((p) => ({ name: p.name, price: p.price, copy: p.copy ?? "", assetId: p.assetId ?? null }));
   return `// Deterministic assembly by scripts/lib/slot-fill.mjs — NOT model text.
 // This is the only writable file in the slot schema; no template file is ever edited.
-export interface ProductPageContent {
-  brand: { text: string };
-  eyebrow: { text: string };
-  heading: { text: string };
-  intro: { text: string };
-  note: { text: string };
-  details: { label: string; value: string }[];
-  products: { name: string; price: number; copy: string; assetId: string | null }[];
-}
+import type { ProductPageContent } from "@/lib/product-page";
+
 export const content: ProductPageContent = {
-  brand: { text: ${esc(content.brand)} },
-  eyebrow: { text: ${esc(content.eyebrow)} },
-  heading: { text: ${esc(content.heading)} },
-  intro: { text: ${esc(content.intro)} },
-  note: { text: ${esc(content.note)} },
+  brand: ${esc(content.brand)},
+  eyebrow: ${esc(content.eyebrow)},
+  heading: ${esc(content.heading)},
+  intro: ${esc(content.intro)},
+  note: ${esc(content.note)},
   details: ${JSON.stringify(content.details ?? [], null, 2)},
-  products: ${JSON.stringify(products, null, 2)},
 };
+
+/** Slot-filled product list. Not part of ProductPageContent; consumed by the adapter/content layer. */
+export const catalogue = ${JSON.stringify(products, null, 2)};
+
 export function ProductStory() {
   return (
     <section id="story" className="mx-auto w-full max-w-6xl px-6 py-16">
@@ -91,6 +89,8 @@ export function ProductStory() {
       <p className="max-w-2xl pt-4 text-sm text-muted-foreground">${content.story ?? ""}</p>
     </section>
   );
+}
+`;
 }
 `;
 }

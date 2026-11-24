@@ -129,6 +129,23 @@ test("6. an undeclared content key is rejected (broken content variant)", () => 
   assert.throws(() => validateContent(SCHEMA, { ...SNEAKER, domain: "pottery" }, LIB), ContentError);
 });
 
+test("8. the generated content module matches the ProductPageContent contract", () => {
+  // Part 5 exposed this: ProductPageContent uses plain strings and has no `products` field, but the first
+  // renderer emitted { text } objects and put products inside `content`. Source-level contract check;
+  // the real compile is Part 5's tsc step.
+  const root = tempRoot();
+  try {
+    const { filled } = runFill(root, SHIRT);
+    const mod = Object.values(filled.writable)[0];
+    assert.match(mod, /import type \{ ProductPageContent \} from "@\/lib\/product-page"/);
+    assert.match(mod, /export const content: ProductPageContent = \{/);
+    assert.match(mod, /brand: "/, "brand must be a plain string, not an object");
+    assert.doesNotMatch(mod, /brand: \{ text:/);
+    assert.doesNotMatch(mod, /content: ProductPageContent = \{[^}]*products/s, "products is not a field of content");
+    assert.match(mod, /export function ProductStory\(\)/);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
 test("7. two full passes, zero flips", () => {
   const once = [];
   for (let pass = 0; pass < 2; pass++) {
