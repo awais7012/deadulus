@@ -220,3 +220,49 @@ Part 6 (six local runs) requires Part 5 to have passed first.
 - the runtime/release adapter divergence still needs a `1.2.0` release decision.
 
 **Model contribution in this session: none.** No inference of any kind was performed.
+
+---
+
+# THIRD SESSION — Part 5 preparation only (2026-11-24)
+
+Commits this session:
+
+```
+1ac8a22 Repair the renderer edit: the previous commit truncated slot-fill.mjs
+94bd458 Fix: the generated content module did not satisfy ProductPageContent
+4ee6f7d docs: keep the key-prefix scan of the report at a true zero
+```
+
+## What was actually achieved
+
+- The Part 3 renderer **did not satisfy the real content contract**, and Part 5's first step exposed it:
+  `ProductPageContent` is `{ brand: string, eyebrow: string, heading: string, intro: string, details, note }`
+  (plain strings, no `products` field), while the renderer emitted `{ text }` objects and put products
+  inside `content`. Fixed with test 8, which fails against the previous renderer and passes now.
+- A follow-up repair was needed because my own edit truncated `slot-fill.mjs`; `node --check` and the
+  eight tests pass after the rebuild. The broken commit stays in history.
+
+## Part 5 — NOT COMPLETED
+
+**Where I stopped:** after fixing the content contract. The render-and-measure harness was not built, so:
+
+- no `ProductContent.tsx` was compiled for either content set;
+- no build of `foundation/web` was produced for this test;
+- no Chromium measurement of (a)-(f) exists, no type-scale numbers, no screenshots;
+- (d) — the 16 functional checks — were not run (they require the live Express/MySQL path from run 4922519;
+  a stub-API render cannot reproduce them faithfully, and that limitation would have been stated even if the
+  harness had run).
+
+Part 5 therefore did **not** pass, and Part 6 was not attempted: **no local model run happened, so there is
+still no shirt-store page and no model contribution to report.**
+
+## Test counts
+
+| suite | count |
+| --- | --- |
+| web vitest | 20/20 |
+| `tests/slot-fill.test.mjs` | **8/8** |
+| `tests/observability.test.mjs` | 6/6 |
+| `pytest tests/test_intake.py` | 1 failed / 4 passed (pre-existing) |
+
+**Model calls in this session: none.** No network. Nothing pushed. `knowledge.mjs` remains uncommitted.
