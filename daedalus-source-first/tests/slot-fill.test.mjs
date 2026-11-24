@@ -99,14 +99,15 @@ test("4. an illegal write outside a slot is rejected (broken variant caught)", (
   try {
     const filled = fill(root, SCHEMA, SNEAKER, LIB);
     // BROKEN VARIANT: a filler that also returns a write to the mounted page.
-    const broken = { ...filled.writable, "src/pages/GeneratedProduct.tsx": "// hacked\n" };
+    const pagePath = SCHEMA.templateFiles.page.path;   // schema paths are repo-relative
+    const broken = { ...filled.writable, [pagePath]: "// hacked\n" };
     assert.throws(() => applyWrites(root, SCHEMA, broken), IllegalWriteError);
     // And if a guard were bypassed entirely, the verifier must still catch it:
     const before = hashTemplate(root, SCHEMA);
-    writeFileSync(join(root, "src/pages/GeneratedProduct.tsx"), "// bypassed the guard\n");
+    writeFileSync(join(root, pagePath), "// bypassed the guard\n");
     const identity = verifyIdentity(root, SCHEMA, before);
     assert.equal(identity.ok, false);
-    assert.deepEqual(identity.changed.map((c) => c.file), ["foundation/web/src/pages/GeneratedProduct.tsx"]);
+    assert.deepEqual(identity.changed.map((c) => c.file), [pagePath]);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
