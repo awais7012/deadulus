@@ -269,3 +269,18 @@ Tests: web **31/31**, slot **11/11** (test 11 fails against the old filler, show
 5. Evidence: `evidence/ladder-runs/r3b-content-{A,B,C}/` (prompts, raw output, per-call traces, viewer) and
    `r3b-summary.json`; viewer for A opened; the run-A shop is served from /tmp at http://127.0.0.1:4130/store and was
    opened. **Model calls: 42**, local `qwen2.5-coder:7b` only, under `caffeinate`; no paid calls, no network.
+
+---
+
+## STAGE 6b RE-RUN after the C06 fix (e3eec31)
+
+1. **C06 reconciled:** it failed on the fixture shop too, so it was a check defect. Fixed to seed the cart first
+   (assertion unchanged). Validated: fixture build **PASS** (1 line), forced-empty mutant **FAIL** (0 lines).
+2. **C08 reconciled:** passes on the fixture (12 → 11), fails on the r3b shop (12 → 12) because every model-chosen
+   name contains "a". That is a data-dependent query, so the check was **not** changed; the difference is recorded
+   with evidence in `evidence/r3b-reconcile.json` and the dated amendment.
+3. **Re-ran all three 6b runs** with the fixed check: A/B/C **ACCEPTED**, 14 calls each, no repairs, **12/13 checks
+   each**, the sole failure being C08 (documented). Model calls: 42, local only, under `caffeinate`.
+4. **Stage 7 not started — blocker:** there is no R0/R2/R1 runner yet (one-shot whole-project generation + extractor
+   + build + the 13 checks + per-stage traces). The protocol is committed and hashed, so Stage 7 starts from it; the
+   runner is the next build. No model call was made for Stage 7.
