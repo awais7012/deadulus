@@ -112,18 +112,20 @@ Each failure is classified by stage and error type from the traces, not by impre
   The guard rails were themselves tested: a deliberately wrong pinned hash for the manifest and for the
   knowledge file makes the runner refuse to start, and an oversized prompt trips the num_ctx gate instead of
   being truncated.
-- Stage 7d-fix (repair the two harness defects, then re-run): **PARTIALLY DONE.** Fixed and verified:
-  (1) the starter's real build deps are installed from the npm registry (`tailwindcss`, `autoprefixer`,
-  `@vitejs/plugin-react-swc`, plus the Radix packages the shipped UI primitives need) and the starter now builds with
-  its **own** config, `exit=0`; the runner never rewrites or deletes a config again. (2) the runner ships the frozen
-  files the manifest references into the run project and the manifest is **regenerated from that project**, refusing
-  to emit if any path is missing (19 paths validated; a project without the files is refused, exit 1). The three dry
-  runs still build and check cleanly on the new setup. **NOT DONE:** the required pre-run **gate** (a known-good answer
-  in the extractor format must pass each rung's preparation, build and the 12 checks with the shop checks PASSING)
-  has not been written or run, so **the 9 re-runs have not been started** — the instruction is explicit that no model
-  call happens until the gate passes. The nine Stage 7d runs are marked SUPERSEDED/INVALID in the report and remain
-  on disk. Next session: write the golden answer, run the gate for R0/R2/R1, and only then start the batch into a new
-  write-once results root with the same cap, order and stop rule.
+- Stage 7d-fix (repair the two harness defects, gate, then re-run): **DONE** (521e5e7).
+  (1) The starter's real build deps are installed from the npm registry (`tailwindcss`, `autoprefixer`,
+  `@vitejs/plugin-react-swc`, plus the Radix packages the shipped primitives need) and the starter builds with its
+  **own** config (`exit=0`); the runner never rewrites or deletes a config again. (2) The runner ships the frozen
+  files **and the asset library** the manifest references into the run project, and the manifest is **regenerated
+  from that project** (`paths_validated: 19`, refuses to emit if a path is missing). (3) **The gate passed:** the R3
+  shop written as a model-style answer in the extractor's format, using only manifest imports, clears **all 12 checks
+  on R0, R2 and R1 in two independent passes with zero flips**, no model call (`evidence/ladder-runs/gate/`, summary.json).
+  (4) The nine earlier runs stay on disk marked SUPERSEDED/INVALID (both defects contaminated them).
+  The re-run is now live in a **new write-once root**: started 2026-11-25T10:48:46Z, detached under `caffeinate -i`,
+  logging to `evidence/ladder-runs-7dfix/batch.log`, first run `r0-A-20261125T104846Z` confirmed RUNNING.
+  Command: `LADDER_RESULTS_ROOT=evidence/ladder-runs-7dfix nohup caffeinate -i bash scripts/ladder-batch.sh >> evidence/ladder-runs-7dfix/batch.log 2>&1 &`
+  Progress: `.venv/bin/python scripts/ladder-status.py evidence/ladder-runs-7dfix` · `tail -f evidence/ladder-runs-7dfix/batch.log`;
+  resume by re-running the same command (finished runs are skipped, never overwritten); stop with `pkill -f ladder-batch.sh`.
 - Stage 7e — summary: **NOT STARTED.** Evidence required: `docs/LADDER-RESULTS.md` with the per-rung table (runs,
   valid runs, checks mean and per check, failure stage/category, tokens, wall time, blind UI/UX scores) and links to
   every viewer. Descriptive only; no inferential claims.

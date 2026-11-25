@@ -456,3 +456,25 @@ primitives the starter lacked.
 build and all 12 checks with the shop checks *PASSING*) has not been written or run, so **no re-run was started** —
 as instructed, no model call happens before the gate passes. The nine Stage 7d runs are **SUPERSEDED/INVALID**, kept
 on disk; no number from them should be read as evidence about the model.
+
+---
+
+## 7d-fix — GATE PASSED, re-run started (521e5e7)
+
+**The gate.** `tests/fixtures/golden-shop-response.txt` writes the R3 shop as a model-style answer in the extractor's
+exact format, importing only what the regenerated manifest names (`ProductCard`, `useCart`, `FIXTURE_PRODUCTS`,
+`fixtureImage`, react-router). `tests/gate.py` drives it through each rung's own preparation, extraction, build and the
+12 checks: **all 12 PASS on R0, R2 and R1, in two independent passes, zero flips, no model call**
+(`evidence/ladder-runs/gate/summary.json`). This is what makes the earlier `NOT_FOUND`-heavy R0 runs meaningful: the
+harness can now carry a good answer all the way to 12/12, so a model run's missing checks are attributable to the
+model rather than to the scaffolding.
+
+Two supporting fixes were needed and are included: the asset library is shipped into `public/media/library` so images
+are served (C04), and the stub response is overridable so the gate can feed the golden answer through the real path.
+
+**The re-run.** Nine runs (A/B/C × R0/R2/R1) started 2026-11-25T10:48:46Z into the new write-once root
+`evidence/ladder-runs-7dfix/`, detached under `caffeinate`, same 45-minute cap, interleaved order and two-consecutive-
+INFRA stop rule, resumable. First run `r0-A-20261125T104846Z` confirmed running.
+
+**Keep in mind when reading results:** the nine Stage 7d runs in `evidence/ladder-runs/` are SUPERSEDED/INVALID; only
+`evidence/ladder-runs-7dfix/` counts, and R3's 13/13 shop remains the reference ceiling.
