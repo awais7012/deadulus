@@ -1,0 +1,631 @@
+{
+ "run": "shop-from-prompt",
+ "rung": "plain prompt",
+ "arm": "selector + knowledge + model content + code pages",
+ "wording": "user prose",
+ "request": "Build me an e-commerce website for a shirt shop. On the landing page I do not want the SIZE, REVIEWS, PRICE or COLOUR labels. Also add a contact page and an about page with some random data. I want an admin page where I can add, edit and delete products, and a price filter. Front end only, no backend.",
+ "request_sha256": "5b1d5f3f8f2d2a72",
+ "model": "qwen2.5-coder:7b",
+ "stub": false,
+ "content_rule": "CONTENT-RULE-AMENDMENT-1: up to 4 attempts (temps 0/0.4/0.4/0.6), verbatim error only; code repair only for the 90-char copy rule",
+ "started_utc": "2026-11-25T20:03:31+00:00",
+ "stages": [
+  {
+   "id": "stage-001",
+   "name": "prompt.in",
+   "mode": "code",
+   "input": {
+    "source": "user prose"
+   },
+   "output": {
+    "prompt": "Build me an e-commerce website for a shirt shop. On the landing page I do not want the SIZE, REVIEWS, PRICE or COLOUR labels. Also add a contact page and an about page with some random data. I want an admin page where I can add, edit and delete products, and a price filter. Front end only, no backend."
+   },
+   "raw_text": "Build me an e-commerce website for a shirt shop. On the landing page I do not want the SIZE, REVIEWS, PRICE or COLOUR labels. Also add a contact page and an about page with some random data. I want an admin page where I can add, edit and delete products, and a price filter. Front end only, no backend.",
+   "tokens": null,
+   "duration_ms": null,
+   "extraction": null,
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-002",
+   "name": "template.select",
+   "mode": "code",
+   "input": {
+    "registry": "registry/templates/index.json",
+    "prompt_sha256": "5b1d5f3f8f2d2a72"
+   },
+   "output": {
+    "store": "sneaker-product-hero",
+    "admin": "glassy-dashboard",
+    "features": [
+     "price_filter",
+     "admin_route",
+     "crud",
+     "about_page",
+     "contact_page"
+    ],
+    "parts_plan": {
+     "sneaker-product-hero": {
+      "motion": "default",
+      "parts_off": []
+     },
+     "glassy-dashboard": {
+      "motion": "reduced",
+      "parts_on": [
+       "stat_tiles",
+       "chart",
+       "table",
+       "theme_switch"
+      ]
+     }
+    },
+    "refused": false,
+    "reason": "storefront template matched the site type; admin template matched the admin feature"
+   },
+   "raw_text": null,
+   "tokens": null,
+   "duration_ms": null,
+   "extraction": null,
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-003",
+   "name": "knowledge.deliver",
+   "mode": "code",
+   "input": {
+    "retrieval": "NOT RUN \u2014 no seeded knowledge DB",
+    "candidates": [
+     "K9",
+     "K10",
+     "K11",
+     "K12",
+     "K13",
+     "K14"
+    ]
+   },
+   "output": {
+    "delivered": 5,
+    "delivered_ids": [
+     "K9",
+     "K10",
+     "K11",
+     "K13",
+     "K14"
+    ]
+   },
+   "raw_text": null,
+   "tokens": null,
+   "duration_ms": null,
+   "extraction": null,
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-004",
+   "name": "content.meta (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "c16d1676a4be2dd4",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": null,
+    "repair_inert": false
+   },
+   "raw_text": "```json\n{\n  \"brand\": \"ShirtShop\",\n  \"headline\": \"Shop the latest in fashion\",\n  \"footer_tagline\": \"Your one-stop for stylish shirts\"\n}\n```",
+   "tokens": 41,
+   "duration_ms": 12175,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-005",
+   "name": "content.intro (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "502804b6c559f71c",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": null,
+    "repair_inert": false
+   },
+   "raw_text": "{\"intro\": \"Welcome to Our Shirt Shop! Discover a wide range of stylish shirts online. Shop now and enjoy a seamless, offline-only experience.\"}",
+   "tokens": 32,
+   "duration_ms": 2906,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-006",
+   "name": "content.product.01 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "95464972f14b77c4",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": null,
+    "repair_inert": false
+   },
+   "raw_text": "```json\n{\n  \"name\": \"Oxford Leather Wallet\",\n  \"price\": 29.99,\n  \"copy\": \"Durable and stylish, perfect for everyday use.\",\n  \"category\": \"oxford\"\n}\n```",
+   "tokens": 51,
+   "duration_ms": 5283,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-007",
+   "name": "content.product.02 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "078216cfe266afd8",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": null,
+    "repair_inert": false
+   },
+   "raw_text": "```json\n{\n  \"name\": \"Slim Fit Tee\",\n  \"price\": 19.99,\n  \"copy\": \"Elevate your style with our slim fit tee. Perfect for any occasion.\",\n  \"category\": \"tee\"\n}\n```",
+   "tokens": 55,
+   "duration_ms": 5531,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-008",
+   "name": "content.product.03 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "ff28613afe777a51",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": null,
+    "repair_inert": false
+   },
+   "raw_text": "```json\n{\n  \"name\": \"Flannel Shirt\",\n  \"price\": 29.99,\n  \"copy\": \"Stay warm and stylish with our premium flannel shirt. Perfect for any occasion.\",\n  \"category\": \"flannel\"\n}\n```",
+   "tokens": 56,
+   "duration_ms": 5867,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-009",
+   "name": "content.product.04 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "66e34bd6f42a162a",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": "copy truncated by code 119 -> 89 chars",
+    "repair_inert": false
+   },
+   "raw_text": "```json\n{\n  \"name\": \"Poplin Scarf\",\n  \"price\": 29.99,\n  \"copy\": \"Elevate your style with this luxurious poplin scarf. Soft and elegant, it adds a touch of sophistication to any outfit.\",\n  \"category\": \"poplin\"\n}\n```",
+   "tokens": 67,
+   "duration_ms": 6805,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": [
+    "copy truncated by code 119 -> 89 chars"
+   ]
+  },
+  {
+   "id": "stage-010",
+   "name": "content.product.05 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "f33a3b3ba0fc7d91",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": "copy truncated by code 107 -> 88 chars",
+    "repair_inert": false
+   },
+   "raw_text": "```json\n{\n  \"name\": \"Chambray Denim Shorts\",\n  \"price\": 49.99,\n  \"copy\": \"Elevate your casual wear with these stylish chambray denim shorts. Perfect for a relaxed yet polished look.\",\n  \"category\": \"chambray\"\n}\n```",
+   "tokens": 69,
+   "duration_ms": 7218,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": [
+    "copy truncated by code 107 -> 88 chars"
+   ]
+  },
+  {
+   "id": "stage-011",
+   "name": "content.product.06 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "2b8e747f7658bcf3",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": null,
+    "repair_inert": false
+   },
+   "raw_text": "```json\n{\n  \"name\": \"Cotton Canvas Tote\",\n  \"price\": 29.99,\n  \"copy\": \"Eco-friendly cotton canvas tote for all your shopping needs.\",\n  \"category\": \"linen\"\n}\n```",
+   "tokens": 54,
+   "duration_ms": 6197,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-012",
+   "name": "content.product.07 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "4660a0d5bd445742",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": null,
+    "repair_inert": false
+   },
+   "raw_text": "```json\n{\n  \"name\": \"Ripstop Utility Vest\",\n  \"price\": 49.99,\n  \"copy\": \"Durable and practical for outdoor activities.\",\n  \"category\": \"overshirt\"\n}\n```",
+   "tokens": 51,
+   "duration_ms": 5801,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-013",
+   "name": "content.product.08 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "c64d720ec88e4d8e",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": null,
+    "repair_inert": false
+   },
+   "raw_text": "```json\n{\n  \"name\": \"Henley Collar Shirt\",\n  \"price\": 29.99,\n  \"copy\": \"Elevate your casual wear with our stylish Henley collar shirt. Perfect for any occasion.\",\n  \"category\": \"henley\"\n}\n```",
+   "tokens": 61,
+   "duration_ms": 6579,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-014",
+   "name": "content.product.09 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "63e2adc11d2482e4",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": null,
+    "repair_inert": false
+   },
+   "raw_text": "```json\n{\n  \"name\": \"Waterproof Backpack\",\n  \"price\": 49.99,\n  \"copy\": \"Stay dry and organized with our durable waterproof backpack.\",\n  \"category\": \"camp\"\n}\n```",
+   "tokens": 49,
+   "duration_ms": 5647,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-015",
+   "name": "content.product.10 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "10d88c10e87a1f47",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": null,
+    "repair_inert": false
+   },
+   "raw_text": "```json\n{\n  \"name\": \"Knit Scarf\",\n  \"price\": 29.99,\n  \"copy\": \"Soft and cozy, perfect for chilly days.\",\n  \"category\": \"knit\"\n}\n```",
+   "tokens": 50,
+   "duration_ms": 5413,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-016",
+   "name": "content.product.11 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "18cb30e511dd57f0",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": null,
+    "repair_inert": false
+   },
+   "raw_text": "```json\n{\n  \"name\": \"Oxford Leather Belt\",\n  \"price\": 29.99,\n  \"copy\": \"Elevate your look with our premium leather belt.\",\n  \"category\": \"oxford\"\n}\n```",
+   "tokens": 52,
+   "duration_ms": 5601,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-017",
+   "name": "content.product.12 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "6622779cc2629e70",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": null,
+    "repair_inert": false
+   },
+   "raw_text": "```json\n{\n  \"name\": \"Flannel Button-Down Shirt\",\n  \"price\": 29.99,\n  \"copy\": \"A classic flannel shirt with a modern twist. Perfect for any occasion.\",\n  \"category\": \"flannel\"\n}\n```",
+   "tokens": 58,
+   "duration_ms": 5986,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-018",
+   "name": "content.about (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "4843b9682c887b87",
+    "attempt": 1,
+    "temperature": 0.0
+   },
+   "output": {
+    "valid": true,
+    "error": null,
+    "code_repair": null,
+    "repair_inert": false
+   },
+   "raw_text": "```json\n{\n  \"about\": \"Welcome to Our Shirt Shop! We offer a wide range of stylish and comfortable shirts for men and women.\",\n  \"contact\": {\n    \"email\": \"contact@shirtshop.com\",\n    \"phone\": \"123-456-7890\",\n    \"address\": \"123 Main St, Anytown, USA\",\n    \"hours\": \"Mon-Fri 9am-5pm, Sat 10am-2pm\"\n  }\n}\n```",
+   "tokens": 109,
+   "duration_ms": 9411,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-019",
+   "name": "assets.select",
+   "mode": "code",
+   "input": {
+    "library": 46
+   },
+   "output": {
+    "chosen": [
+     "shirts-01",
+     "shirts-02",
+     "shirts-03",
+     "shirts-04",
+     "shirts-05",
+     "shirts-06",
+     "shirts-07",
+     "shirts-08",
+     "shirts-09",
+     "shirts-10",
+     "shirts-11",
+     "shirts-12"
+    ],
+    "no_match": 0
+   },
+   "raw_text": null,
+   "tokens": null,
+   "duration_ms": null,
+   "extraction": null,
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-020",
+   "name": "shop.build",
+   "mode": "code",
+   "input": {
+    "pages": "frozen page set",
+    "content": "model"
+   },
+   "output": {
+    "ok": true,
+    "exit": 0
+   },
+   "raw_text": null,
+   "tokens": null,
+   "duration_ms": 767,
+   "extraction": null,
+   "build": {
+    "ok": true,
+    "exit": 0,
+    "log_head": "vite v8.1.5 building client environment for production...\n\u001b[2K\ntransforming...\u2713 2676 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                                0.42 kB \u2502 gzip:   0.29 kB\ndist/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2      8.52 kB\ndist/assets/manrope-greek-wght-normal-DL7QRZyv.woff2           9.44 kB\ndist/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2       14.50 kB\ndist/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2      15.12 kB\ndist/assets/manrope-latin-wght-normal-DHIcAJRg.woff2          24.83 kB\ndist/assets/index-CcFT9I-8.css                               116.56 kB \u2502 gzip:  22.20 kB\ndist/assets/ScrollTrigger-BAMZDGg2.js                         42.86 kB \u2502 gzip:  17.57 kB\ndist/assets/index-Dl1L5qHz.js                              1,227.11 kB \u2502 gzip: 382.08 kB\n\n\u2713 built in 478ms\n\u001b[33m[INEFFECTIVE_DYNA",
+    "log_tail": "research/langchain-baseline/daedalus-source-first/foundation/web/node_modules/gsap/index.js is dynamically imported by src/components/blocks/dish-orbit-carousel/dish-orbit-carousel.tsx but also statically imported by ../../../Users/apple/coding/fyp-research/langchain-baseline/daedalus-source-first/foundation/web/node_modules/@gsap/react/src/index.js, src/components/blocks/glassy-dashboard/glassy-dashboard.tsx, src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx, dynamic import will not move module into another chunk.\n\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+   },
+   "repairs": []
+  }
+ ],
+ "checks": [
+  {
+   "id": "C01",
+   "pass": "PASS",
+   "detail": {
+    "build_exit": 0
+   }
+  },
+  {
+   "id": "C02",
+   "pass": "PASS",
+   "detail": {
+    "chars": 847,
+    "page_headings": 1
+   }
+  },
+  {
+   "id": "C03",
+   "pass": "PASS",
+   "detail": {
+    "cards": 12,
+    "distinct_images": 12
+   }
+  },
+  {
+   "id": "C04",
+   "pass": "PASS",
+   "detail": {
+    "images": 12
+   }
+  },
+  {
+   "id": "C05",
+   "pass": "PASS",
+   "detail": {
+    "before": 0,
+    "after": 1
+   }
+  },
+  {
+   "id": "C06",
+   "pass": "PASS",
+   "detail": {
+    "before_reload": 2,
+    "after_reload": 2
+   }
+  },
+  {
+   "id": "C07",
+   "pass": "PASS",
+   "detail": {
+    "lines": 1,
+    "qty_controls": 1,
+    "total": "$89.97"
+   }
+  },
+  {
+   "id": "C08",
+   "pass": "PASS",
+   "detail": {
+    "before": 12,
+    "after": 2,
+    "query": "Oxford"
+   }
+  },
+  {
+   "id": "C09",
+   "pass": "PASS",
+   "detail": {
+    "left_shop_view": true,
+    "product_heading": true
+   }
+  },
+  {
+   "id": "C10",
+   "pass": "PASS",
+   "detail": {
+    "errors": 0
+   }
+  },
+  {
+   "id": "C11",
+   "pass": "PASS",
+   "detail": {
+    "375": {
+     "doc_overflow": 0,
+     "elements": []
+    },
+    "1280": {
+     "doc_overflow": 0,
+     "elements": []
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "pass": "PASS",
+   "detail": {
+    "hits": 0
+   }
+  }
+ ],
+ "tamper": [],
+ "classification": [],
+ "code_repairs": 2,
+ "label": "OK"
+}

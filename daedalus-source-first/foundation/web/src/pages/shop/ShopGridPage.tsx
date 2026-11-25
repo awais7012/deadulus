@@ -1,20 +1,24 @@
 import { useMemo, useState } from "react";
-import { FIXTURE_CATEGORIES, FIXTURE_PRODUCTS, fixtureImage } from "@/lib/shop/fixture";
+import { FIXTURE_CATEGORIES, fixtureImage } from "@/lib/shop/fixture";
+import { useCatalog } from "@/lib/shop/catalog";
 import { ProductCard } from "@/components/blocks/product-card";
 import { useCart } from "@/lib/cart";
 
 export function ShopGridPage() {
   const cart = useCart();
+  const products = useCatalog();
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
+  const [maxPrice, setMaxPrice] = useState<number | "">("");
   const items = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return FIXTURE_PRODUCTS.filter((p) => {
+    return products.filter((p) => {
       const inCategory = category === "all" || p.category === category;
       const inText = !q || `${p.name} ${p.category} ${p.copy}`.toLowerCase().includes(q);
-      return inCategory && inText;
+      const inPrice = maxPrice === "" || p.price <= Number(maxPrice);
+      return inCategory && inText && inPrice;
     });
-  }, [category, query]);
+  }, [category, query, products, maxPrice]);
   return (
     <section className="mx-auto w-full max-w-6xl px-6 py-10">
       <h1 className="text-2xl font-semibold">Shop</h1>
@@ -24,6 +28,9 @@ export function ShopGridPage() {
           <option value="all">All categories</option>
           {FIXTURE_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
+        <input aria-label="Max price" type="number" min={0} value={maxPrice} placeholder="Max price"
+               onChange={(e) => setMaxPrice(e.target.value === "" ? "" : Number(e.target.value))}
+               className="w-32 rounded-md border border-border bg-background px-3 py-2 text-sm" />
         <input aria-label="Search" type="search" value={query} placeholder="Search shirts"
                onChange={(e) => setQuery(e.target.value)}
                className="w-full max-w-xs rounded-md border border-border bg-background px-3 py-2 text-sm" />

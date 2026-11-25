@@ -1,0 +1,172 @@
+<!doctype html><meta charset="utf-8"><title>shop-from-prompt</title>
+<style>body{font:14px/1.5 system-ui;margin:24px;max-width:1400px}table{border-collapse:collapse;width:100%;margin:12px 0}
+td,th{border:1px solid #bbb;padding:4px 6px;vertical-align:top}pre{margin:0;white-space:pre-wrap;max-height:220px;overflow:auto}
+.raw{max-height:320px;background:#f6f6f6;padding:8px}.ok{color:#0a6}.bad{color:#b00;font-weight:600}
+.tag{display:inline-block;background:#eee;border-radius:4px;padding:2px 6px;margin-right:6px}</style>
+<h1>shop-from-prompt</h1><p><b>rung</b> plain prompt · <b>arm</b> selector + knowledge + model content + code pages · <b>wording</b> user prose ·
+<b>model</b> qwen2.5-coder:7b · <b>stub</b> False</p>
+<p><b>request</b> Build me an e-commerce website for a shirt shop. On the landing page I do not want the SIZE, REVIEWS, PRICE or COLOUR labels. Also add a contact page and an about page with some random data. I want an admin page where I can add, edit and delete products, and a price filter. Front end only, no backend. (5b1d5f3f8f2d2a72)</p>
+<p> tamper: none</p>
+<h2>Stages</h2><table><tr><th>id</th><th>stage</th><th>model/code</th><th>input</th><th>output</th><th>tokens</th><th>ms</th><th>extraction</th><th>build</th></tr><tr><td>stage-001</td><td><b>prompt.in</b></td><td>code</td>
+<td><pre>{"source": "user prose"}</pre></td><td><pre>{"prompt": "Build me an e-commerce website for a shirt shop. On the landing page I do not want the SIZE, REVIEWS, PRICE or COLOUR labels. Also add a contact page and an about page with some random data. I want an admin page where I can add, edit and delete products, and a price filter. Front end only, no backend."}</pre></td>
+<td>None</td><td>None</td><td>null</td>
+<td>-</td></tr><tr><td>stage-002</td><td><b>template.select</b></td><td>code</td>
+<td><pre>{"registry": "registry/templates/index.json", "prompt_sha256": "5b1d5f3f8f2d2a72"}</pre></td><td><pre>{"store": "sneaker-product-hero", "admin": "glassy-dashboard", "features": ["price_filter", "admin_route", "crud", "about_page", "contact_page"], "parts_plan": {"sneaker-product-hero": {"motion": "default", "parts_off": []}, "glassy-dashboard": {"motion": "reduced", "parts_on": ["stat_tiles", "chart", "table", "theme_switch"]}}, "refused": false, "reason": "storefront template matched the site typ</pre></td>
+<td>None</td><td>None</td><td>null</td>
+<td>-</td></tr><tr><td>stage-003</td><td><b>knowledge.deliver</b></td><td>code</td>
+<td><pre>{"retrieval": "NOT RUN \u2014 no seeded knowledge DB", "candidates": ["K9", "K10", "K11", "K12", "K13", "K14"]}</pre></td><td><pre>{"delivered": 5, "delivered_ids": ["K9", "K10", "K11", "K13", "K14"]}</pre></td>
+<td>None</td><td>None</td><td>null</td>
+<td>-</td></tr><tr><td>stage-004</td><td><b>content.meta (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "c16d1676a4be2dd4", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": null, "repair_inert": false}</pre></td>
+<td>41</td><td>12175</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-005</td><td><b>content.intro (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "502804b6c559f71c", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": null, "repair_inert": false}</pre></td>
+<td>32</td><td>2906</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-006</td><td><b>content.product.01 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "95464972f14b77c4", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": null, "repair_inert": false}</pre></td>
+<td>51</td><td>5283</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-007</td><td><b>content.product.02 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "078216cfe266afd8", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": null, "repair_inert": false}</pre></td>
+<td>55</td><td>5531</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-008</td><td><b>content.product.03 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "ff28613afe777a51", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": null, "repair_inert": false}</pre></td>
+<td>56</td><td>5867</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-009</td><td><b>content.product.04 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "66e34bd6f42a162a", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": "copy truncated by code 119 -&gt; 89 chars", "repair_inert": false}</pre></td>
+<td>67</td><td>6805</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-010</td><td><b>content.product.05 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "f33a3b3ba0fc7d91", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": "copy truncated by code 107 -&gt; 88 chars", "repair_inert": false}</pre></td>
+<td>69</td><td>7218</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-011</td><td><b>content.product.06 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "2b8e747f7658bcf3", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": null, "repair_inert": false}</pre></td>
+<td>54</td><td>6197</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-012</td><td><b>content.product.07 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "4660a0d5bd445742", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": null, "repair_inert": false}</pre></td>
+<td>51</td><td>5801</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-013</td><td><b>content.product.08 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "c64d720ec88e4d8e", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": null, "repair_inert": false}</pre></td>
+<td>61</td><td>6579</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-014</td><td><b>content.product.09 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "63e2adc11d2482e4", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": null, "repair_inert": false}</pre></td>
+<td>49</td><td>5647</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-015</td><td><b>content.product.10 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "10d88c10e87a1f47", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": null, "repair_inert": false}</pre></td>
+<td>50</td><td>5413</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-016</td><td><b>content.product.11 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "18cb30e511dd57f0", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": null, "repair_inert": false}</pre></td>
+<td>52</td><td>5601</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-017</td><td><b>content.product.12 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "6622779cc2629e70", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": null, "repair_inert": false}</pre></td>
+<td>58</td><td>5986</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-018</td><td><b>content.about (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "4843b9682c887b87", "attempt": 1, "temperature": 0.0}</pre></td><td><pre>{"valid": true, "error": null, "code_repair": null, "repair_inert": false}</pre></td>
+<td>109</td><td>9411</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-019</td><td><b>assets.select</b></td><td>code</td>
+<td><pre>{"library": 46}</pre></td><td><pre>{"chosen": ["shirts-01", "shirts-02", "shirts-03", "shirts-04", "shirts-05", "shirts-06", "shirts-07", "shirts-08", "shirts-09", "shirts-10", "shirts-11", "shirts-12"], "no_match": 0}</pre></td>
+<td>None</td><td>None</td><td>null</td>
+<td>-</td></tr><tr><td>stage-020</td><td><b>shop.build</b></td><td>code</td>
+<td><pre>{"pages": "frozen page set", "content": "model"}</pre></td><td><pre>{"ok": true, "exit": 0}</pre></td>
+<td>None</td><td>767</td><td>null</td>
+<td>{"ok": true, "exit": 0, "log_head": "vite v8.1.5 building client environment for production...\n\u001b[2K\ntransforming...\u2713 2676 modules transformed.\nrendering chunks...\ncomputing gzip size...\</td></tr></table>
+<h2>Checks (C01-C12)</h2><table><tr><th>id</th><th>result</th><th>detail</th></tr><tr><td>C01</td><td class='ok'>PASS</td><td><pre>{"build_exit": 0}</pre></td></tr><tr><td>C02</td><td class='ok'>PASS</td><td><pre>{"chars": 847, "page_headings": 1}</pre></td></tr><tr><td>C03</td><td class='ok'>PASS</td><td><pre>{"cards": 12, "distinct_images": 12}</pre></td></tr><tr><td>C04</td><td class='ok'>PASS</td><td><pre>{"images": 12}</pre></td></tr><tr><td>C05</td><td class='ok'>PASS</td><td><pre>{"before": 0, "after": 1}</pre></td></tr><tr><td>C06</td><td class='ok'>PASS</td><td><pre>{"before_reload": 2, "after_reload": 2}</pre></td></tr><tr><td>C07</td><td class='ok'>PASS</td><td><pre>{"lines": 1, "qty_controls": 1, "total": "$89.97"}</pre></td></tr><tr><td>C08</td><td class='ok'>PASS</td><td><pre>{"before": 12, "after": 2, "query": "Oxford"}</pre></td></tr><tr><td>C09</td><td class='ok'>PASS</td><td><pre>{"left_shop_view": true, "product_heading": true}</pre></td></tr><tr><td>C10</td><td class='ok'>PASS</td><td><pre>{"errors": 0}</pre></td></tr><tr><td>C11</td><td class='ok'>PASS</td><td><pre>{"375": {"doc_overflow": 0, "elements": []}, "1280": {"doc_overflow": 0, "elements": []}}</pre></td></tr><tr><td>C12</td><td class='ok'>PASS</td><td><pre>{"hits": 0}</pre></td></tr></table>
+<h2>Raw model text</h2><h3>prompt.in</h3><pre class='raw'>Build me an e-commerce website for a shirt shop. On the landing page I do not want the SIZE, REVIEWS, PRICE or COLOUR labels. Also add a contact page and an about page with some random data. I want an admin page where I can add, edit and delete products, and a price filter. Front end only, no backend.</pre><h3>content.meta (attempt 1)</h3><pre class='raw'>```json
+{
+  "brand": "ShirtShop",
+  "headline": "Shop the latest in fashion",
+  "footer_tagline": "Your one-stop for stylish shirts"
+}
+```</pre><h3>content.intro (attempt 1)</h3><pre class='raw'>{"intro": "Welcome to Our Shirt Shop! Discover a wide range of stylish shirts online. Shop now and enjoy a seamless, offline-only experience."}</pre><h3>content.product.01 (attempt 1)</h3><pre class='raw'>```json
+{
+  "name": "Oxford Leather Wallet",
+  "price": 29.99,
+  "copy": "Durable and stylish, perfect for everyday use.",
+  "category": "oxford"
+}
+```</pre><h3>content.product.02 (attempt 1)</h3><pre class='raw'>```json
+{
+  "name": "Slim Fit Tee",
+  "price": 19.99,
+  "copy": "Elevate your style with our slim fit tee. Perfect for any occasion.",
+  "category": "tee"
+}
+```</pre><h3>content.product.03 (attempt 1)</h3><pre class='raw'>```json
+{
+  "name": "Flannel Shirt",
+  "price": 29.99,
+  "copy": "Stay warm and stylish with our premium flannel shirt. Perfect for any occasion.",
+  "category": "flannel"
+}
+```</pre><h3>content.product.04 (attempt 1)</h3><pre class='raw'>```json
+{
+  "name": "Poplin Scarf",
+  "price": 29.99,
+  "copy": "Elevate your style with this luxurious poplin scarf. Soft and elegant, it adds a touch of sophistication to any outfit.",
+  "category": "poplin"
+}
+```</pre><h3>content.product.05 (attempt 1)</h3><pre class='raw'>```json
+{
+  "name": "Chambray Denim Shorts",
+  "price": 49.99,
+  "copy": "Elevate your casual wear with these stylish chambray denim shorts. Perfect for a relaxed yet polished look.",
+  "category": "chambray"
+}
+```</pre><h3>content.product.06 (attempt 1)</h3><pre class='raw'>```json
+{
+  "name": "Cotton Canvas Tote",
+  "price": 29.99,
+  "copy": "Eco-friendly cotton canvas tote for all your shopping needs.",
+  "category": "linen"
+}
+```</pre><h3>content.product.07 (attempt 1)</h3><pre class='raw'>```json
+{
+  "name": "Ripstop Utility Vest",
+  "price": 49.99,
+  "copy": "Durable and practical for outdoor activities.",
+  "category": "overshirt"
+}
+```</pre><h3>content.product.08 (attempt 1)</h3><pre class='raw'>```json
+{
+  "name": "Henley Collar Shirt",
+  "price": 29.99,
+  "copy": "Elevate your casual wear with our stylish Henley collar shirt. Perfect for any occasion.",
+  "category": "henley"
+}
+```</pre><h3>content.product.09 (attempt 1)</h3><pre class='raw'>```json
+{
+  "name": "Waterproof Backpack",
+  "price": 49.99,
+  "copy": "Stay dry and organized with our durable waterproof backpack.",
+  "category": "camp"
+}
+```</pre><h3>content.product.10 (attempt 1)</h3><pre class='raw'>```json
+{
+  "name": "Knit Scarf",
+  "price": 29.99,
+  "copy": "Soft and cozy, perfect for chilly days.",
+  "category": "knit"
+}
+```</pre><h3>content.product.11 (attempt 1)</h3><pre class='raw'>```json
+{
+  "name": "Oxford Leather Belt",
+  "price": 29.99,
+  "copy": "Elevate your look with our premium leather belt.",
+  "category": "oxford"
+}
+```</pre><h3>content.product.12 (attempt 1)</h3><pre class='raw'>```json
+{
+  "name": "Flannel Button-Down Shirt",
+  "price": 29.99,
+  "copy": "A classic flannel shirt with a modern twist. Perfect for any occasion.",
+  "category": "flannel"
+}
+```</pre><h3>content.about (attempt 1)</h3><pre class='raw'>```json
+{
+  "about": "Welcome to Our Shirt Shop! We offer a wide range of stylish and comfortable shirts for men and women.",
+  "contact": {
+    "email": "contact@shirtshop.com",
+    "phone": "123-456-7890",
+    "address": "123 Main St, Anytown, USA",
+    "hours": "Mon-Fri 9am-5pm, Sat 10am-2pm"
+  }
+}
+```</pre></body>
