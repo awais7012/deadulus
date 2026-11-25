@@ -112,17 +112,18 @@ Each failure is classified by stage and error type from the traces, not by impre
   The guard rails were themselves tested: a deliberately wrong pinned hash for the manifest and for the
   knowledge file makes the runner refuse to start, and an oversized prompt trips the num_ctx gate instead of
   being truncated.
-- Stage 7d — 45-minute cap amendment, then the 9 real runs: **IN PROGRESS — runs written, results CONFOUNDED by two harness defects.** All 9 runs exist under `evidence/ladder-runs/r{0,2,1}-{A,B,C}-*`: R0 = OK (4 PASS / 7
-  NOT_FOUND) in all three wordings; R2 and R1 = FAILED at build in all six. **Neither failure is the model's**: (1) I
-  had deleted the starter's PostCSS config (autoprefixer missing offline), so `@tailwind` at-rules hit the minifier and
-  failed the build; (2) the manifest is generated from `foundation/web` while the runs build in `daedalus-template`,
-  which lacks `router-base.ts`, `cart*.ts(x)`, `asset-url.ts`, `shop-navbar/footer.tsx` and `product-card.tsx`, so the
-  model imports helpers that are not there (`[MISSING_EXPORT] "resolveAsset" is not exported by src/lib/router-base.ts`).
-  Both are proven from the preserved projects, and are written up with verbatim errors in `docs/SHOP-REPORT.md`.
-  Required before any reading of the ladder: fix both defects (keep Tailwind working or set `build.cssMinify:false`;
-  generate the manifest from the starter, or ship the referenced files into it), record a dated amendment, then re-run
-  the six R2/R1 runs (new write-once dirs; the confounded ones stay as evidence). Stop rule, cap and order in the
-  committed amendment are unchanged. Not started: 7e.
+- Stage 7d-fix (repair the two harness defects, then re-run): **PARTIALLY DONE.** Fixed and verified:
+  (1) the starter's real build deps are installed from the npm registry (`tailwindcss`, `autoprefixer`,
+  `@vitejs/plugin-react-swc`, plus the Radix packages the shipped UI primitives need) and the starter now builds with
+  its **own** config, `exit=0`; the runner never rewrites or deletes a config again. (2) the runner ships the frozen
+  files the manifest references into the run project and the manifest is **regenerated from that project**, refusing
+  to emit if any path is missing (19 paths validated; a project without the files is refused, exit 1). The three dry
+  runs still build and check cleanly on the new setup. **NOT DONE:** the required pre-run **gate** (a known-good answer
+  in the extractor format must pass each rung's preparation, build and the 12 checks with the shop checks PASSING)
+  has not been written or run, so **the 9 re-runs have not been started** — the instruction is explicit that no model
+  call happens until the gate passes. The nine Stage 7d runs are marked SUPERSEDED/INVALID in the report and remain
+  on disk. Next session: write the golden answer, run the gate for R0/R2/R1, and only then start the batch into a new
+  write-once results root with the same cap, order and stop rule.
 - Stage 7e — summary: **NOT STARTED.** Evidence required: `docs/LADDER-RESULTS.md` with the per-rung table (runs,
   valid runs, checks mean and per check, failure stage/category, tokens, wall time, blind UI/UX scores) and links to
   every viewer. Descriptive only; no inferential claims.

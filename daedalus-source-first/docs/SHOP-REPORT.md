@@ -433,3 +433,26 @@ actually given, or ship the referenced files into it).
 One further defect found and fixed mid-batch, for the record: the first runs stored only the build log tail, which is
 a JS stack, so the real message was invisible; the runner now stores `log_head` too and classifies from head + tail
 (commit `fe43ff5`).
+
+---
+
+## 7d-fix — defects 1 and 2 repaired, gate still to come
+
+**Defect 1 (CSS) fixed properly, not worked around.** The starter's `tailwindcss`, `autoprefixer` and
+`@vitejs/plugin-react-swc` are genuine devDependencies that had simply never been installed; installing them from the
+npm registry (plus `@radix-ui/react-dialog|select|separator` for the shipped UI primitives) makes the starter build
+with **its own** `vite.config.ts` and `postcss.config.js`: `exit=0`, CSS 17.89 kB. The runner no longer rewrites any
+config and never deletes the PostCSS/Tailwind files again. The `build.cssMinify=false` fallback was not needed.
+
+**Defect 2 (manifest vs project) fixed at the source.** The runner now ships the referenced frozen files
+(`lib/router-base`, `lib/cart-core`, `lib/cart`, `lib/asset-url`, `lib/shop/fixture`, `blocks/product-card`,
+`blocks/shop-navbar`, `blocks/shop-footer`, `blocks/sneaker-product-hero/**`, six UI primitives) into the run project
+and **regenerates the manifest from that project**, recording `project_root`, `validated_against` and
+`paths_validated`. The generator **refuses to emit** if any referenced path is absent — proven by pointing it at an
+empty directory (exit 1). A project prepared this way satisfies all 19 manifest paths, including the six UI
+primitives the starter lacked.
+
+**Not done: the gate.** The pre-run gate (a known-good answer in the extractor format passing each rung's preparation,
+build and all 12 checks with the shop checks *PASSING*) has not been written or run, so **no re-run was started** —
+as instructed, no model call happens before the gate passes. The nine Stage 7d runs are **SUPERSEDED/INVALID**, kept
+on disk; no number from them should be read as evidence about the model.

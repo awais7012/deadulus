@@ -35,6 +35,32 @@ def tree_hash(root):
         if f.is_file() and "node_modules" not in f.parts and "dist" not in f.parts:
             out[str(f.relative_to(root))] = sha(f)
     return out
+# Files the manifest references that the starter does not ship. Copied from the source repository so that every
+# path the manifest names exists in the project the model is given. Nothing under registry/releases/** is modified.
+SHIP_FILES = ["src/lib/router-base.ts", "src/lib/cart-core.ts", "src/lib/cart.tsx", "src/lib/asset-url.ts",
+              "src/lib/shop/fixture.ts", "src/components/blocks/product-card.tsx",
+              "src/components/blocks/shop-navbar.tsx", "src/components/blocks/shop-footer.tsx"]
+SHIP_DIRS = ["src/components/blocks/sneaker-product-hero"]
+SHIP_UI = ["dialog", "select", "separator", "sheet", "skeleton", "table"]
+
+def ship(project):
+    src = ROOT/"foundation/web"
+    for rel in SHIP_FILES:
+        if (src/rel).is_file():
+            (project/rel).parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(src/rel, project/rel)
+    for rel in SHIP_DIRS:
+        if (src/rel).is_dir(): shutil.copytree(src/rel, project/rel, dirs_exist_ok=True)
+    ui = src/"src/components/ui"
+    if ui.is_dir():
+        for name in SHIP_UI:
+            if (ui/(name + ".tsx")).is_file(): shutil.copyfile(ui/(name + ".tsx"), project/"src/components/ui"/(name + ".tsx"))
+    need = SHIP_FILES + [f"src/components/ui/{n}.tsx" for n in SHIP_UI] + ["src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx"]
+    missing = [r for r in need if not (project/r).exists()]
+    if missing:
+        raise SystemExit("SHIP INCOMPLETE, absent from the project: " + ", ".join(missing))
+    return missing
+
+
 def prompt_for(rung, wording, manifest=None, knowledge=None):
     return build_prompt(rung, wording)[0]
 
@@ -117,21 +143,13 @@ def run(rung="R0", wording="A", stub=False, results_root=None, name=None, cap=45
     project = run_dir/"project"
     run_dir.mkdir(parents=True)
     shutil.copytree(STARTER, project, ignore=shutil.ignore_patterns("node_modules", "dist", ".git"))
-    nm = ROOT/"foundation/web/node_modules"
+    nm = STARTER/"node_modules"
+    if not nm.exists():
+        raise SystemExit("starter dependencies are not installed: run npm install in " + str(STARTER))
     (project/"node_modules").symlink_to(nm)
-    # The starter's vite.config.ts imports @vitejs/plugin-react-swc, which is not installed in this offline
-    # environment and cannot be fetched (no network). esbuild transforms JSX on its own, so the dry run uses a
-    # plugin-free config; Tailwind/PostCSS files are removed only when their packages are absent.
-    (project/"vite.config.ts").write_text(
-        '// offline-safe build config written by scripts/ladder-run.py: the starter asks for @vitejs/plugin-react-swc,\n'
-        '// which is not installed and cannot be fetched offline; @vitejs/plugin-react is installed, so it is used.\n'
-        'import react from "@vitejs/plugin-react";\n'
-        'export default { plugins: [react()], build: { outDir: "dist" } };\n')
-    # Tailwind/PostCSS are dropped only when their packages are absent (autoprefixer is not installed offline);
-    # the app then relies on plain CSS and inline styles, which is enough for a build.
-    if not ((nm/"tailwindcss").exists() and (nm/"autoprefixer").exists()):
-        for f in ("postcss.config.js", "tailwind.config.ts"):
-            (project/f).unlink(missing_ok=True)
+    # The starter's OWN vite/PostCSS/Tailwind config and its real dependencies are used untouched. Nothing is
+    # rewritten or deleted here again: the missing build deps are installed from the npm registry instead.
+    ship(project)
     before = tree_hash(STARTER)
     cfg = read_config()
     prompt, pinfo = build_prompt(rung, wording)

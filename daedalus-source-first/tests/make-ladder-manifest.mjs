@@ -2,20 +2,30 @@
 // Generates the COMPONENT MANIFEST for the ladder (R2/R1). It is produced by this script from the repository,
 // never by a model. Output: docs/ladder-manifest.json (committed).
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = process.cwd();
+// The manifest must describe THE PROJECT THE MODEL IS GIVEN, not the source repository. Point
+// LADDER_PROJECT_ROOT at a prepared run project; every path below is then checked against it.
+const PROJ = process.env.LADDER_PROJECT_ROOT || join(ROOT, "foundation/web");
+const fileCandidates = (p) => {
+  const base = p.replace(/^@\//, "src/");
+  return [base + ".tsx", base + ".ts", base + "/index.tsx", base + "/index.ts"];
+};
+const resolveInProject = (p) => fileCandidates(p).find((c) => existsSync(join(PROJ, c))) || null;
 const sha = (text) => createHash("sha256").update(text).digest("hex").slice(0, 16);
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const exportsOf = (src) =>
   [...src.matchAll(/export\s+(?:async\s+)?(?:function|const|interface|type|class)\s+([A-Za-z0-9_]+)/g)].map((m) => m[1]);
 
-const primitives = JSON.parse(read("foundation/web/component-manifest.json")).components
+const primitivesAll = JSON.parse(read("foundation/web/component-manifest.json")).components
   .filter((c) => ["button", "input", "select", "card", "table", "dialog", "sheet", "badge", "separator", "skeleton"].includes(c.name))
   .map((c) => ({ name: c.name, importPath: `@/components/ui/${c.name}`,
                  exports: c.exports ?? [], usage: "import { X } from \"@/components/ui/" + c.name + "\";",
                  note: "Frozen shadcn primitive; styling only, no app state." }));
+// Only primitives the prepared project actually contains are advertised.
+const primitives = primitivesAll.filter((c) => resolveInProject(c.importPath));
 
 const cartSrc = read("foundation/web/src/lib/cart-core.ts") + read("foundation/web/src/lib/cart.tsx");
 const cartApi = (() => {
@@ -64,6 +74,20 @@ const manifest = {
     note: "The hook persists to localStorage; do not write your own cart storage." },
   productCard, hero, chrome, fixture,
 };
+const allPaths = [
+  ...primitives.map((x) => x.importPath),
+  cart.importPath, productCard.importPath, hero.importPath, hero.adapter.importPath,
+  chrome.navbar.importPath, chrome.footer.importPath, chrome.routerHelpers.importPath, chrome.resolveAsset.importPath,
+  fixture.importPath,
+];
+const unresolved = allPaths.filter((x) => !resolveInProject(x));
+if (unresolved.length) {
+  console.error("MANIFEST REFUSED — these manifest paths do not exist in " + PROJ + ": " + unresolved.join(", "));
+  process.exit(1);
+}
+manifest.project_root = PROJ;
+manifest.validated_against = PROJ;
+manifest.paths_validated = allPaths.length;
 const text = JSON.stringify(manifest, null, 2) + "\n";
 writeFileSync(join(ROOT, "docs/ladder-manifest.json"), text);
 console.log(JSON.stringify({ file: "docs/ladder-manifest.json", bytes: text.length, sha256: sha(text),
