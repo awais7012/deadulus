@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Stage 7d — table of the 9 ladder runs: finished / running / pending, outcome, attempts, checks passed, failure stage."""
-import glob, json, os, subprocess, time
+import glob, json, os, subprocess, sys, time
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[1]; RES = ROOT/"evidence/ladder-runs"
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT/(sys.argv[1] if len(sys.argv) > 1 else "evidence/ladder-runs")
 ORDER = [(w, r) for w in ("A", "B", "C") for r in ("R0", "R2", "R1")]
 def state(rung, wording):
     dirs = sorted(glob.glob(str(RES/f"{rung.lower()}-{wording}-*")))

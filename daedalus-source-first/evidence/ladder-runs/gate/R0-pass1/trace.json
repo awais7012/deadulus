@@ -1,0 +1,202 @@
+{
+ "run": "R0-pass1",
+ "rung": "R0",
+ "arm": "B (no system prompt)",
+ "wording": "A",
+ "request": "Make an e-commerce website for a shirt shop.",
+ "request_sha256": "caeb9c92c7e1b45c",
+ "model": "stub-fixture",
+ "stub": true,
+ "num_ctx": 12288,
+ "num_predict": 8192,
+ "prompt_info": {
+  "system_prompt": null
+ },
+ "started_utc": "20261125T104722Z",
+ "stages": [
+  {
+   "id": "stage-001",
+   "name": "prepare",
+   "mode": "code",
+   "input": {
+    "starter": "/Users/apple/coding/fyp-research/daedalus-template",
+    "frozen": [
+     "src/lib/cart-core.ts",
+     "src/lib/cart.tsx",
+     "src/components/blocks/product-card.tsx"
+    ]
+   },
+   "output": {
+    "project": "evidence/ladder-runs/gate/R0-pass1/project"
+   },
+   "raw_text": null,
+   "tokens": null,
+   "duration_ms": null,
+   "extraction": null,
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-002",
+   "name": "prompt.build",
+   "mode": "code",
+   "input": {
+    "rung": "R0",
+    "system_prompt": null,
+    "inputs_used": {}
+   },
+   "output": {
+    "prompt_bytes": 536,
+    "prompt_tokens_est": 134
+   },
+   "raw_text": "You are working in a fresh Vite + React + TypeScript project (already created; react-router-dom installed;\nTailwind available). Build the requested front-end shop.\n\nREQUEST: Make an e-commerce website for a shirt shop.\n\nReturn the full contents of every file you want to create or replace, each in its own fenced code block whose\nfirst line is a comment with the path, for example // filepath: src/App.tsx. Use only react, react-dom and\nreact-router-dom plus plain CSS or Tailwind classes. No other packages. Do not give setup commands.",
+   "tokens": null,
+   "duration_ms": null,
+   "extraction": null,
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-003",
+   "name": "generate.attempt.1",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "2ecc0d7ad655f0e0",
+    "attempt": 1,
+    "error_fed_back": null
+   },
+   "output": {
+    "files_written": [
+     "src/App.tsx",
+     "src/main.tsx",
+     "src/pages/CartPage.tsx",
+     "src/pages/ProductPage.tsx",
+     "src/pages/ShopGrid.tsx"
+    ],
+    "build_ok": true
+   },
+   "raw_text": "Here is the shop front end. Every import below comes from the component manifest.\n\n```tsx\n// filepath: src/main.tsx\nimport React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport { BrowserRouter } from \"react-router-dom\";\nimport { CartProvider } from \"@/lib/cart\";\nimport \"@/index.css\";\nimport App from \"@/App\";\n\ncreateRoot(document.getElementById(\"root\")!).render(\n  <React.StrictMode>\n    <BrowserRouter>\n      <CartProvider>\n        <App />\n      </CartProvider>\n    </BrowserRouter>\n  </React.StrictMode>\n);\n```\n\n```tsx\n// filepath: src/App.tsx\nimport { Link, Navigate, Route, Routes } from \"react-router-dom\";\nimport { useCart } from \"@/lib/cart\";\nimport { ShopGrid } from \"@/pages/ShopGrid\";\nimport { ProductPage } from \"@/pages/ProductPage\";\nimport { CartPage } from \"@/pages/CartPage\";\n\nexport default function App() {\n  const cart = useCart();\n  return (\n    <div style={{ minHeight: \"100vh\", fontFamily: \"system-ui, sans-serif\" }}>\n      <nav style={{ display: \"flex\", gap: 16, padding: \"12px 16px\", borderBottom: \"1px solid #ddd\" }}>\n        <Link to=\"/store/shop\">Shop</Link>\n        <Link to=\"/store/cart\">Cart {cart.count}</Link>\n      </nav>\n      <Routes>\n        <Route path=\"/\" element={<Navigate to=\"/store/shop\" replace />} />\n        <Route path=\"/store/shop\" element={<ShopGrid />} />\n        <Route path=\"/store/product/:id\" element={<ProductPage />} />\n        <Route path=\"/store/cart\" element={<CartPage />} />\n      </Routes>\n    </div>\n  );\n}\n```\n\n```tsx\n// filepath: src/pages/ShopGrid.tsx\nimport { useMemo, useState } from \"react\";\nimport { FIXTURE_PRODUCTS, fixtureImage } from \"@/lib/shop/fixture\";\nimport { ProductCard } from \"@/components/blocks/product-card\";\nimport { useCart } from \"@/lib/cart\";\n\nexport function ShopGrid() {\n  const cart = useCart();\n  const [query, setQuery] = useState(\"\");\n  const items = useMemo(() => {\n    const q = query.trim().toLowerCase();\n    return FIXTURE_PRODUCTS.filter((p) => !q || `${p.name} ${p.category} ${p.copy}`.toLowerCase().includes(q));\n  }, [query]);\n  return (\n    <section style={{ padding: 16 }}>\n      <h1 style={{ fontSize: 24, fontWeight: 600 }}>Shirts</h1>\n      <label style={{ display: \"block\", margin: \"12px 0\" }}>\n        Search\n        <input aria-label=\"Search\" type=\"search\" value={query} placeholder=\"Search shirts\"\n               onChange={(e) => setQuery(e.target.value)}\n               style={{ marginLeft: 8, border: \"1px solid #ccc\", padding: \"6px 8px\" }} />\n      </label>\n      <p>{items.length} shown</p>\n      <div data-grid=\"true\" style={{ display: \"grid\", gap: 12, gridTemplateColumns: \"repeat(auto-fill, minmax(150px, 1fr))\" }}>\n        {items.map((p) => (\n          <ProductCard key={p.id} product={p} imageSrc={fixtureImage(p)} sizes={p.sizes}\n                       href={`/store/product/${p.id}`}\n                       onAdd={() => cart.add({ id: p.id, name: p.name, price: p.price, size: \"M\" })} />\n        ))}\n      </div>\n    </section>\n  );\n}\n```\n\n```tsx\n// filepath: src/pages/ProductPage.tsx\nimport { Link, useParams } from \"react-router-dom\";\nimport { FIXTURE_PRODUCTS, fixtureImage } from \"@/lib/shop/fixture\";\nimport { useCart } from \"@/lib/cart\";\n\nexport function ProductPage() {\n  const cart = useCart();\n  const { id } = useParams();\n  const product = FIXTURE_PRODUCTS.find((p) => p.id === id) ?? FIXTURE_PRODUCTS[0];\n  return (\n    <section style={{ padding: 16 }}>\n      <h1 style={{ fontSize: 22, fontWeight: 600 }}>{product.name}</h1>\n      <img src={fixtureImage(product)} alt={product.name} style={{ maxWidth: 320, width: \"100%\" }} />\n      <p>{product.copy}</p>\n      <p>${product.price.toFixed(2)}</p>\n      <button type=\"button\" onClick={() => cart.add({ id: product.id, name: product.name, price: product.price, size: \"M\" })}\n              style={{ border: \"1px solid #ccc\", padding: \"6px 10px\" }}>\n        Add to cart\n      </button>\n      <p><Link to=\"/store/shop\">Back to shop</Link></p>\n    </section>\n  );\n}\n```\n\n```tsx\n// filepath: src/pages/CartPage.tsx\nimport { Link } from \"react-router-dom\";\nimport { useCart } from \"@/lib/cart\";\n\nexport function CartPage() {\n  const cart = useCart();\n  if (cart.lines.length === 0) {\n    return (\n      <section style={{ padding: 16 }}>\n        <h1 style={{ fontSize: 22, fontWeight: 600 }}>Cart</h1>\n        <p>Your cart is empty.</p>\n        <Link to=\"/store/shop\">Browse shirts</Link>\n      </section>\n    );\n  }\n  return (\n    <section style={{ padding: 16 }}>\n      <h1 style={{ fontSize: 22, fontWeight: 600 }}>Cart</h1>\n      <ul style={{ listStyle: \"none\", padding: 0 }}>\n        {cart.lines.map((line) => (\n          <li key={`${line.id}-${line.size ?? \"\"}`} data-line={line.id}\n              style={{ display: \"flex\", gap: 10, alignItems: \"center\", padding: \"8px 0\", flexWrap: \"wrap\" }}>\n            <span>{line.name}</span>\n            <button type=\"button\" aria-label={`decrease ${line.name}`} onClick={() => cart.setQuantity(line.id, line.size, line.qty - 1)}>\u2212</button>\n            <span data-qty=\"true\">{line.qty}</span>\n            <button type=\"button\" aria-label={`increase ${line.name}`} onClick={() => cart.setQuantity(line.id, line.size, line.qty + 1)}>+</button>\n            <span>${(line.price * line.qty).toFixed(2)}</span>\n          </li>\n        ))}\n      </ul>\n      <p data-total=\"true\" style={{ fontWeight: 600 }}>Total ${cart.total.toFixed(2)}</p>\n      <p><Link to=\"/store/shop\">Continue shopping</Link></p>\n    </section>\n  );\n}\n```\n",
+   "tokens": null,
+   "duration_ms": 0,
+   "extraction": {
+    "ok": true,
+    "files": 5
+   },
+   "build": {
+    "ok": true,
+    "exit": 0,
+    "log_tail": "vite v8.1.5 building client environment for production...\n\u001b[2K\ntransforming...\u2713 26 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.38 kB \u2502 gzip:  0.25 kB\ndist/assets/index-BoYT8yyw.css   27.17 kB \u2502 gzip:  5.71 kB\ndist/assets/index-BE1kpY0e.js   171.30 kB \u2502 gzip: 56.47 kB\n\n\u2713 built in 686ms\n2:47:23 AM [vite] warning: `esbuild` option was specified by \"vite:react-swc\" plugin. This option is deprecated, please use `oxc` instead.\n",
+    "log_head": "vite v8.1.5 building client environment for production...\n\u001b[2K\ntransforming...\u2713 26 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.38 kB \u2502 gzip:  0.25 kB\ndist/assets/index-BoYT8yyw.css   27.17 kB \u2502 gzip:  5.71 kB\ndist/assets/index-BE1kpY0e.js   171.30 kB \u2502 gzip: 56.47 kB\n\n\u2713 built in 686ms\n2:47:23 AM [vite] warning: `esbuild` option was specified by \"vite:react-swc\" plugin. This option is deprecated, please use `oxc` instead.\n"
+   },
+   "repairs": []
+  }
+ ],
+ "checks": [
+  {
+   "id": "C01",
+   "pass": "PASS",
+   "detail": {
+    "build_exit": 0
+   }
+  },
+  {
+   "id": "C02",
+   "pass": "PASS",
+   "detail": {
+    "chars": 591,
+    "page_headings": 1
+   }
+  },
+  {
+   "id": "C03",
+   "pass": "PASS",
+   "detail": {
+    "cards": 12,
+    "distinct_images": 12
+   }
+  },
+  {
+   "id": "C04",
+   "pass": "PASS",
+   "detail": {
+    "images": 12
+   }
+  },
+  {
+   "id": "C05",
+   "pass": "PASS",
+   "detail": {
+    "before": 0,
+    "after": 1
+   }
+  },
+  {
+   "id": "C06",
+   "pass": "PASS",
+   "detail": {
+    "before_reload": 2,
+    "after_reload": 2
+   }
+  },
+  {
+   "id": "C07",
+   "pass": "PASS",
+   "detail": {
+    "lines": 1,
+    "qty_controls": 1,
+    "total": "$177.00"
+   }
+  },
+  {
+   "id": "C08",
+   "pass": "PASS",
+   "detail": {
+    "before": 12,
+    "after": 1,
+    "query": "Everyday"
+   }
+  },
+  {
+   "id": "C09",
+   "pass": "PASS",
+   "detail": {
+    "left_shop_view": true,
+    "product_heading": true
+   }
+  },
+  {
+   "id": "C10",
+   "pass": "PASS",
+   "detail": {
+    "errors": 0
+   }
+  },
+  {
+   "id": "C11",
+   "pass": "PASS",
+   "detail": {
+    "375": {
+     "doc_overflow": 0,
+     "elements": []
+    },
+    "1280": {
+     "doc_overflow": 0,
+     "elements": []
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "pass": "PASS",
+   "detail": {
+    "hits": 0
+   }
+  }
+ ],
+ "repairs": [],
+ "tamper": [],
+ "classification": [],
+ "cap_minutes": 45,
+ "label": "OK",
+ "finished_utc": "2026-11-25T10:47:33+00:00"
+}

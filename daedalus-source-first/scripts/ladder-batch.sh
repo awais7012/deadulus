@@ -7,25 +7,26 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 PY=/Users/apple/coding/fyp-research/langchain-baseline/.venv/bin/python
 MODEL="qwen2.5-coder:7b"; CAP=45; WATCH=$((CAP*60+120))
-LOG=evidence/ladder-runs/batch.log
-mkdir -p evidence/ladder-runs
+ROOT=${LADDER_RESULTS_ROOT:-evidence/ladder-runs-7dfix}
+LOG=$ROOT/batch.log
+mkdir -p "$ROOT"
 echo "=== batch start $(date -u +%FT%TZ) | model=$MODEL | cap=${CAP}m | A:R0,R2,R1 then B then C ===" >> "$LOG"
 infra=0
 for W in A B C; do
   for R in R0 R2 R1; do
     low=$(echo "$R" | tr 'A-Z' 'a-z')
-    dir=$(ls -d "evidence/ladder-runs/$low-$W-"* 2>/dev/null | head -1)
+    dir=$(ls -d "$ROOT/$low-$W-"* 2>/dev/null | head -1)
     if [ -n "$dir" ] && [ -f "$dir/trace.json" ]; then
       echo "skip $R/$W — already finished in $dir (write-once)" >> "$LOG"; continue
     fi
     echo "--- $R/$W start $(date -u +%FT%TZ) ---" >> "$LOG"
-    "$PY" scripts/ladder-run.py --rung "$R" --wording "$W" --cap-minutes "$CAP" >> "$LOG" 2>&1 &
+    "$PY" scripts/ladder-run.py --rung "$R" --wording "$W" --cap-minutes "$CAP" --results-root "$ROOT" >> "$LOG" 2>&1 &
     pid=$!
     ( sleep "$WATCH"; if kill -0 "$pid" 2>/dev/null; then kill -TERM "$pid" 2>/dev/null; echo "HARDCAP killed $R/$W after ${CAP}m" >> "$LOG"; fi ) &
     wd=$!
     wait "$pid"; rc=$?
     kill "$wd" 2>/dev/null; wait "$wd" 2>/dev/null
-    dir=$(ls -d "evidence/ladder-runs/$low-$W-"* 2>/dev/null | tail -1)
+    dir=$(ls -d "$ROOT/$low-$W-"* 2>/dev/null | tail -1)
     label="?"
     if [ -n "$dir" ] && [ -f "$dir/trace.json" ]; then
       label=$("$PY" -c "import json;print(json.load(open('$dir/trace.json')).get('label','?'))" 2>/dev/null || echo "?")

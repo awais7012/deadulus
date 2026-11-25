@@ -54,7 +54,16 @@ def ship(project):
     if ui.is_dir():
         for name in SHIP_UI:
             if (ui/(name + ".tsx")).is_file(): shutil.copyfile(ui/(name + ".tsx"), project/"src/components/ui"/(name + ".tsx"))
-    need = SHIP_FILES + [f"src/components/ui/{n}.tsx" for n in SHIP_UI] + ["src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx"]
+    # the asset library the fixture references, served as /media/library/<assetId>.webp
+    ids = json.loads((ROOT/"docs/ladder-image-ids.json").read_text())
+    lib = sorted((ROOT/"assets/library/shirts/card").glob("*.webp"))
+    if not lib:
+        raise SystemExit("asset library missing: " + str(ROOT/"assets/library/shirts/card"))
+    out = project/"public/media/library"; out.mkdir(parents=True, exist_ok=True)
+    for i, aid in enumerate(ids):
+        shutil.copyfile(lib[i % len(lib)], out/(aid + ".webp"))
+    need = SHIP_FILES + [f"src/components/ui/{n}.tsx" for n in SHIP_UI] + ["src/components/blocks/sneaker-product-hero/sneaker-product-hero.tsx"] \
+        + [f"public/media/library/{aid}.webp" for aid in ids]
     missing = [r for r in need if not (project/r).exists()]
     if missing:
         raise SystemExit("SHIP INCOMPLETE, absent from the project: " + ", ".join(missing))
@@ -110,7 +119,7 @@ def call_ollama(prompt, seed=1):
         d = json.loads(r.read())
     return {"raw": d.get("response", ""), "tokens": d.get("eval_count"), "seconds": time.time() - t0, "model": MODEL}
 def call_stub(prompt, seed=1):
-    raw = (ROOT/"tests/fixtures/r0-stub-response.txt").read_text()
+    raw = (ROOT/os.environ.get("LADDER_STUB_FILE", "tests/fixtures/r0-stub-response.txt")).read_text()
     return {"raw": raw, "tokens": None, "seconds": 0.0, "model": "stub-fixture"}
 
 def extract(raw):

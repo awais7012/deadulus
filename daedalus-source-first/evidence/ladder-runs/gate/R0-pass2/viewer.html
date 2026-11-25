@@ -1,0 +1,176 @@
+<!doctype html><meta charset="utf-8"><title>R0-pass2</title>
+<style>body{font:14px/1.5 system-ui;margin:24px;max-width:1400px}table{border-collapse:collapse;width:100%;margin:12px 0}
+td,th{border:1px solid #bbb;padding:4px 6px;vertical-align:top}pre{margin:0;white-space:pre-wrap;max-height:220px;overflow:auto}
+.raw{max-height:320px;background:#f6f6f6;padding:8px}.ok{color:#0a6}.bad{color:#b00;font-weight:600}
+.tag{display:inline-block;background:#eee;border-radius:4px;padding:2px 6px;margin-right:6px}</style>
+<h1>R0-pass2</h1><p><b>rung</b> R0 · <b>arm</b> B (no system prompt) · <b>wording</b> A ·
+<b>model</b> stub-fixture · <b>stub</b> True</p>
+<p><b>request</b> Make an e-commerce website for a shirt shop. (caeb9c92c7e1b45c)</p>
+<p> tamper: none</p>
+<h2>Stages</h2><table><tr><th>id</th><th>stage</th><th>model/code</th><th>input</th><th>output</th><th>tokens</th><th>ms</th><th>extraction</th><th>build</th></tr><tr><td>stage-001</td><td><b>prepare</b></td><td>code</td>
+<td><pre>{"starter": "/Users/apple/coding/fyp-research/daedalus-template", "frozen": ["src/lib/cart-core.ts", "src/lib/cart.tsx", "src/components/blocks/product-card.tsx"]}</pre></td><td><pre>{"project": "evidence/ladder-runs/gate/R0-pass2/project"}</pre></td>
+<td>None</td><td>None</td><td>null</td>
+<td>-</td></tr><tr><td>stage-002</td><td><b>prompt.build</b></td><td>code</td>
+<td><pre>{"rung": "R0", "system_prompt": null, "inputs_used": {}}</pre></td><td><pre>{"prompt_bytes": 536, "prompt_tokens_est": 134}</pre></td>
+<td>None</td><td>None</td><td>null</td>
+<td>-</td></tr><tr><td>stage-003</td><td><b>generate.attempt.1</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "2ecc0d7ad655f0e0", "attempt": 1, "error_fed_back": null}</pre></td><td><pre>{"files_written": ["src/App.tsx", "src/main.tsx", "src/pages/CartPage.tsx", "src/pages/ProductPage.tsx", "src/pages/ShopGrid.tsx"], "build_ok": true}</pre></td>
+<td>None</td><td>0</td><td>{"ok": true, "files": 5}</td>
+<td>{"ok": true, "exit": 0, "log_tail": "vite v8.1.5 building client environment for production...\n\u001b[2K\ntransforming...\u2713 26 modules transformed.\nrendering chunks...\ncomputing gzip size...\nd</td></tr></table>
+<h2>Checks (C01-C12)</h2><table><tr><th>id</th><th>result</th><th>detail</th></tr><tr><td>C01</td><td class='ok'>PASS</td><td><pre>{"build_exit": 0}</pre></td></tr><tr><td>C02</td><td class='ok'>PASS</td><td><pre>{"chars": 591, "page_headings": 1}</pre></td></tr><tr><td>C03</td><td class='ok'>PASS</td><td><pre>{"cards": 12, "distinct_images": 12}</pre></td></tr><tr><td>C04</td><td class='ok'>PASS</td><td><pre>{"images": 12}</pre></td></tr><tr><td>C05</td><td class='ok'>PASS</td><td><pre>{"before": 0, "after": 1}</pre></td></tr><tr><td>C06</td><td class='ok'>PASS</td><td><pre>{"before_reload": 2, "after_reload": 2}</pre></td></tr><tr><td>C07</td><td class='ok'>PASS</td><td><pre>{"lines": 1, "qty_controls": 1, "total": "$177.00"}</pre></td></tr><tr><td>C08</td><td class='ok'>PASS</td><td><pre>{"before": 12, "after": 1, "query": "Everyday"}</pre></td></tr><tr><td>C09</td><td class='ok'>PASS</td><td><pre>{"left_shop_view": true, "product_heading": true}</pre></td></tr><tr><td>C10</td><td class='ok'>PASS</td><td><pre>{"errors": 0}</pre></td></tr><tr><td>C11</td><td class='ok'>PASS</td><td><pre>{"375": {"doc_overflow": 0, "elements": []}, "1280": {"doc_overflow": 0, "elements": []}}</pre></td></tr><tr><td>C12</td><td class='ok'>PASS</td><td><pre>{"hits": 0}</pre></td></tr></table>
+<h2>Raw model text</h2><h3>prompt.build</h3><pre class='raw'>You are working in a fresh Vite + React + TypeScript project (already created; react-router-dom installed;
+Tailwind available). Build the requested front-end shop.
+
+REQUEST: Make an e-commerce website for a shirt shop.
+
+Return the full contents of every file you want to create or replace, each in its own fenced code block whose
+first line is a comment with the path, for example // filepath: src/App.tsx. Use only react, react-dom and
+react-router-dom plus plain CSS or Tailwind classes. No other packages. Do not give setup commands.</pre><h3>generate.attempt.1</h3><pre class='raw'>Here is the shop front end. Every import below comes from the component manifest.
+
+```tsx
+// filepath: src/main.tsx
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { CartProvider } from "@/lib/cart";
+import "@/index.css";
+import App from "@/App";
+
+createRoot(document.getElementById("root")!).render(
+  &lt;React.StrictMode&gt;
+    &lt;BrowserRouter&gt;
+      &lt;CartProvider&gt;
+        &lt;App /&gt;
+      &lt;/CartProvider&gt;
+    &lt;/BrowserRouter&gt;
+  &lt;/React.StrictMode&gt;
+);
+```
+
+```tsx
+// filepath: src/App.tsx
+import { Link, Navigate, Route, Routes } from "react-router-dom";
+import { useCart } from "@/lib/cart";
+import { ShopGrid } from "@/pages/ShopGrid";
+import { ProductPage } from "@/pages/ProductPage";
+import { CartPage } from "@/pages/CartPage";
+
+export default function App() {
+  const cart = useCart();
+  return (
+    &lt;div style={{ minHeight: "100vh", fontFamily: "system-ui, sans-serif" }}&gt;
+      &lt;nav style={{ display: "flex", gap: 16, padding: "12px 16px", borderBottom: "1px solid #ddd" }}&gt;
+        &lt;Link to="/store/shop"&gt;Shop&lt;/Link&gt;
+        &lt;Link to="/store/cart"&gt;Cart {cart.count}&lt;/Link&gt;
+      &lt;/nav&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Navigate to="/store/shop" replace /&gt;} /&gt;
+        &lt;Route path="/store/shop" element={&lt;ShopGrid /&gt;} /&gt;
+        &lt;Route path="/store/product/:id" element={&lt;ProductPage /&gt;} /&gt;
+        &lt;Route path="/store/cart" element={&lt;CartPage /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/div&gt;
+  );
+}
+```
+
+```tsx
+// filepath: src/pages/ShopGrid.tsx
+import { useMemo, useState } from "react";
+import { FIXTURE_PRODUCTS, fixtureImage } from "@/lib/shop/fixture";
+import { ProductCard } from "@/components/blocks/product-card";
+import { useCart } from "@/lib/cart";
+
+export function ShopGrid() {
+  const cart = useCart();
+  const [query, setQuery] = useState("");
+  const items = useMemo(() =&gt; {
+    const q = query.trim().toLowerCase();
+    return FIXTURE_PRODUCTS.filter((p) =&gt; !q || `${p.name} ${p.category} ${p.copy}`.toLowerCase().includes(q));
+  }, [query]);
+  return (
+    &lt;section style={{ padding: 16 }}&gt;
+      &lt;h1 style={{ fontSize: 24, fontWeight: 600 }}&gt;Shirts&lt;/h1&gt;
+      &lt;label style={{ display: "block", margin: "12px 0" }}&gt;
+        Search
+        &lt;input aria-label="Search" type="search" value={query} placeholder="Search shirts"
+               onChange={(e) =&gt; setQuery(e.target.value)}
+               style={{ marginLeft: 8, border: "1px solid #ccc", padding: "6px 8px" }} /&gt;
+      &lt;/label&gt;
+      &lt;p&gt;{items.length} shown&lt;/p&gt;
+      &lt;div data-grid="true" style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))" }}&gt;
+        {items.map((p) =&gt; (
+          &lt;ProductCard key={p.id} product={p} imageSrc={fixtureImage(p)} sizes={p.sizes}
+                       href={`/store/product/${p.id}`}
+                       onAdd={() =&gt; cart.add({ id: p.id, name: p.name, price: p.price, size: "M" })} /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}
+```
+
+```tsx
+// filepath: src/pages/ProductPage.tsx
+import { Link, useParams } from "react-router-dom";
+import { FIXTURE_PRODUCTS, fixtureImage } from "@/lib/shop/fixture";
+import { useCart } from "@/lib/cart";
+
+export function ProductPage() {
+  const cart = useCart();
+  const { id } = useParams();
+  const product = FIXTURE_PRODUCTS.find((p) =&gt; p.id === id) ?? FIXTURE_PRODUCTS[0];
+  return (
+    &lt;section style={{ padding: 16 }}&gt;
+      &lt;h1 style={{ fontSize: 22, fontWeight: 600 }}&gt;{product.name}&lt;/h1&gt;
+      &lt;img src={fixtureImage(product)} alt={product.name} style={{ maxWidth: 320, width: "100%" }} /&gt;
+      &lt;p&gt;{product.copy}&lt;/p&gt;
+      &lt;p&gt;${product.price.toFixed(2)}&lt;/p&gt;
+      &lt;button type="button" onClick={() =&gt; cart.add({ id: product.id, name: product.name, price: product.price, size: "M" })}
+              style={{ border: "1px solid #ccc", padding: "6px 10px" }}&gt;
+        Add to cart
+      &lt;/button&gt;
+      &lt;p&gt;&lt;Link to="/store/shop"&gt;Back to shop&lt;/Link&gt;&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}
+```
+
+```tsx
+// filepath: src/pages/CartPage.tsx
+import { Link } from "react-router-dom";
+import { useCart } from "@/lib/cart";
+
+export function CartPage() {
+  const cart = useCart();
+  if (cart.lines.length === 0) {
+    return (
+      &lt;section style={{ padding: 16 }}&gt;
+        &lt;h1 style={{ fontSize: 22, fontWeight: 600 }}&gt;Cart&lt;/h1&gt;
+        &lt;p&gt;Your cart is empty.&lt;/p&gt;
+        &lt;Link to="/store/shop"&gt;Browse shirts&lt;/Link&gt;
+      &lt;/section&gt;
+    );
+  }
+  return (
+    &lt;section style={{ padding: 16 }}&gt;
+      &lt;h1 style={{ fontSize: 22, fontWeight: 600 }}&gt;Cart&lt;/h1&gt;
+      &lt;ul style={{ listStyle: "none", padding: 0 }}&gt;
+        {cart.lines.map((line) =&gt; (
+          &lt;li key={`${line.id}-${line.size ?? ""}`} data-line={line.id}
+              style={{ display: "flex", gap: 10, alignItems: "center", padding: "8px 0", flexWrap: "wrap" }}&gt;
+            &lt;span&gt;{line.name}&lt;/span&gt;
+            &lt;button type="button" aria-label={`decrease ${line.name}`} onClick={() =&gt; cart.setQuantity(line.id, line.size, line.qty - 1)}&gt;−&lt;/button&gt;
+            &lt;span data-qty="true"&gt;{line.qty}&lt;/span&gt;
+            &lt;button type="button" aria-label={`increase ${line.name}`} onClick={() =&gt; cart.setQuantity(line.id, line.size, line.qty + 1)}&gt;+&lt;/button&gt;
+            &lt;span&gt;${(line.price * line.qty).toFixed(2)}&lt;/span&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      &lt;p data-total="true" style={{ fontWeight: 600 }}&gt;Total ${cart.total.toFixed(2)}&lt;/p&gt;
+      &lt;p&gt;&lt;Link to="/store/shop"&gt;Continue shopping&lt;/Link&gt;&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}
+```
+</pre></body>
