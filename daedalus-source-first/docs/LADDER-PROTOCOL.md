@@ -125,3 +125,31 @@ request wordings. No ladder run may start until those hashes are committed.
 4. **R1 delivers all eight Appendix K records verbatim; the retrieval hits remain NOT RUN** because the one-off
    seeding step has not been performed. This is stated in each R1 trace, not implied otherwise.
 5. These runs use the local model `qwen2.5-coder:7b` only, under `caffeinate`, with results written once.
+
+---
+
+## Amendment 7d-fix — 2026-11-25 (committed BEFORE any run; supersedes the Stage 7d runs)
+
+**What was wrong.** (1) To run offline I had deleted the starter's `postcss.config.js`, so `src/index.css` kept bare
+`@tailwind` at-rules and the CSS minifier failed those builds: `[lightningcss minify] Unknown at rule: @tailwind`.
+(2) `docs/ladder-manifest.json` was generated from `foundation/web` while the runs built in `daedalus-template`, which
+lacks `router-base.ts`, `cart*.ts(x)`, `asset-url.ts`, `shop-navbar/footer.tsx` and `product-card.tsx`, so the model
+was told to import files that were not there and the build died with `MISSING_EXPORT`. Neither was the model's fault.
+
+**Fixes.** (1) The starter's own devDependencies (`tailwindcss`, `autoprefixer`, `@vitejs/plugin-react-swc`) plus the
+Radix packages the shipped UI primitives need are installed from the npm registry, and the starter builds with its
+**own** `vite.config.ts` and `postcss.config.js` (`exit=0`). The runner no longer rewrites any config and **never
+deletes the PostCSS or Tailwind config again**; the `build.cssMinify=false` fallback turned out to be unnecessary.
+(2) The runner **ships** the frozen files the manifest references into the run project, and the manifest is
+**regenerated from that project**, refusing to emit if any referenced path is absent (it records `project_root`,
+`validated_against` and `paths_validated`).
+
+**New gate before any model call.** A known-good answer — the R3 shop rewritten in the extractor's format, using
+exactly the manifest's imports — must pass each rung's own preparation (R0, R2, R1), build, and the twelve behaviour
+checks with the **shop checks PASSING, not NOT_FOUND**. If the gate fails, the batch does not start.
+
+**The nine earlier runs** (`evidence/ladder-runs/r{0,2,1}-{A,B,C}-*`) are **SUPERSEDED / INVALID**: both defects
+contaminate them. They are kept, not deleted, and none of their numbers is evidence about the model.
+
+Unchanged: the 45-minute cap with TIMEOUT classified by stage, the interleaved order (A: R0,R2,R1 then B then C), the
+stop rule after two consecutive INFRA errors, and R1's eight verbatim records with retrieval hits NOT RUN.

@@ -76,7 +76,7 @@ const manifest = {
 };
 const allPaths = [
   ...primitives.map((x) => x.importPath),
-  cart.importPath, productCard.importPath, hero.importPath, hero.adapter.importPath,
+  "@/lib/cart", productCard.importPath, hero.importPath, hero.adapter.importPath,
   chrome.navbar.importPath, chrome.footer.importPath, chrome.routerHelpers.importPath, chrome.resolveAsset.importPath,
   fixture.importPath,
 ];
