@@ -4,13 +4,47 @@ import { GlassyDashboard } from "@/components/blocks/glassy-dashboard/glassy-das
 import { catalog, useCatalog } from "@/lib/shop/catalog";
 import { FIXTURE_CATEGORIES, MODEL_BRAND } from "@/lib/shop/fixture";
 
+/** Dashboard data derived from the live catalogue. Metrics the shop genuinely cannot supply are marked
+ *  supported:false so the template renders an explicit unavailable state instead of an invented number. */
+function catalogueData(items: { name: string; category: string; price: number }[]) {
+  const prices = items.map((p) => p.price);
+  const byCategory = Object.entries(items.reduce<Record<string, number>>((acc, p) => {
+    acc[p.category] = (acc[p.category] ?? 0) + 1; return acc;
+  }, {}));
+  const money = (n: number) => ({ value: Math.round(n), format: "usd" as const });
+  return {
+    periods: [{
+      label: "Catalogue",
+      seriesLabel: "Products per category",
+      metrics: {
+        orders: { value: items.length, label: "Products", format: "number" as const },
+        revenue: { value: Math.round(prices.reduce((a, b) => a + b, 0)), label: "Catalogue value", format: "usd" as const },
+        visitors: { value: prices.length ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length) : 0,
+                    label: "Average price", format: "usd" as const },
+        refunds: { value: prices.length ? Math.round(Math.min(...prices)) : 0, label: "Lowest price", format: "usd" as const },
+        automation: { value: byCategory.length, label: "Categories", format: "number" as const },
+        subscribers: { supported: false, label: "Subscribers" },
+        churn: { supported: false, label: "Churn" },
+        openTickets: { supported: false, label: "Open tickets" },
+      },
+      streams: byCategory.map(([label, value]) => ({ label, value })),
+    }],
+    defaultPeriod: "Catalogue",
+    titles: { activityPanel: "Catalogue", automationPanel: "Products", metricsPanel: "Catalogue metrics",
+              trendPanel: "Prices", snapshot: "Snapshot", devicePanel: "Categories",
+              workPanel: "Products", balance: "Catalogue" },
+    unsupported: ["orders and payments", "subscribers", "churn", "support tickets", "revenue over time",
+                  "third-party sources (Shopify, Stripe) — this demo has no backend"],
+  };
+}
+
 export function ShopAdminPage() {
   const items = useCatalog();
   const [form, setForm] = useState({ name: "", price: "39", category: FIXTURE_CATEGORIES[0] ?? "shirts", copy: "" });
   return (
     <section className="mx-auto w-full max-w-6xl px-6 py-8">
       <div data-harness="admin-dashboard">
-        <GlassyDashboard workspaceName={MODEL_BRAND} initialTheme="dark" panelFrost={10} />
+        <GlassyDashboard workspaceName={MODEL_BRAND} initialTheme="dark" panelFrost={10} data={catalogueData(items) as never} />
       </div>
       <h1 className="pt-8 text-2xl font-semibold">Products ({items.length})</h1>
       <form className="flex flex-wrap items-end gap-2 py-4" onSubmit={(e) => {

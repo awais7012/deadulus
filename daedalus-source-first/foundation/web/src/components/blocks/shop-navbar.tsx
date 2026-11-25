@@ -15,6 +15,10 @@ export function ShopNavbar({ brand, basePath = "" }: { brand: string; basePath?:
         <nav aria-label="Shop" className="flex items-center gap-5">
           <NavLink to={at("/")} end className={linkClass}>Home</NavLink>
           <NavLink to={at("/shop")} className={linkClass}>Shop</NavLink>
+          <NavLink to={at("/about")} className={linkClass}>About</NavLink>
+          <NavLink to={at("/contact")} className={linkClass}>Contact</NavLink>
+          <NavLink to={at("/admin")} className={linkClass}>Admin</NavLink>
+
           <NavLink to={at("/cart")} className={linkClass}>Cart</NavLink>
           <span data-cart-count="true" aria-label={`${count} items in cart`}
                 className="inline-flex min-w-6 items-center justify-center rounded-full border border-border px-2 py-0.5 text-xs font-medium">
