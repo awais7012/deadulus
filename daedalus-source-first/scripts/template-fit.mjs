@@ -7,6 +7,8 @@ import { join } from "node:path";
 const ROOT = process.cwd();
 const [prompt, templateId = "glassy-dashboard", dataSummary = "12 products, 6 categories, $19.99-$49.99, no backend"] = process.argv.slice(2);
 const reg = JSON.parse(readFileSync(join(ROOT, "registry/templates/index.json"), "utf8"));
+const know = JSON.parse(readFileSync(join(ROOT, "docs/harness-knowledge.json"), "utf8"));
+const templateKnowledge = know.filter((k) => k.theme === "template:" + templateId);
 const t = reg.templates.find((x) => x.id === templateId);
 if (!t) { console.error("unknown template " + templateId); process.exit(2); }
 const OPTIONAL = t.anatomy.filter((a) => a.optional).map((a) => a.part);
@@ -18,6 +20,7 @@ const promptText = [
   "PARTS: " + t.anatomy.map((a) => a.part + (a.optional ? " (optional)" : " (required)")).join(", "),
   "CONSTRAINTS: " + JSON.stringify(t.constraints),
   "SITE DATA: " + dataSummary,
+  templateKnowledge.length ? "TEMPLATE KNOWLEDGE (follow it):\n" + templateKnowledge.map((k) => "[" + k.id + "] " + k.text).join("\n") : "(no template-specific knowledge)",
   "USER REQUEST: " + prompt,
   'Return exactly {"headline": string, "subtitle": string, "parts_off": [string], "labels": [string], "unsupported": [string], "notes": [string]}.',
   "Rules: headline <= 60 chars; subtitle <= 90 chars; parts_off may contain ONLY these optional parts: " + (OPTIONAL.join(", ") || "(none)") + "; never a required part (" + REQUIRED.join(", ") + "); labels is an ordered list of at most 8 tile labels, each <= 18 chars, naming things this site really has (products, catalogue value, average price, categories, ...); every string must be TRUE for the site data above; no reviews, stock, shipping or discounts.",
@@ -55,7 +58,7 @@ for (const [i, temperature] of [[1, 0], [2, 0.4]]) {
   trace.attempts.push({ attempt: i, temperature, valid: !!d, error: err, raw, tokens });
   if (d) { plan = d; break; }
 }
-trace.valid = !!plan; trace.plan = plan; trace.error = err;
+trace.knowledge_ids = templateKnowledge.map((k) => k.id); trace.valid = !!plan; trace.plan = plan; trace.error = err;
 mkdirSync(join(ROOT, "evidence/template-fit"), { recursive: true });
 writeFileSync(join(ROOT, "evidence/template-fit/trace.json"), JSON.stringify(trace, null, 1) + "\n");
 if (!plan) { console.error("FIT REJECTED: " + err); process.exit(1); }

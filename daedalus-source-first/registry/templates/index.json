@@ -5,55 +5,158 @@
     {
       "id": "sneaker-product-hero",
       "role": "storefront-hero",
-      "site_types": ["shop", "clothing", "apparel", "ecommerce", "product", "shirt"],
+      "site_types": [
+        "shop",
+        "clothing",
+        "apparel",
+        "ecommerce",
+        "product",
+        "shirt"
+      ],
       "status": "mounted-frozen",
       "source": "registry/releases/block.sneaker-product-hero/1.1.0",
       "import_path": "@/components/blocks/sneaker-product-hero/sneaker-product-hero",
       "adapter": "@/components/blocks/sneaker-product-hero/adapter",
       "description": "Animated 3D product hero: eyebrow, description, media frame, price, colour, CTA. Use for a shop landing page or a single product page. Default motion is heavy.",
       "anatomy": [
-        {"part": "eyebrow", "slot": "string", "css": ".snp-eyebrow"},
-        {"part": "desc", "slot": "string", "css": ".snp-desc"},
-        {"part": "frame", "slot": "image", "css": ".snp-frame", "optional": true},
-        {"part": "price", "slot": "number", "css": ".snp-buy"},
-        {"part": "colour", "slot": "string", "css": ".snp-colour"},
-        {"part": "actions", "slot": "buttons", "css": ".snp-actions"},
-        {"part": "float", "slot": "decoration", "css": ".snp-float", "optional": true},
-        {"part": "floor", "slot": "decoration", "css": ".snp-floor", "optional": true}
+        {
+          "part": "eyebrow",
+          "slot": "string",
+          "css": ".snp-eyebrow"
+        },
+        {
+          "part": "desc",
+          "slot": "string",
+          "css": ".snp-desc"
+        },
+        {
+          "part": "frame",
+          "slot": "image",
+          "css": ".snp-frame",
+          "optional": true
+        },
+        {
+          "part": "price",
+          "slot": "number",
+          "css": ".snp-buy"
+        },
+        {
+          "part": "colour",
+          "slot": "string",
+          "css": ".snp-colour"
+        },
+        {
+          "part": "actions",
+          "slot": "buttons",
+          "css": ".snp-actions"
+        },
+        {
+          "part": "float",
+          "slot": "decoration",
+          "css": ".snp-float",
+          "optional": true
+        },
+        {
+          "part": "floor",
+          "slot": "decoration",
+          "css": ".snp-floor",
+          "optional": true
+        }
       ],
-      "constraints": {"animation": "heavy", "supports_reduced_motion": true, "parts_off": true,
-                      "theme_tokens": ["--color-background", "--color-foreground"]},
-      "checks": ["C01-C12 (behaviour set)"]
+      "constraints": {
+        "animation": "heavy",
+        "supports_reduced_motion": true,
+        "parts_off": true,
+        "theme_tokens": [
+          "--color-background",
+          "--color-foreground"
+        ]
+      },
+      "checks": [
+        "C01-C12 (behaviour set)"
+      ]
     },
     {
       "id": "glassy-dashboard",
       "role": "admin-dashboard",
-      "site_types": ["admin", "dashboard", "analytics", "backoffice"],
+      "site_types": [
+        "admin",
+        "dashboard",
+        "analytics",
+        "backoffice"
+      ],
       "status": "released-not-mounted",
       "source": "registry/releases/block.glassy-dashboard/1.1.0",
       "import_path": "@/components/blocks/glassy-dashboard/glassy-dashboard",
       "description": "Glass-panel admin dashboard: KPI stat tiles, charts, data table, theme switch. Use on an admin/analytics route. Props: workspaceName, initialTheme, panelFrost, backgroundImage, backgroundCredit.",
       "anatomy": [
-        {"part": "stat_tiles", "slot": "array", "optional": false},
-        {"part": "chart", "slot": "series", "optional": false},
-        {"part": "table", "slot": "rows", "optional": false},
-        {"part": "theme_switch", "slot": "boolean", "optional": true},
-        {"part": "background_image", "slot": "image", "optional": true}
+        {
+          "part": "stat_tiles",
+          "slot": "array",
+          "optional": false
+        },
+        {
+          "part": "chart",
+          "slot": "series",
+          "optional": true,
+          "note": "no time series in this data source -> may be switched off"
+        },
+        {
+          "part": "table",
+          "slot": "rows",
+          "optional": false
+        },
+        {
+          "part": "theme_switch",
+          "slot": "boolean",
+          "optional": true
+        },
+        {
+          "part": "background_image",
+          "slot": "image",
+          "optional": true
+        }
       ],
-      "constraints": {"animation": "subtle", "supports_reduced_motion": true, "parts_off": true},
-      "checks": ["C01-C12 (behaviour set)"]
+      "constraints": {
+        "animation": "subtle",
+        "supports_reduced_motion": true,
+        "parts_off": true
+      },
+      "checks": [
+        "C01-C12 (behaviour set)"
+      ]
     },
     {
       "id": "pixel-perfect-portfolio",
       "role": "portfolio-landing",
-      "site_types": ["portfolio", "personal", "landing", "designer", "cv", "resume"],
+      "site_types": [
+        "portfolio",
+        "personal",
+        "landing",
+        "designer",
+        "cv",
+        "resume"
+      ],
       "status": "NOT_INTAKEN",
       "source": "/Users/apple/coding/fyp-research/pixel-perfect-replica",
       "stack": "TanStack Start (Lovable) + React + Tailwind + shadcn ui, file-based routes, has server.ts",
       "description": "A full portfolio landing site. NOT a plain Vite SPA: it is a TanStack Start app with its own routes/router/server, so intake means porting its sections into our page set (or running it as its own project), not copying one file.",
-      "anatomy": [{"part": "TBD at intake: hero, sections, project cards, contact", "slot": "TBD", "optional": true}],
-      "constraints": {"animation": "heavy", "supports_reduced_motion": "unknown until intake", "parts_off": "unknown"},
-      "checks": ["C01-C12 once a page set exists"], "blocked_on": "intake"
+      "anatomy": [
+        {
+          "part": "TBD at intake: hero, sections, project cards, contact",
+          "slot": "TBD",
+          "optional": true
+        }
+      ],
+      "constraints": {
+        "animation": "heavy",
+        "supports_reduced_motion": "unknown until intake",
+        "parts_off": "unknown"
+      },
+      "checks": [
+        "C01-C12 once a page set exists"
+      ],
+      "blocked_on": "intake"
     }
   ]
 }

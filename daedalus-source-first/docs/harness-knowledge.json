@@ -1,8 +1,57 @@
 [
-  {"id": "K9", "theme": "crud-no-backend", "text": "No backend: keep the whole catalogue in one array in component state and persist it with localStorage under a versioned key (for example daedalus.shop.catalog.v1). Seed it from the static data only when the key is absent. Read it once on mount, write it on every mutation. Never invent an API call and never claim data was saved on a server."},
-  {"id": "K10", "theme": "crud-no-backend", "text": "Add, edit and delete on the client: add appends {id, name, price, category, copy}; edit replaces the row whose id matches, keeping the id stable; delete filters the row out by id. Generate ids with crypto.randomUUID() or a monotonic counter. After each mutation, write the array back to localStorage and re-render from the array, so the UI can never disagree with storage."},
-  {"id": "K11", "theme": "filter", "text": "Price filter: derive the bounds from the data (min and max of the array) instead of hardcoding numbers; keep the filter as {min, max} state and apply it together with the search term in one filter pass. Show the count of visible rows so the effect is visible without reading the DOM."},
-  {"id": "K12", "theme": "search", "text": "Search: one text query matched case-insensitively against the fields a user would search (name, category, copy); trim and lowercase the query, treat an empty query as 'match everything', and combine it with any active filter rather than replacing it."},
-  {"id": "K13", "theme": "admin-panel", "text": "Admin route: a separate route (for example /store/admin) that renders the same data store as the store front, plus a table of rows with an edit control (inline or dialog) and a delete control per row, and an add form. Admin and store read one source of truth, so deleting in admin is visible in the shop immediately. For an admin dashboard layout with KPI tiles and charts, use the registered dashboard template rather than inventing one."},
-  {"id": "K14", "theme": "honesty", "text": "Do not fabricate: no stock numbers, no reviews, no order history, no payment flow, and no 'synced to server' copy when there is no server. Say what the page actually does (for example 'Demo cart: items are kept in this browser only')."}
+ {
+  "id": "K9",
+  "theme": "crud-no-backend",
+  "text": "No backend: keep the whole catalogue in one array in component state and persist it with localStorage under a versioned key (for example daedalus.shop.catalog.v1). Seed it from the static data only when the key is absent. Read it once on mount, write it on every mutation. Never invent an API call and never claim data was saved on a server."
+ },
+ {
+  "id": "K10",
+  "theme": "crud-no-backend",
+  "text": "Add, edit and delete on the client: add appends {id, name, price, category, copy}; edit replaces the row whose id matches, keeping the id stable; delete filters the row out by id. Generate ids with crypto.randomUUID() or a monotonic counter. After each mutation, write the array back to localStorage and re-render from the array, so the UI can never disagree with storage."
+ },
+ {
+  "id": "K11",
+  "theme": "filter",
+  "text": "Price filter: derive the bounds from the data (min and max of the array) instead of hardcoding numbers; keep the filter as {min, max} state and apply it together with the search term in one filter pass. Show the count of visible rows so the effect is visible without reading the DOM."
+ },
+ {
+  "id": "K12",
+  "theme": "search",
+  "text": "Search: one text query matched case-insensitively against the fields a user would search (name, category, copy); trim and lowercase the query, treat an empty query as 'match everything', and combine it with any active filter rather than replacing it."
+ },
+ {
+  "id": "K13",
+  "theme": "admin-panel",
+  "text": "Admin route: a separate route (for example /store/admin) that renders the same data store as the store front, plus a table of rows with an edit control (inline or dialog) and a delete control per row, and an add form. Admin and store read one source of truth, so deleting in admin is visible in the shop immediately. For an admin dashboard layout with KPI tiles and charts, use the registered dashboard template rather than inventing one."
+ },
+ {
+  "id": "K14",
+  "theme": "honesty",
+  "text": "Do not fabricate: no stock numbers, no reviews, no order history, no payment flow, and no 'synced to server' copy when there is no server. Say what the page actually does (for example 'Demo cart: items are kept in this browser only')."
+ },
+ {
+  "id": "K15",
+  "theme": "template:glassy-dashboard",
+  "text": "Glassy dashboard operations: the block is a SaaS-style operations workspace (tiles, chart, table, view rail). Its props are workspaceName, initialTheme, panelFrost, backgroundImage, backgroundCredit and data. Without data it renders its own sample workspace: Shopify/Stripe rows, $47,200 revenue, 1,847 subscribers. Never ship it without data for a shop; those numbers are not ours."
+ },
+ {
+  "id": "K16",
+  "theme": "template:glassy-dashboard",
+  "text": "Feeding it real data: pass data={periods:[{label, seriesLabel, metrics, streams}]}. Metric keys are fixed: orders, revenue, visitors, refunds, automation, subscribers, churn, openTickets. Each metric takes {value, label, format:'number'|'usd'|'percent'|'compact', delta?, supported?}. Set supported:false for a metric the site cannot honestly supply so it renders an unavailable state instead of a number. Use titles to rename panels and unsupported to list capabilities the data source lacks. The label you give each metric is displayed, so 'orders' can read 'Products'."
+ },
+ {
+  "id": "K17",
+  "theme": "template:glassy-dashboard",
+  "text": "What may be removed: only parts marked optional in the template registry may be switched off (chart when the site has no time series, theme_switch, background_image). Required parts (stat_tiles, table) must stay. Removal is a data decision in the fit plan, never an edit to the block, because the block is frozen and edits break its design. Its own view labels ('Command Center') belong to the block; put your own headline and subtitle above it instead of rewriting its internals."
+ },
+ {
+  "id": "K18",
+  "theme": "template:glassy-dashboard",
+  "text": "Live values: feed the dashboard from the same browser catalogue the shop reads (one array in localStorage under a versioned key). Then add, edit and delete change the tiles immediately, and the same numbers appear in the shop. No backend, no invented revenue: show counts and price statistics the catalogue can prove."
+ },
+ {
+  "id": "K19",
+  "theme": "crud-no-backend",
+  "text": "The admin route must be usable end to end in the browser: a form to add (name, price, copy, category), an editable field per row that saves on blur, and a delete control per row; every mutation writes the catalogue array back to localStorage, and the shop grid reads the same store so the change is visible there. Put the CRUD controls above any dashboard so they are reachable without scrolling."
+ }
 ]

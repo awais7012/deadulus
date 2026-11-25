@@ -49,9 +49,6 @@ export function ShopAdminPage() {
         <p className="pt-1 text-sm text-muted-foreground">{TEMPLATE_PLAN.subtitle}</p>
         {TEMPLATE_PLAN.unsupported.length ? <p className="pt-1 text-xs text-muted-foreground">Not available: {TEMPLATE_PLAN.unsupported.join(", ")}</p> : null}
       </header>
-      <div data-harness="admin-dashboard">
-        <GlassyDashboard workspaceName={MODEL_BRAND} initialTheme="dark" panelFrost={10} data={catalogueData(items) as never} />
-      </div>
       <h1 className="pt-8 text-2xl font-semibold">Products ({items.length})</h1>
       <form className="flex flex-wrap items-end gap-2 py-4" onSubmit={(e) => {
         e.preventDefault();
@@ -90,6 +87,9 @@ export function ShopAdminPage() {
         </tbody>
       </table>
       <p className="pt-4 text-xs text-muted-foreground">Demo admin — changes are kept in this browser only (localStorage), no server.</p>
+      <div data-harness="admin-dashboard">
+        <GlassyDashboard workspaceName={MODEL_BRAND} initialTheme="dark" panelFrost={10} data={catalogueData(items) as never} />
+      </div>
     </section>
   );
 }
