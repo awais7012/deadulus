@@ -1,6 +1,7 @@
 // Controller-assembled hero for one fixture product: the frozen component, the frozen cart, fixture data.
 import "@/styles/hero-parts.css";
 import { HERO_HIDE } from "@/lib/shop/fixture";
+import { TEMPLATE_PLAN } from "@/lib/shop/plan";
 import SneakerProductHero from "@/components/blocks/sneaker-product-hero/sneaker-product-hero";
 import { toSneakerHero } from "@/components/blocks/sneaker-product-hero/adapter";
 import { useCart } from "@/lib/cart";
@@ -36,7 +37,7 @@ export function ShopHero({ product }: { product: FixtureProduct }) {
   });
   if (!bound.compatible) return <p className="px-6 py-10 text-sm text-muted-foreground">{bound.reason}</p>;
   // parts hidden at the user's request; the frozen component is not edited, only its parts are hidden
-  const hide = new Set<string>(HERO_HIDE as string[]);
+  const hide = new Set<string>([...(HERO_HIDE as string[]), ...(TEMPLATE_PLAN.parts_off as readonly string[])]);
   const hideClass = hide.size && ["sizes", "reviews", "price", "colour"].some((h) => hide.has(h)) ? "hero-hide-labels" : "";
   const parts = [hideClass, hide.has("sizes") && "hero-hide-sizes", hide.has("reviews") && "hero-hide-reviews",
                  hide.has("price") && "hero-hide-price"].filter(Boolean).join(" ");

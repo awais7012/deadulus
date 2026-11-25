@@ -1,0 +1,90 @@
+{
+ "stage": "template.fit",
+ "mode": "model",
+ "template": "glassy-dashboard",
+ "prompt_sha256": "9dbcda4686a3da7b",
+ "input": {
+  "anatomy": [
+   {
+    "part": "stat_tiles",
+    "slot": "array",
+    "optional": false
+   },
+   {
+    "part": "chart",
+    "slot": "series",
+    "optional": false
+   },
+   {
+    "part": "table",
+    "slot": "rows",
+    "optional": false
+   },
+   {
+    "part": "theme_switch",
+    "slot": "boolean",
+    "optional": true
+   },
+   {
+    "part": "background_image",
+    "slot": "image",
+    "optional": true
+   }
+  ],
+  "constraints": {
+   "animation": "subtle",
+   "supports_reduced_motion": true,
+   "parts_off": true
+  },
+  "data_summary": "12 products across 6 categories (oxford, tee, flannel, poplin, chambray, linen), prices $19.99-$49.99, catalogue value $410; no backend, no orders, no customers, no time series",
+  "request": "Build me an e-commerce website for a shirt shop with an admin page where I can add, edit and delete products. Front end only, no backend."
+ },
+ "attempts": [
+  {
+   "attempt": 1,
+   "temperature": 0,
+   "valid": true,
+   "error": null,
+   "raw": "```json\n{\n  \"headline\": \"Shirt Shop Admin\",\n  \"subtitle\": \"Manage products, categories, and stats\",\n  \"parts_off\": [\"theme_switch\", \"background_image\"],\n  \"labels\": [\"Products\", \"Categories\", \"Catalogue Value\", \"Average Price\"],\n  \"unsupported\": [],\n  \"notes\": [\"No backend, no orders, no customers, no time series\"]\n}\n```",
+   "tokens": 85
+  }
+ ],
+ "valid": true,
+ "plan": {
+  "headline": "Shirt Shop Admin",
+  "subtitle": "Manage products, categories, and stats",
+  "parts_off": [
+   "theme_switch",
+   "background_image"
+  ],
+  "labels": {
+   "orders": "Products",
+   "automation": "Categories",
+   "revenue": "Catalogue Value",
+   "visitors": "Average Price"
+  },
+  "unsupported": [],
+  "notes": [
+   "No backend, no orders, no customers, no time series"
+  ],
+  "labels_ordered_from_model": [
+   "Products",
+   "Categories",
+   "Catalogue Value",
+   "Average Price"
+  ]
+ },
+ "error": null,
+ "label_mapping": {
+  "orders": "Products",
+  "automation": "Categories",
+  "revenue": "Catalogue Value",
+  "visitors": "Average Price"
+ },
+ "labels_from_model": [
+  "Products",
+  "Categories",
+  "Catalogue Value",
+  "Average Price"
+ ]
+}

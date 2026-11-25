@@ -3,6 +3,7 @@ import { useState } from "react";
 import { GlassyDashboard } from "@/components/blocks/glassy-dashboard/glassy-dashboard";
 import { catalog, useCatalog } from "@/lib/shop/catalog";
 import { FIXTURE_CATEGORIES, MODEL_BRAND } from "@/lib/shop/fixture";
+import { TEMPLATE_PLAN } from "@/lib/shop/plan";
 
 /** Dashboard data derived from the live catalogue. Metrics the shop genuinely cannot supply are marked
  *  supported:false so the template renders an explicit unavailable state instead of an invented number. */
@@ -17,12 +18,12 @@ function catalogueData(items: { name: string; category: string; price: number }[
       label: "Catalogue",
       seriesLabel: "Products per category",
       metrics: {
-        orders: { value: items.length, label: "Products", format: "number" as const },
-        revenue: { value: Math.round(prices.reduce((a, b) => a + b, 0)), label: "Catalogue value", format: "usd" as const },
+        orders: { value: items.length, label: TEMPLATE_PLAN.labels.orders ?? "Products", format: "number" as const },
+        revenue: { value: Math.round(prices.reduce((a, b) => a + b, 0)), label: TEMPLATE_PLAN.labels.revenue ?? "Catalogue value", format: "usd" as const },
         visitors: { value: prices.length ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length) : 0,
-                    label: "Average price", format: "usd" as const },
+                    label: TEMPLATE_PLAN.labels.visitors ?? "Average price", format: "usd" as const },
         refunds: { value: prices.length ? Math.round(Math.min(...prices)) : 0, label: "Lowest price", format: "usd" as const },
-        automation: { value: byCategory.length, label: "Categories", format: "number" as const },
+        automation: { value: byCategory.length, label: TEMPLATE_PLAN.labels.automation ?? "Categories", format: "number" as const },
         subscribers: { supported: false, label: "Subscribers" },
         churn: { supported: false, label: "Churn" },
         openTickets: { supported: false, label: "Open tickets" },
@@ -43,6 +44,11 @@ export function ShopAdminPage() {
   const [form, setForm] = useState({ name: "", price: "39", category: FIXTURE_CATEGORIES[0] ?? "shirts", copy: "" });
   return (
     <section className="mx-auto w-full max-w-6xl px-6 py-8">
+      <header className="pb-4">
+        <h1 data-harness="admin-headline" className="text-2xl font-semibold">{TEMPLATE_PLAN.headline}</h1>
+        <p className="pt-1 text-sm text-muted-foreground">{TEMPLATE_PLAN.subtitle}</p>
+        {TEMPLATE_PLAN.unsupported.length ? <p className="pt-1 text-xs text-muted-foreground">Not available: {TEMPLATE_PLAN.unsupported.join(", ")}</p> : null}
+      </header>
       <div data-harness="admin-dashboard">
         <GlassyDashboard workspaceName={MODEL_BRAND} initialTheme="dark" panelFrost={10} data={catalogueData(items) as never} />
       </div>
