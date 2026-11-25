@@ -1,0 +1,71 @@
+{
+ "prompt": "Build me an e-commerce website for a shirt shop. On the landing page I do not want the SIZE, REVIEWS, PRICE or COLOUR labels. Also add a contact page and an about page with some random data. Front end only, no backend.",
+ "prompt_sha256": "86138ef2c944fb43",
+ "parsed": {
+  "site_types": [
+   "shop"
+  ],
+  "animation": "any",
+  "hide_hints": [
+   "sizes",
+   "reviews",
+   "price",
+   "colour"
+  ],
+  "features": [
+   "price_filter",
+   "crud",
+   "about_page",
+   "contact_page"
+  ],
+  "frontend_only": true
+ },
+ "candidates": [
+  {
+   "id": "sneaker-product-hero",
+   "score": 4,
+   "why": [
+    "site type shop"
+   ]
+  },
+  {
+   "id": "glassy-dashboard",
+   "score": -1,
+   "why": [
+    "released but not yet mounted in the page set"
+   ]
+  },
+  {
+   "id": "pixel-perfect-portfolio",
+   "score": -3,
+   "why": [
+    "not intaken yet: needs porting before it can be used"
+   ]
+  }
+ ],
+ "chosen": {
+  "store": "sneaker-product-hero",
+  "admin": null
+ },
+ "parts_plan": {
+  "sneaker-product-hero": {
+   "motion": "default",
+   "parts_off": []
+  }
+ },
+ "hero_hide": [
+  "sizes",
+  "reviews",
+  "price",
+  "colour"
+ ],
+ "knowledge_ids": [
+  "K9",
+  "K10",
+  "K11",
+  "K14"
+ ],
+ "knowledge_delivered": 4,
+ "refused": false,
+ "reason": "storefront template matched the site type; admin template matched the admin feature"
+}

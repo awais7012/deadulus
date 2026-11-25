@@ -1,0 +1,102 @@
+<!doctype html><meta charset="utf-8"><title>clothes-run</title>
+<style>body{font:14px/1.5 system-ui;margin:24px;max-width:1400px}table{border-collapse:collapse;width:100%;margin:12px 0}
+td,th{border:1px solid #bbb;padding:4px 6px;vertical-align:top}pre{margin:0;white-space:pre-wrap;max-height:220px;overflow:auto}
+.raw{max-height:320px;background:#f6f6f6;padding:8px}.ok{color:#0a6}.bad{color:#b00;font-weight:600}
+.tag{display:inline-block;background:#eee;border-radius:4px;padding:2px 6px;margin-right:6px}</style>
+<h1>clothes-run</h1><p><b>rung</b> R3b-content (clothes wording) · <b>arm</b> code-assembled shop · <b>wording</b> user ·
+<b>model</b> qwen2.5-coder:7b · <b>stub</b> False</p>
+<p><b>request</b> Build me an e-commerce website for a clothes shop; add some clothes and an add-to-cart option. (b158fcab6f684cc1)</p>
+<p><span class='tag'>format/extraction</span> tamper: none</p>
+<h2>Stages</h2><table><tr><th>id</th><th>stage</th><th>model/code</th><th>input</th><th>output</th><th>tokens</th><th>ms</th><th>extraction</th><th>build</th></tr><tr><td>stage-001</td><td><b>prompt.build</b></td><td>code</td>
+<td><pre>{"source": "user prompt, verbatim"}</pre></td><td><pre>{"prompt_bytes": 94}</pre></td>
+<td>None</td><td>None</td><td>null</td>
+<td>-</td></tr><tr><td>stage-002</td><td><b>content.meta (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "07c4e34dd61c6dae", "attempt": 1}</pre></td><td><pre>{"valid": true, "error": null}</pre></td>
+<td>43</td><td>9300</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-003</td><td><b>content.intro (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "b5f702a4a5b78e74", "attempt": 1}</pre></td><td><pre>{"valid": true, "error": null}</pre></td>
+<td>36</td><td>3600</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-004</td><td><b>content.product.01 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "164d7f304b9915a6", "attempt": 1}</pre></td><td><pre>{"valid": true, "error": null}</pre></td>
+<td>47</td><td>4900</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-005</td><td><b>content.product.02 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "aa2a2c9b7f298837", "attempt": 1}</pre></td><td><pre>{"valid": true, "error": null}</pre></td>
+<td>45</td><td>4700</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-006</td><td><b>content.product.03 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "1cdc273c84be0b59", "attempt": 1}</pre></td><td><pre>{"valid": true, "error": null}</pre></td>
+<td>47</td><td>4900</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-007</td><td><b>content.product.04 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "fd1ed6cdfef5afdc", "attempt": 1}</pre></td><td><pre>{"valid": true, "error": null}</pre></td>
+<td>51</td><td>5200</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-008</td><td><b>content.product.05 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "35f6224a555d7e56", "attempt": 1}</pre></td><td><pre>{"valid": true, "error": null}</pre></td>
+<td>53</td><td>5300</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-009</td><td><b>content.product.06 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "3c46f37c6c060d46", "attempt": 1}</pre></td><td><pre>{"valid": true, "error": null}</pre></td>
+<td>47</td><td>4900</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-010</td><td><b>content.product.07 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "b8a8da2f03088c05", "attempt": 1}</pre></td><td><pre>{"valid": true, "error": null}</pre></td>
+<td>48</td><td>5300</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-011</td><td><b>content.product.08 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "4fbe9320253cb5b2", "attempt": 1}</pre></td><td><pre>{"valid": true, "error": null}</pre></td>
+<td>54</td><td>5900</td><td>{"ok": true}</td>
+<td>-</td></tr><tr><td>stage-012</td><td><b>content.product.09 (attempt 1)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "fcd29dbdcd27fe4c", "attempt": 1}</pre></td><td><pre>{"valid": false, "error": "name \"Urban Canvas\" is already used; copy exceeds 90 characters"}</pre></td>
+<td>57</td><td>6000</td><td>{"ok": false}</td>
+<td>-</td></tr><tr><td>stage-013</td><td><b>content.product.09 (attempt 2)</b></td><td>model</td>
+<td><pre>{"prompt_sha256": "467de7fc4bf76280", "attempt": 2}</pre></td><td><pre>{"valid": false, "error": "name \"Urban Jogger\" is already used"}</pre></td>
+<td>47</td><td>4400</td><td>{"ok": false}</td>
+<td>-</td></tr></table>
+<h2>Checks (C01-C12)</h2><table><tr><th>id</th><th>result</th><th>detail</th></tr></table>
+<h2>Raw model text</h2><h3>prompt.build</h3><pre class='raw'>Build me an e-commerce website for a clothes shop; add some clothes and an add-to-cart option.</pre><h3>content.meta (attempt 1)</h3><pre class='raw'>{
+  "brand": "EcoStyle",
+  "headline": "Shop the latest trends in eco-friendly fashion",
+  "footer_tagline": "Sustainable fashion, stylish you. Shop now!"
+}</pre><h3>content.intro (attempt 1)</h3><pre class='raw'>{
+  "intro": "Welcome to Our Clothes Shop! Discover a wide range of stylish and comfortable clothing options. Shop now and add items to your cart with ease."
+}</pre><h3>content.product.01 (attempt 1)</h3><pre class='raw'>{
+  "name": "Vibes Tee",
+  "price": 19.99,
+  "copy": "Elevate your vibe with this stylish tee.",
+  "category": "shirts"
+}</pre><h3>content.product.02 (attempt 1)</h3><pre class='raw'>{
+  "name": "Chill Cargo",
+  "price": 29.99,
+  "copy": "Stay cool in style with our comfortable cargo pants.",
+  "category": "pants"
+}</pre><h3>content.product.03 (attempt 1)</h3><pre class='raw'>{
+  "name": "Urban Canvas",
+  "price": 29.99,
+  "copy": "Elevate your street style with our durable canvas shoes.",
+  "category": "footwear"
+}</pre><h3>content.product.04 (attempt 1)</h3><pre class='raw'>{
+  "name": "Sunset Snapback",
+  "price": 19.99,
+  "copy": "Stay cool with this stylish snapback hat featuring a vibrant sunset print.",
+  "category": "accessories"
+}</pre><h3>content.product.05 (attempt 1)</h3><pre class='raw'>{
+  "name": "Ocean Wave Tee",
+  "price": 29.99,
+  "copy": "Elevate your style with this classic fit, featuring a vibrant ocean wave print.",
+  "category": "shirts"
+}</pre><h3>content.product.06 (attempt 1)</h3><pre class='raw'>{
+  "name": "Urban Jogger",
+  "price": 29.99,
+  "copy": "Comfortable and stylish jogger pants for your daily wear.",
+  "category": "pants"
+}</pre><h3>content.product.07 (attempt 1)</h3><pre class='raw'>{
+  "name": "Urban Bootie",
+  "price": 49.99,
+  "copy": "Elevate your urban style with our chic booties.",
+  "category": "footwear"
+}</pre><h3>content.product.08 (attempt 1)</h3><pre class='raw'>{
+  "name": "Sunrise Snapback",
+  "price": 29.99,
+  "copy": "Elevate your style with this chic snapback hat featuring a stunning sunrise pattern.",
+  "category": "accessories"
+}</pre><h3>content.product.09 (attempt 1)</h3><pre class='raw'>{
+  "name": "Urban Canvas",
+  "price": 29.99,
+  "copy": "Elevate your style with our premium canvas shirts. Durable and stylish, perfect for the urban lifestyle.",
+  "category": "shirts"
+}</pre><h3>content.product.09 (attempt 2)</h3><pre class='raw'>{"name": "Urban Jogger", "price": 29.99, "copy": "Stay cool in the city with our stylish jogger. Perfect for a day out.", "category": "shirts"}</pre></body>

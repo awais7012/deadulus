@@ -1,0 +1,56 @@
+{
+ "prompt": "Build me a simple, plain clothing website with no animation and no heavy design, just text and a few images.",
+ "prompt_sha256": "ae3a0d3610f10b64",
+ "parsed": {
+  "site_types": [
+   "shop"
+  ],
+  "animation": "reduced",
+  "features": [],
+  "frontend_only": false
+ },
+ "candidates": [
+  {
+   "id": "sneaker-product-hero",
+   "score": 3,
+   "why": [
+    "site type shop",
+    "heavy motion but can be reduced (parts/motion plan)"
+   ]
+  },
+  {
+   "id": "glassy-dashboard",
+   "score": -1,
+   "why": [
+    "released but not yet mounted in the page set"
+   ]
+  },
+  {
+   "id": "pixel-perfect-portfolio",
+   "score": -1,
+   "why": [
+    "rejected: heavy motion, no reduced-motion support"
+   ]
+  }
+ ],
+ "chosen": {
+  "store": "sneaker-product-hero",
+  "admin": null
+ },
+ "parts_plan": {
+  "sneaker-product-hero": {
+   "motion": "reduced",
+   "parts_off": [
+    "frame",
+    "float",
+    "floor"
+   ]
+  }
+ },
+ "knowledge_ids": [
+  "K14"
+ ],
+ "knowledge_delivered": 1,
+ "refused": false,
+ "reason": "storefront template matched the site type; admin template matched the admin feature"
+}

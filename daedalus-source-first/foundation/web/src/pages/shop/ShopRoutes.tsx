@@ -4,6 +4,8 @@ import { ShopHome } from "./ShopHome";
 import { ShopGridPage } from "./ShopGridPage";
 import { ShopProductPage } from "./ShopProductPage";
 import { ShopCartPage } from "./ShopCartPage";
+import { ShopAboutPage } from "./ShopAboutPage";
+import { ShopContactPage } from "./ShopContactPage";
 import { ShopAdminCartPage } from "./ShopAdminCartPage";
 
 export function ShopRoutes() {
@@ -14,6 +16,8 @@ export function ShopRoutes() {
         <Route path="shop" element={<ShopGridPage />} />
         <Route path="product/:id" element={<ShopProductPage />} />
         <Route path="cart" element={<ShopCartPage />} />
+        <Route path="about" element={<ShopAboutPage />} />
+        <Route path="contact" element={<ShopContactPage />} />
         <Route path="admin/cart" element={<ShopAdminCartPage />} />
       </Route>
     </Routes>

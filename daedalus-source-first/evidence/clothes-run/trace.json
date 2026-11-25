@@ -1,0 +1,288 @@
+{
+ "run": "clothes-run",
+ "rung": "R3b-content (clothes wording)",
+ "arm": "code-assembled shop",
+ "wording": "user",
+ "request": "Build me an e-commerce website for a clothes shop; add some clothes and an add-to-cart option.",
+ "request_sha256": "b158fcab6f684cc1",
+ "model": "qwen2.5-coder:7b",
+ "stub": false,
+ "started_utc": "2026-11-25T13:58:45+00:00",
+ "stages": [
+  {
+   "id": "stage-001",
+   "name": "prompt.build",
+   "mode": "code",
+   "input": {
+    "source": "user prompt, verbatim"
+   },
+   "output": {
+    "prompt_bytes": 94
+   },
+   "raw_text": "Build me an e-commerce website for a clothes shop; add some clothes and an add-to-cart option.",
+   "tokens": null,
+   "duration_ms": null,
+   "extraction": null,
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-002",
+   "name": "content.meta (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "07c4e34dd61c6dae",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"brand\": \"EcoStyle\",\n  \"headline\": \"Shop the latest trends in eco-friendly fashion\",\n  \"footer_tagline\": \"Sustainable fashion, stylish you. Shop now!\"\n}",
+   "tokens": 43,
+   "duration_ms": 9300,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-003",
+   "name": "content.intro (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "b5f702a4a5b78e74",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"intro\": \"Welcome to Our Clothes Shop! Discover a wide range of stylish and comfortable clothing options. Shop now and add items to your cart with ease.\"\n}",
+   "tokens": 36,
+   "duration_ms": 3600,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-004",
+   "name": "content.product.01 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "164d7f304b9915a6",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Vibes Tee\",\n  \"price\": 19.99,\n  \"copy\": \"Elevate your vibe with this stylish tee.\",\n  \"category\": \"shirts\"\n}",
+   "tokens": 47,
+   "duration_ms": 4900,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-005",
+   "name": "content.product.02 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "aa2a2c9b7f298837",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Chill Cargo\",\n  \"price\": 29.99,\n  \"copy\": \"Stay cool in style with our comfortable cargo pants.\",\n  \"category\": \"pants\"\n}",
+   "tokens": 45,
+   "duration_ms": 4700,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-006",
+   "name": "content.product.03 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "1cdc273c84be0b59",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Urban Canvas\",\n  \"price\": 29.99,\n  \"copy\": \"Elevate your street style with our durable canvas shoes.\",\n  \"category\": \"footwear\"\n}",
+   "tokens": 47,
+   "duration_ms": 4900,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-007",
+   "name": "content.product.04 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "fd1ed6cdfef5afdc",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Sunset Snapback\",\n  \"price\": 19.99,\n  \"copy\": \"Stay cool with this stylish snapback hat featuring a vibrant sunset print.\",\n  \"category\": \"accessories\"\n}",
+   "tokens": 51,
+   "duration_ms": 5200,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-008",
+   "name": "content.product.05 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "35f6224a555d7e56",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Ocean Wave Tee\",\n  \"price\": 29.99,\n  \"copy\": \"Elevate your style with this classic fit, featuring a vibrant ocean wave print.\",\n  \"category\": \"shirts\"\n}",
+   "tokens": 53,
+   "duration_ms": 5300,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-009",
+   "name": "content.product.06 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "3c46f37c6c060d46",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Urban Jogger\",\n  \"price\": 29.99,\n  \"copy\": \"Comfortable and stylish jogger pants for your daily wear.\",\n  \"category\": \"pants\"\n}",
+   "tokens": 47,
+   "duration_ms": 4900,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-010",
+   "name": "content.product.07 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "b8a8da2f03088c05",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Urban Bootie\",\n  \"price\": 49.99,\n  \"copy\": \"Elevate your urban style with our chic booties.\",\n  \"category\": \"footwear\"\n}",
+   "tokens": 48,
+   "duration_ms": 5300,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-011",
+   "name": "content.product.08 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "4fbe9320253cb5b2",
+    "attempt": 1
+   },
+   "output": {
+    "valid": true,
+    "error": null
+   },
+   "raw_text": "{\n  \"name\": \"Sunrise Snapback\",\n  \"price\": 29.99,\n  \"copy\": \"Elevate your style with this chic snapback hat featuring a stunning sunrise pattern.\",\n  \"category\": \"accessories\"\n}",
+   "tokens": 54,
+   "duration_ms": 5900,
+   "extraction": {
+    "ok": true
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-012",
+   "name": "content.product.09 (attempt 1)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "fcd29dbdcd27fe4c",
+    "attempt": 1
+   },
+   "output": {
+    "valid": false,
+    "error": "name \"Urban Canvas\" is already used; copy exceeds 90 characters"
+   },
+   "raw_text": "{\n  \"name\": \"Urban Canvas\",\n  \"price\": 29.99,\n  \"copy\": \"Elevate your style with our premium canvas shirts. Durable and stylish, perfect for the urban lifestyle.\",\n  \"category\": \"shirts\"\n}",
+   "tokens": 57,
+   "duration_ms": 6000,
+   "extraction": {
+    "ok": false
+   },
+   "build": null,
+   "repairs": []
+  },
+  {
+   "id": "stage-013",
+   "name": "content.product.09 (attempt 2)",
+   "mode": "model",
+   "input": {
+    "prompt_sha256": "467de7fc4bf76280",
+    "attempt": 2
+   },
+   "output": {
+    "valid": false,
+    "error": "name \"Urban Jogger\" is already used"
+   },
+   "raw_text": "{\"name\": \"Urban Jogger\", \"price\": 29.99, \"copy\": \"Stay cool in the city with our stylish jogger. Perfect for a day out.\", \"category\": \"shirts\"}",
+   "tokens": 47,
+   "duration_ms": 4400,
+   "extraction": {
+    "ok": false
+   },
+   "build": null,
+   "repairs": []
+  }
+ ],
+ "checks": [],
+ "tamper": [],
+ "classification": [
+  "format/extraction"
+ ],
+ "label": "REJECTED"
+}

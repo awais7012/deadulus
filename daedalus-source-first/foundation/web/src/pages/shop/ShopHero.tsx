@@ -1,4 +1,6 @@
 // Controller-assembled hero for one fixture product: the frozen component, the frozen cart, fixture data.
+import "@/styles/hero-parts.css";
+import { HERO_HIDE } from "@/lib/shop/fixture";
 import SneakerProductHero from "@/components/blocks/sneaker-product-hero/sneaker-product-hero";
 import { toSneakerHero } from "@/components/blocks/sneaker-product-hero/adapter";
 import { useCart } from "@/lib/cart";
@@ -33,8 +35,13 @@ export function ShopHero({ product }: { product: FixtureProduct }) {
     }),
   });
   if (!bound.compatible) return <p className="px-6 py-10 text-sm text-muted-foreground">{bound.reason}</p>;
+  // parts hidden at the user's request; the frozen component is not edited, only its parts are hidden
+  const hide = new Set<string>(HERO_HIDE as string[]);
+  const hideClass = hide.size && ["sizes", "reviews", "price", "colour"].some((h) => hide.has(h)) ? "hero-hide-labels" : "";
+  const parts = [hideClass, hide.has("sizes") && "hero-hide-sizes", hide.has("reviews") && "hero-hide-reviews",
+                 hide.has("price") && "hero-hide-price"].filter(Boolean).join(" ");
   return (
-    <div className="shop-surface" style={SURFACE}>
+    <div className={"shop-surface " + parts} style={SURFACE}>
       <SneakerProductHero {...bound.props} className="snp-inventory-unknown" />
       <p className="mx-auto w-full max-w-6xl px-6 pb-6 text-xs text-muted-foreground">
         Framed product photograph (the library has no transparent cut-out). Demo sizes S/M/L/XL; no stock figure

@@ -1,0 +1,72 @@
+{
+ "prompt": "Build me an e-commerce website for a shirt shop. I want a price filter and a search option, plus an admin dashboard where I can add, edit and delete products. Front end only, no backend.",
+ "prompt_sha256": "968a9f11b96bd38a",
+ "parsed": {
+  "site_types": [
+   "admin",
+   "shop"
+  ],
+  "animation": "any",
+  "features": [
+   "search",
+   "price_filter",
+   "admin_route",
+   "crud"
+  ],
+  "frontend_only": true
+ },
+ "candidates": [
+  {
+   "id": "sneaker-product-hero",
+   "score": 4,
+   "why": [
+    "site type shop"
+   ]
+  },
+  {
+   "id": "glassy-dashboard",
+   "score": 3,
+   "why": [
+    "site type admin",
+    "released but not yet mounted in the page set"
+   ]
+  },
+  {
+   "id": "pixel-perfect-portfolio",
+   "score": -3,
+   "why": [
+    "not intaken yet: needs porting before it can be used"
+   ]
+  }
+ ],
+ "chosen": {
+  "store": "sneaker-product-hero",
+  "admin": "glassy-dashboard"
+ },
+ "parts_plan": {
+  "sneaker-product-hero": {
+   "motion": "default",
+   "parts_off": []
+  },
+  "glassy-dashboard": {
+   "motion": "reduced",
+   "parts_on": [
+    "stat_tiles",
+    "chart",
+    "table",
+    "theme_switch"
+   ]
+  }
+ },
+ "knowledge_ids": [
+  "K9",
+  "K10",
+  "K11",
+  "K12",
+  "K13",
+  "K14"
+ ],
+ "knowledge_delivered": 6,
+ "refused": false,
+ "reason": "storefront template matched the site type; admin template matched the admin feature"
+}
